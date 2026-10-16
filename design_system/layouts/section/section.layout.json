@@ -1,0 +1,25 @@
+{
+  "id": "section",
+  "title": "Page section",
+  "kind": "layout",
+  "category": "layouts",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "layouts/section/Page Section - Layout.md",
+  "html": "layouts/section/reference/section-reference.html",
+  "css": "layouts/section/reference/section.css",
+  "dependencies": [
+    "container",
+    "stack"
+  ],
+  "inputs": [
+    "heading",
+    "spacing"
+  ],
+  "customization": [
+    "--ss-section-padding",
+    "--ss-section-background"
+  ],
+  "interactionSource": null,
+  "metadata": "layouts/section/section.layout.json"
+}

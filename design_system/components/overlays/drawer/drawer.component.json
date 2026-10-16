@@ -1,0 +1,26 @@
+{
+  "id": "drawer",
+  "title": "Drawer",
+  "kind": "component",
+  "category": "overlays",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/overlays/drawer/Drawer - Component.md",
+  "html": "components/overlays/drawer/reference/drawer-reference.html",
+  "css": "components/overlays/drawer/reference/drawer.css",
+  "dependencies": [
+    "dialog"
+  ],
+  "js": "components/overlays/drawer/reference/drawer.js",
+  "inputs": [
+    "title / close",
+    "side",
+    "content"
+  ],
+  "customization": [
+    "--ss-drawer-width",
+    "border / surface"
+  ],
+  "interactionSource": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog",
+  "metadata": "components/overlays/drawer/drawer.component.json"
+}

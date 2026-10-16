@@ -1,0 +1,23 @@
+{
+  "id": "price",
+  "title": "Price",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/commerce/price/Price - Component.md",
+  "html": "components/commerce/price/reference/price-reference.html",
+  "css": "components/commerce/price/reference/price.css",
+  "dependencies": [],
+  "inputs": [
+    "amount / currency",
+    "compare-at",
+    "unit / tax"
+  ],
+  "customization": [
+    "--ss-price-size",
+    "sale / comparison"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/price/price.component.json"
+}

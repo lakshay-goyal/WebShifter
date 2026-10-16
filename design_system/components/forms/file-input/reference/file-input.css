@@ -1,0 +1,1 @@
+.ss-file::file-selector-button { padding:var(--ss-space-2) var(--ss-space-3); margin-inline-end:var(--ss-space-3); border:var(--ss-border-thin) solid var(--ss-color-border); border-radius:var(--ss-radius-control); background:var(--ss-color-surface-subtle); color:var(--ss-color-text); font:inherit; }

@@ -1,0 +1,21 @@
+{
+  "id": "collection-filters",
+  "title": "Collection filters",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "patterns/commerce/collection-filters/Collection Filters - Pattern.md",
+  "html": "patterns/commerce/collection-filters/reference/collection-filters-reference.html",
+  "css": "patterns/commerce/collection-filters/reference/collection-filters.css",
+  "dependencies": [
+    "checkbox",
+    "select",
+    "button",
+    "grid",
+    "product-card",
+    "pagination"
+  ],
+  "js": "patterns/commerce/collection-filters/reference/collection-filters.js",
+  "metadata": "patterns/commerce/collection-filters/collection-filters.pattern.json"
+}

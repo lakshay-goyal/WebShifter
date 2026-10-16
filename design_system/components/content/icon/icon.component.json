@@ -1,0 +1,23 @@
+{
+  "id": "icon",
+  "title": "Icon",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/icon/Icon - Component.md",
+  "html": "components/content/icon/reference/icon-reference.html",
+  "css": "components/content/icon/reference/icon.css",
+  "dependencies": [],
+  "inputs": [
+    "viewBox",
+    "size",
+    "meaning"
+  ],
+  "customization": [
+    "--ss-icon-size",
+    "--ss-icon-stroke"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/icon/icon.component.json"
+}

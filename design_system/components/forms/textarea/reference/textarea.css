@@ -1,0 +1,1 @@
+.ss-textarea { min-block-size:var(--ss-textarea-min-height,8rem); resize:vertical; line-height:var(--ss-leading-body); }

@@ -1,0 +1,17 @@
+{
+  "id": "auth-form",
+  "title": "Authentication form",
+  "kind": "pattern",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "patterns/forms/auth-form/Authentication Form - Pattern.md",
+  "html": "patterns/forms/auth-form/reference/auth-form-reference.html",
+  "css": "patterns/forms/auth-form/reference/auth-form.css",
+  "dependencies": [
+    "field",
+    "button"
+  ],
+  "js": "patterns/forms/auth-form/reference/auth-form.js",
+  "metadata": "patterns/forms/auth-form/auth-form.pattern.json"
+}

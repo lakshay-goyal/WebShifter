@@ -1,0 +1,25 @@
+{
+  "id": "stat",
+  "title": "Metric card",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/stat/Metric Card - Component.md",
+  "html": "components/content/stat/reference/stat-reference.html",
+  "css": "components/content/stat/reference/stat.css",
+  "dependencies": [
+    "card"
+  ],
+  "inputs": [
+    "label / value",
+    "period",
+    "comparison"
+  ],
+  "customization": [
+    "--ss-stat-size",
+    "surface / radius"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/stat/stat.component.json"
+}

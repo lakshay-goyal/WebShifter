@@ -1,0 +1,26 @@
+{
+  "id": "cart-item",
+  "title": "Cart item",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/commerce/cart-item/Cart Item - Component.md",
+  "html": "components/commerce/cart-item/reference/cart-item-reference.html",
+  "css": "components/commerce/cart-item/reference/cart-item.css",
+  "dependencies": [
+    "price"
+  ],
+  "inputs": [
+    "line key",
+    "title / options",
+    "quantity / total",
+    "remove"
+  ],
+  "customization": [
+    "--ss-cart-image-size",
+    "gap / separator"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/cart-item/cart-item.component.json"
+}

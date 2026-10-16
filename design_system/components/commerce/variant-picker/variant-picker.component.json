@@ -1,0 +1,25 @@
+{
+  "id": "variant-picker",
+  "title": "Variant picker",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/commerce/variant-picker/Variant Picker - Component.md",
+  "html": "components/commerce/variant-picker/reference/variant-picker-reference.html",
+  "css": "components/commerce/variant-picker/reference/variant-picker.css",
+  "dependencies": [
+    "radio"
+  ],
+  "inputs": [
+    "options",
+    "selected",
+    "variant ID"
+  ],
+  "customization": [
+    "--ss-variant-radius",
+    "selected border"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/variant-picker/variant-picker.component.json"
+}

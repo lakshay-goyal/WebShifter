@@ -1,0 +1,1 @@
+.ss-container { inline-size:100%; max-inline-size:var(--ss-container-max,var(--ss-layout-content)); padding-inline:var(--ss-layout-gutter); margin-inline:auto; min-inline-size:0; }

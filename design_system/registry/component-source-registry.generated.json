@@ -1,0 +1,1009 @@
+{
+  "format": "starter-shifter-source-registry-1",
+  "systemVersion": "0.1.0",
+  "items": [
+    {
+      "id": "button",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/actions/button/Button - Component.md",
+        "components/actions/button/reference/button-reference.html",
+        "components/actions/button/reference/button.css",
+        "components/actions/button/button.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "link",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/actions/link/Link - Component.md",
+        "components/actions/link/reference/link-reference.html",
+        "components/actions/link/reference/link.css",
+        "components/actions/link/link.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "icon-button",
+      "type": "component",
+      "dependencies": [
+        "button"
+      ],
+      "files": [
+        "components/actions/icon-button/Icon Button - Component.md",
+        "components/actions/icon-button/reference/icon-button-reference.html",
+        "components/actions/icon-button/reference/icon-button.css",
+        "components/actions/icon-button/icon-button.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "field",
+      "type": "component",
+      "dependencies": [
+        "text-input"
+      ],
+      "files": [
+        "components/forms/field/Field Wrapper - Component.md",
+        "components/forms/field/reference/field-reference.html",
+        "components/forms/field/reference/field.css",
+        "components/forms/field/field.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "text-input",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/forms/text-input/Text Input - Component.md",
+        "components/forms/text-input/reference/text-input-reference.html",
+        "components/forms/text-input/reference/text-input.css",
+        "components/forms/text-input/text-input.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "textarea",
+      "type": "component",
+      "dependencies": [
+        "text-input"
+      ],
+      "files": [
+        "components/forms/textarea/Textarea - Component.md",
+        "components/forms/textarea/reference/textarea-reference.html",
+        "components/forms/textarea/reference/textarea.css",
+        "components/forms/textarea/textarea.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "select",
+      "type": "component",
+      "dependencies": [
+        "text-input"
+      ],
+      "files": [
+        "components/forms/select/Select - Component.md",
+        "components/forms/select/reference/select-reference.html",
+        "components/forms/select/reference/select.css",
+        "components/forms/select/select.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "checkbox",
+      "type": "component",
+      "dependencies": [
+        "field"
+      ],
+      "files": [
+        "components/forms/checkbox/Checkbox - Component.md",
+        "components/forms/checkbox/reference/checkbox-reference.html",
+        "components/forms/checkbox/reference/checkbox.css",
+        "components/forms/checkbox/checkbox.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "radio",
+      "type": "component",
+      "dependencies": [
+        "checkbox"
+      ],
+      "files": [
+        "components/forms/radio/Radio Group - Component.md",
+        "components/forms/radio/reference/radio-reference.html",
+        "components/forms/radio/reference/radio.css",
+        "components/forms/radio/radio.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "switch",
+      "type": "component",
+      "dependencies": [
+        "checkbox"
+      ],
+      "files": [
+        "components/forms/switch/Switch - Component.md",
+        "components/forms/switch/reference/switch-reference.html",
+        "components/forms/switch/reference/switch.css",
+        "components/forms/switch/switch.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "file-input",
+      "type": "component",
+      "dependencies": [
+        "text-input"
+      ],
+      "files": [
+        "components/forms/file-input/File Input - Component.md",
+        "components/forms/file-input/reference/file-input-reference.html",
+        "components/forms/file-input/reference/file-input.css",
+        "components/forms/file-input/file-input.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "range",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/forms/range/Range Slider - Component.md",
+        "components/forms/range/reference/range-reference.html",
+        "components/forms/range/reference/range.css",
+        "components/forms/range/reference/range.js",
+        "components/forms/range/range.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "date-input",
+      "type": "component",
+      "dependencies": [
+        "text-input"
+      ],
+      "files": [
+        "components/forms/date-input/Date Input - Component.md",
+        "components/forms/date-input/reference/date-input-reference.html",
+        "components/forms/date-input/reference/date-input.css",
+        "components/forms/date-input/date-input.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "search-input",
+      "type": "component",
+      "dependencies": [
+        "field",
+        "button"
+      ],
+      "files": [
+        "components/forms/search-input/Search Input - Component.md",
+        "components/forms/search-input/reference/search-input-reference.html",
+        "components/forms/search-input/reference/search-input.css",
+        "components/forms/search-input/reference/search-input.js",
+        "components/forms/search-input/search-input.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "header",
+      "type": "component",
+      "dependencies": [
+        "cluster"
+      ],
+      "files": [
+        "components/navigation/header/Site Header - Component.md",
+        "components/navigation/header/reference/header-reference.html",
+        "components/navigation/header/reference/header.css",
+        "components/navigation/header/header.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "breadcrumbs",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/navigation/breadcrumbs/Breadcrumbs - Component.md",
+        "components/navigation/breadcrumbs/reference/breadcrumbs-reference.html",
+        "components/navigation/breadcrumbs/reference/breadcrumbs.css",
+        "components/navigation/breadcrumbs/breadcrumbs.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "pagination",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/navigation/pagination/Pagination - Component.md",
+        "components/navigation/pagination/reference/pagination-reference.html",
+        "components/navigation/pagination/reference/pagination.css",
+        "components/navigation/pagination/pagination.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "tabs",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/navigation/tabs/Tabs - Component.md",
+        "components/navigation/tabs/reference/tabs-reference.html",
+        "components/navigation/tabs/reference/tabs.css",
+        "components/navigation/tabs/reference/tabs.js",
+        "components/navigation/tabs/tabs.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "disclosure-nav",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/navigation/disclosure-nav/Disclosure Navigation - Component.md",
+        "components/navigation/disclosure-nav/reference/disclosure-nav-reference.html",
+        "components/navigation/disclosure-nav/reference/disclosure-nav.css",
+        "components/navigation/disclosure-nav/reference/disclosure-nav.js",
+        "components/navigation/disclosure-nav/disclosure-nav.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "stepper",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/navigation/stepper/Step Indicator - Component.md",
+        "components/navigation/stepper/reference/stepper-reference.html",
+        "components/navigation/stepper/reference/stepper.css",
+        "components/navigation/stepper/stepper.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "alert",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/feedback/alert/Alert - Component.md",
+        "components/feedback/alert/reference/alert-reference.html",
+        "components/feedback/alert/reference/alert.css",
+        "components/feedback/alert/alert.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "toast",
+      "type": "component",
+      "dependencies": [
+        "button"
+      ],
+      "files": [
+        "components/feedback/toast/Toast - Component.md",
+        "components/feedback/toast/reference/toast-reference.html",
+        "components/feedback/toast/reference/toast.css",
+        "components/feedback/toast/reference/toast.js",
+        "components/feedback/toast/toast.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "progress",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/feedback/progress/Progress Indicator - Component.md",
+        "components/feedback/progress/reference/progress-reference.html",
+        "components/feedback/progress/reference/progress.css",
+        "components/feedback/progress/progress.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "skeleton",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/feedback/skeleton/Skeleton - Component.md",
+        "components/feedback/skeleton/reference/skeleton-reference.html",
+        "components/feedback/skeleton/reference/skeleton.css",
+        "components/feedback/skeleton/skeleton.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "empty-state",
+      "type": "component",
+      "dependencies": [
+        "button"
+      ],
+      "files": [
+        "components/feedback/empty-state/Empty State - Component.md",
+        "components/feedback/empty-state/reference/empty-state-reference.html",
+        "components/feedback/empty-state/reference/empty-state.css",
+        "components/feedback/empty-state/empty-state.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "badge",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/content/badge/Badge - Component.md",
+        "components/content/badge/reference/badge-reference.html",
+        "components/content/badge/reference/badge.css",
+        "components/content/badge/badge.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "avatar",
+      "type": "component",
+      "dependencies": [
+        "cluster"
+      ],
+      "files": [
+        "components/content/avatar/Avatar - Component.md",
+        "components/content/avatar/reference/avatar-reference.html",
+        "components/content/avatar/reference/avatar.css",
+        "components/content/avatar/avatar.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "icon",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/content/icon/Icon - Component.md",
+        "components/content/icon/reference/icon-reference.html",
+        "components/content/icon/reference/icon.css",
+        "components/content/icon/icon.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "image",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/content/image/Responsive Image - Component.md",
+        "components/content/image/reference/image-reference.html",
+        "components/content/image/reference/image.css",
+        "components/content/image/image.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "card",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/content/card/Card - Component.md",
+        "components/content/card/reference/card-reference.html",
+        "components/content/card/reference/card.css",
+        "components/content/card/card.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "accordion",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/content/accordion/Accordion - Component.md",
+        "components/content/accordion/reference/accordion-reference.html",
+        "components/content/accordion/reference/accordion.css",
+        "components/content/accordion/accordion.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "divider",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/content/divider/Divider - Component.md",
+        "components/content/divider/reference/divider-reference.html",
+        "components/content/divider/reference/divider.css",
+        "components/content/divider/divider.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "table",
+      "type": "component",
+      "dependencies": [
+        "badge"
+      ],
+      "files": [
+        "components/content/table/Data Table - Component.md",
+        "components/content/table/reference/table-reference.html",
+        "components/content/table/reference/table.css",
+        "components/content/table/table.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "stat",
+      "type": "component",
+      "dependencies": [
+        "card"
+      ],
+      "files": [
+        "components/content/stat/Metric Card - Component.md",
+        "components/content/stat/reference/stat-reference.html",
+        "components/content/stat/reference/stat.css",
+        "components/content/stat/stat.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "list",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/content/list/Structured List - Component.md",
+        "components/content/list/reference/list-reference.html",
+        "components/content/list/reference/list.css",
+        "components/content/list/list.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "dialog",
+      "type": "component",
+      "dependencies": [
+        "button"
+      ],
+      "files": [
+        "components/overlays/dialog/Modal Dialog - Component.md",
+        "components/overlays/dialog/reference/dialog-reference.html",
+        "components/overlays/dialog/reference/dialog.css",
+        "components/overlays/dialog/reference/dialog.js",
+        "components/overlays/dialog/dialog.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "drawer",
+      "type": "component",
+      "dependencies": [
+        "dialog"
+      ],
+      "files": [
+        "components/overlays/drawer/Drawer - Component.md",
+        "components/overlays/drawer/reference/drawer-reference.html",
+        "components/overlays/drawer/reference/drawer.css",
+        "components/overlays/drawer/reference/drawer.js",
+        "components/overlays/drawer/drawer.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "tooltip",
+      "type": "component",
+      "dependencies": [
+        "button"
+      ],
+      "files": [
+        "components/overlays/tooltip/Tooltip - Component.md",
+        "components/overlays/tooltip/reference/tooltip-reference.html",
+        "components/overlays/tooltip/reference/tooltip.css",
+        "components/overlays/tooltip/reference/tooltip.js",
+        "components/overlays/tooltip/tooltip.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "price",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/commerce/price/Price - Component.md",
+        "components/commerce/price/reference/price-reference.html",
+        "components/commerce/price/reference/price.css",
+        "components/commerce/price/price.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "rating",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/commerce/rating/Rating Summary - Component.md",
+        "components/commerce/rating/reference/rating-reference.html",
+        "components/commerce/rating/reference/rating.css",
+        "components/commerce/rating/rating.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "quantity-selector",
+      "type": "component",
+      "dependencies": [
+        "field",
+        "button"
+      ],
+      "files": [
+        "components/commerce/quantity-selector/Quantity Selector - Component.md",
+        "components/commerce/quantity-selector/reference/quantity-selector-reference.html",
+        "components/commerce/quantity-selector/reference/quantity-selector.css",
+        "components/commerce/quantity-selector/reference/quantity-selector.js",
+        "components/commerce/quantity-selector/quantity-selector.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "variant-picker",
+      "type": "component",
+      "dependencies": [
+        "radio"
+      ],
+      "files": [
+        "components/commerce/variant-picker/Variant Picker - Component.md",
+        "components/commerce/variant-picker/reference/variant-picker-reference.html",
+        "components/commerce/variant-picker/reference/variant-picker.css",
+        "components/commerce/variant-picker/variant-picker.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "product-card",
+      "type": "component",
+      "dependencies": [
+        "card",
+        "price",
+        "badge"
+      ],
+      "files": [
+        "components/commerce/product-card/Product Card - Component.md",
+        "components/commerce/product-card/reference/product-card-reference.html",
+        "components/commerce/product-card/reference/product-card.css",
+        "components/commerce/product-card/product-card.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "cart-item",
+      "type": "component",
+      "dependencies": [
+        "price"
+      ],
+      "files": [
+        "components/commerce/cart-item/Cart Item - Component.md",
+        "components/commerce/cart-item/reference/cart-item-reference.html",
+        "components/commerce/cart-item/reference/cart-item.css",
+        "components/commerce/cart-item/cart-item.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "container",
+      "type": "layout",
+      "dependencies": [],
+      "files": [
+        "layouts/container/Container - Layout.md",
+        "layouts/container/reference/container-reference.html",
+        "layouts/container/reference/container.css",
+        "layouts/container/container.layout.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "stack",
+      "type": "layout",
+      "dependencies": [],
+      "files": [
+        "layouts/stack/Stack - Layout.md",
+        "layouts/stack/reference/stack-reference.html",
+        "layouts/stack/reference/stack.css",
+        "layouts/stack/stack.layout.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "cluster",
+      "type": "layout",
+      "dependencies": [
+        "badge"
+      ],
+      "files": [
+        "layouts/cluster/Cluster - Layout.md",
+        "layouts/cluster/reference/cluster-reference.html",
+        "layouts/cluster/reference/cluster.css",
+        "layouts/cluster/cluster.layout.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "grid",
+      "type": "layout",
+      "dependencies": [
+        "card"
+      ],
+      "files": [
+        "layouts/grid/Responsive Grid - Layout.md",
+        "layouts/grid/reference/grid-reference.html",
+        "layouts/grid/reference/grid.css",
+        "layouts/grid/grid.layout.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "sidebar",
+      "type": "layout",
+      "dependencies": [
+        "card"
+      ],
+      "files": [
+        "layouts/sidebar/Sidebar Layout - Layout.md",
+        "layouts/sidebar/reference/sidebar-reference.html",
+        "layouts/sidebar/reference/sidebar.css",
+        "layouts/sidebar/sidebar.layout.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "section",
+      "type": "layout",
+      "dependencies": [
+        "container",
+        "stack"
+      ],
+      "files": [
+        "layouts/section/Page Section - Layout.md",
+        "layouts/section/reference/section-reference.html",
+        "layouts/section/reference/section.css",
+        "layouts/section/section.layout.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "hero",
+      "type": "pattern",
+      "dependencies": [
+        "grid",
+        "stack",
+        "button",
+        "image"
+      ],
+      "files": [
+        "patterns/marketing/hero/Hero Section - Pattern.md",
+        "patterns/marketing/hero/reference/hero-reference.html",
+        "patterns/marketing/hero/reference/hero.css",
+        "patterns/marketing/hero/hero.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "feature-grid",
+      "type": "pattern",
+      "dependencies": [
+        "grid",
+        "card"
+      ],
+      "files": [
+        "patterns/marketing/feature-grid/Feature Grid - Pattern.md",
+        "patterns/marketing/feature-grid/reference/feature-grid-reference.html",
+        "patterns/marketing/feature-grid/reference/feature-grid.css",
+        "patterns/marketing/feature-grid/feature-grid.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "pricing-comparison",
+      "type": "pattern",
+      "dependencies": [
+        "grid",
+        "card",
+        "price",
+        "button"
+      ],
+      "files": [
+        "patterns/marketing/pricing-comparison/Pricing Comparison - Pattern.md",
+        "patterns/marketing/pricing-comparison/reference/pricing-comparison-reference.html",
+        "patterns/marketing/pricing-comparison/reference/pricing-comparison.css",
+        "patterns/marketing/pricing-comparison/pricing-comparison.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "site-footer",
+      "type": "pattern",
+      "dependencies": [
+        "grid",
+        "container"
+      ],
+      "files": [
+        "patterns/marketing/site-footer/Site Footer - Pattern.md",
+        "patterns/marketing/site-footer/reference/site-footer-reference.html",
+        "patterns/marketing/site-footer/reference/site-footer.css",
+        "patterns/marketing/site-footer/site-footer.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "purchase-panel",
+      "type": "pattern",
+      "dependencies": [
+        "stack",
+        "price",
+        "variant-picker",
+        "quantity-selector",
+        "button"
+      ],
+      "files": [
+        "patterns/commerce/purchase-panel/Product Purchase Panel - Pattern.md",
+        "patterns/commerce/purchase-panel/reference/purchase-panel-reference.html",
+        "patterns/commerce/purchase-panel/reference/purchase-panel.css",
+        "patterns/commerce/purchase-panel/reference/purchase-panel.js",
+        "patterns/commerce/purchase-panel/purchase-panel.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "collection-filters",
+      "type": "pattern",
+      "dependencies": [
+        "checkbox",
+        "select",
+        "button",
+        "grid",
+        "product-card",
+        "pagination"
+      ],
+      "files": [
+        "patterns/commerce/collection-filters/Collection Filters - Pattern.md",
+        "patterns/commerce/collection-filters/reference/collection-filters-reference.html",
+        "patterns/commerce/collection-filters/reference/collection-filters.css",
+        "patterns/commerce/collection-filters/reference/collection-filters.js",
+        "patterns/commerce/collection-filters/collection-filters.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "cart-summary",
+      "type": "pattern",
+      "dependencies": [
+        "cart-item",
+        "price",
+        "button",
+        "stack"
+      ],
+      "files": [
+        "patterns/commerce/cart-summary/Cart Summary - Pattern.md",
+        "patterns/commerce/cart-summary/reference/cart-summary-reference.html",
+        "patterns/commerce/cart-summary/reference/cart-summary.css",
+        "patterns/commerce/cart-summary/cart-summary.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "form-validation",
+      "type": "pattern",
+      "dependencies": [
+        "field",
+        "button",
+        "alert"
+      ],
+      "files": [
+        "patterns/forms/form-validation/Form Validation - Pattern.md",
+        "patterns/forms/form-validation/reference/form-validation-reference.html",
+        "patterns/forms/form-validation/reference/form-validation.css",
+        "patterns/forms/form-validation/reference/form-validation.js",
+        "patterns/forms/form-validation/form-validation.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "auth-form",
+      "type": "pattern",
+      "dependencies": [
+        "field",
+        "button"
+      ],
+      "files": [
+        "patterns/forms/auth-form/Authentication Form - Pattern.md",
+        "patterns/forms/auth-form/reference/auth-form-reference.html",
+        "patterns/forms/auth-form/reference/auth-form.css",
+        "patterns/forms/auth-form/reference/auth-form.js",
+        "patterns/forms/auth-form/auth-form.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "dashboard-toolbar",
+      "type": "pattern",
+      "dependencies": [
+        "search-input",
+        "table",
+        "cluster"
+      ],
+      "files": [
+        "patterns/dashboards/dashboard-toolbar/Dashboard Toolbar - Pattern.md",
+        "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar-reference.html",
+        "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar.css",
+        "patterns/dashboards/dashboard-toolbar/dashboard-toolbar.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "consent-banner",
+      "type": "pattern",
+      "dependencies": [
+        "alert",
+        "button",
+        "cluster"
+      ],
+      "files": [
+        "patterns/trust/consent-banner/Preference Banner - Pattern.md",
+        "patterns/trust/consent-banner/reference/consent-banner-reference.html",
+        "patterns/trust/consent-banner/reference/consent-banner.css",
+        "patterns/trust/consent-banner/reference/consent-banner.js",
+        "patterns/trust/consent-banner/consent-banner.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "media-gallery",
+      "type": "pattern",
+      "dependencies": [
+        "image",
+        "button",
+        "cluster"
+      ],
+      "files": [
+        "patterns/commerce/media-gallery/Product Media Gallery - Pattern.md",
+        "patterns/commerce/media-gallery/reference/media-gallery-reference.html",
+        "patterns/commerce/media-gallery/reference/media-gallery.css",
+        "patterns/commerce/media-gallery/reference/media-gallery.js",
+        "patterns/commerce/media-gallery/media-gallery.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "landing-page",
+      "type": "template",
+      "dependencies": [
+        "hero",
+        "feature-grid",
+        "site-footer"
+      ],
+      "files": [
+        "templates/landing-page/Landing Page - Page Recipe.md",
+        "templates/landing-page/reference/landing-page-reference.html",
+        "templates/landing-page/landing-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "collection-page",
+      "type": "template",
+      "dependencies": [
+        "collection-filters",
+        "pagination"
+      ],
+      "files": [
+        "templates/collection-page/Collection Page - Page Recipe.md",
+        "templates/collection-page/reference/collection-page-reference.html",
+        "templates/collection-page/collection-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "product-page",
+      "type": "template",
+      "dependencies": [
+        "breadcrumbs",
+        "media-gallery",
+        "purchase-panel",
+        "accordion"
+      ],
+      "files": [
+        "templates/product-page/Product Detail Page - Page Recipe.md",
+        "templates/product-page/reference/product-page-reference.html",
+        "templates/product-page/product-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "cart-page",
+      "type": "template",
+      "dependencies": [
+        "cart-summary",
+        "empty-state"
+      ],
+      "files": [
+        "templates/cart-page/Cart Page - Page Recipe.md",
+        "templates/cart-page/reference/cart-page-reference.html",
+        "templates/cart-page/cart-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "dashboard-page",
+      "type": "template",
+      "dependencies": [
+        "stat",
+        "dashboard-toolbar"
+      ],
+      "files": [
+        "templates/dashboard-page/Dashboard Page - Page Recipe.md",
+        "templates/dashboard-page/reference/dashboard-page-reference.html",
+        "templates/dashboard-page/dashboard-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "settings-page",
+      "type": "template",
+      "dependencies": [
+        "switch",
+        "form-validation"
+      ],
+      "files": [
+        "templates/settings-page/Settings Page - Page Recipe.md",
+        "templates/settings-page/reference/settings-page-reference.html",
+        "templates/settings-page/settings-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "content-page",
+      "type": "template",
+      "dependencies": [
+        "image",
+        "list",
+        "accordion"
+      ],
+      "files": [
+        "templates/content-page/Editorial Content Page - Page Recipe.md",
+        "templates/content-page/reference/content-page-reference.html",
+        "templates/content-page/content-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "onboarding-page",
+      "type": "template",
+      "dependencies": [
+        "stepper",
+        "form-validation"
+      ],
+      "files": [
+        "templates/onboarding-page/Onboarding Page - Page Recipe.md",
+        "templates/onboarding-page/reference/onboarding-page-reference.html",
+        "templates/onboarding-page/onboarding-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "testimonial",
+      "type": "pattern",
+      "dependencies": [
+        "card",
+        "avatar",
+        "stack"
+      ],
+      "files": [
+        "patterns/marketing/testimonial/Testimonial Section - Pattern.md",
+        "patterns/marketing/testimonial/reference/testimonial-reference.html",
+        "patterns/marketing/testimonial/reference/testimonial.css",
+        "patterns/marketing/testimonial/testimonial.pattern.json"
+      ],
+      "status": "reference"
+    }
+  ]
+}

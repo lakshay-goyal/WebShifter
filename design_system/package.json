@@ -1,0 +1,17 @@
+{
+  "name": "starter-shifter-design-system-vault",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable agency design contracts and vanilla references, readable in Obsidian",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "validate": "python3 tools/validate.py",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "test:browser": "node tools/browser-check.mjs",
+    "report": "python3 tools/report.py"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "playwright": "1.56.1"
+  }
+}

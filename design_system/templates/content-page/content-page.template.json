@@ -1,0 +1,16 @@
+{
+  "id": "content-page",
+  "title": "Editorial content page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "templates/content-page/Editorial Content Page - Page Recipe.md",
+  "html": "templates/content-page/reference/content-page-reference.html",
+  "dependencies": [
+    "image",
+    "list",
+    "accordion"
+  ],
+  "metadata": "templates/content-page/content-page.template.json"
+}

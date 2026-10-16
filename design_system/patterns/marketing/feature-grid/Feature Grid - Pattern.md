@@ -1,0 +1,42 @@
+---
+id: feature-grid
+type: pattern
+status: reference
+version: 0.1.0
+---
+# Feature grid
+
+Explain a short set of benefits without repeating bespoke card styles.
+
+[Pattern category](../Marketing%20-%20Pattern%20Library.md) · [Runnable composition](reference/feature-grid-reference.html) · [Composition CSS](reference/feature-grid.css)
+
+## Content and anatomy
+
+Section heading and 3–6 feature items with precise headings, descriptions and optional meaningful icons.
+
+## Flow and state ownership
+
+Static content; add destination links only when they lead to useful detail. Use claims that the actual product supports.
+
+The reference is an isolated composition. The platform adapter owns real URLs, data binding, persistence, authorization and server responses. Sample values are explicitly illustrative. Reuse component state contracts rather than adding conflicting copies of their behavior.
+
+## Failure and edge cases
+
+Unequal copy lengths must not clip. Missing imagery should not create empty frames. Avoid invented metrics.
+
+## Customize and adapt
+
+Select the brand, mode and density before styling. Start with semantic token overrides, then local component variables. Change composition with a named project variant when content or hierarchy changes. Preserve DOM reading order, labels, focus handling and messages. See [customization](../../../themes/Fonts%20Colors%20and%20CSS%20-%20Customization%20Cookbook.md) and [platform adapters](../../../adapters/Platform%20Adapters%20-%20Overview.md).
+
+## Acceptance
+
+Heading hierarchy and reading order remain coherent in a single-column view.
+
+Also verify 320px width, 200% text, long labels, keyboard operation, both modes and the actual platform editor/runtime. This reference does not imply a validated integration.
+
+## Dependencies
+
+- [Responsive grid](../../../layouts/grid/Responsive%20Grid%20-%20Layout.md)
+- [Card](../../../components/content/card/Card%20-%20Component.md)
+
+Load the dependency closure from [design-system.catalog.json](../../../design-system.catalog.json). Include shared styles once and initialize each interaction once after its markup exists.

@@ -1,0 +1,13 @@
+# Changelog
+
+[Governance](Design%20System%20Maintenance%20-%20Overview.md)
+
+## Unreleased — Descriptive filenames
+
+Renamed 131 Markdown notes and their reference assets to make Obsidian graph labels unambiguous. Updated links, metadata, build/export/preview/report tools, and documented the [naming conventions](File%20Naming%20-%20Vault%20Guide.md) and [path migration](migrations/Descriptive%20File%20Names%20-%20Migration.md). Component IDs remain stable.
+
+## 0.1.0 — 2026-10-16
+
+Initial reference release based on the supplied design-system conversation: token sources/build, two brands with light/dark modes, density controls, 44 components, six layouts, 13 patterns, eight page recipes, platform guides, project manifests, export tooling and local previews.
+
+This is the first central contract set. No existing client projects were migrated. See [release notes](../releases/Version%200.1.0%20-%20Release%20Notes.md) and [verification evidence](../previews/qa/Design%20System%20-%20Validation%20Report.md).

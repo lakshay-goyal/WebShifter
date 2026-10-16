@@ -1,0 +1,25 @@
+{
+  "id": "radio",
+  "title": "Radio group",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/radio/Radio Group - Component.md",
+  "html": "components/forms/radio/reference/radio-reference.html",
+  "css": "components/forms/radio/reference/radio.css",
+  "dependencies": [
+    "checkbox"
+  ],
+  "inputs": [
+    "name",
+    "value / checked",
+    "legend"
+  ],
+  "customization": [
+    "accent-color",
+    "spacing"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/radio/radio.component.json"
+}

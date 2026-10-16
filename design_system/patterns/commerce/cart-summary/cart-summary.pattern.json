@@ -1,0 +1,18 @@
+{
+  "id": "cart-summary",
+  "title": "Cart summary",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "patterns/commerce/cart-summary/Cart Summary - Pattern.md",
+  "html": "patterns/commerce/cart-summary/reference/cart-summary-reference.html",
+  "css": "patterns/commerce/cart-summary/reference/cart-summary.css",
+  "dependencies": [
+    "cart-item",
+    "price",
+    "button",
+    "stack"
+  ],
+  "metadata": "patterns/commerce/cart-summary/cart-summary.pattern.json"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "avatar",
+  "title": "Avatar",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/avatar/Avatar - Component.md",
+  "html": "components/content/avatar/reference/avatar-reference.html",
+  "css": "components/content/avatar/reference/avatar.css",
+  "dependencies": [
+    "cluster"
+  ],
+  "inputs": [
+    "image",
+    "initials",
+    "name"
+  ],
+  "customization": [
+    "--ss-avatar-size",
+    "--ss-avatar-radius"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/avatar/avatar.component.json"
+}

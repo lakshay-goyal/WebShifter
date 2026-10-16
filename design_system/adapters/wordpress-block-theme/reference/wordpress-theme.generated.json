@@ -1,0 +1,154 @@
+{
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "canvas",
+          "name": "Canvas",
+          "color": "rgb(246.0 249.0 247.0 / 1)"
+        },
+        {
+          "slug": "surface",
+          "name": "Surface",
+          "color": "rgb(255.0 255.0 255.0 / 1)"
+        },
+        {
+          "slug": "text",
+          "name": "Text",
+          "color": "rgb(21.0 43.0 37.0 / 1)"
+        },
+        {
+          "slug": "text-muted",
+          "name": "Text Muted",
+          "color": "rgb(80.0 102.0 94.0 / 1)"
+        },
+        {
+          "slug": "action",
+          "name": "Action",
+          "color": "rgb(18.0 103.0 71.0 / 1)"
+        },
+        {
+          "slug": "on-action",
+          "name": "On Action",
+          "color": "rgb(255.0 255.0 255.0 / 1)"
+        },
+        {
+          "slug": "border",
+          "name": "Border",
+          "color": "rgb(113.0 131.0 124.0 / 1)"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "body",
+          "name": "Body",
+          "fontFamily": "\"system-ui\", \"-apple-system\", \"Segoe UI\", \"sans-serif\""
+        },
+        {
+          "slug": "heading",
+          "name": "Heading",
+          "fontFamily": "\"system-ui\", \"-apple-system\", \"Segoe UI\", \"sans-serif\""
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "small",
+          "name": "Small",
+          "size": "0.875rem"
+        },
+        {
+          "slug": "body",
+          "name": "Body",
+          "size": "1rem"
+        },
+        {
+          "slug": "lead",
+          "name": "Lead",
+          "size": "1.25rem"
+        },
+        {
+          "slug": "h3",
+          "name": "H3",
+          "size": "1.5rem"
+        },
+        {
+          "slug": "h2",
+          "name": "H2",
+          "size": "2rem"
+        },
+        {
+          "slug": "h1",
+          "name": "H1",
+          "size": "3rem"
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "slug": "1",
+          "name": "Space 1",
+          "size": "0.25rem"
+        },
+        {
+          "slug": "2",
+          "name": "Space 2",
+          "size": "0.5rem"
+        },
+        {
+          "slug": "3",
+          "name": "Space 3",
+          "size": "0.75rem"
+        },
+        {
+          "slug": "4",
+          "name": "Space 4",
+          "size": "1rem"
+        },
+        {
+          "slug": "6",
+          "name": "Space 6",
+          "size": "1.5rem"
+        },
+        {
+          "slug": "8",
+          "name": "Space 8",
+          "size": "2rem"
+        },
+        {
+          "slug": "12",
+          "name": "Space 12",
+          "size": "3rem"
+        },
+        {
+          "slug": "16",
+          "name": "Space 16",
+          "size": "4rem"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "42rem",
+      "wideSize": "76rem"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|canvas",
+      "text": "var:preset|color|text"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|body"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|heading"
+        }
+      }
+    }
+  }
+}

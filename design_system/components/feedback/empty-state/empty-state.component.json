@@ -1,0 +1,25 @@
+{
+  "id": "empty-state",
+  "title": "Empty state",
+  "kind": "component",
+  "category": "feedback",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/feedback/empty-state/Empty State - Component.md",
+  "html": "components/feedback/empty-state/reference/empty-state-reference.html",
+  "css": "components/feedback/empty-state/reference/empty-state.css",
+  "dependencies": [
+    "button"
+  ],
+  "inputs": [
+    "heading",
+    "body",
+    "action"
+  ],
+  "customization": [
+    "--ss-empty-padding",
+    "heading font"
+  ],
+  "interactionSource": null,
+  "metadata": "components/feedback/empty-state/empty-state.component.json"
+}

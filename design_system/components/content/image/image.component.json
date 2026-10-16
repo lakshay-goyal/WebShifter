@@ -1,0 +1,25 @@
+{
+  "id": "image",
+  "title": "Responsive image",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/image/Responsive Image - Component.md",
+  "html": "components/content/image/reference/image-reference.html",
+  "css": "components/content/image/reference/image.css",
+  "dependencies": [],
+  "inputs": [
+    "src / alt",
+    "width / height",
+    "srcset / sizes",
+    "loading"
+  ],
+  "customization": [
+    "--ss-image-ratio",
+    "--ss-image-fit",
+    "--ss-image-radius"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/image/image.component.json"
+}

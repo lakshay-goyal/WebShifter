@@ -1,0 +1,21 @@
+{
+  "id": "stack",
+  "title": "Stack",
+  "kind": "layout",
+  "category": "layouts",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "layouts/stack/Stack - Layout.md",
+  "html": "layouts/stack/reference/stack-reference.html",
+  "css": "layouts/stack/reference/stack.css",
+  "dependencies": [],
+  "inputs": [
+    "gap",
+    "children"
+  ],
+  "customization": [
+    "--ss-stack-gap"
+  ],
+  "interactionSource": null,
+  "metadata": "layouts/stack/stack.layout.json"
+}

@@ -1,0 +1,1 @@
+.ss-toast { max-inline-size:var(--ss-toast-width,28rem); padding:var(--ss-space-4); background:var(--ss-color-surface); border:var(--ss-border-thin) solid var(--ss-color-border); border-radius:var(--ss-radius-card); box-shadow:var(--ss-shadow-raised); }

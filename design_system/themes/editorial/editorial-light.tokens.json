@@ -1,0 +1,39 @@
+{
+  "semantic": {
+    "color": {
+      "canvas": {
+        "$value": "{palette.cream}"
+      },
+      "action": {
+        "$value": "{palette.plum}"
+      },
+      "action-hover": {
+        "$value": "{palette.plum-hover}"
+      },
+      "focus": {
+        "$value": "{palette.plum}"
+      },
+      "accent-subtle": {
+        "$value": "{palette.plum-light}"
+      }
+    },
+    "font": {
+      "heading": {
+        "$value": "{family.editorial}"
+      }
+    },
+    "radius": {
+      "control": {
+        "$value": "{radius.none}"
+      },
+      "card": {
+        "$value": "{radius.small}"
+      }
+    },
+    "card": {
+      "padding": {
+        "$value": "{space.8}"
+      }
+    }
+  }
+}

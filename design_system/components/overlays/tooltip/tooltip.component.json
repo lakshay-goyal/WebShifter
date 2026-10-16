@@ -1,0 +1,25 @@
+{
+  "id": "tooltip",
+  "title": "Tooltip",
+  "kind": "component",
+  "category": "overlays",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/overlays/tooltip/Tooltip - Component.md",
+  "html": "components/overlays/tooltip/reference/tooltip-reference.html",
+  "css": "components/overlays/tooltip/reference/tooltip.css",
+  "dependencies": [
+    "button"
+  ],
+  "js": "components/overlays/tooltip/reference/tooltip.js",
+  "inputs": [
+    "trigger",
+    "description"
+  ],
+  "customization": [
+    "--ss-tooltip-width",
+    "background / border"
+  ],
+  "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
+  "metadata": "components/overlays/tooltip/tooltip.component.json"
+}

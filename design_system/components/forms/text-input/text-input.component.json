@@ -1,0 +1,25 @@
+{
+  "id": "text-input",
+  "title": "Text input",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/text-input/Text Input - Component.md",
+  "html": "components/forms/text-input/reference/text-input-reference.html",
+  "css": "components/forms/text-input/reference/text-input.css",
+  "dependencies": [],
+  "inputs": [
+    "name / value",
+    "type",
+    "autocomplete",
+    "disabled / readonly"
+  ],
+  "customization": [
+    "--ss-input-radius",
+    "--ss-input-background",
+    "border / padding"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/text-input/text-input.component.json"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "media-gallery",
+  "title": "Product media gallery",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "patterns/commerce/media-gallery/Product Media Gallery - Pattern.md",
+  "html": "patterns/commerce/media-gallery/reference/media-gallery-reference.html",
+  "css": "patterns/commerce/media-gallery/reference/media-gallery.css",
+  "dependencies": [
+    "image",
+    "button",
+    "cluster"
+  ],
+  "js": "patterns/commerce/media-gallery/reference/media-gallery.js",
+  "metadata": "patterns/commerce/media-gallery/media-gallery.pattern.json"
+}

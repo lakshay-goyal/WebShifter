@@ -1,0 +1,25 @@
+{
+  "id": "checkbox",
+  "title": "Checkbox",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/checkbox/Checkbox - Component.md",
+  "html": "components/forms/checkbox/reference/checkbox-reference.html",
+  "css": "components/forms/checkbox/reference/checkbox.css",
+  "dependencies": [
+    "field"
+  ],
+  "inputs": [
+    "name / value",
+    "checked",
+    "indeterminate"
+  ],
+  "customization": [
+    "accent-color",
+    "--ss-choice-size"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/checkbox/checkbox.component.json"
+}

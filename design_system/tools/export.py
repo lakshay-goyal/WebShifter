@@ -1,0 +1,64 @@
+"""Export selected reference anatomy and its dependency closure; never install/deploy."""
+from pathlib import Path
+import argparse, hashlib, json, re, shutil, sys
+ROOT=Path(__file__).resolve().parents[1]
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest',required=True,type=Path);parser.add_argument('--out',required=True,type=Path)
+    args=parser.parse_args();manifest=json.loads(args.manifest.read_text());catalog=json.loads((ROOT/'design-system.catalog.json').read_text())
+    if manifest.get('designSystem')!=catalog['id']:raise ValueError('Design system ID does not match')
+    if manifest.get('designSystemVersion')!=catalog['version']:raise ValueError('Pinned version does not match this source checkout')
+    out=args.out.resolve()
+    if out==ROOT or ROOT in out.parents:raise ValueError('Export outside the central vault to avoid accidental source edits')
+    if out.exists() and any(out.iterdir()):raise ValueError('Output must be new or empty; preserve local customizations')
+    byid={e['id']:e for e in catalog['entries']};selected=[];visiting=set()
+    def visit(id):
+        if id in selected:return
+        if id not in byid:raise ValueError('Unknown ID: '+id)
+        if id in visiting:raise ValueError('Dependency cycle at '+id)
+        visiting.add(id)
+        for dep in byid[id]['dependencies']:visit(dep)
+        visiting.remove(id);selected.append(id)
+    requested=[]
+    for key in ('layouts','components','patterns'):
+        ids=manifest.get(key,[])
+        if not isinstance(ids,list) or not all(isinstance(x,str) for x in ids):raise ValueError('Expected ID array: '+key)
+        requested.extend(ids)
+    if not requested:raise ValueError('Select at least one reference')
+    for id in requested:visit(id)
+    # Validate every input before writing the export.
+    fragments={};sources={};styles=[];scripts={}
+    for id in selected:
+        e=byid[id];text=(ROOT/e['html']).read_text()
+        match=re.search(r'data-reference>\s*(.*?)\s*</section><p class="ss-demo-note">',text,re.S)
+        if not match:raise ValueError('Missing export boundary: '+id)
+        fragments[id]=re.sub(r'(?:\.\./)+assets/product-placeholder\.svg','../assets/product-placeholder.svg',match[1])
+        if e.get('css'):styles.append(e['css'])
+        if e.get('js'):scripts[id]=e['js']
+        for key in ('doc','html','css','js','metadata'):
+            if e.get(key):sources[e[key]]=sha(ROOT/e[key])
+    css_sources=['assets/design-tokens.generated.css','assets/foundation-styles.css',*styles]
+    for p in css_sources:sources[p]=sha(ROOT/p)
+    for path in ['tokens/design-tokens.build.json','tokens/primitive-design.tokens.json','tokens/semantic-design.tokens.json','tokens/resolved-design-tokens.generated.json',*['themes/'+str(p.relative_to(ROOT/'themes')) for p in (ROOT/'themes').rglob('*.tokens.json')]]:sources[path]=sha(ROOT/path)
+    out.mkdir(parents=True,exist_ok=True)
+    for folder in ('css','html','js','assets'): (out/folder).mkdir()
+    (out/'css/system.css').write_text('/* Reference export '+catalog['version']+'; selected dependency closure. */\n'+'\n'.join((ROOT/p).read_text() for p in css_sources))
+    for id,text in fragments.items():(out/'html'/f'{id}.html').write_text(text+'\n')
+    for id,path in scripts.items():shutil.copyfile(ROOT/path,out/'js'/f'{id}.js')
+    shutil.copyfile(ROOT/'assets/product-placeholder.svg',out/'assets/product-placeholder.svg')
+    shutil.copyfile(ROOT/'tokens/resolved-design-tokens.generated.json',out/'tokens.snapshot.json')
+    adoption={'schemaVersion':1,'system':catalog['id'],'version':catalog['version'],'requested':requested,'resolved':selected,'theme':manifest.get('theme',{}),'sourceHashes':sources,'sourceLocations':{id:{k:byid[id][k] for k in ('doc','html','css','js') if byid[id].get(k)} for id in selected},'localCustomizations':manifest.get('localCustomizations',[]),'note':'Reference export; platform acceptance required. Do not overwrite local source during upgrades.'}
+    (out/'adoption-manifest.json').write_text(json.dumps(adoption,indent=2)+'\n')
+    (out/'README.md').write_text('''# Selected reference export
+
+Load css/system.css once, then translate html fragments into reusable platform-native units. Select the theme on the document root using data-brand, data-mode and data-density. Sample HTML includes illustrative data, IDs, URLs and local sample imagery: replace them before production.
+
+The fragments are separate references, not one page. Combining them requires unique IDs and coordinated behavior. JavaScript assumes markup exists and demonstrates one instance: adapt lifecycle, initialize once and dispose listeners in your runtime. Dialog and drawer share an initializer: do not run both against the same triggers. Pattern fragments include child markup, so use child fragments as component source rather than rendering duplicates.
+
+Source hashes in adoption-manifest.json identify the central baseline for upgrade review. The token snapshot is a resolved reference, not a source to hand-edit. This export does not install a theme, implement authentication, submit a real form or mutate a real cart. Verify complete platform flows before use.
+''')
+    print(f'Exported {len(selected)} references to {out}')
+if __name__=='__main__':
+    try:main()
+    except (ValueError,KeyError,OSError,TypeError) as error:sys.exit(str(error))

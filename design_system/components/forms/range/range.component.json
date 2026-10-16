@@ -1,0 +1,24 @@
+{
+  "id": "range",
+  "title": "Range slider",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/range/Range Slider - Component.md",
+  "html": "components/forms/range/reference/range-reference.html",
+  "css": "components/forms/range/reference/range.css",
+  "dependencies": [],
+  "js": "components/forms/range/reference/range.js",
+  "inputs": [
+    "min / max / step",
+    "value",
+    "output"
+  ],
+  "customization": [
+    "accent-color",
+    "width"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/range/range.component.json"
+}

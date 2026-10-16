@@ -1,0 +1,24 @@
+{
+  "id": "icon-button",
+  "title": "Icon button",
+  "kind": "component",
+  "category": "actions",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/actions/icon-button/Icon Button - Component.md",
+  "html": "components/actions/icon-button/reference/icon-button-reference.html",
+  "css": "components/actions/icon-button/reference/icon-button.css",
+  "dependencies": [
+    "button"
+  ],
+  "inputs": [
+    "label",
+    "icon"
+  ],
+  "customization": [
+    "--ss-icon-button-size",
+    "radius"
+  ],
+  "interactionSource": null,
+  "metadata": "components/actions/icon-button/icon-button.component.json"
+}

@@ -1,0 +1,1 @@
+.ss-price { font-size:var(--ss-price-size,var(--ss-type-lead)); font-variant-numeric:tabular-nums; }.ss-price s { font-size:var(--ss-type-body); }.ss-price-note { display:block; font-size:var(--ss-type-small); color:var(--ss-color-text-muted); }

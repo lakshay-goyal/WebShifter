@@ -1,0 +1,25 @@
+{
+  "id": "toast",
+  "title": "Toast",
+  "kind": "component",
+  "category": "feedback",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/feedback/toast/Toast - Component.md",
+  "html": "components/feedback/toast/reference/toast-reference.html",
+  "css": "components/feedback/toast/reference/toast.css",
+  "dependencies": [
+    "button"
+  ],
+  "js": "components/feedback/toast/reference/toast.js",
+  "inputs": [
+    "message",
+    "dismiss"
+  ],
+  "customization": [
+    "--ss-toast-width",
+    "background / border"
+  ],
+  "interactionSource": null,
+  "metadata": "components/feedback/toast/toast.component.json"
+}

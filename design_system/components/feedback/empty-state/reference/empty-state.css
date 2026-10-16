@@ -1,0 +1,1 @@
+.ss-empty { padding:var(--ss-empty-padding,var(--ss-space-12)) var(--ss-space-4); text-align:center; border:var(--ss-border-thin) dashed var(--ss-color-border); border-radius:var(--ss-radius-card); }

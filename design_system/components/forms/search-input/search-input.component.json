@@ -1,0 +1,27 @@
+{
+  "id": "search-input",
+  "title": "Search input",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/search-input/Search Input - Component.md",
+  "html": "components/forms/search-input/reference/search-input-reference.html",
+  "css": "components/forms/search-input/reference/search-input.css",
+  "dependencies": [
+    "field",
+    "button"
+  ],
+  "js": "components/forms/search-input/reference/search-input.js",
+  "inputs": [
+    "query",
+    "label",
+    "action"
+  ],
+  "customization": [
+    "gap",
+    "input / action"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/search-input/search-input.component.json"
+}

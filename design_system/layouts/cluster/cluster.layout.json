@@ -1,0 +1,23 @@
+{
+  "id": "cluster",
+  "title": "Cluster",
+  "kind": "layout",
+  "category": "layouts",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "layouts/cluster/Cluster - Layout.md",
+  "html": "layouts/cluster/reference/cluster-reference.html",
+  "css": "layouts/cluster/reference/cluster.css",
+  "dependencies": [
+    "badge"
+  ],
+  "inputs": [
+    "gap",
+    "alignment"
+  ],
+  "customization": [
+    "--ss-cluster-gap"
+  ],
+  "interactionSource": null,
+  "metadata": "layouts/cluster/cluster.layout.json"
+}

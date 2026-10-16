@@ -1,0 +1,21 @@
+{
+  "id": "divider",
+  "title": "Divider",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/divider/Divider - Component.md",
+  "html": "components/content/divider/reference/divider-reference.html",
+  "css": "components/content/divider/reference/divider.css",
+  "dependencies": [],
+  "inputs": [
+    "meaning"
+  ],
+  "customization": [
+    "--ss-divider-color",
+    "--ss-divider-space"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/divider/divider.component.json"
+}

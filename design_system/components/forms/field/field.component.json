@@ -1,0 +1,26 @@
+{
+  "id": "field",
+  "title": "Field wrapper",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/field/Field Wrapper - Component.md",
+  "html": "components/forms/field/reference/field-reference.html",
+  "css": "components/forms/field/reference/field.css",
+  "dependencies": [
+    "text-input"
+  ],
+  "inputs": [
+    "label / for",
+    "description",
+    "error",
+    "required"
+  ],
+  "customization": [
+    "--ss-field-gap",
+    "error color"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/field/field.component.json"
+}

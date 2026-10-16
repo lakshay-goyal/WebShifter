@@ -1,0 +1,16 @@
+{
+  "id": "feature-grid",
+  "title": "Feature grid",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "patterns/marketing/feature-grid/Feature Grid - Pattern.md",
+  "html": "patterns/marketing/feature-grid/reference/feature-grid-reference.html",
+  "css": "patterns/marketing/feature-grid/reference/feature-grid.css",
+  "dependencies": [
+    "grid",
+    "card"
+  ],
+  "metadata": "patterns/marketing/feature-grid/feature-grid.pattern.json"
+}

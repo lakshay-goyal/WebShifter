@@ -1,0 +1,22 @@
+{
+  "id": "alert",
+  "title": "Alert",
+  "kind": "component",
+  "category": "feedback",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/feedback/alert/Alert - Component.md",
+  "html": "components/feedback/alert/reference/alert-reference.html",
+  "css": "components/feedback/alert/reference/alert.css",
+  "dependencies": [],
+  "inputs": [
+    "tone",
+    "title / body"
+  ],
+  "customization": [
+    "--ss-alert-radius",
+    "tone background / text"
+  ],
+  "interactionSource": null,
+  "metadata": "components/feedback/alert/alert.component.json"
+}

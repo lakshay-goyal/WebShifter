@@ -1,0 +1,23 @@
+{
+  "id": "disclosure-nav",
+  "title": "Disclosure navigation",
+  "kind": "component",
+  "category": "navigation",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/navigation/disclosure-nav/Disclosure Navigation - Component.md",
+  "html": "components/navigation/disclosure-nav/reference/disclosure-nav-reference.html",
+  "css": "components/navigation/disclosure-nav/reference/disclosure-nav.css",
+  "dependencies": [],
+  "js": "components/navigation/disclosure-nav/reference/disclosure-nav.js",
+  "inputs": [
+    "summary",
+    "links"
+  ],
+  "customization": [
+    "--ss-disclosure-padding",
+    "panel background"
+  ],
+  "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+  "metadata": "components/navigation/disclosure-nav/disclosure-nav.component.json"
+}

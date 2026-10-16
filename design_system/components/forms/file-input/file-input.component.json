@@ -1,0 +1,25 @@
+{
+  "id": "file-input",
+  "title": "File input",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/file-input/File Input - Component.md",
+  "html": "components/forms/file-input/reference/file-input-reference.html",
+  "css": "components/forms/file-input/reference/file-input.css",
+  "dependencies": [
+    "text-input"
+  ],
+  "inputs": [
+    "accept",
+    "multiple",
+    "name"
+  ],
+  "customization": [
+    "picker button radius",
+    "control border"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/file-input/file-input.component.json"
+}

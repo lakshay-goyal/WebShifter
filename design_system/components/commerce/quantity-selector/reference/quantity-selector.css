@@ -1,0 +1,1 @@
+.ss-quantity { display:flex; gap:var(--ss-space-2); align-items:center; flex-wrap:wrap; }.ss-quantity input { inline-size:var(--ss-quantity-width,5rem); text-align:center; }

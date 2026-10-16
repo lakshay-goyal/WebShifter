@@ -1,0 +1,22 @@
+{
+  "id": "container",
+  "title": "Container",
+  "kind": "layout",
+  "category": "layouts",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "layouts/container/Container - Layout.md",
+  "html": "layouts/container/reference/container-reference.html",
+  "css": "layouts/container/reference/container.css",
+  "dependencies": [],
+  "inputs": [
+    "max",
+    "gutter"
+  ],
+  "customization": [
+    "--ss-container-max",
+    "gutter"
+  ],
+  "interactionSource": null,
+  "metadata": "layouts/container/container.layout.json"
+}

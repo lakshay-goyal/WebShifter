@@ -1,0 +1,1 @@
+document.querySelector('[data-auth-demo]').addEventListener('submit',e=>{e.preventDefault();e.currentTarget.querySelector('[data-auth-status]').textContent='Layout preview only. No credentials were sent or authenticated.';e.currentTarget.querySelector('[name=password]').value='';});

@@ -1,0 +1,23 @@
+{
+  "id": "accordion",
+  "title": "Accordion",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/accordion/Accordion - Component.md",
+  "html": "components/content/accordion/reference/accordion-reference.html",
+  "css": "components/content/accordion/reference/accordion.css",
+  "dependencies": [],
+  "inputs": [
+    "items",
+    "open",
+    "multiple"
+  ],
+  "customization": [
+    "--ss-accordion-padding",
+    "border / radius"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/accordion/accordion.component.json"
+}

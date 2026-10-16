@@ -1,0 +1,17 @@
+{
+  "id": "dashboard-toolbar",
+  "title": "Dashboard toolbar",
+  "kind": "pattern",
+  "category": "dashboards",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "patterns/dashboards/dashboard-toolbar/Dashboard Toolbar - Pattern.md",
+  "html": "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar-reference.html",
+  "css": "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar.css",
+  "dependencies": [
+    "search-input",
+    "table",
+    "cluster"
+  ],
+  "metadata": "patterns/dashboards/dashboard-toolbar/dashboard-toolbar.pattern.json"
+}

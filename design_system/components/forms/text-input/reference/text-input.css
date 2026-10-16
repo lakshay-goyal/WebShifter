@@ -1,0 +1,5 @@
+.ss-input { inline-size:100%; min-inline-size:0; min-block-size:var(--ss-control-height); padding:var(--ss-control-padding-y) var(--ss-control-padding-x); border:var(--ss-border-thin) solid var(--ss-color-border); border-radius:var(--ss-input-radius,var(--ss-radius-control)); background:var(--ss-input-background,var(--ss-color-surface)); color:var(--ss-color-text); line-height:var(--ss-leading-control); }
+.ss-input::placeholder { color:var(--ss-color-text-muted); opacity:1; }
+.ss-input[aria-invalid="true"] { border-color:var(--ss-color-danger); border-width:var(--ss-border-strong); }
+.ss-input:disabled { background:var(--ss-color-surface-subtle); opacity:.7; }
+.ss-input[readonly] { background:var(--ss-color-surface-subtle); }

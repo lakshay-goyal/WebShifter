@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('[data-choice-status]').textContent='Preview preference: '+button.dataset.choice+'. Nothing was stored.';}));

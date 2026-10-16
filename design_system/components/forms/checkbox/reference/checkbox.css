@@ -1,0 +1,1 @@
+.ss-choice { display:flex; align-items:flex-start; gap:var(--ss-space-3); padding-block:var(--ss-space-2); cursor:pointer; }.ss-choice input { inline-size:var(--ss-choice-size,1.25rem); block-size:var(--ss-choice-size,1.25rem); margin-block-start:.2em; accent-color:var(--ss-color-action); flex:none; }

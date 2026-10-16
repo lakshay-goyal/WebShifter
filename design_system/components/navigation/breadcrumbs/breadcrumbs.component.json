@@ -1,0 +1,22 @@
+{
+  "id": "breadcrumbs",
+  "title": "Breadcrumbs",
+  "kind": "component",
+  "category": "navigation",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/navigation/breadcrumbs/Breadcrumbs - Component.md",
+  "html": "components/navigation/breadcrumbs/reference/breadcrumbs-reference.html",
+  "css": "components/navigation/breadcrumbs/reference/breadcrumbs.css",
+  "dependencies": [],
+  "inputs": [
+    "items",
+    "current"
+  ],
+  "customization": [
+    "gap",
+    "font size"
+  ],
+  "interactionSource": null,
+  "metadata": "components/navigation/breadcrumbs/breadcrumbs.component.json"
+}

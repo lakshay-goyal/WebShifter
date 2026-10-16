@@ -1,0 +1,26 @@
+{
+  "id": "dialog",
+  "title": "Modal dialog",
+  "kind": "component",
+  "category": "overlays",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/overlays/dialog/Modal Dialog - Component.md",
+  "html": "components/overlays/dialog/reference/dialog-reference.html",
+  "css": "components/overlays/dialog/reference/dialog.css",
+  "dependencies": [
+    "button"
+  ],
+  "js": "components/overlays/dialog/reference/dialog.js",
+  "inputs": [
+    "title",
+    "trigger",
+    "close"
+  ],
+  "customization": [
+    "--ss-dialog-width",
+    "radius / elevation"
+  ],
+  "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+  "metadata": "components/overlays/dialog/dialog.component.json"
+}

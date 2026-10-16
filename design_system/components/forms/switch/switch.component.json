@@ -1,0 +1,25 @@
+{
+  "id": "switch",
+  "title": "Switch",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/switch/Switch - Component.md",
+  "html": "components/forms/switch/reference/switch-reference.html",
+  "css": "components/forms/switch/reference/switch.css",
+  "dependencies": [
+    "checkbox"
+  ],
+  "inputs": [
+    "label",
+    "checked",
+    "disabled"
+  ],
+  "customization": [
+    "accent-color",
+    "label spacing"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/switch/switch.component.json"
+}

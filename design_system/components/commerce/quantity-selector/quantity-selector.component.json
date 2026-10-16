@@ -1,0 +1,27 @@
+{
+  "id": "quantity-selector",
+  "title": "Quantity selector",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/commerce/quantity-selector/Quantity Selector - Component.md",
+  "html": "components/commerce/quantity-selector/reference/quantity-selector-reference.html",
+  "css": "components/commerce/quantity-selector/reference/quantity-selector.css",
+  "dependencies": [
+    "field",
+    "button"
+  ],
+  "js": "components/commerce/quantity-selector/reference/quantity-selector.js",
+  "inputs": [
+    "min / max / step",
+    "value",
+    "name"
+  ],
+  "customization": [
+    "--ss-quantity-width",
+    "gap"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/quantity-selector/quantity-selector.component.json"
+}

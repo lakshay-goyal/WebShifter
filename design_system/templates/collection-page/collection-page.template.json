@@ -1,0 +1,15 @@
+{
+  "id": "collection-page",
+  "title": "Collection page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "templates/collection-page/Collection Page - Page Recipe.md",
+  "html": "templates/collection-page/reference/collection-page-reference.html",
+  "dependencies": [
+    "collection-filters",
+    "pagination"
+  ],
+  "metadata": "templates/collection-page/collection-page.template.json"
+}

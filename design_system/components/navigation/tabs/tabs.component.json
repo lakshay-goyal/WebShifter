@@ -1,0 +1,24 @@
+{
+  "id": "tabs",
+  "title": "Tabs",
+  "kind": "component",
+  "category": "navigation",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/navigation/tabs/Tabs - Component.md",
+  "html": "components/navigation/tabs/reference/tabs-reference.html",
+  "css": "components/navigation/tabs/reference/tabs.css",
+  "dependencies": [],
+  "js": "components/navigation/tabs/reference/tabs.js",
+  "inputs": [
+    "tabs / panels",
+    "selected",
+    "orientation"
+  ],
+  "customization": [
+    "--ss-tab-radius",
+    "selected background"
+  ],
+  "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+  "metadata": "components/navigation/tabs/tabs.component.json"
+}

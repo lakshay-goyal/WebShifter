@@ -1,0 +1,18 @@
+{
+  "id": "consent-banner",
+  "title": "Preference banner",
+  "kind": "pattern",
+  "category": "trust",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "patterns/trust/consent-banner/Preference Banner - Pattern.md",
+  "html": "patterns/trust/consent-banner/reference/consent-banner-reference.html",
+  "css": "patterns/trust/consent-banner/reference/consent-banner.css",
+  "dependencies": [
+    "alert",
+    "button",
+    "cluster"
+  ],
+  "js": "patterns/trust/consent-banner/reference/consent-banner.js",
+  "metadata": "patterns/trust/consent-banner/consent-banner.pattern.json"
+}

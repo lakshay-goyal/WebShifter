@@ -1,0 +1,23 @@
+{
+  "id": "stepper",
+  "title": "Step indicator",
+  "kind": "component",
+  "category": "navigation",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/navigation/stepper/Step Indicator - Component.md",
+  "html": "components/navigation/stepper/reference/stepper-reference.html",
+  "css": "components/navigation/stepper/reference/stepper.css",
+  "dependencies": [],
+  "inputs": [
+    "steps",
+    "current",
+    "completed"
+  ],
+  "customization": [
+    "gap",
+    "current emphasis"
+  ],
+  "interactionSource": null,
+  "metadata": "components/navigation/stepper/stepper.component.json"
+}

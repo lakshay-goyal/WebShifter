@@ -1,0 +1,15 @@
+{
+  "id": "dashboard-page",
+  "title": "Dashboard page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "templates/dashboard-page/Dashboard Page - Page Recipe.md",
+  "html": "templates/dashboard-page/reference/dashboard-page-reference.html",
+  "dependencies": [
+    "stat",
+    "dashboard-toolbar"
+  ],
+  "metadata": "templates/dashboard-page/dashboard-page.template.json"
+}

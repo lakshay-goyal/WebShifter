@@ -1,0 +1,25 @@
+{
+  "id": "select",
+  "title": "Select",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/select/Select - Component.md",
+  "html": "components/forms/select/reference/select-reference.html",
+  "css": "components/forms/select/reference/select.css",
+  "dependencies": [
+    "text-input"
+  ],
+  "inputs": [
+    "options",
+    "placeholder",
+    "required"
+  ],
+  "customization": [
+    "radius / color",
+    "--ss-select-padding-end"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/select/select.component.json"
+}

@@ -1,0 +1,1 @@
+document.querySelector('[data-purchase-demo]').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.currentTarget);e.currentTarget.querySelector('[data-purchase-status]').textContent='Preview only: '+data.get('quantity')+' × '+data.get('size')+' tote. Connect the platform cart API before production.';});

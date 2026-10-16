@@ -1,0 +1,400 @@
+{
+  "result": "PASS",
+  "date": "2026-10-16T18:03:34.248154+00:00",
+  "checks": {
+    "unique_graph_labels": 135,
+    "local_links": 1148,
+    "markdown_notes": 135,
+    "html_references": 72,
+    "base_tokens": 118,
+    "color_pairs": 64,
+    "catalog_entries": 71
+  },
+  "contrast": [
+    {
+      "theme": "agency-default-light",
+      "pair": "text/canvas",
+      "ratio": 14.11,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "text/surface",
+      "ratio": 14.96,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "text/surface-subtle",
+      "ratio": 13.42,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "text-muted/canvas",
+      "ratio": 5.82,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "text-muted/surface",
+      "ratio": 6.17,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "text-muted/surface-subtle",
+      "ratio": 5.54,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "on-action/action",
+      "ratio": 6.87,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "on-action/action-hover",
+      "ratio": 9.47,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "action/surface",
+      "ratio": 6.87,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "border/surface",
+      "ratio": 4.01,
+      "target": 3
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "focus/surface",
+      "ratio": 6.87,
+      "target": 3
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "focus/canvas",
+      "ratio": 6.48,
+      "target": 3
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "info/info-subtle",
+      "ratio": 6.92,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "danger/danger-subtle",
+      "ratio": 5.93,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "success/success-subtle",
+      "ratio": 5.78,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "warning/warning-subtle",
+      "ratio": 6.9,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "text/canvas",
+      "ratio": 15.9,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "text/surface",
+      "ratio": 13.29,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "text/surface-subtle",
+      "ratio": 10.88,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "text-muted/canvas",
+      "ratio": 9.67,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "text-muted/surface",
+      "ratio": 8.09,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "text-muted/surface-subtle",
+      "ratio": 6.62,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "on-action/action",
+      "ratio": 11.16,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "on-action/action-hover",
+      "ratio": 13.44,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "action/surface",
+      "ratio": 9.33,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "border/surface",
+      "ratio": 4.86,
+      "target": 3
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "focus/surface",
+      "ratio": 9.33,
+      "target": 3
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "focus/canvas",
+      "ratio": 11.16,
+      "target": 3
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "info/info-subtle",
+      "ratio": 7.91,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "danger/danger-subtle",
+      "ratio": 8.07,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "success/success-subtle",
+      "ratio": 7.78,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "warning/warning-subtle",
+      "ratio": 9.13,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "text/canvas",
+      "ratio": 14.01,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "text/surface",
+      "ratio": 14.96,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "text/surface-subtle",
+      "ratio": 13.42,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "text-muted/canvas",
+      "ratio": 5.78,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "text-muted/surface",
+      "ratio": 6.17,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "text-muted/surface-subtle",
+      "ratio": 5.54,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "on-action/action",
+      "ratio": 8.61,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "on-action/action-hover",
+      "ratio": 11.83,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "action/surface",
+      "ratio": 8.61,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "border/surface",
+      "ratio": 4.01,
+      "target": 3
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "focus/surface",
+      "ratio": 8.61,
+      "target": 3
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "focus/canvas",
+      "ratio": 8.07,
+      "target": 3
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "info/info-subtle",
+      "ratio": 6.92,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "danger/danger-subtle",
+      "ratio": 5.93,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "success/success-subtle",
+      "ratio": 5.78,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "warning/warning-subtle",
+      "ratio": 6.9,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "text/canvas",
+      "ratio": 14.65,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "text/surface",
+      "ratio": 12.54,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "text/surface-subtle",
+      "ratio": 10.59,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "text-muted/canvas",
+      "ratio": 8.79,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "text-muted/surface",
+      "ratio": 7.52,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "text-muted/surface-subtle",
+      "ratio": 6.35,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "on-action/action",
+      "ratio": 9.89,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "on-action/action-hover",
+      "ratio": 12.18,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "action/surface",
+      "ratio": 8.47,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "border/surface",
+      "ratio": 4.88,
+      "target": 3
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "focus/surface",
+      "ratio": 8.47,
+      "target": 3
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "focus/canvas",
+      "ratio": 9.89,
+      "target": 3
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "info/info-subtle",
+      "ratio": 7.91,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "danger/danger-subtle",
+      "ratio": 8.07,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "success/success-subtle",
+      "ratio": 7.78,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "warning/warning-subtle",
+      "ratio": 9.13,
+      "target": 4.5
+    }
+  ],
+  "errors": []
+}

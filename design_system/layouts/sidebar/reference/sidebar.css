@@ -1,0 +1,1 @@
+.ss-sidebar { display:flex; flex-wrap:wrap; gap:var(--ss-layout-gap); align-items:flex-start; }.ss-sidebar > :first-child { flex:1 1 var(--ss-layout-sidebar); min-inline-size:0; }.ss-sidebar > :last-child { flex:999 1 60%; min-inline-size:min(100%,20rem); }

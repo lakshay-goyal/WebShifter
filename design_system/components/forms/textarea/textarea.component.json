@@ -1,0 +1,24 @@
+{
+  "id": "textarea",
+  "title": "Textarea",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/textarea/Textarea - Component.md",
+  "html": "components/forms/textarea/reference/textarea-reference.html",
+  "css": "components/forms/textarea/reference/textarea.css",
+  "dependencies": [
+    "text-input"
+  ],
+  "inputs": [
+    "rows",
+    "name / maxlength"
+  ],
+  "customization": [
+    "--ss-textarea-min-height",
+    "font / border"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/textarea/textarea.component.json"
+}

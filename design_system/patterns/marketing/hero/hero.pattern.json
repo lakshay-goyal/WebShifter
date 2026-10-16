@@ -1,0 +1,18 @@
+{
+  "id": "hero",
+  "title": "Hero section",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "patterns/marketing/hero/Hero Section - Pattern.md",
+  "html": "patterns/marketing/hero/reference/hero-reference.html",
+  "css": "patterns/marketing/hero/reference/hero.css",
+  "dependencies": [
+    "grid",
+    "stack",
+    "button",
+    "image"
+  ],
+  "metadata": "patterns/marketing/hero/hero.pattern.json"
+}

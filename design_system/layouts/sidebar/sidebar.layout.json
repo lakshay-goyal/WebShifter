@@ -1,0 +1,24 @@
+{
+  "id": "sidebar",
+  "title": "Sidebar layout",
+  "kind": "layout",
+  "category": "layouts",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "layouts/sidebar/Sidebar Layout - Layout.md",
+  "html": "layouts/sidebar/reference/sidebar-reference.html",
+  "css": "layouts/sidebar/reference/sidebar.css",
+  "dependencies": [
+    "card"
+  ],
+  "inputs": [
+    "sidebar basis",
+    "primary"
+  ],
+  "customization": [
+    "sidebar width",
+    "gap"
+  ],
+  "interactionSource": null,
+  "metadata": "layouts/sidebar/sidebar.layout.json"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "button",
+  "title": "Button",
+  "kind": "component",
+  "category": "actions",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/actions/button/Button - Component.md",
+  "html": "components/actions/button/reference/button-reference.html",
+  "css": "components/actions/button/reference/button.css",
+  "dependencies": [],
+  "inputs": [
+    "label",
+    "type",
+    "variant / size",
+    "disabled / busy"
+  ],
+  "customization": [
+    "--ss-button-radius",
+    "--ss-button-background",
+    "--ss-button-padding-x",
+    "font / height"
+  ],
+  "interactionSource": null,
+  "metadata": "components/actions/button/button.component.json"
+}

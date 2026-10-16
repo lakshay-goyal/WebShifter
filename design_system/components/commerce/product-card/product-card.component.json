@@ -1,0 +1,28 @@
+{
+  "id": "product-card",
+  "title": "Product card",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/commerce/product-card/Product Card - Component.md",
+  "html": "components/commerce/product-card/reference/product-card-reference.html",
+  "css": "components/commerce/product-card/reference/product-card.css",
+  "dependencies": [
+    "card",
+    "price",
+    "badge"
+  ],
+  "inputs": [
+    "title / URL",
+    "media",
+    "price / availability",
+    "badge"
+  ],
+  "customization": [
+    "--ss-product-image-ratio",
+    "padding / radius"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/product-card/product-card.component.json"
+}

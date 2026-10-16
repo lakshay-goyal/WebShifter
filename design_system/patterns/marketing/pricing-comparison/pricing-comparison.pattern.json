@@ -1,0 +1,18 @@
+{
+  "id": "pricing-comparison",
+  "title": "Pricing comparison",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "patterns/marketing/pricing-comparison/Pricing Comparison - Pattern.md",
+  "html": "patterns/marketing/pricing-comparison/reference/pricing-comparison-reference.html",
+  "css": "patterns/marketing/pricing-comparison/reference/pricing-comparison.css",
+  "dependencies": [
+    "grid",
+    "card",
+    "price",
+    "button"
+  ],
+  "metadata": "patterns/marketing/pricing-comparison/pricing-comparison.pattern.json"
+}

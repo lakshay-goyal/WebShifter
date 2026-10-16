@@ -1,0 +1,1 @@
+.ss-card { padding:var(--ss-card-padding); border:var(--ss-border-thin) solid var(--ss-color-border); border-radius:var(--ss-card-radius,var(--ss-radius-card)); background:var(--ss-color-surface); color:var(--ss-color-text); box-shadow:var(--ss-card-shadow,none); min-inline-size:0; overflow-wrap:anywhere; }.ss-card > :last-child { margin-block-end:0; }

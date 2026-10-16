@@ -1,0 +1,22 @@
+{
+  "id": "skeleton",
+  "title": "Skeleton",
+  "kind": "component",
+  "category": "feedback",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/feedback/skeleton/Skeleton - Component.md",
+  "html": "components/feedback/skeleton/reference/skeleton-reference.html",
+  "css": "components/feedback/skeleton/reference/skeleton.css",
+  "dependencies": [],
+  "inputs": [
+    "shape",
+    "busy"
+  ],
+  "customization": [
+    "--ss-skeleton-radius",
+    "fill"
+  ],
+  "interactionSource": null,
+  "metadata": "components/feedback/skeleton/skeleton.component.json"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "grid",
+  "title": "Responsive grid",
+  "kind": "layout",
+  "category": "layouts",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "layouts/grid/Responsive Grid - Layout.md",
+  "html": "layouts/grid/reference/grid-reference.html",
+  "css": "layouts/grid/reference/grid.css",
+  "dependencies": [
+    "card"
+  ],
+  "inputs": [
+    "minimum column",
+    "gap"
+  ],
+  "customization": [
+    "--ss-grid-min",
+    "--ss-grid-gap"
+  ],
+  "interactionSource": null,
+  "metadata": "layouts/grid/grid.layout.json"
+}

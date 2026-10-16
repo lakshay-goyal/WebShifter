@@ -1,0 +1,15 @@
+{
+  "id": "cart-page",
+  "title": "Cart page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "templates/cart-page/Cart Page - Page Recipe.md",
+  "html": "templates/cart-page/reference/cart-page-reference.html",
+  "dependencies": [
+    "cart-summary",
+    "empty-state"
+  ],
+  "metadata": "templates/cart-page/cart-page.template.json"
+}

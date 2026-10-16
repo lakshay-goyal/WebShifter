@@ -1,0 +1,1 @@
+document.querySelector('[data-demo-search]').addEventListener('submit',event=>{event.preventDefault();const q=new FormData(event.currentTarget).get('q').trim();event.currentTarget.querySelector('[data-search-status]').textContent=q?'Reference only: connect a search route for “'+q+'”.':'Enter a search term.';});

@@ -1,0 +1,1 @@
+document.querySelectorAll('.ss-disclosure').forEach(d=>d.addEventListener('keydown',event=>{if(event.key==='Escape'&&d.open){event.preventDefault();d.open=false;d.querySelector('summary').focus();}}));

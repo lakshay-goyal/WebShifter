@@ -1,0 +1,22 @@
+{
+  "id": "pagination",
+  "title": "Pagination",
+  "kind": "component",
+  "category": "navigation",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/navigation/pagination/Pagination - Component.md",
+  "html": "components/navigation/pagination/reference/pagination-reference.html",
+  "css": "components/navigation/pagination/reference/pagination.css",
+  "dependencies": [],
+  "inputs": [
+    "page / total",
+    "href",
+    "previous / next"
+  ],
+  "customization": [
+    "gap / radius"
+  ],
+  "interactionSource": null,
+  "metadata": "components/navigation/pagination/pagination.component.json"
+}

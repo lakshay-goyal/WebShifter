@@ -1,0 +1,17 @@
+{% comment %}
+Illustrative snippet. Usage: render 'ss-button', label: 'Save', type: 'submit'.
+Whitelist variants. This is an action button; use a real anchor for navigation.
+{% endcomment %}
+{% liquid
+  assign ss_variant = 'primary'
+  if variant == 'secondary' or variant == 'danger'
+    assign ss_variant = variant
+  endif
+  assign ss_type = 'button'
+  if type == 'submit' or type == 'reset'
+    assign ss_type = type
+  endif
+%}
+<button class="ss-button" data-variant="{{ ss_variant }}" type="{{ ss_type }}"{% if disabled %} disabled{% endif %}>
+  {{ label | escape }}
+</button>

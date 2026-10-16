@@ -1,0 +1,24 @@
+{
+  "id": "card",
+  "title": "Card",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/card/Card - Component.md",
+  "html": "components/content/card/reference/card-reference.html",
+  "css": "components/content/card/reference/card.css",
+  "dependencies": [],
+  "inputs": [
+    "heading",
+    "body / media",
+    "actions"
+  ],
+  "customization": [
+    "--ss-card-padding",
+    "--ss-card-radius",
+    "--ss-card-shadow"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/card/card.component.json"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "list",
+  "title": "Structured list",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/list/Structured List - Component.md",
+  "html": "components/content/list/reference/list-reference.html",
+  "css": "components/content/list/reference/list.css",
+  "dependencies": [],
+  "inputs": [
+    "kind",
+    "item"
+  ],
+  "customization": [
+    "--ss-list-gap",
+    "separator"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/list/list.component.json"
+}

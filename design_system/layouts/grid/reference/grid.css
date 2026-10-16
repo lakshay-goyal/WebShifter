@@ -1,0 +1,1 @@
+.ss-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--ss-grid-min,16rem)),1fr)); gap:var(--ss-grid-gap,var(--ss-layout-gap)); min-inline-size:0; }

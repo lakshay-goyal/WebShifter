@@ -1,0 +1,22 @@
+{
+  "id": "badge",
+  "title": "Badge",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/badge/Badge - Component.md",
+  "html": "components/content/badge/reference/badge-reference.html",
+  "css": "components/content/badge/reference/badge.css",
+  "dependencies": [],
+  "inputs": [
+    "label",
+    "tone"
+  ],
+  "customization": [
+    "--ss-badge-radius",
+    "padding / size"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/badge/badge.component.json"
+}

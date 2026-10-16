@@ -1,0 +1,29 @@
+{
+  "semantic": {
+    "control": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        }
+      },
+      "padding-x": {
+        "$value": "{space.3}"
+      },
+      "padding-y": {
+        "$value": "{space.2}"
+      }
+    },
+    "layout": {
+      "gap": {
+        "$value": "{space.4}"
+      }
+    },
+    "card": {
+      "padding": {
+        "$value": "{space.4}"
+      }
+    }
+  }
+}

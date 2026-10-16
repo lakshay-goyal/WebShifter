@@ -1,0 +1,24 @@
+{
+  "id": "date-input",
+  "title": "Date input",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/forms/date-input/Date Input - Component.md",
+  "html": "components/forms/date-input/reference/date-input-reference.html",
+  "css": "components/forms/date-input/reference/date-input.css",
+  "dependencies": [
+    "text-input"
+  ],
+  "inputs": [
+    "value",
+    "min / max",
+    "name"
+  ],
+  "customization": [
+    "shape / typography"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/date-input/date-input.component.json"
+}

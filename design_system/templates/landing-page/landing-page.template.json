@@ -1,0 +1,16 @@
+{
+  "id": "landing-page",
+  "title": "Landing page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "templates/landing-page/Landing Page - Page Recipe.md",
+  "html": "templates/landing-page/reference/landing-page-reference.html",
+  "dependencies": [
+    "hero",
+    "feature-grid",
+    "site-footer"
+  ],
+  "metadata": "templates/landing-page/landing-page.template.json"
+}

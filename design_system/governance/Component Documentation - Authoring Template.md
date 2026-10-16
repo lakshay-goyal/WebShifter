@@ -1,0 +1,49 @@
+# Component contribution template
+
+[Governance](Design%20System%20Maintenance%20-%20Overview.md)
+
+Copy this structure into a new `components/<category>/<id>/<Name> - Component.md`; replace every placeholder. Keep the finished note focused enough to load independently, typically 250–600 words. Split complex adapter or interaction details into linked focused notes instead of making one enormous contract.
+
+```markdown
+---
+id: stable-id
+title: Human name
+type: component
+status: draft
+version: 0.1.0
+---
+# Human name
+
+Purpose in one sentence.
+
+## Choose this component
+Use / avoid; link alternatives.
+
+## Anatomy and inputs
+Slots, required values, defaults, data ownership and unique ID rules.
+
+## Variants, states and behavior
+Supported variants; exact reference coverage; keyboard, pointer,
+focus, dismissal, asynchronous state and failure behavior.
+
+## Accessibility
+Semantics, names, labels, focus, announcements and verification.
+
+## Responsive and content rules
+Narrow view, wrapping, long text, missing data, localization.
+
+## Customize
+Semantic tokens, local CSS variables, editable structural properties.
+
+## Dependencies and adoption
+Dependency IDs, native adapter guidance, limitations and source links.
+```
+
+## Files to add
+
+- `<id>.component.json`: ID/title/kind/category/status/version/doc/html/css/optional js/metadata/dependencies plus useful inputs and customization metadata. Match the catalog entry.
+- `reference/<id>-reference.html`: standalone page using shared CSS, plus an isolated `data-reference` section so the exporter can extract it.
+- `reference/<id>.css`: namespaced component CSS, no duplicated token values.
+- `reference/<id>.js`: optional isolated reference logic, with lifecycle adaptation documented.
+
+Match existing metadata shape; update `design-system.catalog.json` and category links. Run the build before testing so the generated CSS/catalog/registry include the new component. Add meaningful interaction checks when a behavior contract needs proof.

@@ -1,0 +1,26 @@
+{
+  "id": "table",
+  "title": "Data table",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/content/table/Data Table - Component.md",
+  "html": "components/content/table/reference/table-reference.html",
+  "css": "components/content/table/reference/table.css",
+  "dependencies": [
+    "badge"
+  ],
+  "inputs": [
+    "caption",
+    "headings",
+    "rows",
+    "overflow"
+  ],
+  "customization": [
+    "--ss-table-cell-padding",
+    "header background"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/table/table.component.json"
+}

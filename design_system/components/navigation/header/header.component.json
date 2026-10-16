@@ -1,0 +1,25 @@
+{
+  "id": "header",
+  "title": "Site header",
+  "kind": "component",
+  "category": "navigation",
+  "status": "reference",
+  "version": "0.1.0",
+  "doc": "components/navigation/header/Site Header - Component.md",
+  "html": "components/navigation/header/reference/header-reference.html",
+  "css": "components/navigation/header/reference/header.css",
+  "dependencies": [
+    "cluster"
+  ],
+  "inputs": [
+    "brand",
+    "navigation",
+    "actions"
+  ],
+  "customization": [
+    "--ss-header-padding",
+    "border"
+  ],
+  "interactionSource": null,
+  "metadata": "components/navigation/header/header.component.json"
+}
