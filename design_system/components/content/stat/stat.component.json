@@ -31,5 +31,12 @@
     "nodeId": "5:1790",
     "referenceNodeId": "5:1790",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 33,
+  "aliases": [
+    "kpi",
+    "metric"
+  ],
+  "summary": "Present a metric with its definition and comparison context."
 }

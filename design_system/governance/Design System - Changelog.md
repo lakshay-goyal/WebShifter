@@ -2,6 +2,10 @@
 
 [Governance](Design%20System%20Maintenance%20-%20Overview.md)
 
+## 0.2.1 — 2026-10-19
+
+Reviewed the Notion root and all ten child tasks. Added generated hierarchical navigation, an 8.4KB agent index, selective dependency/context tools, CSS/token ownership lookup, enforced retrieval modes and six repository-local skills. Per-reference metadata now generates the catalog and derived projections. Consolidated universal boilerplate without moving contract paths or changing canonical HTML/CSS/JS. Template-aware exports share the graph resolver. See [the point-by-point audit](Notion%20Navigation%20-%20Audit.md) and [retrieval benchmark](../benchmarks/Retrieval%20Benchmark%20-%20Guide.md). Live model-usage comparison remains pending; Figma visual version stays 0.2.0.
+
 ## 0.2.0 — 2026-10-18
 
 Focused navigation on ecommerce; condensed repeated contract prose; added UX research/rules, component role tokens, locally compiled Tailwind styles, tenant theme export and Figma library/import sources. Added delivery-promise and order-status. Stable IDs remain; 41 core and 32 optional references. See [migration and boundaries](../releases/Version%200.2.0%20-%20Release%20Notes.md) and [compression measurements](Documentation%20Compression%20-%20Record.md).

@@ -30,5 +30,9 @@
     "nodeId": "3:56",
     "referenceNodeId": "3:56",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 2,
+  "aliases": [],
+  "summary": "Expose a compact action with an explicit accessible name."
 }

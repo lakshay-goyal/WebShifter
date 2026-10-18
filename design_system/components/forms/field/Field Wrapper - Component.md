@@ -12,6 +12,8 @@ Group a control with its label, help text and validation message.
 
 [Category index](../Forms%20-%20Component%20Library.md) · [Runnable HTML](reference/field-reference.html) · [CSS](reference/field.css) · [Metadata](field.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Every data entry control.
@@ -19,8 +21,6 @@ Group a control with its label, help text and validation message.
 **Avoid:** Using a placeholder as the label.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -50,12 +50,8 @@ Labels and messages wrap above the input. Do not squeeze labels into a fixed lef
 | `--ss-field-gap` | `--ss-space-2` |
 | `error color` | `--ss-color-danger` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `text-input`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-810)

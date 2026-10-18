@@ -12,6 +12,8 @@ Switch among peer content panels within the same page.
 
 [Category index](../Navigation%20-%20Component%20Library.md) · [Runnable HTML](reference/tabs-reference.html) · [CSS](reference/tabs.css) · [Metadata](tabs.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Product details, specifications and related local views.
@@ -19,8 +21,6 @@ Switch among peer content panels within the same page.
 **Avoid:** Primary navigation or content that must all be printed/read at once.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -48,8 +48,6 @@ Wrap labels rather than truncate. When changing to vertical composition, impleme
 | --- | --- |
 | `--ss-tab-radius` | `--ss-radius-control` |
 | `selected background` | `--ss-color-accent-subtle` |
-
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
 
 ## Dependencies and adoption
 

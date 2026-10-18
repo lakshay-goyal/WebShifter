@@ -29,5 +29,9 @@
     "nodeId": "5:1582",
     "referenceNodeId": "5:1582",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 28,
+  "aliases": [],
+  "summary": "Display meaningful imagery with reserved space and appropriate alternatives."
 }

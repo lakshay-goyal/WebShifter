@@ -29,5 +29,9 @@
     "nodeId": "5:1290",
     "referenceNodeId": "5:1290",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 18,
+  "aliases": [],
+  "summary": "Reveal a small group of navigation links."
 }

@@ -31,5 +31,11 @@
     "nodeId": "5:2162",
     "referenceNodeId": "5:2162",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 71,
+  "aliases": [
+    "delivery estimate"
+  ],
+  "summary": "Show fulfilment uncertainty honestly beside a buying decision. A location-free promise must not imply serviceability. The sample is the unknown-destination state; location selection is an application action."
 }

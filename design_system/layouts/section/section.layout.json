@@ -29,5 +29,9 @@
     "nodeId": "4:1647",
     "referenceNodeId": "4:1647",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 49,
+  "aliases": [],
+  "summary": "Give a composed section consistent vertical rhythm and a clear heading."
 }

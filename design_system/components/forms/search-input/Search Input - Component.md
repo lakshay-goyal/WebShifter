@@ -12,6 +12,8 @@ Enter and submit a query with a clear accessible name.
 
 [Category index](../Forms%20-%20Component%20Library.md) · [Runnable HTML](reference/search-input-reference.html) · [CSS](reference/search-input.css) · [Metadata](search-input.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Catalog, content and application search.
@@ -19,8 +21,6 @@ Enter and submit a query with a clear accessible name.
 **Avoid:** A full autocomplete combobox; that needs its own contract.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -48,8 +48,6 @@ Stack button below the input on narrow screens; preserve long queries.
 | --- | --- |
 | `gap` | `--ss-space-3` |
 | `input / action` | `Shared input and button tokens` |
-
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
 
 ## Dependencies and adoption
 

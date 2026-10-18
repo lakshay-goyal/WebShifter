@@ -18,8 +18,6 @@ Named offers, price/currency and billing period, included capabilities, exclusio
 
 The chosen offer passes an explicit plan identifier into a real checkout or enquiry route. Never imply that clicking the preview starts a paid plan.
 
-The reference is an isolated composition. The platform adapter owns real URLs, data binding, persistence, authorization and server responses. Sample values are explicitly illustrative. Reuse component state contracts rather than adding conflicting copies of their behavior.
-
 ## Failure and edge cases
 
 Unavailable offers need explicit wording. Distinguish monthly rate from annual billed total; show mandatory fees where applicable.
@@ -41,6 +39,6 @@ Also verify 320px width, 200% text, long labels, keyboard operation, both modes 
 - [Price](../../../components/commerce/price/Price%20-%20Component.md)
 - [Button](../../../components/actions/button/Button%20-%20Component.md)
 
-Load the dependency closure from [design-system.catalog.json](../../../design-system.catalog.json). Include shared styles once and initialize each interaction once after its markup exists.
-
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=4-1797)
+
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)

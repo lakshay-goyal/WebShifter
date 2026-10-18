@@ -29,5 +29,9 @@
     "nodeId": "5:1328",
     "referenceNodeId": "5:1328",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 19,
+  "aliases": [],
+  "summary": "Show location and completion within a multistep task."
 }

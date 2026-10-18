@@ -8,7 +8,7 @@ The two vaults answer different questions. This vault defines appearance, anatom
 
 1. Read the project manifest for version, surface and linked platform notes.
 2. Read this vault’s router and the selected adapter.
-3. Select pattern/component IDs from `design-system.catalog.json` and recursively load their contracts.
+3. Select IDs with `tools/find.py`; use `tools/context.py --stage planning --workflow adapt-platform` to load only their contracts and dependencies. See [staged loading](Agent%20Context%20Loading%20-%20Workflow.md).
 4. Read only the platform notes required by those units: rendering, assets, editor settings, forms and the specific data API.
 5. Record unresolved facts before implementation; confirm them against the actual runtime or official versioned documentation.
 

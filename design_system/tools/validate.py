@@ -21,8 +21,16 @@ class Document(HTMLParser):
 
 def main():
     errors=[];checks=collections.Counter();catalog=json.loads((ROOT/'design-system.catalog.json').read_text());entries=catalog['entries'];byid={e['id']:e for e in entries}
+    import agent_assets
+    try:
+        errors.extend(agent_assets.freshness())
+        checks['generated_navigation_artifacts']=len(agent_assets.outputs())
+    except (ValueError,KeyError,TypeError,OSError) as error:errors.append('Authoring metadata: '+str(error))
     labels=collections.defaultdict(list)
-    for p in files('.md'):labels[p.stem.casefold()].append(str(p.relative_to(ROOT)))
+    for p in files('.md'):
+        rel=p.relative_to(ROOT)
+        if p.name=='SKILL.md' and len(rel.parts)==4 and rel.parts[:2]==('.agents','skills'):continue
+        labels[p.stem.casefold()].append(str(rel))
     for label,paths in labels.items():
         if len(paths)>1:errors.append('Ambiguous graph label: '+label+' in '+', '.join(paths))
     checks['unique_graph_labels']=len(labels)
@@ -74,11 +82,16 @@ def main():
             if set(byid[id]['dependencies'])-core:errors.append('Core dependency outside profile: '+id)
     registry=json.loads((ROOT/'registry/component-source-registry.generated.json').read_text())
     if registry['systemVersion']!=catalog['version'] or {x['id'] for x in registry['items']}!=set(byid):errors.append('Registry is stale')
+    expected_registry={'format':'starter-shifter-source-registry-1','systemVersion':catalog['version'],'items':[{'id':e['id'],'type':e['kind'],'dependencies':e['dependencies'],'files':[e[k] for k in ('doc','html','css','js','metadata') if e.get(k)],'status':e['status']} for e in entries]}
+    if registry!=expected_registry:errors.append('Registry content is stale')
+    cfg=json.loads((ROOT/'tokens/design-tokens.build.json').read_text())
+    expected_browser='/* GENERATED */\nwindow.SS_CATALOG = '+json.dumps({'entries':entries,'brands':list(cfg['themes']),'profiles':catalog['profiles']},indent=2)+';\n'
+    if (ROOT/'previews/component-catalog.generated.js').read_text()!=expected_browser:errors.append('Browser catalog content is stale')
     figma_path=ROOT/'figma/library.manifest.json'
     if figma_path.exists():
         fm=json.loads(figma_path.read_text());fn={n['id']:n for n in fm['nodes']}
         if len(fn)!=len(fm['nodes']) or set(fn)!=set(byid):errors.append('Figma/catalog coverage mismatch')
-        if fm['version']!=catalog['version']:errors.append('Figma version mismatch')
+        if any(fm['version']!=e['version'] for e in entries):errors.append('Figma/reference design version mismatch')
         for id,n in fn.items():
             if id in byid and byid[id].get('figma',{}).get('nodeId')!=n['nodeId']:errors.append('Figma node mismatch: '+id)
         snapshot=json.loads((ROOT/'figma/reference-snapshot.generated.json').read_text())

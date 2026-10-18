@@ -12,6 +12,8 @@ Show location and completion within a multistep task.
 
 [Category index](../Navigation%20-%20Component%20Library.md) · [Runnable HTML](reference/stepper-reference.html) · [CSS](reference/stepper.css) · [Metadata](stepper.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Onboarding and checkout-like forms in controllable surfaces.
@@ -19,8 +21,6 @@ Show location and completion within a multistep task.
 **Avoid:** Pretending that future locked steps are available.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -49,12 +49,8 @@ Stack vertically on narrow screens; labels stay visible.
 | `gap` | `--ss-space-4` |
 | `current emphasis` | `--ss-color-action` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 Shared tokens and base styles only.
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1328)

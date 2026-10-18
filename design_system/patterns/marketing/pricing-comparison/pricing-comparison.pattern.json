@@ -22,5 +22,9 @@
     "nodeId": "4:1797",
     "referenceNodeId": "4:1797",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 52,
+  "aliases": [],
+  "summary": "Compare genuine offers with explicit terms and consistent actions."
 }

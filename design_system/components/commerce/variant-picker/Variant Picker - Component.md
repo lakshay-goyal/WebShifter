@@ -12,6 +12,8 @@ Select a product option using explicit available values.
 
 [Category index](../Commerce%20-%20Component%20Library.md) · [Runnable HTML](reference/variant-picker-reference.html) · [CSS](reference/variant-picker.css) · [Metadata](variant-picker.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Size, color and configuration choices.
@@ -19,8 +21,6 @@ Select a product option using explicit available values.
 **Avoid:** Pretending that option combinations always map to sellable variants.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -49,12 +49,8 @@ Wrap option chips. Do not truncate size descriptions or indicate sold-out only t
 | `--ss-variant-radius` | `--ss-radius-control` |
 | `selected border` | `--ss-color-action` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `radio`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-2004)

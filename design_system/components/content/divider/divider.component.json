@@ -25,5 +25,9 @@
     "nodeId": "5:1692",
     "referenceNodeId": "5:1692",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 31,
+  "aliases": [],
+  "summary": "Separate groups when spacing alone is insufficient."
 }

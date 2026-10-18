@@ -31,3 +31,5 @@ Verify complete tasks: selection → request → authoritative response → disp
 ## Useful handoff prompt
 
 > Read this project’s brief and manifest. Use this vault’s Design System - Home.md and AGENTS.md plus the referenced platform-vault notes. Inventory required components and patterns, resolve dependencies, establish the client theme, then implement reusable platform components before pages. Preserve the contracts, document gaps and verify actual user flows. Treat reference examples as sample UI; connect real platform data and behavior explicitly.
+
+Use [staged context](Agent%20Context%20Loading%20-%20Workflow.md): discover IDs, read planning contracts, then load implementation sources for the selected manifest. Reuse file hashes only within a context that actually retains the earlier reads.

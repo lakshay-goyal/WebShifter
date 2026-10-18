@@ -31,5 +31,9 @@
     "nodeId": "5:1088",
     "referenceNodeId": "5:1088",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 11,
+  "aliases": [],
+  "summary": "Choose an approximate bounded numeric value."
 }

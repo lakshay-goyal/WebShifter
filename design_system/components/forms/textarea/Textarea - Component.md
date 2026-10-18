@@ -12,6 +12,8 @@ Capture multiline plain text.
 
 [Category index](../Forms%20-%20Component%20Library.md) · [Runnable HTML](reference/textarea-reference.html) · [CSS](reference/textarea.css) · [Metadata](textarea.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Notes, messages and descriptions.
@@ -19,8 +21,6 @@ Capture multiline plain text.
 **Avoid:** Code editors, rich text or short single values.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -48,12 +48,8 @@ Vertical resize remains available. Long unbroken content stays within the input.
 | `--ss-textarea-min-height` | `8rem` |
 | `font / border` | `Shared input tokens` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `text-input`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-892)

@@ -12,6 +12,8 @@ Choose an approximate bounded numeric value.
 
 [Category index](../Forms%20-%20Component%20Library.md) · [Runnable HTML](reference/range-reference.html) · [CSS](reference/range.css) · [Metadata](range.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Noncritical preferences such as preview scale.
@@ -19,8 +21,6 @@ Choose an approximate bounded numeric value.
 **Avoid:** Exact prices or values without a numeric alternative.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -48,8 +48,6 @@ Use full available width and visible endpoints. Keep output from shifting layout
 | --- | --- |
 | `accent-color` | `--ss-color-action` |
 | `width` | `100%` |
-
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
 
 ## Dependencies and adoption
 

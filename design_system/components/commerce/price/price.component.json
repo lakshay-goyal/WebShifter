@@ -30,5 +30,9 @@
     "nodeId": "5:1938",
     "referenceNodeId": "5:1938",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 38,
+  "aliases": [],
+  "summary": "Present currency amounts, discounts and pricing context consistently."
 }

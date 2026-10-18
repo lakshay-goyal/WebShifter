@@ -1,0 +1,28 @@
+{
+  "id": "starter-shifter",
+  "name": "Starter Shifter Ecommerce Design System",
+  "version": "0.2.1",
+  "status": "ecommerce-reference-release",
+  "entrypoint": "Design System - Home.md",
+  "agentRules": "AGENTS.md",
+  "tokenConfig": "tokens/design-tokens.build.json",
+  "platformGuidance": "adapters/Platform Adapters - Overview.md",
+  "schemaVersion": 1,
+  "ecommerceRoots": [
+    "collection-page",
+    "product-page",
+    "cart-page",
+    "order-status",
+    "delivery-promise",
+    "search-input",
+    "rating",
+    "alert",
+    "toast",
+    "skeleton",
+    "dialog",
+    "drawer",
+    "form-validation",
+    "consent-banner",
+    "site-footer"
+  ]
+}

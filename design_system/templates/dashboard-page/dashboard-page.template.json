@@ -19,5 +19,9 @@
     "nodeId": "7:968",
     "referenceNodeId": "7:968",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 66,
+  "aliases": [],
+  "summary": "Page context \u2192 useful metric summaries \u2192 search/filter \u2192 records and actions."
 }

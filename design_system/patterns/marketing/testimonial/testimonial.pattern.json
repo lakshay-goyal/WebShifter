@@ -21,5 +21,9 @@
     "nodeId": "5:2974",
     "referenceNodeId": "5:2974",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 70,
+  "aliases": [],
+  "summary": "Present genuine attributed feedback with permission and context."
 }

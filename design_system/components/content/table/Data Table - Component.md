@@ -12,6 +12,8 @@ Compare structured records by row and column.
 
 [Category index](../Content%20-%20Component%20Library.md) · [Runnable HTML](reference/table-reference.html) · [CSS](reference/table.css) · [Metadata](table.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Orders, inventory and business reports.
@@ -19,8 +21,6 @@ Compare structured records by row and column.
 **Avoid:** Page layout or small key-value descriptions.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -50,12 +50,8 @@ Horizontal overflow stays within a labelled region. Keep critical columns and he
 | `--ss-table-cell-padding` | `--ss-space-3` |
 | `header background` | `--ss-color-surface-subtle` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `badge`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1716)

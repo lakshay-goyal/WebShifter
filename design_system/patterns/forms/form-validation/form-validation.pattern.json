@@ -22,5 +22,9 @@
     "nodeId": "5:2668",
     "referenceNodeId": "5:2668",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 57,
+  "aliases": [],
+  "summary": "Make failed submission recoverable without discarding entered values."
 }

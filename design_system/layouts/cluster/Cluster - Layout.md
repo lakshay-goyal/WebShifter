@@ -12,6 +12,8 @@ Arrange a wrapping row of related items.
 
 [Category index](../Layouts%20-%20Library.md) · [Runnable HTML](reference/cluster-reference.html) · [CSS](reference/cluster.css) · [Metadata](cluster.layout.json)
 
+[Shared reference and adoption requirements](../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Composition across public sites and application surfaces.
@@ -19,8 +21,6 @@ Arrange a wrapping row of related items.
 **Avoid:** Using layout primitives to change semantic reading order.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -47,12 +47,8 @@ Wrapping is part of the contract. Do not prevent wrapping just to match one scre
 | --- | --- |
 | `--ss-cluster-gap` | `--ss-space-3` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `badge`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=4-1549)

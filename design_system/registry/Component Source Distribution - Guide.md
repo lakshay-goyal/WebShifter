@@ -19,3 +19,5 @@ Read the exported README. HTML fragments are reference anatomy with illustrative
 Keep the previous export manifest and your customized implementation in version control. Compare source hashes and review old/base/new source changes. Adopt selected updates, run platform acceptance, then update the project record. Never replace local adaptations merely because a central filename matches.
 
 Use [the release process](../governance/Releases%20and%20Client%20Upgrades%20-%20Guide.md) for version changes and migrations.
+
+Preview without writing: `python3 tools/export.py --id product-page --mode summary`. `--mode graph` and `--mode selected-files` use the same resolver as exports; manifests can select templates too. Per-reference metadata is authoritative and the registry is generated. Use `tools/dependencies.py --id button --reverse` to inspect affected consumers.

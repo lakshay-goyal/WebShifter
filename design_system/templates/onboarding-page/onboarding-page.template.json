@@ -19,5 +19,9 @@
     "nodeId": "7:1964",
     "referenceNodeId": "7:1964",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 69,
+  "aliases": [],
+  "summary": "Task introduction \u2192 progress \u2192 current fields \u2192 review and confirmation."
 }

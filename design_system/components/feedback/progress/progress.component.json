@@ -28,5 +28,9 @@
     "nodeId": "5:1432",
     "referenceNodeId": "5:1432",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 22,
+  "aliases": [],
+  "summary": "Show measurable task progress or an explicitly unknown duration."
 }

@@ -27,5 +27,9 @@
     "nodeId": "3:46",
     "referenceNodeId": "3:46",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 1,
+  "aliases": [],
+  "summary": "Navigate to a resource with a meaningful destination."
 }

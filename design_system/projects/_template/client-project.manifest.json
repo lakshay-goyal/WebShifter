@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "example-storefront-replace-me",
   "designSystem": "starter-shifter",
-  "designSystemVersion": "0.2.0",
+  "designSystemVersion": "0.2.1",
   "platform": "shopify",
   "surface": "online-store-theme",
   "platformVersion": "REQUIRED: actual theme/API versions",
@@ -46,5 +46,6 @@
     "id": "REPLACE: verified client ID",
     "resolution": "verified host or store installation",
     "isolationAcceptance": "REQUIRED: project evidence"
-  }
+  },
+  "templates": []
 }

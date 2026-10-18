@@ -21,5 +21,9 @@
     "nodeId": "5:2720",
     "referenceNodeId": "5:2720",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 58,
+  "aliases": [],
+  "summary": "Compose familiar credential fields while leaving authentication to a real provider."
 }

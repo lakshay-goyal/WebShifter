@@ -12,6 +12,8 @@ Present currency amounts, discounts and pricing context consistently.
 
 [Category index](../Commerce%20-%20Component%20Library.md) · [Runnable HTML](reference/price-reference.html) · [CSS](reference/price.css) · [Metadata](price.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Products, cart totals and plan pricing.
@@ -19,8 +21,6 @@ Present currency amounts, discounts and pricing context consistently.
 **Avoid:** Hand-built currency strings or fake crossed-out reference prices.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -49,12 +49,8 @@ Keep currency with amount using formatting-aware spaces. Let ranges wrap logical
 | `--ss-price-size` | `--ss-type-lead` |
 | `sale / comparison` | `--ss-color-text / --ss-color-text-muted` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 Shared tokens and base styles only.
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1938)

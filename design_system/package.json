@@ -1,6 +1,6 @@
 {
   "name": "starter-shifter-design-system-vault",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Token-driven ecommerce UX contracts, Tailwind references and editable Figma library",
   "scripts": {

@@ -27,5 +27,9 @@
     "nodeId": "5:1650",
     "referenceNodeId": "5:1650",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 30,
+  "aliases": [],
+  "summary": "Group optional supporting content into native disclosures."
 }

@@ -31,5 +31,11 @@
     "nodeId": "5:1530",
     "referenceNodeId": "5:1530",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 25,
+  "aliases": [
+    "tag"
+  ],
+  "summary": "Attach a short status or category to an item."
 }

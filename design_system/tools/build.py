@@ -58,6 +58,8 @@ def declarations(items, tokens):
     return '\n'.join(result)
 
 def main():
+    import agent_assets
+    agent_assets.write()
     cfg=read('tokens/design-tokens.build.json'); base={}
     for path in cfg['base']:
         for key,val in flatten(read(path)).items():

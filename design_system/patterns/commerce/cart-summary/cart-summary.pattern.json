@@ -22,5 +22,11 @@
     "nodeId": "5:2574",
     "referenceNodeId": "5:2574",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 56,
+  "aliases": [
+    "basket summary"
+  ],
+  "summary": "Keep line items, totals and next action consistent with authoritative cart data."
 }

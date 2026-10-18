@@ -12,7 +12,7 @@ Use major.minor.patch versions. During 0.x, minor versions may include breaking 
 
 1. Review source changes, contracts, routers, metadata and dependency graph.
 2. Build and validate, run relevant browser checks and record pending manual/platform acceptance.
-3. Update `design-system.catalog.json` and `package.json` version plus changed entry versions/metadata; rebuild registry and generated outputs. Record migration guidance and changelog.
+3. Update `design-system.config.json`, `package.json` and lockfile versions plus changed reference versions/metadata; build generates the catalog, registry and discovery outputs. Documentation/tooling-only releases can retain individual visual/reference versions; record that distinction. Record migration guidance and changelog.
 4. Create a release note with scope, source changes, verification and known limitations. Tag the reviewed revision in Git if this repository is under version control. No remote repository is created automatically.
 5. Export selected project sources against that release and store source hashes in the client project.
 

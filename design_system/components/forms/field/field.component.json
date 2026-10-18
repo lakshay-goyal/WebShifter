@@ -32,5 +32,11 @@
     "nodeId": "5:810",
     "referenceNodeId": "5:810",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 3,
+  "aliases": [
+    "form field"
+  ],
+  "summary": "Group a control with its label, help text and validation message."
 }

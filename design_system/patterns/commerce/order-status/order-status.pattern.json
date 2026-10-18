@@ -34,5 +34,11 @@
     "nodeId": "5:3012",
     "referenceNodeId": "5:3012",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 72,
+  "aliases": [
+    "tracking"
+  ],
+  "summary": "Help customers understand a confirmed fulfilment state and the next useful step. Do not infer a delivery guarantee from a progress indicator. Cancellation, partial fulfilment, failed delivery and refunds require platform-specific state mapp"
 }

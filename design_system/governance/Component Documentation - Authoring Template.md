@@ -41,9 +41,9 @@ Dependency IDs, native adapter guidance, limitations and source links.
 
 ## Files to add
 
-- `<id>.component.json`: ID/title/kind/category/status/version/doc/html/css/optional js/metadata/dependencies plus useful inputs and customization metadata. Match the catalog entry.
+- `<id>.component.json`: ID/title/kind/category/status/version/doc/html/css/optional js/metadata/dependencies plus useful inputs and customization metadata. Include schemaVersion: 1, unique order, aliases and a concise summary; this metadata generates the catalog entry.
 - `reference/<id>-reference.html`: standalone page using shared CSS, plus an isolated `data-reference` section so the exporter can extract it.
 - `reference/<id>.css`: namespaced Tailwind `@apply` source, no duplicated token values.
 - `reference/<id>.js`: optional isolated reference logic, with lifecycle adaptation documented.
 
-Compile through `assets/tailwind.css`; never serve `@apply` source directly. Add a Figma representation and mapping for the maintained reference state. Match existing metadata shape; update `design-system.catalog.json` and category links. Run the build before testing so the generated CSS/catalog/registry include the new component. Add meaningful interaction checks when a behavior contract needs proof.
+Compile through `assets/tailwind.css`; never serve `@apply` source directly. Add a Figma representation and mapping for the maintained reference state. Match existing metadata shape; update per-reference metadata and category links; let the build generate `design-system.catalog.json`. Run the build before testing so the generated CSS/catalog/registry include the new component. Add meaningful interaction checks when a behavior contract needs proof.

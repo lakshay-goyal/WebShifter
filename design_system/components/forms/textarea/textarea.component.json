@@ -30,5 +30,9 @@
     "nodeId": "5:892",
     "referenceNodeId": "5:892",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 5,
+  "aliases": [],
+  "summary": "Capture multiline plain text."
 }

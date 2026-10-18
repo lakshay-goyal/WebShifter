@@ -32,5 +32,9 @@
     "nodeId": "5:1250",
     "referenceNodeId": "5:1250",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 17,
+  "aliases": [],
+  "summary": "Switch among peer content panels within the same page."
 }

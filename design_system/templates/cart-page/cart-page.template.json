@@ -19,5 +19,9 @@
     "nodeId": "6:1862",
     "referenceNodeId": "6:1862",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 65,
+  "aliases": [],
+  "summary": "Cart lines \u2192 discount/tax/shipping context \u2192 authoritative totals \u2192 checkout destination."
 }

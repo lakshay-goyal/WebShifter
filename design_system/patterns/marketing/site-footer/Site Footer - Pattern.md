@@ -18,8 +18,6 @@ Brand identity, grouped destination links, contact route, copyright and real pol
 
 Footer links navigate. Do not install tracking or imply consent from use of the footer.
 
-The reference is an isolated composition. The platform adapter owns real URLs, data binding, persistence, authorization and server responses. Sample values are explicitly illustrative. Reuse component state contracts rather than adding conflicting copies of their behavior.
-
 ## Failure and edge cases
 
 Render only real social profiles, addresses and policies. A missing policy destination is a content blocker for launch, not a placeholder URL to ship.
@@ -39,6 +37,6 @@ Also verify 320px width, 200% text, long labels, keyboard operation, both modes 
 - [Responsive grid](../../../layouts/grid/Responsive%20Grid%20-%20Layout.md)
 - [Container](../../../layouts/container/Container%20-%20Layout.md)
 
-Load the dependency closure from [design-system.catalog.json](../../../design-system.catalog.json). Include shared styles once and initialize each interaction once after its markup exists.
-
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-2212)
+
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)

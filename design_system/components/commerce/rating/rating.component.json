@@ -27,5 +27,9 @@
     "nodeId": "5:1948",
     "referenceNodeId": "5:1948",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 39,
+  "aliases": [],
+  "summary": "Summarize genuine review scores and counts."
 }

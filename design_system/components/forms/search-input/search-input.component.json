@@ -31,5 +31,11 @@
     "nodeId": "5:1140",
     "referenceNodeId": "5:1140",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 13,
+  "aliases": [
+    "search"
+  ],
+  "summary": "Enter and submit a query with a clear accessible name."
 }

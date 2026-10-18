@@ -18,8 +18,6 @@ Section heading and 3–6 feature items with precise headings, descriptions and 
 
 Static content; add destination links only when they lead to useful detail. Use claims that the actual product supports.
 
-The reference is an isolated composition. The platform adapter owns real URLs, data binding, persistence, authorization and server responses. Sample values are explicitly illustrative. Reuse component state contracts rather than adding conflicting copies of their behavior.
-
 ## Failure and edge cases
 
 Unequal copy lengths must not clip. Missing imagery should not create empty frames. Avoid invented metrics.
@@ -39,6 +37,6 @@ Also verify 320px width, 200% text, long labels, keyboard operation, both modes 
 - [Responsive grid](../../../layouts/grid/Responsive%20Grid%20-%20Layout.md)
 - [Card](../../../components/content/card/Card%20-%20Component.md)
 
-Load the dependency closure from [design-system.catalog.json](../../../design-system.catalog.json). Include shared styles once and initialize each interaction once after its markup exists.
-
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=4-1729)
+
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)

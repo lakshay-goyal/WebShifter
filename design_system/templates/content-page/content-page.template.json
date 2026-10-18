@@ -20,5 +20,9 @@
     "nodeId": "7:1834",
     "referenceNodeId": "7:1834",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 68,
+  "aliases": [],
+  "summary": "Page title and introduction \u2192 readable prose/media \u2192 supporting structured details."
 }

@@ -12,6 +12,8 @@ Combine a product image, title, price and honest metadata into a browseable item
 
 [Category index](../Commerce%20-%20Component%20Library.md) · [Runnable HTML](reference/product-card-reference.html) · [CSS](reference/product-card.css) · [Metadata](product-card.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Collections, related products and search results.
@@ -19,8 +21,6 @@ Combine a product image, title, price and honest metadata into a browseable item
 **Avoid:** Embedding the entire purchase form or nesting multiple actions inside one link.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -50,12 +50,8 @@ Cards can occupy one or many grid columns. Keep product titles visible and avoid
 | `--ss-product-image-ratio` | `4 / 3` |
 | `padding / radius` | `Shared card tokens` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `card`, `price`, `badge`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-2062)

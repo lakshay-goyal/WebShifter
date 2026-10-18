@@ -25,5 +25,9 @@
     "nodeId": "5:2422",
     "referenceNodeId": "5:2422",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 55,
+  "aliases": [],
+  "summary": "Keep filtering, sort and result status consistent with addressable catalog state."
 }

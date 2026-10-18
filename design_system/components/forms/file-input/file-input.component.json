@@ -29,5 +29,9 @@
     "nodeId": "5:1062",
     "referenceNodeId": "5:1062",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 10,
+  "aliases": [],
+  "summary": "Let people choose files through the native file picker."
 }

@@ -28,5 +28,9 @@
     "nodeId": "5:1114",
     "referenceNodeId": "5:1114",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 12,
+  "aliases": [],
+  "summary": "Collect a calendar date using native browser controls."
 }

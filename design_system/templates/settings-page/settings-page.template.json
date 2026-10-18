@@ -19,5 +19,9 @@
     "nodeId": "7:1754",
     "referenceNodeId": "7:1754",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 67,
+  "aliases": [],
+  "summary": "Section navigation \u2192 field groups \u2192 persistence status \u2192 save/recovery."
 }

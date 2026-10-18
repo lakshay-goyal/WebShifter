@@ -26,5 +26,9 @@
     "nodeId": "5:1824",
     "referenceNodeId": "5:1824",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 34,
+  "aliases": [],
+  "summary": "Present related content in a readable sequence."
 }

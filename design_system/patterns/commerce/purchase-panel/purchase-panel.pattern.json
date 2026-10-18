@@ -27,5 +27,9 @@
     "nodeId": "5:2290",
     "referenceNodeId": "5:2290",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 54,
+  "aliases": [],
+  "summary": "Combine product selection and quantity into one coherent purchase task."
 }

@@ -6,13 +6,14 @@ This report summarizes saved automated results for the canonical reference libra
 
 ## Static checks
 
-Run: 2026-10-18T18:39:10.381242+00:00 · Result: **PASS**
+Run: 2026-10-18T19:06:58.271847+00:00 · Result: **PASS**
 
 | Check | Count |
 | --- | ---: |
-| Unique Obsidian graph note labels | 144 |
-| Existing local Markdown/HTML/CSS-import targets | 1071 |
-| Markdown notes | 144 |
+| generated_navigation_artifacts | 18 |
+| Unique Obsidian graph note labels | 165 |
+| Existing local Markdown/HTML/CSS-import targets | 1283 |
+| Markdown notes | 171 |
 | Standalone HTML pages including catalog | 74 |
 | figma_reference_mappings | 73 |
 | Base tokens resolved | 196 |
@@ -23,7 +24,7 @@ Metadata/catalog agreement, acyclic dependency IDs, unique HTML IDs, ARIA/label 
 
 ## Browser reference checks
 
-Run: 2026-10-18T18:16:14.941Z · Result: **PASS** · Chromium engine: 155.0.8059.40
+Run: 2026-10-18T19:03:27.355Z · Result: **PASS** · Chromium engine: 155.0.8059.40
 
 - 584 reference cases: 73 references × 2 brands × 2 modes × 2 widths (1280px and 320px).
 - 292 axe scans at desktop width with WCAG A/AA rule tags; mobile cases check page overflow.
@@ -57,6 +58,12 @@ Result: **PASS**; 16 purchase-form cases, 2 tenant scope checks and 2 compiled/s
 ## Figma handoff
 
 73 catalog IDs mapped to native editable references, plus the six-variant Button family. No complete-UI raster fills appear in the audited pages. Shared variable bindings and text styles are recorded in [Figma results](figma-results.json). Visual review sampled the cover, action/form/commerce specimens and product composition; this is not a claim that every client content/theme combination was reviewed. Inter substitutes for the web system-ui stack.
+
+## Agent navigation
+
+Offline retrieval replay: 14/14 fixtures pass; tokenizer-counted retrieval payload reduced 51.53% under the documented policies. This is not live model usage or a shopper-retention measurement. [Method and limits](../../benchmarks/Retrieval%20Benchmark%20-%20Guide.md), [summary](../../benchmarks/results/summary.json), [point-by-point audit](../../governance/Notion%20Navigation%20-%20Audit.md).
+
+Navigation regression checks cover source preservation, alias lookup, staged reads, graph errors, reverse consumers, template export, version/overwrite guards, retrieval modes and six local skill structures. Live provider input/output comparison and fresh-session skill activation remain pending.
 
 ## Pending project acceptance
 

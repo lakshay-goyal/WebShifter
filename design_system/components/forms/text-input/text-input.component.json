@@ -33,5 +33,9 @@
     "nodeId": "5:844",
     "referenceNodeId": "5:844",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 4,
+  "aliases": [],
+  "summary": "Capture a short single-line value with native form semantics."
 }

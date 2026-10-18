@@ -19,5 +19,12 @@
     "nodeId": "6:1444",
     "referenceNodeId": "6:1444",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 63,
+  "aliases": [
+    "plp",
+    "product listing"
+  ],
+  "summary": "Title and description \u2192 filters/sort \u2192 result count \u2192 product grid \u2192 pagination."
 }

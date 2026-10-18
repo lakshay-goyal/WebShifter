@@ -34,5 +34,11 @@
     "nodeId": "5:1420",
     "referenceNodeId": "5:1420",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 21,
+  "aliases": [
+    "notification"
+  ],
+  "summary": "Announce a noncritical result without moving focus."
 }

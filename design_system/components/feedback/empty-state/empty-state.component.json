@@ -31,5 +31,9 @@
     "nodeId": "5:1498",
     "referenceNodeId": "5:1498",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 24,
+  "aliases": [],
+  "summary": "Explain why a region has no content and how to continue."
 }

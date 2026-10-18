@@ -12,6 +12,8 @@ Provide site identity and primary navigation.
 
 [Category index](../Navigation%20-%20Component%20Library.md) · [Runnable HTML](reference/header-reference.html) · [CSS](reference/header.css) · [Metadata](header.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Storefronts, agency sites and public applications.
@@ -19,8 +21,6 @@ Provide site identity and primary navigation.
 **Avoid:** Treating a dense application command bar as the same composition.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -49,12 +49,8 @@ Wrap navigation at natural content widths. Never hide essential actions simply t
 | `--ss-header-padding` | `--ss-space-4` |
 | `border` | `--ss-color-border` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `cluster`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1174)

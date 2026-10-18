@@ -12,6 +12,8 @@ Choose one item from a native option list.
 
 [Category index](../Forms%20-%20Component%20Library.md) · [Runnable HTML](reference/select-reference.html) · [CSS](reference/select.css) · [Metadata](select.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Small or medium fixed lists such as sorting and country.
@@ -19,8 +21,6 @@ Choose one item from a native option list.
 **Avoid:** Autocomplete search or large remote datasets.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -49,12 +49,8 @@ Allow room for the native indicator. Avoid tiny popup typography and truncated b
 | `radius / color` | `Shared input tokens` |
 | `--ss-select-padding-end` | `--ss-space-10` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `text-input`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-912)

@@ -12,6 +12,8 @@ Use a side-aligned modal for a short contextual task.
 
 [Category index](../Overlays%20-%20Component%20Library.md) · [Runnable HTML](reference/drawer-reference.html) · [CSS](reference/drawer.css) · [Metadata](drawer.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Cart review and filters on constrained screens.
@@ -19,8 +21,6 @@ Use a side-aligned modal for a short contextual task.
 **Avoid:** Permanent sidebar navigation or nested modal workflows.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -48,8 +48,6 @@ At narrow widths it can fill most of the screen; internal content scrolls and th
 | --- | --- |
 | `--ss-drawer-width` | `28rem` |
 | `border / surface` | `--ss-color-border / --ss-color-surface` |
-
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
 
 ## Dependencies and adoption
 

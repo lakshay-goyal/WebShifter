@@ -29,5 +29,9 @@
     "nodeId": "5:912",
     "referenceNodeId": "5:912",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 6,
+  "aliases": [],
+  "summary": "Choose one item from a native option list."
 }

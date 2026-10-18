@@ -22,5 +22,9 @@
     "nodeId": "5:2212",
     "referenceNodeId": "5:2212",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 53,
+  "aliases": [],
+  "summary": "Provide durable utility navigation and business identity."
 }

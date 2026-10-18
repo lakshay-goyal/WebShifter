@@ -25,5 +25,9 @@
     "nodeId": "4:1523",
     "referenceNodeId": "4:1523",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 45,
+  "aliases": [],
+  "summary": "Arrange content vertically with a controlled gap."
 }

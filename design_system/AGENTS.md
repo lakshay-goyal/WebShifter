@@ -1,6 +1,6 @@
 # Agent instructions for this vault and its consumers
 
-Read [Design System - Home.md](Design%20System%20-%20Home.md), then route by task. Do not ingest the entire vault for a single component edit. The machine entry point is [design-system.catalog.json](design-system.catalog.json); its IDs, paths, dependencies and status are authoritative for discovery.
+Read [Design System - Home.md](Design%20System%20-%20Home.md), then route by task. Do not ingest the entire vault for a single component edit. Start with [the vault map](Vault%20Map%20-%20Navigation.md) or `python3 tools/find.py QUERY` using [agent-index.json](agent-index.json). Follow [staged loading](guides/Agent%20Context%20Loading%20-%20Workflow.md). Per-reference metadata JSON is authoritative; the detailed catalog is generated. Load only selected contracts and their dependency closure.
 
 ## Building client applications
 
@@ -18,7 +18,7 @@ Project requirements and platform runtime constraints can require departures. Re
 
 - Token sources are JSON under `tokens/` and `themes/`. Do not edit generated `assets/design-tokens.generated.css`, `assets/design-system-imports.generated.css`, `assets/design-system-bundle.generated.css`, `tokens/resolved-design-tokens.generated.json`, `previews/component-catalog.generated.js`, registry or WordPress generated mappings directly.
 - Keep each component in `components/<category>/<id>/`, with `<Name> - Component.md`, `<id>.component.json`, and a `reference/` folder containing `<id>-reference.html`, `<id>.css`, and optional `<id>.js`. Layouts, patterns and page recipes use the matching descriptive suffix and metadata kind. Read [file naming conventions](governance/File%20Naming%20-%20Vault%20Guide.md).
-- Update contract, canonical example, catalog metadata and category router together. Each new ID is unique; dependencies must form an acyclic graph.
+- Update contract, canonical example, per-reference metadata and category router together. Build generates the catalog, navigation maps, agent index, CSS ownership index and registry; never edit those projections directly. Each new ID is unique; dependencies must form an acyclic graph.
 - Scope CSS with `ss-` names. Prefer semantic tokens, native HTML, logical properties and progressive enhancement. Declare JavaScript requirements and do not initialize the same interaction twice.
 - Document states actually implemented by the reference versus states required of an application adapter. Keep sample content clearly illustrative.
 - Run `python3 tools/build.py` and `python3 tools/validate.py` after changes. Run relevant browser checks when behavior, themes, markup or composition changes. Record remaining manual/assistive-technology work accurately.

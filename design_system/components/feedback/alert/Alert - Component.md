@@ -12,6 +12,8 @@ Present contextual feedback that remains visible.
 
 [Category index](../Feedback%20-%20Component%20Library.md) · [Runnable HTML](reference/alert-reference.html) · [CSS](reference/alert.css) · [Metadata](alert.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Validation summaries, warnings and success confirmation.
@@ -19,8 +21,6 @@ Present contextual feedback that remains visible.
 **Avoid:** Brief background updates better suited to status text.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -48,12 +48,8 @@ Allow multiple paragraphs or an error list. Links remain visible and text wraps.
 | `--ss-alert-radius` | `--ss-radius-control` |
 | `tone background / text` | `--ss-color-*-subtle / --ss-color-*` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 Shared tokens and base styles only.
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1362)

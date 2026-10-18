@@ -30,5 +30,9 @@
     "nodeId": "5:1716",
     "referenceNodeId": "5:1716",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 32,
+  "aliases": [],
+  "summary": "Compare structured records by row and column."
 }

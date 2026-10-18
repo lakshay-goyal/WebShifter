@@ -34,5 +34,9 @@
     "nodeId": "5:2062",
     "referenceNodeId": "5:2062",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 42,
+  "aliases": [],
+  "summary": "Combine a product image, title, price and honest metadata into a browseable item."
 }

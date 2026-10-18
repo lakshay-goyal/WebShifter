@@ -11,7 +11,7 @@ Describe the repeated user need and inspect existing components. A new color bel
 1. Choose a stable ID, category and status. Create its own folder and `reference/` subfolder using the existing convention.
 2. Write purpose, when to use/avoid, anatomy/inputs, supported variants/states, interaction, accessibility, responsive/content rules, customization hooks, dependencies and limitations.
 3. Add semantic HTML, namespaced CSS using shared tokens and JavaScript only for required behavior. Include default and relevant edge states; clearly distinguish implemented examples from application responsibilities.
-4. Add metadata, a `design-system.catalog.json` entry and category/router links. Dependencies are IDs, not repeated copies of source. Update page/pattern dependencies when composition changes.
+4. Add per-reference metadata (`schemaVersion: 1`, stable ID, unique numeric `order`, aliases, summary and the existing path/status/dependency fields) and category/router links. Build generates `design-system.catalog.json`; do not add its entry manually. Dependencies are IDs, not repeated copies of source. Update page/pattern dependencies when composition changes.
 5. Build and validate. Run targeted browser/interaction checks and broader checks when shared foundations change. Keep manual or runtime work marked pending.
 6. Update changelog and migration notes if needed, then release. The owner/reviewer role can be assigned to the agency maintainer; do not invent named staff.
 

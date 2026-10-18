@@ -20,5 +20,9 @@
     "nodeId": "6:598",
     "referenceNodeId": "6:598",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 62,
+  "aliases": [],
+  "summary": "Offer \u2192 benefits \u2192 relevant detail \u2192 clear next action. Use real proof only when supplied."
 }

@@ -33,5 +33,12 @@
     "nodeId": "5:1964",
     "referenceNodeId": "5:1964",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 40,
+  "aliases": [
+    "quantity stepper",
+    "quantity"
+  ],
+  "summary": "Choose a valid purchase quantity without losing exact numeric entry."
 }

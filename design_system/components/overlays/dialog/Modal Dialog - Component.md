@@ -12,6 +12,8 @@ Ask for a bounded decision or focused task above the current page.
 
 [Category index](../Overlays%20-%20Component%20Library.md) · [Runnable HTML](reference/dialog-reference.html) · [CSS](reference/dialog.css) · [Metadata](dialog.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Confirmation, brief editors and supporting details.
@@ -19,8 +21,6 @@ Ask for a bounded decision or focused task above the current page.
 **Avoid:** Long multi-page workflows or routine inline feedback.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -48,8 +48,6 @@ Constrain to viewport and allow internal scrolling. Test long content with keybo
 | --- | --- |
 | `--ss-dialog-width` | `--ss-overlay-width` |
 | `radius / elevation` | `--ss-radius-overlay / --ss-shadow-raised` |
-
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
 
 ## Dependencies and adoption
 

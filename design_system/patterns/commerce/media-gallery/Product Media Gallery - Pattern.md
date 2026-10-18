@@ -18,8 +18,6 @@ Current image with reserved space, thumbnail buttons, contextual alternatives an
 
 Thumbnail activation changes the large image and selected button state; focus remains on the thumbnail. Reference uses one local illustration with alternative crops.
 
-The reference is an isolated composition. The platform adapter owns real URLs, data binding, persistence, authorization and server responses. Sample values are explicitly illustrative. Reuse component state contracts rather than adding conflicting copies of their behavior.
-
 ## Failure and edge cases
 
 Broken media, one-image products, unavailable variant media and slow downloads need graceful handling. Do not reset selected variants on gallery changes.
@@ -40,6 +38,6 @@ Also verify 320px width, 200% text, long labels, keyboard operation, both modes 
 - [Button](../../../components/actions/button/Button%20-%20Component.md)
 - [Cluster](../../../layouts/cluster/Cluster%20-%20Layout.md)
 
-Load the dependency closure from [design-system.catalog.json](../../../design-system.catalog.json). Include shared styles once and initialize each interaction once after its markup exists.
-
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-2928)
+
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)

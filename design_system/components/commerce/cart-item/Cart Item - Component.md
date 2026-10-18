@@ -12,6 +12,8 @@ Describe one uniquely identifiable cart line and its available actions.
 
 [Category index](../Commerce%20-%20Component%20Library.md) · [Runnable HTML](reference/cart-item-reference.html) · [CSS](reference/cart-item.css) · [Metadata](cart-item.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Cart pages, drawers and order review.
@@ -19,8 +21,6 @@ Describe one uniquely identifiable cart line and its available actions.
 **Avoid:** Identifying lines only by product ID when variants or properties differ.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -50,12 +50,8 @@ Image and details wrap on narrow screens; totals remain associated with the line
 | `--ss-cart-image-size` | `6rem` |
 | `gap / separator` | `--ss-space-4 / --ss-color-border` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `price`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-2112)

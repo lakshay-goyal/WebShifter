@@ -21,5 +21,12 @@
     "nodeId": "8:1836",
     "referenceNodeId": "8:1836",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 64,
+  "aliases": [
+    "pdp",
+    "product detail"
+  ],
+  "summary": "Breadcrumbs \u2192 product identity/media \u2192 purchase task \u2192 supporting details."
 }

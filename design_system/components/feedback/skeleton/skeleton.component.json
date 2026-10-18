@@ -28,5 +28,9 @@
     "nodeId": "5:1464",
     "referenceNodeId": "5:1464",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 23,
+  "aliases": [],
+  "summary": "Reserve space while actual content loads."
 }

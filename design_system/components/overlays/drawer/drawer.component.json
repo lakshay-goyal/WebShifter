@@ -30,5 +30,11 @@
     "nodeId": "5:1896",
     "referenceNodeId": "5:1896",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 36,
+  "aliases": [
+    "side panel"
+  ],
+  "summary": "Use a side-aligned modal for a short contextual task."
 }

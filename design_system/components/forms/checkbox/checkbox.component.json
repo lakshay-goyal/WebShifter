@@ -32,5 +32,9 @@
     "nodeId": "5:932",
     "referenceNodeId": "5:932",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 7,
+  "aliases": [],
+  "summary": "Select independent choices or explicitly acknowledge a statement."
 }

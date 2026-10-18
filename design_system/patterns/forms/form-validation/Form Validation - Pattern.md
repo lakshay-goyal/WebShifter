@@ -18,8 +18,6 @@ Visible labels, inline messages, error summary links, submit state and success s
 
 Validate on submit; associate errors with controls; focus the summary; clear resolved errors on the next submit; retain values. Production repeats validation and authorization server-side.
 
-The reference is an isolated composition. The platform adapter owns real URLs, data binding, persistence, authorization and server responses. Sample values are explicitly illustrative. Reuse component state contracts rather than adding conflicting copies of their behavior.
-
 ## Failure and edge cases
 
 Server failure leaves fields intact. Duplicate requests and stale responses must not overwrite a later successful submission. Never store credentials in the vault.
@@ -40,6 +38,6 @@ Also verify 320px width, 200% text, long labels, keyboard operation, both modes 
 - [Button](../../../components/actions/button/Button%20-%20Component.md)
 - [Alert](../../../components/feedback/alert/Alert%20-%20Component.md)
 
-Load the dependency closure from [design-system.catalog.json](../../../design-system.catalog.json). Include shared styles once and initialize each interaction once after its markup exists.
-
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-2668)
+
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)

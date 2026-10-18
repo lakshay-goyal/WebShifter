@@ -22,5 +22,11 @@
     "nodeId": "5:2890",
     "referenceNodeId": "5:2890",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 60,
+  "aliases": [
+    "cookie preferences"
+  ],
+  "summary": "Expose equal, understandable preference choices where the project requires them."
 }

@@ -12,6 +12,8 @@ Place secondary content next to a primary region with natural wrapping.
 
 [Category index](../Layouts%20-%20Library.md) · [Runnable HTML](reference/sidebar-reference.html) · [CSS](reference/sidebar.css) · [Metadata](sidebar.layout.json)
 
+[Shared reference and adoption requirements](../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Composition across public sites and application surfaces.
@@ -19,8 +21,6 @@ Place secondary content next to a primary region with natural wrapping.
 **Avoid:** Using layout primitives to change semantic reading order.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -48,12 +48,8 @@ Columns wrap by available content space; an aside should not precede crucial tas
 | `sidebar width` | `--ss-layout-sidebar` |
 | `gap` | `--ss-layout-gap` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `card`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=4-1613)

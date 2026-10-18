@@ -34,5 +34,12 @@
     "nodeId": "5:1174",
     "referenceNodeId": "5:1174",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 14,
+  "aliases": [
+    "site navigation",
+    "site header"
+  ],
+  "summary": "Provide site identity and primary navigation."
 }

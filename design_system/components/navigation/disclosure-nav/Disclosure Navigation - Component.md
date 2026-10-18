@@ -12,6 +12,8 @@ Reveal a small group of navigation links.
 
 [Category index](../Navigation%20-%20Component%20Library.md) · [Runnable HTML](reference/disclosure-nav-reference.html) · [CSS](reference/disclosure-nav.css) · [Metadata](disclosure-nav.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Mobile navigation or grouped site destinations.
@@ -19,8 +21,6 @@ Reveal a small group of navigation links.
 **Avoid:** Application command menus requiring menuitem keyboard behavior.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -47,8 +47,6 @@ Panel stays in normal document flow, making small viewport behavior predictable.
 | --- | --- |
 | `--ss-disclosure-padding` | `--ss-space-4` |
 | `panel background` | `--ss-color-surface-subtle` |
-
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
 
 ## Dependencies and adoption
 

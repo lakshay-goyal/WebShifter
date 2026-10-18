@@ -28,5 +28,9 @@
     "nodeId": "4:1509",
     "referenceNodeId": "4:1509",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 44,
+  "aliases": [],
+  "summary": "Constrain page width while preserving a consistent fluid gutter."
 }

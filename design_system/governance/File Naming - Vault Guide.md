@@ -27,3 +27,5 @@ For executable source, use lowercase kebab-case with its component ID: `button-r
 When renaming a file, update relative links, metadata, catalog paths, script references and generated-output writers. Use percent-encoded spaces in ordinary Markdown URLs. Keep component IDs stable; filenames are for discovery, IDs are for dependency resolution. Rebuild and validate afterward. Validation rejects duplicate Markdown basenames ignoring capitalization, preventing ambiguous graph labels.
 
 See [the filename migration](migrations/Descriptive%20File%20Names%20-%20Migration.md) for the old-to-new path record.
+
+Runtime exception: `.agents/skills/<unique-skill-name>/SKILL.md` uses the filename required by Codex. These are workflow entry points, not ambiguous Obsidian knowledge-note names. Validation exempts only this exact path shape.

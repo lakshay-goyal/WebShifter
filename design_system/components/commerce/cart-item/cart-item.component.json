@@ -33,5 +33,11 @@
     "nodeId": "5:2112",
     "referenceNodeId": "5:2112",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 43,
+  "aliases": [
+    "basket item"
+  ],
+  "summary": "Describe one uniquely identifiable cart line and its available actions."
 }

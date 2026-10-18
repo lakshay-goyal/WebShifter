@@ -20,5 +20,9 @@
     "nodeId": "4:1729",
     "referenceNodeId": "4:1729",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 51,
+  "aliases": [],
+  "summary": "Explain a short set of benefits without repeating bespoke card styles."
 }

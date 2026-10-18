@@ -27,5 +27,9 @@
     "nodeId": "5:1572",
     "referenceNodeId": "5:1572",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 27,
+  "aliases": [],
+  "summary": "Provide a consistent vector symbol for a known concept."
 }

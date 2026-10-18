@@ -36,5 +36,9 @@
     "nodeId": "5:1920",
     "referenceNodeId": "5:1920",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 37,
+  "aliases": [],
+  "summary": "Offer brief supplemental text for an already named control."
 }

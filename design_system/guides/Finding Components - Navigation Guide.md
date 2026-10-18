@@ -1,6 +1,6 @@
 # Route by the user task
 
-[Guides](Agent%20Workflows%20-%20Overview.md) · [Machine catalog](../design-system.catalog.json)
+[Guides](Agent%20Workflows%20-%20Overview.md) · [Compact index](../agent-index.json)
 
 | Need | Component or pattern |
 | --- | --- |
@@ -19,4 +19,4 @@
 
 Do not imitate a complex widget by adding ARIA to a visually similar component. Autocomplete/combobox, command menus, date-range calendars, tree views, rich text, drag-and-drop, interactive charts and virtualized data grids are explicit gaps in 0.1.0. Prefer an existing accessible platform control or a maintained specialist library, then write an adapter contract. See [roadmap](../governance/Design%20System%20Status%20and%20Roadmap.md).
 
-Search the catalog by ID, title, kind or category. Each result points to a focused contract. Load only its dependency closure; visual similarity alone does not establish reusability.
+Use `python3 tools/find.py QUERY` for exact IDs, titles and aliases before broader matches. Use [the staged loader](Agent%20Context%20Loading%20-%20Workflow.md) for the chosen ID. Each result points to a focused contract. Load only its dependency closure; visual similarity alone does not establish reusability.

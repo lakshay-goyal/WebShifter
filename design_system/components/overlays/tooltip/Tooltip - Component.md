@@ -12,6 +12,8 @@ Offer brief supplemental text for an already named control.
 
 [Category index](../Overlays%20-%20Component%20Library.md) · [Runnable HTML](reference/tooltip-reference.html) · [CSS](reference/tooltip.css) · [Metadata](tooltip.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** A short explanation that is also available elsewhere.
@@ -19,8 +21,6 @@ Offer brief supplemental text for an already named control.
 **Avoid:** Essential instructions, interactive links or an unnamed icon action.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -47,8 +47,6 @@ Text wraps in a bounded inline-start anchored panel. Production placement must a
 | --- | --- |
 | `--ss-tooltip-width` | `18rem` |
 | `background / border` | `--ss-color-surface / --ss-color-border` |
-
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
 
 ## Dependencies and adoption
 

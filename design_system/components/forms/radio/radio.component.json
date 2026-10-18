@@ -29,5 +29,9 @@
     "nodeId": "5:994",
     "referenceNodeId": "5:994",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 8,
+  "aliases": [],
+  "summary": "Select exactly one option from a visible set."
 }

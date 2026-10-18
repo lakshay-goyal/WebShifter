@@ -29,5 +29,9 @@
     "nodeId": "5:1040",
     "referenceNodeId": "5:1040",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 9,
+  "aliases": [],
+  "summary": "Control an immediately applied on/off preference."
 }

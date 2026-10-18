@@ -12,6 +12,8 @@ Expose a compact action with an explicit accessible name.
 
 [Category index](../Actions%20-%20Component%20Library.md) · [Runnable HTML](reference/icon-button-reference.html) · [CSS](reference/icon-button.css) · [Metadata](icon-button.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Close, remove, previous or next controls when space is constrained.
@@ -19,8 +21,6 @@ Expose a compact action with an explicit accessible name.
 **Avoid:** Unfamiliar commands that need a visible text label.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -48,12 +48,8 @@ Keep square dimensions; expand hit area without overlapping other targets.
 | `--ss-icon-button-size` | `--ss-control-height` |
 | `radius` | `--ss-radius-control` |
 
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
-
 ## Dependencies and adoption
 
 `button`
-
-Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=3-56)

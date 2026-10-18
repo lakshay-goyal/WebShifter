@@ -30,5 +30,9 @@
     "nodeId": "5:1362",
     "referenceNodeId": "5:1362",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 20,
+  "aliases": [],
+  "summary": "Present contextual feedback that remains visible."
 }

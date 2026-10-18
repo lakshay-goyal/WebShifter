@@ -28,5 +28,11 @@
     "nodeId": "4:1573",
     "referenceNodeId": "4:1573",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 47,
+  "aliases": [
+    "responsive grid"
+  ],
+  "summary": "Create a content-driven grid without tying it to a framework."
 }

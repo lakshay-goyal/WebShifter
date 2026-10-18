@@ -22,5 +22,9 @@
     "nodeId": "5:2928",
     "referenceNodeId": "5:2928",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 61,
+  "aliases": [],
+  "summary": "Allow deliberate selection among product images without autoplay."
 }

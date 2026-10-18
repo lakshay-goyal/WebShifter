@@ -31,5 +31,11 @@
     "nodeId": "5:2004",
     "referenceNodeId": "5:2004",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 41,
+  "aliases": [
+    "product options"
+  ],
+  "summary": "Select a product option using explicit available values."
 }

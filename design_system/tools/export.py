@@ -1,32 +1,29 @@
 """Export selected reference anatomy and its dependency closure; never install/deploy."""
 from pathlib import Path
 import argparse, hashlib, json, re, shutil, sys, subprocess, tempfile
+from vault import Store, selected_ids
+from dependencies import resolve
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--manifest',required=True,type=Path);parser.add_argument('--out',required=True,type=Path)
-    args=parser.parse_args();manifest=json.loads(args.manifest.read_text());catalog=json.loads((ROOT/'design-system.catalog.json').read_text())
+    parser.add_argument('--manifest',type=Path);parser.add_argument('--out',type=Path);parser.add_argument('--id',action='append',default=[]);parser.add_argument('--mode',choices=['export','summary','graph','selected-files'],default='export')
+    args=parser.parse_args();catalog=json.loads((ROOT/'design-system.catalog.json').read_text());manifest=json.loads(args.manifest.read_text()) if args.manifest else {'designSystem':catalog['id'],'designSystemVersion':catalog['version']}
+    requested=args.id+(selected_ids(manifest) if args.manifest else [])
+    if not requested:raise ValueError('Provide --id or --manifest')
     if manifest.get('designSystem')!=catalog['id']:raise ValueError('Design system ID does not match')
     if manifest.get('designSystemVersion')!=catalog['version']:raise ValueError('Pinned version does not match this source checkout')
+    data=resolve(requested)
+    if args.mode!='export':
+        if args.mode=='selected-files':print('\n'.join(data['files']))
+        elif args.mode=='graph':print(json.dumps(data['edges'],separators=(',',':')))
+        else:print(json.dumps({k:data[k] for k in ('requested','resolved','contracts')},separators=(',',':')))
+        return
+    if not args.out:raise ValueError('--out is required for source export')
     out=args.out.resolve()
     if out==ROOT or ROOT in out.parents:raise ValueError('Export outside the central vault to avoid accidental source edits')
     if out.exists() and any(out.iterdir()):raise ValueError('Output must be new or empty; preserve local customizations')
-    byid={e['id']:e for e in catalog['entries']};selected=[];visiting=set()
-    def visit(id):
-        if id in selected:return
-        if id not in byid:raise ValueError('Unknown ID: '+id)
-        if id in visiting:raise ValueError('Dependency cycle at '+id)
-        visiting.add(id)
-        for dep in byid[id]['dependencies']:visit(dep)
-        visiting.remove(id);selected.append(id)
-    requested=[]
-    for key in ('layouts','components','patterns'):
-        ids=manifest.get(key,[])
-        if not isinstance(ids,list) or not all(isinstance(x,str) for x in ids):raise ValueError('Expected ID array: '+key)
-        requested.extend(ids)
-    if not requested:raise ValueError('Select at least one reference')
-    for id in requested:visit(id)
+    store=Store();byid={id:store.get(id) for id in data['resolved']};selected=data['resolved']
     # Validate every input before writing the export.
     fragments={};sources={};styles=[];scripts={}
     for id in selected:
@@ -38,7 +35,7 @@ def main():
         if e.get('js'):scripts[id]=e['js']
         for key in ('doc','html','css','js','metadata'):
             if e.get(key):sources[e[key]]=sha(ROOT/e[key])
-    for path in ['package-lock.json','assets/tailwind.css','tools/build.py','tools/export.py']:sources[path]=sha(ROOT/path)
+    for path in ['package-lock.json','assets/tailwind.css','tools/build.py','tools/export.py','tools/vault.py','tools/dependencies.py','agent-index.json','design-system.config.json']:sources[path]=sha(ROOT/path)
     css_sources=['assets/design-tokens.generated.css','assets/foundation-styles.css',*styles]
     for p in css_sources:sources[p]=sha(ROOT/p)
     for path in ['tokens/design-tokens.build.json','tokens/primitive-design.tokens.json','tokens/semantic-design.tokens.json','tokens/component-design.tokens.json','tokens/resolved-design-tokens.generated.json',*['themes/'+str(p.relative_to(ROOT/'themes')) for p in (ROOT/'themes').rglob('*.tokens.json')]]:sources[path]=sha(ROOT/path)

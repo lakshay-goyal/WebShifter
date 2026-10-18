@@ -12,6 +12,8 @@ Announce a noncritical result without moving focus.
 
 [Category index](../Feedback%20-%20Component%20Library.md) · [Runnable HTML](reference/toast-reference.html) · [CSS](reference/toast.css) · [Metadata](toast.component.json)
 
+[Shared reference and adoption requirements](../../../guides/Universal%20Component%20Contract%20-%20Guide.md)
+
 ## Choose this component
 
 **Use:** Background save or copy completion.
@@ -19,8 +21,6 @@ Announce a noncritical result without moving focus.
 **Avoid:** Errors needing correction, expiring undo or critical payment outcomes.
 
 ## Anatomy and inputs
-
-The reference HTML is the canonical anatomy. Preserve its meaningful elements and label/control relationships when translating it. Replace sample copy, IDs and destinations for the project.
 
 | Input / slot | Contract / default |
 | --- | --- |
@@ -47,8 +47,6 @@ Reference remains in flow. Fixed placement needs safe-area, zoom and obstruction
 | --- | --- |
 | `--ss-toast-width` | `28rem` |
 | `background / border` | `--ss-color-surface / --ss-color-border` |
-
-Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
 
 ## Dependencies and adoption
 

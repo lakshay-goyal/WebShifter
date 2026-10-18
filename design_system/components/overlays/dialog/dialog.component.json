@@ -36,5 +36,12 @@
     "nodeId": "5:1870",
     "referenceNodeId": "5:1870",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 35,
+  "aliases": [
+    "popup",
+    "modal"
+  ],
+  "summary": "Ask for a bounded decision or focused task above the current page."
 }

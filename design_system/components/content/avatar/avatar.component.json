@@ -33,5 +33,9 @@
     "nodeId": "5:1552",
     "referenceNodeId": "5:1552",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 26,
+  "aliases": [],
+  "summary": "Represent a person or organization near their identity."
 }

@@ -22,5 +22,9 @@
     "nodeId": "4:1673",
     "referenceNodeId": "4:1673",
     "coverage": "reference states"
-  }
+  },
+  "schemaVersion": 1,
+  "order": 50,
+  "aliases": [],
+  "summary": "Introduce one offer with a clear next action."
 }
