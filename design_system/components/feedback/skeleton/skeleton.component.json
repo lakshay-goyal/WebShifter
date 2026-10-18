@@ -4,18 +4,41 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/feedback/skeleton/Skeleton - Component.md",
   "html": "components/feedback/skeleton/reference/skeleton-reference.html",
   "css": "components/feedback/skeleton/reference/skeleton.css",
   "dependencies": [],
-  "inputs": [
-    "shape",
-    "busy"
+  "props": [
+    { "name": "variant", "type": "string", "default": "product", "values": ["product", "row", "detail"], "attribute": "data-variant", "classPattern": "ss-skeleton--{value}", "note": "omit the variant for a custom arrangement of media, lines and blocks" },
+    { "name": "width", "type": "string", "default": "medium", "values": ["full", "long", "medium", "short", "tiny"], "attribute": "data-width" },
+    { "name": "size", "type": "string", "default": "text", "values": ["text", "heading"], "attribute": "data-size", "classPattern": "ss-skeleton-line--{value}", "note": "the default text height has no class of its own" }
+  ],
+  "states": [
+    "loading",
+    "static under prefers-reduced-motion"
+  ],
+  "slots": [
+    "media",
+    "line",
+    "block"
   ],
   "customization": [
-    "--ss-skeleton-radius",
-    "fill"
+    { "variable": "--ss-skeleton-radius", "default": "--ss-radius-control", "affects": "corner radius of lines and blocks" },
+    { "variable": "--ss-skeleton-background", "default": "color-mix(in srgb, var(--ss-color-surface-subtle) 70%, var(--ss-color-border))", "affects": "placeholder fill for every part" },
+    { "variable": "--ss-skeleton-highlight", "default": "rgb(255 255 255 / .35)", "affects": "sheen band of the shimmer; ignored when motion is reduced" },
+    { "variable": "--ss-skeleton-gap", "default": "--ss-component-skeleton-gap", "affects": "space between the placeholder parts" },
+    { "variable": "--ss-skeleton-media-radius", "default": "--ss-radius-card", "affects": "corner radius of the media block" },
+    { "variable": "--ss-skeleton-line-height", "default": "0.9rem", "affects": "height of a text line" },
+    { "variable": "--ss-skeleton-heading-height", "default": "1.5rem", "affects": "height of a heading line" },
+    { "variable": "--ss-skeleton-block-height", "default": "--ss-control-height", "affects": "height of a block placeholder such as a button" },
+    { "variable": "--ss-skeleton-item-inline-size", "default": "60%", "affects": "line or block width, set by data-width for the shared steps" }
+  ],
+  "commerceUse": [
+    "collection and search result grids while products load",
+    "account order history and address book rows",
+    "product detail page before the hero image and price arrive",
+    "cart and checkout summaries during a recalculation"
   ],
   "interactionSource": null,
   "metadata": "components/feedback/skeleton/skeleton.component.json",

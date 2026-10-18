@@ -73,8 +73,8 @@
   --ss-color-text-muted: var(--ss-palette-muted);
   --ss-color-warning: var(--ss-palette-amber);
   --ss-color-warning-subtle: var(--ss-palette-amber-soft);
-  --ss-component-alert---ss-alert-fill: var(--ss-color-info-subtle);
-  --ss-component-alert---ss-alert-ink: var(--ss-color-info);
+  --ss-component-alert-fill: var(--ss-color-info-subtle);
+  --ss-component-alert-ink: var(--ss-color-info);
   --ss-component-alert-padding: var(--ss-space-4);
   --ss-component-avatar-background: var(--ss-color-accent-subtle);
   --ss-component-avatar-color: var(--ss-color-text);
@@ -167,6 +167,7 @@
   --ss-radius-control: var(--ss-radius-medium);
   --ss-radius-overlay: var(--ss-radius-large);
   --ss-shadow-raised: 0px 8px 30px 0px rgb(0 0 0 / 0.12);
+  --ss-shadow-subtle: 0px 2px 8px 0px rgb(0 0 0 / 0.1);
   --ss-space-0: 0rem;
   --ss-space-1: 0.25rem;
   --ss-space-10: 2.5rem;

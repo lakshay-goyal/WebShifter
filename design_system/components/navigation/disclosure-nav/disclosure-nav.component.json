@@ -4,19 +4,43 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/navigation/disclosure-nav/Disclosure Navigation - Component.md",
   "html": "components/navigation/disclosure-nav/reference/disclosure-nav-reference.html",
   "css": "components/navigation/disclosure-nav/reference/disclosure-nav.css",
-  "dependencies": [],
   "js": "components/navigation/disclosure-nav/reference/disclosure-nav.js",
-  "inputs": [
+  "dependencies": [],
+  "props": [
+    { "name": "variant", "type": "string", "default": "bordered", "values": ["bordered", "soft", "rail"], "attribute": "data-variant", "classPattern": "ss-disclosure--{value}" },
+    { "name": "open", "type": "boolean", "default": false, "attribute": "open" }
+  ],
+  "states": [
+    "closed",
+    "open",
+    "hover",
+    "focus-visible"
+  ],
+  "slots": [
     "summary",
-    "links"
+    "panel",
+    "links",
+    "static-head"
   ],
   "customization": [
-    "--ss-disclosure-padding",
-    "panel background"
+    { "variable": "--ss-disclosure-padding", "default": "--ss-space-4", "affects": "padding inside every variant" },
+    { "variable": "--ss-disclosure-radius", "default": "--ss-component-disclosure-nav-border-radius", "affects": "corner radius; the rail variant sets 0" },
+    { "variable": "--ss-disclosure-background", "default": "transparent", "affects": "root fill; the soft variant uses the subtle surface" },
+    { "variable": "--ss-disclosure-border-color", "default": "--ss-color-border", "affects": "outer edge; transparent for soft and rail" },
+    { "variable": "--ss-disclosure-divider-color", "default": "--ss-color-border", "affects": "rule between the summary and the link list" },
+    { "variable": "--ss-disclosure-head-color", "default": "--ss-color-text", "affects": "summary text color" },
+    { "variable": "--ss-disclosure-open-color", "default": "--ss-color-action", "affects": "summary color while open" },
+    { "variable": "--ss-disclosure-link-background-hover", "default": "--ss-color-surface-subtle", "affects": "link row hover fill" }
+  ],
+  "commerceUse": [
+    "footer and sidebar category indexes",
+    "mobile menu groups inside a drawer",
+    "help and policy link groups on product pages",
+    "account settings navigation"
   ],
   "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
   "metadata": "components/navigation/disclosure-nav/disclosure-nav.component.json",

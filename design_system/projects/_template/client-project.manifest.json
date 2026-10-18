@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "example-storefront-replace-me",
   "designSystem": "starter-shifter",
-  "designSystemVersion": "0.2.1",
+  "designSystemVersion": "0.3.0",
   "platform": "shopify",
   "surface": "online-store-theme",
   "platformVersion": "REQUIRED: actual theme/API versions",

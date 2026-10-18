@@ -41,7 +41,7 @@ Dependency IDs, native adapter guidance, limitations and source links.
 
 ## Files to add
 
-- `<id>.component.json`: ID/title/kind/category/status/version/doc/html/css/optional js/metadata/dependencies plus useful inputs and customization metadata. Include schemaVersion: 1, unique order, aliases and a concise summary; this metadata generates the catalog entry.
+- `<id>.component.json`: ID/title/kind/category/status/version/doc/html/css/optional js/metadata/dependencies plus structured `props`, `states`, `slots`, `customization` and `commerceUse` metadata (0.3.0+). Include schemaVersion: 1, unique order, aliases and a concise summary; this metadata generates the catalog entry.
 - `reference/<id>-reference.html`: standalone page using shared CSS, plus an isolated `data-reference` section so the exporter can extract it.
 - `reference/<id>.css`: namespaced Tailwind `@apply` source, no duplicated token values.
 - `reference/<id>.js`: optional isolated reference logic, with lifecycle adaptation documented.

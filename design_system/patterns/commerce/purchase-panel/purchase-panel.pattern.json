@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "patterns/commerce/purchase-panel/Product Purchase Panel - Pattern.md",
   "html": "patterns/commerce/purchase-panel/reference/purchase-panel-reference.html",
   "css": "patterns/commerce/purchase-panel/reference/purchase-panel.css",

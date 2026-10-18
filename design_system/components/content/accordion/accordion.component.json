@@ -4,19 +4,35 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/content/accordion/Accordion - Component.md",
   "html": "components/content/accordion/reference/accordion-reference.html",
   "css": "components/content/accordion/reference/accordion.css",
   "dependencies": [],
-  "inputs": [
-    "items",
+  "props": [
+    { "name": "variant", "type": "string", "default": "divided", "values": ["divided", "boxed", "soft"], "attribute": "data-variant", "classPattern": "ss-accordion--{value}" },
+    { "name": "open", "type": "boolean", "default": false, "attribute": "open", "affects": "per details element; panels are independent and multiple may be open" }
+  ],
+  "states": [
     "open",
-    "multiple"
+    "closed",
+    "hover",
+    "focus-visible"
+  ],
+  "slots": [
+    "summary",
+    "content"
   ],
   "customization": [
-    "--ss-accordion-padding",
-    "border / radius"
+    { "variable": "--ss-accordion-padding", "default": "--ss-space-4", "affects": "block padding in the divided rhythm and full padding when boxed or soft" },
+    { "variable": "--ss-accordion-radius", "default": "--ss-radius-control", "affects": "corner radius of boxed and soft panels" },
+    { "variable": "--ss-accordion-border-color", "default": "--ss-color-border", "affects": "separator and panel border color" }
+  ],
+  "commerceUse": [
+    "product detail details, care and shipping panels",
+    "FAQ and returns policy groups",
+    "delivery and payment option explanations",
+    "account settings and address groups"
   ],
   "interactionSource": null,
   "metadata": "components/content/accordion/accordion.component.json",

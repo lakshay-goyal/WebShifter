@@ -1,1 +1,21 @@
-.ss-alert { --ss-alert-ink:var(--ss-component-alert---ss-alert-ink); --ss-alert-fill:var(--ss-component-alert---ss-alert-fill); @apply [padding:var(--ss-component-alert-padding)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-alert-ink)]; @apply [border-radius:var(--ss-alert-radius,var(--ss-radius-control))]; @apply [color:var(--ss-alert-ink)]; @apply [background:var(--ss-alert-fill)]; }.ss-alert[data-tone="danger"] { --ss-alert-ink:var(--ss-color-danger); --ss-alert-fill:var(--ss-color-danger-subtle); }.ss-alert[data-tone="warning"] { --ss-alert-ink:var(--ss-color-warning); --ss-alert-fill:var(--ss-color-warning-subtle); }.ss-alert[data-tone="success"] { --ss-alert-ink:var(--ss-color-success); --ss-alert-fill:var(--ss-color-success-subtle); }.ss-alert h2 { @apply [font-size:var(--ss-type-lead)]; }.ss-alert > :last-child { @apply [margin-block-end:0]; }
+/* Component: Alert. Tones set --ss-alert-ink / --ss-alert-fill; the outline and rail variants paint --ss-alert-surface; a project may override any hook. */
+.ss-alert { @apply flex; @apply [align-items:flex-start]; @apply [gap:var(--ss-alert-gap,var(--ss-space-3))]; @apply [padding:var(--ss-alert-padding,var(--ss-component-alert-padding))]; @apply [border:var(--ss-border-thin)_solid_var(--ss-alert-border-color,transparent)]; @apply [border-radius:var(--ss-alert-radius,var(--ss-radius-control))]; @apply [background:var(--ss-alert-fill,var(--ss-component-alert-fill))]; @apply [color:var(--ss-alert-ink,var(--ss-component-alert-ink))]; @apply [overflow-wrap:anywhere]; @apply [transition:background_var(--ss-duration-fast)_var(--ss-ease-standard),border-color_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-alert-body { @apply grid; @apply [flex:1]; @apply [gap:var(--ss-space-1)]; @apply [min-inline-size:0]; }
+.ss-alert-body > * { @apply [margin:0]; }
+.ss-alert-title, .ss-alert h2 { @apply [margin:0]; @apply [font-size:var(--ss-type-lead)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [line-height:var(--ss-leading-control)]; }
+.ss-alert-message { @apply [margin:0]; @apply [color:inherit]; }
+.ss-alert-icon { @apply [inline-size:1.25rem]; @apply [block-size:1.25rem]; @apply [flex:none]; @apply [margin-block-start:.125rem]; }
+.ss-alert-actions { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; }
+.ss-alert a { @apply [color:inherit]; @apply underline; @apply [text-underline-offset:.2em]; @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-alert a:hover { @apply [text-decoration-thickness:2px]; }
+.ss-alert-close { @apply [display:inline-grid]; @apply [place-items:center]; @apply [inline-size:2rem]; @apply [block-size:2rem]; @apply [flex:none]; @apply [border:var(--ss-border-thin)_solid_transparent]; @apply [border-radius:var(--ss-alert-radius,var(--ss-radius-control))]; @apply [background:transparent]; @apply [color:inherit]; @apply [transition:background_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-alert-close:hover { @apply [background:color-mix(in_srgb,currentColor_12%,transparent)]; }
+.ss-alert-close svg { @apply [inline-size:1rem]; @apply [block-size:1rem]; }
+.ss-alert--info, .ss-alert[data-tone="info"] { --ss-alert-ink:var(--ss-color-info); --ss-alert-fill:var(--ss-color-info-subtle); }
+.ss-alert--success, .ss-alert[data-tone="success"] { --ss-alert-ink:var(--ss-color-success); --ss-alert-fill:var(--ss-color-success-subtle); }
+.ss-alert--warning, .ss-alert[data-tone="warning"] { --ss-alert-ink:var(--ss-color-warning); --ss-alert-fill:var(--ss-color-warning-subtle); }
+.ss-alert--danger, .ss-alert[data-tone="danger"] { --ss-alert-ink:var(--ss-color-danger); --ss-alert-fill:var(--ss-color-danger-subtle); }
+.ss-alert--neutral, .ss-alert[data-tone="neutral"] { --ss-alert-ink:var(--ss-color-text); --ss-alert-fill:var(--ss-color-surface-subtle); }
+.ss-alert--soft, .ss-alert[data-variant="soft"] { @apply [border-color:var(--ss-alert-border-color,transparent)]; }
+.ss-alert--outline, .ss-alert[data-variant="outline"] { @apply [background:var(--ss-alert-surface,var(--ss-color-surface))]; @apply [border-color:var(--ss-alert-border-color,currentColor)]; }
+.ss-alert--rail, .ss-alert[data-variant="rail"] { @apply [background:var(--ss-alert-surface,var(--ss-color-surface))]; @apply [border:0]; @apply [border-inline-start:var(--ss-alert-rail-width,var(--ss-space-1))_solid_var(--ss-alert-rail-color,currentColor)]; }

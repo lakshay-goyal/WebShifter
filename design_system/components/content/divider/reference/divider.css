@@ -1,1 +1,9 @@
-.ss-divider { @apply [border:0]; @apply [border-block-start:var(--ss-border-thin)_solid_var(--ss-divider-color,var(--ss-color-border))]; @apply [margin-block:var(--ss-divider-space,var(--ss-space-6))]; }
+/* Component: Divider. Style, color and spacing come from hooks; the labeled form draws its own rules. */
+.ss-divider { --ss-divider-style:solid; @apply [border:0]; @apply [border-block-start:var(--ss-border-thin)_var(--ss-divider-style)_var(--ss-divider-color,var(--ss-color-border))]; @apply [block-size:0]; @apply [margin-block:var(--ss-divider-space,var(--ss-space-6))]; @apply [margin-inline:0]; }
+.ss-divider[data-variant="solid"], .ss-divider.ss-divider--solid { --ss-divider-style:solid; }
+.ss-divider[data-variant="dashed"], .ss-divider.ss-divider--dashed { --ss-divider-style:dashed; }
+.ss-divider[data-variant="dotted"], .ss-divider.ss-divider--dotted { --ss-divider-style:dotted; }
+.ss-divider:has(.ss-divider-label) { @apply flex; @apply items-center; @apply [gap:var(--ss-space-3)]; @apply [block-size:auto]; @apply [border-block-start:0]; }
+.ss-divider:has(.ss-divider-label)::before, .ss-divider:has(.ss-divider-label)::after { content:""; flex:1 1 auto; border-block-start:var(--ss-border-thin) var(--ss-divider-style,solid) var(--ss-divider-color,var(--ss-color-border)); }
+.ss-divider[data-orientation="vertical"], .ss-divider.ss-divider--vertical { @apply [inline-size:0]; @apply [block-size:auto]; @apply [min-block-size:var(--ss-divider-min-block-size,1.5rem)]; @apply [align-self:stretch]; @apply [border-block-start:0]; @apply [border-inline-start:var(--ss-border-thin)_var(--ss-divider-style)_var(--ss-divider-color,var(--ss-color-border))]; @apply [margin-block:0]; @apply [margin-inline:var(--ss-divider-space,var(--ss-space-6))]; }
+.ss-divider-label { @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-medium)]; @apply [color:var(--ss-color-text-muted)]; @apply [text-align:center]; @apply [overflow-wrap:anywhere]; }

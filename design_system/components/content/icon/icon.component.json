@@ -4,19 +4,33 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/content/icon/Icon - Component.md",
   "html": "components/content/icon/reference/icon-reference.html",
   "css": "components/content/icon/reference/icon.css",
   "dependencies": [],
-  "inputs": [
-    "viewBox",
-    "size",
-    "meaning"
+  "props": [
+    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "attribute": "data-size", "classPattern": "ss-icon--{value}" },
+    { "name": "emphasis", "type": "string", "default": "inherit", "values": ["inherit", "muted", "emphasis"], "attribute": "data-emphasis", "classPattern": "ss-icon--{value}" }
+  ],
+  "states": [
+    "decorative",
+    "standalone-img",
+    "inherits-parent-state"
+  ],
+  "slots": [
+    "artwork",
+    "text-alternative"
   ],
   "customization": [
-    "--ss-icon-size",
-    "--ss-icon-stroke"
+    { "variable": "--ss-icon-size", "default": "1.25rem", "affects": "width and height; sm sets 1rem, lg sets 1.5rem" },
+    { "variable": "--ss-icon-stroke", "default": "2", "affects": "stroke width of every icon" }
+  ],
+  "commerceUse": [
+    "cart, wishlist and header action icons",
+    "delivery and returns markers in product meta",
+    "payment and shipping method markers",
+    "status markers in order and inventory rows"
   ],
   "interactionSource": null,
   "metadata": "components/content/icon/icon.component.json",

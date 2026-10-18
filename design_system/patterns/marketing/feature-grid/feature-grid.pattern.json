@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "marketing",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "patterns/marketing/feature-grid/Feature Grid - Pattern.md",
   "html": "patterns/marketing/feature-grid/reference/feature-grid-reference.html",
   "css": "patterns/marketing/feature-grid/reference/feature-grid.css",

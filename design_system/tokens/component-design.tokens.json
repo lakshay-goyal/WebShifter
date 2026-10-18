@@ -109,10 +109,10 @@
         }
       },
       "alert": {
-        "--ss-alert-ink": {
+        "ink": {
           "$value": "{semantic.color.info}"
         },
-        "--ss-alert-fill": {
+        "fill": {
           "$value": "{semantic.color.info-subtle}"
         },
         "padding": {

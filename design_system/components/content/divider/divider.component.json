@@ -4,17 +4,33 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/content/divider/Divider - Component.md",
   "html": "components/content/divider/reference/divider-reference.html",
   "css": "components/content/divider/reference/divider.css",
   "dependencies": [],
-  "inputs": [
-    "meaning"
+  "props": [
+    { "name": "variant", "type": "string", "default": "solid", "values": ["solid", "dashed", "dotted"], "attribute": "data-variant", "classPattern": "ss-divider--{value}" },
+    { "name": "orientation", "type": "string", "default": "horizontal", "values": ["horizontal", "vertical"], "attribute": "data-orientation", "classPattern": "ss-divider--{value}" }
+  ],
+  "states": [
+    "static",
+    "labeled",
+    "vertical"
+  ],
+  "slots": [
+    "label"
   ],
   "customization": [
-    "--ss-divider-color",
-    "--ss-divider-space"
+    { "variable": "--ss-divider-color", "default": "--ss-color-border", "affects": "line color for every style" },
+    { "variable": "--ss-divider-space", "default": "--ss-space-6", "affects": "space around the rule, inline for vertical" },
+    { "variable": "--ss-divider-min-block-size", "default": "1.5rem", "affects": "minimum height of a vertical rule in a meta row" }
+  ],
+  "commerceUse": [
+    "checkout payment method separation",
+    "order summary voucher and note areas",
+    "product description section breaks",
+    "cart drawer footer separation"
   ],
   "interactionSource": null,
   "metadata": "components/content/divider/divider.component.json",

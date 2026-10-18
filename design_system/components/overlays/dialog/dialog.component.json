@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "overlays",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/overlays/dialog/Modal Dialog - Component.md",
   "html": "components/overlays/dialog/reference/dialog-reference.html",
   "css": "components/overlays/dialog/reference/dialog.css",
@@ -12,14 +12,32 @@
     "button"
   ],
   "js": "components/overlays/dialog/reference/dialog.js",
-  "inputs": [
-    "title",
+  "props": [
+    { "name": "variant", "type": "string", "default": "standard", "values": ["standard", "compact", "wide"], "attribute": "data-variant", "classPattern": "ss-dialog--{value}" }
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "slots": [
     "trigger",
+    "title",
+    "description",
+    "body",
+    "footer",
     "close"
   ],
   "customization": [
-    "--ss-dialog-width",
-    "radius / elevation"
+    { "variable": "--ss-dialog-width", "default": "--ss-overlay-width", "affects": "maximum inline size" },
+    { "variable": "--ss-dialog-radius", "default": "--ss-component-dialog-border-radius", "affects": "corner radius" },
+    { "variable": "--ss-dialog-padding", "default": "--ss-component-dialog-padding", "affects": "inner spacing" },
+    { "variable": "--ss-dialog-backdrop", "default": "rgb(0 0 0 / .55)", "affects": "backdrop scrim color" }
+  ],
+  "commerceUse": [
+    "confirm removing a cart line",
+    "size guides and specification tables",
+    "delivery and returns information",
+    "address selection before checkout"
   ],
   "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
   "metadata": "components/overlays/dialog/dialog.component.json",

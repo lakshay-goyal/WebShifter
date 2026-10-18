@@ -2,6 +2,24 @@
 <html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Price · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"></head>
 <body><main class="ss-demo min-w-0"><header><p>Starter Shifter / commerce</p><h1>Price</h1><p>Present currency amounts, discounts and pricing context consistently.</p><p><a href="../../../../previews/index.html">Component catalog</a> · <a href="../Price%20-%20Component.md">Contract</a></p></header>
+<section class="ss-demo-stage" aria-label="Price variants">
+<h2 class="ss-demo-heading">Three scales, one price line</h2>
+<p class="ss-demo-lead">Choose the scale with <code>data-variant</code> or the <code>ss-price--*</code> class. Sale, range and unavailable states reuse the same subparts.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Standard — <code>data-variant="standard"</code> (default)</p><div class="ss-demo-row"><p class="ss-price"><span class="ss-price-current">USD 32.00</span></p></div><p class="ss-demo-caption">Product detail headers, cart lines and order rows.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Hero — <code>data-variant="hero"</code></p><div class="ss-demo-row"><p class="ss-price ss-price--hero"><span class="ss-price-current">USD 1,299.00</span></p></div><p class="ss-demo-caption">One decisive amount: a single-product landing page or a bundle total.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Compact — <code>data-variant="compact"</code></p><div class="ss-demo-row"><p class="ss-price ss-price--compact"><span class="ss-price-current">USD 32.00</span></p></div><p class="ss-demo-caption">Dense summaries: product cards, cart lines, sticky bars. Sample amount.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Price sale, range and unavailable states">
+<h2 class="ss-demo-heading">Sale, range, unit and unavailable</h2>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Sale — <code>.ss-price-compare</code> + <code>.ss-price-off</code></p><div class="ss-demo-row"><p class="ss-price"><span class="ss-sr-only">Sale price: </span><span class="ss-price-current">USD 32.00</span><span class="ss-sr-only">Regular price: </span><s class="ss-price-compare">USD 40.00</s><span class="ss-price-off">20% off</span></p></div><p class="ss-demo-caption">Only for a real, previously charged reference amount.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Range — “From” wording</p><div class="ss-demo-row"><p class="ss-price"><span class="ss-price-current">From USD 32.00</span></p></div><p class="ss-demo-caption">Variants or sizes with different amounts. Sample range across four options.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Unit note — <code>.ss-price-note</code></p><div class="ss-demo-row"><p class="ss-price"><span class="ss-price-current">USD 32.00</span><span class="ss-price-note">USD 0.32 per 100 ml (sample unit price).</span></p></div><p class="ss-demo-caption">Comparison unit, tax or shipping wording in muted body text.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Unavailable — <code>data-state="unavailable"</code></p><div class="ss-demo-row"><p class="ss-price" data-state="unavailable"><span class="ss-price-current">USD 32.00</span><span class="ss-price-note">No longer available in this sample.</span></p></div><p class="ss-demo-caption">Muted and struck through; never hide the fact that nothing can be bought.</p></div>
+</div>
+</section>
 <section class="ss-demo-stage" aria-label="Price reference" data-reference>
-<p class="ss-price"><span class="ss-sr-only">Sale price: </span><strong>USD 32.00</strong> <span class="ss-muted"><span class="ss-sr-only">Regular price: </span><s>USD 40.00</s></span><span class="ss-price-note">Tax and shipping shown at checkout.</span></p>
+<p class="ss-price"><span class="ss-sr-only">Sample pricing. Sale price: </span><span class="ss-price-current">USD 32.00</span><span class="ss-sr-only">Regular price: </span><s class="ss-price-compare">USD 40.00</s><span class="ss-price-off">20% off</span><span class="ss-price-note">Taxes included. Shipping calculated at checkout.</span></p>
 </section><p class="ss-demo-note">Reference content. Application data and server actions belong to the platform adapter. Change theme from the catalog.</p></main><script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>

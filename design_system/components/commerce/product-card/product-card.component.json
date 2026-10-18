@@ -4,24 +4,55 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/commerce/product-card/Product Card - Component.md",
   "html": "components/commerce/product-card/reference/product-card-reference.html",
   "css": "components/commerce/product-card/reference/product-card.css",
   "dependencies": [
     "card",
     "price",
-    "badge"
+    "badge",
+    "button"
   ],
-  "inputs": [
-    "title / URL",
+  "props": [
+    { "name": "variant", "type": "string", "default": "marketplace", "values": ["marketplace", "editorial", "compact", "horizontal"], "attribute": "data-variant", "classPattern": "ss-product-card--{value}" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "out-of-stock"], "attribute": "data-state", "classPattern": "ss-product-card--{value}" },
+    { "name": "wishlistPressed", "type": "boolean", "default": false, "attribute": "aria-pressed", "affects": "local .ss-product-card-wishlist toggle; label names save or remove" },
+    { "name": "mediaRatio", "type": "string", "default": "4 / 3", "attribute": "--ss-product-image-ratio", "affects": "media aspect ratio; editorial sets 4 / 5" }
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-within",
+    "saved (wishlist)",
+    "out-of-stock",
+    "loading (adapter)"
+  ],
+  "slots": [
     "media",
-    "price / availability",
-    "badge"
+    "link",
+    "badges",
+    "wishlist",
+    "title",
+    "rating",
+    "price",
+    "meta",
+    "actions"
   ],
   "customization": [
-    "--ss-product-image-ratio",
-    "padding / radius"
+    { "variable": "--ss-product-image-ratio", "default": "4 / 3", "affects": "media aspect ratio; editorial sets 4 / 5" },
+    { "variable": "--ss-product-media-radius", "default": "--ss-radius-control", "affects": "media corner radius" },
+    { "variable": "--ss-product-card-padding", "default": "--ss-component-card-padding", "affects": "inner spacing; compact uses --ss-space-3, editorial uses 0" },
+    { "variable": "--ss-product-card-border-hover", "default": "--ss-color-text-muted", "affects": "card border on hover and focus-within" },
+    { "variable": "--ss-product-card-wishlist-color", "default": "--ss-color-text-muted", "affects": "wishlist glyph; saved state uses the danger tone" },
+    { "variable": "--ss-product-card-star-color", "default": "--ss-color-action", "affects": "filled rating stars" },
+    { "variable": "--ss-product-card-rating", "default": "100%", "affects": "filled percentage of the star string, set inline per real score" }
+  ],
+  "commerceUse": [
+    "collection and category grids",
+    "search results and related products",
+    "editorial lookbook and landing pages",
+    "cart cross-sell rails"
   ],
   "interactionSource": null,
   "metadata": "components/commerce/product-card/product-card.component.json",

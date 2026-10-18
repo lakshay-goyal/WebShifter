@@ -4,18 +4,36 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/feedback/progress/Progress Indicator - Component.md",
   "html": "components/feedback/progress/reference/progress-reference.html",
   "css": "components/feedback/progress/reference/progress.css",
   "dependencies": [],
-  "inputs": [
-    "value / max",
-    "label"
+  "props": [
+    { "name": "variant", "type": "string", "default": "standard", "values": ["standard", "slim", "strong"], "attribute": "data-variant", "classPattern": "ss-progress--{value}" },
+    { "name": "tone", "type": "string", "default": null, "values": ["success", "danger"], "attribute": "data-tone", "classPattern": "ss-progress--{value}", "note": "without a tone the fill follows --ss-component-progress-accent-color" },
+    { "name": "state", "type": "string", "default": "determinate", "values": ["determinate", "complete", "indeterminate"], "attribute": "data-state", "note": "indeterminate is a native <progress> without a value attribute; complete sets the success accent" }
+  ],
+  "states": [
+    "determinate",
+    "complete",
+    "indeterminate"
+  ],
+  "slots": [
+    "label",
+    "value"
   ],
   "customization": [
-    "accent-color",
-    "--ss-progress-height"
+    { "variable": "--ss-progress-height", "default": "0.75rem", "affects": "bar thickness; each variant declares its own" },
+    { "variable": "--ss-progress-accent", "default": "--ss-color-action", "affects": "fill colour, overrides every tone" },
+    { "variable": "--ss-progress-track", "default": "--ss-color-surface-subtle", "affects": "track behind the fill" },
+    { "variable": "--ss-progress-radius", "default": "--ss-radius-pill", "affects": "corner radius of track and fill" }
+  ],
+  "commerceUse": [
+    "free-delivery threshold on the cart and product page",
+    "checkout step progress",
+    "loyalty tier progress in the account area",
+    "store-owner product import and stock sync"
   ],
   "interactionSource": null,
   "metadata": "components/feedback/progress/progress.component.json",

@@ -4,21 +4,45 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/checkbox/Checkbox - Component.md",
   "html": "components/forms/checkbox/reference/checkbox-reference.html",
   "css": "components/forms/checkbox/reference/checkbox.css",
   "dependencies": [
     "field"
   ],
-  "inputs": [
-    "name / value",
+  "props": [
+    { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "soft", "tile"], "attribute": "data-variant", "classPattern": "ss-choice--{value}" },
+    { "name": "checked", "type": "boolean", "default": false, "attribute": "checked" },
+    { "name": "indeterminate", "type": "boolean", "default": false, "attribute": "input.indeterminate" },
+    { "name": "disabled", "type": "boolean", "default": false, "attribute": "disabled" },
+    { "name": "invalid", "type": "boolean", "default": false, "attribute": "aria-invalid" }
+  ],
+  "states": [
+    "unchecked",
     "checked",
-    "indeterminate"
+    "indeterminate",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "invalid"
+  ],
+  "slots": [
+    "input",
+    "label",
+    "note"
   ],
   "customization": [
-    "accent-color",
-    "--ss-choice-size"
+    { "variable": "--ss-choice-size", "default": "1.25rem", "affects": "box size of the checkbox and radio control" },
+    { "variable": "--ss-choice-radius", "default": "--ss-radius-small", "affects": "box corner radius; soft and tile wrappers reuse it" },
+    { "variable": "--ss-choice-background", "default": "--ss-color-surface", "affects": "unchecked box fill" },
+    { "variable": "--ss-choice-note-color", "default": "--ss-color-text-muted", "affects": "secondary note line" }
+  ],
+  "commerceUse": [
+    "collection and search filters",
+    "product add-ons and gift options",
+    "price-drop and restock consent",
+    "comparison selection"
   ],
   "interactionSource": null,
   "metadata": "components/forms/checkbox/checkbox.component.json",

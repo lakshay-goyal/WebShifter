@@ -1,6 +1,6 @@
 {
   "format": "starter-shifter-source-registry-1",
-  "systemVersion": "0.2.1",
+  "systemVersion": "0.3.0",
   "items": [
     {
       "id": "button",
@@ -565,7 +565,8 @@
       "dependencies": [
         "card",
         "price",
-        "badge"
+        "badge",
+        "button"
       ],
       "files": [
         "components/commerce/product-card/Product Card - Component.md",

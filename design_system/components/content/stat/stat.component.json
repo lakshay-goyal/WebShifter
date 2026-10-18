@@ -4,21 +4,39 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/content/stat/Metric Card - Component.md",
   "html": "components/content/stat/reference/stat-reference.html",
   "css": "components/content/stat/reference/stat.css",
   "dependencies": [
     "card"
   ],
-  "inputs": [
-    "label / value",
-    "period",
-    "comparison"
+  "props": [
+    { "name": "variant", "type": "string", "default": "standard", "values": ["standard", "soft", "inline"], "attribute": "data-variant", "classPattern": "ss-stat--{value}" },
+    { "name": "trend", "type": "string", "default": null, "values": ["up", "down", "flat"], "attribute": "data-trend", "classPattern": "ss-stat--{value}" },
+    { "name": "state", "type": "string", "default": "current", "values": ["current", "stale", "loading"], "attribute": "data-state" }
+  ],
+  "states": [
+    "current",
+    "stale",
+    "loading",
+    "unavailable"
+  ],
+  "slots": [
+    "label",
+    "value",
+    "trend",
+    "note"
   ],
   "customization": [
-    "--ss-stat-size",
-    "surface / radius"
+    { "variable": "--ss-stat-size", "default": "--ss-type-h2", "affects": "value size; inline sets --ss-type-lead" },
+    { "variable": "--ss-card-background", "default": "--ss-color-surface", "affects": "inherited card fill; soft remaps it to --ss-color-surface-subtle" }
+  ],
+  "commerceUse": [
+    "store dashboard revenue and orders tiles",
+    "product performance panels",
+    "inventory and fulfillment summaries",
+    "marketing campaign reporting"
   ],
   "interactionSource": null,
   "metadata": "components/content/stat/stat.component.json",

@@ -3,7 +3,7 @@ id: tooltip
 title: Tooltip
 type: component
 status: reference
-version: 0.2.0
+version: 0.3.0
 tags: [design-system, overlays]
 ---
 # Tooltip
@@ -16,46 +16,62 @@ Offer brief supplemental text for an already named control.
 
 ## Choose this component
 
-**Use:** A short explanation that is also available elsewhere.
+**Use:** a short, supplementary explanation attached to a control that already has a visible or
+accessible name — shipping estimates, fee lines, disabled-state reasons.
 
-**Avoid:** Essential instructions, interactive links or an unnamed icon action.
+**Avoid:** essential information, form errors, rich content, or touch-only surfaces where hover does
+not exist; those belong inline or in a dialog.
+
+| Need | Variant |
+| --- | --- |
+| Standard explanation on a surface | `surface` |
+| Higher-emphasis hint over photography | `contrast` |
+| Short hint on a compact icon control | `compact` |
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| trigger | Already has an accessible name. |
-| description | Short plain text linked with aria-describedby. |
+| `data-tooltip` | Wrapper attribute consumed by the reference script. |
+| trigger | The already-named control (`<button>`); the tooltip must never replace its label. |
+| `role="tooltip"` + `hidden` | The bubble starts hidden; the script toggles it on hover, focus, Escape and blur. |
+| `aria-describedby` | The trigger points at the bubble id so screen readers hear it after the name. |
+| `data-variant` / `ss-tooltip--*` | `surface` (default), `contrast`, `compact`. |
 
 ## Variants, states and behavior
 
-Hidden, pointer-visible, focus-visible and dismissed. Escape dismisses until hover/focus exits.
+Three surfaces: the default token-driven bubble, a contrast bubble for busy imagery, and a compact
+bubble for icon controls. The reference script opens on pointer enter or focus, closes on pointer
+leave, blur or Escape, and resets the dismissed state so refocusing shows it again — the behavior the
+tooltip check exercises.
 
-Reference shows on hover or focus, permits pointer movement over the tooltip, and closes on Escape. Touch users should still understand the control without it.
+Static gallery bubbles are `aria-hidden` demonstration surfaces; only the canonical tooltip carries
+`role="tooltip"`. Positioning is a single below-the-trigger anchor; the platform adapter may replace
+it with a maintained positioning helper without changing the markup contract.
 
 ## Accessibility
 
-Tooltip is noninteractive with role=tooltip. Keep focus on the trigger; use a popover/dialog for interactive content.
+Tooltips supplement, never replace, labels. Keep the bubble text short (one sentence), avoid
+interactive content inside it, and never show it on touch-only devices without an alternative
+access path. Escape must close the bubble without closing any parent dialog.
 
 ## Responsive and content rules
 
-Text wraps in a bounded inline-start anchored panel. Production placement must avoid clipping near viewport edges.
+Bubbles cap at 18rem (14rem compact) and 65vw so they never force page overflow at 320px. Long
+wording belongs in helper text beside the control instead.
 
 ## Customize
 
-| Property or local variable | Default token / rule |
-| --- | --- |
-| `--ss-tooltip-width` | `18rem` |
-| `background / border` | `--ss-color-surface / --ss-color-border` |
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `--ss-tooltip-width` | `18rem` | Maximum bubble width. |
+| `--ss-tooltip-radius` | `--ss-component-tooltip-border-radius` | Corner radius. |
+| `--ss-tooltip-background` | `--ss-component-tooltip-background` | Bubble fill. |
+| `--ss-tooltip-color` | `--ss-component-tooltip-color` | Bubble text color. |
 
 ## Dependencies and adoption
 
-`button`
+Depends on `button` for the reference trigger. The platform adapter owns content, positioning policy
+and analytics; initialize the script once per page.
 
-Copy this reference with its dependency closure using [the agent workflow](../../../guides/Component%20First%20Development%20-%20Agent%20Workflow.md); load the shared CSS once. Reference status means an executable starting point, with project integration and assistive-technology acceptance still required. Platform adapters are separate from this canonical HTML. The JavaScript in [tooltip.js](reference/tooltip.js) implements the local interaction; initialize it after markup and dispose listeners when your runtime unmounts it.
-
-## Source
-
-Interaction reference: [WAI tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/). Agency styling and composition are local decisions.
-
-[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1920)
+[Figma design](https://www.figma.com/design/AExtmMlUIInMerzAK8300z?node-id=5-1920)

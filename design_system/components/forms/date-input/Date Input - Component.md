@@ -3,7 +3,7 @@ id: date-input
 title: Date input
 type: component
 status: reference
-version: 0.2.0
+version: 0.3.0
 tags: [design-system, forms]
 ---
 # Date input
@@ -16,40 +16,73 @@ Collect a calendar date using native browser controls.
 
 ## Choose this component
 
-**Use:** Delivery dates, birthdays and date filters.
+**Use:** delivery and pickup dates, rental start and end dates, release windows, return or repair collection dates.
 
-**Avoid:** Time instants or complex appointment scheduling.
+**Avoid:** time-of-day, recurring schedules or instant timestamps; a date input carries no timezone. Avoid it when the platform's native picker is unreliable in the target browser — provide a typed fallback through the adapter instead of hand-rolling a calendar.
+
+| Need | Variant |
+| --- | --- |
+| Date field in a standard form or checkout step | `outline` |
+| Date on a tinted panel, summary or returns drawer | `filled` |
+| Dense booking line that should stay light | `underline` |
+| Bounded window | any variant + `min` / `max` + written help |
+| Missing or out-of-range value | `aria-invalid="true"` + danger message |
+| Choice temporarily closed | `disabled` + explanation |
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| value | ISO yyyy-mm-dd for the control. |
-| min / max | Valid date bounds, explained to users. |
-| name | Stable field key. |
+| `data-variant` / `ss-input--outline\|filled\|underline` | Shared text-input variant; default is `outline`. |
+| `class` | `ss-input ss-date` — `ss-date` carries the indicator styling only. |
+| `type="date"` | Keep the native control; do not rebuild the calendar. |
+| `value` / `min` / `max` | ISO `yyyy-mm-dd`; the rendered format follows the browser locale. |
+| `id` + `<label for>` | Required visible label; never rely on the placeholder text. |
+| help slot | `.ss-date-help` (also carries `.ss-field-help`) under the control; `.ss-input-error` when the message explains an error. |
 
 ## Variants, states and behavior
 
-Empty, populated, invalid, focused and disabled. Picker appearance varies by browser.
+The three appearances are the shared input variants; the date input adds tabular numerals and a
+platform-indicator treatment (opacity, pointer cursor and a dimmed disabled indicator, where the browser
+exposes `::-webkit-calendar-picker-indicator`). The reference shows every variant plus chosen, bounded,
+invalid and disabled states.
 
-Keep date-only values distinct from UTC timestamps. Server validates availability and business rules.
+States are native: empty, chosen, focus-visible (the shared 3px outline), invalid (danger border plus
+message), out-of-range (the browser refuses the value; state the window in words) and disabled. Keyboard
+entry in the locale's order, the picker and clear behavior belong to the browser, so keep the input
+untouched. Dates are calendar days, not instants: never mix them with UTC timestamps — validate
+availability, blackout dates and business rules on the server.
 
 ## Accessibility
 
-Use a label and format guidance when needed. Preserve browser keyboard and picker controls.
+A visible label is required; a format hint helps when the locale order is ambiguous. Link the help and
+error text with `aria-describedby`. Do not remove the native picker indicator or hide the field behind a
+custom calendar that keyboard users cannot reach. Announce an accepted date through the surrounding form
+status, not through colour alone.
 
 ## Responsive and content rules
 
-Confirm supported locale and browser behavior. Offer an accessible typed alternative when native support is insufficient.
+The control fills its container and never overflows at 320px; the platform decides the rendered field
+width. Keep help text to one or two lines. If the picker is unsupported or the business needs a narrow
+window, explain the accepted range in the label or help text rather than relying on the picker's own
+constraints.
 
 ## Customize
 
-| Property or local variable | Default token / rule |
-| --- | --- |
-| `shape / typography` | `Shared input tokens` |
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `--ss-date-gap` | `--ss-space-2` | Space between label, control and help text. |
+| `--ss-date-indicator-opacity` | `.65` | Opacity of the platform calendar indicator. |
+
+Shape, fill, border and text colour come from the shared `text-input` hooks (`--ss-input-radius`,
+`--ss-input-background`, `--ss-input-border-color`, `--ss-input-padding-x`,
+`--ss-input-min-block-size`).
 
 ## Dependencies and adoption
 
-`text-input`
+`text-input` (shared variants and states). No JavaScript. The only local class is `.ss-date-help`, so an
+exported fragment stays styled without the field wrapper; it is applied next to `.ss-field-help` for
+convention. The platform adapter owns availability windows, blackout dates, server validation, locale
+handling and any typed-date fallback for browsers with limited native support.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1114)

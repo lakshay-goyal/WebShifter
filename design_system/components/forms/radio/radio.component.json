@@ -4,21 +4,46 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/radio/Radio Group - Component.md",
   "html": "components/forms/radio/reference/radio-reference.html",
   "css": "components/forms/radio/reference/radio.css",
   "dependencies": [
     "checkbox"
   ],
-  "inputs": [
-    "name",
-    "value / checked",
-    "legend"
+  "props": [
+    { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "soft", "tile"], "attribute": "data-variant", "classPattern": "ss-choice--{value}" },
+    { "name": "checked", "type": "boolean", "default": false, "attribute": "checked" },
+    { "name": "disabled", "type": "boolean", "default": false, "attribute": "disabled" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "sold-out"], "attribute": "data-state" },
+    { "name": "invalid", "type": "boolean", "default": false, "attribute": "aria-invalid" }
+  ],
+  "states": [
+    "unselected",
+    "selected",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "sold-out",
+    "invalid"
+  ],
+  "slots": [
+    "input",
+    "label",
+    "note",
+    "price"
   ],
   "customization": [
-    "accent-color",
-    "spacing"
+    { "variable": "--ss-choice-size", "default": "1.25rem", "affects": "size of the radio control" },
+    { "variable": "--ss-choice-radius", "default": "--ss-radius-small", "affects": "soft and tile wrapper radius" },
+    { "variable": "--ss-choice-background", "default": "--ss-color-surface", "affects": "unselected control fill" },
+    { "variable": "--ss-choice-note-color", "default": "--ss-color-text-muted", "affects": "ETA and availability lines" }
+  ],
+  "commerceUse": [
+    "delivery method and speed",
+    "payment method",
+    "gift wrap and packaging choice",
+    "subscription or plan selection"
   ],
   "interactionSource": null,
   "metadata": "components/forms/radio/radio.component.json",

@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "patterns/commerce/media-gallery/Product Media Gallery - Pattern.md",
   "html": "patterns/commerce/media-gallery/reference/media-gallery-reference.html",
   "css": "patterns/commerce/media-gallery/reference/media-gallery.css",

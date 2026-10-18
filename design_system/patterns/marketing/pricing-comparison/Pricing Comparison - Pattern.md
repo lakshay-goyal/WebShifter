@@ -2,7 +2,7 @@
 id: pricing-comparison
 type: pattern
 status: reference
-version: 0.2.0
+version: 0.3.0
 ---
 # Pricing comparison
 

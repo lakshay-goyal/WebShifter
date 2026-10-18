@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "layouts/cluster/Cluster - Layout.md",
   "html": "layouts/cluster/reference/cluster-reference.html",
   "css": "layouts/cluster/reference/cluster.css",

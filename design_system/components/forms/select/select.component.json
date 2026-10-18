@@ -4,21 +4,43 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/select/Select - Component.md",
   "html": "components/forms/select/reference/select-reference.html",
   "css": "components/forms/select/reference/select.css",
   "dependencies": [
     "text-input"
   ],
-  "inputs": [
+  "props": [
+    { "name": "variant", "type": "string", "default": "outline", "values": ["outline", "filled", "underline"], "attribute": "data-variant", "classPattern": "ss-input--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "attribute": "data-size", "classPattern": "ss-input--{value}" },
+    { "name": "multiple", "type": "boolean", "default": false, "attribute": "multiple" },
+    { "name": "required", "type": "boolean", "default": false, "attribute": "required" }
+  ],
+  "states": [
+    "empty",
+    "chosen",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "invalid"
+  ],
+  "slots": [
+    "label",
     "options",
-    "placeholder",
-    "required"
+    "help"
   ],
   "customization": [
-    "radius / color",
-    "--ss-select-padding-end"
+    { "variable": "--ss-select-padding-end", "default": "--ss-space-10", "affects": "space reserved for the chevron" },
+    { "variable": "--ss-select-chevron", "default": "inline SVG data URI", "affects": "chevron image of a single select" },
+    { "variable": "--ss-select-chevron-size", "default": ".75rem", "affects": "chevron width; height follows the image ratio" },
+    { "variable": "--ss-select-gap", "default": "--ss-space-2", "affects": "space between label, control and help text" }
+  ],
+  "commerceUse": [
+    "collection sort and result filters",
+    "ship-to country and region fields",
+    "cart gift wrap and delivery options",
+    "seller status and reason pickers"
   ],
   "interactionSource": null,
   "metadata": "components/forms/select/select.component.json",

@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "layouts/grid/Responsive Grid - Layout.md",
   "html": "layouts/grid/reference/grid-reference.html",
   "css": "layouts/grid/reference/grid.css",

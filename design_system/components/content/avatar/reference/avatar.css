@@ -1,1 +1,11 @@
-.ss-avatar { @apply [display:inline-grid]; @apply [place-items:center]; @apply [inline-size:var(--ss-avatar-size,3rem)]; @apply [block-size:var(--ss-avatar-size,3rem)]; @apply [border-radius:var(--ss-avatar-radius,var(--ss-radius-pill))]; @apply [background:var(--ss-component-avatar-background)]; @apply [color:var(--ss-component-avatar-color)]; @apply [font-weight:var(--ss-component-avatar-font-weight)]; @apply overflow-hidden; @apply [flex:none]; }.ss-avatar img { @apply [inline-size:100%]; @apply [block-size:100%]; @apply object-cover; }
+/* Component: Avatar. Size, radius and ink come from hooks; the status dot is a decorative pseudo-element. */
+.ss-avatar { @apply relative; @apply inline-grid; @apply [place-items:center]; @apply [inline-size:var(--ss-avatar-size,3rem)]; @apply [block-size:var(--ss-avatar-size,3rem)]; @apply [border-radius:var(--ss-avatar-radius,var(--ss-radius-pill))]; @apply [background:var(--ss-avatar-background,var(--ss-component-avatar-background))]; @apply [color:var(--ss-avatar-color,var(--ss-component-avatar-color))]; @apply [font-size:var(--ss-avatar-font-size,var(--ss-type-small))]; @apply [font-weight:var(--ss-component-avatar-font-weight)]; @apply [line-height:var(--ss-leading-control)]; @apply [flex:none]; @apply [overflow:visible]; }
+.ss-avatar img { @apply [inline-size:100%]; @apply [block-size:100%]; @apply object-cover; @apply [border-radius:inherit]; }
+.ss-avatar[data-variant="square"], .ss-avatar.ss-avatar--square { --ss-avatar-radius:var(--ss-radius-control); }
+.ss-avatar[data-size="sm"], .ss-avatar.ss-avatar--sm { --ss-avatar-size:2rem; --ss-avatar-font-size:.75rem; --ss-avatar-status-size:.5rem; }
+.ss-avatar[data-size="lg"], .ss-avatar.ss-avatar--lg { --ss-avatar-size:4rem; --ss-avatar-font-size:var(--ss-type-body); --ss-avatar-status-size:.75rem; }
+.ss-avatar[data-status]::after { content:""; position:absolute; inset-block-end:0; inset-inline-end:0; inline-size:var(--ss-avatar-status-size,.625rem); block-size:var(--ss-avatar-status-size,.625rem); border:var(--ss-border-strong) solid var(--ss-color-surface); border-radius:var(--ss-radius-pill); background:var(--ss-avatar-status-color,var(--ss-color-text-muted)); }
+.ss-avatar[data-status="online"] { --ss-avatar-status-color:var(--ss-color-success); }
+.ss-avatar[data-status="away"] { --ss-avatar-status-color:var(--ss-color-warning); }
+.ss-avatar[data-status="busy"] { --ss-avatar-status-color:var(--ss-color-danger); }
+.ss-avatar[data-status="offline"] { --ss-avatar-status-color:var(--ss-color-text-muted); }

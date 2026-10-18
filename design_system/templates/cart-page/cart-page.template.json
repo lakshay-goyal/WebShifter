@@ -4,7 +4,7 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "templates/cart-page/Cart Page - Page Recipe.md",
   "html": "templates/cart-page/reference/cart-page-reference.html",
   "dependencies": [

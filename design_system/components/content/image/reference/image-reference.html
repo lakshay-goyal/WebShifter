@@ -2,6 +2,25 @@
 <html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Responsive image · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"></head>
 <body><main class="ss-demo min-w-0"><header><p>Starter Shifter / content</p><h1>Responsive image</h1><p>Display meaningful imagery with reserved space and appropriate alternatives.</p><p><a href="../../../../previews/index.html">Component catalog</a> · <a href="../Responsive%20Image%20-%20Component.md">Contract</a></p></header>
+<section class="ss-demo-stage" aria-label="Image ratios">
+<h2 class="ss-demo-heading">Four reserved ratios</h2>
+<p class="ss-demo-lead">Set the ratio with <code>data-ratio</code> or the <code>ss-image--*</code> class so the layout never shifts while the file loads.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Product — <code>data-ratio="product"</code> (default)</p><div class="ss-image"><img src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="Sample illustration of a green canvas tote" loading="lazy"></div><p class="ss-demo-caption">4:5 for product detail media and collection cards.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Square — <code>data-ratio="square"</code></p><div class="ss-image ss-image--square"><img src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="Sample illustration of a green canvas tote" loading="lazy"></div><p class="ss-demo-caption">1:1 for swatches, thumbnails and grid tiles that must line up.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Wide — <code>data-ratio="wide"</code></p><div class="ss-image" data-ratio="wide"><img src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="Sample illustration of a green canvas tote" loading="lazy"></div><p class="ss-demo-caption">16:9 for editorial banners and category headers.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Portrait — <code>data-ratio="portrait"</code></p><div class="ss-image" data-ratio="portrait"><img src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="Sample illustration of a green canvas tote" loading="lazy"></div><p class="ss-demo-caption">3:4 for lookbook and lifestyle crops.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Image fit and missing state">
+<h2 class="ss-demo-heading">Fit and missing images</h2>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Cover — <code>data-fit="cover"</code> (default)</p><div class="ss-image"><img src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="Sample illustration of a green canvas tote" loading="lazy"></div><p class="ss-demo-caption">Crops to fill the frame; keep defining product features inside the safe area.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Contain — <code>data-fit="contain"</code></p><div class="ss-image" data-fit="contain"><img src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="Sample illustration of a green canvas tote" loading="lazy"></div><p class="ss-demo-caption">Shows the whole file on the placeholder fill, for diagrams and size charts.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Missing image — <code>ss-image-placeholder</code></p><div class="ss-image" data-ratio="square"><div class="ss-image-placeholder">Product photo coming soon</div></div><p class="ss-demo-caption">Reserve the same box and say so; never show a broken image or a stock photo of a different product.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Direct image use</p><img class="ss-image ss-image--square" src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="Sample illustration of a green canvas tote" loading="lazy"><p class="ss-demo-caption">Existing markup that puts <code>ss-image</code> straight on <code>&lt;img&gt;</code> keeps working.</p></div>
+</div>
+</section>
 <section class="ss-demo-stage" aria-label="Responsive image reference" data-reference>
-<figure><img class="ss-image" src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="Illustration of a green canvas tote" loading="lazy"><figcaption class="ss-muted">Original sample illustration; replace with approved photography.</figcaption></figure>
+<figure><div class="ss-image" data-ratio="product"><img src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="Sample illustration of a green canvas tote on a pale background" loading="lazy"></div><figcaption class="ss-muted">Sample illustration. Replace with approved product photography at the same ratio.</figcaption></figure>
 </section><p class="ss-demo-note">Reference content. Application data and server actions belong to the platform adapter. Change theme from the catalog.</p></main><script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>

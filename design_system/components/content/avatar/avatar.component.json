@@ -4,21 +4,40 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/content/avatar/Avatar - Component.md",
   "html": "components/content/avatar/reference/avatar-reference.html",
   "css": "components/content/avatar/reference/avatar.css",
   "dependencies": [
     "cluster"
   ],
-  "inputs": [
+  "props": [
+    { "name": "variant", "type": "string", "default": "circle", "values": ["circle", "square"], "attribute": "data-variant", "classPattern": "ss-avatar--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "attribute": "data-size" },
+    { "name": "status", "type": "string", "default": null, "values": ["online", "away", "busy", "offline"], "attribute": "data-status" }
+  ],
+  "states": [
     "image",
+    "initials-fallback",
+    "with-status-dot"
+  ],
+  "slots": [
     "initials",
-    "name"
+    "image",
+    "status-dot"
   ],
   "customization": [
-    "--ss-avatar-size",
-    "--ss-avatar-radius"
+    { "variable": "--ss-avatar-size", "default": "3rem", "affects": "width and height; sm sets 2rem, lg sets 4rem" },
+    { "variable": "--ss-avatar-radius", "default": "--ss-radius-pill", "affects": "circle radius; the square variant sets --ss-radius-control" },
+    { "variable": "--ss-avatar-background", "default": "--ss-component-avatar-background", "affects": "initials fill" },
+    { "variable": "--ss-avatar-color", "default": "--ss-component-avatar-color", "affects": "initials color" },
+    { "variable": "--ss-avatar-status-color", "default": "--ss-color-text-muted", "affects": "status dot; each data-status value sets its own" }
+  ],
+  "commerceUse": [
+    "review author rows on product pages",
+    "account menu and header trigger",
+    "saved address book entries",
+    "support and account team lists"
   ],
   "interactionSource": null,
   "metadata": "components/content/avatar/avatar.component.json",

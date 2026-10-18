@@ -4,21 +4,36 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/content/image/Responsive Image - Component.md",
   "html": "components/content/image/reference/image-reference.html",
   "css": "components/content/image/reference/image.css",
   "dependencies": [],
-  "inputs": [
-    "src / alt",
-    "width / height",
-    "srcset / sizes",
-    "loading"
+  "props": [
+    { "name": "ratio", "type": "string", "default": "product", "values": ["product", "square", "wide", "portrait"], "attribute": "data-ratio", "classPattern": "ss-image--{value}" },
+    { "name": "fit", "type": "string", "default": "cover", "values": ["cover", "contain"], "attribute": "data-fit", "classPattern": "ss-image--{value}" }
+  ],
+  "states": [
+    "loading",
+    "loaded",
+    "missing"
+  ],
+  "slots": [
+    "image",
+    "placeholder",
+    "caption"
   ],
   "customization": [
-    "--ss-image-ratio",
-    "--ss-image-fit",
-    "--ss-image-radius"
+    { "variable": "--ss-image-ratio", "default": "4 / 5", "affects": "reserved aspect ratio; each data-ratio value sets its own" },
+    { "variable": "--ss-image-fit", "default": "cover", "affects": "object-fit inside the reserved box" },
+    { "variable": "--ss-image-radius", "default": "--ss-radius-card", "affects": "corner radius of the frame and the image" },
+    { "variable": "--ss-image-background", "default": "--ss-color-surface-subtle", "affects": "fill behind contain images and the missing-image placeholder" }
+  ],
+  "commerceUse": [
+    "product detail media gallery",
+    "collection and search result grids",
+    "editorial and campaign banners",
+    "size charts and diagram content"
   ],
   "interactionSource": null,
   "metadata": "components/content/image/image.component.json",

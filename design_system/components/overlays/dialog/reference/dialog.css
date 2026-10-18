@@ -1,1 +1,16 @@
-.ss-dialog { @apply [inline-size:min(var(--ss-dialog-width,var(--ss-overlay-width)),calc(100%_-_var(--ss-space-8)))]; @apply [max-block-size:calc(100dvh_-_var(--ss-space-8))]; @apply [overflow:auto]; @apply [padding:var(--ss-component-dialog-padding)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-component-dialog-border-radius)]; @apply [background:var(--ss-component-dialog-background)]; @apply [color:var(--ss-component-dialog-color)]; @apply [box-shadow:var(--ss-component-dialog-box-shadow)]; }.ss-dialog::backdrop { @apply [background:rgb(0_0_0_/_.55)]; }
+/* Component: Dialog. Native <dialog> for top-layer behavior; .ss-dialog-preview styles static examples. */
+.ss-dialog { @apply [inline-size:min(var(--ss-dialog-width,var(--ss-overlay-width)),calc(100%_-_var(--ss-space-8)))]; @apply [max-block-size:calc(100dvh_-_var(--ss-space-8))]; @apply [overflow:auto]; @apply [padding:var(--ss-dialog-padding,var(--ss-component-dialog-padding))]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-dialog-radius,var(--ss-component-dialog-border-radius))]; @apply [background:var(--ss-component-dialog-background)]; @apply [color:var(--ss-component-dialog-color)]; @apply [box-shadow:var(--ss-component-dialog-box-shadow)]; }
+.ss-dialog::backdrop { background: var(--ss-dialog-backdrop, rgb(0 0 0 / .55)); }
+.ss-dialog[open] { @apply [transition:opacity_var(--ss-duration-normal)_var(--ss-ease-standard),transform_var(--ss-duration-normal)_var(--ss-ease-standard)]; }
+@starting-style { .ss-dialog[open] { opacity:0; transform:translateY(var(--ss-space-2)); } }
+.ss-dialog--compact, .ss-dialog[data-variant="compact"] { --ss-dialog-width:26rem; --ss-dialog-padding:var(--ss-space-5); }
+.ss-dialog--wide, .ss-dialog[data-variant="wide"] { --ss-dialog-width:46rem; }
+.ss-dialog-preview { @apply [position:static]; @apply [inline-size:100%]; @apply [max-block-size:none]; @apply [margin:0]; }
+.ss-dialog-header { @apply flex; @apply [align-items:flex-start]; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-4)]; }
+.ss-dialog-title { @apply [font-size:var(--ss-type-lead)]; @apply [margin:0]; }
+.ss-dialog-description { @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; @apply [margin:var(--ss-space-2)_0_0]; }
+.ss-dialog-body { @apply [margin-block-start:var(--ss-space-4)]; }
+.ss-dialog-footer { @apply flex; @apply flex-wrap; @apply [justify-content:flex-end]; @apply [gap:var(--ss-space-3)]; @apply [margin-block-start:var(--ss-space-6)]; }
+.ss-dialog-close { @apply inline-flex; @apply items-center; @apply justify-center; @apply [inline-size:2.25rem]; @apply [block-size:2.25rem]; @apply [padding:0]; @apply [border:0]; @apply [border-radius:var(--ss-radius-control)]; @apply [background:transparent]; @apply [color:var(--ss-color-text-muted)]; @apply cursor-pointer; @apply [flex:none]; }
+.ss-dialog-close:hover { @apply [background:var(--ss-color-surface-subtle)]; @apply [color:var(--ss-color-text)]; }
+.ss-dialog-close svg { @apply [inline-size:1.25rem]; @apply [block-size:1.25rem]; }

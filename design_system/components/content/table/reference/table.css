@@ -1,1 +1,19 @@
-.ss-table-scroll { @apply [overflow-x:auto]; @apply [max-inline-size:100%]; }.ss-table { @apply [inline-size:100%]; @apply [border-collapse:collapse]; @apply [text-align:start]; }.ss-table caption { @apply [text-align:start]; @apply [font-weight:var(--ss-weight-bold)]; @apply [padding-block-end:var(--ss-space-3)]; }.ss-table th,.ss-table td { @apply [text-align:start]; @apply [padding:var(--ss-table-cell-padding,var(--ss-space-3))]; @apply [border-block-end:var(--ss-border-thin)_solid_var(--ss-color-border)]; }.ss-table thead { @apply [background:var(--ss-color-surface-subtle)]; }
+/* Component: Data table. Row rhythm and header paint come from hooks; numeric cells align to the end. */
+.ss-table-scroll { @apply [overflow-x:auto]; @apply [max-inline-size:100%]; @apply [min-inline-size:0]; }
+.ss-table { @apply [inline-size:100%]; @apply [border-collapse:collapse]; @apply [text-align:start]; }
+.ss-table caption { @apply [text-align:start]; @apply [font-weight:var(--ss-weight-bold)]; @apply [color:var(--ss-color-text)]; @apply [padding-block-end:var(--ss-space-3)]; @apply [overflow-wrap:anywhere]; }
+.ss-table th, .ss-table td { @apply [text-align:start]; @apply [vertical-align:top]; @apply [padding:var(--ss-table-cell-padding,var(--ss-space-3))]; @apply [border-block-end:var(--ss-border-thin)_solid_var(--ss-table-border-color,var(--ss-color-border))]; @apply [overflow-wrap:anywhere]; }
+.ss-table thead th { @apply [color:var(--ss-table-header-color,var(--ss-color-text))]; @apply [font-weight:var(--ss-weight-strong)]; @apply [background:var(--ss-table-header-background,var(--ss-color-surface-subtle))]; }
+.ss-table-num { @apply [text-align:end]; @apply [font-variant-numeric:tabular-nums]; @apply [white-space:nowrap]; }
+.ss-table tbody tr:hover { @apply [background:var(--ss-table-row-hover,var(--ss-color-surface-subtle))]; }
+.ss-table-empty { @apply [text-align:center]; @apply [color:var(--ss-color-text-muted)]; @apply [padding:var(--ss-space-6)_var(--ss-space-3)]; }
+.ss-table[data-variant="standard"], .ss-table.ss-table--standard { --ss-table-header-background:var(--ss-color-surface-subtle); --ss-table-row-hover:var(--ss-color-surface-subtle); }
+.ss-table[data-variant="striped"], .ss-table.ss-table--striped { --ss-table-row-hover:var(--ss-color-accent-subtle); }
+.ss-table[data-variant="striped"] tbody tr:nth-child(even), .ss-table.ss-table--striped tbody tr:nth-child(even) { @apply [background:var(--ss-color-surface-subtle)]; }
+.ss-table[data-variant="striped"] tbody tr:hover, .ss-table.ss-table--striped tbody tr:hover { @apply [background:var(--ss-color-accent-subtle)]; }
+.ss-table[data-variant="minimal"], .ss-table.ss-table--minimal { --ss-table-header-background:transparent; }
+.ss-table[data-variant="minimal"] th, .ss-table.ss-table--minimal th { @apply [background:transparent]; @apply [padding-inline:0]; }
+.ss-table[data-variant="minimal"] td, .ss-table.ss-table--minimal td { @apply [border-block-end:0]; @apply [padding-inline:0]; }
+.ss-table[data-variant="minimal"] thead th, .ss-table.ss-table--minimal thead th { @apply [border-block-end:var(--ss-border-thin)_solid_var(--ss-table-border-color,var(--ss-color-border))]; }
+.ss-table--sm, .ss-table[data-size="sm"] { @apply [font-size:var(--ss-type-small)]; --ss-table-cell-padding:var(--ss-space-2); }
+@media (pointer: coarse) { .ss-table--sm, .ss-table[data-size="sm"] { --ss-table-cell-padding:var(--ss-space-3); } }

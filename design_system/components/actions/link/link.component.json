@@ -4,19 +4,35 @@
   "kind": "component",
   "category": "actions",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/actions/link/Link - Component.md",
   "html": "components/actions/link/reference/link-reference.html",
   "css": "components/actions/link/reference/link.css",
   "dependencies": [],
-  "inputs": [
+  "props": [
+    { "name": "variant", "type": "string", "default": "inline", "values": ["inline", "navigation", "subtle", "cta"], "attribute": "data-variant", "classPattern": "ss-link--{value}" },
+    { "name": "current", "type": "boolean", "default": false, "attribute": "aria-current" }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "current"
+  ],
+  "slots": [
     "label",
     "href",
-    "external"
+    "icon-end"
   ],
   "customization": [
-    "color",
-    "text underline offset"
+    { "variable": "--ss-link-color", "default": "--ss-color-action", "affects": "resting color" },
+    { "variable": "--ss-link-color-hover", "default": "--ss-color-action-hover", "affects": "hover color" },
+    { "variable": "--ss-link-underline-offset", "default": ".2em", "affects": "distance between text and underline" }
+  ],
+  "commerceUse": [
+    "policy and guidance links in product details",
+    "header, footer and breadcrumb navigation",
+    "end-of-rail calls to action on collection pages",
+    "support and order-status help links"
   ],
   "interactionSource": null,
   "metadata": "components/actions/link/link.component.json",

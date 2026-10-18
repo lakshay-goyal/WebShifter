@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/commerce/quantity-selector/Quantity Selector - Component.md",
   "html": "components/commerce/quantity-selector/reference/quantity-selector-reference.html",
   "css": "components/commerce/quantity-selector/reference/quantity-selector.css",
@@ -13,14 +13,43 @@
     "button"
   ],
   "js": "components/commerce/quantity-selector/reference/quantity-selector.js",
-  "inputs": [
-    "min / max / step",
-    "value",
-    "name"
+  "props": [
+    { "name": "variant", "type": "string", "default": "outline", "values": ["outline", "soft", "separated"], "attribute": "data-variant", "classPattern": "ss-quantity--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "attribute": "data-size" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "invalid"], "attribute": "data-state", "classPattern": "ss-quantity--invalid", "affects": "root danger border for adapters that mark the field invalid without a real input attribute" },
+    { "name": "min", "type": "number", "default": 1, "affects": "disables the decrease step at the bound" },
+    { "name": "max", "type": "number", "default": 10, "affects": "disables the increase step at the bound" },
+    { "name": "step", "type": "number", "default": 1, "affects": "amount added or removed per click" },
+    { "name": "value", "type": "number", "default": 1, "affects": "current quantity; invalid typed values are preserved" },
+    { "name": "name", "type": "string", "default": "quantity", "affects": "submitted field key" }
+  ],
+  "states": [
+    "default",
+    "at-min",
+    "at-max",
+    "invalid (aria-invalid)",
+    "updating (aria-busy)",
+    "disabled"
+  ],
+  "slots": [
+    "label",
+    "input",
+    "step-down",
+    "step-up",
+    "help",
+    "error"
   ],
   "customization": [
-    "--ss-quantity-width",
-    "gap"
+    { "variable": "--ss-quantity-width", "default": "3.5rem", "affects": "width of the numeric input; small sets 3rem" },
+    { "variable": "--ss-quantity-radius", "default": "--ss-radius-control", "affects": "corner radius of the group and separated cells" },
+    { "variable": "--ss-quantity-background", "default": "--ss-color-surface", "affects": "group fill; soft sets --ss-color-surface-subtle" },
+    { "variable": "--ss-quantity-button-size", "default": "--ss-control-height", "affects": "step button square size; small sets 2.5rem (2.75rem on touch)" }
+  ],
+  "commerceUse": [
+    "product detail purchase panel",
+    "cart line quantity edit",
+    "bundle or kit quantity steps",
+    "quick order and bulk entry forms"
   ],
   "interactionSource": null,
   "metadata": "components/commerce/quantity-selector/quantity-selector.component.json",

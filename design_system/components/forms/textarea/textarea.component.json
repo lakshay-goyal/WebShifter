@@ -4,20 +4,39 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/textarea/Textarea - Component.md",
   "html": "components/forms/textarea/reference/textarea-reference.html",
   "css": "components/forms/textarea/reference/textarea.css",
   "dependencies": [
     "text-input"
   ],
-  "inputs": [
-    "rows",
-    "name / maxlength"
+  "props": [
+    { "name": "variant", "type": "string", "default": "outline", "values": ["outline", "filled", "underline"], "attribute": "data-variant", "classPattern": "ss-textarea--{value}" },
+    { "name": "rows", "type": "number", "default": 4, "attribute": "rows" },
+    { "name": "maxlength", "type": "number", "default": null, "attribute": "maxlength" }
+  ],
+  "states": [
+    "focus-visible",
+    "invalid",
+    "disabled",
+    "readonly"
+  ],
+  "slots": [
+    "label",
+    "value",
+    "count-row",
+    "message"
   ],
   "customization": [
-    "--ss-textarea-min-height",
-    "font / border"
+    { "variable": "--ss-textarea-min-height", "default": "8rem", "affects": "minimum height before the user resizes" },
+    { "variable": "--ss-textarea-meta-color", "default": "--ss-color-text-muted", "affects": "hint and character-count row" }
+  ],
+  "commerceUse": [
+    "order and delivery notes at checkout",
+    "gift message on a product or cart",
+    "product personalisation requests",
+    "return reason and support messages"
   ],
   "interactionSource": null,
   "metadata": "components/forms/textarea/textarea.component.json",

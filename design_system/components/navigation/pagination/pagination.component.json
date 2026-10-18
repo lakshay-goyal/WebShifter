@@ -4,18 +4,43 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/navigation/pagination/Pagination - Component.md",
   "html": "components/navigation/pagination/reference/pagination-reference.html",
   "css": "components/navigation/pagination/reference/pagination.css",
   "dependencies": [],
-  "inputs": [
-    "page / total",
-    "href",
-    "previous / next"
+  "props": [
+    { "name": "variant", "type": "string", "default": "boxed", "values": ["boxed", "pill", "minimal"], "attribute": "data-variant", "classPattern": "ss-pagination--{value}" },
+    { "name": "current", "type": "boolean", "default": false, "attribute": "aria-current" },
+    { "name": "disabled", "type": "boolean", "default": false, "classPattern": "ss-pagination-disabled" }
+  ],
+  "states": [
+    "current",
+    "hover",
+    "focus-visible",
+    "unavailable"
+  ],
+  "slots": [
+    "previous",
+    "pages",
+    "next",
+    "ellipsis",
+    "summary"
   ],
   "customization": [
-    "gap / radius"
+    { "variable": "--ss-pagination-gap", "default": "--ss-component-pagination-gap", "affects": "space between page controls" },
+    { "variable": "--ss-pagination-radius", "default": "--ss-radius-control", "affects": "control radius; the pill variant uses the pill radius" },
+    { "variable": "--ss-pagination-border-color", "default": "--ss-color-border", "affects": "control edge; transparent for the minimal variant" },
+    { "variable": "--ss-pagination-border-color-hover", "default": "--ss-color-text-muted", "affects": "control edge on hover" },
+    { "variable": "--ss-pagination-current-background", "default": "--ss-color-action", "affects": "current page fill" },
+    { "variable": "--ss-pagination-current-color", "default": "--ss-color-on-action", "affects": "current page text" },
+    { "variable": "--ss-pagination-disabled-color", "default": "--ss-color-text-muted", "affects": "unavailable Previous and Next text" }
+  ],
+  "commerceUse": [
+    "collection and search result pages",
+    "order history and account record lists",
+    "admin product and customer tables",
+    "review lists on product detail pages"
   ],
   "interactionSource": null,
   "metadata": "components/navigation/pagination/pagination.component.json",

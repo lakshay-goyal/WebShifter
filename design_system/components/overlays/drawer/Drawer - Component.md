@@ -3,12 +3,12 @@ id: drawer
 title: Drawer
 type: component
 status: reference
-version: 0.2.0
+version: 0.3.0
 tags: [design-system, overlays]
 ---
 # Drawer
 
-Use a side-aligned modal for a short contextual task.
+Use an edge-aligned modal for a short contextual task.
 
 [Category index](../Overlays%20-%20Component%20Library.md) · [Runnable HTML](reference/drawer-reference.html) · [CSS](reference/drawer.css) · [Metadata](drawer.component.json)
 
@@ -16,47 +16,63 @@ Use a side-aligned modal for a short contextual task.
 
 ## Choose this component
 
-**Use:** Cart review and filters on constrained screens.
+**Use:** cart summaries, mobile filter and sort sheets, category navigation, saved-item quick views — tasks users complete without losing the page beneath.
 
-**Avoid:** Permanent sidebar navigation or nested modal workflows.
+**Avoid:** deletions or payments needing full attention, and any second drawer stacked over another layer.
+
+| Need | Variant |
+| --- | --- |
+| Cart, saved items, desktop filters | `end` (default) |
+| Navigation and account menus on compact screens | `start` |
+| Mobile filter/sort sheets with one-handed reach | `bottom` |
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| title / close | Same requirements as dialog. |
-| side | Logical inline-end by default. |
-| content | Short task with intentional focus target. |
+| `data-variant` / `ss-drawer--*` | `end` (default), `start`, `bottom`. |
+| `data-open-dialog` / `data-close-dialog` | Shared trigger/close conventions with the dialog component. |
+| `.ss-drawer-handle` | Grab handle for the bottom variant only; decorative (`aria-hidden`). |
+| `.ss-drawer-header` / `-title` / `-description` / `-body` / `-footer` | Slot classes; footer stacks one prominent action above a quieter one. |
+| `--ss-drawer-width` | Inline size of end/start drawers (default 26rem). |
 
 ## Variants, states and behavior
 
-Closed and open. Drawer reuses the native dialog lifecycle and modal semantics.
+The drawer reuses the native `<dialog>` contract: top layer, backdrop, focus trap and Escape
+dismissal, with `dialog.js` returning focus to the trigger. End and start variants pin to the
+inline edges at full height; the bottom variant becomes a sheet capped at 80dvh with a rounded top
+edge and grab handle. Only one drawer may be open at a time, and a cart drawer must not open
+automatically on page load.
 
-Call showModal; close through the button or Escape. Reference has its own behavior script so it runs independently. Do not load dialog and drawer scripts against the same trigger twice.
+The reference includes static `.ss-drawer-preview` surfaces so all three edges are visible without
+duplicating interactive layers.
 
 ## Accessibility
 
-Initial focus enters the close control and returns to opener after close. A drawer is still a labelled modal, not an offscreen generic div.
+Announce the drawer by its title (`aria-labelledby`), keep a visible close control, and never rely on
+the backdrop click alone for dismissal. Keep the checkout action reachable above the mobile browser
+chrome: the footer sits inside the drawer's scroll region, so test with the address bar visible.
+Filter sheets must return focus to the "Filter" trigger when closed.
 
 ## Responsive and content rules
 
-At narrow widths it can fill most of the screen; internal content scrolls and the close control stays reachable.
+End/start drawers cap at 26rem and shrink to full width below that. Bottom sheets keep their primary
+action in the first 480px of content. Long item lists scroll inside the body region; keep the
+header (title + close) and footer (primary action) outside the scrolled area when the platform allows
+position: sticky.
 
 ## Customize
 
-| Property or local variable | Default token / rule |
-| --- | --- |
-| `--ss-drawer-width` | `28rem` |
-| `border / surface` | `--ss-color-border / --ss-color-surface` |
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `--ss-drawer-width` | `26rem` | Inline size for end/start variants. |
+| `--ss-drawer-backdrop` | `rgb(0 0 0 / .55)` | Scrim color. |
+| `--ss-dialog-padding` | `--ss-component-dialog-padding` | Inner spacing (shared with dialog). |
 
 ## Dependencies and adoption
 
-`dialog`
-
-Copy this reference with its dependency closure using [the agent workflow](../../../guides/Component%20First%20Development%20-%20Agent%20Workflow.md); load the shared CSS once. Reference status means an executable starting point, with project integration and assistive-technology acceptance still required. Platform adapters are separate from this canonical HTML. The JavaScript in [drawer.js](reference/drawer.js) implements the local interaction; initialize it after markup and dispose listeners when your runtime unmounts it.
-
-## Source
-
-Interaction reference: [Native dialog lifecycle](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog). Agency styling and composition are local decisions.
+Depends on `dialog` for the shared dialog contract and script conventions. The platform adapter owns
+cart data, filter state, focus restoration targets and analytics; the reference content is sample
+data only.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1896)

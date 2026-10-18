@@ -4,21 +4,39 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/feedback/empty-state/Empty State - Component.md",
   "html": "components/feedback/empty-state/reference/empty-state-reference.html",
   "css": "components/feedback/empty-state/reference/empty-state.css",
   "dependencies": [
     "button"
   ],
-  "inputs": [
-    "heading",
-    "body",
-    "action"
+  "props": [
+    { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "panel", "inline"], "attribute": "data-variant", "classPattern": "ss-empty--{value}" }
+  ],
+  "states": [
+    "first use",
+    "no results",
+    "empty collection"
+  ],
+  "slots": [
+    "icon",
+    "title",
+    "description",
+    "actions"
   ],
   "customization": [
-    "--ss-empty-padding",
-    "heading font"
+    { "variable": "--ss-empty-padding", "default": "--ss-space-12 --ss-space-4", "affects": "padding of the plain and panel variants" },
+    { "variable": "--ss-empty-padding-compact", "default": "--ss-space-4", "affects": "padding of the inline variant" },
+    { "variable": "--ss-empty-radius", "default": "--ss-component-empty-state-border-radius", "affects": "corner radius of the panel frame" },
+    { "variable": "--ss-empty-background", "default": "transparent", "affects": "panel fill" },
+    { "variable": "--ss-empty-border-color", "default": "--ss-color-border", "affects": "panel dashed border colour" }
+  ],
+  "commerceUse": [
+    "no search or filter results in the catalogue",
+    "empty wishlist and saved-for-later lists",
+    "empty cart for a first-time shopper",
+    "empty address book and order history in the account area"
   ],
   "interactionSource": null,
   "metadata": "components/feedback/empty-state/empty-state.component.json",

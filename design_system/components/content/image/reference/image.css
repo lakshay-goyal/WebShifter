@@ -1,1 +1,10 @@
-.ss-image { @apply [inline-size:100%]; @apply [aspect-ratio:var(--ss-image-ratio,4_/_3)]; @apply [object-fit:var(--ss-image-fit,cover)]; @apply [border-radius:var(--ss-image-radius,var(--ss-radius-card))]; }
+/* Component: Image. Ratio, fit, radius and placeholder fill come from hooks; the wrapper reserves space. */
+.ss-image { @apply block; @apply [inline-size:100%]; @apply [aspect-ratio:var(--ss-image-ratio,4_/_5)]; @apply [border-radius:var(--ss-image-radius,var(--ss-radius-card))]; @apply [background:var(--ss-image-background,var(--ss-color-surface-subtle))]; @apply [overflow:hidden]; }
+.ss-image > img { @apply [display:block]; @apply [inline-size:100%]; @apply [block-size:100%]; @apply [object-fit:var(--ss-image-fit,cover)]; }
+img.ss-image { @apply [block-size:auto]; @apply [object-fit:var(--ss-image-fit,cover)]; }
+.ss-image[data-ratio="product"], .ss-image.ss-image--product { --ss-image-ratio:4 / 5; }
+.ss-image[data-ratio="square"], .ss-image.ss-image--square { --ss-image-ratio:1 / 1; }
+.ss-image[data-ratio="wide"], .ss-image.ss-image--wide { --ss-image-ratio:16 / 9; }
+.ss-image[data-ratio="portrait"], .ss-image.ss-image--portrait { --ss-image-ratio:3 / 4; }
+.ss-image[data-fit="contain"], .ss-image.ss-image--contain { --ss-image-fit:contain; }
+.ss-image-placeholder { @apply grid; @apply [place-items:center]; @apply [gap:var(--ss-space-2)]; @apply [block-size:100%]; @apply [inline-size:100%]; @apply [min-block-size:8rem]; @apply [padding:var(--ss-space-4)]; @apply [background:var(--ss-image-background,var(--ss-color-surface-subtle))]; @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; @apply [text-align:center]; @apply [overflow-wrap:anywhere]; }

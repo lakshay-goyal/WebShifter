@@ -4,7 +4,7 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "templates/product-page/Product Detail Page - Page Recipe.md",
   "html": "templates/product-page/reference/product-page-reference.html",
   "dependencies": [

@@ -1,1 +1,8 @@
+/* Component: Icon. Size is hook-driven, emphasis is a data attribute, and the stroke follows currentColor. */
 .ss-icon { @apply [inline-size:var(--ss-icon-size,1.25rem)]; @apply [block-size:var(--ss-icon-size,1.25rem)]; @apply [fill:none]; @apply [stroke:currentColor]; @apply [stroke-width:var(--ss-icon-stroke,2)]; @apply [stroke-linecap:round]; @apply [stroke-linejoin:round]; @apply [vertical-align:middle]; @apply [flex:none]; }
+.ss-icon[data-size="sm"], .ss-icon.ss-icon--sm { --ss-icon-size:1rem; }
+.ss-icon[data-size="lg"], .ss-icon.ss-icon--lg { --ss-icon-size:1.5rem; }
+.ss-icon[data-emphasis="muted"], .ss-icon.ss-icon--muted { @apply [color:var(--ss-color-text-muted)]; }
+.ss-icon[data-emphasis="emphasis"], .ss-icon.ss-icon--emphasis { @apply [color:var(--ss-color-action)]; }
+.ss-icon-row { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-4)]; @apply [min-inline-size:0]; }
+.ss-icon-item { @apply inline-flex; @apply items-center; @apply [gap:var(--ss-space-2)]; @apply [min-inline-size:0]; }

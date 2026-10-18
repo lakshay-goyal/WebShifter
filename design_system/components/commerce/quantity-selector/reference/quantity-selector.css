@@ -1,1 +1,26 @@
-.ss-quantity { @apply flex; @apply [gap:var(--ss-component-quantity-selector-gap)]; @apply items-center; @apply flex-wrap; }.ss-quantity input { @apply [inline-size:var(--ss-quantity-width,5rem)]; @apply text-center; }
+/* Component: Quantity selector. Steppers stay native buttons so the quantity script and the keyboard both work. */
+.ss-quantity { --ss-quantity-radius:var(--ss-radius-control); --ss-quantity-background:var(--ss-color-surface); @apply inline-flex; @apply [align-items:stretch]; @apply [min-inline-size:0]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-quantity-radius,var(--ss-radius-control))]; @apply [background:var(--ss-quantity-background,var(--ss-color-surface))]; @apply overflow-hidden; }
+.ss-quantity-button { @apply inline-flex; @apply items-center; @apply justify-center; @apply [flex:none]; @apply [inline-size:var(--ss-quantity-button-size,var(--ss-control-height))]; @apply [min-block-size:var(--ss-quantity-button-size,var(--ss-control-height))]; @apply [border:0]; @apply [background:transparent]; @apply [color:var(--ss-color-text)]; @apply [font-size:1.25em]; @apply [line-height:1]; @apply cursor-pointer; @apply [transition:background_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-quantity-button:hover:not(:disabled) { @apply [background:var(--ss-color-surface-subtle)]; }
+.ss-quantity-button:active:not(:disabled) { @apply [background:var(--ss-color-accent-subtle)]; }
+.ss-quantity-button:disabled { @apply [opacity:.6]; @apply cursor-not-allowed; }
+.ss-quantity-button[aria-disabled="true"] { @apply [color:var(--ss-color-text-muted)]; @apply cursor-not-allowed; }
+.ss-quantity-input, .ss-quantity input { @apply [inline-size:var(--ss-quantity-width,3.5rem)]; @apply [min-inline-size:0]; @apply [flex:0_1_auto]; @apply [padding:var(--ss-space-1)]; @apply [border:0]; @apply [border-inline:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [background:transparent]; @apply [color:var(--ss-color-text)]; @apply text-center; @apply [font:inherit]; @apply [font-variant-numeric:tabular-nums]; }
+.ss-quantity-value { @apply inline-flex; @apply items-center; @apply justify-center; }
+.ss-quantity input[type="number"] { @apply [appearance:textfield]; }
+.ss-quantity input::-webkit-outer-spin-button, .ss-quantity input::-webkit-inner-spin-button { @apply [appearance:none]; @apply [margin:0]; }
+.ss-quantity-button:focus-visible, .ss-quantity input:focus-visible { @apply [outline-offset:-3px]; }
+.ss-quantity input[aria-invalid="true"] { @apply [color:var(--ss-color-danger)]; @apply [border-color:var(--ss-color-danger)]; }
+.ss-quantity:has(input[aria-invalid="true"]) { @apply [border-color:var(--ss-color-danger)]; @apply [border-width:var(--ss-border-strong)]; }
+.ss-quantity--invalid, .ss-quantity[data-state="invalid"] { @apply [border-color:var(--ss-color-danger)]; @apply [border-width:var(--ss-border-strong)]; }
+.ss-quantity--invalid input, .ss-quantity[data-state="invalid"] input { @apply [color:var(--ss-color-danger)]; }
+.ss-quantity[aria-busy="true"] { @apply cursor-progress; @apply [opacity:.85]; }
+.ss-quantity:has(input:disabled) { @apply [background:var(--ss-color-surface-subtle)]; @apply [opacity:.6]; }
+.ss-quantity--outline, .ss-quantity[data-variant="outline"] { --ss-quantity-background:var(--ss-color-surface); @apply [border-color:var(--ss-color-border)]; }
+.ss-quantity--soft, .ss-quantity[data-variant="soft"] { --ss-quantity-background:var(--ss-color-surface-subtle); @apply [border-color:transparent]; }
+.ss-quantity--soft .ss-quantity-button:hover:not(:disabled), .ss-quantity[data-variant="soft"] .ss-quantity-button:hover:not(:disabled) { @apply [background:var(--ss-color-surface)]; }
+.ss-quantity--separated, .ss-quantity[data-variant="separated"] { @apply [border:0]; @apply [background:none]; @apply [gap:var(--ss-space-2)]; @apply overflow-visible; }
+.ss-quantity--separated .ss-quantity-button, .ss-quantity[data-variant="separated"] .ss-quantity-button { @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-quantity-radius,var(--ss-radius-control))]; @apply [background:var(--ss-quantity-background,var(--ss-color-surface))]; }
+.ss-quantity--separated input, .ss-quantity[data-variant="separated"] input { @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-quantity-radius,var(--ss-radius-control))]; @apply [background:var(--ss-quantity-background,var(--ss-color-surface))]; }
+.ss-quantity--sm, .ss-quantity[data-size="sm"] { --ss-quantity-button-size:2.5rem; --ss-quantity-width:3rem; @apply [font-size:var(--ss-type-small)]; }
+@media (pointer: coarse) { .ss-quantity--sm, .ss-quantity[data-size="sm"] { --ss-quantity-button-size:2.75rem; } }

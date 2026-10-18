@@ -2,6 +2,23 @@
 <html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Breadcrumbs · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"></head>
 <body><main class="ss-demo min-w-0"><header><p>Starter Shifter / navigation</p><h1>Breadcrumbs</h1><p>Show a page’s position within a hierarchy.</p><p><a href="../../../../previews/index.html">Component catalog</a> · <a href="../Breadcrumbs%20-%20Component.md">Contract</a></p></header>
+<section class="ss-demo-stage" aria-label="Breadcrumbs variants">
+<h2 class="ss-demo-heading">Three surface treatments, one trail</h2>
+<p class="ss-demo-lead">Choose the treatment with <code>data-variant</code> or the <code>ss-breadcrumbs--*</code> class. Item order, separators and the current-page state never change.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Plain — <code>data-variant="plain"</code></p><div class="ss-demo-row"><nav aria-label="Breadcrumb, plain example"><ol class="ss-breadcrumbs ss-breadcrumbs--plain"><li><a href="#breadcrumbs-variants">Home</a></li><li><a href="#breadcrumbs-variants">Collections</a></li><li aria-current="page">Totes</li></ol></nav></div><p class="ss-demo-caption">Default. Sits directly above a product or collection title without adding a surface.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Soft — <code>data-variant="soft"</code></p><div class="ss-demo-row"><nav aria-label="Breadcrumb, soft example"><ol class="ss-breadcrumbs ss-breadcrumbs--soft"><li><a href="#breadcrumbs-variants">Home</a></li><li><a href="#breadcrumbs-variants">Collections</a></li><li aria-current="page">Totes</li></ol></nav></div><p class="ss-demo-caption">A quiet band inside cards, panels and account sections.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Bordered — <code>data-variant="bordered"</code></p><div class="ss-demo-row"><nav aria-label="Breadcrumb, bordered example"><ol class="ss-breadcrumbs ss-breadcrumbs--bordered"><li><a href="#breadcrumbs-variants">Home</a></li><li><a href="#breadcrumbs-variants">Collections</a></li><li aria-current="page">Totes</li></ol></nav></div><p class="ss-demo-caption">Needs a visible edge: toolbars, dense tables and filtered collection headers.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Breadcrumbs states and long trails">
+<h2 class="ss-demo-heading">States and content extremes</h2>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Current page — <code>li[aria-current="page"]</code></p><div class="ss-demo-row"><nav aria-label="Breadcrumb, current page example"><ol class="ss-breadcrumbs"><li><a href="#breadcrumbs-states">Home</a></li><li aria-current="page">Totes</li></ol></nav></div><p class="ss-demo-caption">The last item is plain text at full text color and medium weight; it never links to itself.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Hover and focus</p><div class="ss-demo-row"><nav aria-label="Breadcrumb, hover example"><ol class="ss-breadcrumbs"><li><a href="#breadcrumbs-states">Hover me</a></li><li><a href="#breadcrumbs-states">or tab to me</a></li><li aria-current="page">Current</li></ol></nav></div><p class="ss-demo-caption">Ancestor links are muted until hover or focus-visible, then return to full text color with an underline.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Long trail wraps</p><div class="ss-demo-row"><nav aria-label="Breadcrumb, deep trail example"><ol class="ss-breadcrumbs"><li><a href="#breadcrumbs-states">Home</a></li><li><a href="#breadcrumbs-states">Collections</a></li><li><a href="#breadcrumbs-states">Bags</a></li><li><a href="#breadcrumbs-states">Totes</a></li><li><a href="#breadcrumbs-states">Canvas</a></li><li aria-current="page">Everyday canvas tote</li></ol></nav></div><p class="ss-demo-caption">Wraps instead of clipping at 320px. A deep trail may collapse middle levels behind a “…” link that keeps an accessible name.</p></div>
+</div>
+</section>
 <section class="ss-demo-stage" aria-label="Breadcrumbs reference" data-reference>
-<nav aria-label="Breadcrumb"><ol class="ss-breadcrumbs"><li><a href="#home">Home</a></li><li><a href="#bags">Bags</a></li><li aria-current="page">Canvas tote</li></ol></nav>
+<nav aria-label="Breadcrumb"><ol class="ss-breadcrumbs"><li><a href="#breadcrumbs-reference">Home</a></li><li><a href="#breadcrumbs-reference">Collections</a></li><li aria-current="page">Totes</li></ol></nav>
 </section><p class="ss-demo-note">Reference content. Application data and server actions belong to the platform adapter. Change theme from the catalog.</p></main><script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>

@@ -4,22 +4,47 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/commerce/cart-item/Cart Item - Component.md",
   "html": "components/commerce/cart-item/reference/cart-item-reference.html",
   "css": "components/commerce/cart-item/reference/cart-item.css",
   "dependencies": [
     "price"
   ],
-  "inputs": [
-    "line key",
-    "title / options",
-    "quantity / total",
+  "props": [
+    { "name": "variant", "type": "string", "default": "row", "values": ["row", "compact", "panel"], "attribute": "data-variant", "classPattern": "ss-cart-item--{value}" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "unavailable"], "attribute": "data-state", "classPattern": "ss-cart-item--{value}" },
+    { "name": "lineKey", "type": "string", "default": "", "affects": "stable platform cart-line identifier; every action targets it" },
+    { "name": "quantity", "type": "number", "default": 1, "affects": "server-confirmed quantity shown next to the remove action" }
+  ],
+  "states": [
+    "default",
+    "updating",
+    "failed",
+    "unavailable",
+    "removed"
+  ],
+  "slots": [
+    "media",
+    "details",
+    "title",
+    "variant",
+    "quantity",
+    "price",
+    "note",
+    "actions",
     "remove"
   ],
   "customization": [
-    "--ss-cart-image-size",
-    "gap / separator"
+    { "variable": "--ss-cart-image-size", "default": "6rem", "affects": "square media size; compact sets 3.5rem" },
+    { "variable": "--ss-cart-item-radius", "default": "--ss-radius-control", "affects": "media corner radius" },
+    { "variable": "--ss-cart-item-remove-color", "default": "--ss-color-text-muted", "affects": "quiet remove glyph" }
+  ],
+  "commerceUse": [
+    "cart page line list",
+    "cart drawer and mini-bag",
+    "checkout order review",
+    "saved-for-later and back-in-stock lines"
   ],
   "interactionSource": null,
   "metadata": "components/commerce/cart-item/cart-item.component.json",

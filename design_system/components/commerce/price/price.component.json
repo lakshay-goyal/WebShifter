@@ -4,19 +4,41 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/commerce/price/Price - Component.md",
   "html": "components/commerce/price/reference/price-reference.html",
   "css": "components/commerce/price/reference/price.css",
   "dependencies": [],
-  "inputs": [
-    "amount / currency",
-    "compare-at",
-    "unit / tax"
+  "props": [
+    { "name": "variant", "type": "string", "default": "standard", "values": ["standard", "hero", "compact"], "attribute": "data-variant", "classPattern": "ss-price--{value}" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "unavailable"], "attribute": "data-state", "classPattern": "ss-price--{value}" }
+  ],
+  "states": [
+    "default",
+    "sale",
+    "range",
+    "unavailable",
+    "unit-price"
+  ],
+  "slots": [
+    "current",
+    "compare",
+    "off",
+    "note"
   ],
   "customization": [
-    "--ss-price-size",
-    "sale / comparison"
+    { "variable": "--ss-price-size", "default": "--ss-type-lead", "affects": "amount scale; hero and compact set their own default" },
+    { "variable": "--ss-price-color", "default": "--ss-color-text", "affects": "base amount color" },
+    { "variable": "--ss-price-compare-color", "default": "--ss-color-text-muted", "affects": "compare-at amount color" },
+    { "variable": "--ss-price-off-color", "default": "--ss-color-success", "affects": "discount text on the soft success chip" },
+    { "variable": "--ss-price-off-background", "default": "--ss-color-success-subtle", "affects": "discount chip fill" },
+    { "variable": "--ss-price-gap", "default": "--ss-space-2", "affects": "gap between amount, compare-at and discount" }
+  ],
+  "commerceUse": [
+    "product detail purchase panel",
+    "product card and collection grid",
+    "cart line and order summary totals",
+    "bundle and comparison pricing"
   ],
   "interactionSource": null,
   "metadata": "components/commerce/price/price.component.json",

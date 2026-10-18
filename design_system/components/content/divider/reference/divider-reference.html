@@ -2,6 +2,25 @@
 <html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Divider · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"></head>
 <body><main class="ss-demo min-w-0"><header><p>Starter Shifter / content</p><h1>Divider</h1><p>Separate groups when spacing alone is insufficient.</p><p><a href="../../../../previews/index.html">Component catalog</a> · <a href="../Divider%20-%20Component.md">Contract</a></p></header>
+<section class="ss-demo-stage" aria-label="Divider variants">
+<h2 class="ss-demo-heading">Three line styles</h2>
+<p class="ss-demo-lead">A native <code>&lt;hr&gt;</code> for thematic breaks; choose the style with <code>data-variant</code> or the <code>ss-divider--*</code> class.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Solid — <code>data-variant="solid"</code> (default)</p><p>Product overview</p><hr class="ss-divider ss-divider--solid"><p>Technical specifications</p><p class="ss-demo-caption">The default structural break between sections of one page or panel.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Dashed — <code>data-variant="dashed"</code></p><p>Order summary</p><hr class="ss-divider" data-variant="dashed"><p>Ready for a voucher code</p><p class="ss-demo-caption">A softer break where the block below can still be completed, such as a voucher or note area.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Dotted — <code>data-variant="dotted"</code></p><p>Dispatch note</p><hr class="ss-divider" data-variant="dotted"><p>Packed by the studio team</p><p class="ss-demo-caption">The quietest rule; use it for low-emphasis internal notes inside a panel.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Divider label and orientation">
+<h2 class="ss-demo-heading">Labels and vertical rules</h2>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Label slot — <code>ss-divider-label</code></p><p>Pay with a card</p><div class="ss-divider"><span class="ss-divider-label">or pay with</span></div><p>Shop Pay, Apple Pay or Google Pay at checkout.</p><p class="ss-demo-caption">The label splits the rule automatically; give it wording the shopper can act on.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Vertical — <code>data-orientation="vertical"</code></p><div class="ss-demo-row"><span>4.6 rating</span><span class="ss-divider" data-orientation="vertical" aria-hidden="true"></span><span>28 reviews</span><span class="ss-divider" data-orientation="vertical" aria-hidden="true"></span><span>Ships tomorrow</span></div><p class="ss-demo-caption">Separates inline facts in a meta row; decorative, so it is hidden from assistive technology.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Spacing hook — <code>--ss-divider-space</code></p><div class="ss-divider ss-divider--dotted" style="--ss-divider-space:var(--ss-space-2)"><span class="ss-divider-label">Free returns within 30 days</span></div><p class="ss-demo-caption">Tighten or loosen the surrounding space per placement without touching the component CSS.</p></div>
+</div>
+</section>
 <section class="ss-demo-stage" aria-label="Divider reference" data-reference>
-<p>Product overview</p><hr class="ss-divider"><p>Technical specifications</p>
+<p>Pay with a card</p>
+<div class="ss-divider"><span class="ss-divider-label">or pay with</span></div>
+<p>Shop Pay, Apple Pay or Google Pay at checkout.</p>
 </section><p class="ss-demo-note">Reference content. Application data and server actions belong to the platform adapter. Change theme from the catalog.</p></main><script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>

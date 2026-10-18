@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "trust",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "patterns/trust/consent-banner/Preference Banner - Pattern.md",
   "html": "patterns/trust/consent-banner/reference/consent-banner-reference.html",
   "css": "patterns/trust/consent-banner/reference/consent-banner.css",

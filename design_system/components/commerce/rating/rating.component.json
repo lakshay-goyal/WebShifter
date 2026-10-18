@@ -1,22 +1,46 @@
 {
   "id": "rating",
-  "title": "Rating summary",
+  "title": "Rating Summary",
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/commerce/rating/Rating Summary - Component.md",
   "html": "components/commerce/rating/reference/rating-reference.html",
   "css": "components/commerce/rating/reference/rating.css",
   "dependencies": [],
-  "inputs": [
-    "score / maximum",
+  "props": [
+    { "name": "variant", "type": "string", "default": "stars", "values": ["stars", "chip", "panel", "input"], "attribute": "data-variant", "classPattern": "ss-rating--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "attribute": "data-size" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "empty"], "attribute": "data-state", "classPattern": "ss-rating--{value}" }
+  ],
+  "states": [
+    "default",
+    "partial",
+    "empty",
+    "selected (input)",
+    "focus-visible (input)"
+  ],
+  "slots": [
+    "stars",
+    "score",
     "count",
-    "destination"
+    "histogram",
+    "input"
   ],
   "customization": [
-    "star color",
-    "size"
+    { "variable": "--ss-rating-size", "default": "--ss-type-body", "affects": "type scale of the whole summary" },
+    { "variable": "--ss-rating-star-color", "default": "--ss-color-action", "affects": "filled stars and histogram bars" },
+    { "variable": "--ss-rating-empty-color", "default": "--ss-color-text-muted", "affects": "unfilled star layer" },
+    { "variable": "--ss-rating-chip-background", "default": "--ss-color-success", "affects": "solid chip fill" },
+    { "variable": "--ss-rating-chip-color", "default": "--ss-color-surface", "affects": "solid chip text and star" },
+    { "variable": "--ss-rating-value", "default": "100%", "affects": "filled percentage of stars and bars; set per sample on the element" }
+  ],
+  "commerceUse": [
+    "product card and product detail score line",
+    "collection grid filter shortcut",
+    "reviews section summary and histogram",
+    "write-a-review rating input"
   ],
   "interactionSource": null,
   "metadata": "components/commerce/rating/rating.component.json",

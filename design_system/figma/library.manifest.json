@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "system": "starter-shifter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "fileKey": "AExtmMlUIINMerzAK8300z",
   "url": "https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=2-169",
   "pages": [
@@ -18,7 +18,7 @@
       "name": "02 Layouts and journeys"
     }
   ],
-  "codeTokens": 196,
+  "codeTokens": 197,
   "figmaVariables": 162,
   "aliases": 97,
   "defaultTheme": "agency-default-light",
@@ -70,7 +70,8 @@
           "Loading"
         ]
       }
-    }
+    },
+    "reimportPending": "The 0.3.0 code reference regenerated seven button appearances; run figma/import-library.js to refresh the native button family."
   },
   "nodes": [
     {

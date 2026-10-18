@@ -4,20 +4,42 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/content/card/Card - Component.md",
   "html": "components/content/card/reference/card-reference.html",
   "css": "components/content/card/reference/card.css",
   "dependencies": [],
-  "inputs": [
-    "heading",
-    "body / media",
+  "props": [
+    { "name": "variant", "type": "string", "default": "bordered", "values": ["bordered", "soft", "raised", "plain"], "attribute": "data-variant", "classPattern": "ss-card--{value}" },
+    { "name": "interactive", "type": "boolean", "default": false, "attribute": "data-interactive", "classPattern": "ss-card--interactive" }
+  ],
+  "states": [
+    "static",
+    "hover",
+    "focus-within"
+  ],
+  "slots": [
+    "media",
+    "header",
+    "title",
+    "description",
+    "content",
+    "footer",
     "actions"
   ],
   "customization": [
-    "--ss-card-padding",
-    "--ss-card-radius",
-    "--ss-card-shadow"
+    { "variable": "--ss-card-radius", "default": "--ss-radius-card", "affects": "corner radius of every surface" },
+    { "variable": "--ss-card-padding", "default": "--ss-component-card-padding", "affects": "inner padding; plain sets 0" },
+    { "variable": "--ss-card-background", "default": "--ss-color-surface", "affects": "fill; each variant sets its own" },
+    { "variable": "--ss-card-border-color", "default": "--ss-color-border", "affects": "border and footer separator color" },
+    { "variable": "--ss-card-shadow", "default": "none", "affects": "elevation; raised uses --ss-shadow-subtle" },
+    { "variable": "--ss-card-gap", "default": "--ss-space-4", "affects": "space between subparts" }
+  ],
+  "commerceUse": [
+    "product and collection summary tiles",
+    "account and order record panels",
+    "cart and checkout step groups",
+    "editorial and help content blocks"
   ],
   "interactionSource": null,
   "metadata": "components/content/card/card.component.json",

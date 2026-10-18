@@ -4,20 +4,42 @@
   "kind": "component",
   "category": "actions",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/actions/icon-button/Icon Button - Component.md",
   "html": "components/actions/icon-button/reference/icon-button-reference.html",
   "css": "components/actions/icon-button/reference/icon-button.css",
   "dependencies": [
     "button"
   ],
-  "inputs": [
-    "label",
-    "icon"
+  "props": [
+    { "name": "variant", "type": "string", "default": "solid", "values": ["solid", "outline", "quiet", "floating"], "attribute": "data-variant", "classPattern": "ss-icon-button--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "attribute": "data-size" },
+    { "name": "shape", "type": "string", "default": "square", "values": ["square", "circle"], "attribute": "data-shape" }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "pressed"
+  ],
+  "slots": [
+    "icon",
+    "aria-label",
+    "badge"
   ],
   "customization": [
-    "--ss-icon-button-size",
-    "radius"
+    { "variable": "--ss-icon-button-size", "default": "--ss-control-height", "affects": "square box size at every breakpoint" },
+    { "variable": "--ss-icon-button-radius", "default": "--ss-radius-control", "affects": "corner radius unless shape=circle" },
+    { "variable": "--ss-icon-button-background", "default": "--ss-color-action", "affects": "fill; each variant sets its own" },
+    { "variable": "--ss-icon-button-color", "default": "--ss-color-on-action", "affects": "icon color" },
+    { "variable": "--ss-icon-button-border-color", "default": "transparent", "affects": "outline/floating border" }
+  ],
+  "commerceUse": [
+    "wishlist toggle on product cards and media",
+    "remove or save a cart line",
+    "header search, account and cart actions",
+    "gallery previous and next controls"
   ],
   "interactionSource": null,
   "metadata": "components/actions/icon-button/icon-button.component.json",

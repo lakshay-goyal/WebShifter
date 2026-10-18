@@ -1,11 +1,11 @@
 ---
 aliases: [Agency Design System, Design System Home, Starter Shifter UI]
 tags: [design-system, ecommerce, router]
-version: 0.2.1
+version: 0.3.0
 ---
 # Starter Shifter ecommerce system
 
-Shared UX contracts for storefront, marketplace, grocery and delivery applications. **Client themes vary; trustworthy information, accessible behavior and predictable tasks remain consistent.** Version 0.2.1 is a reference library; live platform acceptance belongs to each client.
+Shared UX contracts for storefront, marketplace, grocery and delivery applications. **Client themes vary; trustworthy information, accessible behavior and predictable tasks remain consistent.** Version 0.3.0 regenerates all 45 components with multiple ecommerce variants, sizes, tones and documented `--ss-*` customization hooks; it is a reference library, and live platform acceptance belongs to each client.
 
 ## Read only what the task needs
 

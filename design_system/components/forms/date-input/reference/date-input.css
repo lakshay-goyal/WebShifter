@@ -1,1 +1,8 @@
-/* Date input uses the shared semantic elements and tokens. */
+/* Component: Date input. Inherits the shared input variants and styles the native picker indicator. */
+.ss-date-field { @apply grid; @apply [gap:var(--ss-date-gap,var(--ss-space-2))]; @apply [min-inline-size:0]; }
+.ss-date-field > label { @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-date-help { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-date { @apply [min-inline-size:0]; @apply [font-variant-numeric:tabular-nums]; }
+.ss-date::-webkit-calendar-picker-indicator { @apply [opacity:var(--ss-date-indicator-opacity,.65)]; @apply [cursor:pointer]; @apply [transition:opacity_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-date::-webkit-calendar-picker-indicator:hover { @apply [opacity:1]; }
+.ss-date:disabled::-webkit-calendar-picker-indicator { @apply [opacity:.4]; @apply cursor-not-allowed; }

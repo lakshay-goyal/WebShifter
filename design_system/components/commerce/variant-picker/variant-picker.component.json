@@ -4,21 +4,47 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/commerce/variant-picker/Variant Picker - Component.md",
   "html": "components/commerce/variant-picker/reference/variant-picker-reference.html",
   "css": "components/commerce/variant-picker/reference/variant-picker.css",
   "dependencies": [
     "radio"
   ],
-  "inputs": [
-    "options",
-    "selected",
-    "variant ID"
+  "props": [
+    { "name": "variant", "type": "string", "default": "chips", "values": ["chips", "swatches", "tiles"], "attribute": "data-variant", "classPattern": "ss-variants--{value}" },
+    { "name": "options", "type": "array", "default": [], "affects": "one label + radio per value; availability comes from product data" },
+    { "name": "selected", "type": "string", "default": "", "affects": "checked radio within the named group" },
+    { "name": "swatchColor", "type": "string", "default": "", "affects": "per-option --ss-variant-swatch-color value" }
+  ],
+  "states": [
+    "unselected",
+    "selected (:has(input:checked))",
+    "sold-out (disabled input + text)",
+    "low-stock",
+    "focus-visible",
+    "disabled"
+  ],
+  "slots": [
+    "legend",
+    "option",
+    "swatch",
+    "label",
+    "stock",
+    "price"
   ],
   "customization": [
-    "--ss-variant-radius",
-    "selected border"
+    { "variable": "--ss-variant-radius", "default": "--ss-radius-control", "affects": "chip and tile corner radius" },
+    { "variable": "--ss-variant-swatch-size", "default": "1.5rem", "affects": "diameter of the colour circle" },
+    { "variable": "--ss-variant-swatch-color", "default": "--ss-color-surface-subtle", "affects": "per-option colour value; set inline from product data" },
+    { "variable": "--ss-variant-gap", "default": "--ss-component-variant-picker-gap", "affects": "space between options" },
+    { "variable": "--ss-variant-selected-border", "default": "--ss-color-action", "affects": "selected border and inset ring" }
+  ],
+  "commerceUse": [
+    "product detail size and colour selection",
+    "bundle or kit configuration",
+    "delivery or finish option tiles",
+    "gift wrap and personalisation choices"
   ],
   "interactionSource": null,
   "metadata": "components/commerce/variant-picker/variant-picker.component.json",

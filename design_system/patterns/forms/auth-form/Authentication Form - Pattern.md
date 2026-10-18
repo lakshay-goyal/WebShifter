@@ -2,7 +2,7 @@
 id: auth-form
 type: pattern
 status: reference
-version: 0.2.0
+version: 0.3.0
 ---
 # Authentication form
 

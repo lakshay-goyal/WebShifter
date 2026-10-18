@@ -4,21 +4,44 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/navigation/header/Site Header - Component.md",
   "html": "components/navigation/header/reference/header-reference.html",
   "css": "components/navigation/header/reference/header.css",
   "dependencies": [
     "cluster"
   ],
-  "inputs": [
+  "props": [
+    { "name": "variant", "type": "string", "default": "marketplace", "values": ["marketplace", "boutique", "minimal"], "attribute": "data-variant", "classPattern": "ss-header--{value}" }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "empty-cart",
+    "count"
+  ],
+  "slots": [
     "brand",
     "navigation",
-    "actions"
+    "search",
+    "actions",
+    "cart",
+    "cart-count"
   ],
   "customization": [
-    "--ss-header-padding",
-    "border"
+    { "variable": "--ss-header-padding", "default": "--ss-space-4", "affects": "bar padding; each variant sets its own" },
+    { "variable": "--ss-header-background", "default": "--ss-color-surface", "affects": "header fill" },
+    { "variable": "--ss-header-border-color", "default": "--ss-color-border", "affects": "bottom rule and cart edge" },
+    { "variable": "--ss-header-gap", "default": "--ss-component-header-gap", "affects": "space between bar groups" },
+    { "variable": "--ss-header-link-radius", "default": "--ss-radius-small", "affects": "navigation link radius" },
+    { "variable": "--ss-header-actions-gap", "default": "--ss-space-2", "affects": "gap between action controls, passed to the cluster layout" },
+    { "variable": "--ss-header-count-background", "default": "--ss-color-action", "affects": "cart count bubble fill" }
+  ],
+  "commerceUse": [
+    "storefront identity, search and cart entry point",
+    "collection and product page navigation",
+    "checkout and campaign surfaces with identity plus cart only",
+    "mobile menu host for disclosure navigation"
   ],
   "interactionSource": null,
   "metadata": "components/navigation/header/header.component.json",

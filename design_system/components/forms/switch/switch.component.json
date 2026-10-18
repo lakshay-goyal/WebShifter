@@ -4,21 +4,43 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/switch/Switch - Component.md",
   "html": "components/forms/switch/reference/switch-reference.html",
   "css": "components/forms/switch/reference/switch.css",
   "dependencies": [
     "checkbox"
   ],
-  "inputs": [
-    "label",
-    "checked",
+  "props": [
+    { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "row", "tile"], "attribute": "data-variant", "classPattern": "ss-switch--{value}" },
+    { "name": "checked", "type": "boolean", "default": false, "attribute": "checked" },
+    { "name": "disabled", "type": "boolean", "default": false, "attribute": "disabled" }
+  ],
+  "states": [
+    "off",
+    "on",
+    "hover",
+    "focus-visible",
     "disabled"
   ],
+  "slots": [
+    "input",
+    "track",
+    "text",
+    "note"
+  ],
   "customization": [
-    "accent-color",
-    "label spacing"
+    { "variable": "--ss-switch-track-inline", "default": "2.75rem", "affects": "track width; the thumb travel follows it" },
+    { "variable": "--ss-switch-track-block", "default": "1.5rem", "affects": "track height" },
+    { "variable": "--ss-switch-thumb-size", "default": "1.125rem", "affects": "thumb diameter" },
+    { "variable": "--ss-switch-gap", "default": "--ss-space-3", "affects": "space between track and label" },
+    { "variable": "--ss-switch-radius", "default": "--ss-radius-control", "affects": "row and tile radius" }
+  ],
+  "commerceUse": [
+    "restock and price-drop alerts",
+    "order status and delivery preferences",
+    "gift and packaging options",
+    "storefront display preferences"
   ],
   "interactionSource": null,
   "metadata": "components/forms/switch/switch.component.json",

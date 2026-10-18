@@ -4,22 +4,46 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/commerce/delivery-promise/Delivery Promise - Component.md",
   "html": "components/commerce/delivery-promise/reference/delivery-promise-reference.html",
   "css": "components/commerce/delivery-promise/reference/delivery-promise.css",
   "dependencies": [],
-  "metadata": "components/commerce/delivery-promise/delivery-promise.component.json",
-  "inputs": [
-    "Destination/serviceability",
-    "estimated window and last update when known",
-    "actual fee or pending status",
-    "item-specific return policy",
-    "link/action supplied by adapter"
+  "props": [
+    { "name": "variant", "type": "string", "default": "panel", "values": ["panel", "soft", "inline"], "attribute": "data-variant", "classPattern": "ss-delivery-promise--{value}" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "unknown"], "attribute": "data-state", "classPattern": "ss-delivery-promise--{value}" }
+  ],
+  "states": [
+    "known-window",
+    "unknown-destination",
+    "made-to-order",
+    "unavailable-destination"
+  ],
+  "slots": [
+    "title",
+    "row",
+    "icon",
+    "label",
+    "value",
+    "action",
+    "note"
   ],
   "customization": [
-    "semantic.component.delivery-promise"
+    { "variable": "--ss-delivery-promise-padding", "default": "--ss-component-delivery-promise-padding", "affects": "panel and soft inner spacing; soft falls back to --ss-space-4" },
+    { "variable": "--ss-delivery-promise-radius", "default": "--ss-component-delivery-promise-border-radius", "affects": "panel and soft corner radius" },
+    { "variable": "--ss-delivery-promise-background", "default": "--ss-color-surface", "affects": "panel fill; soft uses --ss-component-delivery-promise-background" },
+    { "variable": "--ss-delivery-promise-border-color", "default": "transparent", "affects": "frame border; panel uses --ss-color-border and the unknown state dashes it" },
+    { "variable": "--ss-delivery-promise-icon-color", "default": "--ss-color-action", "affects": "leading row icons; the unknown state mutes them" },
+    { "variable": "--ss-delivery-promise-gap", "default": "--ss-space-3", "affects": "gap between the title, rows and note" }
   ],
+  "commerceUse": [
+    "product detail delivery and returns block",
+    "cart and checkout delivery summary",
+    "made-to-order production and shipping schedule",
+    "pincode or destination lookup prompt"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/delivery-promise/delivery-promise.component.json",
   "styleFormat": "tailwindcss-4.1.14",
   "tokenRoles": [
     "semantic.component.delivery-promise.padding",

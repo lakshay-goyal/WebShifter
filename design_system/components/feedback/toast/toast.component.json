@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/feedback/toast/Toast - Component.md",
   "html": "components/feedback/toast/reference/toast-reference.html",
   "css": "components/feedback/toast/reference/toast.css",
@@ -12,13 +12,39 @@
     "button"
   ],
   "js": "components/feedback/toast/reference/toast.js",
-  "inputs": [
+  "props": [
+    { "name": "variant", "type": "string", "default": "surface", "values": ["surface", "success", "outline"], "attribute": "data-variant", "classPattern": "ss-toast--{value}" },
+    { "name": "tone", "type": "string", "default": "neutral", "values": ["neutral", "info", "success", "warning", "danger"], "attribute": "data-tone", "note": "attribute only; the --success class would collide with the success variant" },
+    { "name": "hidden", "type": "boolean", "default": true, "attribute": "hidden", "note": "safe initial state: nothing is announced and no stale message is visible without JavaScript" }
+  ],
+  "states": [
+    "hidden",
+    "visible",
+    "dismissed"
+  ],
+  "slots": [
+    "icon",
+    "title",
     "message",
-    "dismiss"
+    "actions",
+    "close"
   ],
   "customization": [
-    "--ss-toast-width",
-    "background / border"
+    { "variable": "--ss-toast-width", "default": "28rem", "affects": "maximum inline size before the message wraps" },
+    { "variable": "--ss-toast-radius", "default": "--ss-component-toast-border-radius", "affects": "corner radius of the toast and its close button" },
+    { "variable": "--ss-toast-background", "default": "--ss-component-toast-background", "affects": "fill; each variant declares its own" },
+    { "variable": "--ss-toast-ink", "default": "--ss-color-text", "affects": "text colour; the success variant sets its own" },
+    { "variable": "--ss-toast-border-color", "default": "--ss-color-border", "affects": "border colour; tones and the success variant set their own" },
+    { "variable": "--ss-toast-accent", "default": "--ss-color-text-muted", "affects": "icon colour; each tone sets its own" },
+    { "variable": "--ss-toast-shadow", "default": "--ss-component-toast-box-shadow", "affects": "elevation; the outline variant sets none" },
+    { "variable": "--ss-toast-padding", "default": "--ss-component-toast-padding", "affects": "inner padding" },
+    { "variable": "--ss-toast-gap", "default": "--ss-space-3", "affects": "space between icon, body and close button" }
+  ],
+  "commerceUse": [
+    "add to cart and wishlist confirmations",
+    "checkout step results and payment verification",
+    "cart drawer and account list actions",
+    "background saves such as address book, preferences and promo codes"
   ],
   "interactionSource": null,
   "metadata": "components/feedback/toast/toast.component.json",

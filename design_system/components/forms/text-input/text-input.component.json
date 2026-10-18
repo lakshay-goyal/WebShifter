@@ -4,21 +4,45 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/text-input/Text Input - Component.md",
   "html": "components/forms/text-input/reference/text-input-reference.html",
   "css": "components/forms/text-input/reference/text-input.css",
   "dependencies": [],
-  "inputs": [
-    "name / value",
-    "type",
-    "autocomplete",
-    "disabled / readonly"
+  "props": [
+    { "name": "variant", "type": "string", "default": "outline", "values": ["outline", "filled", "underline"], "attribute": "data-variant", "classPattern": "ss-input--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "attribute": "data-size" },
+    { "name": "invalid", "type": "boolean", "default": false, "attribute": "aria-invalid" },
+    { "name": "disabled", "type": "boolean", "default": false, "attribute": "disabled" },
+    { "name": "readonly", "type": "boolean", "default": false, "attribute": "readonly" }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "invalid",
+    "disabled",
+    "readonly"
+  ],
+  "slots": [
+    "label",
+    "leading-icon",
+    "trailing-action",
+    "message"
   ],
   "customization": [
-    "--ss-input-radius",
-    "--ss-input-background",
-    "border / padding"
+    { "variable": "--ss-input-radius", "default": "--ss-radius-control", "affects": "corner radius of every variant" },
+    { "variable": "--ss-input-background", "default": "--ss-color-surface", "affects": "field fill; filled and underline declare their own" },
+    { "variable": "--ss-input-border-color", "default": "--ss-color-border", "affects": "resting border of the outline and filled variants" },
+    { "variable": "--ss-input-border-color-hover", "default": "--ss-color-text-muted", "affects": "border while the pointer is over the field" },
+    { "variable": "--ss-input-padding-x", "default": "--ss-control-padding-x", "affects": "inline padding" },
+    { "variable": "--ss-input-min-block-size", "default": "--ss-component-text-input-min-block-size", "affects": "control height" },
+    { "variable": "--ss-input-color", "default": "--ss-component-text-input-color", "affects": "entered text color" }
+  ],
+  "commerceUse": [
+    "checkout contact, delivery and billing fields",
+    "account, sign-in and password-recovery forms",
+    "storefront search and filter values",
+    "newsletter and back-in-stock signup"
   ],
   "interactionSource": null,
   "metadata": "components/forms/text-input/text-input.component.json",

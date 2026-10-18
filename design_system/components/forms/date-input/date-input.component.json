@@ -4,20 +4,41 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/date-input/Date Input - Component.md",
   "html": "components/forms/date-input/reference/date-input-reference.html",
   "css": "components/forms/date-input/reference/date-input.css",
   "dependencies": [
     "text-input"
   ],
-  "inputs": [
+  "props": [
+    { "name": "variant", "type": "string", "default": "outline", "values": ["outline", "filled", "underline"], "attribute": "data-variant", "classPattern": "ss-input--{value}" },
+    { "name": "value", "type": "string", "default": "—", "attribute": "value" },
+    { "name": "min", "type": "string", "default": "—", "attribute": "min" },
+    { "name": "max", "type": "string", "default": "—", "attribute": "max" }
+  ],
+  "states": [
+    "empty",
+    "chosen",
+    "focus-visible",
+    "invalid",
+    "out-of-range",
+    "disabled"
+  ],
+  "slots": [
+    "label",
     "value",
-    "min / max",
-    "name"
+    "help"
   ],
   "customization": [
-    "shape / typography"
+    { "variable": "--ss-date-gap", "default": "--ss-space-2", "affects": "space between label, control and help text" },
+    { "variable": "--ss-date-indicator-opacity", "default": ".65", "affects": "opacity of the platform calendar indicator" }
+  ],
+  "commerceUse": [
+    "delivery and pickup date at checkout",
+    "rental and booking start or end dates",
+    "pre-order and made-to-order release windows",
+    "return, repair and collection dates"
   ],
   "interactionSource": null,
   "metadata": "components/forms/date-input/date-input.component.json",

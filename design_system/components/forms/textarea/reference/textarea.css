@@ -1,1 +1,6 @@
-.ss-textarea { @apply [min-block-size:var(--ss-textarea-min-height,8rem)]; @apply [resize:vertical]; @apply [line-height:var(--ss-component-textarea-line-height)]; }
+/* Component: Textarea. Composes the input variants; adds height, resize, and the count row. */
+.ss-textarea { @apply block; @apply [min-block-size:var(--ss-textarea-min-height,8rem)]; @apply [resize:vertical]; @apply [line-height:var(--ss-component-textarea-line-height)]; }
+.ss-textarea--filled, .ss-textarea[data-variant="filled"] { --ss-input-background:var(--ss-color-surface-subtle); --ss-input-border-color:transparent; }
+.ss-textarea--underline, .ss-textarea[data-variant="underline"] { --ss-input-background:transparent; @apply [border-width:0_0_var(--ss-border-thin)]; @apply [border-radius:0]; @apply [padding-inline:0]; }
+.ss-textarea-meta { @apply flex; @apply flex-wrap; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-2)]; @apply [margin:var(--ss-space-2)_0_0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-textarea-meta-color,var(--ss-color-text-muted))]; }
+.ss-textarea-meta-count { @apply [font-variant-numeric:tabular-nums]; @apply [white-space:nowrap]; }

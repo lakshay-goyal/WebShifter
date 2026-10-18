@@ -1,1 +1,10 @@
-.ss-search { @apply [align-items:end]; }.ss-search .ss-field { @apply [flex:1_1_14rem]; }.ss-search [role="status"] { @apply [flex-basis:100%]; }
+/* Component: Search input. Bar, pill and minimal presentations around the shared input and button. */
+.ss-search { @apply flex; @apply flex-wrap; @apply [align-items:end]; @apply [gap:var(--ss-space-3)]; @apply [min-inline-size:0]; }
+.ss-search .ss-field { @apply [flex:1_1_14rem]; }
+.ss-search [role="status"] { @apply [flex-basis:100%]; @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-search .ss-input { @apply [border-radius:var(--ss-search-radius,var(--ss-input-radius,var(--ss-radius-control)))]; @apply [background:var(--ss-search-background,var(--ss-input-background,var(--ss-color-surface)))]; }
+.ss-search--pill, .ss-search[data-variant="pill"] { --ss-search-radius:var(--ss-radius-pill); }
+.ss-search--pill .ss-button, .ss-search[data-variant="pill"] .ss-button { @apply [border-radius:var(--ss-radius-pill)]; }
+.ss-search--minimal, .ss-search[data-variant="minimal"] { --ss-search-radius:0; --ss-search-background:transparent; }
+.ss-search--minimal .ss-input, .ss-search[data-variant="minimal"] .ss-input { @apply [border-width:0]; @apply [border-block-end-width:var(--ss-border-thin)]; @apply [border-block-end-style:solid]; }
+.ss-search[aria-busy="true"] .ss-input { @apply cursor-progress; }

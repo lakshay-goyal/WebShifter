@@ -4,22 +4,40 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/field/Field Wrapper - Component.md",
   "html": "components/forms/field/reference/field-reference.html",
   "css": "components/forms/field/reference/field.css",
   "dependencies": [
     "text-input"
   ],
-  "inputs": [
-    "label / for",
-    "description",
+  "props": [
+    { "name": "variant", "type": "string", "default": "stacked", "values": ["stacked", "horizontal", "inset"], "attribute": "data-variant", "classPattern": "ss-field--{value}" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "error", "disabled"], "attribute": "data-state" },
+    { "name": "optional", "type": "boolean", "default": false, "attribute": ".ss-field-optional" }
+  ],
+  "states": [
     "error",
-    "required"
+    "disabled"
+  ],
+  "slots": [
+    "label",
+    "optional-tag",
+    "control",
+    "help",
+    "error"
   ],
   "customization": [
-    "--ss-field-gap",
-    "error color"
+    { "variable": "--ss-field-gap", "default": "--ss-space-2", "affects": "space between label, control, help and error" },
+    { "variable": "--ss-field-help-color", "default": "--ss-component-field-color", "affects": "help, optional tag and disabled label" },
+    { "variable": "--ss-field-error-color", "default": "--ss-color-danger", "affects": "error question, message and icon" },
+    { "variable": "--ss-field-radius", "default": "--ss-radius-control", "affects": "inset panel and fieldset radius" }
+  ],
+  "commerceUse": [
+    "checkout and address forms",
+    "account, payment and invoice details",
+    "collection and search filter panels",
+    "contact and returns forms"
   ],
   "interactionSource": null,
   "metadata": "components/forms/field/field.component.json",

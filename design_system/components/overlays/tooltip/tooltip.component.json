@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "overlays",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/overlays/tooltip/Tooltip - Component.md",
   "html": "components/overlays/tooltip/reference/tooltip-reference.html",
   "css": "components/overlays/tooltip/reference/tooltip.css",
@@ -12,13 +12,28 @@
     "button"
   ],
   "js": "components/overlays/tooltip/reference/tooltip.js",
-  "inputs": [
+  "props": [
+    { "name": "variant", "type": "string", "default": "surface", "values": ["surface", "contrast", "compact"], "attribute": "data-variant", "classPattern": "ss-tooltip--{value}" }
+  ],
+  "states": [
+    "hidden",
+    "visible"
+  ],
+  "slots": [
     "trigger",
     "description"
   ],
   "customization": [
-    "--ss-tooltip-width",
-    "background / border"
+    { "variable": "--ss-tooltip-width", "default": "18rem", "affects": "maximum inline size" },
+    { "variable": "--ss-tooltip-radius", "default": "--ss-component-tooltip-border-radius", "affects": "corner radius" },
+    { "variable": "--ss-tooltip-background", "default": "--ss-component-tooltip-background", "affects": "bubble fill" },
+    { "variable": "--ss-tooltip-color", "default": "--ss-component-tooltip-color", "affects": "bubble text" }
+  ],
+  "commerceUse": [
+    "explain a shipping or delivery estimate",
+    "explain a disabled action (choose a size first)",
+    "define a stock or warehouse note",
+    "clarify fee lines in a summary"
   ],
   "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
   "metadata": "components/overlays/tooltip/tooltip.component.json",

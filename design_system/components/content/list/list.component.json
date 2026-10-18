@@ -4,18 +4,32 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/content/list/Structured List - Component.md",
   "html": "components/content/list/reference/list-reference.html",
   "css": "components/content/list/reference/list.css",
   "dependencies": [],
-  "inputs": [
-    "kind",
-    "item"
+  "props": [
+    { "name": "variant", "type": "string", "default": "divided", "values": ["divided", "striped", "compact", "inline"], "attribute": "data-variant", "classPattern": "ss-description-list--{value}" }
+  ],
+  "states": [
+    "static",
+    "long-value",
+    "linked-value"
+  ],
+  "slots": [
+    "term",
+    "value"
   ],
   "customization": [
-    "--ss-list-gap",
-    "separator"
+    { "variable": "--ss-list-gap", "default": "--ss-space-3", "affects": "gap between rows and the row padding; striped sets 0, compact and inline set --ss-space-2" },
+    { "variable": "--ss-list-border-color", "default": "--ss-color-border", "affects": "separator color of the divided rhythm" }
+  ],
+  "commerceUse": [
+    "product specification summaries",
+    "order and account summary rows",
+    "delivery and returns detail panels",
+    "materials and care information in product cards"
   ],
   "interactionSource": null,
   "metadata": "components/content/list/list.component.json",

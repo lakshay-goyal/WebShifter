@@ -4,21 +4,42 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/file-input/File Input - Component.md",
   "html": "components/forms/file-input/reference/file-input-reference.html",
   "css": "components/forms/file-input/reference/file-input.css",
   "dependencies": [
     "text-input"
   ],
-  "inputs": [
-    "accept",
-    "multiple",
-    "name"
+  "props": [
+    { "name": "variant", "type": "string", "default": "outline", "values": ["outline", "panel", "minimal"], "attribute": "data-variant", "classPattern": "ss-file--{value}" },
+    { "name": "accept", "type": "string", "default": "—", "attribute": "accept" },
+    { "name": "multiple", "type": "boolean", "default": false, "attribute": "multiple" }
+  ],
+  "states": [
+    "hover",
+    "focus-within",
+    "disabled",
+    "empty",
+    "rejected"
+  ],
+  "slots": [
+    "label",
+    "hint",
+    "help",
+    "input"
   ],
   "customization": [
-    "picker button radius",
-    "control border"
+    { "variable": "--ss-file-gap", "default": "--ss-space-3", "affects": "space between label, control, panel and help text" },
+    { "variable": "--ss-file-radius", "default": "--ss-radius-control", "affects": "panel corner radius" },
+    { "variable": "--ss-file-background", "default": "--ss-color-surface-subtle", "affects": "panel fill" },
+    { "variable": "--ss-file-border-color", "default": "--ss-color-border", "affects": "panel dashed border" }
+  ],
+  "commerceUse": [
+    "product artwork and photo upload for made-to-order items",
+    "return or repair evidence photos",
+    "bulk CSV import for sellers",
+    "gift message attachments at checkout"
   ],
   "interactionSource": null,
   "metadata": "components/forms/file-input/file-input.component.json",

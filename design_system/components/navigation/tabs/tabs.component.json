@@ -4,20 +4,44 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/navigation/tabs/Tabs - Component.md",
   "html": "components/navigation/tabs/reference/tabs-reference.html",
   "css": "components/navigation/tabs/reference/tabs.css",
-  "dependencies": [],
   "js": "components/navigation/tabs/reference/tabs.js",
-  "inputs": [
-    "tabs / panels",
+  "dependencies": [],
+  "props": [
+    { "name": "variant", "type": "string", "default": "underline", "values": ["underline", "segmented", "pills"], "attribute": "data-variant", "classPattern": "ss-tabs--{value}" },
+    { "name": "selected", "type": "boolean", "default": false, "attribute": "aria-selected" }
+  ],
+  "states": [
     "selected",
-    "orientation"
+    "hover",
+    "focus-visible",
+    "no-javascript"
+  ],
+  "slots": [
+    "tabs-list",
+    "tab",
+    "panel"
   ],
   "customization": [
-    "--ss-tab-radius",
-    "selected background"
+    { "variable": "--ss-tab-radius", "default": "--ss-radius-control", "affects": "tab radius; the pills variant uses the pill radius" },
+    { "variable": "--ss-tab-padding-x", "default": "--ss-control-padding-x", "affects": "inline padding of every tab" },
+    { "variable": "--ss-tabs-gap", "default": "--ss-component-tabs-gap", "affects": "space between tabs" },
+    { "variable": "--ss-tab-accent", "default": "--ss-color-action", "affects": "selected underline color in the underline variant" },
+    { "variable": "--ss-tab-color", "default": "--ss-color-text-muted", "affects": "resting tab label color" },
+    { "variable": "--ss-tab-color-hover", "default": "--ss-color-text", "affects": "hover label color" },
+    { "variable": "--ss-tab-background", "default": "transparent", "affects": "resting tab fill" },
+    { "variable": "--ss-tab-background-hover", "default": "transparent", "affects": "hover fill; segmented uses the surface" },
+    { "variable": "--ss-tab-selected-background", "default": "transparent", "affects": "selected fill" },
+    { "variable": "--ss-tab-selected-color", "default": "--ss-color-text", "affects": "selected label color" }
+  ],
+  "commerceUse": [
+    "product detail pages: details, care, shipping",
+    "collection view switches above a result grid",
+    "merchandised quick filters on collection headers",
+    "account order groups and help topics"
   ],
   "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
   "metadata": "components/navigation/tabs/tabs.component.json",

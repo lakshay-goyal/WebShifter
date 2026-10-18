@@ -6,7 +6,7 @@
 | ID | Title | Kind | Location / contract |
 | --- | --- | --- | --- |
 | `price` | Price | component | [components/commerce/price/Price - Component.md](../components/commerce/price/Price%20-%20Component.md) |
-| `rating` | Rating summary | component | [components/commerce/rating/Rating Summary - Component.md](../components/commerce/rating/Rating%20Summary%20-%20Component.md) |
+| `rating` | Rating Summary | component | [components/commerce/rating/Rating Summary - Component.md](../components/commerce/rating/Rating%20Summary%20-%20Component.md) |
 | `quantity-selector` | Quantity selector | component | [components/commerce/quantity-selector/Quantity Selector - Component.md](../components/commerce/quantity-selector/Quantity%20Selector%20-%20Component.md) |
 | `variant-picker` | Variant picker | component | [components/commerce/variant-picker/Variant Picker - Component.md](../components/commerce/variant-picker/Variant%20Picker%20-%20Component.md) |
 | `product-card` | Product card | component | [components/commerce/product-card/Product Card - Component.md](../components/commerce/product-card/Product%20Card%20-%20Component.md) |

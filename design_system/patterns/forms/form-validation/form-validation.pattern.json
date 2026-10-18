@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "patterns/forms/form-validation/Form Validation - Pattern.md",
   "html": "patterns/forms/form-validation/reference/form-validation-reference.html",
   "css": "patterns/forms/form-validation/reference/form-validation.css",

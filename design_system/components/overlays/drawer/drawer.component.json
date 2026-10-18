@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "overlays",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/overlays/drawer/Drawer - Component.md",
   "html": "components/overlays/drawer/reference/drawer-reference.html",
   "css": "components/overlays/drawer/reference/drawer.css",
@@ -12,14 +12,32 @@
     "dialog"
   ],
   "js": "components/overlays/drawer/reference/drawer.js",
-  "inputs": [
-    "title / close",
-    "side",
-    "content"
+  "props": [
+    { "name": "variant", "type": "string", "default": "end", "values": ["end", "start", "bottom"], "attribute": "data-variant", "classPattern": "ss-drawer--{value}" }
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "slots": [
+    "trigger",
+    "title",
+    "description",
+    "body",
+    "footer",
+    "close",
+    "handle"
   ],
   "customization": [
-    "--ss-drawer-width",
-    "border / surface"
+    { "variable": "--ss-drawer-width", "default": "26rem", "affects": "inline size of end and start drawers" },
+    { "variable": "--ss-drawer-backdrop", "default": "rgb(0 0 0 / .55)", "affects": "backdrop scrim color" },
+    { "variable": "--ss-dialog-padding", "default": "--ss-component-dialog-padding", "affects": "inner spacing" }
+  ],
+  "commerceUse": [
+    "cart drawer on desktop and mobile",
+    "mobile filter and sort sheet",
+    "category navigation panel",
+    "saved items quick view"
   ],
   "interactionSource": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog",
   "metadata": "components/overlays/drawer/drawer.component.json",

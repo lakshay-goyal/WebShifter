@@ -1,1 +1,19 @@
-.ss-file::file-selector-button { @apply [padding:var(--ss-space-2)_var(--ss-space-3)]; @apply [margin-inline-end:var(--ss-space-3)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-radius-control)]; @apply [background:var(--ss-color-surface-subtle)]; @apply [color:var(--ss-color-text)]; @apply [font:inherit]; }
+/* Component: File input. Native picker, panel (drop-zone label) and bare-link appearances. */
+.ss-file-field, .ss-file-panel { @apply grid; @apply [gap:var(--ss-file-gap,var(--ss-space-3))]; @apply [min-inline-size:0]; }
+.ss-file-field > label { @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-file-help { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-file { @apply [min-inline-size:0]; @apply [overflow-wrap:anywhere]; }
+.ss-file::file-selector-button { @apply [padding:var(--ss-space-2)_var(--ss-space-3)]; @apply [margin-inline-end:var(--ss-space-3)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-radius-control)]; @apply [background:var(--ss-color-surface-subtle)]; @apply [color:var(--ss-color-text)]; @apply [font:inherit]; @apply [font-weight:var(--ss-weight-strong)]; @apply cursor-pointer; @apply [transition:background_var(--ss-duration-fast)_var(--ss-ease-standard),border-color_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-file:hover:not(:disabled)::file-selector-button { @apply [background:var(--ss-color-surface)]; @apply [border-color:var(--ss-color-text-muted)]; }
+.ss-file:disabled { @apply [opacity:.6]; @apply cursor-not-allowed; }
+.ss-file--minimal, .ss-file[data-variant="minimal"] { @apply [border:0]; @apply [background:transparent]; @apply [padding:0]; }
+.ss-file--minimal::file-selector-button, .ss-file[data-variant="minimal"]::file-selector-button { @apply [margin-inline-end:0]; @apply [padding:0]; @apply [border:0]; @apply [background:transparent]; @apply [color:var(--ss-color-action)]; @apply underline; @apply [text-underline-offset:.2em]; }
+.ss-file--minimal:hover:not(:disabled)::file-selector-button, .ss-file[data-variant="minimal"]:hover:not(:disabled)::file-selector-button { @apply [color:var(--ss-color-action-hover)]; @apply [background:transparent]; }
+.ss-file-drop { @apply grid; @apply [justify-items:center]; @apply [gap:var(--ss-space-2)]; @apply [padding:var(--ss-space-6)_var(--ss-space-4)]; @apply [border:var(--ss-border-thin)_dashed_var(--ss-file-border-color,var(--ss-color-border))]; @apply [border-radius:var(--ss-file-radius,var(--ss-radius-control))]; @apply [background:var(--ss-file-background,var(--ss-color-surface-subtle))]; @apply text-center; @apply cursor-pointer; @apply [transition:background_var(--ss-duration-fast)_var(--ss-ease-standard),border-color_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-file-drop:hover { @apply [background:var(--ss-color-surface)]; @apply [border-color:var(--ss-color-text-muted)]; }
+.ss-file-drop:focus-within { outline:var(--ss-focus-width) solid var(--ss-color-focus); outline-offset:var(--ss-focus-offset); }
+.ss-file-drop:has(input:disabled) { @apply [opacity:.6]; @apply cursor-not-allowed; }
+.ss-file-drop:has(input[aria-invalid="true"]) { @apply [border-color:var(--ss-color-danger)]; }
+.ss-file-drop-icon { @apply [inline-size:1.5rem]; @apply [block-size:1.5rem]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-file-drop-title { @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-file-drop-hint { @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }

@@ -3,7 +3,7 @@ id: search-input
 title: Search input
 type: component
 status: reference
-version: 0.2.0
+version: 0.3.0
 tags: [design-system, forms]
 ---
 # Search input
@@ -16,43 +16,77 @@ Enter and submit a query with a clear accessible name.
 
 ## Choose this component
 
-**Use:** Catalog, content and application search.
+**Use:** header search, search result pages, order lookup and search scoped to one collection.
 
-**Avoid:** A full autocomplete combobox; that needs its own contract.
+**Avoid:** filter panels (use the filter controls directly), very short option sets, and any field where the query is not submitted to a route. Do not autosubmit on every keystroke: it makes the field unusable with a screen reader and floods the backend.
+
+| Need | Variant |
+| --- | --- |
+| Default header or results-page search | `bar` |
+| Rounded bar in a marketing band or narrow column | `pill` |
+| Light search on account, help or order-tracking pages | `minimal` |
+| Hero or empty results page | `bar` with `.ss-input--lg` |
+| Query already entered | value + the platform clear affordance |
+| Request in flight | `aria-busy="true"` + status line |
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| query | URL query string owned by the route. |
-| label | Visible query label. |
-| action | Real search route in an adapter. |
+| `class` | `ss-search` on the `<form>`; `role="search"` and `aria-label` when it is the page's search landmark. |
+| `data-variant` / `ss-search--pill\|minimal` | Optional appearance; the base class is the `bar` appearance. |
+| field slot | `.ss-field` with a visible `<label for>`; the reference keeps the label visible on every variant. |
+| icon slot | `.ss-input-group` plus a decorative `.ss-input-icon`; the shared input reserves the inline padding. |
+| input | `class="ss-input"` and `type="search"` with `name="q"`. |
+| action slot | A real `.ss-button` submit button with the visible word "Search". |
+| status slot | `<p role="status">` (the canonical demo adds `data-search-status`) for the result count or an empty-state hint. |
+| size | `.ss-input--lg` (and a matching large button) for hero placements; default is the 44px control. |
 
 ## Variants, states and behavior
 
-Empty, entered, submitting, results and no-results. Reference submits locally to an explanatory status.
+`bar` is the base presentation. `pill` rounds the input *and* the submit button through
+`--ss-search-radius`. `minimal` removes the box, keeps only the block-end rule and pairs with a ghost
+button for quiet pages. The reference shows all three appearances plus the large size, a filled query
+and the pending state.
 
-Enter or the Search button submits. Keep query in the URL in production. Abort or ignore stale async responses.
+States: empty (placeholder only), filled (`type="search"` keeps the platform's clear control — a
+persistent clear button is an adapter addition), focus-within (the shared input focus border plus the
+shared outline), pending (`aria-busy="true"` sets a progress cursor while the status line explains what
+is happening) and submitted (the status line reports the query). The bundled script answers locally so
+the reference page never navigates; the platform adapter owns the search route, debouncing, result
+count, empty state and history. Submitting with Enter works because it is a real form.
 
 ## Accessibility
 
-Use a search landmark with an accessible name. Announce result counts after submission without moving focus unnecessarily.
+The submit button must be a real `<button type="submit">` with the visible word "Search" — an icon-only
+button needs its own `aria-label`. Keep a visible label; a visually hidden label
+(`.ss-sr-only`) is acceptable in a compact header where the search icon and the landmark name already
+carry the meaning. Announce results through the status region instead of moving focus, and never
+replace the query text while the shopper is typing.
 
 ## Responsive and content rules
 
-Stack button below the input on narrow screens; preserve long queries.
+The form is a wrapping flex row: the field keeps a 14rem base and the button drops below it on narrow
+screens, so nothing overflows at 320px. Keep placeholder text to a hint, not a label. Long queries
+scroll inside the input. When the platform limits header space, move the search behind a disclosure
+rather than removing the label silently.
 
 ## Customize
 
-| Property or local variable | Default token / rule |
-| --- | --- |
-| `gap` | `--ss-space-3` |
-| `input / action` | `Shared input and button tokens` |
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `--ss-search-radius` | `--ss-radius-control` | Input and submit button radius; `pill` sets `--ss-radius-pill`. |
+| `--ss-search-background` | `--ss-color-surface` | Search field fill; `minimal` sets `transparent`. |
+
+The field, its label, help and error text come from the `field` and `text-input` conventions
+(`--ss-field-gap`, `--ss-input-radius`, `--ss-input-background`, `--ss-input-padding-x`), and the
+submit button keeps every `button` hook (`--ss-button-radius`, `--ss-button-background`).
 
 ## Dependencies and adoption
 
-`field`, `button`
-
-Copy this reference with its dependency closure using [the agent workflow](../../../guides/Component%20First%20Development%20-%20Agent%20Workflow.md); load the shared CSS once. Reference status means an executable starting point, with project integration and assistive-technology acceptance still required. Platform adapters are separate from this canonical HTML. The JavaScript in [search-input.js](reference/search-input.js) implements the local interaction; initialize it after markup and dispose listeners when your runtime unmounts it.
+`field` and `button` (plus their shared input and token dependencies). The bundled `search-input.js` is
+demonstration-only: it prevents the submit, reads the `q` field and writes a local status message for
+every form marked with `data-demo-search`. The platform adapter owns the search route, request
+debouncing, result counts, empty results, suggestions and analytics.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1140)

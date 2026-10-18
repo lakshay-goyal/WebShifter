@@ -4,18 +4,38 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/navigation/breadcrumbs/Breadcrumbs - Component.md",
   "html": "components/navigation/breadcrumbs/reference/breadcrumbs-reference.html",
   "css": "components/navigation/breadcrumbs/reference/breadcrumbs.css",
   "dependencies": [],
-  "inputs": [
+  "props": [
+    { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "soft", "bordered"], "attribute": "data-variant", "classPattern": "ss-breadcrumbs--{value}" },
+    { "name": "current", "type": "boolean", "default": false, "attribute": "aria-current" }
+  ],
+  "states": [
+    "current",
+    "hover",
+    "focus-visible"
+  ],
+  "slots": [
     "items",
+    "separator",
     "current"
   ],
   "customization": [
-    "gap",
-    "font size"
+    { "variable": "--ss-breadcrumbs-gap", "default": "--ss-component-breadcrumbs-gap", "affects": "space between trail items and before each separator" },
+    { "variable": "--ss-breadcrumbs-font-size", "default": "--ss-component-breadcrumbs-font-size", "affects": "trail type size" },
+    { "variable": "--ss-breadcrumbs-separator-color", "default": "--ss-color-text-muted", "affects": "separator glyph color" },
+    { "variable": "--ss-breadcrumbs-link-color", "default": "--ss-color-text-muted", "affects": "ancestor link color" },
+    { "variable": "--ss-breadcrumbs-current-color", "default": "--ss-color-text", "affects": "current page text color" },
+    { "variable": "--ss-breadcrumbs-radius", "default": "--ss-radius-control", "affects": "corner radius of the soft and bordered variants" }
+  ],
+  "commerceUse": [
+    "product detail page hierarchy above the product title",
+    "collection landing above filters and sorting",
+    "search and content pages with deep trails",
+    "account and order detail context"
   ],
   "interactionSource": null,
   "metadata": "components/navigation/breadcrumbs/breadcrumbs.component.json",

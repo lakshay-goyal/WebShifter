@@ -2,6 +2,10 @@
 
 [Governance](Design%20System%20Maintenance%20-%20Overview.md)
 
+## 0.3.0 — 2026-10-19
+
+Regenerated all 45 components as an ecommerce variant library. Every reference now ships multiple selectable appearances (button ×7, product card ×4, badge/pricing/rating/cart/forms/overlays per matrix), size scales, tone attributes and full state coverage, with shadcn-style naming: `data-variant` / `data-size` / `data-tone` attributes plus equivalent `ss-<component>--<value>` classes, and documented `--ss-<component>-*` customization variables with token fallbacks. Metadata adds structured `props`, `states`, `slots`, `customization` and `commerceUse` blocks; contracts add variant-selection and customization tables; demo galleries replace the single-example pages. Added `--ss-shadow-subtle`; fixed the alert component token names; added the `small` size alias for 0.2.x compatibility. 73 IDs, dependency closures and profiles unchanged; all reference versions bumped to 0.3.0 and the Figma import snapshot recaptured (native file re-import pending). Build, static validation, browser regression (584 cases + 14 interactions, axe WCAG A/AA) and commerce/tenant checks pass. See [the release notes](../releases/Version%200.3.0%20-%20Release%20Notes.md).
+
 ## 0.2.1 — 2026-10-19
 
 Reviewed the Notion root and all ten child tasks. Added generated hierarchical navigation, an 8.4KB agent index, selective dependency/context tools, CSS/token ownership lookup, enforced retrieval modes and six repository-local skills. Per-reference metadata now generates the catalog and derived projections. Consolidated universal boilerplate without moving contract paths or changing canonical HTML/CSS/JS. Template-aware exports share the graph resolver. See [the point-by-point audit](Notion%20Navigation%20-%20Audit.md) and [retrieval benchmark](../benchmarks/Retrieval%20Benchmark%20-%20Guide.md). Live model-usage comparison remains pending; Figma visual version stays 0.2.0.

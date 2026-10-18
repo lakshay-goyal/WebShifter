@@ -1,1 +1,26 @@
-.ss-steps { @apply flex; @apply flex-wrap; @apply [gap:var(--ss-component-stepper-gap)]; @apply [padding:0]; @apply [list-style:none]; }.ss-steps li { @apply [border-block-start:var(--ss-border-strong)_solid_var(--ss-color-border)]; @apply [padding-block-start:var(--ss-space-3)]; }.ss-steps [aria-current] { @apply [color:var(--ss-color-action)]; @apply [font-weight:var(--ss-weight-bold)]; }
+/* Component: Step indicator. data-state sets the line, marker and text; aria-current marks the active step. */
+.ss-steps { --ss-steps-gap:var(--ss-component-stepper-gap); @apply flex; @apply flex-wrap; @apply [align-items:flex-start]; @apply [gap:var(--ss-steps-gap)]; @apply [padding:0]; @apply [margin:0]; @apply [list-style:none]; @apply [min-inline-size:0]; }
+.ss-steps > li { @apply [flex:1_1_8rem]; @apply [min-inline-size:min(8rem,100%)]; @apply [border-block-start:var(--ss-border-strong)_solid_var(--ss-step-accent,var(--ss-color-border))]; @apply [padding-block-start:var(--ss-space-3)]; @apply [overflow-wrap:anywhere]; }
+.ss-steps > li[aria-current="step"] { @apply [color:var(--ss-color-action)]; @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-step { @apply grid; @apply [grid-template-columns:auto_minmax(0,1fr)]; @apply [align-items:start]; @apply [gap:var(--ss-space-3)]; }
+.ss-step[data-state="complete"] { --ss-step-accent:var(--ss-color-success); }
+.ss-step[data-state="current"] { --ss-step-accent:var(--ss-color-action); }
+.ss-step[data-state="upcoming"] { --ss-step-accent:var(--ss-color-border); }
+.ss-step[data-state="error"] { --ss-step-accent:var(--ss-color-danger); }
+.ss-step-marker { @apply inline-flex; @apply items-center; @apply justify-center; @apply [inline-size:var(--ss-stepper-marker-size,2rem)]; @apply [block-size:var(--ss-stepper-marker-size,2rem)]; @apply [flex:none]; @apply [border:var(--ss-border-thin)_solid_transparent]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-step-marker-background,var(--ss-color-surface-subtle))]; @apply [color:var(--ss-step-marker-color,var(--ss-color-text-muted))]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-bold)]; @apply [font-variant-numeric:tabular-nums]; @apply [line-height:1]; }
+.ss-step[data-state="complete"] .ss-step-marker { --ss-step-marker-background:var(--ss-color-success-subtle); --ss-step-marker-color:var(--ss-color-success); }
+.ss-step[data-state="current"] .ss-step-marker { --ss-step-marker-background:var(--ss-color-action); --ss-step-marker-color:var(--ss-color-on-action); }
+.ss-step[data-state="error"] .ss-step-marker { --ss-step-marker-background:var(--ss-color-danger-subtle); --ss-step-marker-color:var(--ss-color-danger); }
+.ss-step-marker svg { @apply [inline-size:1rem]; @apply [block-size:1rem]; @apply [flex:none]; }
+.ss-step-check { @apply hidden; }
+.ss-step[data-state="complete"] .ss-step-check { @apply block; }
+.ss-step[data-state="complete"] .ss-step-number { @apply hidden; }
+.ss-step-body { @apply grid; @apply [gap:var(--ss-space-1)]; @apply [min-inline-size:0]; }
+.ss-step-label { @apply [font-weight:var(--ss-weight-medium)]; @apply [color:var(--ss-color-text)]; }
+.ss-step-note { @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-step[data-state="error"] .ss-step-label, .ss-step[data-state="error"] .ss-step-note { @apply [color:var(--ss-color-danger)]; }
+.ss-steps--line > li, .ss-steps[data-variant="line"] > li { @apply [grid-template-columns:minmax(0,1fr)]; }
+.ss-steps--cards, .ss-steps[data-variant="cards"] { @apply grid; @apply [grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))]; @apply [gap:var(--ss-steps-gap)]; }
+.ss-steps--cards > li, .ss-steps[data-variant="cards"] > li { @apply [flex:none]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-block-start:var(--ss-border-strong)_solid_var(--ss-step-accent,var(--ss-color-border))]; @apply [border-radius:var(--ss-radius-control)]; @apply [background:var(--ss-color-surface)]; @apply [padding:var(--ss-space-4)]; }
+.ss-steps--vertical, .ss-steps[data-variant="vertical"] { @apply grid; @apply [gap:var(--ss-steps-gap)]; }
+.ss-steps--vertical > li, .ss-steps[data-variant="vertical"] > li { @apply [flex:none]; @apply [border-block-start:0]; @apply [border-inline-start:var(--ss-border-strong)_solid_var(--ss-step-accent,var(--ss-color-border))]; @apply [border-radius:0]; @apply [padding-block-start:0]; @apply [padding-inline-start:var(--ss-space-4)]; }

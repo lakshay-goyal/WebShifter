@@ -4,25 +4,50 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/feedback/alert/Alert - Component.md",
   "html": "components/feedback/alert/reference/alert-reference.html",
   "css": "components/feedback/alert/reference/alert.css",
   "dependencies": [],
-  "inputs": [
-    "tone",
-    "title / body"
+  "props": [
+    { "name": "variant", "type": "string", "default": "soft", "values": ["soft", "outline", "rail"], "attribute": "data-variant", "classPattern": "ss-alert--{value}" },
+    { "name": "tone", "type": "string", "default": "info", "values": ["info", "neutral", "success", "warning", "danger"], "attribute": "data-tone", "classPattern": "ss-alert--{value}" },
+    { "name": "dismissible", "type": "boolean", "default": false, "attribute": "data-dismissible" }
+  ],
+  "states": [
+    "static",
+    "dismissible"
+  ],
+  "slots": [
+    "icon",
+    "title",
+    "message",
+    "actions",
+    "close"
   ],
   "customization": [
-    "--ss-alert-radius",
-    "tone background / text"
+    { "variable": "--ss-alert-ink", "default": "--ss-component-alert-ink", "affects": "text and icon colour; each tone sets its own" },
+    { "variable": "--ss-alert-fill", "default": "--ss-component-alert-fill", "affects": "background of the soft variant; each tone sets its own" },
+    { "variable": "--ss-alert-surface", "default": "--ss-color-surface", "affects": "background of the outline and rail variants" },
+    { "variable": "--ss-alert-border-color", "default": "transparent", "affects": "border; the outline variant uses currentColor" },
+    { "variable": "--ss-alert-rail-width", "default": "--ss-space-1", "affects": "inline-start accent thickness in the rail variant" },
+    { "variable": "--ss-alert-rail-color", "default": "currentColor", "affects": "inline-start accent colour in the rail variant" },
+    { "variable": "--ss-alert-radius", "default": "--ss-radius-control", "affects": "corner radius of every variant" },
+    { "variable": "--ss-alert-padding", "default": "--ss-component-alert-padding", "affects": "inner padding" },
+    { "variable": "--ss-alert-gap", "default": "--ss-space-3", "affects": "space between icon, body and close button" }
+  ],
+  "commerceUse": [
+    "cart and checkout validation summaries",
+    "payment, address and promo-code warnings before purchase",
+    "stock or delivery notes on the product detail page",
+    "order confirmation and account messages after purchase"
   ],
   "interactionSource": null,
   "metadata": "components/feedback/alert/alert.component.json",
   "styleFormat": "tailwindcss-4.1.14",
   "tokenRoles": [
-    "semantic.component.alert.--ss-alert-ink",
-    "semantic.component.alert.--ss-alert-fill",
+    "semantic.component.alert.ink",
+    "semantic.component.alert.fill",
     "semantic.component.alert.padding"
   ],
   "figma": {

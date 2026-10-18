@@ -3,7 +3,7 @@ id: dialog
 title: Modal dialog
 type: component
 status: reference
-version: 0.2.0
+version: 0.3.0
 tags: [design-system, overlays]
 ---
 # Modal dialog
@@ -16,47 +16,62 @@ Ask for a bounded decision or focused task above the current page.
 
 ## Choose this component
 
-**Use:** Confirmation, brief editors and supporting details.
+**Use:** confirmations (remove, cancel), size guides, delivery details, address selection — decisions that must resolve before the task continues.
 
-**Avoid:** Long multi-page workflows or routine inline feedback.
+**Avoid:** information that can live in the page flow; long multi-step flows that belong to a page or drawer.
+
+| Need | Variant |
+| --- | --- |
+| General information and mild confirmations | `standard` |
+| Destructive confirmation with an explicit action | `compact` |
+| Size guides, spec tables and reference content | `wide` |
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| title | Visible, linked with aria-labelledby. |
-| trigger | Opens via showModal(), not the open attribute alone. |
-| close | Explicit close or cancel action. |
+| `data-variant` / `ss-dialog--*` | `standard` (default), `compact`, `wide`. |
+| `data-open-dialog="<dialog-id>"` | Trigger attribute consumed by the reference script; the adapter may replace it with native `showModal()` calls. |
+| `data-close-dialog` | Any control inside the dialog that closes it. |
+| `.ss-dialog-header` / `-title` / `-description` / `-body` / `-footer` | Slot classes; title is the dialog's accessible name via `aria-labelledby`. |
+| `.ss-dialog-close` | Icon close control with an `aria-label`; optional when a Cancel action exists. |
 
 ## Variants, states and behavior
 
-Closed and modal open. Escape cancels; actions may close only after their outcome is known.
+The native `<dialog>` element provides the top layer, backdrop, focus trap, Escape dismissal and
+focus return to the trigger. Opening fades and lifts the surface with CSS transitions that collapse
+under `prefers-reduced-motion`. The backdrop scrim is token-driven via `--ss-dialog-backdrop` and
+applies to the dialog's `::backdrop` pseudo-element.
 
-Native dialog handles modal background and focus containment. Initial focus is explicit; close returns to the trigger. The reference avoids backdrop dismissal.
+Static `.ss-dialog-preview` surfaces in the reference demonstrate the three widths without duplicating
+interactive dialogs. Footer order is Cancel first, affirmative second; destructive confirmations use
+the danger button variant and explicit copy.
 
 ## Accessibility
 
-Keep title visible; focus the least destructive action for confirmations. Do not add redundant aria-modal or manually trap native dialog focus.
+Native `<dialog>` plus `showModal()` gives correct role, focus containment and Escape handling; keep
+one `autofocus` or first-focusable control inside. Every dialog needs `aria-labelledby` pointing at
+its title; add `aria-describedby` when the description completes the name. Do not open dialogs on
+first paint. The platform adapter owns scroll locking policy and re-opening after validation errors.
 
 ## Responsive and content rules
 
-Constrain to viewport and allow internal scrolling. Test long content with keyboard and zoom.
+Widths clamp to `calc(100% - 2rem)` so compact screens keep a margin. Long content scrolls inside
+the dialog rather than the page. Keep titles short, descriptions to one sentence and footers to at
+most two actions; on very narrow screens buttons wrap without reordering.
 
 ## Customize
 
-| Property or local variable | Default token / rule |
-| --- | --- |
-| `--ss-dialog-width` | `--ss-overlay-width` |
-| `radius / elevation` | `--ss-radius-overlay / --ss-shadow-raised` |
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `--ss-dialog-width` | `--ss-overlay-width` | Maximum inline size. |
+| `--ss-dialog-radius` | `--ss-component-dialog-border-radius` | Corner radius. |
+| `--ss-dialog-padding` | `--ss-component-dialog-padding` | Inner spacing. |
+| `--ss-dialog-backdrop` | `rgb(0 0 0 / .55)` | Scrim color. |
 
 ## Dependencies and adoption
 
-`button`
-
-Copy this reference with its dependency closure using [the agent workflow](../../../guides/Component%20First%20Development%20-%20Agent%20Workflow.md); load the shared CSS once. Reference status means an executable starting point, with project integration and assistive-technology acceptance still required. Platform adapters are separate from this canonical HTML. The JavaScript in [dialog.js](reference/dialog.js) implements the local interaction; initialize it after markup and dispose listeners when your runtime unmounts it.
-
-## Source
-
-Interaction reference: [WAI modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). Agency styling and composition are local decisions.
+Depends on `button` for actions. The reference script (`dialog.js`) is a minimal `showModal()` bridge;
+adapt lifecycle, return-focus policy and analytics in the project runtime and initialize once.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1870)

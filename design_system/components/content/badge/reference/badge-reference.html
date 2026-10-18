@@ -2,6 +2,35 @@
 <html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Badge · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"></head>
 <body><main class="ss-demo min-w-0"><header><p>Starter Shifter / content</p><h1>Badge</h1><p>Attach a short status or category to an item.</p><p><a href="../../../../previews/index.html">Component catalog</a> · <a href="../Badge%20-%20Component.md">Contract</a></p></header>
+<section class="ss-demo-stage" aria-label="Badge appearances">
+<h2 class="ss-demo-heading">Three appearances, one label</h2>
+<p class="ss-demo-lead">Choose the appearance by how loudly the status must read: <code>data-variant</code> or the <code>ss-badge--*</code> class. Tone stays independent.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Soft — <code>data-variant="soft"</code> (default)</p><div class="ss-demo-row"><span class="ss-badge ss-badge--info">Bestseller</span><span class="ss-badge ss-badge--success">New</span><span class="ss-badge ss-badge--warning">Only 2 left</span><span class="ss-badge ss-badge--danger">Out of stock</span><span class="ss-badge">Draft</span></div><p class="ss-demo-caption">The default for status columns, product flags and order states.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Solid — <code>data-variant="solid"</code></p><div class="ss-demo-row"><span class="ss-badge ss-badge--solid ss-badge--success">70% off</span><span class="ss-badge ss-badge--solid ss-badge--info">Preorder</span></div><p class="ss-demo-caption">One loud badge per product media area at most; contrast was checked on every brand and mode.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Outline — <code>data-variant="outline"</code></p><div class="ss-demo-row"><span class="ss-badge ss-badge--outline">Made to order</span><span class="ss-badge ss-badge--outline ss-badge--info">Ships from partner</span></div><p class="ss-demo-caption">Quiet metadata next to a title; keeps the least visual ink.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Badge tones">
+<h2 class="ss-demo-heading">Five tones for five meanings</h2>
+<p class="ss-demo-lead">Tone carries meaning, so keep wording explicit: <code>data-tone="neutral|info|success|warning|danger"</code>.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Neutral — <code>data-tone="neutral"</code></p><div class="ss-demo-row"><span class="ss-badge" data-tone="neutral">Draft</span><span class="ss-badge ss-badge--solid" data-tone="neutral">Archived</span></div><p class="ss-demo-caption">Default state that carries no warning: draft, archived, made to order.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Info — <code>data-tone="info"</code></p><div class="ss-demo-row"><span class="ss-badge" data-tone="info">Bestseller</span><span class="ss-badge ss-badge--outline" data-tone="info">Ships from partner</span></div><p class="ss-demo-caption">Neutral-to-positive merchandising context, never an urgency claim.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Success — <code>data-tone="success"</code></p><div class="ss-demo-row"><span class="ss-badge" data-tone="success">Paid</span><span class="ss-badge ss-badge--solid" data-tone="success">70% off</span></div><p class="ss-demo-caption">Money confirmed or a live promotion; solid here was contrast-checked on every brand and mode.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Warning — <code>data-tone="warning"</code></p><div class="ss-demo-row"><span class="ss-badge" data-tone="warning">Only 2 left</span><span class="ss-badge ss-badge--outline" data-tone="warning">Payment pending</span></div><p class="ss-demo-caption">Use only when the number comes from real stock or a real payment state.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Danger — <code>data-tone="danger"</code></p><div class="ss-demo-row"><span class="ss-badge" data-tone="danger">Out of stock</span><span class="ss-badge ss-badge--solid" data-tone="danger">Payment failed</span></div><p class="ss-demo-caption">Blocking problems on orders, payments or inventory.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Badge sizes, shape and states">
+<h2 class="ss-demo-heading">Sizes, shape and live status</h2>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Sizes — <code>data-size="sm"</code></p><div class="ss-demo-row"><span class="ss-badge ss-badge--sm">Small</span><span class="ss-badge">Default</span></div><p class="ss-demo-caption">Small suits dense table cells; default is 0.875rem text.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Shape — <code>data-shape="square"</code></p><div class="ss-demo-row"><span class="ss-badge">Pill</span><span class="ss-badge ss-badge--square">Square</span></div><p class="ss-demo-caption">Square reads as a tag; keep one shape per collection grid.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Dot — <code>ss-badge-dot</code></p><div class="ss-demo-row"><span class="ss-badge ss-badge--success"><span class="ss-badge-dot" aria-hidden="true"></span>In stock</span><span class="ss-badge ss-badge--neutral"><span class="ss-badge-dot" aria-hidden="true"></span>Discontinued</span></div><p class="ss-demo-caption">The dot repeats the label, so it never carries meaning alone.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Long label</p><div class="ss-demo-row"><span class="ss-badge ss-badge--outline">Personalised items are final sale</span></div><p class="ss-demo-caption">Labels wrap instead of stretching the layout at 320px.</p></div>
+</div>
+</section>
 <section class="ss-demo-stage" aria-label="Badge reference" data-reference>
-<span class="ss-badge">Draft</span><span class="ss-badge" data-tone="success">Paid</span><span class="ss-badge" data-tone="danger">Payment failed</span>
+<div class="ss-badge-row"><span class="ss-badge ss-badge--solid ss-badge--success">70% off</span><span class="ss-badge ss-badge--info">Bestseller</span><span class="ss-badge ss-badge--outline">Made to order</span><span class="ss-badge ss-badge--danger">Out of stock</span></div>
 </section><p class="ss-demo-note">Reference content. Application data and server actions belong to the platform adapter. Change theme from the catalog.</p></main><script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>

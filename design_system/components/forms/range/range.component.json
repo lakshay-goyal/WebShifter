@@ -4,20 +4,42 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "doc": "components/forms/range/Range Slider - Component.md",
   "html": "components/forms/range/reference/range-reference.html",
   "css": "components/forms/range/reference/range.css",
-  "dependencies": [],
   "js": "components/forms/range/reference/range.js",
-  "inputs": [
-    "min / max / step",
-    "value",
+  "dependencies": [],
+  "props": [
+    { "name": "variant", "type": "string", "default": "standard", "values": ["standard", "panel", "minimal"], "attribute": "data-variant", "classPattern": "ss-range--{value}" },
+    { "name": "min", "type": "number", "default": "0", "attribute": "min" },
+    { "name": "max", "type": "number", "default": "100", "attribute": "max" },
+    { "name": "step", "type": "number", "default": "1", "attribute": "step" }
+  ],
+  "states": [
+    "focus-visible",
+    "disabled",
+    "updating"
+  ],
+  "slots": [
+    "label",
     "output"
   ],
   "customization": [
-    "accent-color",
-    "width"
+    { "variable": "--ss-range-accent", "default": "--ss-component-range-accent-color", "affects": "thumb fill, focus ring and native accent colour" },
+    { "variable": "--ss-range-thickness", "default": ".375rem", "affects": "track thickness" },
+    { "variable": "--ss-range-thumb-size", "default": "1.25rem", "affects": "thumb size; the control keeps the 44px minimum touch height" },
+    { "variable": "--ss-range-track", "default": "--ss-color-surface-subtle", "affects": "track fill" },
+    { "variable": "--ss-range-thumb-ring", "default": "--ss-color-surface", "affects": "ring that separates the thumb from the track" },
+    { "variable": "--ss-range-radius", "default": "--ss-radius-control", "affects": "panel corner radius" },
+    { "variable": "--ss-range-gap", "default": "--ss-space-2", "affects": "space between label row, control and output" },
+    { "variable": "--ss-range-output-color", "default": "--ss-color-text", "affects": "value output colour" }
+  ],
+  "commerceUse": [
+    "product gallery zoom on the detail page",
+    "collection filter thresholds such as discount depth",
+    "made-to-order scale and size options",
+    "storefront display density in the theme editor"
   ],
   "interactionSource": null,
   "metadata": "components/forms/range/range.component.json",

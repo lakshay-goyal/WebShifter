@@ -2,6 +2,23 @@
 <html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Structured list · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"></head>
 <body><main class="ss-demo min-w-0"><header><p>Starter Shifter / content</p><h1>Structured list</h1><p>Present related content in a readable sequence.</p><p><a href="../../../../previews/index.html">Component catalog</a> · <a href="../Structured%20List%20-%20Component.md">Contract</a></p></header>
+<section class="ss-demo-stage" aria-label="Structured list variants">
+<h2 class="ss-demo-heading">Four rhythms for key-value content</h2>
+<p class="ss-demo-lead">Keep the <code>ss-description-list</code> root; pick the rhythm with <code>data-variant</code> or the <code>ss-description-list--*</code> class.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Divided — <code>data-variant="divided"</code> (default)</p><dl class="ss-description-list"><div><dt>Material</dt><dd>Heavy cotton canvas</dd></div><div><dt>Capacity</dt><dd>18 litres</dd></div><div><dt>Care</dt><dd>Spot clean and air dry</dd></div></dl><p class="ss-demo-caption">Product specification summaries where each row is a separate line item.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Striped — <code>data-variant="striped"</code></p><dl class="ss-description-list ss-description-list--striped"><div><dt>Material</dt><dd>Heavy cotton canvas</dd></div><div><dt>Capacity</dt><dd>18 litres</dd></div><div><dt>Care</dt><dd>Spot clean and air dry</dd></div></dl><p class="ss-demo-caption">Dense spec tables inside a panel, where every second row needs a reading guide.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Compact — <code>data-variant="compact"</code></p><dl class="ss-description-list" data-variant="compact"><div><dt>Order</dt><dd>#1042</dd></div><div><dt>Placed</dt><dd>14 Oct 2026</dd></div><div><dt>Total</dt><dd>USD 64.00</dd></div></dl><p class="ss-demo-caption">Order and account summaries where vertical space is tight.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Inline — <code>data-variant="inline"</code></p><dl class="ss-description-list" data-variant="inline"><div><dt>Dispatch</dt><dd>Within 2 business days</dd></div><div><dt>Returns</dt><dd>Free within 30 days</dd></div><div><dt>Materials</dt><dd>Recycled canvas, cotton lining</dd></div></dl><p class="ss-demo-caption">Term-and-value rows inside product cards and delivery panels, with no separators.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Structured list content rules">
+<h2 class="ss-demo-heading">Long values and ordered content</h2>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Long value wraps</p><dl class="ss-description-list" data-variant="inline"><div><dt>Care</dt><dd>Spot clean only with lukewarm water and a soft cloth; do not machine wash, do not tumble dry, and allow to dry away from direct sunlight.</dd></div></dl><p class="ss-demo-caption">Values wrap and the term stays readable at 320px.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Value with a link</p><dl class="ss-description-list ss-description-list--compact"><div><dt>Dispatch</dt><dd>Within 2 business days</dd></div><div><dt>Returns</dt><dd>Free within 30 days · <a href="#returns">Read the policy</a></dd></div><div><dt>Payment</dt><dd>Card, or Shop Pay at checkout</dd></div></dl><p class="ss-demo-caption">A single link inside a value keeps the row readable; the adapter owns the real destination.</p></div>
+</div>
+</section>
 <section class="ss-demo-stage" aria-label="Structured list reference" data-reference>
-<dl class="ss-description-list"><div><dt>Material</dt><dd>Cotton canvas</dd></div><div><dt>Capacity</dt><dd>18 litres</dd></div><div><dt>Care</dt><dd>Spot clean only</dd></div></dl>
+<dl class="ss-description-list"><div><dt>Material</dt><dd>Heavy cotton canvas with reinforced handles</dd></div><div><dt>Care</dt><dd>Spot clean only; air dry away from direct sunlight</dd></div><div><dt>Ships</dt><dd>Dispatch within 2 business days</dd></div></dl>
 </section><p class="ss-demo-note">Reference content. Application data and server actions belong to the platform adapter. Change theme from the catalog.</p></main><script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>

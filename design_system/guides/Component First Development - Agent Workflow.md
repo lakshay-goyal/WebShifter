@@ -14,6 +14,8 @@ Create a table with screen, required ID, decision, variant and integration need.
 
 Decisions are **reuse**, **project variant**, **adapter required**, or **missing**. A new color is a theme decision, not a new button. A new interaction such as asynchronous autocomplete is a new contract, not a select with styling.
 
+Every contract records its design variants, sizes, tone attributes, states and customization variables (0.3.0+). Record the chosen variant per screen in the inventory — for example button `primary` for the main purchase action, `outline` to compare, `ghost` for quiet product tools. Prefer a documented variant or hook over restyling: change an attribute or class, or override a `--ss-<component>-*` variable in the project theme; do not fork the component CSS.
+
 ## 3. Implement in isolation
 
 Create platform-native reusable units: Liquid snippets/sections, WordPress block styles/patterns, QWeb/Owl components, or framework components. Keep one implementation of each selected component within the project. Bind tokens once and avoid multiple resets competing with the host theme.
