@@ -1,1 +1,1 @@
-.ss-progress { display:block; inline-size:100%; block-size:var(--ss-progress-height,.75rem); accent-color:var(--ss-color-action); }
+.ss-progress { @apply block; @apply [inline-size:100%]; @apply [block-size:var(--ss-progress-height,.75rem)]; @apply [accent-color:var(--ss-component-progress-accent-color)]; }

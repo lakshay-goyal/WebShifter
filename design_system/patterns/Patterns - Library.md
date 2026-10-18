@@ -4,8 +4,8 @@
 
 Patterns compose existing components into a task. Each has its own reference folder; real data and server actions belong to adapters.
 
-- [Marketing](marketing/Marketing%20-%20Pattern%20Library.md)
+- Optional: [Marketing](marketing/Marketing%20-%20Pattern%20Library.md)
 - [Commerce](commerce/Commerce%20-%20Pattern%20Library.md)
 - [Forms](forms/Forms%20-%20Pattern%20Library.md)
-- [Dashboards](dashboards/Dashboards%20-%20Pattern%20Library.md)
+- Optional: [Dashboards](dashboards/Dashboards%20-%20Pattern%20Library.md)
 - [Trust](trust/Trust%20-%20Pattern%20Library.md)

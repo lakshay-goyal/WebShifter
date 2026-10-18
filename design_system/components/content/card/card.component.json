@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/content/card/Card - Component.md",
   "html": "components/content/card/reference/card-reference.html",
   "css": "components/content/card/reference/card.css",
@@ -20,5 +20,17 @@
     "--ss-card-shadow"
   ],
   "interactionSource": null,
-  "metadata": "components/content/card/card.component.json"
+  "metadata": "components/content/card/card.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.card.padding",
+    "semantic.component.card.background",
+    "semantic.component.card.color"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1616",
+    "referenceNodeId": "5:1616",
+    "coverage": "reference states"
+  }
 }

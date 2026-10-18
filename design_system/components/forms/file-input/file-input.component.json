@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/forms/file-input/File Input - Component.md",
   "html": "components/forms/file-input/reference/file-input-reference.html",
   "css": "components/forms/file-input/reference/file-input.css",
@@ -21,5 +21,13 @@
     "control border"
   ],
   "interactionSource": null,
-  "metadata": "components/forms/file-input/file-input.component.json"
+  "metadata": "components/forms/file-input/file-input.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1062",
+    "referenceNodeId": "5:1062",
+    "coverage": "reference states"
+  }
 }

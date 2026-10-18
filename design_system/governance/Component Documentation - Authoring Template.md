@@ -2,7 +2,7 @@
 
 [Governance](Design%20System%20Maintenance%20-%20Overview.md)
 
-Copy this structure into a new `components/<category>/<id>/<Name> - Component.md`; replace every placeholder. Keep the finished note focused enough to load independently, typically 250–600 words. Split complex adapter or interaction details into linked focused notes instead of making one enormous contract.
+Copy this structure into a new `components/<category>/<id>/<Name> - Component.md`; replace every placeholder. Keep the finished note focused enough to load independently, typically 150–350 words. Split complex adapter or interaction details into linked focused notes instead of making one enormous contract.
 
 ```markdown
 ---
@@ -43,7 +43,7 @@ Dependency IDs, native adapter guidance, limitations and source links.
 
 - `<id>.component.json`: ID/title/kind/category/status/version/doc/html/css/optional js/metadata/dependencies plus useful inputs and customization metadata. Match the catalog entry.
 - `reference/<id>-reference.html`: standalone page using shared CSS, plus an isolated `data-reference` section so the exporter can extract it.
-- `reference/<id>.css`: namespaced component CSS, no duplicated token values.
+- `reference/<id>.css`: namespaced Tailwind `@apply` source, no duplicated token values.
 - `reference/<id>.js`: optional isolated reference logic, with lifecycle adaptation documented.
 
-Match existing metadata shape; update `design-system.catalog.json` and category links. Run the build before testing so the generated CSS/catalog/registry include the new component. Add meaningful interaction checks when a behavior contract needs proof.
+Compile through `assets/tailwind.css`; never serve `@apply` source directly. Add a Figma representation and mapping for the maintained reference state. Match existing metadata shape; update `design-system.catalog.json` and category links. Run the build before testing so the generated CSS/catalog/registry include the new component. Add meaningful interaction checks when a behavior contract needs proof.

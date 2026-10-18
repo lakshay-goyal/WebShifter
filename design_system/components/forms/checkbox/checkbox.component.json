@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/forms/checkbox/Checkbox - Component.md",
   "html": "components/forms/checkbox/reference/checkbox-reference.html",
   "css": "components/forms/checkbox/reference/checkbox.css",
@@ -21,5 +21,16 @@
     "--ss-choice-size"
   ],
   "interactionSource": null,
-  "metadata": "components/forms/checkbox/checkbox.component.json"
+  "metadata": "components/forms/checkbox/checkbox.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.checkbox.gap",
+    "semantic.component.checkbox.padding-block"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:932",
+    "referenceNodeId": "5:932",
+    "coverage": "reference states"
+  }
 }

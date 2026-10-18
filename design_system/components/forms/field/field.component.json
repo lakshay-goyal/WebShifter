@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/forms/field/Field Wrapper - Component.md",
   "html": "components/forms/field/reference/field-reference.html",
   "css": "components/forms/field/reference/field.css",
@@ -22,5 +22,15 @@
     "error color"
   ],
   "interactionSource": null,
-  "metadata": "components/forms/field/field.component.json"
+  "metadata": "components/forms/field/field.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.field.color"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:810",
+    "referenceNodeId": "5:810",
+    "coverage": "reference states"
+  }
 }

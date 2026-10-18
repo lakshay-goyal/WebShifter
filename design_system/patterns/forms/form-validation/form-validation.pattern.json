@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "forms",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/forms/form-validation/Form Validation - Pattern.md",
   "html": "patterns/forms/form-validation/reference/form-validation-reference.html",
   "css": "patterns/forms/form-validation/reference/form-validation.css",
@@ -14,5 +14,13 @@
     "alert"
   ],
   "js": "patterns/forms/form-validation/reference/form-validation.js",
-  "metadata": "patterns/forms/form-validation/form-validation.pattern.json"
+  "metadata": "patterns/forms/form-validation/form-validation.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2668",
+    "referenceNodeId": "5:2668",
+    "coverage": "reference states"
+  }
 }

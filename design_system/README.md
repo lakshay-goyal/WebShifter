@@ -1,7 +1,5 @@
-# Starter Shifter design system vault
+# Starter Shifter ecommerce design system
 
-Open this directory as an Obsidian vault, then read [Design System - Home.md](Design%20System%20-%20Home.md).
+Open as an Obsidian vault and read [Home](Design%20System%20-%20Home.md). Start with ecommerce UX, selected component contracts, JSON tokens and the [Figma parent library](figma/Figma%20Library%20-%20Index.md).
 
-The vault contains a vanilla reference library, structured tokens, customization guides, page recipes and platform adaptation examples. Use [the browser catalog](previews/index.html) to inspect the references and experiment with themes. No community Obsidian plugin is required.
-
-For command-line use: `python3 tools/build.py`, then `python3 tools/validate.py`. Start a preview with `python3 -m http.server 4173 --bind 127.0.0.1` and open `/previews/`. See [validation results](previews/qa/Design%20System%20-%20Validation%20Report.md) for what has actually been checked.
+`npm ci` → `python3 tools/build.py` → `python3 tools/validate.py`. Preview with `npm run preview`; verify with `npm run test:browser`. HTML uses locally compiled Tailwind component styles. Client integrations remain platform-specific.

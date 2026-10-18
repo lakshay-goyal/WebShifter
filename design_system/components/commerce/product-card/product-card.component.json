@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/commerce/product-card/Product Card - Component.md",
   "html": "components/commerce/product-card/reference/product-card-reference.html",
   "css": "components/commerce/product-card/reference/product-card.css",
@@ -24,5 +24,15 @@
     "padding / radius"
   ],
   "interactionSource": null,
-  "metadata": "components/commerce/product-card/product-card.component.json"
+  "metadata": "components/commerce/product-card/product-card.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.product-card.color"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2062",
+    "referenceNodeId": "5:2062",
+    "coverage": "reference states"
+  }
 }

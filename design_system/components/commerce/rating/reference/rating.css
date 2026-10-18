@@ -1,1 +1,1 @@
-.ss-rating > [aria-hidden] { color:var(--ss-color-action); letter-spacing:.1em; }
+.ss-rating > [aria-hidden] { @apply [color:var(--ss-color-action)]; @apply [letter-spacing:.1em]; }

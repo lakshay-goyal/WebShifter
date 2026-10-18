@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "dashboards",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/dashboards/dashboard-toolbar/Dashboard Toolbar - Pattern.md",
   "html": "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar-reference.html",
   "css": "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar.css",
@@ -13,5 +13,13 @@
     "table",
     "cluster"
   ],
-  "metadata": "patterns/dashboards/dashboard-toolbar/dashboard-toolbar.pattern.json"
+  "metadata": "patterns/dashboards/dashboard-toolbar/dashboard-toolbar.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2778",
+    "referenceNodeId": "5:2778",
+    "coverage": "reference states"
+  }
 }

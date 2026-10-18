@@ -1,5 +1,5 @@
-.ss-input { inline-size:100%; min-inline-size:0; min-block-size:var(--ss-control-height); padding:var(--ss-control-padding-y) var(--ss-control-padding-x); border:var(--ss-border-thin) solid var(--ss-color-border); border-radius:var(--ss-input-radius,var(--ss-radius-control)); background:var(--ss-input-background,var(--ss-color-surface)); color:var(--ss-color-text); line-height:var(--ss-leading-control); }
-.ss-input::placeholder { color:var(--ss-color-text-muted); opacity:1; }
-.ss-input[aria-invalid="true"] { border-color:var(--ss-color-danger); border-width:var(--ss-border-strong); }
-.ss-input:disabled { background:var(--ss-color-surface-subtle); opacity:.7; }
-.ss-input[readonly] { background:var(--ss-color-surface-subtle); }
+.ss-input { @apply [inline-size:100%]; @apply [min-inline-size:0]; @apply [min-block-size:var(--ss-component-text-input-min-block-size)]; @apply [padding:var(--ss-control-padding-y)_var(--ss-control-padding-x)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-input-radius,var(--ss-radius-control))]; @apply [background:var(--ss-input-background,var(--ss-color-surface))]; @apply [color:var(--ss-component-text-input-color)]; @apply [line-height:var(--ss-component-text-input-line-height)]; }
+.ss-input::placeholder { @apply [color:var(--ss-color-text-muted)]; @apply [opacity:1]; }
+.ss-input[aria-invalid="true"] { @apply [border-color:var(--ss-color-danger)]; @apply [border-width:var(--ss-border-strong)]; }
+.ss-input:disabled { @apply [background:var(--ss-color-surface-subtle)]; @apply [opacity:.7]; }
+.ss-input[readonly] { @apply [background:var(--ss-color-surface-subtle)]; }

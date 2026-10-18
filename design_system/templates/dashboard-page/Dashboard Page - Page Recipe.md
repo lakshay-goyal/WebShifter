@@ -2,7 +2,7 @@
 id: dashboard-page
 type: template
 status: reference
-version: 0.1.0
+version: 0.2.0
 ---
 # Dashboard page
 
@@ -34,3 +34,5 @@ Also verify mobile layout, keyboard/focus, actual error recovery, mode contrast 
 
 - [Metric card](../../components/content/stat/Metric%20Card%20-%20Component.md)
 - [Dashboard toolbar](../../patterns/dashboards/dashboard-toolbar/Dashboard%20Toolbar%20-%20Pattern.md)
+
+[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=7-968)

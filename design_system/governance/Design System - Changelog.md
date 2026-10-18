@@ -2,6 +2,10 @@
 
 [Governance](Design%20System%20Maintenance%20-%20Overview.md)
 
+## 0.2.0 — 2026-10-18
+
+Focused navigation on ecommerce; condensed repeated contract prose; added UX research/rules, component role tokens, locally compiled Tailwind styles, tenant theme export and Figma library/import sources. Added delivery-promise and order-status. Stable IDs remain; 41 core and 32 optional references. See [migration and boundaries](../releases/Version%200.2.0%20-%20Release%20Notes.md) and [compression measurements](Documentation%20Compression%20-%20Record.md).
+
 ## Unreleased — Descriptive filenames
 
 Renamed 131 Markdown notes and their reference assets to make Obsidian graph labels unambiguous. Updated links, metadata, build/export/preview/report tools, and documented the [naming conventions](File%20Naming%20-%20Vault%20Guide.md) and [path migration](migrations/Descriptive%20File%20Names%20-%20Migration.md). Component IDs remain stable.

@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/commerce/cart-summary/Cart Summary - Pattern.md",
   "html": "patterns/commerce/cart-summary/reference/cart-summary-reference.html",
   "css": "patterns/commerce/cart-summary/reference/cart-summary.css",
@@ -14,5 +14,13 @@
     "button",
     "stack"
   ],
-  "metadata": "patterns/commerce/cart-summary/cart-summary.pattern.json"
+  "metadata": "patterns/commerce/cart-summary/cart-summary.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2574",
+    "referenceNodeId": "5:2574",
+    "coverage": "reference states"
+  }
 }

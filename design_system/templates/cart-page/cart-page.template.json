@@ -4,12 +4,20 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "templates/cart-page/Cart Page - Page Recipe.md",
   "html": "templates/cart-page/reference/cart-page-reference.html",
   "dependencies": [
     "cart-summary",
     "empty-state"
   ],
-  "metadata": "templates/cart-page/cart-page.template.json"
+  "metadata": "templates/cart-page/cart-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "6:1862",
+    "referenceNodeId": "6:1862",
+    "coverage": "reference states"
+  }
 }

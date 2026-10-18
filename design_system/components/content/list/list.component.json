@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/content/list/Structured List - Component.md",
   "html": "components/content/list/reference/list-reference.html",
   "css": "components/content/list/reference/list.css",
@@ -18,5 +18,13 @@
     "separator"
   ],
   "interactionSource": null,
-  "metadata": "components/content/list/list.component.json"
+  "metadata": "components/content/list/list.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1824",
+    "referenceNodeId": "5:1824",
+    "coverage": "reference states"
+  }
 }

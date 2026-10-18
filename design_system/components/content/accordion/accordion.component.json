@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/content/accordion/Accordion - Component.md",
   "html": "components/content/accordion/reference/accordion-reference.html",
   "css": "components/content/accordion/reference/accordion.css",
@@ -19,5 +19,13 @@
     "border / radius"
   ],
   "interactionSource": null,
-  "metadata": "components/content/accordion/accordion.component.json"
+  "metadata": "components/content/accordion/accordion.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1650",
+    "referenceNodeId": "5:1650",
+    "coverage": "reference states"
+  }
 }

@@ -1,1 +1,1 @@
-.ss-stat h2 { font-family:var(--ss-font-body); font-size:var(--ss-type-body); }.ss-stat-value { font-size:var(--ss-stat-size,var(--ss-type-h2)); font-weight:var(--ss-weight-bold); font-variant-numeric:tabular-nums; }
+.ss-stat h2 { @apply [font-family:var(--ss-font-body)]; @apply [font-size:var(--ss-type-body)]; }.ss-stat-value { @apply [font-size:var(--ss-stat-size,var(--ss-type-h2))]; @apply [font-weight:var(--ss-component-stat-font-weight)]; @apply [font-variant-numeric:tabular-nums]; }

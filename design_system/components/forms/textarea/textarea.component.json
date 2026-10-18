@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/forms/textarea/Textarea - Component.md",
   "html": "components/forms/textarea/reference/textarea-reference.html",
   "css": "components/forms/textarea/reference/textarea.css",
@@ -20,5 +20,15 @@
     "font / border"
   ],
   "interactionSource": null,
-  "metadata": "components/forms/textarea/textarea.component.json"
+  "metadata": "components/forms/textarea/textarea.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.textarea.line-height"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:892",
+    "referenceNodeId": "5:892",
+    "coverage": "reference states"
+  }
 }

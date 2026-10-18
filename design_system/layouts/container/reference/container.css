@@ -1,1 +1,1 @@
-.ss-container { inline-size:100%; max-inline-size:var(--ss-container-max,var(--ss-layout-content)); padding-inline:var(--ss-layout-gutter); margin-inline:auto; min-inline-size:0; }
+.ss-container { @apply [inline-size:100%]; @apply [max-inline-size:var(--ss-container-max,var(--ss-layout-content))]; @apply [padding-inline:var(--ss-component-container-padding-inline)]; @apply [margin-inline:auto]; @apply [min-inline-size:0]; }

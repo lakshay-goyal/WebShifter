@@ -2,7 +2,7 @@
 id: onboarding-page
 type: template
 status: reference
-version: 0.1.0
+version: 0.2.0
 ---
 # Onboarding page
 
@@ -34,3 +34,5 @@ Also verify mobile layout, keyboard/focus, actual error recovery, mode contrast 
 
 - [Step indicator](../../components/navigation/stepper/Step%20Indicator%20-%20Component.md)
 - [Form validation](../../patterns/forms/form-validation/Form%20Validation%20-%20Pattern.md)
+
+[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=7-1964)

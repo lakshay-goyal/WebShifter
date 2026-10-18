@@ -1,1 +1,1 @@
-.ss-cluster { display:flex; flex-wrap:wrap; align-items:center; gap:var(--ss-cluster-gap,var(--ss-space-3)); min-inline-size:0; }
+.ss-cluster { @apply flex; @apply flex-wrap; @apply items-center; @apply [gap:var(--ss-cluster-gap,var(--ss-space-3))]; @apply [min-inline-size:0]; }

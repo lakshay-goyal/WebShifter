@@ -1,1 +1,1 @@
-.ss-footer { border-block-start:var(--ss-border-thin) solid var(--ss-color-border); padding-block:var(--ss-space-8); }.ss-footer ul { padding-inline-start:var(--ss-space-5); }
+.ss-footer { @apply [border-block-start:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [padding-block:var(--ss-component-site-footer-padding-block)]; }.ss-footer ul { @apply [padding-inline-start:var(--ss-space-5)]; }

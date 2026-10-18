@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "marketing",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/marketing/testimonial/Testimonial Section - Pattern.md",
   "html": "patterns/marketing/testimonial/reference/testimonial-reference.html",
   "css": "patterns/marketing/testimonial/reference/testimonial.css",
@@ -13,5 +13,13 @@
     "avatar",
     "stack"
   ],
-  "metadata": "patterns/marketing/testimonial/testimonial.pattern.json"
+  "metadata": "patterns/marketing/testimonial/testimonial.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2974",
+    "referenceNodeId": "5:2974",
+    "coverage": "reference states"
+  }
 }

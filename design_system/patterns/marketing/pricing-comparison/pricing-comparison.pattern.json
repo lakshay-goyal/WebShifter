@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "marketing",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/marketing/pricing-comparison/Pricing Comparison - Pattern.md",
   "html": "patterns/marketing/pricing-comparison/reference/pricing-comparison-reference.html",
   "css": "patterns/marketing/pricing-comparison/reference/pricing-comparison.css",
@@ -14,5 +14,13 @@
     "price",
     "button"
   ],
-  "metadata": "patterns/marketing/pricing-comparison/pricing-comparison.pattern.json"
+  "metadata": "patterns/marketing/pricing-comparison/pricing-comparison.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1797",
+    "referenceNodeId": "4:1797",
+    "coverage": "reference states"
+  }
 }

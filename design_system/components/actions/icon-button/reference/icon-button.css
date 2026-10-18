@@ -1,1 +1,1 @@
-.ss-icon-button { inline-size:var(--ss-icon-button-size,var(--ss-control-height)); padding:var(--ss-space-2); flex:none; }
+.ss-icon-button { @apply [inline-size:var(--ss-icon-button-size,var(--ss-control-height))]; @apply [padding:var(--ss-component-icon-button-padding)]; @apply [flex:none]; }

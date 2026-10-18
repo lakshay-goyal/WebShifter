@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/feedback/skeleton/Skeleton - Component.md",
   "html": "components/feedback/skeleton/reference/skeleton-reference.html",
   "css": "components/feedback/skeleton/reference/skeleton.css",
@@ -18,5 +18,15 @@
     "fill"
   ],
   "interactionSource": null,
-  "metadata": "components/feedback/skeleton/skeleton.component.json"
+  "metadata": "components/feedback/skeleton/skeleton.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.skeleton.gap"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1464",
+    "referenceNodeId": "5:1464",
+    "coverage": "reference states"
+  }
 }

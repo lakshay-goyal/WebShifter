@@ -1,0 +1,35 @@
+{
+  "id": "delivery-promise",
+  "title": "Delivery promise",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.2.0",
+  "doc": "components/commerce/delivery-promise/Delivery Promise - Component.md",
+  "html": "components/commerce/delivery-promise/reference/delivery-promise-reference.html",
+  "css": "components/commerce/delivery-promise/reference/delivery-promise.css",
+  "dependencies": [],
+  "metadata": "components/commerce/delivery-promise/delivery-promise.component.json",
+  "inputs": [
+    "Destination/serviceability",
+    "estimated window and last update when known",
+    "actual fee or pending status",
+    "item-specific return policy",
+    "link/action supplied by adapter"
+  ],
+  "customization": [
+    "semantic.component.delivery-promise"
+  ],
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.delivery-promise.padding",
+    "semantic.component.delivery-promise.border-radius",
+    "semantic.component.delivery-promise.background"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2162",
+    "referenceNodeId": "5:2162",
+    "coverage": "reference states"
+  }
+}

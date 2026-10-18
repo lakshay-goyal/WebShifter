@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "layouts/container/Container - Layout.md",
   "html": "layouts/container/reference/container-reference.html",
   "css": "layouts/container/reference/container.css",
@@ -18,5 +18,15 @@
     "gutter"
   ],
   "interactionSource": null,
-  "metadata": "layouts/container/container.layout.json"
+  "metadata": "layouts/container/container.layout.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.container.padding-inline"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1509",
+    "referenceNodeId": "4:1509",
+    "coverage": "reference states"
+  }
 }

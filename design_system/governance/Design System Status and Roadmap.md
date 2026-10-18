@@ -12,7 +12,7 @@
 | validated | Named runtime/version and recorded acceptance evidence exist |
 | deprecated | Existing use has a documented migration path |
 
-0.1.0 contains 44 component references, six layout references, 13 pattern references and eight page recipes. Shopify, WordPress, Odoo and React adapters are guides. No adapter is marked runtime-validated. Automated reference checks and outstanding manual checks are recorded in [the QA report](../previews/qa/Design%20System%20-%20Validation%20Report.md).
+0.2.0 contains 45 component references, six layout references, 14 pattern references and eight page recipes. The default ecommerce profile resolves 41 IDs; 32 remain optional. Tailwind compiles the web references; Figma mirrors recorded states. Tenant-scoped theme export is implemented; production tenant data isolation is an application responsibility. Shopify, WordPress, Odoo and React adapters are guides. No adapter is marked runtime-validated. Automated reference checks and outstanding manual checks are recorded in [the QA report](../previews/qa/Design%20System%20-%20Validation%20Report.md).
 
 ## Priority next work
 

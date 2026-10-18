@@ -4,12 +4,20 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "templates/collection-page/Collection Page - Page Recipe.md",
   "html": "templates/collection-page/reference/collection-page-reference.html",
   "dependencies": [
     "collection-filters",
     "pagination"
   ],
-  "metadata": "templates/collection-page/collection-page.template.json"
+  "metadata": "templates/collection-page/collection-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "6:1444",
+    "referenceNodeId": "6:1444",
+    "coverage": "reference states"
+  }
 }

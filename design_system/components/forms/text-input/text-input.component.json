@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/forms/text-input/Text Input - Component.md",
   "html": "components/forms/text-input/reference/text-input-reference.html",
   "css": "components/forms/text-input/reference/text-input.css",
@@ -21,5 +21,17 @@
     "border / padding"
   ],
   "interactionSource": null,
-  "metadata": "components/forms/text-input/text-input.component.json"
+  "metadata": "components/forms/text-input/text-input.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.text-input.min-block-size",
+    "semantic.component.text-input.color",
+    "semantic.component.text-input.line-height"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:844",
+    "referenceNodeId": "5:844",
+    "coverage": "reference states"
+  }
 }

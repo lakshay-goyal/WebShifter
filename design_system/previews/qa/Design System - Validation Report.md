@@ -6,26 +6,27 @@ This report summarizes saved automated results for the canonical reference libra
 
 ## Static checks
 
-Run: 2026-10-16T18:03:34.248154+00:00 · Result: **PASS**
+Run: 2026-10-18T18:39:10.381242+00:00 · Result: **PASS**
 
 | Check | Count |
 | --- | ---: |
-| Unique Obsidian graph note labels | 135 |
-| Existing local Markdown/HTML/CSS-import targets | 1148 |
-| Markdown notes | 135 |
-| Standalone HTML pages including catalog | 72 |
-| Base tokens resolved | 118 |
+| Unique Obsidian graph note labels | 144 |
+| Existing local Markdown/HTML/CSS-import targets | 1071 |
+| Markdown notes | 144 |
+| Standalone HTML pages including catalog | 74 |
+| figma_reference_mappings | 73 |
+| Base tokens resolved | 196 |
 | Selected contrast pairs across four brand/mode combinations | 64 |
-| Unique catalog entries with metadata/dependency checks | 71 |
+| Unique catalog entries with metadata/dependency checks | 73 |
 
 Metadata/catalog agreement, acyclic dependency IDs, unique HTML IDs, ARIA/label targets, required CSS variables and selected text/UI color pairings were checked. [Raw static results](design-system-static-results.json).
 
 ## Browser reference checks
 
-Run: 2026-10-16T18:02:44.937Z · Result: **PASS** · Chromium engine: 154.0.8037.93
+Run: 2026-10-18T18:16:14.941Z · Result: **PASS** · Chromium engine: 155.0.8059.40
 
-- 568 reference cases: 71 references × 2 brands × 2 modes × 2 widths (1280px and 320px).
-- 284 axe scans at desktop width with WCAG A/AA rule tags; mobile cases check page overflow.
+- 584 reference cases: 73 references × 2 brands × 2 modes × 2 widths (1280px and 320px).
+- 292 axe scans at desktop width with WCAG A/AA rule tags; mobile cases check page overflow.
 - 0 cases with page-level horizontal overflow.
 - 14 interaction/flow checks, including keyboard widgets, modal background/focus, forms, preview theme messaging, reduced motion, no-JS fallback and source export.
 - The checker used the installed compatible Chromium browser when the Playwright download was incomplete. Its explicit browser option allows reproduction.
@@ -48,6 +49,14 @@ Run: 2026-10-16T18:02:44.937Z · Result: **PASS** · Chromium engine: 154.0.8037
 | Export: dependency closure, source hashes and overwrite guard | PASS |
 
 [Raw browser results](design-system-browser-results.json). Contrast scans wait for theme transitions to settle; this evaluates stable rendered themes.
+
+## Ecommerce and tenant checks
+
+Result: **PASS**; 16 purchase-form cases, 2 tenant scope checks and 2 compiled/source export checks. [Raw results](commerce-results.json). Tenant configuration rejection checks run with `python3 tools/tenant-check.py`.
+
+## Figma handoff
+
+73 catalog IDs mapped to native editable references, plus the six-variant Button family. No complete-UI raster fills appear in the audited pages. Shared variable bindings and text styles are recorded in [Figma results](figma-results.json). Visual review sampled the cover, action/form/commerce specimens and product composition; this is not a claim that every client content/theme combination was reviewed. Inter substitutes for the web system-ui stack.
 
 ## Pending project acceptance
 

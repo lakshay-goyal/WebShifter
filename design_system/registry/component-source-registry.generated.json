@@ -1,6 +1,6 @@
 {
   "format": "starter-shifter-source-registry-1",
-  "systemVersion": "0.1.0",
+  "systemVersion": "0.2.0",
   "items": [
     {
       "id": "button",
@@ -1002,6 +1002,32 @@
         "patterns/marketing/testimonial/reference/testimonial-reference.html",
         "patterns/marketing/testimonial/reference/testimonial.css",
         "patterns/marketing/testimonial/testimonial.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "delivery-promise",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/commerce/delivery-promise/Delivery Promise - Component.md",
+        "components/commerce/delivery-promise/reference/delivery-promise-reference.html",
+        "components/commerce/delivery-promise/reference/delivery-promise.css",
+        "components/commerce/delivery-promise/delivery-promise.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "order-status",
+      "type": "pattern",
+      "dependencies": [
+        "badge"
+      ],
+      "files": [
+        "patterns/commerce/order-status/Order Status - Pattern.md",
+        "patterns/commerce/order-status/reference/order-status-reference.html",
+        "patterns/commerce/order-status/reference/order-status.css",
+        "patterns/commerce/order-status/order-status.pattern.json"
       ],
       "status": "reference"
     }

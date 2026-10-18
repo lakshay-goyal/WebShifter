@@ -2,7 +2,7 @@
 id: auth-form
 type: pattern
 status: reference
-version: 0.1.0
+version: 0.2.0
 ---
 # Authentication form
 
@@ -40,3 +40,5 @@ Also verify 320px width, 200% text, long labels, keyboard operation, both modes 
 - [Button](../../../components/actions/button/Button%20-%20Component.md)
 
 Load the dependency closure from [design-system.catalog.json](../../../design-system.catalog.json). Include shared styles once and initialize each interaction once after its markup exists.
+
+[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-2720)

@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/content/divider/Divider - Component.md",
   "html": "components/content/divider/reference/divider-reference.html",
   "css": "components/content/divider/reference/divider.css",
@@ -17,5 +17,13 @@
     "--ss-divider-space"
   ],
   "interactionSource": null,
-  "metadata": "components/content/divider/divider.component.json"
+  "metadata": "components/content/divider/divider.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1692",
+    "referenceNodeId": "5:1692",
+    "coverage": "reference states"
+  }
 }

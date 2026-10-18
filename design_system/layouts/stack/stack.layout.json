@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "layouts/stack/Stack - Layout.md",
   "html": "layouts/stack/reference/stack-reference.html",
   "css": "layouts/stack/reference/stack.css",
@@ -17,5 +17,13 @@
     "--ss-stack-gap"
   ],
   "interactionSource": null,
-  "metadata": "layouts/stack/stack.layout.json"
+  "metadata": "layouts/stack/stack.layout.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1523",
+    "referenceNodeId": "4:1523",
+    "coverage": "reference states"
+  }
 }

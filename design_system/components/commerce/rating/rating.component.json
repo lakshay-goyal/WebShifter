@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/commerce/rating/Rating Summary - Component.md",
   "html": "components/commerce/rating/reference/rating-reference.html",
   "css": "components/commerce/rating/reference/rating.css",
@@ -19,5 +19,13 @@
     "size"
   ],
   "interactionSource": null,
-  "metadata": "components/commerce/rating/rating.component.json"
+  "metadata": "components/commerce/rating/rating.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1948",
+    "referenceNodeId": "5:1948",
+    "coverage": "reference states"
+  }
 }

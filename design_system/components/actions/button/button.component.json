@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "actions",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/actions/button/Button - Component.md",
   "html": "components/actions/button/reference/button-reference.html",
   "css": "components/actions/button/reference/button.css",
@@ -22,5 +22,19 @@
     "font / height"
   ],
   "interactionSource": null,
-  "metadata": "components/actions/button/button.component.json"
+  "metadata": "components/actions/button/button.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.button.gap",
+    "semantic.component.button.min-block-size",
+    "semantic.component.button.color",
+    "semantic.component.button.font-weight",
+    "semantic.component.button.line-height"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "8:652",
+    "referenceNodeId": "3:6",
+    "coverage": "reference states"
+  }
 }

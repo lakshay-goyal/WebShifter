@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/commerce/price/Price - Component.md",
   "html": "components/commerce/price/reference/price-reference.html",
   "css": "components/commerce/price/reference/price.css",
@@ -19,5 +19,16 @@
     "sale / comparison"
   ],
   "interactionSource": null,
-  "metadata": "components/commerce/price/price.component.json"
+  "metadata": "components/commerce/price/price.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.price.font-size",
+    "semantic.component.price.color"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1938",
+    "referenceNodeId": "5:1938",
+    "coverage": "reference states"
+  }
 }

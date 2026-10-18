@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/navigation/tabs/Tabs - Component.md",
   "html": "components/navigation/tabs/reference/tabs-reference.html",
   "css": "components/navigation/tabs/reference/tabs.css",
@@ -20,5 +20,17 @@
     "selected background"
   ],
   "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
-  "metadata": "components/navigation/tabs/tabs.component.json"
+  "metadata": "components/navigation/tabs/tabs.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.tabs.gap",
+    "semantic.component.tabs.padding-block-end",
+    "semantic.component.tabs.margin-block-end"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1250",
+    "referenceNodeId": "5:1250",
+    "coverage": "reference states"
+  }
 }

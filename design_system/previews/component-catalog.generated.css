@@ -1,0 +1,181 @@
+/*! tailwindcss v4.1.14 | MIT License | https://tailwindcss.com */
+.catalog-header {
+  padding: var(--ss-space-10) var(--ss-space-8);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ss-space-8);
+  flex-wrap: wrap;
+  border-block-end: var(--ss-border-thin) solid var(--ss-color-border);
+}
+.catalog-header h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  max-inline-size: 20ch;
+  margin-block-end: var(--ss-space-4);
+}
+.catalog-eyebrow {
+  font-size: .75rem;
+  letter-spacing: .12em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ss-color-text-muted);
+}
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0,1fr) 19rem;
+  align-items: start;
+}
+.catalog-library,.catalog-controls {
+  padding: var(--ss-space-6);
+  min-inline-size: 0;
+}
+.catalog-library {
+  border-inline-end: var(--ss-border-thin) solid var(--ss-color-border);
+}
+.catalog-library h2 {
+  font: 700 .8rem var(--ss-font-body);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  margin-block: var(--ss-space-6) var(--ss-space-3);
+}
+.catalog-library ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.catalog-library button {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  text-align: start;
+  padding: .55rem .7rem;
+  border: 1px solid transparent;
+  border-radius: .4rem;
+  background: transparent;
+  color: var(--ss-color-text);
+}
+.catalog-library button:hover {
+  background: var(--ss-color-surface-subtle);
+}
+.catalog-library button[aria-current="true"] {
+  background: var(--ss-color-accent-subtle);
+  border-color: var(--ss-color-border);
+  font-weight: 700;
+}
+.catalog-preview {
+  min-inline-size: 0;
+  padding: var(--ss-space-6);
+  background: var(--ss-color-surface-subtle);
+}
+.catalog-preview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--ss-space-4);
+}
+.catalog-preview h2 {
+  font-size: var(--ss-type-h3);
+}
+.catalog-preview-heading label {
+  font-size: var(--ss-type-small);
+}
+.catalog-frame-area {
+  overflow: auto;
+  padding: var(--ss-space-1);
+  min-inline-size: 0;
+}
+#reference-frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 76vh;
+  min-block-size: 40rem;
+  border: var(--ss-border-thin) solid var(--ss-color-border);
+  border-radius: .6rem;
+  background: var(--ss-color-surface);
+  margin-inline: auto;
+}
+.catalog-controls {
+  border-inline-start: var(--ss-border-thin) solid var(--ss-color-border);
+}
+.catalog-controls h2 {
+  font-size: var(--ss-type-lead);
+}
+.catalog-controls > *+* {
+  margin-block-start: var(--ss-space-4);
+}
+.catalog-controls details {
+  padding-block: var(--ss-space-3);
+  border-block: var(--ss-border-thin) solid var(--ss-color-border);
+}
+.catalog-controls summary {
+  font-weight: 700;
+  min-block-size: 2.75rem;
+  align-content: center;
+}
+.catalog-controls details .ss-field {
+  margin-block-start: var(--ss-space-3);
+}
+.catalog-color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ss-space-3);
+}
+.catalog-color-grid label {
+  display: grid;
+  gap: .35rem;
+  font-size: .875rem;
+}
+.catalog-color-grid input {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  background: transparent;
+  border: 1px solid var(--ss-color-border);
+}
+.catalog-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-block-start: var(--ss-space-4);
+  font-size: .875rem;
+}
+.catalog-slider input {
+  grid-column: 1/-1;
+  inline-size: 100%;
+  accent-color: var(--ss-color-action);
+  min-block-size: 2rem;
+}
+#css-output {
+  font: .75rem/1.6 var(--ss-font-mono);
+  resize: vertical;
+}
+@media (max-width:75rem) {
+  .catalog-layout {
+    grid-template-columns: 13rem minmax(0,1fr);
+  }
+  .catalog-controls {
+    grid-column: 1/-1;
+    display: block;
+    border-block-start: var(--ss-border-thin) solid var(--ss-color-border);
+  }
+  .catalog-color-grid {
+    grid-template-columns: repeat(auto-fit,minmax(6rem,1fr));
+  }
+}
+@media (max-width:45rem) {
+  .catalog-layout {
+    display: block;
+  }
+  .catalog-header {
+    padding: var(--ss-space-6);
+  }
+  .catalog-library {
+    max-block-size: 22rem;
+    overflow: auto;
+    border-block-end: var(--ss-border-thin) solid var(--ss-color-border);
+  }
+  .catalog-preview {
+    padding: var(--ss-space-3);
+  }
+}
+.catalog-controls > label {
+  display: block;
+}

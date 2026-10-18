@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/commerce/collection-filters/Collection Filters - Pattern.md",
   "html": "patterns/commerce/collection-filters/reference/collection-filters-reference.html",
   "css": "patterns/commerce/collection-filters/reference/collection-filters.css",
@@ -17,5 +17,13 @@
     "pagination"
   ],
   "js": "patterns/commerce/collection-filters/reference/collection-filters.js",
-  "metadata": "patterns/commerce/collection-filters/collection-filters.pattern.json"
+  "metadata": "patterns/commerce/collection-filters/collection-filters.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2422",
+    "referenceNodeId": "5:2422",
+    "coverage": "reference states"
+  }
 }

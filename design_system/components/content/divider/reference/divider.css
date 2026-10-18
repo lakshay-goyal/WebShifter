@@ -1,1 +1,1 @@
-.ss-divider { border:0; border-block-start:var(--ss-border-thin) solid var(--ss-divider-color,var(--ss-color-border)); margin-block:var(--ss-divider-space,var(--ss-space-6)); }
+.ss-divider { @apply [border:0]; @apply [border-block-start:var(--ss-border-thin)_solid_var(--ss-divider-color,var(--ss-color-border))]; @apply [margin-block:var(--ss-divider-space,var(--ss-space-6))]; }

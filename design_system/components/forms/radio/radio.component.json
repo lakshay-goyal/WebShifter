@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/forms/radio/Radio Group - Component.md",
   "html": "components/forms/radio/reference/radio-reference.html",
   "css": "components/forms/radio/reference/radio.css",
@@ -21,5 +21,13 @@
     "spacing"
   ],
   "interactionSource": null,
-  "metadata": "components/forms/radio/radio.component.json"
+  "metadata": "components/forms/radio/radio.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:994",
+    "referenceNodeId": "5:994",
+    "coverage": "reference states"
+  }
 }

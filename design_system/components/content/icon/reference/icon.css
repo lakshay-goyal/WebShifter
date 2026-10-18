@@ -1,1 +1,1 @@
-.ss-icon { inline-size:var(--ss-icon-size,1.25rem); block-size:var(--ss-icon-size,1.25rem); fill:none; stroke:currentColor; stroke-width:var(--ss-icon-stroke,2); stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; flex:none; }
+.ss-icon { @apply [inline-size:var(--ss-icon-size,1.25rem)]; @apply [block-size:var(--ss-icon-size,1.25rem)]; @apply [fill:none]; @apply [stroke:currentColor]; @apply [stroke-width:var(--ss-icon-stroke,2)]; @apply [stroke-linecap:round]; @apply [stroke-linejoin:round]; @apply [vertical-align:middle]; @apply [flex:none]; }

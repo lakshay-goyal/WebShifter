@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "overlays",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/overlays/tooltip/Tooltip - Component.md",
   "html": "components/overlays/tooltip/reference/tooltip-reference.html",
   "css": "components/overlays/tooltip/reference/tooltip.css",
@@ -21,5 +21,20 @@
     "background / border"
   ],
   "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
-  "metadata": "components/overlays/tooltip/tooltip.component.json"
+  "metadata": "components/overlays/tooltip/tooltip.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.tooltip.padding",
+    "semantic.component.tooltip.border-radius",
+    "semantic.component.tooltip.background",
+    "semantic.component.tooltip.color",
+    "semantic.component.tooltip.box-shadow",
+    "semantic.component.tooltip.z-index"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1920",
+    "referenceNodeId": "5:1920",
+    "coverage": "reference states"
+  }
 }

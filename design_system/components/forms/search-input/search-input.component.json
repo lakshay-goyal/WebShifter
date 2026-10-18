@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/forms/search-input/Search Input - Component.md",
   "html": "components/forms/search-input/reference/search-input-reference.html",
   "css": "components/forms/search-input/reference/search-input.css",
@@ -23,5 +23,13 @@
     "input / action"
   ],
   "interactionSource": null,
-  "metadata": "components/forms/search-input/search-input.component.json"
+  "metadata": "components/forms/search-input/search-input.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1140",
+    "referenceNodeId": "5:1140",
+    "coverage": "reference states"
+  }
 }

@@ -1,1 +1,1 @@
-.ss-sidebar { display:flex; flex-wrap:wrap; gap:var(--ss-layout-gap); align-items:flex-start; }.ss-sidebar > :first-child { flex:1 1 var(--ss-layout-sidebar); min-inline-size:0; }.ss-sidebar > :last-child { flex:999 1 60%; min-inline-size:min(100%,20rem); }
+.ss-sidebar { @apply flex; @apply flex-wrap; @apply [gap:var(--ss-component-sidebar-gap)]; @apply [align-items:flex-start]; }.ss-sidebar > :first-child { @apply [flex:1_1_var(--ss-layout-sidebar)]; @apply [min-inline-size:0]; }.ss-sidebar > :last-child { @apply [flex:999_1_60%]; @apply [min-inline-size:min(100%,20rem)]; }

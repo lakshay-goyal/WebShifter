@@ -1,6 +1,6 @@
 """Export selected reference anatomy and its dependency closure; never install/deploy."""
 from pathlib import Path
-import argparse, hashlib, json, re, shutil, sys
+import argparse, hashlib, json, re, shutil, sys, subprocess, tempfile
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():
@@ -38,17 +38,27 @@ def main():
         if e.get('js'):scripts[id]=e['js']
         for key in ('doc','html','css','js','metadata'):
             if e.get(key):sources[e[key]]=sha(ROOT/e[key])
+    for path in ['package-lock.json','assets/tailwind.css','tools/build.py','tools/export.py']:sources[path]=sha(ROOT/path)
     css_sources=['assets/design-tokens.generated.css','assets/foundation-styles.css',*styles]
     for p in css_sources:sources[p]=sha(ROOT/p)
-    for path in ['tokens/design-tokens.build.json','tokens/primitive-design.tokens.json','tokens/semantic-design.tokens.json','tokens/resolved-design-tokens.generated.json',*['themes/'+str(p.relative_to(ROOT/'themes')) for p in (ROOT/'themes').rglob('*.tokens.json')]]:sources[path]=sha(ROOT/path)
+    for path in ['tokens/design-tokens.build.json','tokens/primitive-design.tokens.json','tokens/semantic-design.tokens.json','tokens/component-design.tokens.json','tokens/resolved-design-tokens.generated.json',*['themes/'+str(p.relative_to(ROOT/'themes')) for p in (ROOT/'themes').rglob('*.tokens.json')]]:sources[path]=sha(ROOT/path)
     out.mkdir(parents=True,exist_ok=True)
     for folder in ('css','html','js','assets'): (out/folder).mkdir()
-    (out/'css/system.css').write_text('/* Reference export '+catalog['version']+'; selected dependency closure. */\n'+'\n'.join((ROOT/p).read_text() for p in css_sources))
+    tailwind_source='@layer theme, base, components, utilities;\n@import "'+str(ROOT/'node_modules/tailwindcss/theme.css')+'" layer(theme);\n@import "'+str(ROOT/'node_modules/tailwindcss/utilities.css')+'" layer(utilities);\n'
+    tailwind_source+='\n'.join((ROOT/p).read_text() for p in css_sources)
+    tailwind_source+='\n@source "'+str(out/'html')+'";\n'
+    (out/'css/source.tailwind.css').write_text(tailwind_source)
+    # Populate fragments before compilation so utility scanning sees selected HTML.
+    for id,text in fragments.items():(out/'html'/f'{id}.html').write_text(text+'\n')
+    subprocess.run([str(ROOT/'node_modules/.bin/tailwindcss'),'-i',str(out/'css/source.tailwind.css'),'-o',str(out/'css/system.css')],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
+    # Portable editable source imports: consumers install the same pinned toolchain.
+    portable=tailwind_source.replace(str(ROOT/'node_modules/tailwindcss/'),'tailwindcss/').replace(str(out/'html'),'../html')
+    (out/'css/source.tailwind.css').write_text(portable)
     for id,text in fragments.items():(out/'html'/f'{id}.html').write_text(text+'\n')
     for id,path in scripts.items():shutil.copyfile(ROOT/path,out/'js'/f'{id}.js')
     shutil.copyfile(ROOT/'assets/product-placeholder.svg',out/'assets/product-placeholder.svg')
     shutil.copyfile(ROOT/'tokens/resolved-design-tokens.generated.json',out/'tokens.snapshot.json')
-    adoption={'schemaVersion':1,'system':catalog['id'],'version':catalog['version'],'requested':requested,'resolved':selected,'theme':manifest.get('theme',{}),'sourceHashes':sources,'sourceLocations':{id:{k:byid[id][k] for k in ('doc','html','css','js') if byid[id].get(k)} for id in selected},'localCustomizations':manifest.get('localCustomizations',[]),'note':'Reference export; platform acceptance required. Do not overwrite local source during upgrades.'}
+    adoption={'schemaVersion':1,'system':catalog['id'],'version':catalog['version'],'requested':requested,'resolved':selected,'theme':manifest.get('theme',{}),'sourceHashes':sources,'sourceLocations':{id:{k:byid[id][k] for k in ('doc','html','css','js') if byid[id].get(k)} for id in selected},'tenant':manifest.get('tenant',{}),'toolchain':{'tailwindcss':'4.1.14'},'localCustomizations':manifest.get('localCustomizations',[]),'note':'Reference export; platform acceptance required. Do not overwrite local source during upgrades.'}
     (out/'adoption-manifest.json').write_text(json.dumps(adoption,indent=2)+'\n')
     (out/'README.md').write_text('''# Selected reference export
 

@@ -2,7 +2,7 @@
 id: settings-page
 type: template
 status: reference
-version: 0.1.0
+version: 0.2.0
 ---
 # Settings page
 
@@ -34,3 +34,5 @@ Also verify mobile layout, keyboard/focus, actual error recovery, mode contrast 
 
 - [Switch](../../components/forms/switch/Switch%20-%20Component.md)
 - [Form validation](../../patterns/forms/form-validation/Form%20Validation%20-%20Pattern.md)
+
+[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=7-1754)

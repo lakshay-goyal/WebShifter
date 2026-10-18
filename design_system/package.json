@@ -1,17 +1,22 @@
 {
   "name": "starter-shifter-design-system-vault",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Portable agency design contracts and vanilla references, readable in Obsidian",
+  "description": "Token-driven ecommerce UX contracts, Tailwind references and editable Figma library",
   "scripts": {
     "build": "python3 tools/build.py",
     "validate": "python3 tools/validate.py",
     "preview": "python3 -m http.server 4173 --bind 127.0.0.1",
     "test:browser": "node tools/browser-check.mjs",
-    "report": "python3 tools/report.py"
+    "report": "python3 tools/report.py",
+    "test:tenant": "python3 tools/tenant-check.py",
+    "test:commerce": "node tools/commerce-check.mjs",
+    "figma:snapshot": "node tools/figma-snapshot.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",
-    "playwright": "1.56.1"
+    "@tailwindcss/cli": "4.1.14",
+    "playwright": "1.56.1",
+    "tailwindcss": "4.1.14"
   }
 }

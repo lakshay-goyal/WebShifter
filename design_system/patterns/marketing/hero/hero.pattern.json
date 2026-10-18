@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "marketing",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/marketing/hero/Hero Section - Pattern.md",
   "html": "patterns/marketing/hero/reference/hero-reference.html",
   "css": "patterns/marketing/hero/reference/hero.css",
@@ -14,5 +14,13 @@
     "button",
     "image"
   ],
-  "metadata": "patterns/marketing/hero/hero.pattern.json"
+  "metadata": "patterns/marketing/hero/hero.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1673",
+    "referenceNodeId": "4:1673",
+    "coverage": "reference states"
+  }
 }

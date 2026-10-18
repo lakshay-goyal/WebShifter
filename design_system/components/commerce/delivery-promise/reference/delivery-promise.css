@@ -1,0 +1,1 @@
+.ss-delivery-promise { @apply [padding:var(--ss-component-delivery-promise-padding)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-component-delivery-promise-border-radius)]; @apply [background:var(--ss-component-delivery-promise-background)]; } .ss-delivery-promise h2 { @apply [font-size:var(--ss-type-lead)]; }

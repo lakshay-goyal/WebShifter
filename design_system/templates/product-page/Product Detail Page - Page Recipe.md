@@ -2,7 +2,7 @@
 id: product-page
 type: template
 status: reference
-version: 0.1.0
+version: 0.2.0
 ---
 # Product detail page
 
@@ -36,3 +36,5 @@ Also verify mobile layout, keyboard/focus, actual error recovery, mode contrast 
 - [Product media gallery](../../patterns/commerce/media-gallery/Product%20Media%20Gallery%20-%20Pattern.md)
 - [Product purchase panel](../../patterns/commerce/purchase-panel/Product%20Purchase%20Panel%20-%20Pattern.md)
 - [Accordion](../../components/content/accordion/Accordion%20-%20Component.md)
+
+[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=8-1836)

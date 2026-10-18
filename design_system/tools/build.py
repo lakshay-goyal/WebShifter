@@ -2,7 +2,7 @@
 Python 3.10+, standard library only. Run from any working directory.
 """
 from pathlib import Path
-import json, re, sys
+import json, re, sys, subprocess
 ROOT = Path(__file__).resolve().parents[1]
 def read(path): return json.loads((ROOT/path).read_text())
 def flatten(tree, prefix=''):
@@ -88,13 +88,14 @@ def main():
     catalog=read('design-system.catalog.json')
     styles=[e['css'] for e in catalog['entries'] if e.get('css')]
     bundle='/* GENERATED import bundle; component styles remain in their own folders. */\n'
-    bundle+='@import url("./design-tokens.generated.css");\n@import url("./foundation-styles.css");\n'
-    bundle+='\n'.join('@import url("../'+p+'");' for p in styles)+'\n'
+    bundle+='@import "./design-tokens.generated.css";\n@import "./foundation-styles.css";\n'
+    bundle+='\n'.join('@import "../'+p+'";' for p in styles)+'\n'
     (ROOT/'assets/design-system-imports.generated.css').write_text(bundle)
-    flattened='/* GENERATED standalone bundle. Edit source tokens/components. */\n'
-    flattened+='\n'.join((ROOT/p).read_text() for p in ['assets/design-tokens.generated.css','assets/foundation-styles.css',*styles])
-    (ROOT/'assets/design-system-bundle.generated.css').write_text(flattened+'\n')
-    browser_catalog={'entries':catalog['entries'],'brands':list(cfg['themes'])}
+    cli=ROOT/'node_modules/.bin/tailwindcss'
+    if not cli.exists(): raise ValueError('Tailwind compiler missing: run npm ci')
+    subprocess.run([str(cli),'-i',str(ROOT/'assets/tailwind.css'),'-o',str(ROOT/'assets/design-system-bundle.generated.css')],cwd=ROOT,check=True)
+    subprocess.run([str(cli),'-i',str(ROOT/'previews/component-catalog.css'),'-o',str(ROOT/'previews/component-catalog.generated.css')],cwd=ROOT,check=True)
+    browser_catalog={'entries':catalog['entries'],'brands':list(cfg['themes']),'profiles':catalog['profiles']}
     (ROOT/'previews/component-catalog.generated.js').write_text('/* GENERATED */\nwindow.SS_CATALOG = '+json.dumps(browser_catalog,indent=2)+';\n')
     default=resolved['agency-default-light']
     wp={'version':3,'settings':{'color':{'palette':[{'slug':role,'name':role.replace('-',' ').title(),'color':default['semantic.color.'+role]} for role in ('canvas','surface','text','text-muted','action','on-action','border')]},'typography':{'fontFamilies':[{'slug':'body','name':'Body','fontFamily':default['semantic.font.body']},{'slug':'heading','name':'Heading','fontFamily':default['semantic.font.heading']}],'fontSizes':[{'slug':key,'name':key.title(),'size':default['type.'+key]} for key in ('small','body','lead','h3','h2','h1')]},'spacing':{'spacingSizes':[{'slug':key,'name':'Space '+key,'size':default['space.'+key]} for key in ('1','2','3','4','6','8','12','16')]},'layout':{'contentSize':default['semantic.layout.reading'],'wideSize':default['semantic.layout.content']}},'styles':{'color':{'background':'var:preset|color|canvas','text':'var:preset|color|text'},'typography':{'fontFamily':'var:preset|font-family|body'},'elements':{'heading':{'typography':{'fontFamily':'var:preset|font-family|heading'}}}}}
@@ -110,6 +111,8 @@ def main():
             if dep not in by_id: raise ValueError(f'{e["id"]}: unknown dependency {dep}')
     (ROOT/'registry').mkdir(exist_ok=True)
     (ROOT/'registry/component-source-registry.generated.json').write_text(json.dumps(registry,indent=2)+'\n')
+    if (ROOT/'figma/reference-snapshot.generated.json').exists():
+        subprocess.run(['node',str(ROOT/'tools/figma-snapshot.mjs'),'--embed-only'],cwd=ROOT,check=True)
     print(f'Built {len(base)} tokens, {len(resolved)} brand/mode combinations, {len(styles)} styles, {len(by_id)} catalog entries.')
 if __name__=='__main__':
     try: main()

@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "marketing",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/marketing/site-footer/Site Footer - Pattern.md",
   "html": "patterns/marketing/site-footer/reference/site-footer-reference.html",
   "css": "patterns/marketing/site-footer/reference/site-footer.css",
@@ -12,5 +12,15 @@
     "grid",
     "container"
   ],
-  "metadata": "patterns/marketing/site-footer/site-footer.pattern.json"
+  "metadata": "patterns/marketing/site-footer/site-footer.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.site-footer.padding-block"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2212",
+    "referenceNodeId": "5:2212",
+    "coverage": "reference states"
+  }
 }

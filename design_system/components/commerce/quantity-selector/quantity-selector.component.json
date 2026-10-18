@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/commerce/quantity-selector/Quantity Selector - Component.md",
   "html": "components/commerce/quantity-selector/reference/quantity-selector-reference.html",
   "css": "components/commerce/quantity-selector/reference/quantity-selector.css",
@@ -23,5 +23,15 @@
     "gap"
   ],
   "interactionSource": null,
-  "metadata": "components/commerce/quantity-selector/quantity-selector.component.json"
+  "metadata": "components/commerce/quantity-selector/quantity-selector.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.quantity-selector.gap"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1964",
+    "referenceNodeId": "5:1964",
+    "coverage": "reference states"
+  }
 }

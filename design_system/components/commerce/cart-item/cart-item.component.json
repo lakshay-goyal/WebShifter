@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/commerce/cart-item/Cart Item - Component.md",
   "html": "components/commerce/cart-item/reference/cart-item-reference.html",
   "css": "components/commerce/cart-item/reference/cart-item.css",
@@ -22,5 +22,16 @@
     "gap / separator"
   ],
   "interactionSource": null,
-  "metadata": "components/commerce/cart-item/cart-item.component.json"
+  "metadata": "components/commerce/cart-item/cart-item.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.cart-item.gap",
+    "semantic.component.cart-item.padding-block"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2112",
+    "referenceNodeId": "5:2112",
+    "coverage": "reference states"
+  }
 }

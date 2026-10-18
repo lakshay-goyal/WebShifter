@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/navigation/disclosure-nav/Disclosure Navigation - Component.md",
   "html": "components/navigation/disclosure-nav/reference/disclosure-nav-reference.html",
   "css": "components/navigation/disclosure-nav/reference/disclosure-nav.css",
@@ -19,5 +19,15 @@
     "panel background"
   ],
   "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
-  "metadata": "components/navigation/disclosure-nav/disclosure-nav.component.json"
+  "metadata": "components/navigation/disclosure-nav/disclosure-nav.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.disclosure-nav.border-radius"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1290",
+    "referenceNodeId": "5:1290",
+    "coverage": "reference states"
+  }
 }

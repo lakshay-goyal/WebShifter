@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/navigation/header/Site Header - Component.md",
   "html": "components/navigation/header/reference/header-reference.html",
   "css": "components/navigation/header/reference/header.css",
@@ -21,5 +21,18 @@
     "border"
   ],
   "interactionSource": null,
-  "metadata": "components/navigation/header/header.component.json"
+  "metadata": "components/navigation/header/header.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.header.gap",
+    "semantic.component.header.font-family",
+    "semantic.component.header.font-size",
+    "semantic.component.header.font-weight"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1174",
+    "referenceNodeId": "5:1174",
+    "coverage": "reference states"
+  }
 }

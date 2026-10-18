@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/navigation/pagination/Pagination - Component.md",
   "html": "components/navigation/pagination/reference/pagination-reference.html",
   "css": "components/navigation/pagination/reference/pagination.css",
@@ -18,5 +18,15 @@
     "gap / radius"
   ],
   "interactionSource": null,
-  "metadata": "components/navigation/pagination/pagination.component.json"
+  "metadata": "components/navigation/pagination/pagination.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.pagination.gap"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1226",
+    "referenceNodeId": "5:1226",
+    "coverage": "reference states"
+  }
 }

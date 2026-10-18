@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 from datetime import datetime, timezone
-import collections, importlib.util, json, math, re, sys
+import collections, importlib.util, json, math, re, sys, hashlib
 ROOT=Path(__file__).resolve().parents[1]
 EXCLUDE={'node_modules','.git','.obsidian','__pycache__'}
 def files(ext):return [p for p in ROOT.rglob('*'+ext) if not any(x in EXCLUDE for x in p.parts)]
@@ -64,12 +64,37 @@ def main():
         data=json.loads(metadata.read_text())
         for key,val in e.items():
             if data.get(key)!=val:errors.append(e['id']+': metadata mismatch '+key)
+    for profile in catalog.get('profiles',{}).values():
+        ids=profile['resolved']
+        if len(ids)!=len(set(ids)) or set(ids)-set(byid):errors.append('Invalid profile IDs')
+    if catalog.get('profiles'):
+        core=set(catalog['profiles']['ecommerce']['resolved']);optional=set(catalog['profiles']['optional']['resolved'])
+        if core&optional or core|optional!=set(byid):errors.append('Profile partition mismatch')
+        for id in core:
+            if set(byid[id]['dependencies'])-core:errors.append('Core dependency outside profile: '+id)
     registry=json.loads((ROOT/'registry/component-source-registry.generated.json').read_text())
     if registry['systemVersion']!=catalog['version'] or {x['id'] for x in registry['items']}!=set(byid):errors.append('Registry is stale')
+    figma_path=ROOT/'figma/library.manifest.json'
+    if figma_path.exists():
+        fm=json.loads(figma_path.read_text());fn={n['id']:n for n in fm['nodes']}
+        if len(fn)!=len(fm['nodes']) or set(fn)!=set(byid):errors.append('Figma/catalog coverage mismatch')
+        if fm['version']!=catalog['version']:errors.append('Figma version mismatch')
+        for id,n in fn.items():
+            if id in byid and byid[id].get('figma',{}).get('nodeId')!=n['nodeId']:errors.append('Figma node mismatch: '+id)
+        snapshot=json.loads((ROOT/'figma/reference-snapshot.generated.json').read_text())
+        if snapshot['tokens']!=json.loads((ROOT/'tokens/resolved-design-tokens.generated.json').read_text()):errors.append('Figma token snapshot stale')
+        if {e['id'] for e in snapshot['entries']}!=set(byid):errors.append('Figma snapshot coverage mismatch')
+        for e in snapshot['entries']:
+            for path,expected in e['sources'].items():
+                if hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=expected:errors.append('Figma source snapshot stale: '+path)
+        checks['figma_reference_mappings']=len(fn)
     css='\n'.join(p.read_text() for p in files('.css'))
     defined=set(re.findall(r'(--ss-[\w-]+)\s*:',css))
     for p in files('.css'):
         for target in re.findall(r'@import\s+url\(["\']?([^"\')]+)',p.read_text()):checklink(p,target)
+        for target in re.findall(r'@(?:import|reference)\s+[\"\']([^\"\']+)',p.read_text()):
+            if target.startswith(('./','../')):checklink(p,target)
+        if p.name.endswith('.generated.css') and '@apply' in p.read_text():errors.append('Uncompiled Tailwind output: '+str(p.relative_to(ROOT)))
         for name,has_fallback in re.findall(r'var\(\s*(--ss-[\w-]+)\s*(,?)',p.read_text()):
             if name not in defined and not has_fallback:errors.append(f'{p.relative_to(ROOT)}: undefined {name}')
     spec=importlib.util.spec_from_file_location('token_build',ROOT/'tools/build.py');build=importlib.util.module_from_spec(spec);spec.loader.exec_module(build)

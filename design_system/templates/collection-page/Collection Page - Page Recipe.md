@@ -2,7 +2,7 @@
 id: collection-page
 type: template
 status: reference
-version: 0.1.0
+version: 0.2.0
 ---
 # Collection page
 
@@ -34,3 +34,5 @@ Also verify mobile layout, keyboard/focus, actual error recovery, mode contrast 
 
 - [Collection filters](../../patterns/commerce/collection-filters/Collection%20Filters%20-%20Pattern.md)
 - [Pagination](../../components/navigation/pagination/Pagination%20-%20Component.md)
+
+[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=6-1444)

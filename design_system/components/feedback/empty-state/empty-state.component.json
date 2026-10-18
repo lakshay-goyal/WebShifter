@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/feedback/empty-state/Empty State - Component.md",
   "html": "components/feedback/empty-state/reference/empty-state-reference.html",
   "css": "components/feedback/empty-state/reference/empty-state.css",
@@ -21,5 +21,15 @@
     "heading font"
   ],
   "interactionSource": null,
-  "metadata": "components/feedback/empty-state/empty-state.component.json"
+  "metadata": "components/feedback/empty-state/empty-state.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.empty-state.border-radius"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1498",
+    "referenceNodeId": "5:1498",
+    "coverage": "reference states"
+  }
 }

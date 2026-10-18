@@ -1,0 +1,10 @@
+/* Tailwind v4 entrypoint. Deliberately omit Preflight: foundation owns native reference defaults. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./design-system-imports.generated.css";
+@source "../components/**/*.html";
+@source "../patterns/**/*.html";
+@source "../layouts/**/*.html";
+@source "../templates/**/*.html";
+@source "../previews/**/*.html";

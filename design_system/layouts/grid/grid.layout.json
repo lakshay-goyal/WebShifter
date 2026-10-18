@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "layouts/grid/Responsive Grid - Layout.md",
   "html": "layouts/grid/reference/grid-reference.html",
   "css": "layouts/grid/reference/grid.css",
@@ -20,5 +20,13 @@
     "--ss-grid-gap"
   ],
   "interactionSource": null,
-  "metadata": "layouts/grid/grid.layout.json"
+  "metadata": "layouts/grid/grid.layout.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1573",
+    "referenceNodeId": "4:1573",
+    "coverage": "reference states"
+  }
 }

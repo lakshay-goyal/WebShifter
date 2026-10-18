@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "layouts/cluster/Cluster - Layout.md",
   "html": "layouts/cluster/reference/cluster-reference.html",
   "css": "layouts/cluster/reference/cluster.css",
@@ -19,5 +19,13 @@
     "--ss-cluster-gap"
   ],
   "interactionSource": null,
-  "metadata": "layouts/cluster/cluster.layout.json"
+  "metadata": "layouts/cluster/cluster.layout.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1549",
+    "referenceNodeId": "4:1549",
+    "coverage": "reference states"
+  }
 }

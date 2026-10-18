@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/commerce/variant-picker/Variant Picker - Component.md",
   "html": "components/commerce/variant-picker/reference/variant-picker-reference.html",
   "css": "components/commerce/variant-picker/reference/variant-picker.css",
@@ -21,5 +21,15 @@
     "selected border"
   ],
   "interactionSource": null,
-  "metadata": "components/commerce/variant-picker/variant-picker.component.json"
+  "metadata": "components/commerce/variant-picker/variant-picker.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.variant-picker.gap"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2004",
+    "referenceNodeId": "5:2004",
+    "coverage": "reference states"
+  }
 }

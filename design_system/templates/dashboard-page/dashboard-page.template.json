@@ -4,12 +4,20 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "templates/dashboard-page/Dashboard Page - Page Recipe.md",
   "html": "templates/dashboard-page/reference/dashboard-page-reference.html",
   "dependencies": [
     "stat",
     "dashboard-toolbar"
   ],
-  "metadata": "templates/dashboard-page/dashboard-page.template.json"
+  "metadata": "templates/dashboard-page/dashboard-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "7:968",
+    "referenceNodeId": "7:968",
+    "coverage": "reference states"
+  }
 }

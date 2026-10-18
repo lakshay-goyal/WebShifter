@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/navigation/breadcrumbs/Breadcrumbs - Component.md",
   "html": "components/navigation/breadcrumbs/reference/breadcrumbs-reference.html",
   "css": "components/navigation/breadcrumbs/reference/breadcrumbs.css",
@@ -18,5 +18,16 @@
     "font size"
   ],
   "interactionSource": null,
-  "metadata": "components/navigation/breadcrumbs/breadcrumbs.component.json"
+  "metadata": "components/navigation/breadcrumbs/breadcrumbs.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.breadcrumbs.gap",
+    "semantic.component.breadcrumbs.font-size"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1204",
+    "referenceNodeId": "5:1204",
+    "coverage": "reference states"
+  }
 }

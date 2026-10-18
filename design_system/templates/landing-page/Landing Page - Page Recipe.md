@@ -2,7 +2,7 @@
 id: landing-page
 type: template
 status: reference
-version: 0.1.0
+version: 0.2.0
 ---
 # Landing page
 
@@ -35,3 +35,5 @@ Also verify mobile layout, keyboard/focus, actual error recovery, mode contrast 
 - [Hero section](../../patterns/marketing/hero/Hero%20Section%20-%20Pattern.md)
 - [Feature grid](../../patterns/marketing/feature-grid/Feature%20Grid%20-%20Pattern.md)
 - [Site footer](../../patterns/marketing/site-footer/Site%20Footer%20-%20Pattern.md)
+
+[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=6-598)

@@ -3,7 +3,7 @@ id: image
 title: Responsive image
 type: component
 status: reference
-version: 0.1.0
+version: 0.2.0
 tags: [design-system, content]
 ---
 # Responsive image
@@ -51,12 +51,12 @@ Set aspect ratio and object-position per composition. Avoid cropping defining pr
 | `--ss-image-fit` | `cover` |
 | `--ss-image-radius` | `--ss-radius-card` |
 
-Change shared values through the selected theme; use the listed local variables on the component root for a scoped adjustment. For other CSS properties, edit the named class in a project adapter stylesheet. Keep selectors namespaced, avoid positional selectors, and document structural variants. See [customization](../../../themes/Fonts%20Colors%20and%20CSS%20-%20Customization%20Cookbook.md).
-
-Preserve behavior when restyling: visible focus, readable content, target sizes, state cues and labels are part of the contract. Verify long copy, keyboard use, 320px width, both modes and both brands after an override.
+Use theme tokens or the listed component variables. Preserve focus, contrast, target sizes and state labels. Check long copy, 320px, keyboard and both color modes.
 
 ## Dependencies and adoption
 
 Shared tokens and base styles only.
 
-Copy this reference with its dependency closure using [the agent workflow](../../../guides/Component%20First%20Development%20-%20Agent%20Workflow.md); load the shared CSS once. Reference status means an executable starting point, with project integration and assistive-technology acceptance still required. Platform adapters are separate from this canonical HTML. No custom JavaScript is required for the demonstrated structure.
+Export dependencies; implement once in the project runtime. Reference data is illustrative. Project acceptance and assistive-technology checks remain required.
+
+[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1582)

@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/content/badge/Badge - Component.md",
   "html": "components/content/badge/reference/badge-reference.html",
   "css": "components/content/badge/reference/badge.css",
@@ -18,5 +18,18 @@
     "padding / size"
   ],
   "interactionSource": null,
-  "metadata": "components/content/badge/badge.component.json"
+  "metadata": "components/content/badge/badge.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.badge.background",
+    "semantic.component.badge.color",
+    "semantic.component.badge.font-size",
+    "semantic.component.badge.font-weight"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1530",
+    "referenceNodeId": "5:1530",
+    "coverage": "reference states"
+  }
 }

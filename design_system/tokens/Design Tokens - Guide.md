@@ -9,7 +9,7 @@ A token is a named reusable value. This vault implements a documented subset of 
 | Primitive values | [primitives.tokens.json](primitive-design.tokens.json) | `palette.green`, `space.4` |
 | Semantic roles | [semantic.tokens.json](semantic-design.tokens.json) | `semantic.color.action → {palette.green}` |
 | Brand/mode patch | [Themes](../themes/Themes%20-%20Library.md) | Overrides selected semantic roles |
-| Component adjustment | Component or project CSS | `--ss-button-radius` fallback to `--ss-radius-control` |
+| Component roles | [Component token JSON](component-design.tokens.json) and local variables | `--ss-button-radius` fallback to `--ss-radius-control` |
 
 The CSS name is `--ss-` plus the token path with hyphens. The `semantic.` prefix is removed: `semantic.color.action` becomes `--ss-color-action`. Primitive names stay intact: `palette.green` becomes `--ss-palette-green`. Aliases remain `var(...)` in CSS so palette changes propagate. Declare overrides on the document root; inherited alias values may already have resolved before a descendant override.
 
@@ -26,6 +26,6 @@ python3 tools/build.py
 python3 tools/validate.py
 ```
 
-Generated files: [CSS variables](../assets/design-tokens.generated.css), [resolved snapshots](resolved-design-tokens.generated.json), import bundle, flattened CSS bundle, browser catalog data, source registry and WordPress theme mapping. `build.config.json` names brands, densities and build-time breakpoint metadata. Do not edit generated outputs directly.
+Generated files: [CSS variables](../assets/design-tokens.generated.css), [resolved snapshots](resolved-design-tokens.generated.json), import bundle, compiled Tailwind CSS bundle, browser catalog data, source registry and WordPress theme mapping. `design-tokens.build.json` names brands, densities and build-time breakpoint metadata. Do not edit generated outputs directly.
 
 Components should consume semantic roles; add a component token only when independent customization is useful. Layout constants such as `display:grid` and intrinsic aspect-ratio composition rules belong in component CSS. Every possible CSS property does not need a global token.

@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "trust",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/trust/consent-banner/Preference Banner - Pattern.md",
   "html": "patterns/trust/consent-banner/reference/consent-banner-reference.html",
   "css": "patterns/trust/consent-banner/reference/consent-banner.css",
@@ -14,5 +14,13 @@
     "cluster"
   ],
   "js": "patterns/trust/consent-banner/reference/consent-banner.js",
-  "metadata": "patterns/trust/consent-banner/consent-banner.pattern.json"
+  "metadata": "patterns/trust/consent-banner/consent-banner.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2890",
+    "referenceNodeId": "5:2890",
+    "coverage": "reference states"
+  }
 }

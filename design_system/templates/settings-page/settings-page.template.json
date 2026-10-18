@@ -4,12 +4,20 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "templates/settings-page/Settings Page - Page Recipe.md",
   "html": "templates/settings-page/reference/settings-page-reference.html",
   "dependencies": [
     "switch",
     "form-validation"
   ],
-  "metadata": "templates/settings-page/settings-page.template.json"
+  "metadata": "templates/settings-page/settings-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "7:1754",
+    "referenceNodeId": "7:1754",
+    "coverage": "reference states"
+  }
 }

@@ -3,7 +3,8 @@
   "prefix": "ss",
   "base": [
     "tokens/primitive-design.tokens.json",
-    "tokens/semantic-design.tokens.json"
+    "tokens/semantic-design.tokens.json",
+    "tokens/component-design.tokens.json"
   ],
   "themes": {
     "agency-default": {

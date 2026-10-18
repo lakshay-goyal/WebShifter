@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/navigation/stepper/Step Indicator - Component.md",
   "html": "components/navigation/stepper/reference/stepper-reference.html",
   "css": "components/navigation/stepper/reference/stepper.css",
@@ -19,5 +19,15 @@
     "current emphasis"
   ],
   "interactionSource": null,
-  "metadata": "components/navigation/stepper/stepper.component.json"
+  "metadata": "components/navigation/stepper/stepper.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.stepper.gap"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1328",
+    "referenceNodeId": "5:1328",
+    "coverage": "reference states"
+  }
 }

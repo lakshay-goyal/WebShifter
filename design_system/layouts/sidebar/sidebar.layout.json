@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "layouts/sidebar/Sidebar Layout - Layout.md",
   "html": "layouts/sidebar/reference/sidebar-reference.html",
   "css": "layouts/sidebar/reference/sidebar.css",
@@ -20,5 +20,15 @@
     "gap"
   ],
   "interactionSource": null,
-  "metadata": "layouts/sidebar/sidebar.layout.json"
+  "metadata": "layouts/sidebar/sidebar.layout.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.sidebar.gap"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1613",
+    "referenceNodeId": "4:1613",
+    "coverage": "reference states"
+  }
 }

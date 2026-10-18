@@ -1,0 +1,38 @@
+{
+  "id": "order-status",
+  "title": "Order status",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.2.0",
+  "doc": "patterns/commerce/order-status/Order Status - Pattern.md",
+  "html": "patterns/commerce/order-status/reference/order-status-reference.html",
+  "css": "patterns/commerce/order-status/reference/order-status.css",
+  "dependencies": [
+    "badge"
+  ],
+  "metadata": "patterns/commerce/order-status/order-status.pattern.json",
+  "inputs": [
+    "Order identity",
+    "authoritative events and state",
+    "estimated window or explicit unknown",
+    "last-updated timestamp and timezone",
+    "support and cancellation eligibility"
+  ],
+  "customization": [
+    "semantic.component.order-status"
+  ],
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.order-status.padding",
+    "semantic.component.order-status.border-radius",
+    "semantic.component.order-status.gap",
+    "semantic.component.order-status.padding-inline-start"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:3012",
+    "referenceNodeId": "5:3012",
+    "coverage": "reference states"
+  }
+}

@@ -4,7 +4,7 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "templates/landing-page/Landing Page - Page Recipe.md",
   "html": "templates/landing-page/reference/landing-page-reference.html",
   "dependencies": [
@@ -12,5 +12,13 @@
     "feature-grid",
     "site-footer"
   ],
-  "metadata": "templates/landing-page/landing-page.template.json"
+  "metadata": "templates/landing-page/landing-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "6:598",
+    "referenceNodeId": "6:598",
+    "coverage": "reference states"
+  }
 }

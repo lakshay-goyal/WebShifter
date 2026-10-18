@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "actions",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/actions/icon-button/Icon Button - Component.md",
   "html": "components/actions/icon-button/reference/icon-button-reference.html",
   "css": "components/actions/icon-button/reference/icon-button.css",
@@ -20,5 +20,15 @@
     "radius"
   ],
   "interactionSource": null,
-  "metadata": "components/actions/icon-button/icon-button.component.json"
+  "metadata": "components/actions/icon-button/icon-button.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.icon-button.padding"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "3:56",
+    "referenceNodeId": "3:56",
+    "coverage": "reference states"
+  }
 }

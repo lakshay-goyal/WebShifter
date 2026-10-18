@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/feedback/alert/Alert - Component.md",
   "html": "components/feedback/alert/reference/alert-reference.html",
   "css": "components/feedback/alert/reference/alert.css",
@@ -18,5 +18,17 @@
     "tone background / text"
   ],
   "interactionSource": null,
-  "metadata": "components/feedback/alert/alert.component.json"
+  "metadata": "components/feedback/alert/alert.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.alert.--ss-alert-ink",
+    "semantic.component.alert.--ss-alert-fill",
+    "semantic.component.alert.padding"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1362",
+    "referenceNodeId": "5:1362",
+    "coverage": "reference states"
+  }
 }

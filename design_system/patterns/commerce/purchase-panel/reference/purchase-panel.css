@@ -1,1 +1,1 @@
-/* Product purchase panel: composition uses existing layout and component styles. */
+.ss-purchase-panel { @apply [max-inline-size:var(--ss-component-purchase-panel-max-inline-size)]; @apply [gap:var(--ss-component-purchase-panel-gap)]; } .ss-purchase-action { @apply grid; @apply [gap:var(--ss-space-2)]; } .ss-purchase-action .ss-button { @apply [inline-size:100%]; }

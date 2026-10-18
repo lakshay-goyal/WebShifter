@@ -1,0 +1,73 @@
+{
+  "version": "0.2.0",
+  "nativeReferenceCount": 73,
+  "uniqueIds": 73,
+  "components": {
+    "pageId": "2:167",
+    "nodeTypes": {
+      "FRAME": 979,
+      "TEXT": 385,
+      "INSTANCE": 45,
+      "VECTOR": 20,
+      "COMPONENT": 51,
+      "COMPONENT_SET": 1
+    },
+    "imageFilledNodes": [],
+    "textWithStyle": 383,
+    "variableBoundNodes": 1146,
+    "buttonFamily": {
+      "id": "8:652",
+      "variants": 6,
+      "properties": [
+        "Label#8:0",
+        "Style",
+        "Size",
+        "State"
+      ]
+    }
+  },
+  "journeys": {
+    "pageId": "2:168",
+    "componentCount": 28,
+    "nodeTypes": {
+      "FRAME": 1813,
+      "TEXT": 587,
+      "INSTANCE": 28,
+      "COMPONENT": 28,
+      "VECTOR": 54
+    },
+    "imageFilledNodes": [],
+    "fontFamilies": [
+      "Inter"
+    ],
+    "reviewed": "8:1832",
+    "textWithStyle": 583
+  },
+  "typography": {
+    "styles": 26,
+    "componentStyledTexts": 383,
+    "journeyStyledTexts": 583
+  },
+  "buttonFamily": {
+    "id": "8:652",
+    "variantCount": 6,
+    "textStyleCount": 26,
+    "styleLinkedTexts": 383
+  },
+  "visualReview": {
+    "result": "PASS for reviewed compositions",
+    "reviewed": [
+      "2:169",
+      "3:2",
+      "5:806",
+      "5:1934",
+      "8:1832",
+      "8:652"
+    ],
+    "notes": [
+      "Corrected label wrapping, vector media cropping, close icon and price hierarchy.",
+      "Native controls are design representations; browser interaction checks are separate.",
+      "Manual review of every client-specific content/theme combination remains project acceptance."
+    ]
+  }
+}

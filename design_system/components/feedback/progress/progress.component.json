@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/feedback/progress/Progress Indicator - Component.md",
   "html": "components/feedback/progress/reference/progress-reference.html",
   "css": "components/feedback/progress/reference/progress.css",
@@ -18,5 +18,15 @@
     "--ss-progress-height"
   ],
   "interactionSource": null,
-  "metadata": "components/feedback/progress/progress.component.json"
+  "metadata": "components/feedback/progress/progress.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.progress.accent-color"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1432",
+    "referenceNodeId": "5:1432",
+    "coverage": "reference states"
+  }
 }

@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/feedback/toast/Toast - Component.md",
   "html": "components/feedback/toast/reference/toast-reference.html",
   "css": "components/feedback/toast/reference/toast.css",
@@ -21,5 +21,18 @@
     "background / border"
   ],
   "interactionSource": null,
-  "metadata": "components/feedback/toast/toast.component.json"
+  "metadata": "components/feedback/toast/toast.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.toast.padding",
+    "semantic.component.toast.background",
+    "semantic.component.toast.border-radius",
+    "semantic.component.toast.box-shadow"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1420",
+    "referenceNodeId": "5:1420",
+    "coverage": "reference states"
+  }
 }

@@ -2,7 +2,7 @@
 id: content-page
 type: template
 status: reference
-version: 0.1.0
+version: 0.2.0
 ---
 # Editorial content page
 
@@ -35,3 +35,5 @@ Also verify mobile layout, keyboard/focus, actual error recovery, mode contrast 
 - [Responsive image](../../components/content/image/Responsive%20Image%20-%20Component.md)
 - [Structured list](../../components/content/list/Structured%20List%20-%20Component.md)
 - [Accordion](../../components/content/accordion/Accordion%20-%20Component.md)
+
+[Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=7-1834)

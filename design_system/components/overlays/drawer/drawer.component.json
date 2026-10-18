@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "overlays",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/overlays/drawer/Drawer - Component.md",
   "html": "components/overlays/drawer/reference/drawer-reference.html",
   "css": "components/overlays/drawer/reference/drawer.css",
@@ -22,5 +22,13 @@
     "border / surface"
   ],
   "interactionSource": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog",
-  "metadata": "components/overlays/drawer/drawer.component.json"
+  "metadata": "components/overlays/drawer/drawer.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1896",
+    "referenceNodeId": "5:1896",
+    "coverage": "reference states"
+  }
 }

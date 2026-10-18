@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "overlays",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/overlays/dialog/Modal Dialog - Component.md",
   "html": "components/overlays/dialog/reference/dialog-reference.html",
   "css": "components/overlays/dialog/reference/dialog.css",
@@ -22,5 +22,19 @@
     "radius / elevation"
   ],
   "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
-  "metadata": "components/overlays/dialog/dialog.component.json"
+  "metadata": "components/overlays/dialog/dialog.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.dialog.padding",
+    "semantic.component.dialog.border-radius",
+    "semantic.component.dialog.background",
+    "semantic.component.dialog.color",
+    "semantic.component.dialog.box-shadow"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1870",
+    "referenceNodeId": "5:1870",
+    "coverage": "reference states"
+  }
 }

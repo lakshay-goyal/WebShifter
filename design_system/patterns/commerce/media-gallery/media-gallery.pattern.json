@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "patterns/commerce/media-gallery/Product Media Gallery - Pattern.md",
   "html": "patterns/commerce/media-gallery/reference/media-gallery-reference.html",
   "css": "patterns/commerce/media-gallery/reference/media-gallery.css",
@@ -14,5 +14,13 @@
     "cluster"
   ],
   "js": "patterns/commerce/media-gallery/reference/media-gallery.js",
-  "metadata": "patterns/commerce/media-gallery/media-gallery.pattern.json"
+  "metadata": "patterns/commerce/media-gallery/media-gallery.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2928",
+    "referenceNodeId": "5:2928",
+    "coverage": "reference states"
+  }
 }

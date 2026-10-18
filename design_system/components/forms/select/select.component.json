@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "doc": "components/forms/select/Select - Component.md",
   "html": "components/forms/select/reference/select-reference.html",
   "css": "components/forms/select/reference/select.css",
@@ -21,5 +21,13 @@
     "--ss-select-padding-end"
   ],
   "interactionSource": null,
-  "metadata": "components/forms/select/select.component.json"
+  "metadata": "components/forms/select/select.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:912",
+    "referenceNodeId": "5:912",
+    "coverage": "reference states"
+  }
 }

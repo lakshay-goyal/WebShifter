@@ -1,1 +1,1 @@
-.ss-link { overflow-wrap:anywhere; }
+.ss-link { @apply [overflow-wrap:anywhere]; }

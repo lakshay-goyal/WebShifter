@@ -1,0 +1,310 @@
+{
+  "semantic": {
+    "component": {
+      "button": {
+        "gap": {
+          "$value": "{space.2}"
+        },
+        "min-block-size": {
+          "$value": "{semantic.control.height}"
+        },
+        "color": {
+          "$value": "{semantic.color.on-action}"
+        },
+        "font-weight": {
+          "$value": "{weight.strong}"
+        },
+        "line-height": {
+          "$value": "{leading.control}"
+        }
+      },
+      "icon-button": {
+        "padding": {
+          "$value": "{space.2}"
+        }
+      },
+      "field": {
+        "color": {
+          "$value": "{semantic.color.text-muted}"
+        }
+      },
+      "text-input": {
+        "min-block-size": {
+          "$value": "{semantic.control.height}"
+        },
+        "color": {
+          "$value": "{semantic.color.text}"
+        },
+        "line-height": {
+          "$value": "{leading.control}"
+        }
+      },
+      "textarea": {
+        "line-height": {
+          "$value": "{leading.body}"
+        }
+      },
+      "checkbox": {
+        "gap": {
+          "$value": "{space.3}"
+        },
+        "padding-block": {
+          "$value": "{space.2}"
+        }
+      },
+      "range": {
+        "min-block-size": {
+          "$value": "{semantic.control.height}"
+        },
+        "accent-color": {
+          "$value": "{semantic.color.action}"
+        }
+      },
+      "header": {
+        "gap": {
+          "$value": "{space.6}"
+        },
+        "font-family": {
+          "$value": "{semantic.font.heading}"
+        },
+        "font-size": {
+          "$value": "{type.lead}"
+        },
+        "font-weight": {
+          "$value": "{weight.bold}"
+        }
+      },
+      "breadcrumbs": {
+        "gap": {
+          "$value": "{space.2}"
+        },
+        "font-size": {
+          "$value": "{type.small}"
+        }
+      },
+      "pagination": {
+        "gap": {
+          "$value": "{space.2}"
+        }
+      },
+      "tabs": {
+        "gap": {
+          "$value": "{space.2}"
+        },
+        "padding-block-end": {
+          "$value": "{space.2}"
+        },
+        "margin-block-end": {
+          "$value": "{space.4}"
+        }
+      },
+      "disclosure-nav": {
+        "border-radius": {
+          "$value": "{semantic.radius.control}"
+        }
+      },
+      "stepper": {
+        "gap": {
+          "$value": "{space.4}"
+        }
+      },
+      "alert": {
+        "--ss-alert-ink": {
+          "$value": "{semantic.color.info}"
+        },
+        "--ss-alert-fill": {
+          "$value": "{semantic.color.info-subtle}"
+        },
+        "padding": {
+          "$value": "{space.4}"
+        }
+      },
+      "toast": {
+        "padding": {
+          "$value": "{space.4}"
+        },
+        "background": {
+          "$value": "{semantic.color.surface}"
+        },
+        "border-radius": {
+          "$value": "{semantic.radius.card}"
+        },
+        "box-shadow": {
+          "$value": "{shadow.raised}"
+        }
+      },
+      "progress": {
+        "accent-color": {
+          "$value": "{semantic.color.action}"
+        }
+      },
+      "skeleton": {
+        "gap": {
+          "$value": "{space.3}"
+        }
+      },
+      "empty-state": {
+        "border-radius": {
+          "$value": "{semantic.radius.card}"
+        }
+      },
+      "badge": {
+        "background": {
+          "$value": "{semantic.color.surface-subtle}"
+        },
+        "color": {
+          "$value": "{semantic.color.text}"
+        },
+        "font-size": {
+          "$value": "{type.small}"
+        },
+        "font-weight": {
+          "$value": "{weight.strong}"
+        }
+      },
+      "avatar": {
+        "background": {
+          "$value": "{semantic.color.accent-subtle}"
+        },
+        "color": {
+          "$value": "{semantic.color.text}"
+        },
+        "font-weight": {
+          "$value": "{weight.bold}"
+        }
+      },
+      "card": {
+        "padding": {
+          "$value": "{semantic.card.padding}"
+        },
+        "background": {
+          "$value": "{semantic.color.surface}"
+        },
+        "color": {
+          "$value": "{semantic.color.text}"
+        }
+      },
+      "stat": {
+        "font-weight": {
+          "$value": "{weight.bold}"
+        }
+      },
+      "dialog": {
+        "padding": {
+          "$value": "{space.6}"
+        },
+        "border-radius": {
+          "$value": "{semantic.radius.overlay}"
+        },
+        "background": {
+          "$value": "{semantic.color.surface}"
+        },
+        "color": {
+          "$value": "{semantic.color.text}"
+        },
+        "box-shadow": {
+          "$value": "{shadow.raised}"
+        }
+      },
+      "tooltip": {
+        "padding": {
+          "$value": "{space.3}"
+        },
+        "border-radius": {
+          "$value": "{semantic.radius.control}"
+        },
+        "background": {
+          "$value": "{semantic.color.surface}"
+        },
+        "color": {
+          "$value": "{semantic.color.text}"
+        },
+        "box-shadow": {
+          "$value": "{shadow.raised}"
+        },
+        "z-index": {
+          "$value": "{layer.popover}"
+        }
+      },
+      "price": {
+        "font-size": {
+          "$value": "{type.small}"
+        },
+        "color": {
+          "$value": "{semantic.color.text-muted}"
+        }
+      },
+      "quantity-selector": {
+        "gap": {
+          "$value": "{space.2}"
+        }
+      },
+      "variant-picker": {
+        "gap": {
+          "$value": "{space.3}"
+        }
+      },
+      "product-card": {
+        "color": {
+          "$value": "{semantic.color.text}"
+        }
+      },
+      "cart-item": {
+        "gap": {
+          "$value": "{space.4}"
+        },
+        "padding-block": {
+          "$value": "{space.4}"
+        }
+      },
+      "container": {
+        "padding-inline": {
+          "$value": "{semantic.layout.gutter}"
+        }
+      },
+      "sidebar": {
+        "gap": {
+          "$value": "{semantic.layout.gap}"
+        }
+      },
+      "site-footer": {
+        "padding-block": {
+          "$value": "{space.8}"
+        }
+      },
+      "purchase-panel": {
+        "max-inline-size": {
+          "$value": "{semantic.layout.reading}"
+        },
+        "gap": {
+          "$value": "{space.4}"
+        }
+      },
+      "delivery-promise": {
+        "padding": {
+          "$value": "{semantic.card.padding}"
+        },
+        "border-radius": {
+          "$value": "{semantic.radius.card}"
+        },
+        "background": {
+          "$value": "{semantic.color.surface-subtle}"
+        }
+      },
+      "order-status": {
+        "padding": {
+          "$value": "{semantic.card.padding}"
+        },
+        "border-radius": {
+          "$value": "{semantic.radius.card}"
+        },
+        "gap": {
+          "$value": "{space.4}"
+        },
+        "padding-inline-start": {
+          "$value": "{space.6}"
+        }
+      }
+    }
+  }
+}
