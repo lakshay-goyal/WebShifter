@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/feedback/toast/Toast - Component.md",
   "html": "components/feedback/toast/reference/toast-reference.html",
   "css": "components/feedback/toast/reference/toast.css",
@@ -13,8 +13,8 @@
   ],
   "js": "components/feedback/toast/reference/toast.js",
   "props": [
-    { "name": "variant", "type": "string", "default": "surface", "values": ["surface", "success", "outline"], "attribute": "data-variant", "classPattern": "ss-toast--{value}" },
-    { "name": "tone", "type": "string", "default": "neutral", "values": ["neutral", "info", "success", "warning", "danger"], "attribute": "data-tone", "note": "attribute only; the --success class would collide with the success variant" },
+    { "name": "variant", "type": "string", "default": "surface", "values": ["surface", "success", "outline", "cart", "promo"], "attribute": "data-variant", "classPattern": "ss-toast--{value}", "note": "cart adds the thumbnail and price layout and keeps the raised shadow; promo fills with the sale tone" },
+    { "name": "tone", "type": "string", "default": "neutral", "values": ["neutral", "info", "success", "warning", "danger", "sale"], "attribute": "data-tone", "note": "attribute only; the --success class would collide with the success variant" },
     { "name": "hidden", "type": "boolean", "default": true, "attribute": "hidden", "note": "safe initial state: nothing is announced and no stale message is visible without JavaScript" }
   ],
   "states": [
@@ -24,8 +24,10 @@
   ],
   "slots": [
     "icon",
+    "media",
     "title",
     "message",
+    "price",
     "actions",
     "close"
   ],
@@ -34,17 +36,27 @@
     { "variable": "--ss-toast-radius", "default": "--ss-component-toast-border-radius", "affects": "corner radius of the toast and its close button" },
     { "variable": "--ss-toast-background", "default": "--ss-component-toast-background", "affects": "fill; each variant declares its own" },
     { "variable": "--ss-toast-ink", "default": "--ss-color-text", "affects": "text colour; the success variant sets its own" },
-    { "variable": "--ss-toast-border-color", "default": "--ss-color-border", "affects": "border colour; tones and the success variant set their own" },
+    { "variable": "--ss-toast-border-color", "default": "--ss-color-border", "affects": "border colour; tones and the success and promo variants set their own" },
     { "variable": "--ss-toast-accent", "default": "--ss-color-text-muted", "affects": "icon colour; each tone sets its own" },
     { "variable": "--ss-toast-shadow", "default": "--ss-component-toast-box-shadow", "affects": "elevation; the outline variant sets none" },
+    { "variable": "--ss-toast-cart-shadow", "default": "--ss-component-toast-box-shadow", "affects": "elevation in the cart variant" },
     { "variable": "--ss-toast-padding", "default": "--ss-component-toast-padding", "affects": "inner padding" },
-    { "variable": "--ss-toast-gap", "default": "--ss-space-3", "affects": "space between icon, body and close button" }
+    { "variable": "--ss-toast-gap", "default": "--ss-space-3", "affects": "space between icon, media, body and close button" },
+    { "variable": "--ss-toast-icon-size", "default": "1.25rem", "affects": "decorative icon size" },
+    { "variable": "--ss-toast-icon-offset", "default": ".125rem", "affects": "optical offset of the icon and thumbnail from the first text line" },
+    { "variable": "--ss-toast-media-size", "default": "3rem", "affects": "square size of the cart thumbnail" },
+    { "variable": "--ss-toast-media-radius", "default": "--ss-radius-control", "affects": "corner radius of the cart thumbnail" },
+    { "variable": "--ss-toast-media-fill", "default": "--ss-color-surface-subtle", "affects": "fill behind the cart thumbnail while the image loads" },
+    { "variable": "--ss-toast-price-color", "default": "--ss-color-text", "affects": "cart price line colour" },
+    { "variable": "--ss-toast-actions-gap", "default": "--ss-space-2", "affects": "space between the toast actions" },
+    { "variable": "--ss-toast-close-size", "default": "2rem", "affects": "touch target of the close button" }
   ],
   "commerceUse": [
-    "add to cart and wishlist confirmations",
+    "add to cart confirmation with product thumbnail and price",
+    "wishlist and save-for-later confirmations",
+    "applied promo code and campaign confirmations",
     "checkout step results and payment verification",
-    "cart drawer and account list actions",
-    "background saves such as address book, preferences and promo codes"
+    "background saves such as address book, preferences and receipt sending"
   ],
   "interactionSource": null,
   "metadata": "components/feedback/toast/toast.component.json",

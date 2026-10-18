@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/commerce/product-card/Product Card - Component.md",
   "html": "components/commerce/product-card/reference/product-card-reference.html",
   "css": "components/commerce/product-card/reference/product-card.css",
@@ -15,17 +15,19 @@
     "button"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "marketplace", "values": ["marketplace", "editorial", "compact", "horizontal"], "attribute": "data-variant", "classPattern": "ss-product-card--{value}" },
-    { "name": "state", "type": "string", "default": "default", "values": ["default", "out-of-stock"], "attribute": "data-state", "classPattern": "ss-product-card--{value}" },
-    { "name": "wishlistPressed", "type": "boolean", "default": false, "attribute": "aria-pressed", "affects": "local .ss-product-card-wishlist toggle; label names save or remove" },
-    { "name": "mediaRatio", "type": "string", "default": "4 / 3", "attribute": "--ss-product-image-ratio", "affects": "media aspect ratio; editorial sets 4 / 5" }
+    { "name": "variant", "type": "string", "default": "marketplace", "values": ["marketplace", "deal", "compact", "editorial", "overlay", "horizontal", "mini"], "attribute": "data-variant", "classPattern": "ss-product-card--{value}" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "out-of-stock"], "attribute": "data-state" },
+    { "name": "wishlistPressed", "type": "boolean", "default": false, "attribute": "aria-pressed", "note": "On .ss-product-card-wishlist; the adapter owns persistence." },
+    { "name": "mediaRatio", "type": "string", "default": "4 / 3", "attribute": "style", "note": "Set --ss-product-image-ratio; variants override (marketplace/deal/mini 1:1, editorial/overlay 4:5)." }
   ],
   "states": [
     "default",
     "hover",
     "focus-within",
     "saved (wishlist)",
+    "low-stock",
     "out-of-stock",
+    "busy add-to-cart (adapter)",
     "loading (adapter)"
   ],
   "slots": [
@@ -33,26 +35,36 @@
     "link",
     "badges",
     "wishlist",
+    "quick-view",
     "title",
     "rating",
     "price",
+    "delivery",
+    "stock",
     "meta",
     "actions"
   ],
   "customization": [
-    { "variable": "--ss-product-image-ratio", "default": "4 / 3", "affects": "media aspect ratio; editorial sets 4 / 5" },
-    { "variable": "--ss-product-media-radius", "default": "--ss-radius-control", "affects": "media corner radius" },
-    { "variable": "--ss-product-card-padding", "default": "--ss-component-card-padding", "affects": "inner spacing; compact uses --ss-space-3, editorial uses 0" },
-    { "variable": "--ss-product-card-border-hover", "default": "--ss-color-text-muted", "affects": "card border on hover and focus-within" },
-    { "variable": "--ss-product-card-wishlist-color", "default": "--ss-color-text-muted", "affects": "wishlist glyph; saved state uses the danger tone" },
-    { "variable": "--ss-product-card-star-color", "default": "--ss-color-action", "affects": "filled rating stars" },
-    { "variable": "--ss-product-card-rating", "default": "100%", "affects": "filled percentage of the star string, set inline per real score" }
+    { "variable": "--ss-product-image-ratio", "default": "4 / 3", "affects": "media aspect ratio; every variant can override it" },
+    { "variable": "--ss-product-card-padding", "default": "--ss-component-card-padding", "affects": "card padding" },
+    { "variable": "--ss-product-card-gap", "default": "--ss-space-3", "affects": "space between media and body" },
+    { "variable": "--ss-product-card-title-size", "default": "--ss-type-body", "affects": "title scale (deal sets small, editorial lead)" },
+    { "variable": "--ss-product-card-title-weight", "default": "--ss-weight-strong", "affects": "title weight" },
+    { "variable": "--ss-product-card-title-lines", "default": "2", "affects": "title clamp and reserved height so grids do not jump" },
+    { "variable": "--ss-product-card-zoom", "default": "1.03", "affects": "hover media zoom factor" },
+    { "variable": "--ss-product-card-wishlist-size", "default": "--ss-control-height", "affects": "wishlist hit area" },
+    { "variable": "--ss-product-card-star-color", "default": "--ss-color-rating", "affects": "rating star ink" },
+    { "variable": "--ss-product-card-delivery-color", "default": "--ss-color-success", "affects": "free delivery line ink" },
+    { "variable": "--ss-product-card-stock-color", "default": "--ss-color-warning", "affects": "low stock line ink" },
+    { "variable": "--ss-product-card-border-hover", "default": "--ss-color-text-muted", "affects": "hover/focus border" },
+    { "variable": "--ss-product-media-radius", "default": "--ss-card-radius", "affects": "media corner radius" }
   ],
   "commerceUse": [
     "collection and category grids",
-    "search results and related products",
-    "editorial lookbook and landing pages",
-    "cart cross-sell rails"
+    "deal and campaign tiles",
+    "search result rows",
+    "cart and PDP cross-sell rails",
+    "lookbook and POD gallery tiles"
   ],
   "interactionSource": null,
   "metadata": "components/commerce/product-card/product-card.component.json",
@@ -68,6 +80,9 @@
   },
   "schemaVersion": 1,
   "order": 42,
-  "aliases": [],
+  "aliases": [
+    "product tile",
+    "plp card"
+  ],
   "summary": "Combine a product image, title, price and honest metadata into a browseable item."
 }

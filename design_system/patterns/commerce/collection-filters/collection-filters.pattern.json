@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "patterns/commerce/collection-filters/Collection Filters - Pattern.md",
   "html": "patterns/commerce/collection-filters/reference/collection-filters-reference.html",
   "css": "patterns/commerce/collection-filters/reference/collection-filters.css",

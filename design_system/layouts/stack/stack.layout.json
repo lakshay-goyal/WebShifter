@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "layouts/stack/Stack - Layout.md",
   "html": "layouts/stack/reference/stack-reference.html",
   "css": "layouts/stack/reference/stack.css",

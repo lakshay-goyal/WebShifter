@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "dashboards",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "patterns/dashboards/dashboard-toolbar/Dashboard Toolbar - Pattern.md",
   "html": "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar-reference.html",
   "css": "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar.css",

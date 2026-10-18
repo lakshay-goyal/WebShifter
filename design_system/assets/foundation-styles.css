@@ -31,6 +31,6 @@ img,svg,video { @apply [max-inline-size:100%]; } img { @apply block; @apply [blo
 .ss-demo-grid { @apply grid; @apply [gap:var(--ss-space-4)]; @apply [grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))]; }
 .ss-demo-caption { @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; @apply [margin-block:var(--ss-space-3)_0]; }
 .ss-demo-variant--wide { @apply [grid-column:1_/_-1]; }
-code { @apply [font-family:var(--ss-font-mono)]; @apply [font-size:.9em]; @apply [background:var(--ss-color-surface-subtle)]; @apply [border-radius:var(--ss-radius-small)]; @apply [padding:.1em_.35em]; }
+code { @apply [font-family:var(--ss-font-mono)]; @apply [font-size:.9em]; @apply [background:var(--ss-color-surface-subtle)]; @apply [border-radius:var(--ss-radius-small)]; @apply [padding:.1em_.35em]; @apply [overflow-wrap:anywhere]; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { @apply [animation:none]!; @apply [transition:none]!; @apply [scroll-behavior:auto]!; } }
 @media (forced-colors: active) { button,input,select,textarea { @apply [border:1px_solid_ButtonText]; } }

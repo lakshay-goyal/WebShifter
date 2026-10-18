@@ -1,6 +1,11 @@
-/* Component: Textarea. Composes the input variants; adds height, resize, and the count row. */
-.ss-textarea { @apply block; @apply [min-block-size:var(--ss-textarea-min-height,8rem)]; @apply [resize:vertical]; @apply [line-height:var(--ss-component-textarea-line-height)]; }
+/* Component: Textarea. Composes the input variants; adds height, the resize axis, the count row and its limit state. */
+.ss-textarea { @apply block; @apply [min-block-size:var(--ss-textarea-min-height,8rem)]; @apply [max-block-size:var(--ss-textarea-max-height,none)]; @apply [resize:vertical]; @apply [line-height:var(--ss-component-textarea-line-height)]; }
+.ss-textarea--none, .ss-textarea[data-resize="none"] { @apply [resize:none]; }
+.ss-textarea--vertical, .ss-textarea[data-resize="vertical"] { @apply [resize:vertical]; }
 .ss-textarea--filled, .ss-textarea[data-variant="filled"] { --ss-input-background:var(--ss-color-surface-subtle); --ss-input-border-color:transparent; }
 .ss-textarea--underline, .ss-textarea[data-variant="underline"] { --ss-input-background:transparent; @apply [border-width:0_0_var(--ss-border-thin)]; @apply [border-radius:0]; @apply [padding-inline:0]; }
 .ss-textarea-meta { @apply flex; @apply flex-wrap; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-2)]; @apply [margin:var(--ss-space-2)_0_0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-textarea-meta-color,var(--ss-color-text-muted))]; }
 .ss-textarea-meta-count { @apply [font-variant-numeric:tabular-nums]; @apply [white-space:nowrap]; }
+.ss-textarea-meta-count--limit, .ss-textarea-meta-count[data-state="limit"] { @apply [color:var(--ss-textarea-meta-limit-color,var(--ss-color-danger))]; @apply [font-weight:var(--ss-weight-strong)]; }
+/* data-resize="auto" is adapter-guided growth by default; supporting browsers grow the box with field-sizing. */
+@supports (field-sizing: content) { .ss-textarea--auto, .ss-textarea[data-resize="auto"] { field-sizing: content; resize: none; overflow-y: auto; } }

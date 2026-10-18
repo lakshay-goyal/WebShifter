@@ -6,3 +6,7 @@
 .ss-date::-webkit-calendar-picker-indicator { @apply [opacity:var(--ss-date-indicator-opacity,.65)]; @apply [cursor:pointer]; @apply [transition:opacity_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
 .ss-date::-webkit-calendar-picker-indicator:hover { @apply [opacity:1]; }
 .ss-date:disabled::-webkit-calendar-picker-indicator { @apply [opacity:.4]; @apply cursor-not-allowed; }
+/* Out-of-range values paint the danger border even before the adapter sets aria-invalid. */
+.ss-date:out-of-range:not(:disabled) { @apply [border-color:var(--ss-color-danger)]; }
+/* Sizes are the shared text-input axis (sm | md default | lg); these guards keep checkout dates usable on touch. */
+@media (pointer: coarse) { .ss-input.ss-date { @apply [min-block-size:3rem]; } .ss-input.ss-date[data-size="lg"], .ss-input.ss-date.ss-input--lg { @apply [min-block-size:3.25rem]; } .ss-input.ss-date[data-size="sm"], .ss-input.ss-date.ss-input--sm { @apply [font-size:var(--ss-type-body)]; } }

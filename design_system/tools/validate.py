@@ -122,7 +122,7 @@ def main():
         return sum(x*y for x,y in zip(linear,[.2126,.7152,.0722]))
     def ratio(a,b):
         a,b=sorted([luminance(rgb(a)),luminance(rgb(b))]);return (b+.05)/(a+.05)
-    pairs=[('text','canvas',4.5),('text','surface',4.5),('text','surface-subtle',4.5),('text-muted','canvas',4.5),('text-muted','surface',4.5),('text-muted','surface-subtle',4.5),('on-action','action',4.5),('on-action','action-hover',4.5),('action','surface',4.5),('border','surface',3),('focus','surface',3),('focus','canvas',3)]+[(k,k+'-subtle',4.5) for k in ('info','danger','success','warning')]
+    pairs=[('text','canvas',4.5),('text','surface',4.5),('text','surface-subtle',4.5),('text-muted','canvas',4.5),('text-muted','surface',4.5),('text-muted','surface-subtle',4.5),('on-action','action',4.5),('on-action','action-hover',4.5),('action','surface',4.5),('border','surface',3),('focus','surface',3),('focus','canvas',3)]+[(k,k+'-subtle',4.5) for k in ('info','danger','success','warning','sale','rating')]+[('sale','surface',4.5),('sale','canvas',4.5),('sale','surface-subtle',4.5),('rating','surface',4.5),('rating','canvas',4.5),('rating','surface-subtle',4.5),('on-action','sale',4.5)]
     results=[]
     for theme,values in resolved.items():
         for fg,bg,target in pairs:

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "system": "starter-shifter",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "fileKey": "AExtmMlUIINMerzAK8300z",
   "url": "https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=2-169",
   "pages": [
@@ -71,7 +71,7 @@
         ]
       }
     },
-    "reimportPending": "The 0.3.0 code reference regenerated seven button appearances; run figma/import-library.js to refresh the native button family."
+    "reimportPending": "The 0.4.0 code reference regenerated the nine-appearance button family and all commerce variant galleries; run figma/import-library.js to refresh the native specimens."
   },
   "nodes": [
     {

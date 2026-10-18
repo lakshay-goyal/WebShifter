@@ -87,6 +87,18 @@
           ],
           "alpha": 1
         }
+      },
+      "sale": {
+        "$value": "{palette.flare-bright}"
+      },
+      "sale-subtle": {
+        "$value": "{palette.flare-night-soft}"
+      },
+      "rating": {
+        "$value": "{palette.gold-bright}"
+      },
+      "rating-subtle": {
+        "$value": "{palette.gold-night-soft}"
       }
     }
   }

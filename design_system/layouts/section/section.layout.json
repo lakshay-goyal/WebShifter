@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "layouts/section/Page Section - Layout.md",
   "html": "layouts/section/reference/section-reference.html",
   "css": "layouts/section/reference/section.css",

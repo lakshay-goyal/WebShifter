@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "marketing",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "patterns/marketing/hero/Hero Section - Pattern.md",
   "html": "patterns/marketing/hero/reference/hero-reference.html",
   "css": "patterns/marketing/hero/reference/hero.css",

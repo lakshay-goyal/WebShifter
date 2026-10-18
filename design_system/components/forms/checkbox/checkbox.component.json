@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/forms/checkbox/Checkbox - Component.md",
   "html": "components/forms/checkbox/reference/checkbox-reference.html",
   "css": "components/forms/checkbox/reference/checkbox.css",
@@ -13,6 +13,7 @@
   ],
   "props": [
     { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "soft", "tile"], "attribute": "data-variant", "classPattern": "ss-choice--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "aliases": ["small", "medium"], "attribute": "data-size", "classPattern": "ss-choice--{value}" },
     { "name": "checked", "type": "boolean", "default": false, "attribute": "checked" },
     { "name": "indeterminate", "type": "boolean", "default": false, "attribute": "input.indeterminate" },
     { "name": "disabled", "type": "boolean", "default": false, "attribute": "disabled" },
@@ -33,15 +34,22 @@
     "note"
   ],
   "customization": [
-    { "variable": "--ss-choice-size", "default": "1.25rem", "affects": "box size of the checkbox and radio control" },
+    { "variable": "--ss-choice-size", "default": "1.25rem (sm: 1rem)", "affects": "box size of the checkbox and radio control" },
     { "variable": "--ss-choice-radius", "default": "--ss-radius-small", "affects": "box corner radius; soft and tile wrappers reuse it" },
     { "variable": "--ss-choice-background", "default": "--ss-color-surface", "affects": "unchecked box fill" },
+    { "variable": "--ss-choice-accent", "default": "--ss-color-action", "affects": "checked and indeterminate fill/border; the selected tile border" },
+    { "variable": "--ss-choice-surface", "default": "soft surface-subtle, tile surface", "affects": "soft and tile surface" },
+    { "variable": "--ss-choice-surface-selected", "default": "--ss-color-accent-subtle", "affects": "selected soft and tile surface" },
+    { "variable": "--ss-choice-gap", "default": "--ss-component-checkbox-gap", "affects": "space between the box and its label" },
+    { "variable": "--ss-choice-padding-block", "default": "space.3 soft / space.4 tile", "affects": "soft and tile block padding" },
+    { "variable": "--ss-choice-padding-inline", "default": "space.3 soft / space.4 tile", "affects": "soft and tile inline padding" },
     { "variable": "--ss-choice-note-color", "default": "--ss-color-text-muted", "affects": "secondary note line" }
   ],
   "commerceUse": [
     "collection and search filters",
-    "product add-ons and gift options",
-    "price-drop and restock consent",
+    "product add-ons and gift options such as gift wrap (+USD 4.00)",
+    "price-drop and back-in-stock consent",
+    "checkout policy acknowledgement",
     "comparison selection"
   ],
   "interactionSource": null,

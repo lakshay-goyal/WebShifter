@@ -4,13 +4,13 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/feedback/skeleton/Skeleton - Component.md",
   "html": "components/feedback/skeleton/reference/skeleton-reference.html",
   "css": "components/feedback/skeleton/reference/skeleton.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "product", "values": ["product", "row", "detail"], "attribute": "data-variant", "classPattern": "ss-skeleton--{value}", "note": "omit the variant for a custom arrangement of media, lines and blocks" },
+    { "name": "variant", "type": "string", "default": "text", "values": ["text", "product", "row", "detail", "media"], "attribute": "data-variant", "classPattern": "ss-skeleton--{value}", "note": "omit the variant for a custom arrangement of media, lines, blocks and lines compositions" },
     { "name": "width", "type": "string", "default": "medium", "values": ["full", "long", "medium", "short", "tiny"], "attribute": "data-width" },
     { "name": "size", "type": "string", "default": "text", "values": ["text", "heading"], "attribute": "data-size", "classPattern": "ss-skeleton-line--{value}", "note": "the default text height has no class of its own" }
   ],
@@ -21,14 +21,22 @@
   "slots": [
     "media",
     "line",
-    "block"
+    "block",
+    "lines"
   ],
   "customization": [
     { "variable": "--ss-skeleton-radius", "default": "--ss-radius-control", "affects": "corner radius of lines and blocks" },
     { "variable": "--ss-skeleton-background", "default": "color-mix(in srgb, var(--ss-color-surface-subtle) 70%, var(--ss-color-border))", "affects": "placeholder fill for every part" },
+    { "variable": "--ss-skeleton-fill", "default": "resolved --ss-skeleton-background", "affects": "low-level resolved fill; set --ss-skeleton-background instead" },
     { "variable": "--ss-skeleton-highlight", "default": "rgb(255 255 255 / .35)", "affects": "sheen band of the shimmer; ignored when motion is reduced" },
+    { "variable": "--ss-skeleton-shine", "default": "resolved --ss-skeleton-highlight", "affects": "low-level resolved sheen; set --ss-skeleton-highlight instead" },
     { "variable": "--ss-skeleton-gap", "default": "--ss-component-skeleton-gap", "affects": "space between the placeholder parts" },
+    { "variable": "--ss-skeleton-text-gap", "default": "--ss-space-2", "affects": "gap inside the text variant" },
+    { "variable": "--ss-skeleton-lines-gap", "default": "--ss-space-2", "affects": "space between lines inside the .ss-skeleton-lines composition" },
     { "variable": "--ss-skeleton-media-radius", "default": "--ss-radius-card", "affects": "corner radius of the media block" },
+    { "variable": "--ss-skeleton-media-aspect", "default": "4/3", "affects": "media ratio; the media variant shares this hook at 16/9, the product variant uses --ss-skeleton-product-aspect (4/5) and the detail variant --ss-skeleton-detail-aspect (16/9)" },
+    { "variable": "--ss-skeleton-product-aspect", "default": "4/5", "affects": "media ratio in the product variant" },
+    { "variable": "--ss-skeleton-detail-aspect", "default": "16/9", "affects": "media ratio in the detail variant" },
     { "variable": "--ss-skeleton-line-height", "default": "0.9rem", "affects": "height of a text line" },
     { "variable": "--ss-skeleton-heading-height", "default": "1.5rem", "affects": "height of a heading line" },
     { "variable": "--ss-skeleton-block-height", "default": "--ss-control-height", "affects": "height of a block placeholder such as a button" },
@@ -36,9 +44,10 @@
   ],
   "commerceUse": [
     "collection and search result grids while products load",
+    "cart rows during a totals recalculation",
     "account order history and address book rows",
     "product detail page before the hero image and price arrive",
-    "cart and checkout summaries during a recalculation"
+    "gallery and lookbook media surfaces"
   ],
   "interactionSource": null,
   "metadata": "components/feedback/skeleton/skeleton.component.json",

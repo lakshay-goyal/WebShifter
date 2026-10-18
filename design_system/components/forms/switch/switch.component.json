@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/forms/switch/Switch - Component.md",
   "html": "components/forms/switch/reference/switch-reference.html",
   "css": "components/forms/switch/reference/switch.css",
@@ -13,6 +13,7 @@
   ],
   "props": [
     { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "row", "tile"], "attribute": "data-variant", "classPattern": "ss-switch--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "aliases": ["small", "medium"], "attribute": "data-size", "classPattern": "ss-switch--{value}" },
     { "name": "checked", "type": "boolean", "default": false, "attribute": "checked" },
     { "name": "disabled", "type": "boolean", "default": false, "attribute": "disabled" }
   ],
@@ -30,16 +31,24 @@
     "note"
   ],
   "customization": [
-    { "variable": "--ss-switch-track-inline", "default": "2.75rem", "affects": "track width; the thumb travel follows it" },
-    { "variable": "--ss-switch-track-block", "default": "1.5rem", "affects": "track height" },
-    { "variable": "--ss-switch-thumb-size", "default": "1.125rem", "affects": "thumb diameter" },
-    { "variable": "--ss-switch-gap", "default": "--ss-space-3", "affects": "space between track and label" },
-    { "variable": "--ss-switch-radius", "default": "--ss-radius-control", "affects": "row and tile radius" }
+    { "variable": "--ss-switch-track-inline", "default": "2.75rem (sm: 2.25rem)", "affects": "track width; the thumb travel follows it" },
+    { "variable": "--ss-switch-track-block", "default": "1.5rem (sm: 1.25rem)", "affects": "track height" },
+    { "variable": "--ss-switch-thumb-size", "default": "1.125rem (sm: .9375rem)", "affects": "thumb diameter" },
+    { "variable": "--ss-switch-gap", "default": "--ss-space-3 (sm: --ss-space-2)", "affects": "space between track and label" },
+    { "variable": "--ss-switch-radius", "default": "--ss-radius-control", "affects": "row and tile radius" },
+    { "variable": "--ss-switch-color-on", "default": "--ss-color-action", "affects": "track fill when on; also the selected tile border" },
+    { "variable": "--ss-switch-color-off", "default": "--ss-color-border", "affects": "track fill when off" },
+    { "variable": "--ss-switch-color-off-hover", "default": "--ss-color-text-muted", "affects": "off track on hover" },
+    { "variable": "--ss-switch-thumb-color", "default": "--ss-color-surface", "affects": "thumb fill" },
+    { "variable": "--ss-switch-thumb-shadow", "default": "--ss-shadow-subtle", "affects": "thumb shadow" },
+    { "variable": "--ss-switch-padding-block", "default": "space.3 row / space.4 tile", "affects": "row and tile block padding" },
+    { "variable": "--ss-switch-padding-inline", "default": "space.4", "affects": "row and tile inline padding" }
   ],
   "commerceUse": [
-    "restock and price-drop alerts",
+    "back-in-stock and price-drop alerts",
+    "use shipping address as billing at checkout",
     "order status and delivery preferences",
-    "gift and packaging options",
+    "newsletter and marketing opt-in in the account",
     "storefront display preferences"
   ],
   "interactionSource": null,

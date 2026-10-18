@@ -1,17 +1,18 @@
 ---
 aliases: [Agency Design System, Design System Home, Starter Shifter UI]
 tags: [design-system, ecommerce, router]
-version: 0.3.0
+version: 0.4.0
 ---
 # Starter Shifter ecommerce system
 
-Shared UX contracts for storefront, marketplace, grocery and delivery applications. **Client themes vary; trustworthy information, accessible behavior and predictable tasks remain consistent.** Version 0.3.0 regenerates all 45 components with multiple ecommerce variants, sizes, tones and documented `--ss-*` customization hooks; it is a reference library, and live platform acceptance belongs to each client.
+Shared UX contracts for storefront, marketplace, grocery and delivery applications. **Client themes vary; trustworthy information, accessible behavior and predictable tasks remain consistent.** Version 0.4.0 regenerates all 45 components as commerce variant libraries (183 variant values, 66 sizes, 35 tones, 502 documented `--ss-*` customization hooks) with new sale/rating tokens and checkout-grade forms; it is a reference library, and live platform acceptance belongs to each client.
 
 ## Read only what the task needs
 
 | Task | Start here |
 | --- | --- |
 | Build a store | [Ecommerce UX](guides/Ecommerce%20UX%20-%20Core%20Rules.md) → [workflow](guides/Component%20First%20Development%20-%20Agent%20Workflow.md) |
+| Pick a variant and tweak values | [Commerce variant playbook](guides/Commerce%20Variant%20Library%20-%20Authoring%20Playbook.md) |
 | Find a component | [Vault map](Vault%20Map%20-%20Navigation.md) → [compact index](agent-index.json) → [staged context](guides/Agent%20Context%20Loading%20-%20Workflow.md) |
 | Inspect HTML and Tailwind | [Browser catalog](previews/index.html) → component `reference/` |
 | Brand a client | [Token guide](tokens/Design%20Tokens%20-%20Guide.md) → [tenant architecture](guides/Client%20Tenants%20-%20Architecture.md) |
@@ -35,4 +36,4 @@ npm run test:browser
 
 Preview at `http://127.0.0.1:4173/previews/`. Generated CSS works offline. Export only the selected dependency closure and record version/hashes. Client releases are explicit; central edits never silently change deployed stores.
 
-[Status](governance/Design%20System%20Status%20and%20Roadmap.md) · [Evidence](references/Ecommerce%20UX%20-%20Research.md) · [Release](releases/Version%200.2.1%20-%20Release%20Notes.md)
+[Status](governance/Design%20System%20Status%20and%20Roadmap.md) · [Evidence](references/Ecommerce%20UX%20-%20Research.md) · [Release](releases/Version%200.4.0%20-%20Release%20Notes.md)

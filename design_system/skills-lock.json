@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "storefront-best-practices": {
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/ecommerce-storefront/skills/storefront-best-practices/SKILL.md",
+      "computedHash": "b94dc72b53e6fafdb30b0b0ec48dea0fd8409cb3ea1c18b576fef30a7c9e3775"
+    }
+  }
+}

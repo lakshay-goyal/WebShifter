@@ -2,7 +2,7 @@
 id: product-page
 type: template
 status: reference
-version: 0.3.0
+version: 0.4.0
 ---
 # Product detail page
 

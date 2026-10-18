@@ -2,6 +2,8 @@
 
 Reviewed 2026-10-18. Public web content; no authenticated checkout or live native-app audit. Search snapshots may be older than this review. No copied logos, product photos or proprietary Figma kits are included.
 
+Deeper 0.4.0 research: [Ecommerce pattern research](Ecommerce%20Pattern%20Research%20-%202026.md) (marketplace/POD/electronics variant catalog), [Skill component requirements](Skill%20Component%20Requirements%20-%20Brief.md) (storefront-best-practices distilled to per-component musts) and [shadcn API pattern research](Shadcn%20API%20Pattern%20Research%20-%202026.md) (variant-API conventions for the `ss-` model).
+
 | Primary reference | Observation | Agency inference |
 | --- | --- | --- |
 | [Amazon India](https://www.amazon.in/) and [listing](https://www.amazon.in/online-shopping/s?k=online+shopping) | Listings group product identity, price, options and delivery information | Keep decision-critical information together; do not reproduce promotional density |

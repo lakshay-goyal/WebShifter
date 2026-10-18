@@ -1,15 +1,15 @@
 {
   "result": "PASS",
-  "date": "2026-10-18T20:36:34.933024+00:00",
+  "date": "2026-10-18T21:30:47.947985+00:00",
   "checks": {
     "generated_navigation_artifacts": 18,
-    "unique_graph_labels": 166,
-    "local_links": 1310,
-    "markdown_notes": 172,
+    "unique_graph_labels": 199,
+    "local_links": 1409,
+    "markdown_notes": 206,
     "html_references": 74,
     "figma_reference_mappings": 73,
-    "base_tokens": 197,
-    "color_pairs": 64,
+    "base_tokens": 209,
+    "color_pairs": 100,
     "catalog_entries": 73
   },
   "contrast": [
@@ -110,6 +110,60 @@
       "target": 4.5
     },
     {
+      "theme": "agency-default-light",
+      "pair": "sale/sale-subtle",
+      "ratio": 4.52,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "rating/rating-subtle",
+      "ratio": 4.51,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "sale/surface",
+      "ratio": 5.18,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "sale/canvas",
+      "ratio": 4.89,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "sale/surface-subtle",
+      "ratio": 4.65,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "rating/surface",
+      "ratio": 5.02,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "rating/canvas",
+      "ratio": 4.74,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "rating/surface-subtle",
+      "ratio": 4.51,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-light",
+      "pair": "on-action/sale",
+      "ratio": 5.18,
+      "target": 4.5
+    },
+    {
       "theme": "agency-default-dark",
       "pair": "text/canvas",
       "ratio": 15.9,
@@ -203,6 +257,60 @@
       "theme": "agency-default-dark",
       "pair": "warning/warning-subtle",
       "ratio": 9.13,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "sale/sale-subtle",
+      "ratio": 9.2,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "rating/rating-subtle",
+      "ratio": 8.44,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "sale/surface",
+      "ratio": 8.58,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "sale/canvas",
+      "ratio": 10.26,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "sale/surface-subtle",
+      "ratio": 7.02,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "rating/surface",
+      "ratio": 8.67,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "rating/canvas",
+      "ratio": 10.37,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "rating/surface-subtle",
+      "ratio": 7.09,
+      "target": 4.5
+    },
+    {
+      "theme": "agency-default-dark",
+      "pair": "on-action/sale",
+      "ratio": 10.26,
       "target": 4.5
     },
     {
@@ -302,6 +410,60 @@
       "target": 4.5
     },
     {
+      "theme": "editorial-light",
+      "pair": "sale/sale-subtle",
+      "ratio": 4.52,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "rating/rating-subtle",
+      "ratio": 4.51,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "sale/surface",
+      "ratio": 5.18,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "sale/canvas",
+      "ratio": 4.85,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "sale/surface-subtle",
+      "ratio": 4.65,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "rating/surface",
+      "ratio": 5.02,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "rating/canvas",
+      "ratio": 4.71,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "rating/surface-subtle",
+      "ratio": 4.51,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-light",
+      "pair": "on-action/sale",
+      "ratio": 5.18,
+      "target": 4.5
+    },
+    {
       "theme": "editorial-dark",
       "pair": "text/canvas",
       "ratio": 14.65,
@@ -395,6 +557,60 @@
       "theme": "editorial-dark",
       "pair": "warning/warning-subtle",
       "ratio": 9.13,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "sale/sale-subtle",
+      "ratio": 9.2,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "rating/rating-subtle",
+      "ratio": 8.44,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "sale/surface",
+      "ratio": 8.36,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "sale/canvas",
+      "ratio": 9.77,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "sale/surface-subtle",
+      "ratio": 7.06,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "rating/surface",
+      "ratio": 8.44,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "rating/canvas",
+      "ratio": 9.87,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "rating/surface-subtle",
+      "ratio": 7.13,
+      "target": 4.5
+    },
+    {
+      "theme": "editorial-dark",
+      "pair": "on-action/sale",
+      "ratio": 9.77,
       "target": 4.5
     }
   ],

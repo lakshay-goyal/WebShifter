@@ -5,7 +5,7 @@
   root.dataset.ssReady = 'true';
   var message = root.querySelector('[data-toast-message]');
   var close = root.querySelector('[data-toast-close]');
-  var copy = 'Draft saved in this preview.';
+  var copy = 'Item saved to your list.';
   function announce() {
     if (!message || root.hidden || message.textContent) return;
     message.textContent = copy;

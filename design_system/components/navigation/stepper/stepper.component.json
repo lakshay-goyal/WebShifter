@@ -4,15 +4,17 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/navigation/stepper/Step Indicator - Component.md",
   "html": "components/navigation/stepper/reference/stepper-reference.html",
   "css": "components/navigation/stepper/reference/stepper.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "line", "values": ["line", "cards", "vertical"], "attribute": "data-variant", "classPattern": "ss-steps--{value}" },
+    { "name": "variant", "type": "string", "default": "line", "values": ["line", "cards", "vertical", "progress"], "aliases": [], "attribute": "data-variant", "classPattern": "ss-steps--{value}", "note": "progress is the slim checkout bar: one segment per step with a Step N of M caption." },
+    { "name": "size", "type": "string", "default": "md", "values": ["md", "compact"], "aliases": [], "attribute": "data-size", "classPattern": "ss-steps--{value}", "note": "compact drops the marker to 24px and the gap to 8px for sticky or dense headers." },
     { "name": "state", "type": "string", "default": "upcoming", "values": ["complete", "current", "upcoming", "error"], "attribute": "data-state" },
-    { "name": "current", "type": "boolean", "default": false, "attribute": "aria-current" }
+    { "name": "current", "type": "boolean", "default": false, "attribute": "aria-current" },
+    { "name": "progressLabel", "type": "string", "default": "none", "classPattern": "ss-steps-progress-label", "note": "Visible caption above a progress bar: Step 2 of 3 · Delivery." }
   ],
   "states": [
     "complete",
@@ -25,17 +27,21 @@
     "number",
     "check",
     "label",
-    "note"
+    "note",
+    "progress-label",
+    "progress-segment"
   ],
   "customization": [
-    { "variable": "--ss-stepper-gap", "default": "--ss-component-stepper-gap", "affects": "space between steps in every layout" },
-    { "variable": "--ss-stepper-marker-size", "default": "2rem", "affects": "width and height of the step marker" },
-    { "variable": "--ss-step-accent", "default": "per-state token", "affects": "top rule, card rule and vertical rail color; each data-state sets its own" },
-    { "variable": "--ss-step-marker-background", "default": "per-state token", "affects": "marker fill" },
+    { "variable": "--ss-stepper-gap", "default": "--ss-component-stepper-gap", "affects": "space between steps in every layout; compact sets --ss-space-2" },
+    { "variable": "--ss-stepper-marker-size", "default": "2rem", "affects": "width and height of the step marker; compact sets 1.5rem" },
+    { "variable": "--ss-stepper-progress-height", "default": ".375rem", "affects": "segment height in the progress layout" },
+    { "variable": "--ss-step-accent", "default": "per-state token", "affects": "top rule, card rule, vertical rail and progress segment color; each data-state sets its own" },
+    { "variable": "--ss-step-marker-background", "default": "per-state token", "affects": "marker fill in line, cards and vertical" },
     { "variable": "--ss-step-marker-color", "default": "per-state token", "affects": "marker number and check color" }
   ],
   "commerceUse": [
-    "checkout steps: bag, delivery, payment",
+    "checkout steps: cart, delivery, payment, review",
+    "slim sticky checkout progress bar with a Step 2 of 3 caption",
     "made-to-order production and shipping progress",
     "account onboarding and wholesale application",
     "order tracking summary on the order detail page"

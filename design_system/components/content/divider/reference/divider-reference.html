@@ -2,7 +2,7 @@
 <html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Divider · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"></head>
 <body><main class="ss-demo min-w-0"><header><p>Starter Shifter / content</p><h1>Divider</h1><p>Separate groups when spacing alone is insufficient.</p><p><a href="../../../../previews/index.html">Component catalog</a> · <a href="../Divider%20-%20Component.md">Contract</a></p></header>
-<section class="ss-demo-stage" aria-label="Divider variants">
+<section class="ss-demo-stage" id="divider-variants" aria-label="Divider appearances">
 <h2 class="ss-demo-heading">Three line styles</h2>
 <p class="ss-demo-lead">A native <code>&lt;hr&gt;</code> for thematic breaks; choose the style with <code>data-variant</code> or the <code>ss-divider--*</code> class.</p>
 <div class="ss-demo-variants">
@@ -11,12 +11,32 @@
 <div class="ss-demo-variant"><p class="ss-demo-variant-name">Dotted — <code>data-variant="dotted"</code></p><p>Dispatch note</p><hr class="ss-divider" data-variant="dotted"><p>Packed by the studio team</p><p class="ss-demo-caption">The quietest rule; use it for low-emphasis internal notes inside a panel.</p></div>
 </div>
 </section>
-<section class="ss-demo-stage" aria-label="Divider label and orientation">
-<h2 class="ss-demo-heading">Labels and vertical rules</h2>
+<section class="ss-demo-stage" id="divider-states" aria-label="Divider spacing, labels and orientation">
+<h2 class="ss-demo-heading">Spacing, labels and vertical rules</h2>
+<p class="ss-demo-lead">Spacing is a margin axis: <code>data-spacing="sm|md|lg"</code> changes the surrounding space, never the line itself.</p>
 <div class="ss-demo-variants">
-<div class="ss-demo-variant"><p class="ss-demo-variant-name">Label slot — <code>ss-divider-label</code></p><p>Pay with a card</p><div class="ss-divider"><span class="ss-divider-label">or pay with</span></div><p>Shop Pay, Apple Pay or Google Pay at checkout.</p><p class="ss-demo-caption">The label splits the rule automatically; give it wording the shopper can act on.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Spacing — <code>data-spacing="sm|md|lg"</code></p><p>Compact block</p><hr class="ss-divider" data-spacing="sm"><p>sm · --ss-space-3</p><hr class="ss-divider" data-spacing="md"><p>md · --ss-space-6 (default)</p><hr class="ss-divider" data-spacing="lg"><p>lg · --ss-space-10</p><p class="ss-demo-caption">Use sm inside dense panels, md between page sections, lg before a large footer or hero block.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Label slot — <code>ss-divider-label</code></p><p>Pay with a card</p><div class="ss-divider"><span class="ss-divider-label">or pay with</span></div><p>Shop Pay, Apple Pay or Google Pay at checkout.</p><p class="ss-demo-caption">The label splits the rule automatically; give it wording the shopper can act on. Sample payment wording — the adapter only lists methods that are really available.</p></div>
 <div class="ss-demo-variant"><p class="ss-demo-variant-name">Vertical — <code>data-orientation="vertical"</code></p><div class="ss-demo-row"><span>4.6 rating</span><span class="ss-divider" data-orientation="vertical" aria-hidden="true"></span><span>28 reviews</span><span class="ss-divider" data-orientation="vertical" aria-hidden="true"></span><span>Ships tomorrow</span></div><p class="ss-demo-caption">Separates inline facts in a meta row; decorative, so it is hidden from assistive technology.</p></div>
-<div class="ss-demo-variant"><p class="ss-demo-variant-name">Spacing hook — <code>--ss-divider-space</code></p><div class="ss-divider ss-divider--dotted" style="--ss-divider-space:var(--ss-space-2)"><span class="ss-divider-label">Free returns within 30 days</span></div><p class="ss-demo-caption">Tighten or loosen the surrounding space per placement without touching the component CSS.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Spacing hook — <code>--ss-divider-space</code></p><div class="ss-divider ss-divider--dotted" style="--ss-divider-space:var(--ss-space-2)"><span class="ss-divider-label">Free returns within 30 days</span></div><p class="ss-demo-caption">Tighten or loosen one placement without touching the component CSS or the named spacing steps.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" id="divider-compositions" aria-label="Divider commerce compositions">
+<h2 class="ss-demo-heading">Commerce compositions</h2>
+<p class="ss-demo-lead">Checkout groups, order-summary notes and product-description breaks.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Checkout payment groups</p><p>Card ending 4242</p><div class="ss-divider" data-variant="dashed" data-spacing="sm"><span class="ss-divider-label">or continue with</span></div><p>Digital wallet</p><p class="ss-demo-caption">A labeled dashed rule separates payment groups without reading as a hard stop.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Order summary note area</p><p>Subtotal</p><hr class="ss-divider" data-spacing="sm"><p>Gift note and voucher area</p><p class="ss-demo-caption">A tight solid rule keeps dense summary rows readable.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">PDP description break</p><p>Materials and care</p><hr class="ss-divider" data-variant="dotted"><p>Shipping and production lead time</p><p class="ss-demo-caption">The dotted style separates related description blocks inside one panel.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Cart drawer footer</p><p>Estimated total</p><hr class="ss-divider" data-spacing="lg"><p>Taxes and shipping calculated at checkout</p><p class="ss-demo-caption">lg spacing sets the totals area apart at the end of a drawer; sample summary wording.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" id="divider-tweak" aria-label="Divider customization">
+<h2 class="ss-demo-heading">Tweak every value</h2>
+<p class="ss-demo-lead">Set the documented <code>--ss-divider-*</code> variables on the divider or a wrapper. No component source edit is needed.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Brand-tinted rule</p><p>Campaign block</p><hr class="ss-divider" style="--ss-divider-color:color-mix(in srgb, var(--ss-color-border) 55%, var(--ss-color-action))"><p>Full-price collection</p><p class="ss-demo-caption">Color is one variable shared by every style and the labeled pseudo-elements.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Stronger labeled rule</p><div class="ss-divider" data-variant="dashed" style="--ss-divider-label-gap:var(--ss-space-4);--ss-divider-label-color:var(--ss-color-text)"><span class="ss-divider-label">Members get free delivery</span></div><p class="ss-demo-caption">Gap and label ink are independent variables; declare them once on a scope that contains many dividers to restyle a checkout step.</p></div>
 </div>
 </section>
 <section class="ss-demo-stage" aria-label="Divider reference" data-reference>

@@ -4,40 +4,60 @@
   "kind": "component",
   "category": "actions",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/actions/button/Button - Component.md",
   "html": "components/actions/button/reference/button-reference.html",
   "css": "components/actions/button/reference/button.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "primary", "values": ["primary", "secondary", "outline", "ghost", "link", "express", "danger"], "attribute": "data-variant", "classPattern": "ss-button--{value}" },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "attribute": "data-size" },
-    { "name": "block", "type": "boolean", "default": false, "attribute": "data-block" }
+    { "name": "variant", "type": "string", "default": "primary", "values": ["primary", "secondary", "soft", "outline", "ghost", "link", "express", "sale", "danger"], "aliases": ["default", "destructive"], "attribute": "data-variant", "classPattern": "ss-button--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["xs", "sm", "md", "lg", "xl"], "aliases": ["small", "medium", "large"], "attribute": "data-size" },
+    { "name": "shape", "type": "string", "default": "default", "values": ["default", "pill", "square"], "attribute": "data-shape", "classPattern": "ss-button--{value}" },
+    { "name": "block", "type": "boolean", "default": false, "attribute": "data-block" },
+    { "name": "iconOnly", "type": "boolean", "default": false, "attribute": "data-icon-only", "note": "Requires aria-label; prefer the icon-button component for standalone icons." },
+    { "name": "loading", "type": "boolean", "default": false, "attribute": "data-loading", "note": "Prefer aria-busy=\"true\" plus a .ss-button-spinner child; keeps the label and width." },
+    { "name": "icon", "type": "string", "default": "none", "values": ["inline-start", "inline-end"], "attribute": "data-icon", "note": "Tightens one-sided padding when a decorative icon sits on that side." },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "success"], "attribute": "data-state", "note": "Transient add-to-cart confirmation; adapter toggles and reverts." }
   ],
   "states": [
     "hover",
     "focus-visible",
     "active",
     "disabled",
-    "busy"
+    "aria-disabled",
+    "busy",
+    "loading"
   ],
   "slots": [
     "label",
     "icon-start",
-    "icon-end"
+    "icon-end",
+    "spinner",
+    "success-mark"
   ],
   "customization": [
-    { "variable": "--ss-button-radius", "default": "--ss-radius-control", "affects": "corner radius of every variant" },
+    { "variable": "--ss-button-radius", "default": "--ss-radius-control", "affects": "corner radius of every variant; data-shape pill|square sets it too" },
     { "variable": "--ss-button-background", "default": "--ss-color-action", "affects": "fill; each variant sets its own default" },
+    { "variable": "--ss-button-background-hover", "default": "--ss-color-action-hover", "affects": "hover fill" },
     { "variable": "--ss-button-color", "default": "--ss-component-button-color", "affects": "label color" },
-    { "variable": "--ss-button-border-color", "default": "transparent", "affects": "outline border" },
+    { "variable": "--ss-button-color-hover", "default": "variant color", "affects": "hover label color" },
+    { "variable": "--ss-button-border-color", "default": "transparent", "affects": "border color; used by outline and secondary" },
+    { "variable": "--ss-button-border-color-hover", "default": "variant border-color", "affects": "hover border color" },
+    { "variable": "--ss-button-border-width", "default": "--ss-border-thin", "affects": "border width" },
     { "variable": "--ss-button-padding-x", "default": "--ss-control-padding-x", "affects": "inline padding" },
-    { "variable": "--ss-button-min-block-size", "default": "--ss-component-button-min-block-size", "affects": "control height" }
+    { "variable": "--ss-button-padding-y", "default": "--ss-control-padding-y", "affects": "block padding" },
+    { "variable": "--ss-button-min-block-size", "default": "--ss-component-button-min-block-size", "affects": "control height; each size sets its own default" },
+    { "variable": "--ss-button-gap", "default": "--ss-component-button-gap", "affects": "space between icon and label" },
+    { "variable": "--ss-button-font-size", "default": "inherit", "affects": "label size" },
+    { "variable": "--ss-button-font-weight", "default": "--ss-component-button-font-weight", "affects": "label weight" },
+    { "variable": "--ss-button-icon-size", "default": "1.25em", "affects": "decorative icon size" },
+    { "variable": "--ss-button-shadow", "default": "none", "affects": "resting shadow; --ss-button-shadow-hover for hover" }
   ],
   "commerceUse": [
-    "product detail add to cart and buy now",
+    "product detail add to cart and buy it now pair",
     "collection filters, sorting and pagination actions",
     "cart line actions and checkout steps",
+    "coupon and offer strip actions",
     "empty state recovery actions"
   ],
   "interactionSource": null,

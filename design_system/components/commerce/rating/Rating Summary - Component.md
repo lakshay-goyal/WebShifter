@@ -1,14 +1,14 @@
 ---
 id: rating
-title: Rating Summary
+title: Rating summary
 type: component
 status: reference
-version: 0.3.0
-tags: [design-system, commerce]
+version: 0.4.0
+tags: [design-system, commerce, trust]
 ---
 # Rating summary
 
-Summarize genuine review scores and counts.
+Show review scores with the vocabulary shoppers already read.
 
 [Category index](../Commerce%20-%20Component%20Library.md) · [Runnable HTML](reference/rating-reference.html) · [CSS](reference/rating.css) · [Metadata](rating.component.json)
 
@@ -16,57 +16,58 @@ Summarize genuine review scores and counts.
 
 ## Choose this component
 
-**Use:** products with real review data: cards, product headers, reviews sections, and a rating input on a review form.
+**Use:** product cards, search results, product detail summaries, review submission, trust rows beside the buy box.
 
-**Avoid:** invented ratings, undisclosed sample proof, or a score shown without its review count.
+**Avoid:** inventing or rounding scores up; never render stars without the numeric score.
 
-| Need | Variant |
-| --- | --- |
-| Score beside a product title or price | `stars` (default) |
-| Dense grid, table cell or compact meta row | `chip` |
-| Reviews section summary with histogram | `panel` |
-| Written review form (young pattern) | `input` |
+| Need | Variant | Typical use |
+| --- | --- | --- |
+| Score with stars on a product surface | `stars` (default) | Product detail header, cards with room |
+| One-line dense score | `compact` | Rails, search results, cart cross-sell |
+| Marketplace-style score chip | `chip` (+ `data-tone="rating"`) | Dense grids, comparison rows |
+| Full review summary with histogram | `panel` | Product detail reviews section |
+| Write-a-review input | `input` | Review form (native radios) |
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| `data-variant` / `ss-rating--*` | `stars`, `chip`, `panel` or `input`; default `stars`. |
-| `data-size` / `ss-rating--sm` | `sm` sets `--ss-rating-size` to `--ss-type-small`; default is body text. |
-| `data-state` / `ss-rating--*` | `default` or `empty` (“No reviews yet”). |
-| `role="img"` + `aria-label` | Required on every read-only wrapper: “Rated 4.6 out of 5 from 28 sample reviews”. |
-| `.ss-rating-stars` | Two stacked star strings; the fill layer is clipped to `--ss-rating-value` (92% = 4.6 of 5). |
-| `.ss-rating-text`, `.ss-rating-count` | Visible score sentence and review count. |
-| `.ss-rating-bars` | Histogram list for `panel`; each row keeps a hidden sentence such as “5 stars: 20 of 28 sample reviews.” |
-| `input` variant | `<fieldset>` + `<legend>` + five native radios with `aria-label` “n out of 5 stars”. |
+| `data-variant` / `ss-rating--*` | `stars` (default), `compact`, `chip`, `panel`, `input`. |
+| `data-size` / `ss-rating--*` | `xs`, `sm`, `md` (default 1rem stars), `lg` (1.25rem stars). |
+| `.ss-rating-stars` + `-empty`/`-fill` | Two stacked star rows; `--ss-rating-value` (e.g. `92%`) clips the filled layer. Decorative. |
+| `.ss-rating-text` | Visible score ("4.6"). Required whenever stars appear. |
+| `.ss-rating-count` | Review count; keep "sample" honesty in demos. |
+| `.ss-rating-bars` + `.ss-rating-bar-*` | Histogram; wrap rows in links to enable star filtering via the adapter. |
+| `role="img"` + `aria-label` | The whole summary announces as one sentence: "Rated 4.6 out of 5 from 28 reviews". |
+| `data-state="empty"` | Muted "No ratings yet" — never zero fake stars. |
 
 ## Variants, states and behavior
 
-`stars` is the inline default. `chip` is the only solid-tone use in the library: `--ss-color-surface` text on `--ss-color-success`, which measures above 4.5:1 in all four brand/mode combinations. `panel` is a plain summary block, not a card, so it can sit inside a `card` or a reviews section.
+Stars are decorative layers; the wrapper or the visible text carries the value, so screen readers get one clean sentence. Partial scores use the percentage fill; sizes compose with every variant. The chip is a text chip (no star layers) so it stays fast in long grids. The histogram rows are real links (`ss-rating-bar-link`) so keyboard and agent users can filter by star; the adapter owns the query and result count.
 
-The `input` variant needs no JavaScript: radios are visually hidden but focusable, the focus ring is drawn on the label with `:has(input:focus-visible)`, and the checked star plus every earlier star fills through a sibling `:has()` rule. `data-state="empty"` shows muted empty stars and the words “No reviews yet” — never a zero score.
+The input variant is a native radio group in order 5 → 1: the checked radio and its predecessors fill. It is a form control — label it with a `<legend>`.
 
 ## Accessibility
 
-Read-only wrappers use `role="img"` with a full sentence label, so a screen reader hears the score and count once; every star layer is `aria-hidden="true"`. When a linked rating is needed, drop `role="img"` and keep the visible sentence plus a real link, because `role="img"` would hide the link. In `panel`, the visual histogram numbers are hidden and each row exposes one hidden sentence. Input stars carry individual `aria-label`s and work with arrow keys and Space.
+Never make color the only signal: stars always sit beside the numeric score and count. The `role="img"` label supplies the full sentence; inner star glyphs stay `aria-hidden="true"`. Histogram links keep visible focus and an underline/hover affordance. The review input keeps 1.75rem hit areas and a visible focus ring on the label.
 
 ## Responsive and content rules
 
-Stars, score and count wrap as a row; the histogram grid keeps a fixed star column and a flexible track, so it survives 320px without horizontal scroll. Localize plural forms and date/count formats in the adapter. Never fabricate a count, a score or review text; prefix demo values with “sample”.
+At 320px the summary wraps as one unit; do not let stars and score separate across lines (use `flex-wrap` with the count as a whole token). Card stars stay 12–16px; product detail uses 20px and up. Localize the score decimal separator and the review-count wording; keep "out of 5" meaning in the accessible label even when the visible style changes.
 
 ## Customize
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `--ss-rating-size` | `--ss-type-body` | Type scale of the whole summary; `data-size="sm"` sets `--ss-type-small`. |
-| `--ss-rating-star-color` | `--ss-color-action` | Filled stars and histogram bars. |
-| `--ss-rating-empty-color` | `--ss-color-text-muted` | Unfilled star layer, kept at AA text contrast. |
-| `--ss-rating-chip-background` | `--ss-color-success` | Solid chip fill. |
-| `--ss-rating-chip-color` | `--ss-color-surface` | Solid chip text and star. |
-| `--ss-rating-value` | `100%` | Filled percentage of the star string or bar; set inline per real score. |
+| `--ss-rating-size` | `--ss-type-body` | Text scale. |
+| `--ss-rating-star-size` | `1rem` | Star glyph scale. |
+| `--ss-rating-star-color` | `--ss-color-rating` | Filled stars, bar fills, input selection. |
+| `--ss-rating-empty-color` | `--ss-color-text-muted` | Empty star track. |
+| `--ss-rating-value` | `100%` | Fill percentage (stars and bars). |
+| `--ss-rating-chip-background` / `-color` | success / surface | Chip paint; `data-tone="rating"` switches to the gold token. |
 
 ## Dependencies and adoption
 
-Shared tokens and base styles only; no JavaScript. The platform adapter owns the aggregate score, the review count, the histogram totals and the write-a-review submission.
+Shared tokens and base styles only; no JavaScript. The adapter owns review data, aggregate math, histogram filtering and submission. Pair with `badge` (rating tone) for compact flags and keep review text in the product-reviews composition.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1948)

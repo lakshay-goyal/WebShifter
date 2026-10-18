@@ -1,11 +1,21 @@
-/* Component: Link. Real navigational destinations only. */
-.ss-link { @apply [color:var(--ss-link-color,var(--ss-color-action))]; @apply [overflow-wrap:anywhere]; @apply [text-underline-offset:var(--ss-link-underline-offset,.2em)]; }
+/* Component: Link. Variant rules set ink, weight and decoration hooks; base, size and state rules read them. */
+.ss-link { @apply [color:var(--ss-link-color,var(--ss-color-action))]; @apply [font-size:var(--ss-link-font-size,inherit)]; @apply [font-weight:var(--ss-link-font-weight,inherit)]; @apply [text-decoration-color:var(--ss-link-decoration-color,currentColor)]; @apply [overflow-wrap:anywhere]; @apply [text-underline-offset:var(--ss-link-underline-offset,.2em)]; }
+.ss-link:visited { color:var(--ss-link-visited-color,color-mix(in srgb, var(--ss-link-color,var(--ss-color-action)) 72%, var(--ss-color-text))); }
 .ss-link:hover { @apply [color:var(--ss-link-color-hover,var(--ss-color-action-hover))]; }
-.ss-link[aria-current="page"] { @apply [color:var(--ss-color-text)]; @apply [font-weight:var(--ss-weight-bold)]; @apply no-underline; }
 .ss-link--inline, .ss-link[data-variant="inline"] { @apply [text-decoration-line:underline]; }
-.ss-link--navigation, .ss-link[data-variant="navigation"] { --ss-link-color:var(--ss-color-text); --ss-link-color-hover:var(--ss-color-action); @apply no-underline; @apply [font-weight:var(--ss-weight-medium)]; }
+.ss-link--navigation, .ss-link[data-variant="navigation"] { --ss-link-color:var(--ss-color-text); --ss-link-color-hover:var(--ss-color-action); --ss-link-font-weight:var(--ss-weight-medium); @apply no-underline; }
 .ss-link--navigation:hover, .ss-link[data-variant="navigation"]:hover { @apply underline; }
-.ss-link--subtle, .ss-link[data-variant="subtle"] { --ss-link-color:var(--ss-color-text-muted); --ss-link-color-hover:var(--ss-color-text); @apply [font-size:var(--ss-type-small)]; }
-.ss-link--cta, .ss-link[data-variant="cta"] { @apply no-underline; @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-link--subtle, .ss-link[data-variant="subtle"] { --ss-link-color:var(--ss-color-text-muted); --ss-link-color-hover:var(--ss-color-text); --ss-link-font-size:var(--ss-type-small); }
+.ss-link--cta, .ss-link[data-variant="cta"] { --ss-link-font-weight:var(--ss-weight-bold); @apply no-underline; }
 .ss-link--cta:hover, .ss-link[data-variant="cta"]:hover { @apply underline; }
-.ss-link-list { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-4)]; @apply [list-style:none]; @apply [padding:0]; @apply [margin:0]; }
+.ss-link--muted, .ss-link[data-variant="muted"] { --ss-link-color:var(--ss-color-text-muted); --ss-link-color-hover:var(--ss-color-text); --ss-link-decoration-color:color-mix(in srgb, var(--ss-color-text-muted) 55%, transparent); --ss-link-font-weight:var(--ss-weight-normal); @apply underline; }
+.ss-link--sm, .ss-link[data-size="sm"], .ss-link[data-size="small"] { --ss-link-font-size:var(--ss-link-sm-font-size,var(--ss-type-small)); }
+.ss-link--md, .ss-link[data-size="md"], .ss-link[data-size="medium"] { --ss-link-font-size:var(--ss-link-md-font-size,inherit); }
+.ss-link--sale, .ss-link[data-tone="sale"] { --ss-link-color:var(--ss-color-sale); --ss-link-color-hover:color-mix(in srgb, var(--ss-color-sale) 82%, var(--ss-color-text)); --ss-link-decoration-color:color-mix(in srgb, var(--ss-color-sale) 55%, transparent); }
+.ss-link[aria-current="page"] { @apply [color:var(--ss-color-text)]; --ss-link-font-weight:var(--ss-weight-bold); @apply no-underline; }
+.ss-link--navigation[aria-current="page"], .ss-link[data-variant="navigation"][aria-current="page"] { @apply underline; @apply [text-decoration-thickness:.125em]; }
+.ss-link[aria-disabled="true"] { @apply [opacity:.55]; @apply cursor-not-allowed; @apply no-underline; }
+.ss-link > svg { @apply [inline-size:var(--ss-link-icon-size,1em)]; @apply [block-size:var(--ss-link-icon-size,1em)]; @apply [flex:none]; @apply [vertical-align:-.125em]; }
+.ss-link > svg:first-child { @apply [margin-inline-end:var(--ss-link-icon-gap,var(--ss-space-1))]; }
+.ss-link > svg:last-child { @apply [margin-inline-start:var(--ss-link-icon-gap,var(--ss-space-1))]; }
+.ss-link-list { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-link-list-gap,var(--ss-space-4))]; @apply [list-style:none]; @apply [padding:0]; @apply [margin:0]; }

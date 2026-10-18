@@ -1,11 +1,17 @@
-/* Component: Price. Variant rules set the scale through hooks; the base and subpart rules read them. */
+/* Component: Price. Variant rules set the scale and paint through hooks; base and subpart rules read them. */
 .ss-price { --ss-price-color:var(--ss-color-text); @apply flex; @apply flex-wrap; @apply [align-items:baseline]; @apply [column-gap:var(--ss-price-gap,var(--ss-space-2))]; @apply [row-gap:var(--ss-space-1)]; @apply [margin:0]; @apply [min-inline-size:0]; @apply [font-size:var(--ss-price-size,var(--ss-type-lead))]; @apply [line-height:var(--ss-leading-control)]; @apply [font-variant-numeric:tabular-nums]; @apply [color:var(--ss-price-color)]; @apply [overflow-wrap:anywhere]; }
-.ss-price-current { @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-price-current { @apply [font-weight:var(--ss-price-current-weight,var(--ss-weight-bold))]; }
 .ss-price-compare, .ss-price s { @apply [font-size:var(--ss-price-compare-size,var(--ss-type-body))]; @apply [color:var(--ss-price-compare-color,var(--ss-color-text-muted))]; @apply [font-weight:var(--ss-weight-normal)]; @apply line-through; }
-.ss-price-off { @apply inline-flex; @apply items-center; @apply [padding:var(--ss-space-0)_var(--ss-space-2)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-price-off-background,var(--ss-color-success-subtle))]; @apply [color:var(--ss-price-off-color,var(--ss-color-success))]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [white-space:nowrap]; }
+.ss-price-off { @apply inline-flex; @apply items-center; @apply [padding:var(--ss-space-0)_var(--ss-space-2)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-price-off-background,var(--ss-color-sale-subtle))]; @apply [color:var(--ss-price-off-color,var(--ss-color-sale))]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [white-space:nowrap]; }
+.ss-price-save { @apply [flex-basis:100%]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-price-save-color,var(--ss-color-sale))]; @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-price-emi { @apply [flex-basis:100%]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-price-emi-color,var(--ss-color-text-muted))]; @apply [line-height:var(--ss-leading-body)]; }
+.ss-price-emi strong { @apply [color:var(--ss-color-text)]; @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-price-free { @apply [font-weight:var(--ss-weight-bold)]; @apply [color:var(--ss-price-free-color,var(--ss-color-success))]; }
 .ss-price-note { @apply block; @apply [flex-basis:100%]; @apply [margin:0]; @apply [font-size:var(--ss-component-price-font-size)]; @apply [color:var(--ss-price-note-color,var(--ss-component-price-color))]; @apply [line-height:var(--ss-leading-body)]; }
 .ss-price--standard, .ss-price[data-variant="standard"] { --ss-price-size:var(--ss-type-lead); --ss-price-compare-size:var(--ss-type-body); }
 .ss-price--hero, .ss-price[data-variant="hero"] { --ss-price-size:var(--ss-type-h2); --ss-price-compare-size:var(--ss-type-lead); }
 .ss-price--compact, .ss-price[data-variant="compact"] { --ss-price-size:var(--ss-type-body); --ss-price-compare-size:var(--ss-type-small); @apply [column-gap:var(--ss-space-1)]; }
-.ss-price--unavailable, .ss-price[data-state="unavailable"] { --ss-price-color:var(--ss-color-text-muted); --ss-price-off-color:var(--ss-color-text-muted); --ss-price-off-background:var(--ss-color-surface-subtle); }
+.ss-price--inline, .ss-price[data-variant="inline"] { --ss-price-size:inherit; --ss-price-compare-size:inherit; @apply [column-gap:var(--ss-space-1)]; }
+.ss-price--deal, .ss-price[data-variant="deal"] { --ss-price-color:var(--ss-color-sale); --ss-price-off-background:var(--ss-color-sale); --ss-price-off-color:var(--ss-color-on-action); }
+.ss-price--unavailable, .ss-price[data-state="unavailable"] { --ss-price-color:var(--ss-color-text-muted); --ss-price-off-color:var(--ss-color-text-muted); --ss-price-off-background:var(--ss-color-surface-subtle); --ss-price-save-color:var(--ss-color-text-muted); }
 .ss-price--unavailable .ss-price-current, .ss-price[data-state="unavailable"] .ss-price-current, .ss-price[data-state="unavailable"] strong { @apply line-through; }

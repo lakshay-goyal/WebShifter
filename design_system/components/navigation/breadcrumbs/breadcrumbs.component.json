@@ -4,38 +4,50 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/navigation/breadcrumbs/Breadcrumbs - Component.md",
   "html": "components/navigation/breadcrumbs/reference/breadcrumbs-reference.html",
   "css": "components/navigation/breadcrumbs/reference/breadcrumbs.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "soft", "bordered"], "attribute": "data-variant", "classPattern": "ss-breadcrumbs--{value}" },
+    { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "soft", "bordered"], "aliases": [], "attribute": "data-variant", "classPattern": "ss-breadcrumbs--{value}" },
+    { "name": "separator", "type": "string", "default": "chevron", "values": ["chevron", "slash", "dot"], "aliases": [], "attribute": "data-separator", "classPattern": "ss-breadcrumbs--{value}", "note": "Drawn by CSS ::before, so it never enters the trail text or a link name." },
+    { "name": "collapse", "type": "string", "default": "none", "values": ["none", "mobile"], "attribute": "data-collapse", "note": "Set on the nav with .ss-breadcrumbs-mobile: below 48rem the trail is hidden and the parent back link is shown." },
+    { "name": "truncate", "type": "boolean", "default": false, "classPattern": "ss-breadcrumbs-truncate", "note": "Caps a long ancestor label on one clamped line with an ellipsis; the full text stays in the accessibility tree and the label still shrinks with the trail." },
     { "name": "current", "type": "boolean", "default": false, "attribute": "aria-current" }
   ],
   "states": [
     "current",
     "hover",
-    "focus-visible"
+    "focus-visible",
+    "collapsed-mobile"
   ],
   "slots": [
     "items",
     "separator",
-    "current"
+    "current",
+    "truncated-label",
+    "mobile-back-link"
   ],
   "customization": [
     { "variable": "--ss-breadcrumbs-gap", "default": "--ss-component-breadcrumbs-gap", "affects": "space between trail items and before each separator" },
     { "variable": "--ss-breadcrumbs-font-size", "default": "--ss-component-breadcrumbs-font-size", "affects": "trail type size" },
-    { "variable": "--ss-breadcrumbs-separator-color", "default": "--ss-color-text-muted", "affects": "separator glyph color" },
+    { "variable": "--ss-breadcrumbs-separator-color", "default": "--ss-color-text-muted", "affects": "separator color for the chevron, slash and dot options" },
     { "variable": "--ss-breadcrumbs-link-color", "default": "--ss-color-text-muted", "affects": "ancestor link color" },
+    { "variable": "--ss-breadcrumbs-link-color-hover", "default": "--ss-color-text", "affects": "ancestor link color on hover and focus-visible" },
     { "variable": "--ss-breadcrumbs-current-color", "default": "--ss-color-text", "affects": "current page text color" },
-    { "variable": "--ss-breadcrumbs-radius", "default": "--ss-radius-control", "affects": "corner radius of the soft and bordered variants" }
+    { "variable": "--ss-breadcrumbs-current-weight", "default": "--ss-weight-medium", "affects": "current page weight" },
+    { "variable": "--ss-breadcrumbs-radius", "default": "--ss-radius-control", "affects": "corner radius of the soft and bordered variants and the mobile back link" },
+    { "variable": "--ss-breadcrumbs-border-color", "default": "--ss-color-border", "affects": "edge of the bordered variant and the mobile back link" },
+    { "variable": "--ss-breadcrumbs-label-max-inline-size", "default": "12rem", "affects": "visible width ceiling for a truncated label; the label also shrinks with the trail and clamps to one line" },
+    { "variable": "--ss-breadcrumbs-underline-offset", "default": ".2em", "affects": "hover underline offset" }
   ],
   "commerceUse": [
     "product detail page hierarchy above the product title",
     "collection landing above filters and sorting",
     "search and content pages with deep trails",
-    "account and order detail context"
+    "account and order detail context",
+    "mobile back link to the parent category inside the trail"
   ],
   "interactionSource": null,
   "metadata": "components/navigation/breadcrumbs/breadcrumbs.component.json",

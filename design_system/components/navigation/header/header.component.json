@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/navigation/header/Site Header - Component.md",
   "html": "components/navigation/header/reference/header-reference.html",
   "css": "components/navigation/header/reference/header.css",
@@ -12,13 +12,21 @@
     "cluster"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "marketplace", "values": ["marketplace", "boutique", "minimal"], "attribute": "data-variant", "classPattern": "ss-header--{value}" }
+    { "name": "variant", "type": "string", "default": "marketplace", "values": ["marketplace", "boutique", "minimal", "promo"], "aliases": [], "attribute": "data-variant", "classPattern": "ss-header--{value}", "note": "promo adds the dismissible announcement strip above the bar." },
+    { "name": "sticky", "type": "boolean", "default": false, "attribute": "data-sticky", "note": "Ships position:sticky, inset-block-start:0 and z-index:var(--ss-layer-sticky); the adapter owns the scroll offset it introduces." },
+    { "name": "dismissible", "type": "boolean", "default": false, "attribute": "data-dismissible", "note": "Marks a promotion strip the adapter may remove and remember; the reference never removes it." },
+    { "name": "navColumns", "type": "boolean", "default": false, "attribute": "data-columns", "note": "On ss-header-nav-list: mega-row of department columns, five columns and ten links each as the ceiling." }
   ],
   "states": [
     "hover",
     "focus-visible",
     "empty-cart",
-    "count"
+    "count",
+    "cart-count-cap",
+    "sticky",
+    "signed-in",
+    "signed-out",
+    "promo-dismissible"
   ],
   "slots": [
     "brand",
@@ -26,7 +34,13 @@
     "search",
     "actions",
     "cart",
-    "cart-count"
+    "cart-count",
+    "cart-live",
+    "announcement",
+    "announcement-message",
+    "announcement-dismiss",
+    "nav-group",
+    "account"
   ],
   "customization": [
     { "variable": "--ss-header-padding", "default": "--ss-space-4", "affects": "bar padding; each variant sets its own" },
@@ -35,13 +49,20 @@
     { "variable": "--ss-header-gap", "default": "--ss-component-header-gap", "affects": "space between bar groups" },
     { "variable": "--ss-header-link-radius", "default": "--ss-radius-small", "affects": "navigation link radius" },
     { "variable": "--ss-header-actions-gap", "default": "--ss-space-2", "affects": "gap between action controls, passed to the cluster layout" },
-    { "variable": "--ss-header-count-background", "default": "--ss-color-action", "affects": "cart count bubble fill" }
+    { "variable": "--ss-header-count-background", "default": "--ss-color-action", "affects": "cart count bubble fill" },
+    { "variable": "--ss-header-announcement-background", "default": "--ss-color-text", "affects": "promotion strip fill; the promo variant sets --ss-color-sale" },
+    { "variable": "--ss-header-announcement-color", "default": "--ss-color-surface", "affects": "promotion strip text and dismiss ink; the promo variant sets --ss-color-on-action" },
+    { "variable": "--ss-header-announcement-min-block-size", "default": "3rem", "affects": "promotion strip height floor; 2.5rem below 48rem" },
+    { "variable": "--ss-header-announcement-padding-block", "default": "--ss-space-2", "affects": "promotion strip block padding; the top safe-area inset is added on top and the value is --ss-space-1 below 48rem" },
+    { "variable": "--ss-header-z-index", "default": "--ss-layer-sticky", "affects": "stacking level of a data-sticky header" }
   ],
   "commerceUse": [
     "storefront identity, search and cart entry point",
     "collection and product page navigation",
     "checkout and campaign surfaces with identity plus cart only",
-    "mobile menu host for disclosure navigation"
+    "dismissible promotion strip above the bar while a real offer runs",
+    "mobile menu host for disclosure navigation",
+    "quiet icon cluster with cart, wishlist and account counts"
   ],
   "interactionSource": null,
   "metadata": "components/navigation/header/header.component.json",

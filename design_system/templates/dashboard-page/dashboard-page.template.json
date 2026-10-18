@@ -4,7 +4,7 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "templates/dashboard-page/Dashboard Page - Page Recipe.md",
   "html": "templates/dashboard-page/reference/dashboard-page-reference.html",
   "dependencies": [

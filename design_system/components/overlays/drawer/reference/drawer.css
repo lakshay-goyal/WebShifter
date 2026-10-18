@@ -1,12 +1,44 @@
-/* Component: Drawer. Native <dialog> aligned to a viewport edge; .ss-drawer-preview styles static examples. */
-.ss-drawer { @apply [inline-size:min(var(--ss-drawer-width,26rem),100%)]; @apply [block-size:100dvh]; @apply [max-block-size:100dvh]; @apply [margin:0]; @apply [margin-inline-start:auto]; @apply [border-radius:0]; @apply [border-block:0]; @apply [border-inline-end:0]; @apply [padding:var(--ss-dialog-padding,var(--ss-component-dialog-padding))]; @apply [background:var(--ss-component-dialog-background)]; @apply [color:var(--ss-component-dialog-color)]; @apply [box-shadow:var(--ss-component-dialog-box-shadow)]; @apply [border-inline-start:var(--ss-border-thin)_solid_var(--ss-color-border)]; }
-.ss-drawer::backdrop { background: var(--ss-drawer-backdrop, rgb(0 0 0 / .55)); }
+/* Component: Drawer. Native <dialog> aligned to a viewport edge; .ss-drawer-preview styles static examples. Variant and size rules set --ss-drawer-* hooks; the base rule reads them. */
+.ss-drawer, .ss-drawer--end, .ss-drawer[data-variant="end"] { @apply [inline-size:min(var(--ss-drawer-width,26rem),100%)]; @apply [max-inline-size:100%]; @apply [block-size:100dvh]; @apply [max-block-size:100dvh]; @apply [margin:0]; @apply [margin-inline-start:auto]; @apply [border-radius:var(--ss-drawer-radius,0)]; @apply [border-block:0]; @apply [border-inline-end:0]; @apply [padding:var(--ss-dialog-padding,var(--ss-component-dialog-padding))]; @apply [background:var(--ss-component-dialog-background)]; @apply [color:var(--ss-component-dialog-color)]; @apply [box-shadow:var(--ss-component-dialog-box-shadow)]; @apply [border-inline-start:var(--ss-border-thin)_solid_var(--ss-color-border)]; }
+/* Flex column while open (and in static previews) so header and footer stay visible while the body scrolls. Never set display on the closed <dialog>: the UA display:none must win. */
+.ss-drawer[open], .ss-drawer-preview { @apply flex; @apply [flex-direction:column]; }
+.ss-drawer::backdrop { background: var(--ss-drawer-backdrop, color-mix(in srgb, var(--ss-color-text) 55%, transparent)); }
+/* Appearances. End uses the base rule; each variant sets the edge, width preset and chrome. */
 .ss-drawer--start, .ss-drawer[data-variant="start"] { @apply [margin-inline-start:0]; @apply [margin-inline-end:auto]; @apply [border-inline-start:0]; @apply [border-inline-end:var(--ss-border-thin)_solid_var(--ss-color-border)]; }
-.ss-drawer--bottom, .ss-drawer[data-variant="bottom"] { @apply [inline-size:100%]; @apply [block-size:auto]; @apply [max-block-size:80dvh]; @apply [margin:0]; @apply [margin-block-start:auto]; @apply [border-inline:0]; @apply [border-block-start:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-radius-card)_var(--ss-radius-card)_0_0]; }
+.ss-drawer--bottom, .ss-drawer[data-variant="bottom"] { @apply [inline-size:100%]; @apply [block-size:auto]; @apply [max-block-size:var(--ss-drawer-max-block-size,80dvh)]; @apply [margin:0]; @apply [margin-block-start:auto]; @apply [border-inline:0]; @apply [border-block-start:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-drawer-radius,var(--ss-radius-card))_var(--ss-drawer-radius,var(--ss-radius-card))_0_0]; }
+.ss-drawer--filter, .ss-drawer[data-variant="filter"] { --ss-drawer-width:80%; }
+.ss-drawer--cart, .ss-drawer[data-variant="cart"] { --ss-drawer-width:min(25rem,95%); }
+/* Sizes. Width presets for edge drawers and height caps for the bottom sheet. */
+.ss-drawer--sm, .ss-drawer[data-size="sm"], .ss-drawer[data-size="small"] { --ss-drawer-width:20rem; --ss-drawer-max-block-size:60dvh; }
+.ss-drawer--md, .ss-drawer[data-size="md"], .ss-drawer[data-size="medium"] { --ss-drawer-width:26rem; --ss-drawer-max-block-size:80dvh; }
+.ss-drawer--lg, .ss-drawer[data-size="lg"], .ss-drawer[data-size="large"] { --ss-drawer-width:32rem; --ss-drawer-max-block-size:92dvh; }
+/* Full-screen mobile navigation wins over data-size; one full surface at a time. */
+.ss-drawer--full, .ss-drawer[data-variant="full"] { @apply [inline-size:100%]; @apply [border-inline:0]; }
+/* Bottom sheets and any pinned summary footer clear the mobile home indicator. */
+.ss-drawer--bottom, .ss-drawer[data-variant="bottom"], .ss-drawer--cart, .ss-drawer[data-variant="cart"], .ss-drawer--filter, .ss-drawer[data-variant="filter"] { @apply [padding-block-end:max(var(--ss-dialog-padding,var(--ss-component-dialog-padding)),var(--ss-drawer-safe-area,env(safe-area-inset-bottom,0px)))]; }
 .ss-drawer-preview { @apply [position:static]; @apply [block-size:auto]; @apply [max-block-size:none]; @apply [margin:0]; @apply [inline-size:100%]; @apply [border-radius:var(--ss-radius-control)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; }
+.ss-drawer-preview--sized { @apply [inline-size:min(var(--ss-drawer-width,26rem),100%)]; @apply [align-self:flex-start]; }
 .ss-drawer-handle { @apply block; @apply [inline-size:2.5rem]; @apply [block-size:.25rem]; @apply [margin:0_auto_var(--ss-space-3)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-color-border)]; }
-.ss-drawer-header { @apply flex; @apply [align-items:flex-start]; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-4)]; }
+.ss-drawer-header { @apply flex; @apply [align-items:flex-start]; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-4)]; @apply [flex:none]; }
 .ss-drawer-title { @apply [font-size:var(--ss-type-lead)]; @apply [margin:0]; }
 .ss-drawer-description { @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; @apply [margin:var(--ss-space-2)_0_0]; }
-.ss-drawer-body { @apply [margin-block-start:var(--ss-space-5)]; }
-.ss-drawer-footer { @apply [margin-block-start:var(--ss-space-6)]; @apply [display:grid]; @apply [gap:var(--ss-space-3)]; }
+.ss-drawer-body { @apply [margin-block-start:var(--ss-space-5)]; @apply [overflow-y:auto]; @apply [flex:1_1_auto]; @apply [min-block-size:0]; }
+.ss-drawer-footer { @apply [margin-block-start:var(--ss-space-6)]; @apply [display:grid]; @apply [gap:var(--ss-space-3)]; @apply [flex:none]; }
+/* Pinned summaries: cart and filter footers stay visible while the body scrolls. */
+.ss-drawer--cart .ss-drawer-footer, .ss-drawer[data-variant="cart"] .ss-drawer-footer, .ss-drawer--filter .ss-drawer-footer, .ss-drawer[data-variant="filter"] .ss-drawer-footer { @apply [margin-block-start:var(--ss-space-4)]; @apply [padding-block-start:var(--ss-space-4)]; @apply [border-block-start:var(--ss-border-thin)_solid_var(--ss-color-border)]; }
+/* Mini-cart composition: line items, summary rows and a full-screen navigation list. The item list is the container so a narrow drawer reflows its lines. */
+.ss-drawer-items { @apply grid; @apply [gap:var(--ss-space-4)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; @apply [container-type:inline-size]; }
+.ss-drawer-item { @apply grid; @apply [grid-template-columns:auto_minmax(0,1fr)_auto]; @apply [align-items:start]; @apply [gap:var(--ss-space-3)]; }
+.ss-drawer-item-media { @apply [grid-row:span_2]; @apply [inline-size:4rem]; @apply [block-size:4rem]; @apply [flex:none]; @apply [overflow:hidden]; @apply [border-radius:var(--ss-radius-small)]; @apply [background:var(--ss-color-surface-subtle)]; }
+.ss-drawer-item-media img { @apply w-full; @apply [block-size:100%]; @apply [object-fit:cover]; }
+.ss-drawer-item-title { @apply [margin:0]; @apply [font-weight:var(--ss-weight-strong)]; @apply [overflow-wrap:anywhere]; }
+.ss-drawer-item-meta { @apply [margin:var(--ss-space-1)_0_0]; @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; }
+.ss-drawer-item-price { @apply [margin:0]; @apply [white-space:nowrap]; @apply [font-weight:var(--ss-weight-strong)]; @apply [font-variant-numeric:tabular-nums]; }
+@container (max-width:20rem) { .ss-drawer-item { @apply [grid-template-columns:auto_minmax(0,1fr)]; } .ss-drawer-item-price { @apply [grid-column:2]; @apply [grid-row:2]; @apply [margin-block-start:var(--ss-space-1)]; } }
+.ss-drawer-summary { @apply grid; @apply [gap:var(--ss-space-2)]; @apply [margin-block-end:var(--ss-space-2)]; @apply [font-size:var(--ss-type-small)]; }
+.ss-drawer-summary-row { @apply flex; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-4)]; }
+.ss-drawer-summary-row--total { @apply [font-size:var(--ss-type-body)]; @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-drawer-note { @apply [margin:var(--ss-space-4)_0_0]; @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; }
+.ss-drawer-nav { @apply grid; @apply [gap:var(--ss-space-1)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-drawer-nav a { @apply flex; @apply [align-items:center]; @apply [min-block-size:2.75rem]; @apply [padding-inline:var(--ss-space-3)]; @apply [border-radius:var(--ss-radius-control)]; @apply [color:var(--ss-color-text)]; @apply no-underline; @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-drawer-nav a:hover { @apply [background:var(--ss-color-surface-subtle)]; }

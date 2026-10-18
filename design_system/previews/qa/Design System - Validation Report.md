@@ -6,25 +6,25 @@ This report summarizes saved automated results for the canonical reference libra
 
 ## Static checks
 
-Run: 2026-10-18T20:36:34.933024+00:00 · Result: **PASS**
+Run: 2026-10-18T21:25:27.877510+00:00 · Result: **PASS**
 
 | Check | Count |
 | --- | ---: |
 | generated_navigation_artifacts | 18 |
-| Unique Obsidian graph note labels | 166 |
-| Existing local Markdown/HTML/CSS-import targets | 1310 |
-| Markdown notes | 172 |
+| Unique Obsidian graph note labels | 199 |
+| Existing local Markdown/HTML/CSS-import targets | 1409 |
+| Markdown notes | 206 |
 | Standalone HTML pages including catalog | 74 |
 | figma_reference_mappings | 73 |
-| Base tokens resolved | 197 |
-| Selected contrast pairs across four brand/mode combinations | 64 |
+| Base tokens resolved | 209 |
+| Selected contrast pairs across four brand/mode combinations | 100 |
 | Unique catalog entries with metadata/dependency checks | 73 |
 
 Metadata/catalog agreement, acyclic dependency IDs, unique HTML IDs, ARIA/label targets, required CSS variables and selected text/UI color pairings were checked. [Raw static results](design-system-static-results.json).
 
 ## Browser reference checks
 
-Run: 2026-10-18T20:36:35.250Z · Result: **PASS** · Chromium engine: 155.0.8059.40
+Run: 2026-10-18T21:25:39.333Z · Result: **PASS** · Chromium engine: 155.0.8059.40
 
 - 584 reference cases: 73 references × 2 brands × 2 modes × 2 widths (1280px and 320px).
 - 292 axe scans at desktop width with WCAG A/AA rule tags; mobile cases check page overflow.
@@ -57,7 +57,7 @@ Result: **PASS**; 16 purchase-form cases, 2 tenant scope checks and 2 compiled/s
 
 ## Figma handoff
 
-73 catalog IDs mapped to native editable references, plus a multi-variant Button family (seven appearances in 0.3.0; the native file requires a manual re-import). No complete-UI raster fills appear in the audited pages. Shared variable bindings and text styles are recorded in [Figma results](figma-results.json). Visual review sampled the cover, action/form/commerce specimens and product composition; this is not a claim that every client content/theme combination was reviewed. Inter substitutes for the web system-ui stack.
+73 catalog IDs mapped to native editable references, plus a multi-variant Button family (nine appearances from 0.4.0; the native file requires a manual re-import). No complete-UI raster fills appear in the audited pages. Shared variable bindings and text styles are recorded in [Figma results](figma-results.json). Visual review sampled the cover, action/form/commerce specimens and product composition; this is not a claim that every client content/theme combination was reviewed. Inter substitutes for the web system-ui stack.
 
 ## Agent navigation
 

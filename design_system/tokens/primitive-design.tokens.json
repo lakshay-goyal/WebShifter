@@ -1,5 +1,101 @@
 {
   "palette": {
+    "flare": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.76078431,
+          0.25490196,
+          0.04705882
+        ],
+        "alpha": 1
+      }
+    },
+    "flare-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.92941176,
+          0.83529412
+        ],
+        "alpha": 1
+      }
+    },
+    "flare-bright": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.99215686,
+          0.72941176,
+          0.45490196
+        ],
+        "alpha": 1
+      }
+    },
+    "flare-night-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.263,
+          0.084,
+          0.031
+        ],
+        "alpha": 1
+      }
+    },
+    "gold": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.70588235,
+          0.3254902,
+          0.03529412
+        ],
+        "alpha": 1
+      }
+    },
+    "gold-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.99607843,
+          0.95294118,
+          0.78039216
+        ],
+        "alpha": 1
+      }
+    },
+    "gold-bright": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.98431373,
+          0.74901961,
+          0.14117647
+        ],
+        "alpha": 1
+      }
+    },
+    "gold-night-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.28,
+          0.129,
+          0.028
+        ],
+        "alpha": 1
+      }
+    },
     "white": {
       "$type": "color",
       "$value": {

@@ -3,7 +3,7 @@ id: product-card
 title: Product card
 type: component
 status: reference
-version: 0.3.0
+version: 0.4.0
 tags: [design-system, commerce]
 ---
 # Product card
@@ -16,65 +16,65 @@ Combine a product image, title, price and honest metadata into a browseable item
 
 ## Choose this component
 
-**Use:** collection grids, search results, related products, editorial rails and cross-sell strips.
+**Use:** every place a product is summarised — collection grids, search results, cross-sell rails, lookbooks.
 
-**Avoid:** embedding the full purchase form, nesting actions inside one link, or presenting invented discounts, scores and delivery dates.
+**Avoid:** cluttering a tile: one flag stack, one price line, one primary action. Everything else belongs on the product page.
 
-| Need | Variant |
-| --- | --- |
-| Dense collection or search grid | `marketplace` (default) |
-| Lookbook or brand story with a 4:5 image | `editorial` |
-| Recently viewed, cross-sell or cart rail | `compact` |
-| Related-product list with a side image | `horizontal` |
-| Product cannot be bought | `data-state="out-of-stock"` |
+| Need | Variant | Media ratio | Typical surface |
+| --- | --- | --- | --- |
+| Default collection grid | `marketplace` | 1:1 | Category and search grids |
+| Discount-first tile | `deal` | 1:1 | Sale and campaign pages |
+| Dense rails | `compact` | 4:3 | Recently viewed, cross-sell |
+| Brand and lookbook tile | `editorial` | 4:5 | Homepage curation |
+| Imagery-first tile | `overlay` | 4:5 | POD galleries, fashion |
+| Search result row | `horizontal` | 4:3 | Search, related products |
+| Cross-sell line | `mini` | 1:1 | Cart drawer, bundles |
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| `.ss-product-card` | Root class on a `card` dependency; the default is the marketplace frame. |
-| `.ss-product-card-media` | Relative media box; carries `--ss-product-image-ratio` (default 4 / 3). |
-| `.ss-product-card-link` | Image link, removed from the tab order (`tabindex="-1" aria-hidden="true"`) so the title link is the single keyboard destination. |
-| `.ss-product-card-badges` | Overlay at the top-start; use the `badge` dependency, for example a solid success “20% off”. |
-| `.ss-product-card-wishlist` | Local circular icon button (deliberately **not** the icon-button partition); `aria-pressed` and a save/remove label. |
-| `.ss-product-card-title` | Heading with the product link; `h2` in an export, `h3` inside a section. |
-| `.ss-product-card-rating` | `role="img"` plus “Rated 4.6 out of 5 from 28 sample reviews”; the local star fill is clipped to a percentage. |
-| `.ss-price.ss-product-card-price` | Price dependency with optional compare-at. |
-| `.ss-product-card-meta` | Delivery or stock line; keep it honest and non-numeric without a real source. |
-| `.ss-product-card-actions` | Quick-add slot using the shared outline button. |
-| `data-variant` / `ss-product-card--*` | `marketplace`, `editorial`, `compact`, `horizontal`. |
-| `data-state` / `ss-product-card--*` | `default`, `out-of-stock`. |
+| `data-variant` / `ss-product-card--*` | One of the seven frames above; default `marketplace`. |
+| `.ss-product-card-media` | Media box; `--ss-product-image-ratio` (default 4:3, overridden per variant) keeps tiles aligned. |
+| `.ss-product-card-badges` | Flag stack (top-start). Priority: out-of-stock → sale → new → low stock; two visible maximum. |
+| `.ss-product-card-wishlist` | Toggle with `aria-pressed`; the adapter persists the save. Keep `aria-label` action wording. |
+| `.ss-product-card-quick` | Hover/focus quick action row (pointer devices) that is always reachable by keyboard. |
+| `.ss-product-card-title` | Clamped to `--ss-product-card-title-lines` (default 2) with reserved height so rows do not jump. |
+| `.ss-product-card-rating` | Stars plus numeric score (`role="img"` label carries the sentence). |
+| `.ss-product-card-price` | A `price` composition; `ss-price--compact` on cards, `ss-price--deal` for the deal frame. |
+| `.ss-product-card-delivery` / `.ss-product-card-stock` | Honest delivery estimate and stock lines. |
+| `.ss-product-card-actions` | One primary CTA; out-of-stock swaps Add-to-cart for Notify-me. |
+| `data-state="out-of-stock"` | Muted media, unavailable price, disabled add — the title link still works. |
 
 ## Variants, states and behavior
 
-`marketplace` is a bordered card with a 4:3 image, overlay badge, wishlist, title, score, price, delivery meta and full-width quick add. `editorial` drops the border and padding, switches to 4:5 media and a heading-family title. `compact` tightens padding and gap for rails. `horizontal` becomes a two-column grid (6rem media plus body) and stacks to one column below 30rem.
+Hover and focus-within change paint only (border, underline, media zoom via transform) and never the layout; the grid stays stable because the title reserves two lines. Hover-only affordances (quick view) are disabled entirely on non-hover pointers and stay reachable via keyboard focus on all devices.
 
-Hover and `focus-within` underline the title and darken the border; nothing is hover-only. The wishlist uses `aria-pressed` with a filled heart for saved and a save/remove label. Out of stock mutes the media, shows a danger badge, renders the price component in its unavailable state and disables quick add while the title link stays usable. Loading is documented but not shipped: the adapter swaps in the `skeleton` component so the card box stays stable (no new dependency is added here).
-
-Quick add reuses the shared outline button (`.ss-button--outline`, `data-size="sm"`); `.ss-product-card-action` only sets the full width. Keep one quick add per card.
+The add-to-cart CTA reuses the `button` component and may show busy and transient success states; the wishlist toggle follows `icon-button` conventions. Low-stock and countdown wording is data-driven — only show "Only 3 left" when inventory says so.
 
 ## Accessibility
 
-The title is the only keyboard link; the image link is removed from the tab order and hidden from assistive technology so the same destination is not announced twice. The wishlist button has an `aria-label` naming the product and the action, and follows the link in DOM order so keyboard users reach the product first. The rating is a single `role="img"` with a full sentence; the visible stars are `aria-hidden` and the badges are text, not colour. No full-card click listener.
+The media link is decorative (`tabindex="-1"` + `aria-hidden="true"`) so the title link is the single, meaningful destination. Wishlist and quick view are real buttons with names that include the product ("Save Everyday canvas tote"). Rating exposes one sentence through `role="img"`; inner stars are decorative. Keep the whole tile operable by keyboard: title, wishlist, quick view and CTA all reachable in a logical order.
 
 ## Responsive and content rules
 
-The card is a grid with `min-inline-size:0` and wrapping text; the horizontal variant collapses below 30rem. Titles stay visible and may wrap without truncation, and badges never cover the product's face — keep one primary chip. Sample prices, scores and delivery estimates are illustrative only and must be replaced with platform data.
+Tiles must survive 320px: clamp titles, wrap price parts, hide the delivery line first when space runs out in dense rails. Grids use `minmax(min(14rem,100%),1fr)`-style columns so cards never overflow. Locale-length titles and prices are the acceptance case; keep "sample" wording in demos and never fake scarcity.
 
 ## Customize
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `--ss-product-image-ratio` | `4 / 3` | Media aspect ratio; `editorial` sets 4 / 5. |
-| `--ss-product-media-radius` | `--ss-radius-control` | Media corner radius. |
-| `--ss-product-card-padding` | `--ss-component-card-padding` | Inner spacing; `compact` uses `--ss-space-3`, `editorial` uses 0. |
-| `--ss-product-card-border-hover` | `--ss-color-text-muted` | Border on hover and focus-within. |
-| `--ss-product-card-wishlist-color` | `--ss-color-text-muted` | Wishlist glyph; saved uses the danger tone. |
-| `--ss-product-card-star-color` | `--ss-color-action` | Filled rating stars. |
-| `--ss-product-card-rating` | `100%` | Filled percentage of the star string. |
+| `--ss-product-image-ratio` | `4 / 3` | Media aspect ratio (variant-specific defaults). |
+| `--ss-product-card-padding` / `-gap` | card token / `--ss-space-3` | Frame density. |
+| `--ss-product-card-title-size` / `-weight` / `-lines` | body / strong / 2 | Title typography and clamp. |
+| `--ss-product-card-zoom` | `1.03` | Hover media zoom factor. |
+| `--ss-product-card-wishlist-size` | `--ss-control-height` | Wishlist hit area. |
+| `--ss-product-card-star-color` / `-delivery-color` / `-stock-color` | rating / success / warning | Meta line inks. |
+| `--ss-product-card-border-hover` | `--ss-color-text-muted` | Hover and focus-within border. |
+| `--ss-product-media-radius` | `--ss-card-radius` | Media corner radius. |
 
 ## Dependencies and adoption
 
-`card`, `price`, `badge`, `button` (quick add uses `.ss-button--outline`, full width through `.ss-product-card-action`). The wishlist is styled locally to keep the dependency partition intact. The platform adapter owns product data, availability, media, wishlist persistence, quick-add mutation and the authoritative cart state; the reference card is not a purchase form.
+Depends on `card` (frame), `price`, `badge` and `button`. The adapter owns product data, inventory, reviews, wishlist persistence, quick-view dialog wiring and the add-to-cart form. Wrap add-to-cart in a real `form method="post"` for agent-operable stores.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-2062)

@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "patterns/commerce/order-status/Order Status - Pattern.md",
   "html": "patterns/commerce/order-status/reference/order-status-reference.html",
   "css": "patterns/commerce/order-status/reference/order-status.css",

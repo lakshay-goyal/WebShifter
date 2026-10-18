@@ -1,7 +1,7 @@
 /* Component: Radio. Round control paint and option-card extras on the shared .ss-choice wrapper. */
 .ss-choice input[type="radio"] { @apply [appearance:none]; @apply [display:grid]; @apply [place-content:center]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-choice-background,var(--ss-color-surface))]; @apply [color:var(--ss-color-on-action)]; @apply cursor-pointer; @apply [transition:background_var(--ss-duration-fast)_var(--ss-ease-standard),border-color_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
 .ss-choice input[type="radio"]::before { content:""; @apply [inline-size:.5em]; @apply [block-size:.5em]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:currentColor]; @apply [transform:scale(0)]; }
-.ss-choice input[type="radio"]:checked { @apply [background:var(--ss-color-action)]; @apply [border-color:var(--ss-color-action)]; }
+.ss-choice input[type="radio"]:checked { @apply [background:var(--ss-choice-accent,var(--ss-color-action))]; @apply [border-color:var(--ss-choice-accent,var(--ss-color-action))]; }
 .ss-choice input[type="radio"]:checked::before { @apply [transform:scale(1)]; }
 .ss-choice:hover input[type="radio"]:not(:disabled):not(:checked) { @apply [border-color:var(--ss-color-text-muted)]; }
 .ss-choice input[type="radio"]:disabled { @apply [background:var(--ss-color-surface-subtle)]; @apply [border-color:var(--ss-color-border)]; @apply [color:var(--ss-color-text-muted)]; @apply cursor-not-allowed; }
@@ -9,3 +9,7 @@
 .ss-choice-price { @apply [margin-inline-start:auto]; @apply [padding-inline-start:var(--ss-space-2)]; @apply [flex:none]; @apply [font-weight:var(--ss-weight-strong)]; @apply [white-space:nowrap]; }
 .ss-choice[data-state="sold-out"] .ss-choice-label, .ss-choice[data-state="sold-out"] .ss-choice-price { @apply [color:var(--ss-color-text-muted)]; }
 .ss-choice[data-state="sold-out"] .ss-choice-price { @apply [font-weight:var(--ss-weight-normal)]; }
+/* Sold-out option cards stay visible but read as unavailable: muted surface, no hover lift. */
+.ss-choice--tile[data-state="sold-out"], .ss-choice[data-variant="tile"][data-state="sold-out"] { @apply [background:var(--ss-color-surface-subtle)]; }
+.ss-choice--tile[data-state="sold-out"]:hover, .ss-choice[data-variant="tile"][data-state="sold-out"]:hover { @apply [border-color:var(--ss-color-border)]; }
+.ss-choice[data-state="sold-out"] input[type="radio"]:disabled { @apply [background:var(--ss-color-surface)]; }

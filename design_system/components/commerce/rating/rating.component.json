@@ -1,25 +1,26 @@
 {
   "id": "rating",
-  "title": "Rating Summary",
+  "title": "Rating summary",
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/commerce/rating/Rating Summary - Component.md",
   "html": "components/commerce/rating/reference/rating-reference.html",
   "css": "components/commerce/rating/reference/rating.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "stars", "values": ["stars", "chip", "panel", "input"], "attribute": "data-variant", "classPattern": "ss-rating--{value}" },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "attribute": "data-size" },
-    { "name": "state", "type": "string", "default": "default", "values": ["default", "empty"], "attribute": "data-state", "classPattern": "ss-rating--{value}" }
+    { "name": "variant", "type": "string", "default": "stars", "values": ["stars", "compact", "chip", "panel", "input"], "attribute": "data-variant", "classPattern": "ss-rating--{value}" },
+    { "name": "size", "type": "string", "default": "md", "values": ["xs", "sm", "md", "lg"], "attribute": "data-size" },
+    { "name": "state", "type": "string", "default": "default", "values": ["default", "empty"], "attribute": "data-state" },
+    { "name": "tone", "type": "string", "default": "success", "values": ["success", "rating"], "attribute": "data-tone", "note": "Chip variant only: marketplace green or pure rating gold." }
   ],
   "states": [
     "default",
     "partial",
     "empty",
-    "selected (input)",
-    "focus-visible (input)"
+    "selected",
+    "focus-visible"
   ],
   "slots": [
     "stars",
@@ -29,18 +30,20 @@
     "input"
   ],
   "customization": [
-    { "variable": "--ss-rating-size", "default": "--ss-type-body", "affects": "type scale of the whole summary" },
-    { "variable": "--ss-rating-star-color", "default": "--ss-color-action", "affects": "filled stars and histogram bars" },
-    { "variable": "--ss-rating-empty-color", "default": "--ss-color-text-muted", "affects": "unfilled star layer" },
-    { "variable": "--ss-rating-chip-background", "default": "--ss-color-success", "affects": "solid chip fill" },
-    { "variable": "--ss-rating-chip-color", "default": "--ss-color-surface", "affects": "solid chip text and star" },
-    { "variable": "--ss-rating-value", "default": "100%", "affects": "filled percentage of stars and bars; set per sample on the element" }
+    { "variable": "--ss-rating-size", "default": "--ss-type-body", "affects": "text scale; sizes set their own" },
+    { "variable": "--ss-rating-star-size", "default": "1rem", "affects": "star glyph scale" },
+    { "variable": "--ss-rating-star-color", "default": "--ss-color-rating", "affects": "filled stars, bar fills and input selection" },
+    { "variable": "--ss-rating-empty-color", "default": "--ss-color-text-muted", "affects": "empty star track" },
+    { "variable": "--ss-rating-value", "default": "100%", "affects": "fill percentage of stars and histogram bars" },
+    { "variable": "--ss-rating-chip-background", "default": "--ss-color-success", "affects": "chip fill; tone=rating uses the rating token" },
+    { "variable": "--ss-rating-chip-color", "default": "--ss-color-surface", "affects": "chip ink" }
   ],
   "commerceUse": [
-    "product card and product detail score line",
-    "collection grid filter shortcut",
-    "reviews section summary and histogram",
-    "write-a-review rating input"
+    "product card and search result score rows",
+    "product detail review summary with clickable histogram",
+    "marketplace rating chip on dense grids",
+    "review submission input",
+    "trust signal beside add to cart"
   ],
   "interactionSource": null,
   "metadata": "components/commerce/rating/rating.component.json",
@@ -55,5 +58,5 @@
   "schemaVersion": 1,
   "order": 39,
   "aliases": [],
-  "summary": "Summarize genuine review scores and counts."
+  "summary": "Show review scores with the vocabulary shoppers already read."
 }

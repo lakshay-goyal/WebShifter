@@ -24,6 +24,14 @@
   --ss-palette-blue-soft: rgb(234.0 241.0 255.0 / 1);
   --ss-palette-canvas: rgb(246.0 249.0 247.0 / 1);
   --ss-palette-cream: rgb(252.0 247.0 238.0 / 1);
+  --ss-palette-flare: rgb(194.0 65.0 12.0 / 1);
+  --ss-palette-flare-bright: rgb(253.0 186.0 116.0 / 1);
+  --ss-palette-flare-night-soft: rgb(67.065 21.42 7.905 / 1);
+  --ss-palette-flare-soft: rgb(255.0 237.0 213.0 / 1);
+  --ss-palette-gold: rgb(180.0 83.0 9.0 / 1);
+  --ss-palette-gold-bright: rgb(251.0 191.0 36.0 / 1);
+  --ss-palette-gold-night-soft: rgb(71.4 32.895 7.14 / 1);
+  --ss-palette-gold-soft: rgb(254.0 243.0 199.0 / 1);
   --ss-palette-green: rgb(18.0 103.0 71.0 / 1);
   --ss-palette-green-hover: rgb(12.0 80.0 54.0 / 1);
   --ss-palette-ink: rgb(21.0 43.0 37.0 / 1);
@@ -65,6 +73,10 @@
   --ss-color-info: var(--ss-palette-blue);
   --ss-color-info-subtle: var(--ss-palette-blue-soft);
   --ss-color-on-action: var(--ss-palette-white);
+  --ss-color-rating: var(--ss-palette-gold);
+  --ss-color-rating-subtle: var(--ss-palette-gold-soft);
+  --ss-color-sale: var(--ss-palette-flare);
+  --ss-color-sale-subtle: var(--ss-palette-flare-soft);
   --ss-color-success: var(--ss-palette-green);
   --ss-color-success-subtle: var(--ss-palette-mint);
   --ss-color-surface: var(--ss-palette-white);
@@ -216,6 +228,10 @@
   --ss-color-info: rgb(171.0 199.0 255.0 / 1);
   --ss-color-info-subtle: rgb(32.0 47.0 72.0 / 1);
   --ss-color-on-action: var(--ss-palette-night);
+  --ss-color-rating: var(--ss-palette-gold-bright);
+  --ss-color-rating-subtle: var(--ss-palette-gold-night-soft);
+  --ss-color-sale: var(--ss-palette-flare-bright);
+  --ss-color-sale-subtle: var(--ss-palette-flare-night-soft);
   --ss-color-success: rgb(135.0 226.0 177.0 / 1);
   --ss-color-success-subtle: rgb(24.0 61.0 42.0 / 1);
   --ss-color-surface: var(--ss-palette-night-surface);
@@ -251,6 +267,10 @@
   --ss-color-info: rgb(171.0 199.0 255.0 / 1);
   --ss-color-info-subtle: rgb(32.0 47.0 72.0 / 1);
   --ss-color-on-action: var(--ss-palette-rose-night);
+  --ss-color-rating: var(--ss-palette-gold-bright);
+  --ss-color-rating-subtle: var(--ss-palette-gold-night-soft);
+  --ss-color-sale: var(--ss-palette-flare-bright);
+  --ss-color-sale-subtle: var(--ss-palette-flare-night-soft);
   --ss-color-success: rgb(135.0 226.0 177.0 / 1);
   --ss-color-success-subtle: rgb(24.0 61.0 42.0 / 1);
   --ss-color-surface: var(--ss-palette-rose-surface);

@@ -4,7 +4,7 @@
   "kind": "layout",
   "category": "layouts",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "layouts/sidebar/Sidebar Layout - Layout.md",
   "html": "layouts/sidebar/reference/sidebar-reference.html",
   "css": "layouts/sidebar/reference/sidebar.css",

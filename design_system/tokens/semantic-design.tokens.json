@@ -57,6 +57,18 @@
       },
       "success-subtle": {
         "$value": "{palette.mint}"
+      },
+      "sale": {
+        "$value": "{palette.flare}"
+      },
+      "sale-subtle": {
+        "$value": "{palette.flare-soft}"
+      },
+      "rating": {
+        "$value": "{palette.gold}"
+      },
+      "rating-subtle": {
+        "$value": "{palette.gold-soft}"
       }
     },
     "font": {

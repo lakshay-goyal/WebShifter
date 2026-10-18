@@ -1,8 +1,18 @@
-/* Component: Icon. Size is hook-driven, emphasis is a data attribute, and the stroke follows currentColor. */
-.ss-icon { @apply [inline-size:var(--ss-icon-size,1.25rem)]; @apply [block-size:var(--ss-icon-size,1.25rem)]; @apply [fill:none]; @apply [stroke:currentColor]; @apply [stroke-width:var(--ss-icon-stroke,2)]; @apply [stroke-linecap:round]; @apply [stroke-linejoin:round]; @apply [vertical-align:middle]; @apply [flex:none]; }
+/* Component: Icon. Size and color are hook-driven, tone and emphasis set the color hook, and fill/stroke follow currentColor. */
+.ss-icon { @apply [inline-size:var(--ss-icon-size,1.25rem)]; @apply [block-size:var(--ss-icon-size,1.25rem)]; @apply [fill:none]; @apply [stroke:currentColor]; @apply [stroke-width:var(--ss-icon-stroke,2)]; @apply [stroke-linecap:round]; @apply [stroke-linejoin:round]; @apply [vertical-align:middle]; @apply [flex:none]; @apply [color:var(--ss-icon-color,currentColor)]; }
+.ss-icon[data-size="xs"], .ss-icon.ss-icon--xs { --ss-icon-size:.75rem; }
 .ss-icon[data-size="sm"], .ss-icon.ss-icon--sm { --ss-icon-size:1rem; }
+.ss-icon[data-size="md"], .ss-icon.ss-icon--md { --ss-icon-size:1.25rem; }
 .ss-icon[data-size="lg"], .ss-icon.ss-icon--lg { --ss-icon-size:1.5rem; }
-.ss-icon[data-emphasis="muted"], .ss-icon.ss-icon--muted { @apply [color:var(--ss-color-text-muted)]; }
-.ss-icon[data-emphasis="emphasis"], .ss-icon.ss-icon--emphasis { @apply [color:var(--ss-color-action)]; }
+.ss-icon[data-size="xl"], .ss-icon.ss-icon--xl { --ss-icon-size:2rem; }
+.ss-icon[data-emphasis="muted"], .ss-icon.ss-icon--muted { --ss-icon-color:var(--ss-color-text-muted); }
+.ss-icon[data-emphasis="emphasis"], .ss-icon.ss-icon--emphasis { --ss-icon-color:var(--ss-color-action); }
+.ss-icon[data-emphasis="on-action"], .ss-icon.ss-icon--on-action { --ss-icon-color:var(--ss-color-on-action); }
+.ss-icon[data-tone="info"], .ss-icon.ss-icon--info { --ss-icon-color:var(--ss-color-info); }
+.ss-icon[data-tone="success"], .ss-icon.ss-icon--success { --ss-icon-color:var(--ss-color-success); }
+.ss-icon[data-tone="warning"], .ss-icon.ss-icon--warning { --ss-icon-color:var(--ss-color-warning); }
+.ss-icon[data-tone="danger"], .ss-icon.ss-icon--danger { --ss-icon-color:var(--ss-color-danger); }
+.ss-icon[data-tone="sale"], .ss-icon.ss-icon--sale { --ss-icon-color:var(--ss-color-sale); }
+.ss-icon[data-tone="rating"], .ss-icon.ss-icon--rating { --ss-icon-color:var(--ss-color-rating); }
 .ss-icon-row { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-4)]; @apply [min-inline-size:0]; }
 .ss-icon-item { @apply inline-flex; @apply items-center; @apply [gap:var(--ss-space-2)]; @apply [min-inline-size:0]; }

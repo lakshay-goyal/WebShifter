@@ -4,14 +4,15 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/content/divider/Divider - Component.md",
   "html": "components/content/divider/reference/divider-reference.html",
   "css": "components/content/divider/reference/divider.css",
   "dependencies": [],
   "props": [
     { "name": "variant", "type": "string", "default": "solid", "values": ["solid", "dashed", "dotted"], "attribute": "data-variant", "classPattern": "ss-divider--{value}" },
-    { "name": "orientation", "type": "string", "default": "horizontal", "values": ["horizontal", "vertical"], "attribute": "data-orientation", "classPattern": "ss-divider--{value}" }
+    { "name": "orientation", "type": "string", "default": "horizontal", "values": ["horizontal", "vertical"], "attribute": "data-orientation", "classPattern": "ss-divider--{value}" },
+    { "name": "spacing", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "attribute": "data-spacing", "classPattern": "ss-divider--space-{value}", "note": "Margin axis only; the line itself never changes with spacing." }
   ],
   "states": [
     "static",
@@ -22,15 +23,19 @@
     "label"
   ],
   "customization": [
-    { "variable": "--ss-divider-color", "default": "--ss-color-border", "affects": "line color for every style" },
+    { "variable": "--ss-divider-color", "default": "--ss-color-border", "affects": "line color for every style, including the labeled pseudo-elements" },
     { "variable": "--ss-divider-space", "default": "--ss-space-6", "affects": "space around the rule, inline for vertical" },
+    { "variable": "--ss-divider-space-sm", "default": "--ss-space-3", "affects": "the sm step of the data-spacing axis; md and lg have matching overrides" },
+    { "variable": "--ss-divider-label-gap", "default": "--ss-space-3", "affects": "space between the rule segments and the label" },
+    { "variable": "--ss-divider-label-color", "default": "--ss-color-text-muted", "affects": "label ink" },
     { "variable": "--ss-divider-min-block-size", "default": "1.5rem", "affects": "minimum height of a vertical rule in a meta row" }
   ],
   "commerceUse": [
     "checkout payment method separation",
     "order summary voucher and note areas",
     "product description section breaks",
-    "cart drawer footer separation"
+    "cart drawer totals and footer separation",
+    "inline meta row separators (vertical)"
   ],
   "interactionSource": null,
   "metadata": "components/content/divider/divider.component.json",

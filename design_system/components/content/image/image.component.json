@@ -4,14 +4,17 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "components/content/image/Responsive Image - Component.md",
   "html": "components/content/image/reference/image-reference.html",
   "css": "components/content/image/reference/image.css",
   "dependencies": [],
   "props": [
-    { "name": "ratio", "type": "string", "default": "product", "values": ["product", "square", "wide", "portrait"], "attribute": "data-ratio", "classPattern": "ss-image--{value}" },
-    { "name": "fit", "type": "string", "default": "cover", "values": ["cover", "contain"], "attribute": "data-fit", "classPattern": "ss-image--{value}" }
+    { "name": "ratio", "type": "string", "default": "product", "values": ["product", "square", "portrait", "wide", "video", "free"], "attribute": "data-ratio", "classPattern": "ss-image--{value}", "note": "product is 4:3 and also the base default; free reserves no ratio." },
+    { "name": "fit", "type": "string", "default": "cover", "values": ["cover", "contain"], "attribute": "data-fit", "classPattern": "ss-image--{value}" },
+    { "name": "radius", "type": "string", "default": "lg", "values": ["none", "sm", "md", "lg"], "attribute": "data-radius", "classPattern": "ss-image--radius-{value}" },
+    { "name": "zoom", "type": "boolean", "default": false, "attribute": "data-zoom", "classPattern": "ss-image--zoom", "note": "Hover and focus-within transform transition; the foundation removes it under prefers-reduced-motion." },
+    { "name": "position", "type": "string", "default": "center", "values": ["any CSS object-position"], "note": "Set through --ss-image-position rather than an attribute." }
   ],
   "states": [
     "loading",
@@ -24,16 +27,29 @@
     "caption"
   ],
   "customization": [
-    { "variable": "--ss-image-ratio", "default": "4 / 5", "affects": "reserved aspect ratio; each data-ratio value sets its own" },
+    { "variable": "--ss-image-ratio", "default": "4 / 3", "affects": "reserved aspect ratio; each data-ratio value sets its own" },
+    { "variable": "--ss-image-ratio-product", "default": "4 / 3", "affects": "the default product frame; also the base fallback" },
+    { "variable": "--ss-image-ratio-square", "default": "1 / 1", "affects": "square frame for swatches and grid tiles" },
+    { "variable": "--ss-image-ratio-portrait", "default": "4 / 5", "affects": "portrait frame for fashion crops; set 3 / 4 to restore the older crop" },
+    { "variable": "--ss-image-ratio-wide", "default": "16 / 9", "affects": "banner frame" },
+    { "variable": "--ss-image-ratio-video", "default": "16 / 9", "affects": "video poster frame; set 9 / 16 for vertical clips" },
     { "variable": "--ss-image-fit", "default": "cover", "affects": "object-fit inside the reserved box" },
+    { "variable": "--ss-image-position", "default": "center", "affects": "object-position crop anchor" },
     { "variable": "--ss-image-radius", "default": "--ss-radius-card", "affects": "corner radius of the frame and the image" },
-    { "variable": "--ss-image-background", "default": "--ss-color-surface-subtle", "affects": "fill behind contain images and the missing-image placeholder" }
+    { "variable": "--ss-image-radius-none", "default": "--ss-radius-none", "affects": "radius step none" },
+    { "variable": "--ss-image-radius-sm", "default": "--ss-radius-small", "affects": "radius step sm" },
+    { "variable": "--ss-image-radius-md", "default": "--ss-radius-control", "affects": "radius step md" },
+    { "variable": "--ss-image-radius-lg", "default": "--ss-radius-card", "affects": "radius step lg; also the base default" },
+    { "variable": "--ss-image-background", "default": "--ss-color-surface-subtle", "affects": "fill behind contain images and the missing panel" },
+    { "variable": "--ss-image-missing-border-color", "default": "--ss-color-border", "affects": "dashed edge of the ss-image-missing panel" },
+    { "variable": "--ss-image-zoom-scale", "default": "1.06", "affects": "scale applied on hover or focus inside" },
+    { "variable": "--ss-image-zoom-duration", "default": "--ss-duration-normal", "affects": "zoom transition duration" }
   ],
   "commerceUse": [
-    "product detail media gallery",
+    "product detail media and gallery leads",
     "collection and search result grids",
-    "editorial and campaign banners",
-    "size charts and diagram content"
+    "campaign banners and editorial crops",
+    "video posters and size chart diagrams"
   ],
   "interactionSource": null,
   "metadata": "components/content/image/image.component.json",

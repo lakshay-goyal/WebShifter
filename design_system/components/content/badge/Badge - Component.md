@@ -3,12 +3,12 @@ id: badge
 title: Badge
 type: component
 status: reference
-version: 0.3.0
-tags: [design-system, content]
+version: 0.4.0
+tags: [design-system, content, commerce]
 ---
 # Badge
 
-Attach a short status or category to an item.
+Attach a short status, category or count to an item.
 
 [Category index](../Content%20-%20Component%20Library.md) · [Runnable HTML](reference/badge-reference.html) · [CSS](reference/badge.css) · [Metadata](badge.component.json)
 
@@ -16,78 +16,60 @@ Attach a short status or category to an item.
 
 ## Choose this component
 
-**Use:** product promotion chips, merchandising flags, order and payment status, cart availability notes.
+**Use:** product flags ("20% off", "Bestseller"), stock and order status, delivery chips, cart and wishlist counts, rating chips.
 
-**Avoid:** primary actions, clickable filters, or meaning carried by color alone. A removable tag is a different, interactive component.
+**Avoid:** sentences (use `alert`), buttons (use `button`), and more than two flags on one product image.
 
-| Need | Variant |
-| --- | --- |
-| Promotion or discount the shopper must not miss | `solid` |
-| Status at rest in a table, card or cart line | `soft` (default) |
-| Quiet metadata beside a title (made to order) | `outline` |
-
-Tone is chosen separately: `neutral` for draft or archived, `info` for merchandising
-context, `success` for confirmed money or a live promotion, `warning` for stock or payment
-that needs attention, `danger` for blocking problems.
+| Need | Variant | Tone |
+| --- | --- | --- |
+| Default status or category | `soft` | `neutral` |
+| One loud flag on product media | `solid` | `sale`, `info` |
+| Quiet metadata beside a title | `outline` | any |
+| Numeric bubble for carts and wishlists | `count` | `sale` (default), `success` |
+| Stock warning / availability | `soft` or `outline` | `warning`, `success`, `danger` |
+| Rating chip | `soft` or `outline` | `rating` |
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| `data-variant` / `ss-badge--*` | `soft` (default), `solid`, `outline`. |
-| `data-tone` / `ss-badge--*` | `neutral` (default), `info`, `success`, `warning`, `danger`. |
-| `data-size` / `ss-badge--sm` | `sm` sets 0.75rem text; default is 0.875rem. There is no `lg`. |
-| `data-shape` / `ss-badge--square` | `pill` (default) or `square` for tag-like collections. |
-| `ss-badge-dot` | Optional `<span class="ss-badge-dot" aria-hidden="true"></span>` for live status; it repeats the label rather than replacing it. |
-| label | Short, explicit, visible wording. Labels may wrap. |
-| `ss-badge-row` | Flex wrapper with wrapping and `--ss-space-2` gaps for a group of badges. |
+| `data-variant` / `ss-badge--*` | `soft` (default), `solid`, `outline`, `count`. |
+| `data-tone` / `ss-badge--*` | `neutral` (default), `info`, `success`, `warning`, `danger`, `sale`, `rating`. |
+| `data-size` / `ss-badge--*` | `md` default (0.875rem), `sm` 0.75rem, `xs` 0.6875rem for media corners. |
+| `data-shape` / `ss-badge--*` | `pill` (default), `square` (tag), `circle` (numeric bubble). |
+| label | 1–3 words; wraps at 320px instead of stretching the layout. |
+| `.ss-badge-dot` | Decorative status dot; always repeated by the label. |
+| `.ss-badge-icon` | Optional 1em leading icon (check, star); decorative. |
+| `aria-label` | Required when the badge is a lone number (count on an icon). |
+| `.ss-badge-stack` | Positioned stack helper for product-media flags (top-start). |
 
 ## Variants, states and behavior
 
-Appearance and tone are independent axes: the tone rules declare `--ss-badge-tone` and
-`--ss-badge-tone-subtle`, and the appearance rule maps those onto fill and ink. `soft` paints
-tone text on the matching subtle fill, `solid` paints the surface color on the tone fill, and
-`solid` was contrast-checked at 4.5:1 or better across every brand and mode. `outline` keeps a
-transparent fill and draws the border with `currentColor`, so it follows the tone automatically.
+Tone rules set ink and subtle-fill variables; appearance variants map them to paint; sizes and shapes scale geometry. `solid` uses the tone as fill with the surface color as ink — every brand/mode combination is contrast-checked by the build.
 
-The badge is static. It has no hover, focus, active, disabled or busy state of its own; when placed
-inside a link or button it inherits that control's states, and the inherited focus outline must stay
-visible. The reference shows all three appearances, all five tones in the soft appearance, both
-sizes, both shapes, the dot and a long label; the 320px case relies on `max-inline-size` and
-`overflow-wrap` instead of truncation.
-
-Sample copy such as "Only 2 left" or "70% off" is illustrative. Wire it to real inventory,
-pricing or payment state — never to invented scarcity.
+Badges are static text; they do not animate and never carry hover-only meaning. Count badges update live inside the header composition: hide at zero, cap the visible number at "99+", and repeat the count in the accessible name of the control that owns them.
 
 ## Accessibility
 
-Keep status wording visible; the dot and any color are redundant with the label. Do not make a
-status badge keyboard-focusable unless the contract defines a real link or filter target. When a
-badge communicates a change that the shopper must be told about, announce it through the
-containing live region rather than adding a second one.
+Badges are inline text in the accessibility tree — keep wording meaningful without color ("Payment pending", not just an amber dot). Do not use `role="status"` on a decorative flag. Color is never the only difference between tones: pair `danger` and `sale` flags with distinct wording.
 
 ## Responsive and content rules
 
-Badges shrink and wrap with their container. Let long localized labels wrap onto two lines inside
-table cells and cards instead of pushing the layout wider. Use one shape and size per collection
-grid so scanning stays predictable, and keep at most one `solid` badge in a media area.
+Long localized labels wrap; `overflow-wrap:anywhere` prevents 320px overflow. Keep one shape and at most one `solid` badge per grid tile. On product media the stack order is: out-of-stock overlay → sale → new → low stock.
 
 ## Customize
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `--ss-badge-radius` | `--ss-radius-pill` | Pill radius; the square shape sets `--ss-radius-small`. |
-| `--ss-badge-background` | `--ss-color-surface-subtle` | Fill; each tone and appearance sets its own default. |
-| `--ss-badge-color` | `--ss-color-text` | Label color. |
-| `--ss-badge-border-color` | `transparent` | Border; the outline variant uses `currentColor`. |
-| `--ss-badge-font-size` | `--ss-component-badge-font-size` | Label size; small sets 0.75rem. |
-| `--ss-badge-padding-y` | `--ss-space-1` | Block padding. |
-| `--ss-badge-padding-x` | `--ss-space-2` | Inline padding. |
+| `--ss-badge-radius` | `--ss-radius-pill` | Pill, square or circle radius. |
+| `--ss-badge-background` / `--ss-badge-color` | tone defaults | Fill and label color. |
+| `--ss-badge-border-color` | `transparent` | Border; outline uses currentColor. |
+| `--ss-badge-font-size` / `--ss-badge-font-weight` | component tokens | Label typography. |
+| `--ss-badge-padding-x` / `--ss-badge-padding-y` | `--ss-space-2` / `--ss-space-1` | Inline and block padding. |
+| `--ss-badge-count-size` | `1.25rem` | Count and circle bubble diameter. |
 
 ## Dependencies and adoption
 
-Shared tokens and base styles only; no JavaScript and no dependencies. The platform adapter owns
-the mapping from real order, inventory and promotion state to tone, and must not present stale
-state as current.
+Shared tokens and base styles only; no JavaScript. Positioned count bubbles over icon controls are provided by `icon-button` as `.ss-icon-button-badge`. The adapter owns real discount percentages, stock counts and order states.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1530)

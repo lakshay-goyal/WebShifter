@@ -3,7 +3,7 @@ id: price
 title: Price
 type: component
 status: reference
-version: 0.3.0
+version: 0.4.0
 tags: [design-system, commerce]
 ---
 # Price
@@ -16,60 +16,64 @@ Present currency amounts, discounts and pricing context consistently.
 
 ## Choose this component
 
-**Use:** product headers, cards, cart lines, order and comparison summaries.
+**Use:** every customer-visible amount — product cards, product detail, cart lines, order summaries, delivery lines.
 
-**Avoid:** hand-built currency strings, invented compare-at amounts, or a discount that hides the amount actually charged.
+**Avoid:** mixing typographic styles; every amount on one screen should come from this component.
 
-| Need | Variant |
-| --- | --- |
-| Product detail or cart line amount | `standard` (default) |
-| One decisive amount for a landing page or bundle total | `hero` |
-| Dense grid, card or sticky bar summary | `compact` |
-| Real, previously charged reference amount | `standard` + `.ss-price-compare` |
-| Percentage or amount saved | `standard` + `.ss-price-off` |
-| Price varies by option | `standard` + “From” wording in `.ss-price-current` |
-| Nothing can be bought | `data-state="unavailable"` |
+| Need | Variant | Subparts |
+| --- | --- | --- |
+| Default product detail and cart amount | `standard` | `current` |
+| Dense card and row amount | `compact` | `current` (+ `compare`, `off` for sales) |
+| Amount inside a sentence or summary row | `inline` | `current` |
+| Single decisive amount (landing, total) | `hero` | `current` |
+| Marketplace-style discount emphasis | `deal` | `current` + `compare` + `off` |
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| amount / currency | Integer minor units or the platform money object; format with the platform formatter or `Intl.NumberFormat`. |
-| `data-variant` / `ss-price--*` | `standard`, `hero` or `compact`; default `standard`. |
-| `data-state` / `ss-price--*` | `default` or `unavailable`. |
-| `.ss-price-current` | Visible amount being charged now. |
-| `.ss-price-compare` (or `s`) | Only a valid higher reference amount, with a hidden “Regular price:” label. |
-| `.ss-price-off` | “20% off” style saving on a soft success chip. |
-| `.ss-price-note` | Tax, shipping, unit or availability wording; the snapshot logic treats it as its own text line. |
-| `.ss-sr-only` labels | Name each amount (“Sale price:”, “Regular price:”) so strike-through is never the only signal. |
+| `data-variant` / `ss-price--*` | `standard` (default), `compact`, `inline`, `hero`, `deal`. |
+| `.ss-price-current` | The payable amount; bold, tabular numerals. |
+| `.ss-price-compare` (or `<s>`) | Struck reference amount; only for a real previously charged price. |
+| `.ss-price-off` | Discount pill in the sale tone ("20% off"). |
+| `.ss-price-save` | Optional savings line ("You save USD 8.00"). |
+| `.ss-price-emi` | Financing context ("or USD 108.25/month"); wrap the amount in `<strong>`. |
+| `.ss-price-free` | Zero-cost amount ("Free") so "USD 0.00" never appears. |
+| `.ss-price-note` | Tax, unit-price or shipping note on its own line. |
+| `data-state="unavailable"` | Muted, struck price for withdrawn products — the amount stays visible. |
+| screen-reader text | Label sale and compare amounts ("Sale price:", "Regular price:") when both appear. |
 
 ## Variants, states and behavior
 
-The amount line is a wrapping flex row: current, compare-at, discount chip, then the note on its own full-width line. Variant rules only set `--ss-price-size` and `--ss-price-compare-size`, so a variant change never changes the markup contract. The unavailable state mutes the whole line, strikes the current amount and keeps the note readable. The reference demonstrates standard, hero, compact, sale with compare-at and discount, a “From” range, a unit note and the unavailable state.
+Variants set scale through `--ss-price-*` hooks; the base and subpart rules read them, so a project can re-scale any variant without editing component CSS. The `deal` variant paints the current amount in the sale token and inverts the discount pill — it is the loudest form and belongs on cards and campaign strips, not on order summaries.
 
-The row wraps at 320px because the flex basis is flexible and `overflow-wrap:anywhere` is set; hero amounts use the same wrap rules as standard.
+Amounts are static text and use `font-variant-numeric: tabular-nums` so columns align in carts and tables. Discount percentages are display values: the adapter computes them from real compare prices and never rounds a discount upward.
 
 ## Accessibility
 
-Never rely on strike-through or colour alone: pair every compare-at and sale amount with a hidden label and announce the authoritative amount at checkout. Keep the discount chip text as readable text, not decoration. Amounts use tabular figures so columns of prices line up for low-vision readers.
+Keep the currency unambiguous ("USD 32.00" or "32.00 EUR"), never color-only. When a sale line shows both amounts, prefix each with visually hidden context for screen readers. Struck-through text is announced as regular text — the hidden labels supply the meaning. Never animate prices.
 
 ## Responsive and content rules
 
-Keep the currency symbol with its amount using the platform's formatting-aware spacing. Let ranges and notes wrap to their own line rather than truncating. Do not fabricate scarcity or discount copy; a discount chip must correspond to a real reference price.
+At 320px the line wraps by parts (`current`, `compare`, `off`), never mid-amount; notes take a full line via `flex-basis`. Long locale formats with separators are supported by wrapping. Localize currency placement, separators and the "From"/"You save" wording; do not hardcode "$".
 
 ## Customize
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `--ss-price-size` | `--ss-type-lead` | Amount scale; `hero` sets `--ss-type-h2` and `compact` sets `--ss-type-body`. |
-| `--ss-price-color` | `--ss-color-text` | Base amount colour. |
-| `--ss-price-compare-color` | `--ss-color-text-muted` | Compare-at colour. |
-| `--ss-price-off-color` | `--ss-color-success` | Discount text on the soft success chip. |
-| `--ss-price-off-background` | `--ss-color-success-subtle` | Discount chip fill. |
-| `--ss-price-gap` | `--ss-space-2` | Gap between amount, compare-at and discount. |
+| `--ss-price-size` | `--ss-type-lead` (per variant) | Current amount size. |
+| `--ss-price-color` | `--ss-color-text` | Whole-line ink; `deal` uses `--ss-color-sale`. |
+| `--ss-price-gap` | `--ss-space-2` | Space between amount, compare and pill. |
+| `--ss-price-current-weight` | `--ss-weight-bold` | Amount weight. |
+| `--ss-price-compare-size` / `-color` | `--ss-type-body` / muted | Struck amount. |
+| `--ss-price-off-background` / `-color` | sale subtle / sale | Discount pill paint. |
+| `--ss-price-save-color` | `--ss-color-sale` | Savings line. |
+| `--ss-price-emi-color` | `--ss-color-text-muted` | Financing line. |
+| `--ss-price-free-color` | `--ss-color-success` | Zero-cost amount. |
+| `--ss-price-note-color` | `--ss-component-price-color` | Notes. |
 
 ## Dependencies and adoption
 
-Shared tokens and base styles only; no JavaScript. The platform adapter owns money formatting, currency rules, tax display and the authoritative total.
+Shared tokens and base styles only; no JavaScript. The adapter owns currency data, tax display rules, compare-price history and promotion eligibility.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-1938)

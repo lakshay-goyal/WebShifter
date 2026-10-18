@@ -4,7 +4,7 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "templates/collection-page/Collection Page - Page Recipe.md",
   "html": "templates/collection-page/reference/collection-page-reference.html",
   "dependencies": [

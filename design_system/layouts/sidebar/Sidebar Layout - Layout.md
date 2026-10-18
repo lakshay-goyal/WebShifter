@@ -3,7 +3,7 @@ id: sidebar
 title: Sidebar layout
 type: layout
 status: reference
-version: 0.3.0
+version: 0.4.0
 tags: [design-system, layouts]
 ---
 # Sidebar layout

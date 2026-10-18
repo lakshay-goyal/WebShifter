@@ -4,7 +4,7 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "doc": "templates/settings-page/Settings Page - Page Recipe.md",
   "html": "templates/settings-page/reference/settings-page-reference.html",
   "dependencies": [
