@@ -1,10 +1,10 @@
 {
   "result": "PASS",
-  "date": "2026-10-18T21:30:47.947985+00:00",
+  "date": "2026-10-18T22:06:19.047650+00:00",
   "checks": {
     "generated_navigation_artifacts": 18,
     "unique_graph_labels": 199,
-    "local_links": 1409,
+    "local_links": 1407,
     "markdown_notes": 206,
     "html_references": 74,
     "figma_reference_mappings": 73,

@@ -508,6 +508,12 @@ img {
 .ss-demo-stage > * + * {
   margin-block-start: var(--ss-space-4);
 }
+.ss-demo-stage + .ss-demo-stage {
+  margin-block-start: var(--ss-space-8);
+}
+.ss-demo-stage + .ss-demo-note {
+  margin-block-start: var(--ss-space-6);
+}
 .ss-demo-note {
   font-size: var(--ss-type-small);
   color: var(--ss-color-text-muted);
