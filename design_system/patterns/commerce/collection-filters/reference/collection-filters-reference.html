@@ -1,1 +1,30 @@
-<!doctype html><html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Collection filters · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"><script src="collection-filters.js" defer></script></head><body><main class="ss-demo min-w-0"><header><p>Starter Shifter / commerce pattern</p><h1>Collection filters</h1><p>Keep filtering, sort and result status consistent with addressable catalog state.</p><a href="../../../../previews/index.html">Catalog</a></header><section class="ss-demo-stage" aria-label="Collection filters reference" data-reference><form class="ss-stack" data-filter-demo><fieldset class="ss-field"><legend>Catalog options</legend><label class="ss-choice"><input type="checkbox" name="in-stock" checked> In-stock items only</label><label class="ss-choice"><input type="checkbox" name="sale"> On sale</label><label class="ss-choice"><input type="checkbox" disabled> Archived collection (unavailable)</label></fieldset><label for="sort">Sort products</label><select class="ss-input ss-select" id="sort" name="sort"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="newest">Newest</option></select><div class="ss-cluster"><button class="ss-button" type="submit">Apply filters</button><button class="ss-button" type="reset" data-variant="secondary">Reset</button></div><p role="status" data-filter-status>Reference controls only; sample product below.</p></form><div class="ss-grid"><article class="ss-card ss-product-card"><a class="ss-product-card-link" href="#canvas-tote"><img src="../../../../assets/product-placeholder.svg" width="640" height="480" alt="" loading="lazy"><h2>Everyday canvas tote</h2></a><p class="ss-price"><strong>USD 32.00</strong></p><span class="ss-badge" data-tone="success">In stock</span></article></div></section><p class="ss-demo-note">Illustrative copy and sample data. The reference runs locally; it does not submit, charge, authenticate or modify a store.</p></main><script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>
+<!doctype html>
+<html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Collection filters · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"><script src="collection-filters.js" defer></script></head>
+<body><main class="ss-demo min-w-0"><header><p>Starter Shifter / commerce pattern</p><h1>Collection filters</h1><p>Keep filtering, sort and result status consistent with addressable catalog state.</p><a href="../../../../previews/index.html">Catalog</a></header>
+<section class="ss-demo-stage" aria-label="Collection filters reference" data-reference>
+<div class="ss-filters-layout">
+<form class="ss-filters-panel" data-filter-demo>
+<fieldset class="ss-field">
+<legend>Catalog options</legend>
+<label class="ss-choice"><input type="checkbox" name="in-stock" checked> In-stock items only</label>
+<label class="ss-choice"><input type="checkbox" name="sale"> On sale</label>
+<label class="ss-choice"><input type="checkbox" disabled> Archived collection (unavailable)</label>
+</fieldset>
+<label for="sort">Sort products</label>
+<select class="ss-input ss-select" id="sort" name="sort"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="newest">Newest</option></select>
+<div class="ss-cluster"><button class="ss-button" type="submit">Apply filters</button><button class="ss-button" type="reset" data-variant="secondary">Reset</button></div>
+<p role="status" data-filter-status>Reference controls only; sample product below.</p>
+</form>
+<div class="ss-filters-result">
+<div class="ss-filters-result-head"><p><strong>24 results</strong> · Sample catalogue</p>
+<ul class="ss-filters-active" aria-label="Active filters"><li><span class="ss-badge ss-badge--soft ss-badge--neutral ss-badge--sm">In stock ×</span></li><li><span class="ss-badge ss-badge--soft ss-badge--neutral ss-badge--sm">USD 25–50 ×</span></li></ul></div>
+<article class="ss-product-card">
+<div class="ss-product-card-media"><a class="ss-product-card-link" href="#canvas-tote" tabindex="-1" aria-hidden="true"><img src="../../../../assets/product-placeholder.svg" width="800" height="1000" alt="" loading="lazy"></a><div class="ss-product-card-badges"><span class="ss-badge ss-badge--solid ss-badge--sale ss-badge--sm">20% off</span></div><button class="ss-product-card-wishlist" type="button" aria-label="Save Everyday canvas tote to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"/></svg></button></div>
+<div class="ss-product-card-body"><h2 class="ss-product-card-title"><a href="#canvas-tote">Everyday canvas tote</a></h2><p class="ss-rating ss-rating--compact" role="img" aria-label="Rated 4.6 out of 5 from 28 sample reviews"><span class="ss-rating-stars" aria-hidden="true" style="--ss-rating-value:92%"><span class="ss-rating-stars-empty">★★★★★</span><span class="ss-rating-stars-fill">★★★★★</span></span><span class="ss-rating-count" aria-hidden="true">4.6 · 28</span></p><p class="ss-price ss-price--compact ss-product-card-price"><span class="ss-price-current">USD 32.00</span><s class="ss-price-compare">USD 40.00</s></p><p class="ss-product-card-delivery">Free delivery over USD 50</p><div class="ss-product-card-actions"><button class="ss-button ss-product-card-action" type="button" data-size="sm">Add to cart</button></div></div>
+</article>
+</div>
+</div>
+</section>
+<p class="ss-demo-note">Illustrative copy and sample data. The reference runs locally; it does not submit, charge, authenticate or modify a store.</p></main>
+<script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>

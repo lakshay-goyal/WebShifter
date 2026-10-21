@@ -3,7 +3,7 @@ id: switch
 title: Switch
 type: component
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, forms]
 ---
 # Switch

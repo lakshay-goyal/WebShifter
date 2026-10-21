@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/forms/radio/Radio Group - Component.md",
   "html": "components/forms/radio/reference/radio-reference.html",
   "css": "components/forms/radio/reference/radio.css",
@@ -12,12 +12,61 @@
     "checkbox"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "soft", "tile"], "attribute": "data-variant", "classPattern": "ss-choice--{value}" },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "aliases": ["small", "medium"], "attribute": "data-size", "classPattern": "ss-choice--{value}" },
-    { "name": "checked", "type": "boolean", "default": false, "attribute": "checked" },
-    { "name": "disabled", "type": "boolean", "default": false, "attribute": "disabled" },
-    { "name": "state", "type": "string", "default": "default", "values": ["default", "sold-out"], "attribute": "data-state" },
-    { "name": "invalid", "type": "boolean", "default": false, "attribute": "aria-invalid" }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "plain",
+      "values": [
+        "plain",
+        "soft",
+        "tile"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-choice--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "aliases": [
+        "small",
+        "medium"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-choice--{value}"
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": false,
+      "attribute": "checked"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "attribute": "disabled"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "sold-out"
+      ],
+      "attribute": "data-state"
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "attribute": "aria-invalid"
+    }
   ],
   "states": [
     "unselected",
@@ -35,16 +84,56 @@
     "price"
   ],
   "customization": [
-    { "variable": "--ss-choice-size", "default": "1.25rem (sm: 1rem)", "affects": "size of the radio control" },
-    { "variable": "--ss-choice-radius", "default": "--ss-radius-small", "affects": "soft and tile wrapper radius" },
-    { "variable": "--ss-choice-background", "default": "--ss-color-surface", "affects": "unselected control fill" },
-    { "variable": "--ss-choice-accent", "default": "--ss-color-action", "affects": "selected dot, ring and the selected tile border" },
-    { "variable": "--ss-choice-surface", "default": "soft surface-subtle, tile surface", "affects": "soft and tile surface" },
-    { "variable": "--ss-choice-surface-selected", "default": "--ss-color-accent-subtle", "affects": "selected soft and tile surface" },
-    { "variable": "--ss-choice-gap", "default": "--ss-component-checkbox-gap", "affects": "space between the control, label and price" },
-    { "variable": "--ss-choice-padding-block", "default": "space.3 soft / space.4 tile", "affects": "soft and tile block padding" },
-    { "variable": "--ss-choice-padding-inline", "default": "space.3 soft / space.4 tile", "affects": "soft and tile inline padding" },
-    { "variable": "--ss-choice-note-color", "default": "--ss-color-text-muted", "affects": "ETA and availability lines" }
+    {
+      "variable": "--ss-choice-size",
+      "default": "1.25rem (sm: 1rem)",
+      "affects": "size of the radio control"
+    },
+    {
+      "variable": "--ss-choice-radius",
+      "default": "--ss-radius-small",
+      "affects": "soft and tile wrapper radius"
+    },
+    {
+      "variable": "--ss-choice-background",
+      "default": "--ss-color-surface",
+      "affects": "unselected control fill"
+    },
+    {
+      "variable": "--ss-choice-accent",
+      "default": "--ss-color-action",
+      "affects": "selected dot, ring and the selected tile border"
+    },
+    {
+      "variable": "--ss-choice-surface",
+      "default": "soft surface-subtle, tile surface",
+      "affects": "soft and tile surface"
+    },
+    {
+      "variable": "--ss-choice-surface-selected",
+      "default": "--ss-color-accent-subtle",
+      "affects": "selected soft and tile surface"
+    },
+    {
+      "variable": "--ss-choice-gap",
+      "default": "--ss-component-checkbox-gap",
+      "affects": "space between the control, label and price"
+    },
+    {
+      "variable": "--ss-choice-padding-block",
+      "default": "space.3 soft / space.4 tile",
+      "affects": "soft and tile block padding"
+    },
+    {
+      "variable": "--ss-choice-padding-inline",
+      "default": "space.3 soft / space.4 tile",
+      "affects": "soft and tile inline padding"
+    },
+    {
+      "variable": "--ss-choice-note-color",
+      "default": "--ss-color-text-muted",
+      "affects": "ETA and availability lines"
+    }
   ],
   "commerceUse": [
     "shipping speed and delivery method with cost and estimate",

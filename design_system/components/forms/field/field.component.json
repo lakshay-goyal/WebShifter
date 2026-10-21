@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/forms/field/Field Wrapper - Component.md",
   "html": "components/forms/field/reference/field-reference.html",
   "css": "components/forms/field/reference/field.css",
@@ -12,10 +12,50 @@
     "text-input"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "stacked", "values": ["stacked", "horizontal", "inset", "inline"], "attribute": "data-variant", "classPattern": "ss-field--{value}" },
-    { "name": "state", "type": "string", "default": "default", "values": ["default", "error", "disabled", "success"], "attribute": "data-state", "note": "Coordinates which message slot the adapter renders and which control state is applied; the control still carries its own aria-invalid or data-state." },
-    { "name": "optional", "type": "boolean", "default": false, "attribute": ".ss-field-optional" },
-    { "name": "counterState", "type": "string", "default": "default", "values": ["default", "limit"], "attribute": "data-state on .ss-field-counter", "classPattern": "ss-field-counter--limit", "note": "Marks the character counter when the documented limit is reached." }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "stacked",
+      "values": [
+        "stacked",
+        "horizontal",
+        "inset",
+        "inline"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-field--{value}"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "error",
+        "disabled",
+        "success"
+      ],
+      "attribute": "data-state",
+      "note": "Coordinates which message slot the adapter renders and which control state is applied; the control still carries its own aria-invalid or data-state."
+    },
+    {
+      "name": "optional",
+      "type": "boolean",
+      "default": false,
+      "attribute": ".ss-field-optional"
+    },
+    {
+      "name": "counterState",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "limit"
+      ],
+      "attribute": "data-state on .ss-field-counter",
+      "classPattern": "ss-field-counter--limit",
+      "note": "Marks the character counter when the documented limit is reached."
+    }
   ],
   "states": [
     "default",
@@ -34,17 +74,61 @@
     "counter"
   ],
   "customization": [
-    { "variable": "--ss-field-gap", "default": "--ss-space-2", "affects": "space between label, control, help, meta row and messages; also used inside .ss-field-control" },
-    { "variable": "--ss-field-help-color", "default": "--ss-component-field-color", "affects": "help, optional tag and disabled label" },
-    { "variable": "--ss-field-error-color", "default": "--ss-color-danger", "affects": "error question, error message, error icon and the plain control inside an error field" },
-    { "variable": "--ss-field-success-color", "default": "--ss-color-success", "affects": "success message, success icon and the plain control inside a success field" },
-    { "variable": "--ss-field-counter-color", "default": "--ss-field-help-color", "affects": "character counter text" },
-    { "variable": "--ss-field-limit-color", "default": "--ss-color-danger", "affects": "counter once data-state=\"limit\" is set" },
-    { "variable": "--ss-field-label-width", "default": "minmax(4.5rem,7rem)", "affects": "first column of the horizontal layout" },
-    { "variable": "--ss-field-inline-gap", "default": "--ss-space-4", "affects": "column gap between label and control in the inline layout" },
-    { "variable": "--ss-field-inline-label-cap", "default": "min(45%, 12rem)", "affects": "maximum label width in the inline layout; the label wraps inside it instead of squeezing the control" },
-    { "variable": "--ss-field-radius", "default": "--ss-radius-control", "affects": "inset panel and fieldset radius" },
-    { "variable": "--ss-field-inset-padding", "default": "--ss-space-4", "affects": "padding of the inset panel" }
+    {
+      "variable": "--ss-field-gap",
+      "default": "--ss-space-2",
+      "affects": "space between label, control, help, meta row and messages; also used inside .ss-field-control"
+    },
+    {
+      "variable": "--ss-field-help-color",
+      "default": "--ss-component-field-color",
+      "affects": "help, optional tag and disabled label"
+    },
+    {
+      "variable": "--ss-field-error-color",
+      "default": "--ss-color-danger",
+      "affects": "error question, error message, error icon and the plain control inside an error field"
+    },
+    {
+      "variable": "--ss-field-success-color",
+      "default": "--ss-color-success",
+      "affects": "success message, success icon and the plain control inside a success field"
+    },
+    {
+      "variable": "--ss-field-counter-color",
+      "default": "--ss-field-help-color",
+      "affects": "character counter text"
+    },
+    {
+      "variable": "--ss-field-limit-color",
+      "default": "--ss-color-danger",
+      "affects": "counter once data-state=\"limit\" is set"
+    },
+    {
+      "variable": "--ss-field-label-width",
+      "default": "minmax(4.5rem,7rem)",
+      "affects": "first column of the horizontal layout"
+    },
+    {
+      "variable": "--ss-field-inline-gap",
+      "default": "--ss-space-4",
+      "affects": "column gap between label and control in the inline layout"
+    },
+    {
+      "variable": "--ss-field-inline-label-cap",
+      "default": "min(45%, 12rem)",
+      "affects": "maximum label width in the inline layout; the label wraps inside it instead of squeezing the control"
+    },
+    {
+      "variable": "--ss-field-radius",
+      "default": "--ss-radius-control",
+      "affects": "inset panel and fieldset radius"
+    },
+    {
+      "variable": "--ss-field-inset-padding",
+      "default": "--ss-space-4",
+      "affects": "padding of the inset panel"
+    }
   ],
   "commerceUse": [
     "checkout contact, delivery and billing fields",

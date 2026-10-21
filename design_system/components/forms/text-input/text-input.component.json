@@ -4,19 +4,73 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/forms/text-input/Text Input - Component.md",
   "html": "components/forms/text-input/reference/text-input-reference.html",
   "css": "components/forms/text-input/reference/text-input.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "outline", "values": ["outline", "filled", "underline"], "attribute": "data-variant", "classPattern": "ss-input--{value}" },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "attribute": "data-size" },
-    { "name": "invalid", "type": "boolean", "default": false, "attribute": "aria-invalid", "classPattern": "ss-input--invalid", "note": "Canonical hook is aria-invalid=\"true\"; ss-input--invalid is the class alias." },
-    { "name": "success", "type": "boolean", "default": false, "attribute": "data-state", "values": ["success"], "classPattern": "ss-input--success", "note": "Success border after an authoritative check; pair with a .ss-input-success message." },
-    { "name": "disabled", "type": "boolean", "default": false, "attribute": "disabled" },
-    { "name": "readonly", "type": "boolean", "default": false, "attribute": "readonly" },
-    { "name": "attached", "type": "boolean", "default": false, "attribute": "data-attached", "note": "On .ss-input-group: input plus attached trailing button — the coupon-code pattern. The group paints the surface; the input and button stay direct children." }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "filled",
+        "underline"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-input--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "attribute": "data-size"
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false,
+      "attribute": "aria-invalid",
+      "classPattern": "ss-input--invalid",
+      "note": "Canonical hook is aria-invalid=\"true\"; ss-input--invalid is the class alias."
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-state",
+      "values": [
+        "success"
+      ],
+      "classPattern": "ss-input--success",
+      "note": "Success border after an authoritative check; pair with a .ss-input-success message."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "attribute": "disabled"
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "default": false,
+      "attribute": "readonly"
+    },
+    {
+      "name": "attached",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-attached",
+      "note": "On .ss-input-group: input plus attached trailing button \u2014 the coupon-code pattern. The group paints the surface; the input and button stay direct children."
+    }
   ],
   "states": [
     "hover",
@@ -38,18 +92,66 @@
     "success-message"
   ],
   "customization": [
-    { "variable": "--ss-input-radius", "default": "--ss-radius-control", "affects": "corner radius of every variant, the group surface and the attached button" },
-    { "variable": "--ss-input-background", "default": "--ss-color-surface", "affects": "field fill; filled and underline declare their own" },
-    { "variable": "--ss-input-border-color", "default": "--ss-color-border", "affects": "resting border of the outline and filled variants and of a surface-painted group" },
-    { "variable": "--ss-input-border-color-hover", "default": "--ss-color-text-muted", "affects": "border while the pointer is over the field or its group" },
-    { "variable": "--ss-input-padding-x", "default": "--ss-control-padding-x", "affects": "inline padding" },
-    { "variable": "--ss-input-min-block-size", "default": "--ss-component-text-input-min-block-size", "affects": "control height" },
-    { "variable": "--ss-input-color", "default": "--ss-component-text-input-color", "affects": "entered text color" },
-    { "variable": "--ss-input-danger-color", "default": "--ss-color-danger", "affects": "invalid border, its hover and focus states and the group surface around an invalid input" },
-    { "variable": "--ss-input-success-color", "default": "--ss-color-success", "affects": "success border, its hover and focus states, the .ss-input-success message and the group surface around a successful input" },
-    { "variable": "--ss-input-affix-color", "default": "--ss-color-text-muted", "affects": "currency prefix, unit suffix and affix text" },
-    { "variable": "--ss-input-affix-padding", "default": "--ss-space-3", "affects": "space between an affix and the field edge" },
-    { "variable": "--ss-input-affix-gap", "default": "--ss-space-2", "affects": "space between an affix and the field value" }
+    {
+      "variable": "--ss-input-radius",
+      "default": "--ss-radius-control",
+      "affects": "corner radius of every variant, the group surface and the attached button"
+    },
+    {
+      "variable": "--ss-input-background",
+      "default": "--ss-color-surface",
+      "affects": "field fill; filled and underline declare their own"
+    },
+    {
+      "variable": "--ss-input-border-color",
+      "default": "--ss-color-border",
+      "affects": "resting border of the outline and filled variants and of a surface-painted group"
+    },
+    {
+      "variable": "--ss-input-border-color-hover",
+      "default": "--ss-color-text-muted",
+      "affects": "border while the pointer is over the field or its group"
+    },
+    {
+      "variable": "--ss-input-padding-x",
+      "default": "--ss-control-padding-x",
+      "affects": "inline padding"
+    },
+    {
+      "variable": "--ss-input-min-block-size",
+      "default": "--ss-component-text-input-min-block-size",
+      "affects": "control height"
+    },
+    {
+      "variable": "--ss-input-color",
+      "default": "--ss-component-text-input-color",
+      "affects": "entered text color"
+    },
+    {
+      "variable": "--ss-input-danger-color",
+      "default": "--ss-color-danger",
+      "affects": "invalid border, its hover and focus states and the group surface around an invalid input"
+    },
+    {
+      "variable": "--ss-input-success-color",
+      "default": "--ss-color-success",
+      "affects": "success border, its hover and focus states, the .ss-input-success message and the group surface around a successful input"
+    },
+    {
+      "variable": "--ss-input-affix-color",
+      "default": "--ss-color-text-muted",
+      "affects": "currency prefix, unit suffix and affix text"
+    },
+    {
+      "variable": "--ss-input-affix-padding",
+      "default": "--ss-space-3",
+      "affects": "space between an affix and the field edge"
+    },
+    {
+      "variable": "--ss-input-affix-gap",
+      "default": "--ss-space-2",
+      "affects": "space between an affix and the field value"
+    }
   ],
   "commerceUse": [
     "checkout contact, delivery and billing fields",

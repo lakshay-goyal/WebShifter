@@ -4,15 +4,48 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/feedback/alert/Alert - Component.md",
   "html": "components/feedback/alert/reference/alert-reference.html",
   "css": "components/feedback/alert/reference/alert.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "soft", "values": ["soft", "outline", "rail", "banner"], "attribute": "data-variant", "classPattern": "ss-alert--{value}", "note": "banner is a full-width site strip: square corners, no inline border, centred content" },
-    { "name": "tone", "type": "string", "default": "info", "values": ["info", "neutral", "success", "warning", "danger", "sale"], "attribute": "data-tone", "classPattern": "ss-alert--{value}", "note": "class hook exists for every tone, including ss-alert--sale" },
-    { "name": "dismissible", "type": "boolean", "default": false, "attribute": "data-dismissible" }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "soft",
+      "values": [
+        "soft",
+        "outline",
+        "rail",
+        "banner"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-alert--{value}",
+      "note": "banner is a full-width site strip: square corners, no inline border, centred content"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "default": "info",
+      "values": [
+        "info",
+        "neutral",
+        "success",
+        "warning",
+        "danger",
+        "sale"
+      ],
+      "attribute": "data-tone",
+      "classPattern": "ss-alert--{value}",
+      "note": "class hook exists for every tone, including ss-alert--sale"
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-dismissible"
+    }
   ],
   "states": [
     "static",
@@ -26,28 +59,116 @@
     "close"
   ],
   "customization": [
-    { "variable": "--ss-alert-ink", "default": "--ss-component-alert-ink", "affects": "text and icon colour; each tone sets its own" },
-    { "variable": "--ss-alert-fill", "default": "--ss-component-alert-fill", "affects": "background of the soft and banner variants; each tone sets its own" },
-    { "variable": "--ss-alert-surface", "default": "--ss-color-surface", "affects": "background of the outline, rail and banner variants" },
-    { "variable": "--ss-alert-border-color", "default": "transparent", "affects": "border; the outline variant uses currentColor" },
-    { "variable": "--ss-alert-border-width", "default": "--ss-border-thin", "affects": "border thickness; the banner sets the inline edges to 0" },
-    { "variable": "--ss-alert-rail-width", "default": "--ss-space-1", "affects": "inline-start accent thickness in the rail variant" },
-    { "variable": "--ss-alert-rail-color", "default": "currentColor", "affects": "inline-start accent colour in the rail variant" },
-    { "variable": "--ss-alert-radius", "default": "--ss-radius-control", "affects": "corner radius of every variant; the banner sets 0" },
-    { "variable": "--ss-alert-padding", "default": "--ss-component-alert-padding", "affects": "inner padding; --ss-alert-banner-padding overrides it on the banner" },
-    { "variable": "--ss-alert-gap", "default": "--ss-space-3", "affects": "space between icon, body and close button" },
-    { "variable": "--ss-alert-align", "default": "flex-start", "affects": "cross-axis alignment of the row; the banner sets center" },
-    { "variable": "--ss-alert-icon-size", "default": "1.25rem", "affects": "decorative icon size" },
-    { "variable": "--ss-alert-icon-offset", "default": ".125rem", "affects": "optical offset of the icon from the first text line" },
-    { "variable": "--ss-alert-body-gap", "default": "--ss-space-1", "affects": "space between title, message and actions inside the body" },
-    { "variable": "--ss-alert-title-size", "default": "--ss-type-lead", "affects": "title size" },
-    { "variable": "--ss-alert-actions-gap", "default": "--ss-space-2", "affects": "space between action links" },
-    { "variable": "--ss-alert-actions-margin", "default": "--ss-space-2", "affects": "space above the action row" },
-    { "variable": "--ss-alert-actions-justify", "default": "flex-start", "affects": "inline alignment of the action row; the banner centres it" },
-    { "variable": "--ss-alert-close-size", "default": "2rem", "affects": "touch target of the close button" },
-    { "variable": "--ss-alert-banner-radius", "default": "0", "affects": "corner radius in the banner variant" },
-    { "variable": "--ss-alert-banner-padding", "default": "--ss-space-3 --ss-component-alert-padding", "affects": "inner padding in the banner variant" },
-    { "variable": "--ss-alert-banner-justify", "default": "center", "affects": "content alignment in the banner variant" }
+    {
+      "variable": "--ss-alert-ink",
+      "default": "--ss-component-alert-ink",
+      "affects": "text and icon colour; each tone sets its own"
+    },
+    {
+      "variable": "--ss-alert-fill",
+      "default": "--ss-component-alert-fill",
+      "affects": "background of the soft and banner variants; each tone sets its own"
+    },
+    {
+      "variable": "--ss-alert-surface",
+      "default": "--ss-color-surface",
+      "affects": "background of the outline, rail and banner variants"
+    },
+    {
+      "variable": "--ss-alert-border-color",
+      "default": "transparent",
+      "affects": "border; the outline variant uses currentColor"
+    },
+    {
+      "variable": "--ss-alert-border-width",
+      "default": "--ss-border-thin",
+      "affects": "border thickness; the banner sets the inline edges to 0"
+    },
+    {
+      "variable": "--ss-alert-rail-width",
+      "default": "--ss-space-1",
+      "affects": "inline-start accent thickness in the rail variant"
+    },
+    {
+      "variable": "--ss-alert-rail-color",
+      "default": "currentColor",
+      "affects": "inline-start accent colour in the rail variant"
+    },
+    {
+      "variable": "--ss-alert-radius",
+      "default": "--ss-radius-control",
+      "affects": "corner radius of every variant; the banner sets 0"
+    },
+    {
+      "variable": "--ss-alert-padding",
+      "default": "--ss-component-alert-padding",
+      "affects": "inner padding; --ss-alert-banner-padding overrides it on the banner"
+    },
+    {
+      "variable": "--ss-alert-gap",
+      "default": "--ss-space-3",
+      "affects": "space between icon, body and close button"
+    },
+    {
+      "variable": "--ss-alert-align",
+      "default": "flex-start",
+      "affects": "cross-axis alignment of the row; the banner sets center"
+    },
+    {
+      "variable": "--ss-alert-icon-size",
+      "default": "1.25rem",
+      "affects": "decorative icon size"
+    },
+    {
+      "variable": "--ss-alert-icon-offset",
+      "default": ".125rem",
+      "affects": "optical offset of the icon from the first text line"
+    },
+    {
+      "variable": "--ss-alert-body-gap",
+      "default": "--ss-space-1",
+      "affects": "space between title, message and actions inside the body"
+    },
+    {
+      "variable": "--ss-alert-title-size",
+      "default": "--ss-type-lead",
+      "affects": "title size"
+    },
+    {
+      "variable": "--ss-alert-actions-gap",
+      "default": "--ss-space-2",
+      "affects": "space between action links"
+    },
+    {
+      "variable": "--ss-alert-actions-margin",
+      "default": "--ss-space-2",
+      "affects": "space above the action row"
+    },
+    {
+      "variable": "--ss-alert-actions-justify",
+      "default": "flex-start",
+      "affects": "inline alignment of the action row; the banner centres it"
+    },
+    {
+      "variable": "--ss-alert-close-size",
+      "default": "2rem",
+      "affects": "touch target of the close button"
+    },
+    {
+      "variable": "--ss-alert-banner-radius",
+      "default": "0",
+      "affects": "corner radius in the banner variant"
+    },
+    {
+      "variable": "--ss-alert-banner-padding",
+      "default": "--ss-space-3 --ss-component-alert-padding",
+      "affects": "inner padding in the banner variant"
+    },
+    {
+      "variable": "--ss-alert-banner-justify",
+      "default": "center",
+      "affects": "content alignment in the banner variant"
+    }
   ],
   "commerceUse": [
     "cart and checkout validation summaries",

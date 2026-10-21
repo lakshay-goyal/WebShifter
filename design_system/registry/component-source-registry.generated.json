@@ -1,6 +1,6 @@
 {
   "format": "starter-shifter-source-registry-1",
-  "systemVersion": "0.4.0",
+  "systemVersion": "0.5.0",
   "items": [
     {
       "id": "button",
@@ -763,7 +763,11 @@
         "button",
         "grid",
         "product-card",
-        "pagination"
+        "pagination",
+        "rating",
+        "badge",
+        "price",
+        "field"
       ],
       "files": [
         "patterns/commerce/collection-filters/Collection Filters - Pattern.md",
@@ -894,11 +898,20 @@
       "type": "template",
       "dependencies": [
         "collection-filters",
-        "pagination"
+        "pagination",
+        "product-card",
+        "rating",
+        "price",
+        "badge",
+        "select",
+        "checkbox",
+        "button",
+        "field"
       ],
       "files": [
         "templates/collection-page/Collection Page - Page Recipe.md",
         "templates/collection-page/reference/collection-page-reference.html",
+        "templates/collection-page/reference/collection-page.css",
         "templates/collection-page/collection-page.template.json"
       ],
       "status": "reference"
@@ -910,11 +923,18 @@
         "breadcrumbs",
         "media-gallery",
         "purchase-panel",
-        "accordion"
+        "accordion",
+        "product-card",
+        "rating",
+        "delivery-promise",
+        "image",
+        "list",
+        "link"
       ],
       "files": [
         "templates/product-page/Product Detail Page - Page Recipe.md",
         "templates/product-page/reference/product-page-reference.html",
+        "templates/product-page/reference/product-page.css",
         "templates/product-page/product-page.template.json"
       ],
       "status": "reference"
@@ -924,11 +944,16 @@
       "type": "template",
       "dependencies": [
         "cart-summary",
-        "empty-state"
+        "cart-item",
+        "button",
+        "price",
+        "product-card",
+        "link"
       ],
       "files": [
         "templates/cart-page/Cart Page - Page Recipe.md",
         "templates/cart-page/reference/cart-page-reference.html",
+        "templates/cart-page/reference/cart-page.css",
         "templates/cart-page/cart-page.template.json"
       ],
       "status": "reference"
@@ -1022,7 +1047,11 @@
       "id": "order-status",
       "type": "pattern",
       "dependencies": [
-        "badge"
+        "badge",
+        "cart-item",
+        "delivery-promise",
+        "price",
+        "stepper"
       ],
       "files": [
         "patterns/commerce/order-status/Order Status - Pattern.md",

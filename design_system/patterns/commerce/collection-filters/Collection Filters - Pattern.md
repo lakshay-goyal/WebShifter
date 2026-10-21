@@ -2,7 +2,7 @@
 id: collection-filters
 type: pattern
 status: reference
-version: 0.4.0
+version: 0.5.0
 ---
 # Collection filters
 
@@ -39,6 +39,10 @@ Also verify 320px width, 200% text, long labels, keyboard operation, both modes 
 - [Button](../../../components/actions/button/Button%20-%20Component.md)
 - [Responsive grid](../../../layouts/grid/Responsive%20Grid%20-%20Layout.md)
 - [Product card](../../../components/commerce/product-card/Product%20Card%20-%20Component.md)
+- [Rating summary](../../../components/commerce/rating/Rating%20Summary%20-%20Component.md)
+- [Price](../../../components/commerce/price/Price%20-%20Component.md)
+- [Badge](../../../components/content/badge/Badge%20-%20Component.md)
+- [Field wrapper](../../../components/forms/field/Field%20Wrapper%20-%20Component.md)
 - [Pagination](../../../components/navigation/pagination/Pagination%20-%20Component.md)
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-2422)

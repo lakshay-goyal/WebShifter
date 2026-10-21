@@ -3,7 +3,7 @@ id: product-card
 title: Product card
 type: component
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, commerce]
 ---
 # Product card
@@ -64,13 +64,16 @@ Tiles must survive 320px: clamp titles, wrap price parts, hide the delivery line
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `--ss-product-image-ratio` | `4 / 3` | Media aspect ratio (variant-specific defaults). |
-| `--ss-product-card-padding` / `-gap` | card token / `--ss-space-3` | Frame density. |
-| `--ss-product-card-title-size` / `-weight` / `-lines` | body / strong / 2 | Title typography and clamp. |
-| `--ss-product-card-zoom` | `1.03` | Hover media zoom factor. |
-| `--ss-product-card-wishlist-size` | `--ss-control-height` | Wishlist hit area. |
-| `--ss-product-card-star-color` / `-delivery-color` / `-stock-color` | rating / success / warning | Meta line inks. |
-| `--ss-product-card-border-hover` | `--ss-color-text-muted` | Hover and focus-within border. |
+| `--ss-product-image-ratio` | `4 / 5` | Media aspect ratio. |
+| `--ss-product-card-padding` / `-gap` | `0` / `--ss-space-2` | Frame density; the media runs edge-to-edge by default. |
+| `--ss-product-card-body-padding` | `--ss-space-3 var(--ss-space-1) 0` | Body inset under the media. |
+| `--ss-product-card-title-size` / `-weight` / `-lines` | `.875rem` / medium / 2 | Title typography and clamp. |
+| `--ss-product-card-zoom` | `1.035` | Hover media zoom factor. |
+| `--ss-product-card-wishlist-size` | `2.25rem` | Wishlist hit area. |
+| `--ss-product-card-star-color` / `-star-empty-color` | rating-star / border-strong | Rating star inks. |
+| `--ss-product-card-delivery-color` / `-stock-color` | text-muted / warning | Meta line inks. |
+| `--ss-product-card-border-hover` | `--ss-color-text-muted` | Documented hover/focus border hook. |
+| `--ss-product-media-radius` | `--ss-radius-card` | Media corner radius. |
 | `--ss-product-media-radius` | `--ss-card-radius` | Media corner radius. |
 
 ## Dependencies and adoption

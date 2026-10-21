@@ -3,7 +3,7 @@ id: text-input
 title: Text input
 type: component
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, forms]
 ---
 # Text input

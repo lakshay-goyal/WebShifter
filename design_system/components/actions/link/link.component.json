@@ -4,17 +4,70 @@
   "kind": "component",
   "category": "actions",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/actions/link/Link - Component.md",
   "html": "components/actions/link/reference/link-reference.html",
   "css": "components/actions/link/reference/link.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "inline", "values": ["inline", "navigation", "subtle", "cta", "muted"], "attribute": "data-variant", "classPattern": "ss-link--{value}" },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "aliases": ["small", "medium"], "attribute": "data-size", "classPattern": "ss-link--{value}" },
-    { "name": "tone", "type": "string", "default": "default", "values": ["default", "sale"], "attribute": "data-tone", "classPattern": "ss-link--{value}", "note": "Deal ink; the offer wording must carry the meaning because color is never the only signal." },
-    { "name": "current", "type": "boolean", "default": false, "attribute": "aria-current", "values": ["page"], "note": "Navigation links add weight and an underline; other variants keep the bold, un-underlined treatment." },
-    { "name": "disabled", "type": "boolean", "default": false, "attribute": "aria-disabled", "note": "Action-style anchors only; the adapter prevents navigation and keeps the reason available." }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "inline",
+      "values": [
+        "inline",
+        "navigation",
+        "subtle",
+        "cta",
+        "muted"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-link--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "aliases": [
+        "small",
+        "medium"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-link--{value}"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "sale"
+      ],
+      "attribute": "data-tone",
+      "classPattern": "ss-link--{value}",
+      "note": "Deal ink; the offer wording must carry the meaning because color is never the only signal."
+    },
+    {
+      "name": "current",
+      "type": "boolean",
+      "default": false,
+      "attribute": "aria-current",
+      "values": [
+        "page"
+      ],
+      "note": "Navigation links add weight and an underline; other variants keep the bold, un-underlined treatment."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "attribute": "aria-disabled",
+      "note": "Action-style anchors only; the adapter prevents navigation and keeps the reason available."
+    }
   ],
   "states": [
     "hover",
@@ -30,16 +83,56 @@
     "icon-end"
   ],
   "customization": [
-    { "variable": "--ss-link-color", "default": "--ss-color-action", "affects": "resting ink; each variant sets its own" },
-    { "variable": "--ss-link-color-hover", "default": "--ss-color-action-hover", "affects": "hover ink" },
-    { "variable": "--ss-link-visited-color", "default": "resting ink mixed 72% toward --ss-color-text", "affects": "visited tint after real browsing history" },
-    { "variable": "--ss-link-decoration-color", "default": "currentColor", "affects": "underline color; muted and sale set a lighter mix" },
-    { "variable": "--ss-link-underline-offset", "default": ".2em", "affects": "distance between text and underline" },
-    { "variable": "--ss-link-font-size", "default": "inherit", "affects": "label size; sm sets --ss-type-small; --ss-link-sm-font-size and --ss-link-md-font-size retune the steps" },
-    { "variable": "--ss-link-font-weight", "default": "inherit", "affects": "label weight; navigation sets medium, CTA and current set bold" },
-    { "variable": "--ss-link-icon-size", "default": "1em", "affects": "decorative icon size in icon-start and icon-end" },
-    { "variable": "--ss-link-icon-gap", "default": "--ss-space-1", "affects": "space between an icon slot and the label" },
-    { "variable": "--ss-link-list-gap", "default": "--ss-space-4", "affects": "gap inside .ss-link-list rows" }
+    {
+      "variable": "--ss-link-color",
+      "default": "--ss-color-action",
+      "affects": "resting ink; each variant sets its own"
+    },
+    {
+      "variable": "--ss-link-color-hover",
+      "default": "--ss-color-action-hover",
+      "affects": "hover ink"
+    },
+    {
+      "variable": "--ss-link-visited-color",
+      "default": "resting ink mixed 72% toward --ss-color-text",
+      "affects": "visited tint after real browsing history"
+    },
+    {
+      "variable": "--ss-link-decoration-color",
+      "default": "currentColor",
+      "affects": "underline color; muted and sale set a lighter mix"
+    },
+    {
+      "variable": "--ss-link-underline-offset",
+      "default": ".2em",
+      "affects": "distance between text and underline"
+    },
+    {
+      "variable": "--ss-link-font-size",
+      "default": "inherit",
+      "affects": "label size; sm sets --ss-type-small; --ss-link-sm-font-size and --ss-link-md-font-size retune the steps"
+    },
+    {
+      "variable": "--ss-link-font-weight",
+      "default": "inherit",
+      "affects": "label weight; navigation sets medium, CTA and current set bold"
+    },
+    {
+      "variable": "--ss-link-icon-size",
+      "default": "1em",
+      "affects": "decorative icon size in icon-start and icon-end"
+    },
+    {
+      "variable": "--ss-link-icon-gap",
+      "default": "--ss-space-1",
+      "affects": "space between an icon slot and the label"
+    },
+    {
+      "variable": "--ss-link-list-gap",
+      "default": "--ss-space-4",
+      "affects": "gap inside .ss-link-list rows"
+    }
   ],
   "commerceUse": [
     "policy and guidance links in product details",

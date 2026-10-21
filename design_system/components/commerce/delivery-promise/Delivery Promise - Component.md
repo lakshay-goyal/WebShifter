@@ -3,7 +3,7 @@ id: delivery-promise
 title: Delivery promise
 type: component
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, commerce]
 ---
 # Delivery promise

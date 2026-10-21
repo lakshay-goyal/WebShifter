@@ -1,8 +1,8 @@
 /* Component: Image. Ratio, fit, radius, zoom and placeholder fill come from hooks; the wrapper reserves space. */
-.ss-image { @apply block; @apply [inline-size:100%]; @apply [aspect-ratio:var(--ss-image-ratio,4_/_3)]; @apply [border-radius:var(--ss-image-radius,var(--ss-radius-card))]; @apply [background:var(--ss-image-background,var(--ss-color-surface-subtle))]; @apply [overflow:hidden]; }
+.ss-image { @apply block; @apply [inline-size:100%]; @apply [aspect-ratio:var(--ss-image-ratio,4_/_5)]; @apply [border-radius:var(--ss-image-radius,var(--ss-radius-card))]; @apply [background:var(--ss-image-background,var(--ss-color-surface-subtle))]; @apply [overflow:hidden]; }
 .ss-image > img { @apply [display:block]; @apply [inline-size:100%]; @apply [block-size:100%]; @apply [object-fit:var(--ss-image-fit,cover)]; @apply [object-position:var(--ss-image-position,center)]; }
 img.ss-image { @apply [block-size:auto]; @apply [object-fit:var(--ss-image-fit,cover)]; @apply [object-position:var(--ss-image-position,center)]; }
-.ss-image[data-ratio="product"], .ss-image.ss-image--product { --ss-image-ratio:var(--ss-image-ratio-product,4 / 3); }
+.ss-image[data-ratio="product"], .ss-image.ss-image--product { --ss-image-ratio:var(--ss-image-ratio-product,4 / 5); }
 .ss-image[data-ratio="square"], .ss-image.ss-image--square { --ss-image-ratio:var(--ss-image-ratio-square,1 / 1); }
 .ss-image[data-ratio="portrait"], .ss-image.ss-image--portrait { --ss-image-ratio:var(--ss-image-ratio-portrait,4 / 5); }
 .ss-image[data-ratio="wide"], .ss-image.ss-image--wide { --ss-image-ratio:var(--ss-image-ratio-wide,16 / 9); }

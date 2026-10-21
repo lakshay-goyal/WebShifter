@@ -4,15 +4,48 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/content/list/Structured List - Component.md",
   "html": "components/content/list/reference/list-reference.html",
   "css": "components/content/list/reference/list.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "divided", "values": ["divided", "striped", "compact", "inline", "specs", "check"], "attribute": "data-variant", "classPattern": "ss-description-list--{value}" },
-    { "name": "root", "type": "string", "default": "ss-description-list", "values": ["ss-description-list", "ss-list"], "attribute": "class", "note": "ss-list is an accepted alias of the root; both share every hook." },
-    { "name": "benefitList", "type": "string", "default": null, "values": ["ss-list-check"], "attribute": "class", "note": "Companion ul/li bullet list with a CSS tick; not a definition list." }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "divided",
+      "values": [
+        "divided",
+        "striped",
+        "compact",
+        "inline",
+        "specs",
+        "check"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-description-list--{value}"
+    },
+    {
+      "name": "root",
+      "type": "string",
+      "default": "ss-description-list",
+      "values": [
+        "ss-description-list",
+        "ss-list"
+      ],
+      "attribute": "class",
+      "note": "ss-list is an accepted alias of the root; both share every hook."
+    },
+    {
+      "name": "benefitList",
+      "type": "string",
+      "default": null,
+      "values": [
+        "ss-list-check"
+      ],
+      "attribute": "class",
+      "note": "Companion ul/li bullet list with a CSS tick; not a definition list."
+    }
   ],
   "states": [
     "static",
@@ -25,20 +58,76 @@
     "benefit-item"
   ],
   "customization": [
-    { "variable": "--ss-list-gap", "default": "--ss-space-3", "affects": "gap between rows and the row padding; striped sets 0, compact and check set their own" },
-    { "variable": "--ss-list-row-gap", "default": "--ss-space-3", "affects": "gap between the term and the value inside one row" },
-    { "variable": "--ss-list-border-color", "default": "--ss-color-border", "affects": "separator colour of the divided and specs rhythms" },
-    { "variable": "--ss-list-stripe-background", "default": "--ss-color-surface-subtle", "affects": "tint of the odd rows in striped" },
-    { "variable": "--ss-list-compact-gap", "default": "--ss-space-2", "affects": "row gap in compact" },
-    { "variable": "--ss-list-term-weight", "default": "--ss-weight-strong", "affects": "term weight" },
-    { "variable": "--ss-list-specs-label-inline-size", "default": "10rem", "affects": "width of the specs label column (minimum 6rem)" },
-    { "variable": "--ss-list-specs-padding", "default": "--ss-space-2", "affects": "block padding of each specs cell" },
-    { "variable": "--ss-list-specs-label-color", "default": "--ss-color-text-muted", "affects": "ink of the specs label column" },
-    { "variable": "--ss-list-check-gap", "default": "--ss-space-2", "affects": "row gap of the check rhythm" },
-    { "variable": "--ss-list-check-color", "default": "--ss-color-success", "affects": "tick colour" },
-    { "variable": "--ss-list-check-tick-width", "default": "0.4rem", "affects": "tick box width; --ss-list-check-tick-height and --ss-list-check-tick-weight set the rest" },
-    { "variable": "--ss-list-check-tick-offset", "default": "0.25em (-0.1em inside a dt)", "affects": "vertical alignment of the tick against the first line" },
-    { "variable": "--ss-list-check-font-size", "default": "inherit", "affects": "type size of the benefit bullet list" }
+    {
+      "variable": "--ss-list-gap",
+      "default": "--ss-space-3",
+      "affects": "gap between rows and the row padding; striped sets 0, compact and check set their own"
+    },
+    {
+      "variable": "--ss-list-row-gap",
+      "default": "--ss-space-3",
+      "affects": "gap between the term and the value inside one row"
+    },
+    {
+      "variable": "--ss-list-border-color",
+      "default": "--ss-color-border",
+      "affects": "separator colour of the divided and specs rhythms"
+    },
+    {
+      "variable": "--ss-list-stripe-background",
+      "default": "--ss-color-surface-subtle",
+      "affects": "tint of the odd rows in striped"
+    },
+    {
+      "variable": "--ss-list-compact-gap",
+      "default": "--ss-space-2",
+      "affects": "row gap in compact"
+    },
+    {
+      "variable": "--ss-list-term-weight",
+      "default": "--ss-weight-strong",
+      "affects": "term weight"
+    },
+    {
+      "variable": "--ss-list-specs-label-inline-size",
+      "default": "10rem",
+      "affects": "width of the specs label column (minimum 6rem)"
+    },
+    {
+      "variable": "--ss-list-specs-padding",
+      "default": "--ss-space-2",
+      "affects": "block padding of each specs cell"
+    },
+    {
+      "variable": "--ss-list-specs-label-color",
+      "default": "--ss-color-text-muted",
+      "affects": "ink of the specs label column"
+    },
+    {
+      "variable": "--ss-list-check-gap",
+      "default": "--ss-space-2",
+      "affects": "row gap of the check rhythm"
+    },
+    {
+      "variable": "--ss-list-check-color",
+      "default": "--ss-color-success",
+      "affects": "tick colour"
+    },
+    {
+      "variable": "--ss-list-check-tick-width",
+      "default": "0.4rem",
+      "affects": "tick box width; --ss-list-check-tick-height and --ss-list-check-tick-weight set the rest"
+    },
+    {
+      "variable": "--ss-list-check-tick-offset",
+      "default": "0.25em (-0.1em inside a dt)",
+      "affects": "vertical alignment of the tick against the first line"
+    },
+    {
+      "variable": "--ss-list-check-font-size",
+      "default": "inherit",
+      "affects": "type size of the benefit bullet list"
+    }
   ],
   "commerceUse": [
     "electronics and appliance specification panels",

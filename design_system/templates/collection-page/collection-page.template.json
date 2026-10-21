@@ -4,12 +4,20 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "templates/collection-page/Collection Page - Page Recipe.md",
   "html": "templates/collection-page/reference/collection-page-reference.html",
   "dependencies": [
     "collection-filters",
-    "pagination"
+    "pagination",
+    "product-card",
+    "rating",
+    "price",
+    "badge",
+    "select",
+    "checkbox",
+    "button",
+    "field"
   ],
   "metadata": "templates/collection-page/collection-page.template.json",
   "styleFormat": "tailwindcss-4.1.14",
@@ -26,5 +34,6 @@
     "plp",
     "product listing"
   ],
-  "summary": "Title and description \u2192 filters/sort \u2192 result count \u2192 product grid \u2192 pagination."
+  "summary": "Title and description \u2192 filters/sort \u2192 result count \u2192 product grid \u2192 pagination.",
+  "css": "templates/collection-page/reference/collection-page.css"
 }

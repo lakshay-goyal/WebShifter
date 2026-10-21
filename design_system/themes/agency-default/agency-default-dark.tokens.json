@@ -141,6 +141,21 @@
       },
       "rating-subtle": {
         "$value": "{palette.gold-night-soft}"
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.47843137,
+            0.5372549,
+            0.50196078
+          ],
+          "alpha": 1
+        }
+      },
+      "rating-ink": {
+        "$value": "{palette.gold-bright}"
       }
     }
   }

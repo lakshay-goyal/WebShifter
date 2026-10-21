@@ -3,7 +3,7 @@ id: stack
 title: Stack
 type: layout
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, layouts]
 ---
 # Stack

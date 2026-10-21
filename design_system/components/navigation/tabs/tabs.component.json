@@ -4,18 +4,64 @@
   "kind": "component",
   "category": "navigation",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/navigation/tabs/Tabs - Component.md",
   "html": "components/navigation/tabs/reference/tabs-reference.html",
   "css": "components/navigation/tabs/reference/tabs.css",
   "js": "components/navigation/tabs/reference/tabs.js",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "underline", "values": ["underline", "segmented", "pills", "chips"], "aliases": [], "attribute": "data-variant", "classPattern": "ss-tabs--{value}", "note": "chips is the snap-scrolling pill row for mobile category filters; as links it is a filter row without the data-tabs hook, as buttons it is a tab set." },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "aliases": ["small", "medium"], "attribute": "data-size", "classPattern": "ss-tabs--{value}", "note": "sm is 36px on fine pointers and grows back to 44px on coarse pointers." },
-    { "name": "scroll", "type": "boolean", "default": false, "attribute": "data-scroll", "note": "Horizontal snap scroller for the tab row; the chips variant applies it without the attribute." },
-    { "name": "selected", "type": "boolean", "default": false, "attribute": "aria-selected" },
-    { "name": "selectedPreview", "type": "boolean", "default": false, "attribute": "data-selected", "note": "Appearance-only selection for static previews and server-rendered states." }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "underline",
+      "values": [
+        "underline",
+        "segmented",
+        "pills",
+        "chips"
+      ],
+      "aliases": [],
+      "attribute": "data-variant",
+      "classPattern": "ss-tabs--{value}",
+      "note": "chips is the snap-scrolling pill row for mobile category filters; as links it is a filter row without the data-tabs hook, as buttons it is a tab set."
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "aliases": [
+        "small",
+        "medium"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-tabs--{value}",
+      "note": "sm is 36px on fine pointers and grows back to 44px on coarse pointers."
+    },
+    {
+      "name": "scroll",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-scroll",
+      "note": "Horizontal snap scroller for the tab row; the chips variant applies it without the attribute."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": false,
+      "attribute": "aria-selected"
+    },
+    {
+      "name": "selectedPreview",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-selected",
+      "note": "Appearance-only selection for static previews and server-rendered states."
+    }
   ],
   "states": [
     "selected",
@@ -30,18 +76,66 @@
     "scroll-hint"
   ],
   "customization": [
-    { "variable": "--ss-tab-radius", "default": "--ss-radius-control", "affects": "tab radius; the pills and chips variants use the pill radius" },
-    { "variable": "--ss-tab-padding-x", "default": "--ss-control-padding-x", "affects": "inline padding of every tab; the sm size narrows it" },
-    { "variable": "--ss-tabs-gap", "default": "--ss-component-tabs-gap", "affects": "space between tabs; the sm size narrows it" },
-    { "variable": "--ss-tabs-size", "default": "--ss-control-height", "affects": "tab box height; the sm size sets 36px and grows to 44px on coarse pointers" },
-    { "variable": "--ss-tab-accent", "default": "--ss-color-action", "affects": "selected underline color in the underline variant" },
-    { "variable": "--ss-tab-color", "default": "--ss-color-text-muted", "affects": "resting tab label color" },
-    { "variable": "--ss-tab-color-hover", "default": "--ss-color-text", "affects": "hover label color" },
-    { "variable": "--ss-tab-background", "default": "transparent", "affects": "resting tab fill; the chips variant uses the subtle surface" },
-    { "variable": "--ss-tab-background-hover", "default": "transparent", "affects": "hover fill; segmented and chips use a mix of the action color" },
-    { "variable": "--ss-tab-border-color", "default": "transparent", "affects": "resting edge; the chips variant uses a softened border color" },
-    { "variable": "--ss-tab-selected-background", "default": "transparent", "affects": "selected fill; pills and chips use the action color" },
-    { "variable": "--ss-tab-selected-color", "default": "--ss-color-text", "affects": "selected label color" }
+    {
+      "variable": "--ss-tab-radius",
+      "default": "--ss-radius-control",
+      "affects": "tab radius; the pills and chips variants use the pill radius"
+    },
+    {
+      "variable": "--ss-tab-padding-x",
+      "default": "--ss-control-padding-x",
+      "affects": "inline padding of every tab; the sm size narrows it"
+    },
+    {
+      "variable": "--ss-tabs-gap",
+      "default": "--ss-component-tabs-gap",
+      "affects": "space between tabs; the sm size narrows it"
+    },
+    {
+      "variable": "--ss-tabs-size",
+      "default": "--ss-control-height",
+      "affects": "tab box height; the sm size sets 36px and grows to 44px on coarse pointers"
+    },
+    {
+      "variable": "--ss-tab-accent",
+      "default": "--ss-color-action",
+      "affects": "selected underline color in the underline variant"
+    },
+    {
+      "variable": "--ss-tab-color",
+      "default": "--ss-color-text-muted",
+      "affects": "resting tab label color"
+    },
+    {
+      "variable": "--ss-tab-color-hover",
+      "default": "--ss-color-text",
+      "affects": "hover label color"
+    },
+    {
+      "variable": "--ss-tab-background",
+      "default": "transparent",
+      "affects": "resting tab fill; the chips variant uses the subtle surface"
+    },
+    {
+      "variable": "--ss-tab-background-hover",
+      "default": "transparent",
+      "affects": "hover fill; segmented and chips use a mix of the action color"
+    },
+    {
+      "variable": "--ss-tab-border-color",
+      "default": "transparent",
+      "affects": "resting edge; the chips variant uses a softened border color"
+    },
+    {
+      "variable": "--ss-tab-selected-background",
+      "default": "transparent",
+      "affects": "selected fill; pills and chips use the action color"
+    },
+    {
+      "variable": "--ss-tab-selected-color",
+      "default": "--ss-color-text",
+      "affects": "selected label color"
+    }
   ],
   "commerceUse": [
     "product detail pages: details, care, shipping",

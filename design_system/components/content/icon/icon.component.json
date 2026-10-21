@@ -4,15 +4,55 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/content/icon/Icon - Component.md",
   "html": "components/content/icon/reference/icon-reference.html",
   "css": "components/content/icon/reference/icon.css",
   "dependencies": [],
   "props": [
-    { "name": "size", "type": "string", "default": "md", "values": ["xs", "sm", "md", "lg", "xl"], "attribute": "data-size", "classPattern": "ss-icon--{value}" },
-    { "name": "emphasis", "type": "string", "default": "inherit", "values": ["inherit", "muted", "emphasis", "on-action"], "attribute": "data-emphasis", "classPattern": "ss-icon--{value}" },
-    { "name": "tone", "type": "string", "default": null, "values": ["info", "success", "warning", "danger", "sale", "rating"], "attribute": "data-tone", "classPattern": "ss-icon--{value}", "note": "Each tone maps to a semantic token; a tone wins over an emphasis when both are present." }
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-icon--{value}"
+    },
+    {
+      "name": "emphasis",
+      "type": "string",
+      "default": "inherit",
+      "values": [
+        "inherit",
+        "muted",
+        "emphasis",
+        "on-action"
+      ],
+      "attribute": "data-emphasis",
+      "classPattern": "ss-icon--{value}"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "default": null,
+      "values": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "sale",
+        "rating"
+      ],
+      "attribute": "data-tone",
+      "classPattern": "ss-icon--{value}",
+      "note": "Each tone maps to a semantic token; a tone wins over an emphasis when both are present."
+    }
   ],
   "states": [
     "decorative",
@@ -25,9 +65,21 @@
     "text-alternative"
   ],
   "customization": [
-    { "variable": "--ss-icon-size", "default": "1.25rem", "affects": "width and height; data-size sets xs 0.75rem, sm 1rem, md 1.25rem, lg 1.5rem, xl 2rem" },
-    { "variable": "--ss-icon-stroke", "default": "2", "affects": "stroke width of every icon" },
-    { "variable": "--ss-icon-color", "default": "currentColor", "affects": "icon ink; emphasis and tone set it and a wrapper can scope it" }
+    {
+      "variable": "--ss-icon-size",
+      "default": "1.25rem",
+      "affects": "width and height; data-size sets xs 0.75rem, sm 1rem, md 1.25rem, lg 1.5rem, xl 2rem"
+    },
+    {
+      "variable": "--ss-icon-stroke",
+      "default": "2",
+      "affects": "stroke width of every icon"
+    },
+    {
+      "variable": "--ss-icon-color",
+      "default": "currentColor",
+      "affects": "icon ink; emphasis and tone set it and a wrapper can scope it"
+    }
   ],
   "commerceUse": [
     "cart, wishlist and header action icons",

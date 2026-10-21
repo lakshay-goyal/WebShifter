@@ -53,10 +53,10 @@
         "$value": "{palette.blue-soft}"
       },
       "success": {
-        "$value": "{palette.green}"
+        "$value": "{palette.success}"
       },
       "success-subtle": {
-        "$value": "{palette.mint}"
+        "$value": "{palette.success-soft}"
       },
       "sale": {
         "$value": "{palette.flare}"
@@ -69,6 +69,15 @@
       },
       "rating-subtle": {
         "$value": "{palette.gold-soft}"
+      },
+      "border-strong": {
+        "$value": "{palette.line-strong}"
+      },
+      "rating-ink": {
+        "$value": "{palette.gold-ink}"
+      },
+      "rating-star": {
+        "$value": "{palette.gold-star}"
       }
     },
     "font": {

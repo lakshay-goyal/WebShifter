@@ -17,10 +17,10 @@
 .ss-alert--danger, .ss-alert[data-tone="danger"] { --ss-alert-ink:var(--ss-color-danger); --ss-alert-fill:var(--ss-color-danger-subtle); }
 .ss-alert--sale, .ss-alert[data-tone="sale"] { --ss-alert-ink:var(--ss-color-sale); --ss-alert-fill:var(--ss-color-sale-subtle); }
 .ss-alert--neutral, .ss-alert[data-tone="neutral"] { --ss-alert-ink:var(--ss-color-text); --ss-alert-fill:var(--ss-color-surface-subtle); }
-.ss-alert--soft, .ss-alert[data-variant="soft"] { @apply [border-color:var(--ss-alert-border-color,transparent)]; }
+.ss-alert--soft, .ss-alert[data-variant="soft"] { border-color:var(--ss-alert-border-color,color-mix(in srgb, currentColor 16%, transparent)); }
 .ss-alert--outline, .ss-alert[data-variant="outline"] { @apply [background:var(--ss-alert-surface,var(--ss-color-surface))]; @apply [border-color:var(--ss-alert-border-color,currentColor)]; }
 .ss-alert--rail, .ss-alert[data-variant="rail"] { @apply [background:var(--ss-alert-surface,var(--ss-color-surface))]; @apply [border:0]; @apply [border-inline-start:var(--ss-alert-rail-width,var(--ss-space-1))_solid_var(--ss-alert-rail-color,currentColor)]; }
-.ss-alert--banner, .ss-alert[data-variant="banner"] { --ss-alert-radius:var(--ss-alert-banner-radius,0); --ss-alert-padding:var(--ss-alert-banner-padding,var(--ss-space-3)_var(--ss-component-alert-padding)); @apply [inline-size:100%]; @apply [align-items:center]; @apply [justify-content:var(--ss-alert-banner-justify,center)]; @apply [flex-wrap:wrap]; @apply [row-gap:var(--ss-space-2)]; @apply [border-inline-width:0]; @apply [text-align:center]; }
+.ss-alert--banner, .ss-alert[data-variant="banner"] { --ss-alert-radius:var(--ss-alert-banner-radius,0); --ss-alert-padding:var(--ss-alert-banner-padding,var(--ss-space-3) var(--ss-component-alert-padding)); @apply [inline-size:100%]; @apply [align-items:center]; @apply [justify-content:var(--ss-alert-banner-justify,center)]; @apply [flex-wrap:wrap]; @apply [row-gap:var(--ss-space-2)]; @apply [border-inline-width:0]; @apply [text-align:center]; }
 .ss-alert--banner .ss-alert-body, .ss-alert[data-variant="banner"] .ss-alert-body { @apply [flex:0_1_auto]; @apply [justify-items:center]; }
 .ss-alert--banner .ss-alert-icon, .ss-alert[data-variant="banner"] .ss-alert-icon { @apply [margin-block-start:0]; }
 .ss-alert--banner .ss-alert-actions, .ss-alert[data-variant="banner"] .ss-alert-actions { @apply [margin-block-start:0]; @apply [justify-content:center]; }

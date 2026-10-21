@@ -7,9 +7,9 @@
 .ss-badge[data-tone="warning"], .ss-badge.ss-badge--warning { --ss-badge-tone:var(--ss-color-warning); --ss-badge-tone-subtle:var(--ss-color-warning-subtle); }
 .ss-badge[data-tone="danger"], .ss-badge.ss-badge--danger { --ss-badge-tone:var(--ss-color-danger); --ss-badge-tone-subtle:var(--ss-color-danger-subtle); }
 .ss-badge[data-tone="sale"], .ss-badge.ss-badge--sale { --ss-badge-tone:var(--ss-color-sale); --ss-badge-tone-subtle:var(--ss-color-sale-subtle); }
-.ss-badge[data-tone="rating"], .ss-badge.ss-badge--rating { --ss-badge-tone:var(--ss-color-rating); --ss-badge-tone-subtle:var(--ss-color-rating-subtle); }
+.ss-badge[data-tone="rating"], .ss-badge.ss-badge--rating { --ss-badge-tone:var(--ss-color-rating); --ss-badge-tone-subtle:var(--ss-color-rating-subtle); --ss-badge-ink:var(--ss-color-rating-ink); --ss-badge-solid-fill:var(--ss-color-rating-ink); }
 .ss-badge[data-variant="soft"], .ss-badge.ss-badge--soft { --ss-badge-fill:var(--ss-badge-tone-subtle); --ss-badge-ink:var(--ss-badge-tone); }
-.ss-badge[data-variant="solid"], .ss-badge.ss-badge--solid { --ss-badge-fill:var(--ss-badge-tone); --ss-badge-ink:var(--ss-color-surface); }
+.ss-badge[data-variant="solid"], .ss-badge.ss-badge--solid { --ss-badge-fill:var(--ss-badge-solid-fill,var(--ss-badge-tone)); --ss-badge-ink:var(--ss-badge-solid-ink,var(--ss-color-surface)); }
 .ss-badge[data-variant="outline"], .ss-badge.ss-badge--outline { --ss-badge-fill:transparent; --ss-badge-ink:var(--ss-badge-tone); --ss-badge-border-color:currentColor; }
 .ss-badge[data-variant="count"], .ss-badge.ss-badge--count { @apply justify-center; @apply [min-inline-size:var(--ss-badge-count-size,1.25rem)]; @apply [padding:var(--ss-space-0)_var(--ss-space-1)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-badge-background,var(--ss-badge-tone))]; @apply [color:var(--ss-badge-color,var(--ss-color-on-action))]; @apply [font-size:.6875rem]; @apply [font-weight:var(--ss-weight-bold)]; @apply [font-variant-numeric:tabular-nums]; @apply [line-height:1]; @apply [min-block-size:var(--ss-badge-count-size,1.25rem)]; }
 .ss-badge[data-size="xs"], .ss-badge.ss-badge--xs { --ss-badge-font-size:.6875rem; @apply [padding:var(--ss-space-0)_var(--ss-space-1)]; }

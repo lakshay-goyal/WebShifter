@@ -4,14 +4,20 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "templates/product-page/Product Detail Page - Page Recipe.md",
   "html": "templates/product-page/reference/product-page-reference.html",
   "dependencies": [
     "breadcrumbs",
     "media-gallery",
     "purchase-panel",
-    "accordion"
+    "accordion",
+    "product-card",
+    "rating",
+    "delivery-promise",
+    "image",
+    "list",
+    "link"
   ],
   "metadata": "templates/product-page/product-page.template.json",
   "styleFormat": "tailwindcss-4.1.14",
@@ -28,5 +34,6 @@
     "pdp",
     "product detail"
   ],
-  "summary": "Breadcrumbs \u2192 product identity/media \u2192 purchase task \u2192 supporting details."
+  "summary": "Breadcrumbs \u2192 product identity/media \u2192 purchase task \u2192 supporting details.",
+  "css": "templates/product-page/reference/product-page.css"
 }

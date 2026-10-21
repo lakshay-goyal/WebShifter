@@ -3,7 +3,7 @@ id: icon-button
 title: Icon button
 type: component
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, actions]
 ---
 # Icon button

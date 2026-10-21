@@ -3,7 +3,7 @@ id: rating
 title: Rating summary
 type: component
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, commerce, trust]
 ---
 # Rating summary
@@ -61,7 +61,7 @@ At 320px the summary wraps as one unit; do not let stars and score separate acro
 | --- | --- | --- |
 | `--ss-rating-size` | `--ss-type-body` | Text scale. |
 | `--ss-rating-star-size` | `1rem` | Star glyph scale. |
-| `--ss-rating-star-color` | `--ss-color-rating` | Filled stars, bar fills, input selection. |
+| `--ss-rating-star-color` | `--ss-color-rating-star` | Filled stars, bar fills, input selection. |
 | `--ss-rating-empty-color` | `--ss-color-text-muted` | Empty star track. |
 | `--ss-rating-value` | `100%` | Fill percentage (stars and bars). |
 | `--ss-rating-chip-background` / `-color` | success / surface | Chip paint; `data-tone="rating"` switches to the gold token. |

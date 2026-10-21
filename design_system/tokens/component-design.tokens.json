@@ -68,7 +68,11 @@
           "$value": "{semantic.font.heading}"
         },
         "font-size": {
-          "$value": "{type.lead}"
+          "$type": "dimension",
+          "$value": {
+            "value": 1.25,
+            "unit": "rem"
+          }
         },
         "font-weight": {
           "$value": "{weight.bold}"

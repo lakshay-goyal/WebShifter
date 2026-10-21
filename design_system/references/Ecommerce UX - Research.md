@@ -2,6 +2,8 @@
 
 Reviewed 2026-10-18. Public web content; no authenticated checkout or live native-app audit. Search snapshots may be older than this review. No copied logos, product photos or proprietary Figma kits are included.
 
+0.5.0 visual direction: [storefront visual direction](Storefront%20Visual%20Direction%20-%202026.md) records the product-first palette, card, PDP, PLP and header evidence used for the default theme.
+
 Deeper 0.4.0 research: [Ecommerce pattern research](Ecommerce%20Pattern%20Research%20-%202026.md) (marketplace/POD/electronics variant catalog), [Skill component requirements](Skill%20Component%20Requirements%20-%20Brief.md) (storefront-best-practices distilled to per-component musts) and [shadcn API pattern research](Shadcn%20API%20Pattern%20Research%20-%202026.md) (variant-API conventions for the `ss-` model).
 
 | Primary reference | Observation | Agency inference |

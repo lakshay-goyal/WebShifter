@@ -4,12 +4,16 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "patterns/commerce/order-status/Order Status - Pattern.md",
   "html": "patterns/commerce/order-status/reference/order-status-reference.html",
   "css": "patterns/commerce/order-status/reference/order-status.css",
   "dependencies": [
-    "badge"
+    "badge",
+    "cart-item",
+    "delivery-promise",
+    "price",
+    "stepper"
   ],
   "metadata": "patterns/commerce/order-status/order-status.pattern.json",
   "inputs": [

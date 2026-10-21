@@ -3,7 +3,7 @@ id: image
 title: Responsive image
 type: component
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, content]
 ---
 # Responsive image
@@ -22,7 +22,7 @@ Display meaningful imagery with reserved space and appropriate alternatives.
 
 | Need | Variant | Typical commerce use |
 | --- | --- | --- |
-| Product detail media and collection cards | `product` (default, 4:3) | lead image of a product page |
+| Product detail media and collection cards | `product` (default, 4:5) | lead image of a product page |
 | Swatches, thumbnails and aligned grid tiles | `square` (1:1) | variant swatches, collection grid |
 | Fashion crops and lookbook tiles | `portrait` (4:5) | editorial collection tile |
 | Category headers and editorial banners | `wide` (16:9) | campaign banner |
@@ -33,16 +33,16 @@ Display meaningful imagery with reserved space and appropriate alternatives.
 | Product media that answers a hover | `data-zoom` | product grids and gallery leads |
 | Missing file, no approved photo yet | `ss-image-missing` | "Product photo coming soon" |
 
-The `product` frame is **4:3** and is the default for both the component and the product card, so
-product grids line up. A 4:5 fashion crop is now the `portrait` value; a project that still wants the
-old 4:5 product frame sets `--ss-image-ratio-product:4 / 5`, and the old 3:4 portrait frame stays
-available through `--ss-image-ratio-portrait:3 / 4`. No class or attribute name was removed.
+The `product` frame is **4:5** and is the default for both the component and the product card, so
+product grids line up. The generic `portrait` value also defaults to 4:5; a project that wants a wider
+product frame sets `--ss-image-ratio-product:4 / 3`, and an older 3:4 portrait crop is available through
+`--ss-image-ratio-portrait:3 / 4`. No class or attribute name was removed.
 
 ## Anatomy and inputs
 
 | Input / slot | Contract / default |
 | --- | --- |
-| `data-ratio` / `ss-image--*` | `product` 4:3 (default), `square` 1:1, `portrait` 4:5, `wide` 16:9, `video` 16:9 poster, `free` (no reserved ratio), all through `--ss-image-ratio`. |
+| `data-ratio` / `ss-image--*` | `product` 4:5 (default), `square` 1:1, `portrait` 4:5, `wide` 16:9, `video` 16:9 poster, `free` (no reserved ratio), all through `--ss-image-ratio`. |
 | `data-fit` / `ss-image--contain` | `cover` (default) or `contain`; `contain` shows the whole file on the placeholder fill. |
 | `data-radius` / `ss-image--radius-*` | `lg` (theme card radius, default), `md` (control radius), `sm` (small radius), `none`. |
 | `data-zoom` / `ss-image--zoom` | Scales the child file inside the fixed frame on hover and `:focus-within`; transform transition only. |
@@ -93,8 +93,8 @@ even when a file is missing, and use `data-ratio="free"` only where the layout c
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `--ss-image-ratio` | `4 / 3` | Reserved aspect ratio; every `data-ratio` value sets its own. |
-| `--ss-image-ratio-product` / `-square` / `-portrait` / `-wide` / `-video` | `4 / 3` / `1 / 1` / `4 / 5` / `16 / 9` / `16 / 9` | The ratio behind each named frame; `free` sets `auto`. |
+| `--ss-image-ratio` | `4 / 5` | Reserved aspect ratio; every `data-ratio` value sets its own. |
+| `--ss-image-ratio-product` / `-square` / `-portrait` / `-wide` / `-video` | `4 / 5` / `1 / 1` / `4 / 5` / `16 / 9` / `16 / 9` | The ratio behind each named frame; `free` sets `auto`. |
 | `--ss-image-fit` | `cover` | `object-fit` inside the reserved box. |
 | `--ss-image-position` | `center` | `object-position` crop anchor. |
 | `--ss-image-radius` | `--ss-radius-card` | Corner radius of the frame and the image. |

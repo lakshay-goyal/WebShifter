@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "patterns/commerce/collection-filters/Collection Filters - Pattern.md",
   "html": "patterns/commerce/collection-filters/reference/collection-filters-reference.html",
   "css": "patterns/commerce/collection-filters/reference/collection-filters.css",
@@ -14,7 +14,11 @@
     "button",
     "grid",
     "product-card",
-    "pagination"
+    "pagination",
+    "rating",
+    "badge",
+    "price",
+    "field"
   ],
   "js": "patterns/commerce/collection-filters/reference/collection-filters.js",
   "metadata": "patterns/commerce/collection-filters/collection-filters.pattern.json",

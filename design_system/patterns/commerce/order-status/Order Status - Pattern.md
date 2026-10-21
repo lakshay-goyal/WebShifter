@@ -2,7 +2,7 @@
 id: order-status
 type: pattern
 status: reference
-version: 0.4.0
+version: 0.5.0
 ---
 # Order status
 
@@ -22,6 +22,6 @@ One column at narrow widths; wrap long labels and localized time/currency. Do no
 
 ## Dependencies and adoption
 
-`badge`. Load the dependency closure and implement data access in the selected platform. Verify keyboard, 320px, zoom and real service failures before production.
+`badge`, `cart-item`, `delivery-promise`, `price` and `stepper`. Load the dependency closure and implement data access in the selected platform. Verify keyboard, 320px, zoom and real service failures before production.
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=5-3012)

@@ -1,1 +1,57 @@
-<!doctype html><html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Product purchase panel · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"><script src="../../../../components/commerce/quantity-selector/reference/quantity-selector.js" defer></script><script src="purchase-panel.js" defer></script></head><body><main class="ss-demo min-w-0"><header><p>Starter Shifter / commerce pattern</p><h1>Product purchase panel</h1><p>Combine product selection and quantity into one coherent purchase task.</p><a href="../../../../previews/index.html">Catalog</a></header><section class="ss-demo-stage" aria-label="Product purchase panel reference" data-reference><form class="ss-stack ss-purchase-panel" data-purchase-demo><h2>Everyday canvas tote</h2><p class="ss-price"><span class="ss-sr-only">Sale price: </span><strong>USD 32.00</strong> <span class="ss-muted"><span class="ss-sr-only">Regular price: </span><s>USD 40.00</s></span><span class="ss-price-note">Sample price. Tax and delivery fees depend on your checkout details.</span></p><p class="ss-muted">Delivery window pending address. Check item-specific return eligibility before buying.</p><fieldset class="ss-field ss-variants"><legend>Size</legend><label class="ss-choice"><input type="radio" name="size" value="small" checked> Small</label><label class="ss-choice"><input type="radio" name="size" value="large"> Large</label><label class="ss-choice"><input type="radio" name="size" value="xl" disabled> Extra large — sold out</label></fieldset><div class="ss-field"><label for="qty">Quantity</label><div class="ss-quantity" data-quantity><button class="ss-button" type="button" data-step="-1" aria-label="Decrease quantity">−</button><input class="ss-input" id="qty" name="quantity" type="number" min="1" max="10" step="1" value="1" required><button class="ss-button" type="button" data-step="1" aria-label="Increase quantity">+</button></div><p class="ss-field-help">1–10 per order in this sample.</p></div><div class="ss-purchase-action"><button class="ss-button" type="submit">Add to cart</button><p class="ss-demo-note">Interactive sample only; no store cart is connected.</p></div><p role="status" data-purchase-status></p></form></section><p class="ss-demo-note">Illustrative copy and sample data. The reference runs locally; it does not submit, charge, authenticate or modify a store.</p></main><script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>
+<!doctype html>
+<html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Product purchase panel · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"><script src="../../../../components/commerce/quantity-selector/reference/quantity-selector.js" defer></script><script src="purchase-panel.js" defer></script></head>
+<body><main class="ss-demo min-w-0"><header><p>Starter Shifter / commerce pattern</p><h1>Product purchase panel</h1><p>Combine product selection and quantity into one coherent purchase task.</p><a href="../../../../previews/index.html">Catalog</a></header>
+<section class="ss-demo-stage" aria-label="Product purchase panel reference" data-reference>
+<form class="ss-purchase-panel" data-purchase-demo>
+<div class="ss-purchase-heading">
+<p class="ss-purchase-eyebrow">Sample Studio · Everyday collection</p>
+<h2 class="ss-purchase-title">Everyday canvas tote</h2>
+<p class="ss-rating ss-rating--stars ss-purchase-rating" role="img" aria-label="Rated 4.6 out of 5 from 28 sample reviews"><span class="ss-rating-stars" aria-hidden="true" style="--ss-rating-value:92%"><span class="ss-rating-stars-empty">★★★★★</span><span class="ss-rating-stars-fill">★★★★★</span></span><span class="ss-rating-text" aria-hidden="true">4.6</span><span class="ss-rating-count" aria-hidden="true">28 reviews</span></p>
+<p class="ss-price"><span class="ss-sr-only">Sale price: </span><span class="ss-price-current">USD 32.00</span><span class="ss-sr-only">Regular price: </span><s class="ss-price-compare">USD 40.00</s><span class="ss-price-off">20% off</span><span class="ss-price-note">Taxes calculated at checkout. Sample pricing only.</span></p>
+</div>
+<fieldset class="ss-purchase-option ss-variants ss-variants--swatches">
+<legend>Colour <span class="ss-purchase-option-value">Forest</span></legend>
+<div class="ss-variant-options">
+<label class="ss-choice"><input type="radio" name="colour" value="natural"><span class="ss-variant-swatch" style="--ss-variant-swatch-color:#d8cdb9" aria-hidden="true"></span><span class="ss-variant-label">Natural</span></label>
+<label class="ss-choice"><input type="radio" name="colour" value="forest" checked><span class="ss-variant-swatch" style="--ss-variant-swatch-color:#273f35" aria-hidden="true"></span><span class="ss-variant-label">Forest</span></label>
+<label class="ss-choice"><input type="radio" name="colour" value="clay"><span class="ss-variant-swatch" style="--ss-variant-swatch-color:#a86045" aria-hidden="true"></span><span class="ss-variant-label">Clay</span></label>
+</div>
+</fieldset>
+<fieldset class="ss-purchase-option ss-variants ss-variants--chips">
+<legend>Size <span class="ss-purchase-option-value">M</span></legend>
+<div class="ss-variant-options">
+<label class="ss-choice"><input type="radio" name="size" value="small">S</label>
+<label class="ss-choice"><input type="radio" name="size" value="medium" checked>M</label>
+<label class="ss-choice"><input type="radio" name="size" value="large">L</label>
+<label class="ss-choice"><input type="radio" name="size" value="xl" disabled>XL — sold out</label>
+</div>
+</fieldset>
+<div class="ss-purchase-quantity">
+<div class="ss-field">
+<label for="qty">Quantity</label>
+<div class="ss-quantity" data-quantity>
+<button class="ss-quantity-button" type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+<input class="ss-quantity-input ss-input" id="qty" name="quantity" type="number" min="1" max="10" step="1" value="1" required>
+<button class="ss-quantity-button" type="button" data-step="1" aria-label="Increase quantity">+</button>
+</div>
+</div>
+<div class="ss-purchase-actions">
+<button class="ss-button" type="submit">Add to cart</button>
+</div>
+</div>
+<div class="ss-purchase-secondary"><button class="ss-button ss-button--secondary" type="button" data-block>Buy it now</button></div>
+<p class="ss-purchase-note" id="qty-help">1–10 per order. Free returns within 30 days.</p>
+<div class="ss-delivery-promise ss-delivery-promise--soft">
+<ul class="ss-delivery-promise-list">
+<li class="ss-delivery-promise-row"><span class="ss-delivery-promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg></span><span class="ss-delivery-promise-label">Delivery</span><span class="ss-delivery-promise-value">Free delivery over USD 50 · arrives 3–5 business days</span></li>
+<li class="ss-delivery-promise-row"><span class="ss-delivery-promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6"/><path d="M20 12a8 8 0 0 1-13.7 5.6"/><path d="M17.7 3v3.4h-3.4"/><path d="M6.3 21v-3.4h3.4"/></svg></span><span class="ss-delivery-promise-label">Returns</span><span class="ss-delivery-promise-value">Free returns within 30 days</span></li>
+</ul>
+<p class="ss-delivery-promise-note">Sample estimate. The platform confirms the exact window and return window.</p>
+</div>
+<p class="ss-purchase-note">Interactive sample only; no store cart is connected.</p>
+<p role="status" data-purchase-status></p>
+</form>
+</section>
+<p class="ss-demo-note">Illustrative copy and sample data. The reference runs locally; it does not submit, charge, authenticate or modify a store.</p></main>
+<script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>

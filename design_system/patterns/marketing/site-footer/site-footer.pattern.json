@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "marketing",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "patterns/marketing/site-footer/Site Footer - Pattern.md",
   "html": "patterns/marketing/site-footer/reference/site-footer-reference.html",
   "css": "patterns/marketing/site-footer/reference/site-footer.css",

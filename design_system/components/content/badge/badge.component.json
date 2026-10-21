@@ -4,16 +4,64 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/content/badge/Badge - Component.md",
   "html": "components/content/badge/reference/badge-reference.html",
   "css": "components/content/badge/reference/badge.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "soft", "values": ["soft", "solid", "outline", "count"], "attribute": "data-variant", "classPattern": "ss-badge--{value}" },
-    { "name": "tone", "type": "string", "default": "neutral", "values": ["neutral", "info", "success", "warning", "danger", "sale", "rating"], "attribute": "data-tone", "classPattern": "ss-badge--{value}" },
-    { "name": "size", "type": "string", "default": "md", "values": ["xs", "sm", "md"], "attribute": "data-size" },
-    { "name": "shape", "type": "string", "default": "pill", "values": ["pill", "square", "circle"], "attribute": "data-shape", "classPattern": "ss-badge--{value}" }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "soft",
+      "values": [
+        "soft",
+        "solid",
+        "outline",
+        "count"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-badge--{value}"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "default": "neutral",
+      "values": [
+        "neutral",
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "sale",
+        "rating"
+      ],
+      "attribute": "data-tone",
+      "classPattern": "ss-badge--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "xs",
+        "sm",
+        "md"
+      ],
+      "attribute": "data-size"
+    },
+    {
+      "name": "shape",
+      "type": "string",
+      "default": "pill",
+      "values": [
+        "pill",
+        "square",
+        "circle"
+      ],
+      "attribute": "data-shape",
+      "classPattern": "ss-badge--{value}"
+    }
   ],
   "states": [
     "default",
@@ -27,15 +75,51 @@
     "icon"
   ],
   "customization": [
-    { "variable": "--ss-badge-radius", "default": "--ss-radius-pill", "affects": "pill, square or circle radius" },
-    { "variable": "--ss-badge-background", "default": "--ss-color-surface-subtle", "affects": "fill; tone and appearance set their own default" },
-    { "variable": "--ss-badge-color", "default": "--ss-color-text", "affects": "label color" },
-    { "variable": "--ss-badge-border-color", "default": "transparent", "affects": "border; the outline variant uses currentColor" },
-    { "variable": "--ss-badge-font-size", "default": "--ss-component-badge-font-size", "affects": "label size; xs sets 0.6875rem, sm 0.75rem" },
-    { "variable": "--ss-badge-font-weight", "default": "--ss-component-badge-font-weight", "affects": "label weight" },
-    { "variable": "--ss-badge-padding-y", "default": "--ss-space-1", "affects": "block padding" },
-    { "variable": "--ss-badge-padding-x", "default": "--ss-space-2", "affects": "inline padding" },
-    { "variable": "--ss-badge-count-size", "default": "1.25rem", "affects": "count and circle bubble diameter" }
+    {
+      "variable": "--ss-badge-radius",
+      "default": "--ss-radius-pill",
+      "affects": "pill, square or circle radius"
+    },
+    {
+      "variable": "--ss-badge-background",
+      "default": "--ss-color-surface-subtle",
+      "affects": "fill; tone and appearance set their own default"
+    },
+    {
+      "variable": "--ss-badge-color",
+      "default": "--ss-color-text",
+      "affects": "label color"
+    },
+    {
+      "variable": "--ss-badge-border-color",
+      "default": "transparent",
+      "affects": "border; the outline variant uses currentColor"
+    },
+    {
+      "variable": "--ss-badge-font-size",
+      "default": "--ss-component-badge-font-size",
+      "affects": "label size; xs sets 0.6875rem, sm 0.75rem"
+    },
+    {
+      "variable": "--ss-badge-font-weight",
+      "default": "--ss-component-badge-font-weight",
+      "affects": "label weight"
+    },
+    {
+      "variable": "--ss-badge-padding-y",
+      "default": "--ss-space-1",
+      "affects": "block padding"
+    },
+    {
+      "variable": "--ss-badge-padding-x",
+      "default": "--ss-space-2",
+      "affects": "inline padding"
+    },
+    {
+      "variable": "--ss-badge-count-size",
+      "default": "1.25rem",
+      "affects": "count and circle bubble diameter"
+    }
   ],
   "commerceUse": [
     "product media promotion and discount chips (sale tone)",

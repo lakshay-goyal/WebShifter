@@ -63,6 +63,9 @@
 @import "../patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar.css";
 @import "../patterns/trust/consent-banner/reference/consent-banner.css";
 @import "../patterns/commerce/media-gallery/reference/media-gallery.css";
+@import "../templates/collection-page/reference/collection-page.css";
+@import "../templates/product-page/reference/product-page.css";
+@import "../templates/cart-page/reference/cart-page.css";
 @import "../patterns/marketing/testimonial/reference/testimonial.css";
 @import "../components/commerce/delivery-promise/reference/delivery-promise.css";
 @import "../patterns/commerce/order-status/reference/order-status.css";

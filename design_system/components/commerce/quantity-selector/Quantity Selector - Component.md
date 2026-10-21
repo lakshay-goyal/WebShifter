@@ -3,7 +3,7 @@ id: quantity-selector
 title: Quantity selector
 type: component
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, commerce]
 ---
 # Quantity selector

@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "forms",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/forms/date-input/Date Input - Component.md",
   "html": "components/forms/date-input/reference/date-input-reference.html",
   "css": "components/forms/date-input/reference/date-input.css",
@@ -12,11 +12,48 @@
     "text-input"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "outline", "values": ["outline", "filled", "underline"], "attribute": "data-variant", "classPattern": "ss-input--{value}" },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "attribute": "data-size", "classPattern": "ss-input--{value}" },
-    { "name": "value", "type": "string", "default": "—", "attribute": "value" },
-    { "name": "min", "type": "string", "default": "—", "attribute": "min" },
-    { "name": "max", "type": "string", "default": "—", "attribute": "max" }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "filled",
+        "underline"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-input--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-input--{value}"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "\u2014",
+      "attribute": "value"
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "default": "\u2014",
+      "attribute": "min"
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "default": "\u2014",
+      "attribute": "max"
+    }
   ],
   "states": [
     "empty",
@@ -32,10 +69,26 @@
     "help"
   ],
   "customization": [
-    { "variable": "--ss-date-gap", "default": "--ss-space-2", "affects": "space between label, control and help text" },
-    { "variable": "--ss-date-indicator-opacity", "default": ".65", "affects": "opacity of the platform calendar indicator" },
-    { "variable": "--ss-input-radius", "default": "--ss-radius-control", "affects": "shared input shape; the pill field is one override" },
-    { "variable": "--ss-input-min-block-size", "default": "--ss-component-text-input-min-block-size", "affects": "shared input height; coarse pointers raise the date field to 48px" }
+    {
+      "variable": "--ss-date-gap",
+      "default": "--ss-space-2",
+      "affects": "space between label, control and help text"
+    },
+    {
+      "variable": "--ss-date-indicator-opacity",
+      "default": ".65",
+      "affects": "opacity of the platform calendar indicator"
+    },
+    {
+      "variable": "--ss-input-radius",
+      "default": "--ss-radius-control",
+      "affects": "shared input shape; the pill field is one override"
+    },
+    {
+      "variable": "--ss-input-min-block-size",
+      "default": "--ss-component-text-input-min-block-size",
+      "affects": "shared input height; coarse pointers raise the date field to 48px"
+    }
   ],
   "commerceUse": [
     "delivery and pickup date preference at checkout",

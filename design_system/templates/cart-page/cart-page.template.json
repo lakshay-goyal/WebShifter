@@ -4,12 +4,16 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "templates/cart-page/Cart Page - Page Recipe.md",
   "html": "templates/cart-page/reference/cart-page-reference.html",
   "dependencies": [
     "cart-summary",
-    "empty-state"
+    "cart-item",
+    "button",
+    "price",
+    "product-card",
+    "link"
   ],
   "metadata": "templates/cart-page/cart-page.template.json",
   "styleFormat": "tailwindcss-4.1.14",
@@ -23,5 +27,6 @@
   "schemaVersion": 1,
   "order": 65,
   "aliases": [],
-  "summary": "Cart lines \u2192 discount/tax/shipping context \u2192 authoritative totals \u2192 checkout destination."
+  "summary": "Cart lines \u2192 discount/tax/shipping context \u2192 authoritative totals \u2192 checkout destination.",
+  "css": "templates/cart-page/reference/cart-page.css"
 }

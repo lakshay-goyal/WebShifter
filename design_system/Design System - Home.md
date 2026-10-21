@@ -1,11 +1,11 @@
 ---
 aliases: [Agency Design System, Design System Home, Starter Shifter UI]
 tags: [design-system, ecommerce, router]
-version: 0.4.0
+version: 0.5.0
 ---
 # Starter Shifter ecommerce system
 
-Shared UX contracts for storefront, marketplace, grocery and delivery applications. **Client themes vary; trustworthy information, accessible behavior and predictable tasks remain consistent.** Version 0.4.0 regenerates all 45 components as commerce variant libraries (183 variant values, 66 sizes, 35 tones, 502 documented `--ss-*` customization hooks) with new sale/rating tokens and checkout-grade forms; it is a reference library, and live platform acceptance belongs to each client.
+Shared UX contracts for storefront, marketplace, grocery and delivery applications. **Client themes vary; trustworthy information, accessible behavior and predictable tasks remain consistent.** Version 0.5.0 is a product-first storefront refresh: warm neutral surfaces, near-black typography, accessible two-tier borders, shared gold rating versus rating text, and redesigned product cards, header, purchase panel, PLP, PDP and cart examples. All 45 components keep their variant APIs, and every reference page is checked in light/dark and narrow widths. It is a reference library; live platform acceptance belongs to each client.
 
 ## Read only what the task needs
 
@@ -36,4 +36,4 @@ npm run test:browser
 
 Preview at `http://127.0.0.1:4173/previews/`. Generated CSS works offline. Export only the selected dependency closure and record version/hashes. Client releases are explicit; central edits never silently change deployed stores.
 
-[Status](governance/Design%20System%20Status%20and%20Roadmap.md) · [Evidence](references/Ecommerce%20UX%20-%20Research.md) · [Release](releases/Version%200.4.0%20-%20Release%20Notes.md)
+[Status](governance/Design%20System%20Status%20and%20Roadmap.md) · [Evidence](references/Ecommerce%20UX%20-%20Research.md) · [Release](releases/Version%200.5.0%20-%20Release%20Notes.md)

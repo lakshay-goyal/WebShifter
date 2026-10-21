@@ -1,1 +1,12 @@
-/* Product media gallery: composition uses existing layout and component styles. */
+/* Pattern: Product media gallery. One primary frame with tappable thumbnail crops; no autoplay. */
+.ss-product-gallery { @apply grid; @apply [gap:var(--ss-space-3)]; @apply [min-inline-size:0]; }
+.ss-product-gallery-main { @apply relative; @apply [border-radius:var(--ss-radius-card)]; @apply overflow-hidden; @apply [background:var(--ss-color-surface-subtle)]; @apply [min-inline-size:0]; }
+.ss-product-gallery-main img { @apply block; @apply [inline-size:100%]; @apply [aspect-ratio:4_/_5]; @apply object-cover; @apply [transition:transform_450ms_var(--ss-ease-standard)]; }
+.ss-product-gallery-main:hover img { @apply [transform:scale(1.015)]; }
+.ss-product-gallery-thumbs { @apply flex; @apply flex-wrap; @apply [gap:var(--ss-space-2)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-product-gallery-thumb { @apply [inline-size:4rem]; @apply [block-size:5rem]; @apply [flex:none]; @apply [padding:0]; @apply overflow-hidden; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-radius-control)]; @apply [background:var(--ss-color-surface-subtle)]; @apply cursor-pointer; @apply [transition:border-color_var(--ss-duration-fast)_var(--ss-ease-standard),box-shadow_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-product-gallery-thumb img { @apply block; @apply [inline-size:100%]; @apply [block-size:100%]; @apply object-cover; }
+.ss-product-gallery-thumb[aria-pressed="true"] { @apply [border-color:var(--ss-color-text)]; @apply [box-shadow:inset_0_0_0_1px_var(--ss-color-text)]; }
+.ss-product-gallery-thumb:hover { @apply [border-color:var(--ss-color-border-strong)]; }
+.ss-product-gallery-caption { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+@media (max-width:30rem) { .ss-product-gallery-thumb { @apply [inline-size:3.25rem]; @apply [block-size:4rem]; } }

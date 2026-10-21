@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "overlays",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/overlays/dialog/Modal Dialog - Component.md",
   "html": "components/overlays/dialog/reference/dialog-reference.html",
   "css": "components/overlays/dialog/reference/dialog.css",
@@ -13,8 +13,38 @@
   ],
   "js": "components/overlays/dialog/reference/dialog.js",
   "props": [
-    { "name": "variant", "type": "string", "default": "standard", "values": ["standard", "compact", "wide", "media", "confirm"], "attribute": "data-variant", "classPattern": "ss-dialog--{value}" },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md", "lg"], "aliases": ["small", "medium", "large"], "attribute": "data-size", "classPattern": "ss-dialog--{value}", "note": "Width only: 26rem, 34rem, 46rem. The appearance keeps its own padding and layout." }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "standard",
+      "values": [
+        "standard",
+        "compact",
+        "wide",
+        "media",
+        "confirm"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-dialog--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "aliases": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-dialog--{value}",
+      "note": "Width only: 26rem, 34rem, 46rem. The appearance keeps its own padding and layout."
+    }
   ],
   "states": [
     "open",
@@ -35,14 +65,46 @@
     "media-content"
   ],
   "customization": [
-    { "variable": "--ss-dialog-width", "default": "--ss-overlay-width", "affects": "maximum inline size; variants and data-size set it" },
-    { "variable": "--ss-dialog-max-block-size", "default": "calc(100dvh - 2rem)", "affects": "height cap before the body scrolls" },
-    { "variable": "--ss-dialog-radius", "default": "--ss-component-dialog-border-radius", "affects": "corner radius; the media visual copies it" },
-    { "variable": "--ss-dialog-padding", "default": "--ss-component-dialog-padding", "affects": "inner spacing; compact, confirm and media override it" },
-    { "variable": "--ss-dialog-media-padding", "default": "--ss-component-dialog-padding", "affects": "inner spacing of the media summary column" },
-    { "variable": "--ss-dialog-icon-size", "default": "2.5rem", "affects": "round confirmation badge diameter" },
-    { "variable": "--ss-dialog-icon-color", "default": "--ss-color-danger", "affects": "badge ink; the tinted wash is mixed from it" },
-    { "variable": "--ss-dialog-backdrop", "default": "color-mix(in srgb, var(--ss-color-text) 55%, transparent)", "affects": "backdrop scrim color" }
+    {
+      "variable": "--ss-dialog-width",
+      "default": "--ss-overlay-width",
+      "affects": "maximum inline size; variants and data-size set it"
+    },
+    {
+      "variable": "--ss-dialog-max-block-size",
+      "default": "calc(100dvh - 2rem)",
+      "affects": "height cap before the body scrolls"
+    },
+    {
+      "variable": "--ss-dialog-radius",
+      "default": "--ss-component-dialog-border-radius",
+      "affects": "corner radius; the media visual copies it"
+    },
+    {
+      "variable": "--ss-dialog-padding",
+      "default": "--ss-component-dialog-padding",
+      "affects": "inner spacing; compact, confirm and media override it"
+    },
+    {
+      "variable": "--ss-dialog-media-padding",
+      "default": "--ss-component-dialog-padding",
+      "affects": "inner spacing of the media summary column"
+    },
+    {
+      "variable": "--ss-dialog-icon-size",
+      "default": "2.5rem",
+      "affects": "round confirmation badge diameter"
+    },
+    {
+      "variable": "--ss-dialog-icon-color",
+      "default": "--ss-color-danger",
+      "affects": "badge ink; the tinted wash is mixed from it"
+    },
+    {
+      "variable": "--ss-dialog-backdrop",
+      "default": "color-mix(in srgb, var(--ss-color-text) 55%, transparent)",
+      "affects": "backdrop scrim color"
+    }
   ],
   "commerceUse": [
     "quick view of Everyday canvas tote from a product tile",

@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/commerce/cart-item/Cart Item - Component.md",
   "html": "components/commerce/cart-item/reference/cart-item-reference.html",
   "css": "components/commerce/cart-item/reference/cart-item.css",
@@ -12,11 +12,52 @@
     "price"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "row", "values": ["row", "compact", "panel", "mini"], "attribute": "data-variant", "classPattern": "ss-cart-item--{value}", "note": "mini is the cart-popup line: small thumbnail, two-line title, variant line, qty × unit price and the line total." },
-    { "name": "state", "type": "string", "default": "default", "values": ["default", "updating", "failed", "unavailable", "removed"], "attribute": "data-state", "classPattern": "ss-cart-item--{value}" },
-    { "name": "lineKey", "type": "string", "default": "", "affects": "stable platform cart-line identifier; every action targets it" },
-    { "name": "quantity", "type": "number", "default": 1, "affects": "server-confirmed quantity; show the value in .ss-cart-item-quantity-value" },
-    { "name": "savedForLater", "type": "boolean", "default": false, "affects": "renders the .ss-cart-item-save action; the adapter moves the line to the saved list" }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "row",
+      "values": [
+        "row",
+        "compact",
+        "panel",
+        "mini"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-cart-item--{value}",
+      "note": "mini is the cart-popup line: small thumbnail, two-line title, variant line, qty \u00d7 unit price and the line total."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "updating",
+        "failed",
+        "unavailable",
+        "removed"
+      ],
+      "attribute": "data-state",
+      "classPattern": "ss-cart-item--{value}"
+    },
+    {
+      "name": "lineKey",
+      "type": "string",
+      "default": "",
+      "affects": "stable platform cart-line identifier; every action targets it"
+    },
+    {
+      "name": "quantity",
+      "type": "number",
+      "default": 1,
+      "affects": "server-confirmed quantity; show the value in .ss-cart-item-quantity-value"
+    },
+    {
+      "name": "savedForLater",
+      "type": "boolean",
+      "default": false,
+      "affects": "renders the .ss-cart-item-save action; the adapter moves the line to the saved list"
+    }
   ],
   "states": [
     "default",
@@ -40,24 +81,76 @@
     "remove"
   ],
   "customization": [
-    { "variable": "--ss-cart-image-size", "default": "6rem", "affects": "square media size; compact and mini set 3.5rem" },
-    { "variable": "--ss-cart-item-gap", "default": "--ss-component-cart-item-gap", "affects": "gap between media, details and actions" },
-    { "variable": "--ss-cart-item-padding-block", "default": "--ss-component-cart-item-padding-block", "affects": "vertical padding of a line" },
-    { "variable": "--ss-cart-item-radius", "default": "--ss-radius-control", "affects": "media corner radius" },
-    { "variable": "--ss-cart-item-border-color", "default": "--ss-color-border", "affects": "separator and panel border color; states override it" },
-    { "variable": "--ss-cart-item-background", "default": "transparent", "affects": "line fill; panel uses --ss-color-surface, failed tints danger" },
-    { "variable": "--ss-cart-item-panel-radius", "default": "--ss-radius-card", "affects": "corner radius of panel lines" },
-    { "variable": "--ss-cart-item-shadow", "default": "--ss-shadow-subtle", "affects": "elevation of panel lines" },
-    { "variable": "--ss-cart-item-title-size", "default": "--ss-type-body", "affects": "title size; mini sets --ss-type-small" },
-    { "variable": "--ss-cart-item-meta-color", "default": "--ss-color-text-muted", "affects": "colour of variant, quantity and option meta" },
-    { "variable": "--ss-cart-item-note-color", "default": "--ss-color-danger", "affects": "colour of the note line" },
-    { "variable": "--ss-cart-item-action-color", "default": "--ss-color-action", "affects": "save-for-later text colour" },
-    { "variable": "--ss-cart-item-remove-color", "default": "--ss-color-text-muted", "affects": "quiet remove glyph; hover switches to the danger tone" }
+    {
+      "variable": "--ss-cart-image-size",
+      "default": "6rem",
+      "affects": "square media size; compact and mini set 3.5rem"
+    },
+    {
+      "variable": "--ss-cart-item-gap",
+      "default": "--ss-component-cart-item-gap",
+      "affects": "gap between media, details and actions"
+    },
+    {
+      "variable": "--ss-cart-item-padding-block",
+      "default": "--ss-component-cart-item-padding-block",
+      "affects": "vertical padding of a line"
+    },
+    {
+      "variable": "--ss-cart-item-radius",
+      "default": "--ss-radius-control",
+      "affects": "media corner radius"
+    },
+    {
+      "variable": "--ss-cart-item-border-color",
+      "default": "--ss-color-border",
+      "affects": "separator and panel border color; states override it"
+    },
+    {
+      "variable": "--ss-cart-item-background",
+      "default": "transparent",
+      "affects": "line fill; panel uses --ss-color-surface, failed tints danger"
+    },
+    {
+      "variable": "--ss-cart-item-panel-radius",
+      "default": "--ss-radius-card",
+      "affects": "corner radius of panel lines"
+    },
+    {
+      "variable": "--ss-cart-item-shadow",
+      "default": "--ss-shadow-subtle",
+      "affects": "elevation of panel lines"
+    },
+    {
+      "variable": "--ss-cart-item-title-size",
+      "default": "--ss-type-body",
+      "affects": "title size; mini sets --ss-type-small"
+    },
+    {
+      "variable": "--ss-cart-item-meta-color",
+      "default": "--ss-color-text-muted",
+      "affects": "colour of variant, quantity and option meta"
+    },
+    {
+      "variable": "--ss-cart-item-note-color",
+      "default": "--ss-color-danger",
+      "affects": "colour of the note line"
+    },
+    {
+      "variable": "--ss-cart-item-action-color",
+      "default": "--ss-color-action",
+      "affects": "save-for-later text colour"
+    },
+    {
+      "variable": "--ss-cart-item-remove-color",
+      "default": "--ss-color-text-muted",
+      "affects": "quiet remove glyph; hover switches to the danger tone"
+    }
   ],
   "commerceUse": [
     "cart page line list",
     "cart drawer and mini-bag",
-    "cart popup line with thumbnail, variant line and qty × price",
+    "cart popup line with thumbnail, variant line and qty \u00d7 price",
     "checkout order review",
     "saved-for-later and back-in-stock lines"
   ],

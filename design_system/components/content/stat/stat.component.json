@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/content/stat/Metric Card - Component.md",
   "html": "components/content/stat/reference/stat-reference.html",
   "css": "components/content/stat/reference/stat.css",
@@ -12,11 +12,61 @@
     "card"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "standard", "values": ["standard", "soft", "inline", "compact"], "attribute": "data-variant", "classPattern": "ss-stat--{value}" },
-    { "name": "trend", "type": "string", "default": null, "values": ["up", "down", "flat"], "attribute": "data-trend", "classPattern": "ss-stat--{value}" },
-    { "name": "tone", "type": "string", "default": null, "values": ["sale", "success"], "attribute": "data-tone", "note": "Value ink the trend cannot express; sale marks an amount the shopper actually saved." },
-    { "name": "state", "type": "string", "default": "current", "values": ["current", "stale", "loading", "unavailable"], "attribute": "data-state" },
-    { "name": "busy", "type": "boolean", "default": false, "attribute": "aria-busy", "note": "Set while the value is being fetched; pair with data-state=loading." }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "standard",
+      "values": [
+        "standard",
+        "soft",
+        "inline",
+        "compact"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-stat--{value}"
+    },
+    {
+      "name": "trend",
+      "type": "string",
+      "default": null,
+      "values": [
+        "up",
+        "down",
+        "flat"
+      ],
+      "attribute": "data-trend",
+      "classPattern": "ss-stat--{value}"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "default": null,
+      "values": [
+        "sale",
+        "success"
+      ],
+      "attribute": "data-tone",
+      "note": "Value ink the trend cannot express; sale marks an amount the shopper actually saved."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "current",
+      "values": [
+        "current",
+        "stale",
+        "loading",
+        "unavailable"
+      ],
+      "attribute": "data-state"
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "default": false,
+      "attribute": "aria-busy",
+      "note": "Set while the value is being fetched; pair with data-state=loading."
+    }
   ],
   "states": [
     "current",
@@ -31,19 +81,71 @@
     "note"
   ],
   "customization": [
-    { "variable": "--ss-stat-size", "default": "--ss-type-h2", "affects": "value size; inline and compact set their own" },
-    { "variable": "--ss-stat-inline-size", "default": "--ss-type-lead", "affects": "value size of the inline variant" },
-    { "variable": "--ss-stat-compact-size", "default": "--ss-type-h3", "affects": "value size of the compact variant" },
-    { "variable": "--ss-stat-unavailable-size", "default": "--ss-type-lead", "affects": "value size when the metric is unavailable" },
-    { "variable": "--ss-stat-value-color", "default": "inherit", "affects": "value ink; data-tone overrides it" },
-    { "variable": "--ss-stat-sale-color", "default": "--ss-color-sale", "affects": "value ink for data-tone=sale" },
-    { "variable": "--ss-stat-label-size", "default": "--ss-type-small", "affects": "label size" },
-    { "variable": "--ss-stat-label-color", "default": "--ss-color-text-muted", "affects": "label ink" },
-    { "variable": "--ss-stat-note-color", "default": "--ss-color-text-muted", "affects": "note ink; stale switches it to the warning tone" },
-    { "variable": "--ss-stat-trend-up-color", "default": "--ss-color-success", "affects": "tone of data-trend=up; --ss-stat-trend-down-color sets data-trend=down" },
-    { "variable": "--ss-stat-stale-border-color", "default": "--ss-color-warning", "affects": "border of the stale card" },
-    { "variable": "--ss-stat-grid-min", "default": "14rem", "affects": "minimum column width of ss-stat-grid" },
-    { "variable": "--ss-stat-grid-gap", "default": "--ss-space-4", "affects": "gap of ss-stat-grid" }
+    {
+      "variable": "--ss-stat-size",
+      "default": "--ss-type-h2",
+      "affects": "value size; inline and compact set their own"
+    },
+    {
+      "variable": "--ss-stat-inline-size",
+      "default": "--ss-type-lead",
+      "affects": "value size of the inline variant"
+    },
+    {
+      "variable": "--ss-stat-compact-size",
+      "default": "--ss-type-h3",
+      "affects": "value size of the compact variant"
+    },
+    {
+      "variable": "--ss-stat-unavailable-size",
+      "default": "--ss-type-lead",
+      "affects": "value size when the metric is unavailable"
+    },
+    {
+      "variable": "--ss-stat-value-color",
+      "default": "inherit",
+      "affects": "value ink; data-tone overrides it"
+    },
+    {
+      "variable": "--ss-stat-sale-color",
+      "default": "--ss-color-sale",
+      "affects": "value ink for data-tone=sale"
+    },
+    {
+      "variable": "--ss-stat-label-size",
+      "default": "--ss-type-small",
+      "affects": "label size"
+    },
+    {
+      "variable": "--ss-stat-label-color",
+      "default": "--ss-color-text-muted",
+      "affects": "label ink"
+    },
+    {
+      "variable": "--ss-stat-note-color",
+      "default": "--ss-color-text-muted",
+      "affects": "note ink; stale switches it to the warning tone"
+    },
+    {
+      "variable": "--ss-stat-trend-up-color",
+      "default": "--ss-color-success",
+      "affects": "tone of data-trend=up; --ss-stat-trend-down-color sets data-trend=down"
+    },
+    {
+      "variable": "--ss-stat-stale-border-color",
+      "default": "--ss-color-warning",
+      "affects": "border of the stale card"
+    },
+    {
+      "variable": "--ss-stat-grid-min",
+      "default": "14rem",
+      "affects": "minimum column width of ss-stat-grid"
+    },
+    {
+      "variable": "--ss-stat-grid-gap",
+      "default": "--ss-space-4",
+      "affects": "gap of ss-stat-grid"
+    }
   ],
   "commerceUse": [
     "store dashboard revenue, orders and refund tiles",

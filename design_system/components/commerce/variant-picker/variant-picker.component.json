@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "commerce",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/commerce/variant-picker/Variant Picker - Component.md",
   "html": "components/commerce/variant-picker/reference/variant-picker-reference.html",
   "css": "components/commerce/variant-picker/reference/variant-picker.css",
@@ -12,13 +12,61 @@
     "radio"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "chips", "values": ["chips", "swatches", "image-swatches", "tiles", "dropdown"], "attribute": "data-variant", "classPattern": "ss-variants--{value}", "note": "dropdown is one native <select> for 10+ options; the radio-group pattern stays for every other variant." },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "attribute": "data-size" },
-    { "name": "options", "type": "array", "default": [], "affects": "one label + radio per value; availability comes from product data" },
-    { "name": "selected", "type": "string", "default": "", "affects": "checked radio within the named group" },
-    { "name": "swatchColor", "type": "string", "default": "", "affects": "per-option --ss-variant-swatch-color value" },
-    { "name": "image", "type": "string", "default": "", "affects": "per-option thumbnail for image-swatches; decorative alt because the name labels the option" },
-    { "name": "note", "type": "string", "default": "", "affects": ".ss-variant-note copy when a combination is not available; the adapter says which combinations exist" }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "chips",
+      "values": [
+        "chips",
+        "swatches",
+        "image-swatches",
+        "tiles",
+        "dropdown"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-variants--{value}",
+      "note": "dropdown is one native <select> for 10+ options; the radio-group pattern stays for every other variant."
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "attribute": "data-size"
+    },
+    {
+      "name": "options",
+      "type": "array",
+      "default": [],
+      "affects": "one label + radio per value; availability comes from product data"
+    },
+    {
+      "name": "selected",
+      "type": "string",
+      "default": "",
+      "affects": "checked radio within the named group"
+    },
+    {
+      "name": "swatchColor",
+      "type": "string",
+      "default": "",
+      "affects": "per-option --ss-variant-swatch-color value"
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "default": "",
+      "affects": "per-option thumbnail for image-swatches; decorative alt because the name labels the option"
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "default": "",
+      "affects": ".ss-variant-note copy when a combination is not available; the adapter says which combinations exist"
+    }
   ],
   "states": [
     "unselected",
@@ -40,16 +88,56 @@
     "select"
   ],
   "customization": [
-    { "variable": "--ss-variant-radius", "default": "--ss-radius-control", "affects": "chip, tile and select corner radius" },
-    { "variable": "--ss-variant-gap", "default": "--ss-component-variant-picker-gap", "affects": "space between options; sm uses --ss-variant-sm-gap" },
-    { "variable": "--ss-variant-selected-border", "default": "--ss-color-action", "affects": "selected border, inset ring and swatch ring" },
-    { "variable": "--ss-variant-swatch-size", "default": "1.5rem", "affects": "diameter of the colour circle; swatch variants fall back to 2.5rem, keep 40-48px on storefronts" },
-    { "variable": "--ss-variant-swatch-target-size", "default": "2.5rem", "affects": "swatch-variant default when --ss-variant-swatch-size is not set" },
-    { "variable": "--ss-variant-swatch-color", "default": "--ss-color-surface-subtle", "affects": "per-option colour value; set inline from product data" },
-    { "variable": "--ss-variant-image-size", "default": "2.5rem", "affects": "thumbnail square in image-swatches" },
-    { "variable": "--ss-variant-image-radius", "default": "--ss-radius-small", "affects": "thumbnail corner radius" },
-    { "variable": "--ss-variant-note-color", "default": "--ss-color-warning", "affects": "colour of the group-level availability note" },
-    { "variable": "--ss-variant-select-max", "default": "24rem", "affects": "maximum inline size of the dropdown select" }
+    {
+      "variable": "--ss-variant-radius",
+      "default": "--ss-radius-control",
+      "affects": "chip, tile and select corner radius"
+    },
+    {
+      "variable": "--ss-variant-gap",
+      "default": "--ss-component-variant-picker-gap",
+      "affects": "space between options; sm uses --ss-variant-sm-gap"
+    },
+    {
+      "variable": "--ss-variant-selected-border",
+      "default": "--ss-color-action",
+      "affects": "selected border, inset ring and swatch ring"
+    },
+    {
+      "variable": "--ss-variant-swatch-size",
+      "default": "1.5rem",
+      "affects": "diameter of the colour circle; swatch variants fall back to 2.5rem, keep 40-48px on storefronts"
+    },
+    {
+      "variable": "--ss-variant-swatch-target-size",
+      "default": "2.5rem",
+      "affects": "swatch-variant default when --ss-variant-swatch-size is not set"
+    },
+    {
+      "variable": "--ss-variant-swatch-color",
+      "default": "--ss-color-surface-subtle",
+      "affects": "per-option colour value; set inline from product data"
+    },
+    {
+      "variable": "--ss-variant-image-size",
+      "default": "2.5rem",
+      "affects": "thumbnail square in image-swatches"
+    },
+    {
+      "variable": "--ss-variant-image-radius",
+      "default": "--ss-radius-small",
+      "affects": "thumbnail corner radius"
+    },
+    {
+      "variable": "--ss-variant-note-color",
+      "default": "--ss-color-warning",
+      "affects": "colour of the group-level availability note"
+    },
+    {
+      "variable": "--ss-variant-select-max",
+      "default": "24rem",
+      "affects": "maximum inline size of the dropdown select"
+    }
   ],
   "commerceUse": [
     "product detail size and colour selection",

@@ -4,7 +4,7 @@
   "kind": "pattern",
   "category": "commerce",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "patterns/commerce/cart-summary/Cart Summary - Pattern.md",
   "html": "patterns/commerce/cart-summary/reference/cart-summary-reference.html",
   "css": "patterns/commerce/cart-summary/reference/cart-summary.css",

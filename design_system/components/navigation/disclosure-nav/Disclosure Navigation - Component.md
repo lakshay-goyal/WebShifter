@@ -3,7 +3,7 @@ id: disclosure-nav
 title: Disclosure navigation
 type: component
 status: reference
-version: 0.4.0
+version: 0.5.0
 tags: [design-system, navigation]
 ---
 # Disclosure navigation

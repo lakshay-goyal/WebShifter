@@ -28,7 +28,7 @@ def main():
     fragments={};sources={};styles=[];scripts={}
     for id in selected:
         e=byid[id];text=(ROOT/e['html']).read_text()
-        match=re.search(r'data-reference>\s*(.*?)\s*</section><p class="ss-demo-note">',text,re.S)
+        match=re.search(r'data-reference>\s*(.*?)\s*</section>\s*<p class="ss-demo-note">',text,re.S)
         if not match:raise ValueError('Missing export boundary: '+id)
         fragments[id]=re.sub(r'(?:\.\./)+assets/product-placeholder\.svg','../assets/product-placeholder.svg',match[1])
         if e.get('css'):styles.append(e['css'])

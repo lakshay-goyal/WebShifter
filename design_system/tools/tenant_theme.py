@@ -37,7 +37,7 @@ def export(config):
             patch=light
             if selected_mode=='dark':patch=patch|build.flatten(build.read(cfg['themes']['agency-default']['dark']))|build.flatten(build.read(modes['dark']))
             merged=base|patch|overrides
-            pairs=[('text','canvas',4.5),('text','surface',4.5),('text-muted','surface',4.5),('on-action','action',4.5),('on-action','action-hover',4.5),('focus','surface',3),('border','surface',3)]
+            pairs=[('text','canvas',4.5),('text','surface',4.5),('text-muted','surface',4.5),('on-action','action',4.5),('on-action','action-hover',4.5),('focus','surface',3),('border-strong','surface',3)]
             for fg,bg,minimum in pairs:
                 a,b=sorted(luminance(build.resolve('semantic.color.'+k,merged)[0]) for k in (fg,bg))
                 if (b+.05)/(a+.05)<minimum:raise ValueError(f'Contrast below {minimum}: {selected_brand}/{selected_mode} {fg}/{bg}')

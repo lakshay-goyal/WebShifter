@@ -7,7 +7,7 @@
   },
   "tokenOverrides": {
     "semantic.radius.control": {
-      "value": 8,
+      "value": 6,
       "unit": "px"
     },
     "semantic.radius.card": {

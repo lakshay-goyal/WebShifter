@@ -2,7 +2,7 @@
 
 [Components](../components/Components%20-%20Library.md) · [Contribution template](../governance/Component%20Documentation%20-%20Authoring%20Template.md) · [Universal contract](Universal%20Component%20Contract%20-%20Guide.md)
 
-Read this before adding or changing any component in `components/`. It is the working standard for the 0.4.x commerce variant library: every component is a multi-variant, fully tweakable building block that a codegen agent can select and re-shape for a client storefront.
+Read this before adding or changing any component in `components/`. It is the working standard for the 0.5.x commerce variant library: every component is a multi-variant, fully tweakable building block that a codegen agent can select and re-shape for a client storefront.
 
 ## 1. Why the variant-first model
 
@@ -54,7 +54,7 @@ Contract (`<Name> - Component.md`): frontmatter (`id`, `title`, `type: component
 
 Metadata (`<id>.component.json`): extend `props` (name, type, default, `values`, aliases, `attribute`, `classPattern`), `states`, `slots`, `customization`, `commerceUse`. Keep `order`, `aliases`, `figma`, `tokenRoles`, `styleFormat`, `summary`. Version stays until the release bump.
 
-## 6. Target variant matrix (authoritative for 0.4.0)
+## 6. Target variant matrix (authoritative for 0.5.0)
 
 Actions:
 

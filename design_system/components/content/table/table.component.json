@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/content/table/Data Table - Component.md",
   "html": "components/content/table/reference/table-reference.html",
   "css": "components/content/table/reference/table.css",
@@ -12,11 +12,55 @@
     "badge"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "standard", "values": ["standard", "striped", "minimal", "cards"], "attribute": "data-variant", "classPattern": "ss-table--{value}" },
-    { "name": "size", "type": "string", "default": "md", "values": ["sm", "md"], "attribute": "data-size", "classPattern": "ss-table--{value}" },
-    { "name": "sticky", "type": "boolean", "default": false, "attribute": "data-sticky", "note": "Sticks the heading row to the top of its scroll region with an opaque token background." },
-    { "name": "cellLabel", "type": "string", "default": null, "attribute": "data-label", "note": "Printed above the value in cards mode; the text must match the column heading." },
-    { "name": "numeric", "type": "string", "default": null, "values": ["ss-table-numeric", "ss-table-num"], "attribute": "class", "note": "End-aligned cell with tabular numerals and no wrapping; both class names are supported." }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "standard",
+      "values": [
+        "standard",
+        "striped",
+        "minimal",
+        "cards"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-table--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-table--{value}"
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-sticky",
+      "note": "Sticks the heading row to the top of its scroll region with an opaque token background."
+    },
+    {
+      "name": "cellLabel",
+      "type": "string",
+      "default": null,
+      "attribute": "data-label",
+      "note": "Printed above the value in cards mode; the text must match the column heading."
+    },
+    {
+      "name": "numeric",
+      "type": "string",
+      "default": null,
+      "values": [
+        "ss-table-numeric",
+        "ss-table-num"
+      ],
+      "attribute": "class",
+      "note": "End-aligned cell with tabular numerals and no wrapping; both class names are supported."
+    }
   ],
   "states": [
     "row-hover",
@@ -33,22 +77,86 @@
     "empty"
   ],
   "customization": [
-    { "variable": "--ss-table-cell-padding", "default": "--ss-space-3", "affects": "cell padding; the sm size sets --ss-space-2 and relaxes it on coarse pointers" },
-    { "variable": "--ss-table-cell-min-inline-size", "default": "5rem", "affects": "minimum cell width; keeps text columns readable and lets the labelled region scroll instead of squeezing a column to one character" },
-    { "variable": "--ss-table-border-color", "default": "--ss-color-border", "affects": "cell, header and card rules" },
-    { "variable": "--ss-table-header-color", "default": "--ss-color-text", "affects": "column heading text" },
-    { "variable": "--ss-table-header-background", "default": "--ss-color-surface-subtle", "affects": "header row fill; minimal sets transparent" },
-    { "variable": "--ss-table-row-hover", "default": "--ss-color-surface-subtle", "affects": "row hover fill; striped uses --ss-color-accent-subtle and cards sets transparent" },
-    { "variable": "--ss-table-stripe-background", "default": "--ss-color-surface-subtle", "affects": "even-row tint in striped" },
-    { "variable": "--ss-table-sticky-background", "default": "header background", "affects": "opaque fill of the sticky heading row; minimal falls back to --ss-color-surface" },
-    { "variable": "--ss-table-sticky-offset", "default": "0", "affects": "sticky offset for pages with a sticky site header" },
-    { "variable": "--ss-table-sticky-z", "default": "1", "affects": "stacking of the sticky heading row" },
-    { "variable": "--ss-table-card-background", "default": "--ss-color-surface", "affects": "card fill in cards mode" },
-    { "variable": "--ss-table-card-border-color", "default": "table border colour", "affects": "card border in cards mode" },
-    { "variable": "--ss-table-card-radius", "default": "--ss-radius-control", "affects": "card corner radius in cards mode" },
-    { "variable": "--ss-table-card-padding", "default": "--ss-space-4", "affects": "card padding in cards mode" },
-    { "variable": "--ss-table-label-color", "default": "--ss-color-text-muted", "affects": "generated cell label in cards mode" },
-    { "variable": "--ss-table-scroll-max-block-size", "default": "none", "affects": "bounds the scroll region so data-sticky has something to stick inside" }
+    {
+      "variable": "--ss-table-cell-padding",
+      "default": "--ss-space-3",
+      "affects": "cell padding; the sm size sets --ss-space-2 and relaxes it on coarse pointers"
+    },
+    {
+      "variable": "--ss-table-cell-min-inline-size",
+      "default": "5rem",
+      "affects": "minimum cell width; keeps text columns readable and lets the labelled region scroll instead of squeezing a column to one character"
+    },
+    {
+      "variable": "--ss-table-border-color",
+      "default": "--ss-color-border",
+      "affects": "cell, header and card rules"
+    },
+    {
+      "variable": "--ss-table-header-color",
+      "default": "--ss-color-text",
+      "affects": "column heading text"
+    },
+    {
+      "variable": "--ss-table-header-background",
+      "default": "--ss-color-surface-subtle",
+      "affects": "header row fill; minimal sets transparent"
+    },
+    {
+      "variable": "--ss-table-row-hover",
+      "default": "--ss-color-surface-subtle",
+      "affects": "row hover fill; striped uses --ss-color-accent-subtle and cards sets transparent"
+    },
+    {
+      "variable": "--ss-table-stripe-background",
+      "default": "--ss-color-surface-subtle",
+      "affects": "even-row tint in striped"
+    },
+    {
+      "variable": "--ss-table-sticky-background",
+      "default": "header background",
+      "affects": "opaque fill of the sticky heading row; minimal falls back to --ss-color-surface"
+    },
+    {
+      "variable": "--ss-table-sticky-offset",
+      "default": "0",
+      "affects": "sticky offset for pages with a sticky site header"
+    },
+    {
+      "variable": "--ss-table-sticky-z",
+      "default": "1",
+      "affects": "stacking of the sticky heading row"
+    },
+    {
+      "variable": "--ss-table-card-background",
+      "default": "--ss-color-surface",
+      "affects": "card fill in cards mode"
+    },
+    {
+      "variable": "--ss-table-card-border-color",
+      "default": "table border colour",
+      "affects": "card border in cards mode"
+    },
+    {
+      "variable": "--ss-table-card-radius",
+      "default": "--ss-radius-control",
+      "affects": "card corner radius in cards mode"
+    },
+    {
+      "variable": "--ss-table-card-padding",
+      "default": "--ss-space-4",
+      "affects": "card padding in cards mode"
+    },
+    {
+      "variable": "--ss-table-label-color",
+      "default": "--ss-color-text-muted",
+      "affects": "generated cell label in cards mode"
+    },
+    {
+      "variable": "--ss-table-scroll-max-block-size",
+      "default": "none",
+      "affects": "bounds the scroll region so data-sticky has something to stick inside"
+    }
   ],
   "commerceUse": [
     "customer order history and order detail line items",

@@ -31,7 +31,7 @@ Discover IDs with `python3 tools/find.py QUERY`; use `tools/context.py` for stag
 
 ## Reference submaps
 
-73 stable IDs; 41 in the ecommerce dependency closure. All IDs, including optional references, remain discoverable.
+73 stable IDs; 43 in the ecommerce dependency closure. All IDs, including optional references, remain discoverable.
 
 - [component / actions](navigation/Actions%20-%20Component%20Navigation.md)
 - [component / forms](navigation/Forms%20-%20Component%20Navigation.md)

@@ -2,7 +2,7 @@
 id: content-page
 type: template
 status: reference
-version: 0.4.0
+version: 0.5.0
 ---
 # Editorial content page
 

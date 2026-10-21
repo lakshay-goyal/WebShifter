@@ -2,7 +2,7 @@
 id: cart-page
 type: template
 status: reference
-version: 0.4.0
+version: 0.5.0
 ---
 # Cart page
 
@@ -32,7 +32,9 @@ Also verify mobile layout, keyboard/focus, actual error recovery, mode contrast 
 
 ## Dependencies
 
+- [Cart item](../../components/commerce/cart-item/Cart%20Item%20-%20Component.md)
 - [Cart summary](../../patterns/commerce/cart-summary/Cart%20Summary%20-%20Pattern.md)
-- [Empty state](../../components/feedback/empty-state/Empty%20State%20-%20Component.md)
+- [Product card](../../components/commerce/product-card/Product%20Card%20-%20Component.md)
+- [Button](../../components/actions/button/Button%20-%20Component.md)
 
 [Figma design](https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=6-1862)

@@ -4,7 +4,7 @@
   "kind": "template",
   "category": "pages",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "templates/onboarding-page/Onboarding Page - Page Recipe.md",
   "html": "templates/onboarding-page/reference/onboarding-page-reference.html",
   "dependencies": [

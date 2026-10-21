@@ -4,16 +4,57 @@
   "kind": "component",
   "category": "content",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/content/card/Card - Component.md",
   "html": "components/content/card/reference/card-reference.html",
   "css": "components/content/card/reference/card.css",
   "dependencies": [],
   "props": [
-    { "name": "variant", "type": "string", "default": "bordered", "values": ["bordered", "soft", "raised", "plain"], "attribute": "data-variant", "classPattern": "ss-card--{value}" },
-    { "name": "padding", "type": "string", "default": "md", "values": ["none", "sm", "md", "lg"], "attribute": "data-padding", "classPattern": "ss-card--padding-{value}" },
-    { "name": "interactive", "type": "boolean", "default": false, "attribute": "data-interactive", "classPattern": "ss-card--interactive", "note": "Hover and focus-within change paint and shadow only; the card is never the control." },
-    { "name": "state", "type": "string", "default": null, "values": ["selected"], "attribute": "data-state", "classPattern": "ss-card--{value}", "note": "Visual echo of a checked checkbox or radio; the control carries the state." }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "bordered",
+      "values": [
+        "bordered",
+        "soft",
+        "raised",
+        "plain"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-card--{value}"
+    },
+    {
+      "name": "padding",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "none",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "attribute": "data-padding",
+      "classPattern": "ss-card--padding-{value}"
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-interactive",
+      "classPattern": "ss-card--interactive",
+      "note": "Hover and focus-within change paint and shadow only; the card is never the control."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": null,
+      "values": [
+        "selected"
+      ],
+      "attribute": "data-state",
+      "classPattern": "ss-card--{value}",
+      "note": "Visual echo of a checked checkbox or radio; the control carries the state."
+    }
   ],
   "states": [
     "static",
@@ -31,29 +72,121 @@
     "actions"
   ],
   "customization": [
-    { "variable": "--ss-card-radius", "default": "--ss-radius-card", "affects": "corner radius of every surface" },
-    { "variable": "--ss-card-padding", "default": "--ss-component-card-padding", "affects": "inner padding; the data-padding axis and plain set their own" },
-    { "variable": "--ss-card-padding-none", "default": "0", "affects": "padding step for media-first tiles" },
-    { "variable": "--ss-card-padding-sm", "default": "--ss-space-3", "affects": "padding step for dense rows" },
-    { "variable": "--ss-card-padding-md", "default": "--ss-component-card-padding", "affects": "default padding step" },
-    { "variable": "--ss-card-padding-lg", "default": "--ss-space-6", "affects": "padding step for editorial panels" },
-    { "variable": "--ss-card-background", "default": "--ss-component-card-background", "affects": "fill; each variant sets its own" },
-    { "variable": "--ss-card-border-color", "default": "--ss-color-border", "affects": "border and default footer separator colour" },
-    { "variable": "--ss-card-border-width", "default": "--ss-border-thin", "affects": "border weight" },
-    { "variable": "--ss-card-border-color-hover", "default": "--ss-color-text-muted", "affects": "border colour while an interactive card is hovered or holds focus" },
-    { "variable": "--ss-card-shadow", "default": "no shadow", "affects": "resting elevation; raised uses --ss-shadow-subtle" },
-    { "variable": "--ss-card-shadow-hover", "default": "--ss-shadow-subtle", "affects": "elevation while an interactive card is hovered or holds focus" },
-    { "variable": "--ss-card-ring", "default": "no ring", "affects": "ring shadow slot; selected fills it with the action ring" },
-    { "variable": "--ss-card-ring-width", "default": "--ss-border-strong", "affects": "ring thickness of the selected state" },
-    { "variable": "--ss-card-selected-border", "default": "--ss-color-action", "affects": "border colour of the selected state" },
-    { "variable": "--ss-card-selected-ring", "default": "40% action ring", "affects": "ring paint of the selected state" },
-    { "variable": "--ss-card-gap", "default": "--ss-space-4", "affects": "space between subparts" },
-    { "variable": "--ss-card-media-ratio", "default": "16 / 9", "affects": "aspect ratio of the card media frame" },
-    { "variable": "--ss-card-media-radius", "default": "--ss-radius-control", "affects": "corner radius of the card media frame" },
-    { "variable": "--ss-card-title-size", "default": "--ss-type-lead", "affects": "title size" },
-    { "variable": "--ss-card-title-font-weight", "default": "--ss-weight-strong", "affects": "title weight" },
-    { "variable": "--ss-card-description-color", "default": "--ss-color-text-muted", "affects": "description ink; selected strengthens it to --ss-color-text" },
-    { "variable": "--ss-card-footer-border-color", "default": "card border colour", "affects": "footer separator colour" }
+    {
+      "variable": "--ss-card-radius",
+      "default": "--ss-radius-card",
+      "affects": "corner radius of every surface"
+    },
+    {
+      "variable": "--ss-card-padding",
+      "default": "--ss-component-card-padding",
+      "affects": "inner padding; the data-padding axis and plain set their own"
+    },
+    {
+      "variable": "--ss-card-padding-none",
+      "default": "0",
+      "affects": "padding step for media-first tiles"
+    },
+    {
+      "variable": "--ss-card-padding-sm",
+      "default": "--ss-space-3",
+      "affects": "padding step for dense rows"
+    },
+    {
+      "variable": "--ss-card-padding-md",
+      "default": "--ss-component-card-padding",
+      "affects": "default padding step"
+    },
+    {
+      "variable": "--ss-card-padding-lg",
+      "default": "--ss-space-6",
+      "affects": "padding step for editorial panels"
+    },
+    {
+      "variable": "--ss-card-background",
+      "default": "--ss-component-card-background",
+      "affects": "fill; each variant sets its own"
+    },
+    {
+      "variable": "--ss-card-border-color",
+      "default": "--ss-color-border",
+      "affects": "border and default footer separator colour"
+    },
+    {
+      "variable": "--ss-card-border-width",
+      "default": "--ss-border-thin",
+      "affects": "border weight"
+    },
+    {
+      "variable": "--ss-card-border-color-hover",
+      "default": "--ss-color-text-muted",
+      "affects": "border colour while an interactive card is hovered or holds focus"
+    },
+    {
+      "variable": "--ss-card-shadow",
+      "default": "no shadow",
+      "affects": "resting elevation; raised uses --ss-shadow-subtle"
+    },
+    {
+      "variable": "--ss-card-shadow-hover",
+      "default": "--ss-shadow-subtle",
+      "affects": "elevation while an interactive card is hovered or holds focus"
+    },
+    {
+      "variable": "--ss-card-ring",
+      "default": "no ring",
+      "affects": "ring shadow slot; selected fills it with the action ring"
+    },
+    {
+      "variable": "--ss-card-ring-width",
+      "default": "--ss-border-strong",
+      "affects": "ring thickness of the selected state"
+    },
+    {
+      "variable": "--ss-card-selected-border",
+      "default": "--ss-color-action",
+      "affects": "border colour of the selected state"
+    },
+    {
+      "variable": "--ss-card-selected-ring",
+      "default": "40% action ring",
+      "affects": "ring paint of the selected state"
+    },
+    {
+      "variable": "--ss-card-gap",
+      "default": "--ss-space-4",
+      "affects": "space between subparts"
+    },
+    {
+      "variable": "--ss-card-media-ratio",
+      "default": "16 / 9",
+      "affects": "aspect ratio of the card media frame"
+    },
+    {
+      "variable": "--ss-card-media-radius",
+      "default": "--ss-radius-control",
+      "affects": "corner radius of the card media frame"
+    },
+    {
+      "variable": "--ss-card-title-size",
+      "default": "--ss-type-lead",
+      "affects": "title size"
+    },
+    {
+      "variable": "--ss-card-title-font-weight",
+      "default": "--ss-weight-strong",
+      "affects": "title weight"
+    },
+    {
+      "variable": "--ss-card-description-color",
+      "default": "--ss-color-text-muted",
+      "affects": "description ink; selected strengthens it to --ss-color-text"
+    },
+    {
+      "variable": "--ss-card-footer-border-color",
+      "default": "card border colour",
+      "affects": "footer separator colour"
+    }
   ],
   "commerceUse": [
     "order history rows and order detail records",

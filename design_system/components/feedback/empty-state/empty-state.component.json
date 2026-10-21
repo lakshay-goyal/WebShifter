@@ -4,7 +4,7 @@
   "kind": "component",
   "category": "feedback",
   "status": "reference",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "doc": "components/feedback/empty-state/Empty State - Component.md",
   "html": "components/feedback/empty-state/reference/empty-state-reference.html",
   "css": "components/feedback/empty-state/reference/empty-state.css",
@@ -12,7 +12,20 @@
     "button"
   ],
   "props": [
-    { "name": "variant", "type": "string", "default": "plain", "values": ["plain", "panel", "inline", "search"], "attribute": "data-variant", "classPattern": "ss-empty--{value}", "note": "search is the no-results page treatment: taller block padding plus a suggestions list" }
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "plain",
+      "values": [
+        "plain",
+        "panel",
+        "inline",
+        "search"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-empty--{value}",
+      "note": "search is the no-results page treatment: taller block padding plus a suggestions list"
+    }
   ],
   "states": [
     "first use",
@@ -29,26 +42,106 @@
     "actions"
   ],
   "customization": [
-    { "variable": "--ss-empty-padding", "default": "--ss-space-12 --ss-space-4", "affects": "padding of the plain and panel variants" },
-    { "variable": "--ss-empty-padding-compact", "default": "--ss-space-4", "affects": "padding of the inline variant" },
-    { "variable": "--ss-empty-radius", "default": "--ss-component-empty-state-border-radius", "affects": "corner radius of the panel frame" },
-    { "variable": "--ss-empty-background", "default": "transparent", "affects": "panel fill" },
-    { "variable": "--ss-empty-border-color", "default": "--ss-color-border", "affects": "panel dashed border colour" },
-    { "variable": "--ss-empty-icon-size", "default": "3rem", "affects": "icon chip size; --ss-empty-icon-size-compact (2.25rem) applies to the inline variant" },
-    { "variable": "--ss-empty-icon-size-compact", "default": "2.25rem", "affects": "icon chip size in the inline variant" },
-    { "variable": "--ss-empty-icon-glyph-size", "default": "1.5rem", "affects": "decorative glyph inside the chip" },
-    { "variable": "--ss-empty-icon-fill", "default": "--ss-color-surface-subtle", "affects": "icon chip fill" },
-    { "variable": "--ss-empty-icon-ink", "default": "--ss-color-text-muted", "affects": "icon glyph colour" },
-    { "variable": "--ss-empty-title-size", "default": "--ss-type-lead", "affects": "title size; the inline variant overrides it with the body size" },
-    { "variable": "--ss-empty-description-color", "default": "--ss-color-text-muted", "affects": "description colour" },
-    { "variable": "--ss-empty-description-width", "default": "--ss-layout-reading", "affects": "description line length" },
-    { "variable": "--ss-empty-suggestions-gap", "default": "--ss-space-2", "affects": "spacing of the suggestions list; the row gap and column gap differ" },
-    { "variable": "--ss-empty-suggestions-margin", "default": "--ss-space-1", "affects": "space above the suggestions list" },
-    { "variable": "--ss-empty-actions-gap", "default": "--ss-space-3", "affects": "space between the recovery actions" },
-    { "variable": "--ss-empty-search-gap", "default": "--ss-space-3", "affects": "gap inside the search variant" },
-    { "variable": "--ss-empty-search-padding", "default": "--ss-space-16", "affects": "block padding of the search variant" },
-    { "variable": "--ss-empty-search-padding-inline", "default": "--ss-space-4", "affects": "inline padding of the search variant" },
-    { "variable": "--ss-empty-search-description-width", "default": "32rem", "affects": "description line length in the search variant" }
+    {
+      "variable": "--ss-empty-padding",
+      "default": "--ss-space-12 --ss-space-4",
+      "affects": "padding of the plain and panel variants"
+    },
+    {
+      "variable": "--ss-empty-padding-compact",
+      "default": "--ss-space-4",
+      "affects": "padding of the inline variant"
+    },
+    {
+      "variable": "--ss-empty-radius",
+      "default": "--ss-component-empty-state-border-radius",
+      "affects": "corner radius of the panel frame"
+    },
+    {
+      "variable": "--ss-empty-background",
+      "default": "transparent",
+      "affects": "panel fill"
+    },
+    {
+      "variable": "--ss-empty-border-color",
+      "default": "--ss-color-border",
+      "affects": "panel dashed border colour"
+    },
+    {
+      "variable": "--ss-empty-icon-size",
+      "default": "3rem",
+      "affects": "icon chip size; --ss-empty-icon-size-compact (2.25rem) applies to the inline variant"
+    },
+    {
+      "variable": "--ss-empty-icon-size-compact",
+      "default": "2.25rem",
+      "affects": "icon chip size in the inline variant"
+    },
+    {
+      "variable": "--ss-empty-icon-glyph-size",
+      "default": "1.5rem",
+      "affects": "decorative glyph inside the chip"
+    },
+    {
+      "variable": "--ss-empty-icon-fill",
+      "default": "--ss-color-surface-subtle",
+      "affects": "icon chip fill"
+    },
+    {
+      "variable": "--ss-empty-icon-ink",
+      "default": "--ss-color-text-muted",
+      "affects": "icon glyph colour"
+    },
+    {
+      "variable": "--ss-empty-title-size",
+      "default": "--ss-type-lead",
+      "affects": "title size; the inline variant overrides it with the body size"
+    },
+    {
+      "variable": "--ss-empty-description-color",
+      "default": "--ss-color-text-muted",
+      "affects": "description colour"
+    },
+    {
+      "variable": "--ss-empty-description-width",
+      "default": "--ss-layout-reading",
+      "affects": "description line length"
+    },
+    {
+      "variable": "--ss-empty-suggestions-gap",
+      "default": "--ss-space-2",
+      "affects": "spacing of the suggestions list; the row gap and column gap differ"
+    },
+    {
+      "variable": "--ss-empty-suggestions-margin",
+      "default": "--ss-space-1",
+      "affects": "space above the suggestions list"
+    },
+    {
+      "variable": "--ss-empty-actions-gap",
+      "default": "--ss-space-3",
+      "affects": "space between the recovery actions"
+    },
+    {
+      "variable": "--ss-empty-search-gap",
+      "default": "--ss-space-3",
+      "affects": "gap inside the search variant"
+    },
+    {
+      "variable": "--ss-empty-search-padding",
+      "default": "--ss-space-16",
+      "affects": "block padding of the search variant"
+    },
+    {
+      "variable": "--ss-empty-search-padding-inline",
+      "default": "--ss-space-4",
+      "affects": "inline padding of the search variant"
+    },
+    {
+      "variable": "--ss-empty-search-description-width",
+      "default": "32rem",
+      "affects": "description line length in the search variant"
+    }
   ],
   "commerceUse": [
     "no search results with suggestion links to real collections",
