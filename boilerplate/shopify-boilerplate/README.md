@@ -4,6 +4,22 @@ A Bun + Turborepo monorepo for Shopify agency work. It contains a Hydrogen
 storefront, an embedded admin app with extensions and Functions, an Expo mobile
 storefront, shared commerce/design/AI/UCP packages, and a local agent service.
 
+## Engineering knowledge vault
+
+Open `shopify-vault/` as a vault in Obsidian, or start at the
+[vault home](shopify-vault/00-Start/Home.md) and
+[task router](shopify-vault/00-Start/Task%20Router.md). It includes repo-specific
+architecture, service guides, extension activation, UI consistency, implementation
+playbooks, dated official sources, and an agent maintenance schema. The
+[coverage note](shopify-vault/00-Start/Coverage%20and%20Freshness.md) explains review
+depth and freshness; live schemas must still be checked before API changes.
+
+```bash
+python3 shopify-vault/tools/wiki.py search "cart identity"
+python3 shopify-vault/tools/wiki.py lint --strict
+python3 shopify-vault/tools/wiki.py repo-audit
+```
+
 > Built from `setups.md`. Steps that need a real Shopify organization, store,
 > payment account, or device signing credentials are marked manual below. They
 > cannot be completed by a terminal scaffold.

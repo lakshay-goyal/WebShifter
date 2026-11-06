@@ -1,0 +1,168 @@
+{
+  "nodes": [
+    {
+      "id": "map",
+      "type": "file",
+      "file": "02-Architecture/Service Map.md",
+      "x": 0,
+      "y": 0,
+      "width": 520,
+      "height": 240,
+      "color": "1"
+    },
+    {
+      "id": "web",
+      "type": "file",
+      "file": "03-Storefront/Hydrogen Architecture.md",
+      "x": -660,
+      "y": -360,
+      "width": 520,
+      "height": 240,
+      "color": "2"
+    },
+    {
+      "id": "mobile",
+      "type": "file",
+      "file": "03-Storefront/Mobile and Checkout Kit.md",
+      "x": -660,
+      "y": 0,
+      "width": 520,
+      "height": 240,
+      "color": "2"
+    },
+    {
+      "id": "identity",
+      "type": "file",
+      "file": "02-Architecture/Identity and Trust Boundaries.md",
+      "x": 0,
+      "y": -360,
+      "width": 520,
+      "height": 240,
+      "color": "4"
+    },
+    {
+      "id": "admin",
+      "type": "file",
+      "file": "04-Admin/Embedded App and App Bridge.md",
+      "x": 660,
+      "y": -360,
+      "width": 520,
+      "height": 240,
+      "color": "3"
+    },
+    {
+      "id": "extensions",
+      "type": "file",
+      "file": "05-Extensions/Extension Inventory.md",
+      "x": 660,
+      "y": 0,
+      "width": 520,
+      "height": 240,
+      "color": "3"
+    },
+    {
+      "id": "services",
+      "type": "file",
+      "file": "06-Commerce/Service Selection.md",
+      "x": 0,
+      "y": 360,
+      "width": 520,
+      "height": 240,
+      "color": "5"
+    },
+    {
+      "id": "agents",
+      "type": "file",
+      "file": "07-Agents/UCP and Buyer Agents.md",
+      "x": -660,
+      "y": 360,
+      "width": 520,
+      "height": 240,
+      "color": "6"
+    },
+    {
+      "id": "ops",
+      "type": "file",
+      "file": "08-Operations/Verification Matrix.md",
+      "x": 660,
+      "y": 360,
+      "width": 520,
+      "height": 240,
+      "color": "4"
+    }
+  ],
+  "edges": [
+    {
+      "id": "0",
+      "fromNode": "map",
+      "fromSide": "bottom",
+      "toNode": "web",
+      "toSide": "top",
+      "label": "buyer UI"
+    },
+    {
+      "id": "1",
+      "fromNode": "map",
+      "fromSide": "bottom",
+      "toNode": "mobile",
+      "toSide": "top",
+      "label": "public native"
+    },
+    {
+      "id": "2",
+      "fromNode": "map",
+      "fromSide": "bottom",
+      "toNode": "admin",
+      "toSide": "top",
+      "label": "merchant"
+    },
+    {
+      "id": "3",
+      "fromNode": "map",
+      "fromSide": "bottom",
+      "toNode": "extensions",
+      "toSide": "top",
+      "label": "Shopify targets"
+    },
+    {
+      "id": "4",
+      "fromNode": "identity",
+      "fromSide": "bottom",
+      "toNode": "map",
+      "toSide": "top",
+      "label": "verified actors"
+    },
+    {
+      "id": "5",
+      "fromNode": "map",
+      "fromSide": "bottom",
+      "toNode": "services",
+      "toSide": "top",
+      "label": "commerce resources"
+    },
+    {
+      "id": "6",
+      "fromNode": "agents",
+      "fromSide": "bottom",
+      "toNode": "map",
+      "toSide": "top",
+      "label": "negotiated tools"
+    },
+    {
+      "id": "7",
+      "fromNode": "extensions",
+      "fromSide": "bottom",
+      "toNode": "ops",
+      "toSide": "top",
+      "label": "activate + verify"
+    },
+    {
+      "id": "8",
+      "fromNode": "services",
+      "fromSide": "bottom",
+      "toNode": "ops",
+      "toSide": "top",
+      "label": "operational evidence"
+    }
+  ]
+}

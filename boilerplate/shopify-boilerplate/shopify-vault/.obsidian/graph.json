@@ -1,0 +1,8 @@
+{
+  "search": "-path:raw/ -path:90-Sources/ -path:templates/",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": false,
+  "localJumps": 1
+}

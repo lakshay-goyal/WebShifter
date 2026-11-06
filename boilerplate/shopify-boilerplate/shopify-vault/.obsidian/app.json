@@ -1,0 +1,12 @@
+{
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "absolute",
+  "useMarkdownLinks": false,
+  "attachmentFolderPath": "raw/assets",
+  "showUnsupportedFiles": true,
+  "userIgnoreFilters": [
+    "raw/",
+    "tools/"
+  ],
+  "readableLineLength": true
+}

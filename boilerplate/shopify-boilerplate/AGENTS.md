@@ -1,5 +1,13 @@
 # Shopify engineering rules
 
+## Repository knowledge vault
+
+- Start Shopify work at [the vault home](shopify-vault/00-Start/Home.md), then use [the task router](shopify-vault/00-Start/Task%20Router.md) and [index](shopify-vault/index.md) to read only the relevant notes.
+- Check [versions](shopify-vault/01-Repository/Version%20Matrix.md), [capability status](shopify-vault/01-Repository/Capability%20Matrix.md), and [known gaps](shopify-vault/01-Repository/Consistency%20Register.md) against current code. The wiki is dated context, not proof of activation or a substitute for live official schema verification.
+- Follow [the wiki maintenance schema](shopify-vault/AGENTS.md) when adding durable findings: preserve raw snapshots, update affected notes and the index, append the log, and run `python3 shopify-vault/tools/wiki.py lint --strict`.
+
+## Engineering requirements
+
 - Read the relevant official Shopify schema and docs before changing an API integration.
 - Keep Admin/private tokens and model credentials in server-only environments.
 - Derive merchant identity from verified sessions; isolate every client's secrets and data.

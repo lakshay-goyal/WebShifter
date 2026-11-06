@@ -1,0 +1,55 @@
+---
+title: "UI and design consistency"
+type: "topic"
+updated: "2026-11-06"
+status: "guidance"
+summary: "Generate components that preserve this template’s semantic styling and commerce contracts."
+sources: ["hydrogen-products", "hydrogen-cart", "polaris"]
+repo_paths: ["apps/storefront/app/tokens.css", "apps/storefront/app/app.css", "apps/storefront/app/components/ProductCard.tsx", "apps/storefront/app/root.tsx", "packages/design-tokens/tokens.json", "apps/mobile/App.tsx"]
+tags: ["shopify", "storefront"]
+api_versions: []
+---
+
+# UI and design consistency
+
+## Actual token ownership
+
+The storefront imports Tailwind then `tokens.css` from `app.css`. Web styling defines surfaces, text, interactive states, sale/status colors, typography, layout, and drawer classes. The current primary web brand is burgundy (`#5d0707`) with derived hover/active/accent colors. System fonts are intentional in the current token file.
+
+`packages/design-tokens/tokens.json` separately defines a green brand (`#245B47`) and a few spacing/radius values. Native styles hardcode similar green values. Neither is automatically synchronized with storefront CSS. Treat this as a documented mapping gap, not proof of one shared design system. The token file's inherited comments mention tooling absent from this repo; do not run nonexistent scripts.
+
+## Component generation rules
+
+- Reuse semantic classes such as `bg-surface`, `text-on-surface`, `text-on-surface-secondary`, `border-border`, `rounded-button`, and existing `type-*` typography.
+- Keep Shopify fixed payment branding where required; do not recolor provider marks as ordinary primary buttons.
+- Reuse existing product/card fragments, providers, cart/search drawer helpers, and shop layout data. Never duplicate a root catalog fetch merely to render a badge or logo.
+- Represent loading, empty, disabled, sold-out, pending, error, and success explicitly. Commerce success comes from returned API state.
+- Use the selected variant for price, availability, image, and add-to-cart identity. A card's minimum price is not a guarantee that every variant costs that amount.
+- Keep native styling/platform components, admin Polaris, and extension web components in their supported environments; shared brand semantics do not mean shared DOM/CSS.
+
+## Cross-surface brand change
+
+Before changing tokens, list web CSS semantic names, native values, and shared JSON roles. Choose a canonical semantic contract and mapping strategy, then update all authorized surfaces together with visual QA. Do not overwrite working web styles just because the package is named `design-tokens`. Avoid changing React versions as part of a branding task.
+
+## Acceptance
+
+Compare at mobile/tablet/desktop widths with real long titles, absent images, zero results, sale/no-sale, mixed variant availability, and different currencies. Test keyboard/focus/reduced motion and preserve the main landmark/skip link. Check [[03-Storefront/Media and Performance]] before adding heavy animation, fonts, or image libraries.
+
+## Related notes
+
+[[03-Storefront/Accessibility]] · [[03-Storefront/Products and Variants]] · [[09-Playbooks/Build a Storefront Component]]
+
+## Official sources
+
+- [hydrogen-products](https://shopify.dev/docs/storefronts/hydrogen/products) · [[90-Sources/hydrogen-products]]
+- [hydrogen-cart](https://shopify.dev/docs/storefronts/hydrogen/cart) · [[90-Sources/hydrogen-cart]]
+- [polaris](https://shopify.dev/docs/api/polaris) · [[90-Sources/polaris]]
+
+## Repository evidence
+
+- [apps/storefront/app/tokens.css](../../apps/storefront/app/tokens.css)
+- [apps/storefront/app/app.css](../../apps/storefront/app/app.css)
+- [apps/storefront/app/components/ProductCard.tsx](../../apps/storefront/app/components/ProductCard.tsx)
+- [apps/storefront/app/root.tsx](../../apps/storefront/app/root.tsx)
+- [packages/design-tokens/tokens.json](../../packages/design-tokens/tokens.json)
+- [apps/mobile/App.tsx](../../apps/mobile/App.tsx)
