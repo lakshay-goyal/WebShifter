@@ -6,10 +6,9 @@ do not record a feature as working without the evidence listed.
 | Area | Result in this repository | Evidence | Remaining work |
 |---|---|---|---|
 | Workspace / Git / CI | Bun workspaces, Turbo tasks, GitHub Actions validate workflow | `bun install`, `turbo` dry runs | Run CI on the client repository |
-| Liquid | Skeleton theme in `themes/liquid`, Turbo workspace `@agency/theme` | `bun run check:theme` (40 files, no offenses), included in `turbo run typecheck` / `build` | Store preview, content, accessibility, QA |
 | Hydrogen | 2026.10.2 React Router template | typecheck + production build (`dist/client`, `dist/server`) | Link store, accounts, Oxygen deploy |
 | Admin app | React Router template with Prisma sessions | typecheck + production build + `shopify app build` | Real app record, install, production DB/host |
-| Extensions / Functions | 15 official scaffolds | all bundles build; 12 Function tests pass | Target placement, plan eligibility, activation |
+| Extensions / Functions | 14 official scaffolds | all bundles build; 12 Function tests pass | Target placement, plan eligibility, activation |
 | Webhooks | uninstall, scopes update, product update, 3 compliance routes | typecheck | Real delivery, duplicate, retry, cleanup |
 | Commerce package | Public Storefront client, product/cart operations | 2 unit tests | Generated operation types, buyer context |
 | Mobile | Expo 58 + Checkout Kit 4.0.0 screen | typecheck | Dev build, OAuth, device tests, EAS signing |
@@ -33,14 +32,12 @@ bun install
 bun run typecheck
 bun run test
 bun run build
-bun run check:theme
-bun run theme:dev     # manual, against the dev store
 cd apps/admin && bunx shopify app build --skip-dependencies-installation
 ```
 
 ## Not executed
 
-Shopify login, app creation/linking, theme preview/push, Hydrogen link/env pull,
+Shopify login, app creation/linking, Hydrogen link/env pull,
 authenticated store operations, native builds, EAS signing, Oxygen/host
 deployments, and real webhook deliveries. These require external accounts and
 must be completed per client.

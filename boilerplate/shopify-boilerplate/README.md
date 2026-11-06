@@ -1,9 +1,8 @@
 # Shopify agency starter
 
-A Bun + Turborepo monorepo for Shopify agency work. It contains a Liquid theme,
-a Hydrogen storefront, an embedded admin app with extensions and Functions, an
-Expo mobile storefront, shared commerce/design/AI/UCP packages, and a local agent
-service.
+A Bun + Turborepo monorepo for Shopify agency work. It contains a Hydrogen
+storefront, an embedded admin app with extensions and Functions, an Expo mobile
+storefront, shared commerce/design/AI/UCP packages, and a local agent service.
 
 > Built from `setups.md`. Steps that need a real Shopify organization, store,
 > payment account, or device signing credentials are marked manual below. They
@@ -15,10 +14,9 @@ service.
 apps/
   storefront/          Hydrogen 2026.10 React Router storefront (Oxygen-compatible)
   admin/               Embedded Shopify app (React Router, App Bridge, Prisma)
-    extensions/        15 official extension scaffolds (see table below)
+    extensions/        14 official extension scaffolds (see table below)
   mobile/              Expo / React Native storefront with Checkout Kit
   agent-service/       Local AI integration shell (health endpoint only)
-themes/liquid/         Shopify Skeleton theme, workspace package `@agency/theme`
 packages/
   commerce/            Framework-free Storefront GraphQL client + operations
   design-tokens/       Shared brand tokens
@@ -58,23 +56,12 @@ bun run dev            # turbo run dev --parallel
 bun run typecheck
 bun run test
 bun run build
-bun run check:theme    # turbo run check --filter=@agency/theme
-
-bun run theme:dev      # shopify theme dev for themes/liquid
-bun run theme:pull     # pull the store's theme into themes/liquid
-bun run theme:push     # push themes/liquid as an unpublished review theme
 
 bun run --cwd apps/storefront dev
 bun run --cwd apps/mobile dev
 bun run --cwd apps/admin dev
 bun run --cwd apps/agent-service dev
 ```
-
-The Liquid theme is the `@agency/theme` workspace package. Its `build`,
-`typecheck`, and `check` tasks all run `shopify theme check`, so the theme is
-validated by the same `turbo run typecheck` / `turbo run build` commands as the
-JavaScript apps. Set `SHOPIFY_STORE=your-store.myshopify.com` before using the
-theme dev/pull/push commands.
 
 Admin extension bundle validation:
 
@@ -91,10 +78,8 @@ owned by the root Bun workspace. Without it the CLI tries to install inside
 
 | Service | Scaffold | Automated checks | Manual activation still required |
 |---|---|---|---|
-| Liquid theme | `themes/liquid` (Skeleton, `@agency/theme`) | `bun run check:theme`; included in Turbo typecheck/build | `shopify theme dev/push` against a store; publish or keep unpublished |
 | Hydrogen storefront | `apps/storefront` (2026.10.2) | typecheck, build | `shopify hydrogen link`, `env pull`, Oxygen deploy |
 | Embedded admin app | `apps/admin` | typecheck, build, `shopify app build` | Create/link a real app, install on a store, set scopes, production DB |
-| Theme app extension | `storefront-widgets` | bundle build | Enable block/embed in the theme editor |
 | Admin UI extension | `merchant-tools` | bundle build | Target placement is generated; confirm on a product page |
 | Checkout UI extension | `checkout-tools` | bundle build | Plus store, checkout editor placement |
 | Customer account UI | `account-tools` | bundle build | Account editor placement |
@@ -157,12 +142,11 @@ so installs stay reproducible. Remove it when Shopify publishes the package.
 2. Link the Hydrogen storefront: `shopify hydrogen link && shopify hydrogen env pull`.
 3. Create/select the app in the Dev Dashboard, then `shopify app config link`.
 4. Install the app on the dev store and confirm embedded auth and webhooks.
-5. Set the theme preview, then push an unpublished review theme.
-6. Configure markets, payments (test mode), shipping, tax, and metafields.
-7. Build a native development client; implement/verify Customer Account OAuth.
-8. Choose an AI model provider before exposing `apps/agent-service` anywhere.
-9. Configure hosting, database migrations, secrets, and rollback procedures.
-10. Create client repositories from this template; never reuse credentials.
+5. Configure markets, payments (test mode), shipping, tax, and metafields.
+6. Build a native development client; implement/verify Customer Account OAuth.
+7. Choose an AI model provider before exposing `apps/agent-service` anywhere.
+8. Configure hosting, database migrations, secrets, and rollback procedures.
+9. Create client repositories from this template; never reuse credentials.
 
 See `docs/activation.md` and `docs/completion-record.md` for the detailed
 checklists.

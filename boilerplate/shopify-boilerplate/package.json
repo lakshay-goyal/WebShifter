@@ -5,7 +5,6 @@
   "workspaces": [
     "apps/*",
     "packages/*",
-    "themes/*",
     "apps/admin/extensions/*"
   ],
   "engines": {
@@ -16,11 +15,7 @@
     "dev": "turbo run dev --parallel",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
-    "check:theme": "turbo run check --filter=@agency/theme",
-    "theme:dev": "turbo run dev --filter=@agency/theme",
-    "theme:push": "bun run --cwd themes/liquid push:unpublished",
-    "theme:pull": "bun run --cwd themes/liquid pull"
+    "test": "turbo run test"
   },
   "devDependencies": {
     "@shopify/cli": "5.0.1",

@@ -16,13 +16,6 @@ plan, distribution, and review steps. Use this list before promising a feature.
 | Post-purchase, protected customer data, special APIs | Confirm target/API access and review |
 | Customer accounts | Customer Account API client and HTTPS callbacks |
 
-## Liquid theme
-
-1. `bun run theme:dev` (or `cd themes/liquid && shopify theme dev --store "$SHOPIFY_STORE"`).
-2. Exercise product, collection, search, cart, locale, and mobile layouts.
-3. `bun run check:theme`, then `bun run theme:push` for an unpublished review theme.
-4. Review in Admin → Online Store → Themes. Publish only after client approval.
-
 ## Hydrogen / Oxygen
 
 1. Create the storefront in Admin → Hydrogen with manual deployments.
@@ -57,7 +50,6 @@ Activation is per target:
 
 | Extension | Activate |
 |---|---|
-| `storefront-widgets` | Theme editor: add the app block/embed |
 | `merchant-tools` | Product detail action; confirm the target and backend auth |
 | `checkout-tools` | Checkout editor (Plus) |
 | `account-tools` | Customer account editor |
@@ -91,7 +83,7 @@ event, and the three privacy compliance topics. Before production:
 
 Create metafield and metaobject definitions in Admin → Settings → Custom data (or
 via GraphQL). Enable storefront access only for buyer-readable data. Bind fields
-to theme dynamic sources or query them through Storefront GraphQL. Commit
+to Storefront GraphQL or Hydrogen loaders. Commit
 definition scripts and sample schemas; never commit production customer exports.
 
 ## Merchant services

@@ -2,6 +2,10 @@
 
 Verified against current official documentation on **6 November 2026**.
 
+> **This repository is Hydrogen-only.** The Liquid theme starter and theme app
+> extension sections below are retained as reference material only; they are not
+> part of the active workspace, Turbo pipeline, or CI.
+
 Reference conversation: https://chatgpt.com/share/6aedb000-8be4-83ec-b850-7511a5693f64
 
 Quick navigation: [feature inventory](#2-feature-and-service-inventory) · [prerequisites](#4-prerequisites) · [workspace](#5-root-workspace) · [Liquid](#6-liquid-theme-starter) · [Hydrogen](#7-current-hydrogen-web-storefront) · [app](#8-embedded-shopify-app) · [extensions](#9-app-extensions-and-functions) · [mobile](#11-native-mobile-application) · [AI/UCP](#14-ai-service-and-commerce-protocols) · [verification](#18-verification-and-github-ci) · [deployment](#19-deployment).
