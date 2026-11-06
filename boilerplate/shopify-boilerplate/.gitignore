@@ -1,0 +1,16 @@
+node_modules/
+.turbo/
+**/.env
+**/.env.*
+!**/.env.example
+**/.shopify/
+**/build/
+**/dist/
+**/.next/
+**/.expo/
+**/prisma/*.sqlite*
+**/prisma/*.db*
+coverage/
+playwright-report/
+test-results/
+.DS_Store

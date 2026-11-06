@@ -1,0 +1,10 @@
+{
+  "name": "@shopify/checkout-kit-protocol",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "description": "Local resolution shim for Checkout Kit 4.0.0, whose published metadata references this package but does not publish or bundle it. Not imported by @shopify/checkout-kit-react-native at runtime."
+}

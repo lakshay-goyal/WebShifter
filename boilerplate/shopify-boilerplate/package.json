@@ -1,0 +1,27 @@
+{
+  "name": "shopify-agency-starter",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "apps/admin/extensions/*"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check:theme": "shopify theme check --path themes/liquid"
+  },
+  "devDependencies": {
+    "@shopify/cli": "5.0.1",
+    "@types/node": "26.6.6",
+    "turbo": "2.11.10",
+    "typescript": "7.0.2"
+  }
+}
