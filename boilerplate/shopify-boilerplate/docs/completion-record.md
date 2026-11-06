@@ -6,7 +6,7 @@ do not record a feature as working without the evidence listed.
 | Area | Result in this repository | Evidence | Remaining work |
 |---|---|---|---|
 | Workspace / Git / CI | Bun workspaces, Turbo tasks, GitHub Actions validate workflow | `bun install`, `turbo` dry runs | Run CI on the client repository |
-| Liquid | Skeleton theme in `themes/liquid` | `bun run check:theme` (39 files, no offenses) | Store preview, content, accessibility, QA |
+| Liquid | Skeleton theme in `themes/liquid`, Turbo workspace `@agency/theme` | `bun run check:theme` (40 files, no offenses), included in `turbo run typecheck` / `build` | Store preview, content, accessibility, QA |
 | Hydrogen | 2026.10.2 React Router template | typecheck + production build (`dist/client`, `dist/server`) | Link store, accounts, Oxygen deploy |
 | Admin app | React Router template with Prisma sessions | typecheck + production build + `shopify app build` | Real app record, install, production DB/host |
 | Extensions / Functions | 15 official scaffolds | all bundles build; 12 Function tests pass | Target placement, plan eligibility, activation |
@@ -34,6 +34,7 @@ bun run typecheck
 bun run test
 bun run build
 bun run check:theme
+bun run theme:dev     # manual, against the dev store
 cd apps/admin && bunx shopify app build --skip-dependencies-installation
 ```
 

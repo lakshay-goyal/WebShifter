@@ -13,6 +13,7 @@
     "typecheck": {
       "dependsOn": ["^typecheck"]
     },
+    "check": {},
     "test": {
       "dependsOn": ["^build"],
       "cache": false

@@ -18,9 +18,9 @@ plan, distribution, and review steps. Use this list before promising a feature.
 
 ## Liquid theme
 
-1. `cd themes/liquid && shopify theme dev --store "$SHOPIFY_STORE"`.
+1. `bun run theme:dev` (or `cd themes/liquid && shopify theme dev --store "$SHOPIFY_STORE"`).
 2. Exercise product, collection, search, cart, locale, and mobile layouts.
-3. `shopify theme check`, then `shopify theme push --unpublished`.
+3. `bun run check:theme`, then `bun run theme:push` for an unpublished review theme.
 4. Review in Admin → Online Store → Themes. Publish only after client approval.
 
 ## Hydrogen / Oxygen
