@@ -34,6 +34,7 @@ apps/
   mobile/              Expo / React Native storefront with Checkout Kit
   agent-service/       Local AI integration shell (health endpoint only)
 packages/
+  components/          Reusable shadcn-style React UI package (45 primitives, layouts, patterns)
   commerce/            Framework-free Storefront GraphQL client + operations
   design-tokens/       Shared brand tokens
   ai/                  AI dependency and commerce tool policy
@@ -78,6 +79,17 @@ bun run --cwd apps/mobile dev
 bun run --cwd apps/admin dev
 bun run --cwd apps/agent-service dev
 ```
+
+The shared UI package has its own checks:
+
+```bash
+bun run --cwd packages/components typecheck
+bun run --cwd packages/components test:render
+```
+
+With the storefront running, open `/design-system` for the internal component,
+layout and pattern gallery. It includes a live theme/density switcher and is
+marked `noindex`.
 
 Admin extension bundle validation:
 

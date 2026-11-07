@@ -8,5 +8,6 @@ export default [
   route("cart", "routes/cart.tsx"),
   route("search", "routes/search.tsx"),
   route("account", "routes/account.tsx"),
+  route("design-system", "routes/design-system.tsx"),
   route("*", "routes/catchall.tsx"),
 ] satisfies RouteConfig;

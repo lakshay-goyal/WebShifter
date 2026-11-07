@@ -1,0 +1,459 @@
+/*
+ * @agency/components theme layer
+ * ---------------------------------------------------------------------------
+ * Every component reads `--ui-*` custom properties. The defaults chain to the
+ * host application's existing semantic tokens when present, then to a neutral
+ * fallback, so the same package can power a boutique storefront, a marketplace,
+ * an admin surface or an editorial site without a rebuild.
+ *
+ * Override any token globally (`:root`), per theme (`[data-ui-theme]`) or on a
+ * single subtree (`.my-brand { --ui-primary: ... }`).
+ */
+
+:root {
+  /* Typography */
+  --ui-font-sans: var(--font-body, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --ui-font-heading: var(--font-heading, var(--ui-font-sans));
+  --ui-font-size-xs: 0.75rem;
+  --ui-font-size-sm: 0.875rem;
+  --ui-font-size-md: 1rem;
+  --ui-font-size-lg: 1.125rem;
+  --ui-font-size-xl: 1.25rem;
+  --ui-font-weight-normal: 400;
+  --ui-font-weight-medium: 500;
+  --ui-font-weight-semibold: 600;
+  --ui-font-weight-bold: 700;
+
+  /* Shape */
+  --ui-radius: var(--radius, 0.625rem);
+  --ui-radius-sm: var(--radius-sm, calc(var(--ui-radius) - 0.25rem));
+  --ui-radius-md: var(--ui-radius);
+  --ui-radius-lg: var(--radius-lg, calc(var(--ui-radius) + 0.25rem));
+  --ui-radius-xl: calc(var(--ui-radius) + 0.75rem);
+  --ui-radius-full: 9999px;
+  --ui-radius-button: var(--radius-button, var(--ui-radius));
+  --ui-radius-card: var(--radius-card, var(--ui-radius));
+  --ui-radius-input: var(--radius-input, var(--ui-radius));
+  --ui-radius-badge: var(--radius-badge, var(--ui-radius-full));
+
+  /* Surfaces and ink */
+  --ui-background: var(--color-surface, #ffffff);
+  --ui-foreground: var(--color-on-surface, #18181b);
+  --ui-card: var(--color-surface, #ffffff);
+  --ui-card-foreground: var(--color-on-surface, #18181b);
+  --ui-popover: var(--color-surface, #ffffff);
+  --ui-popover-foreground: var(--color-on-surface, #18181b);
+  --ui-muted: var(--color-surface-secondary, #f4f4f5);
+  --ui-muted-foreground: var(--color-on-surface-secondary, #71717a);
+  --ui-subtle: color-mix(in oklab, var(--ui-muted) 55%, var(--ui-background));
+
+  /* Brand */
+  --ui-primary: var(--color-primary, #4f46e5);
+  --ui-primary-hover: var(
+    --color-interactive-hover,
+    color-mix(in oklab, var(--ui-primary) 88%, black)
+  );
+  --ui-primary-active: var(
+    --color-interactive-active,
+    color-mix(in oklab, var(--ui-primary) 76%, black)
+  );
+  --ui-primary-foreground: var(--color-interactive-text, #ffffff);
+  --ui-secondary: var(--ui-muted);
+  --ui-secondary-hover: color-mix(in oklab, var(--ui-muted) 88%, black);
+  --ui-secondary-foreground: var(--ui-foreground);
+  --ui-accent: var(--color-accent, color-mix(in oklab, var(--ui-primary) 12%, white));
+  --ui-accent-hover: color-mix(in oklab, var(--ui-accent) 88%, var(--ui-primary));
+  --ui-accent-foreground: color-mix(in oklab, var(--ui-primary) 78%, black);
+
+  /* Status */
+  --ui-success: var(--color-success, #047857);
+  --ui-success-subtle: color-mix(in oklab, var(--ui-success) 12%, var(--ui-background));
+  --ui-success-foreground: #ffffff;
+  --ui-warning: var(--color-warning, #b45309);
+  --ui-warning-subtle: color-mix(in oklab, var(--ui-warning) 12%, var(--ui-background));
+  --ui-warning-foreground: #ffffff;
+  --ui-danger: var(--color-critical, #dc2626);
+  --ui-danger-subtle: color-mix(in oklab, var(--ui-danger) 10%, var(--ui-background));
+  --ui-danger-foreground: #ffffff;
+  --ui-info: var(--color-info, #2563eb);
+  --ui-info-subtle: color-mix(in oklab, var(--ui-info) 10%, var(--ui-background));
+  --ui-info-foreground: #ffffff;
+  --ui-sale: var(--color-sale, #dc2626);
+  --ui-sale-subtle: color-mix(in oklab, var(--ui-sale) 10%, var(--ui-background));
+  --ui-sale-foreground: #ffffff;
+  --ui-rating: #d97706;
+  --ui-rating-subtle: color-mix(in oklab, var(--ui-rating) 12%, var(--ui-background));
+  --ui-express: var(--color-button-shop-pay, #5433eb);
+  --ui-express-hover: color-mix(in oklab, var(--ui-express) 88%, black);
+  --ui-express-foreground: var(--color-button-shop-pay-text, #ffffff);
+
+  /* Lines, focus and overlays */
+  --ui-border: var(--color-border, #e4e4e7);
+  --ui-border-strong: color-mix(in oklab, var(--ui-border) 70%, var(--ui-foreground));
+  --ui-input: var(--color-input-border, var(--ui-border));
+  --ui-ring: var(--color-accent, color-mix(in oklab, var(--ui-primary) 45%, white));
+  --ui-overlay: var(--color-overlay-strong, rgb(0 0 0 / 0.6));
+  --ui-focus-ring-width: 2px;
+  --ui-focus-ring-offset: 2px;
+
+  /* Elevation */
+  --ui-shadow-sm: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+  --ui-shadow-md: var(--shadow, 0 4px 12px -2px rgb(0 0 0 / 0.12));
+  --ui-shadow-lg: var(--shadow-lg, 0 18px 40px -12px rgb(0 0 0 / 0.22));
+
+  /* Controls */
+  --ui-control-height-xs: 1.75rem;
+  --ui-control-height-sm: 2.25rem;
+  --ui-control-height-md: 2.75rem;
+  --ui-control-height-lg: 3.25rem;
+  --ui-control-height-xl: 3.75rem;
+  --ui-control-padding-x: 1rem;
+  --ui-control-padding-y: 0.625rem;
+
+  /* Motion */
+  --ui-duration-fast: 120ms;
+  --ui-duration: 180ms;
+  --ui-duration-slow: 260ms;
+  --ui-ease: var(--ease-ui, cubic-bezier(0.16, 1, 0.3, 1));
+
+  /* Layout */
+  --ui-container-max: 80rem;
+  --ui-gutter: 1rem;
+  --ui-section-space: 4rem;
+  --ui-grid-gap: 1.5rem;
+  --ui-stack-gap: 1rem;
+  --ui-sidebar-basis: 16rem;
+}
+
+/* Explicit dark theme scope. Never applied automatically so a host theme owns
+ * the decision. Put `data-ui-theme="dark"` on <html> or any subtree. */
+[data-ui-theme="dark"] {
+  --ui-background: #09090b;
+  --ui-foreground: #fafafa;
+  --ui-card: #111113;
+  --ui-card-foreground: #fafafa;
+  --ui-popover: #18181b;
+  --ui-popover-foreground: #fafafa;
+  --ui-muted: #27272a;
+  --ui-muted-foreground: #a1a1aa;
+  --ui-subtle: #18181b;
+  --ui-secondary: #27272a;
+  --ui-secondary-hover: #3f3f46;
+  --ui-secondary-foreground: #fafafa;
+  --ui-accent: color-mix(in oklab, var(--ui-primary) 24%, #09090b);
+  --ui-accent-foreground: #fafafa;
+  --ui-border: #27272a;
+  --ui-input: #3f3f46;
+  --ui-overlay: rgb(0 0 0 / 0.75);
+  --ui-success-subtle: color-mix(in oklab, var(--ui-success) 22%, #09090b);
+  --ui-warning-subtle: color-mix(in oklab, var(--ui-warning) 22%, #09090b);
+  --ui-danger-subtle: color-mix(in oklab, var(--ui-danger) 22%, #09090b);
+  --ui-info-subtle: color-mix(in oklab, var(--ui-info) 22%, #09090b);
+  --ui-sale-subtle: color-mix(in oklab, var(--ui-sale) 22%, #09090b);
+  --ui-rating-subtle: color-mix(in oklab, var(--ui-rating) 22%, #09090b);
+}
+
+/* Optional density theme. Add data-ui-density="compact" to a subtree for
+ * admin, POS-adjacent and B2B views without changing component markup. */
+[data-ui-density="compact"] {
+  --ui-control-height-xs: 1.5rem;
+  --ui-control-height-sm: 1.875rem;
+  --ui-control-height-md: 2.25rem;
+  --ui-control-height-lg: 2.75rem;
+  --ui-control-height-xl: 3.25rem;
+  --ui-control-padding-x: 0.75rem;
+  --ui-control-padding-y: 0.375rem;
+  --ui-section-space: 2.5rem;
+  --ui-grid-gap: 1rem;
+  --ui-stack-gap: 0.75rem;
+}
+
+/* ── Example genre presets ──────────────────────────────────────────────── */
+/* These are starting points, not required themes. Any `--ui-*` token can be
+ * overridden the same way, so a project is never locked into these presets. */
+
+[data-ui-theme="boutique"] {
+  --ui-font-heading: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+  --ui-radius: 0.25rem;
+  --ui-radius-button: 0.25rem;
+  --ui-radius-card: 0.25rem;
+  --ui-font-weight-semibold: 500;
+  --ui-font-weight-bold: 600;
+  --ui-primary: #5d0707;
+  --ui-primary-foreground: #fffaf5;
+  --ui-accent: #f5ece4;
+  --ui-accent-foreground: #5d0707;
+  --ui-background: #fffdfb;
+  --ui-section-space: 5.5rem;
+}
+
+[data-ui-theme="editorial"] {
+  --ui-font-heading: var(--font-heading, "Playfair Display", Georgia, serif);
+  --ui-radius: 0rem;
+  --ui-radius-button: 0rem;
+  --ui-radius-card: 0rem;
+  --ui-radius-input: 0rem;
+  --ui-radius-badge: 0rem;
+  --ui-primary: #111111;
+  --ui-primary-foreground: #ffffff;
+  --ui-accent: #f0f0f0;
+  --ui-shadow-sm: none;
+  --ui-shadow-md: none;
+  --ui-shadow-lg: 0 24px 60px -20px rgb(0 0 0 / 0.25);
+}
+
+[data-ui-theme="marketplace"] {
+  --ui-font-heading: var(--font-heading, var(--ui-font-sans));
+  --ui-radius: 0.375rem;
+  --ui-primary: #0f62fe;
+  --ui-primary-foreground: #ffffff;
+  --ui-accent: #e8f0ff;
+  --ui-accent-foreground: #0043ce;
+  --ui-sale: #da1e28;
+  --ui-rating: #f1c21b;
+  --ui-section-space: 3rem;
+  --ui-grid-gap: 1rem;
+}
+
+[data-ui-theme="b2b"] {
+  --ui-font-heading: var(--font-heading, var(--ui-font-sans));
+  --ui-radius: 0.25rem;
+  --ui-primary: #0f3d3e;
+  --ui-primary-foreground: #f8fafc;
+  --ui-accent: #e6efee;
+  --ui-accent-foreground: #0f3d3e;
+  --ui-muted: #f1f5f9;
+  --ui-border: #cbd5e1;
+  --ui-section-space: 2.5rem;
+}
+
+/* ── Shared helpers ─────────────────────────────────────────────────────── */
+
+.ui-focus-ring:focus-visible {
+  outline: var(--ui-focus-ring-width) solid var(--ui-ring);
+  outline-offset: var(--ui-focus-ring-offset);
+}
+
+.ui-no-scrollbar {
+  scrollbar-width: none;
+}
+.ui-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ui-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ui-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ui-zoom-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes ui-slide-in-end {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes ui-slide-in-start {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes ui-slide-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes ui-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes ui-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.4);
+  }
+  50% {
+    transform: translateX(20%) scaleX(0.7);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.4);
+  }
+}
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ui-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.ui-animate-in {
+  animation: ui-fade-in var(--ui-duration) var(--ui-ease);
+}
+.ui-zoom-in {
+  animation: ui-zoom-in var(--ui-duration) var(--ui-ease);
+}
+.ui-spin {
+  animation: ui-spin 0.8s linear infinite;
+}
+.ui-pulse {
+  animation: ui-pulse 1.8s ease-in-out infinite;
+}
+.ui-skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--ui-muted) 25%,
+    color-mix(in oklab, var(--ui-muted) 55%, var(--ui-background)) 37%,
+    var(--ui-muted) 63%
+  );
+  background-size: 200% 100%;
+  animation: ui-shimmer 1.6s linear infinite;
+}
+.ui-progress-indeterminate > [data-slot="progress-indicator"] {
+  animation: ui-indeterminate 1.4s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+/* ── Overlays ───────────────────────────────────────────────────────────── */
+
+.ui-overlay-surface {
+  background: var(--ui-popover);
+  color: var(--ui-popover-foreground);
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-shadow-lg);
+}
+
+dialog.ui-dialog,
+dialog.ui-drawer {
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+dialog.ui-dialog::backdrop,
+dialog.ui-drawer::backdrop {
+  background: var(--ui-overlay);
+  backdrop-filter: blur(2px);
+}
+dialog.ui-dialog[open] > [data-slot="dialog-panel"] {
+  animation: ui-zoom-in var(--ui-duration-slow) var(--ui-ease);
+}
+dialog.ui-drawer[open] > [data-slot="drawer-panel"][data-side="end"] {
+  animation: ui-slide-in-end var(--ui-duration-slow) var(--ui-ease);
+}
+dialog.ui-drawer[open] > [data-slot="drawer-panel"][data-side="start"] {
+  animation: ui-slide-in-start var(--ui-duration-slow) var(--ui-ease);
+}
+dialog.ui-drawer[open] > [data-slot="drawer-panel"][data-side="bottom"] {
+  animation: ui-slide-in-bottom var(--ui-duration-slow) var(--ui-ease);
+}
+
+/* Tooltip entrance. Positioning is owned by the caller/layout wrapper. */
+[data-slot="tooltip-content"] {
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity var(--ui-duration-fast) ease,
+    transform var(--ui-duration-fast) ease;
+  pointer-events: none;
+}
+[data-slot="tooltip-trigger"]:hover + [data-slot="tooltip-content"],
+[data-slot="tooltip-trigger"]:focus-visible + [data-slot="tooltip-content"],
+[data-slot="tooltip-content"][data-open="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Form controls ──────────────────────────────────────────────────────── */
+
+.ui-native-input::placeholder {
+  color: color-mix(in oklab, var(--ui-muted-foreground) 80%, transparent);
+}
+.ui-native-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.ui-native-input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+input[type="range"].ui-range {
+  accent-color: var(--ui-primary);
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-animate-in,
+  .ui-zoom-in,
+  .ui-spin,
+  .ui-pulse,
+  .ui-skeleton-shimmer,
+  .ui-progress-indeterminate > [data-slot="progress-indicator"],
+  dialog.ui-dialog[open] > [data-slot="dialog-panel"],
+  dialog.ui-drawer[open] > [data-slot="drawer-panel"] {
+    animation: none !important;
+  }
+  [data-slot="tooltip-content"] {
+    transition: none;
+  }
+}

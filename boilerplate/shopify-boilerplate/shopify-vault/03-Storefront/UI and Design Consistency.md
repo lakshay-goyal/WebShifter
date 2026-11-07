@@ -1,11 +1,11 @@
 ---
 title: "UI and design consistency"
 type: "topic"
-updated: "2026-11-06"
+updated: "2026-11-07"
 status: "guidance"
-summary: "Generate components that preserve this template’s semantic styling and commerce contracts."
+summary: "Use the shared @agency/components package and host semantic tokens to keep UI and commerce contracts consistent."
 sources: ["hydrogen-products", "hydrogen-cart", "polaris"]
-repo_paths: ["apps/storefront/app/tokens.css", "apps/storefront/app/app.css", "apps/storefront/app/components/ProductCard.tsx", "apps/storefront/app/root.tsx", "packages/design-tokens/tokens.json", "apps/mobile/App.tsx"]
+repo_paths: ["apps/storefront/app/tokens.css", "apps/storefront/app/app.css", "apps/storefront/app/routes/design-system.tsx", "apps/storefront/app/components/ProductCard.tsx", "apps/storefront/app/root.tsx", "packages/components/src/index.ts", "packages/components/src/styles.css", "packages/design-tokens/tokens.json", "apps/mobile/App.tsx"]
 tags: ["shopify", "storefront"]
 api_versions: []
 ---
@@ -18,9 +18,12 @@ The storefront imports Tailwind then `tokens.css` from `app.css`. Web styling de
 
 `packages/design-tokens/tokens.json` separately defines a green brand (`#245B47`) and a few spacing/radius values. Native styles hardcode similar green values. Neither is automatically synchronized with storefront CSS. Treat this as a documented mapping gap, not proof of one shared design system. The token file's inherited comments mention tooling absent from this repo; do not run nonexistent scripts.
 
+`packages/components` (`@agency/components`) is the shared React UI layer. Its `styles.css` defines `--ui-*` tokens that chain to the storefront semantic tokens and can be overridden globally or per subtree. It ships 45 component families, six layouts and fourteen patterns, plus opt-in genre presets and a compact density. The storefront gallery at `/design-system` renders the package through the real Tailwind pipeline. See [[01-Repository/Shared Component Package]].
+
 ## Component generation rules
 
-- Reuse semantic classes such as `bg-surface`, `text-on-surface`, `text-on-surface-secondary`, `border-border`, `rounded-button`, and existing `type-*` typography.
+- Prefer `@agency/components` primitives for new React surfaces instead of adding another local card, button, badge or form control.
+- Reuse semantic classes such as `bg-surface`, `text-on-surface`, `text-on-surface-secondary`, `border-border`, `rounded-button`, and existing `type-*` typography for page-level chrome.
 - Keep Shopify fixed payment branding where required; do not recolor provider marks as ordinary primary buttons.
 - Reuse existing product/card fragments, providers, cart/search drawer helpers, and shop layout data. Never duplicate a root catalog fetch merely to render a badge or logo.
 - Represent loading, empty, disabled, sold-out, pending, error, and success explicitly. Commerce success comes from returned API state.
@@ -37,7 +40,7 @@ Compare at mobile/tablet/desktop widths with real long titles, absent images, ze
 
 ## Related notes
 
-[[03-Storefront/Accessibility]] · [[03-Storefront/Products and Variants]] · [[09-Playbooks/Build a Storefront Component]]
+[[03-Storefront/Accessibility]] · [[03-Storefront/Products and Variants]] · [[09-Playbooks/Build a Storefront Component]] · [[01-Repository/Shared Component Package]]
 
 ## Official sources
 
@@ -49,7 +52,10 @@ Compare at mobile/tablet/desktop widths with real long titles, absent images, ze
 
 - [apps/storefront/app/tokens.css](../../apps/storefront/app/tokens.css)
 - [apps/storefront/app/app.css](../../apps/storefront/app/app.css)
+- [apps/storefront/app/routes/design-system.tsx](../../apps/storefront/app/routes/design-system.tsx)
 - [apps/storefront/app/components/ProductCard.tsx](../../apps/storefront/app/components/ProductCard.tsx)
+- [packages/components/src/index.ts](../../packages/components/src/index.ts)
+- [packages/components/src/styles.css](../../packages/components/src/styles.css)
 - [apps/storefront/app/root.tsx](../../apps/storefront/app/root.tsx)
 - [packages/design-tokens/tokens.json](../../packages/design-tokens/tokens.json)
 - [apps/mobile/App.tsx](../../apps/mobile/App.tsx)

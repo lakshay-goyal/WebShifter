@@ -5,7 +5,7 @@ updated: "2026-11-06"
 status: "guidance"
 summary: "Entry points, ownership, and shared package boundaries for targeted agent navigation."
 sources: []
-repo_paths: ["apps/storefront/server.ts", "apps/storefront/app/root.tsx", "apps/storefront/app/routes.ts", "apps/admin/app/shopify.server.ts", "apps/admin/prisma/schema.prisma", "apps/admin/scripts/typegen-functions.mjs", "packages/commerce/src/index.ts", "packages/design-tokens/src/index.ts"]
+repo_paths: ["apps/storefront/server.ts", "apps/storefront/app/root.tsx", "apps/storefront/app/routes.ts", "apps/admin/app/shopify.server.ts", "apps/admin/prisma/schema.prisma", "apps/admin/scripts/typegen-functions.mjs", "packages/commerce/src/index.ts", "packages/components/src/index.ts", "packages/design-tokens/src/index.ts"]
 tags: ["shopify", "repository"]
 api_versions: []
 ---
@@ -38,7 +38,7 @@ Extension configuration is in each `apps/admin/extensions/<handle>/shopify.exten
 
 ## Shared packages
 
-`packages/commerce` is a framework-free public Storefront client used by native code; it is not the storefront SSR client. `packages/ai` declares policy only. `packages/ucp` fetches discovery only. `packages/design-tokens` exports a JSON object but is not automatically wired into CSS or native styles. `packages/checkout-kit-protocol` is a local dependency shim, not an independently implemented commerce protocol.
+`packages/commerce` is a framework-free public Storefront client used by native code; it is not the storefront SSR client. `packages/components` is the shared React UI package: tokenized primitives, layouts and patterns consumed by the storefront showcase and available to other React web surfaces; it contains no commerce or server logic. `packages/ai` declares policy only. `packages/ucp` fetches discovery only. `packages/design-tokens` exports a JSON object but is not automatically wired into CSS or native styles. `packages/checkout-kit-protocol` is a local dependency shim, not an independently implemented commerce protocol.
 
 Keep server adapters inside their app runtime. Do not import Prisma or Node HTTP into Oxygen, and do not import server helpers into the mobile bundle. Read [[02-Architecture/Runtime Boundaries]] before moving code between packages.
 

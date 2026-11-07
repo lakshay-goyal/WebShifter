@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "@agency/components/styles.css";
+
+/* Scan the shared component package so its Tailwind utilities are emitted. */
+@source "../../../packages/components/src";
 
 /* App-only CSS the frozen core (tokens.css) does not own.
  *
