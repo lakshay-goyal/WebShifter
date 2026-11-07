@@ -26,6 +26,7 @@ import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
 import { ProductCard, PRODUCT_CARD_FRAGMENT } from "~/components/ProductCard";
+import { RecentlyViewedTracker } from "~/components/sections/recently-viewed-section";
 import { PageContainer } from "~/components/ui";
 import { openCartDrawer } from "~/lib/cart-drawer";
 import { formatPrice, salePercent } from "~/lib/money";
@@ -774,6 +775,7 @@ export default function ProductRoute({ loaderData }: Route.ComponentProps) {
       }}
     >
       <ProductViewedTracker product={product} />
+      <RecentlyViewedTracker handle={product.handle} />
       <main className="flex-1" id="main-content" tabIndex={-1}>
         <ProductPageContent product={product} />
         <RelatedProducts products={relatedProducts} />

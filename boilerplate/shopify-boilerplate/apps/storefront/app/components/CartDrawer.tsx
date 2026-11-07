@@ -17,9 +17,10 @@ import { useEffect, useMemo, useState, type SubmitEvent } from "react";
 
 import { useCart, useCartForm } from "~/lib/cart";
 import { closeCartDrawer, configureOpenCartAction, CART_DRAWER_ID } from "~/lib/cart-drawer";
-import { formatPrice } from "~/lib/money";
+import { formatPrice, type Money } from "~/lib/money";
 
 import { publishCartViewed } from "./AnalyticsTrackers";
+import { FreeShippingProgress } from "./sections/free-shipping-progress";
 import { ButtonAnchor } from "./ui";
 
 function CartErrorBanner() {
@@ -253,7 +254,7 @@ function CartLines() {
   );
 }
 
-function CartFooter() {
+function CartFooter({ freeShippingThreshold }: { freeShippingThreshold?: Money | null }) {
   const cart = useCart((state) => state.data);
   const pending = useCart((state) => state.pending);
   const revalidating = useCart((state) => "revalidating" in state && state.revalidating === true);
@@ -265,6 +266,13 @@ function CartFooter() {
   return (
     <div className="border-border shrink-0 border-t p-4">
       <div className="flex flex-col gap-3">
+        {freeShippingThreshold && cart.cost.subtotalAmount ? (
+          <FreeShippingProgress
+            subtotal={cart.cost.subtotalAmount}
+            threshold={freeShippingThreshold}
+            className="pb-1"
+          />
+        ) : null}
         <div className="flex items-center justify-between" aria-busy={isPending}>
           <span className="text-on-surface text-sm font-medium">
             Estimated total
@@ -293,7 +301,11 @@ function CartFooter() {
   );
 }
 
-export function CartDrawer() {
+export function CartDrawer({
+  freeShippingThreshold,
+}: {
+  freeShippingThreshold?: Money | null;
+}) {
   const totalQuantity = useCart((state) => state.data.totalQuantity);
   const cart = useCart((state) => state.data);
   const statusMessage = useCartStatusMessage();
@@ -352,7 +364,7 @@ export function CartDrawer() {
           <div className="flex-1 overflow-y-auto p-4">
             <CartLines />
           </div>
-          <CartFooter />
+          <CartFooter freeShippingThreshold={freeShippingThreshold} />
         </div>
       </dialog>
     </>

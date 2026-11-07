@@ -21,6 +21,7 @@ import { SearchDrawer } from "~/components/SearchDrawer";
 import { PageContainer } from "~/components/ui";
 import { CartProvider } from "~/lib/cart";
 import { cartHandlers } from "~/lib/cart-handlers";
+import { parseMoneyAmount } from "~/lib/checkout";
 import { createRequestCustomerAccount, customerAccountContext } from "~/lib/customer-account";
 import { envContext } from "~/lib/env";
 import { predictiveSearchHandlers } from "~/lib/predictive-search-handlers";
@@ -105,6 +106,10 @@ export async function loader({ context, request }: Route.LoaderArgs) {
     shopInfo: layout.shopInfo,
     shopIdentity: resolveShopIdentity(env, layout.shopId),
     currency: layout.currency,
+    freeShippingThreshold: parseMoneyAmount(
+      env.PUBLIC_FREE_SHIPPING_THRESHOLD,
+      layout.currency,
+    ),
   };
 }
 
@@ -156,7 +161,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
       <Header shopInfo={loaderData.shopInfo} />
       <Outlet />
       <Footer shopInfo={loaderData.shopInfo} />
-      <CartDrawer />
+      <CartDrawer freeShippingThreshold={loaderData.freeShippingThreshold} />
       <SearchDrawer />
     </CartProvider>
   );

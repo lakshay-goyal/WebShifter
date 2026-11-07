@@ -27,6 +27,7 @@ Read [[00-Start/Home]] for onboarding and [[00-Start/Task Router]] for task-size
 - [[01-Repository/Template Identity|Template identity]] — The actual workspace is a Shopify agency starter; Typebot is not present in the inspected code.
 - [[01-Repository/Code Map|Repository code map]] — Entry points, ownership, and shared package boundaries for targeted agent navigation.
 - [[01-Repository/Shared Component Package|Shared component package]] — Reusable shadcn-style React UI, theme tokens, layout/pattern inventory, and adoption boundaries.
+- [[01-Repository/Commerce Core and Storefront Sections|Commerce core and storefront sections]] — Framework-free commerce rules plus parameter-driven page sections, adapters, integration points, and boundaries.
 - [[01-Repository/Capability Matrix|Capability and activation matrix]] — Concrete capability inventory separates implemented behavior from scaffolds and merchant activation.
 - [[01-Repository/Version Matrix|Version and compatibility matrix]] — Pinned workspace facts and independently versioned Shopify surfaces.
 - [[01-Repository/Consistency Register|Consistency and gap register]] — Observed mismatches and concrete follow-up work; findings do not imply implementation.

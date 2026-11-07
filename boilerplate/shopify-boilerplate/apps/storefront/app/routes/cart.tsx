@@ -1,13 +1,16 @@
 import { CartSummary, EmptyState, Price, Skeleton } from "@agency/components";
 import { ShopPayButton } from "@shopify/hydrogen/react";
 import { useEffect } from "react";
+import { useRouteLoaderData } from "react-router";
 
 import { publishCartViewed } from "~/components/AnalyticsTrackers";
 import { CartLineItem } from "~/components/CartDrawer";
+import { FreeShippingProgress } from "~/components/sections/free-shipping-progress";
 import { ButtonAnchor, PageContainer } from "~/components/ui";
 import { useCart } from "~/lib/cart";
 import { formatPrice } from "~/lib/money";
 import { formatPageTitle, getShopNameFromRootMatch } from "~/lib/storefront-shop";
+import type { loader as rootLoader } from "~/root";
 
 import type { Route } from "./+types/cart";
 
@@ -18,6 +21,8 @@ export function meta({ matches }: Route.MetaArgs) {
 export default function CartRoute() {
   const cart = useCart((state) => state.data);
   const loading = useCart((state) => state.loading);
+  const rootData = useRouteLoaderData<typeof rootLoader>("root");
+  const freeShippingThreshold = rootData?.freeShippingThreshold ?? null;
   const lines = cart.lines.nodes;
 
   useEffect(() => {
@@ -73,7 +78,17 @@ export default function CartRoute() {
               totalLabel="Estimated total"
               shipping={null}
               tax={null}
-              note="Taxes and shipping calculated at checkout"
+              note={
+                <div className="flex flex-col gap-3">
+                  {freeShippingThreshold && cart.cost.subtotalAmount ? (
+                    <FreeShippingProgress
+                      subtotal={cart.cost.subtotalAmount}
+                      threshold={freeShippingThreshold}
+                    />
+                  ) : null}
+                  <span>Taxes and shipping calculated at checkout</span>
+                </div>
+              }
               checkoutAction={
                 cart.checkoutUrl ? (
                   <div className="grid gap-3">

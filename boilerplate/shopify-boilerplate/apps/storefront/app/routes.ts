@@ -9,5 +9,6 @@ export default [
   route("search", "routes/search.tsx"),
   route("account", "routes/account.tsx"),
   route("design-system", "routes/design-system.tsx"),
+  route("sections", "routes/sections.tsx"),
   route("*", "routes/catchall.tsx"),
 ] satisfies RouteConfig;

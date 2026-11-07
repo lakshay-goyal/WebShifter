@@ -74,8 +74,12 @@ export interface SiteFooterProps
   copyright?: ReactNode;
   /** A real, caller-owned signup form. The footer never submits by itself. */
   newsletter?: ReactNode;
+  /** Caller-owned payment marks. The footer only displays reported methods. */
+  paymentMethods?: ReactNode;
   socialLabel?: string;
   legalLabel?: string;
+  paymentsLabel?: string;
+  containerClassName?: string;
 }
 
 function isLogo(value: SiteFooterLogo | ReactNode): value is SiteFooterLogo {
@@ -113,8 +117,11 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(
       legalLinks = [],
       copyright,
       newsletter,
+      paymentMethods,
       socialLabel = "Social",
       legalLabel = "Legal",
+      paymentsLabel = "Payment methods",
+      containerClassName,
       ...props
     },
     ref,
@@ -314,6 +321,19 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(
         </div>
       ) : null;
 
+    const paymentsNode =
+      paymentMethods !== undefined && paymentMethods !== null ? (
+        <div
+          data-slot="site-footer-payments"
+          aria-label={paymentsLabel}
+          className="flex flex-col gap-2 border-t border-[var(--ui-border)] pt-6"
+          role="group"
+        >
+          <p className="m-0 text-sm text-[var(--ui-muted-foreground)]">{paymentsLabel}</p>
+          <div className="flex flex-wrap items-center gap-2">{paymentMethods}</div>
+        </div>
+      ) : null;
+
     const bottom =
       copyright !== undefined || legalLinks.length > 0 ? (
         <div
@@ -355,9 +375,10 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(
         className={cn(siteFooterVariants({ variant }), className)}
         {...props}
       >
-        <Container max="wide" className="flex flex-col gap-10">
+        <Container max="wide" className={cn("flex flex-col gap-10", containerClassName)}>
           {newsletterPanel}
           {main}
+          {paymentsNode}
           {bottom}
         </Container>
       </footer>

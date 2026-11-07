@@ -9,6 +9,8 @@ export type Env = {
   PUBLIC_CUSTOMER_ACCOUNT_API_CLIENT_ID?: string;
   SESSION_SECRET?: string;
   SHOP_ID?: string;
+  /** Optional cart free-shipping threshold in the store currency. */
+  PUBLIC_FREE_SHIPPING_THRESHOLD?: string;
 };
 
 export const envContext = createContext<Env>();

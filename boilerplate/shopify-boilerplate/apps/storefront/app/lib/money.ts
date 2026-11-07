@@ -1,23 +1,25 @@
-import { formatMoney, type MoneyV2 } from "@shopify/hydrogen";
+import {
+  compareMoney as compareMoneyCore,
+  formatMoney,
+  salePercent,
+  toAmount,
+  type Money,
+} from "@agency/commerce-core";
 
 export const DEFAULT_MONEY_LOCALE = "en-US";
 
-export function formatPrice(money: MoneyV2, locale = DEFAULT_MONEY_LOCALE): string {
-  return formatMoney(money, { locale }).toString();
+/**
+ * Storefront adapter around the shared money helpers. Keeping this wrapper
+ * means existing routes keep a short `formatPrice(money)` call while every
+ * currency rule lives in `@agency/commerce-core`.
+ */
+export function formatPrice(
+  money: Money,
+  locale: string | readonly string[] = DEFAULT_MONEY_LOCALE,
+): string {
+  return formatMoney(money, { locale });
 }
 
-export function compareMoney(a: MoneyV2 | null | undefined, b: MoneyV2 | null | undefined): number {
-  if (!a || !b) return 0;
-  return Number.parseFloat(a.amount) - Number.parseFloat(b.amount);
-}
-
-export function salePercent(
-  price: MoneyV2,
-  compareAtPrice: MoneyV2 | null | undefined,
-): number | null {
-  if (!compareAtPrice) return null;
-  const current = Number.parseFloat(price.amount);
-  const compare = Number.parseFloat(compareAtPrice.amount);
-  if (!Number.isFinite(current) || !Number.isFinite(compare) || compare <= current) return null;
-  return Math.round(((compare - current) / compare) * 100);
-}
+export const compareMoney = compareMoneyCore;
+export { salePercent, toAmount };
+export type { Money };

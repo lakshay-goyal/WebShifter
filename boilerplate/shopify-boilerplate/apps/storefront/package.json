@@ -12,6 +12,7 @@
     "typecheck": "react-router typegen && tsc && hydrogen gql check --fail-on-warn"
   },
   "dependencies": {
+    "@agency/commerce-core": "workspace:*",
     "@agency/components": "workspace:*",
     "@remix-run/cookie": "^0.6.0",
     "@remix-run/session": "^0.4.2",

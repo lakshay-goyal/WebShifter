@@ -43,3 +43,7 @@ Verification: package typecheck passed; 68 component/layout/pattern families SSR
 ## [2026-11-07] lint | Shared component package documentation update
 
 Added the [[01-Repository/Shared Component Package|Shared Component Package]] repository note, updated the code map, storefront UI consistency guidance and index, and recorded this change. Lint result is reported after the vault check.
+
+## [2026-11-07] implement | Commerce core and storefront sections
+
+Added `packages/commerce-core` (`@agency/commerce-core`) with framework-free money, variant, filter, cart, checkout, auth, pagination, search, recommendation, SEO and validation rules plus 26 Bun tests. Added parameter-driven sections under `apps/storefront/app/components/sections` (hero, grids, PDP layout/gallery/accordions/reviews, filters, breadcrumbs, FAQ, newsletter, footer, recently viewed, wishlist, cart summary, free shipping, value props, testimonials, rich text, trust badges), a `noindex` live gallery at `/sections`, storefront adapters for checkout/auth/newsletter/recently-viewed/wishlist, and integrated home, collection filtering, PDP recently-viewed tracking and optional free-shipping progress. Extended `SiteFooter` with a caller-owned payment-method slot. Workspace typecheck, tests and storefront production build passed; no live store, checkout, account OAuth or cross-browser QA was performed.

@@ -12,13 +12,12 @@ import {
 import {
   ActiveFilterChips,
   COLLECTION_SORT_OPTIONS,
-  FacetForm,
-  FilterDrawer,
   LoadMore,
   Toolbar,
   useLoadMore,
 } from "~/components/CollectionBrowse";
 import { ProductCard } from "~/components/ProductCard";
+import { FilterSection } from "~/components/sections";
 import { ButtonLink, PageContainer } from "~/components/ui";
 import { loadCollectionPage } from "~/lib/collection";
 import { storefrontClientContext } from "~/lib/storefront";
@@ -199,10 +198,6 @@ function CollectionResults({ loaderData }: { loaderData: Route.ComponentProps["l
         isLoading={isLoading}
         onLoad={loadMore}
       />
-      <FilterDrawer
-        availableFilters={loaderData.availableFilters}
-        currencyCode={loaderData.currencyCode}
-      />
     </>
   );
 }
@@ -240,20 +235,12 @@ export default function CollectionRoute({ loaderData }: Route.ComponentProps) {
             ]}
           />
           <CollectionHeader collection={loaderData.collection} />
-          <div className="lg:grid lg:grid-cols-[15rem_1fr] lg:gap-10">
-            <aside className="hidden lg:block" aria-label="Filters">
-              <div className="sticky top-8">
-                <h2 className="type-heading-sm text-on-surface mb-2">Filters</h2>
-                <FacetForm
-                  availableFilters={loaderData.availableFilters}
-                  currencyCode={loaderData.currencyCode}
-                />
-              </div>
-            </aside>
-            <div>
-              <CollectionResults loaderData={loaderData} />
-            </div>
-          </div>
+          <FilterSection
+            availableFilters={loaderData.availableFilters}
+            currencyCode={loaderData.currencyCode}
+          >
+            <CollectionResults loaderData={loaderData} />
+          </FilterSection>
         </PageContainer>
       </main>
     </CollectionProvider>

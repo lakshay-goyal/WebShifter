@@ -36,6 +36,7 @@ apps/
 packages/
   components/          Reusable shadcn-style React UI package (45 primitives, layouts, patterns)
   commerce/            Framework-free Storefront GraphQL client + operations
+  commerce-core/       Framework-free e-commerce rules: money, variants, cart, checkout, auth, SEO
   design-tokens/       Shared brand tokens
   ai/                  AI dependency and commerce tool policy
   ucp/                 UCP discovery helper
@@ -89,7 +90,14 @@ bun run --cwd packages/components test:render
 
 With the storefront running, open `/design-system` for the internal component,
 layout and pattern gallery. It includes a live theme/density switcher and is
-marked `noindex`.
+marked `noindex`. Open `/sections` for a live gallery of the reusable storefront
+sections (hero, product grid, PDP layout, filters, footer, reviews, newsletter
+and more) built from the connected catalog.
+
+Shared commerce rules live in `@agency/commerce-core` and the storefront adapters
+in `apps/storefront/app/lib` (`checkout.ts`, `auth.ts`, `money.ts`,
+`recently-viewed.ts`). See
+[`apps/storefront/app/components/sections/README.md`](apps/storefront/app/components/sections/README.md).
 
 Admin extension bundle validation:
 

@@ -204,6 +204,7 @@
       "name": "@agency/storefront",
       "version": "0.0.0",
       "dependencies": {
+        "@agency/commerce-core": "workspace:*",
         "@agency/components": "workspace:*",
         "@remix-run/cookie": "^0.6.0",
         "@remix-run/session": "^0.4.2",
@@ -243,6 +244,10 @@
     },
     "packages/commerce": {
       "name": "@agency/commerce",
+      "version": "0.0.0",
+    },
+    "packages/commerce-core": {
+      "name": "@agency/commerce-core",
       "version": "0.0.0",
     },
     "packages/components": {
@@ -288,6 +293,8 @@
     "@agency/ai": ["@agency/ai@workspace:packages/ai"],
 
     "@agency/commerce": ["@agency/commerce@workspace:packages/commerce"],
+
+    "@agency/commerce-core": ["@agency/commerce-core@workspace:packages/commerce-core"],
 
     "@agency/components": ["@agency/components@workspace:packages/components"],
 

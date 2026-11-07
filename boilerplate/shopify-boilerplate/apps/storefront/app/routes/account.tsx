@@ -13,6 +13,7 @@ import { gql } from "@shopify/hydrogen/customer-account";
 import { useNavigation } from "react-router";
 
 import { ButtonAnchor, ButtonLink, PageContainer } from "~/components/ui";
+import { resolveCustomerSession } from "~/lib/auth";
 import { customerAccountContext } from "~/lib/customer-account";
 import { formatPrice } from "~/lib/money";
 
@@ -66,14 +67,14 @@ export function meta({}: Route.MetaArgs) {
 
 export async function loader({ context, request }: Route.LoaderArgs) {
   const customerAccount = context.get(customerAccountContext);
+  const sessionState = await resolveCustomerSession(customerAccount, request);
+  if (sessionState.status !== "signed-in") return sessionState;
   if (!customerAccount) return { status: "unavailable" } as const;
 
-  const { client, session, sessionManager, requestContext } = customerAccount;
-  const accessToken = await session.getOrRefreshAccessToken(sessionManager, requestContext);
+  const { client } = customerAccount;
+  // Reading the token marks the response as personalized, so it is never cached.
+  const accessToken = sessionState.accessToken;
   const searchParams = new URL(request.url).searchParams;
-  if (!accessToken) {
-    return { status: "signed-out", loginFailed: searchParams.get("login") === "failed" } as const;
-  }
 
   const before = searchParams.get("before");
   const variables = before

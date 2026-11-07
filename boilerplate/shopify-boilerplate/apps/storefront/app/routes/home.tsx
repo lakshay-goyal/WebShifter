@@ -1,15 +1,14 @@
-import { ArrowRight, Grid, Section } from "@agency/components";
 import { gql } from "@shopify/hydrogen";
 import { useRouteLoaderData } from "react-router";
 
 import {
-  CollectionCard,
   COLLECTION_CARD_FRAGMENT,
   type CollectionCardData,
 } from "~/components/CollectionCard";
-import { HomeHero } from "~/components/HomeHero";
-import { ProductCard, PRODUCT_CARD_FRAGMENT, type ProductCardData } from "~/components/ProductCard";
-import { PageContainer, TextLink } from "~/components/ui";
+import { PRODUCT_CARD_FRAGMENT, type ProductCardData } from "~/components/ProductCard";
+import { CollectionGridSection } from "~/components/sections/collection-grid-section";
+import { HeroSection } from "~/components/sections/hero-section";
+import { ProductGridSection } from "~/components/sections/product-grid-section";
 import { selectHomeHero } from "~/lib/home-hero";
 import { storefrontClientContext } from "~/lib/storefront";
 import {
@@ -84,76 +83,6 @@ export async function loader({ context }: Route.LoaderArgs) {
   };
 }
 
-function NewArrivals({ products }: { products: readonly ProductCardData[] }) {
-  return (
-    <Section
-      tone="surface"
-      spacing="none"
-      container="none"
-      className="w-full pt-20 pb-12"
-      aria-labelledby="new-arrivals-heading"
-    >
-      <PageContainer className="mb-4 flex items-center justify-between gap-4">
-        <h2 id="new-arrivals-heading" className="type-heading-xl">
-          New arrivals
-        </h2>
-        <TextLink
-          to="/collections"
-          variant="navigation"
-          className="min-h-touch-target text-on-surface inline-flex items-center gap-1 text-sm font-normal hover:no-underline"
-          endIcon={<ArrowRight className="size-4" />}
-        >
-          Collections
-        </TextLink>
-      </PageContainer>
-
-      {products.length > 0 ? (
-        <PageContainer className="contain-paint">
-          <Grid
-            as="ul"
-            role="list"
-            columns={4}
-            gap="0.25rem 2.5rem"
-            className="m-0 list-none p-0"
-          >
-            {products.map((product) => (
-              <li key={product.handle}>
-                <ProductCard product={product} />
-              </li>
-            ))}
-          </Grid>
-        </PageContainer>
-      ) : null}
-    </Section>
-  );
-}
-
-function ShopByCategory({ collections }: { collections: readonly CollectionCardData[] }) {
-  return (
-    <Section
-      spacing="none"
-      container="none"
-      className="w-full py-12"
-      aria-labelledby="category-heading"
-    >
-      <PageContainer>
-        <h2 id="category-heading" className="type-heading-xl mb-4">
-          Shop by category
-        </h2>
-        {collections.length > 0 ? (
-          <Grid as="ul" role="list" columns={3} gap="none" className="m-0 list-none p-0">
-            {collections.map((collection) => (
-              <li key={collection.handle}>
-                <CollectionCard collection={collection} />
-              </li>
-            ))}
-          </Grid>
-        ) : null}
-      </PageContainer>
-    </Section>
-  );
-}
-
 export default function Home({ loaderData }: Route.ComponentProps) {
   const rootData = useRouteLoaderData<typeof rootLoader>("root");
   const hero = selectHomeHero(
@@ -163,9 +92,27 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="flex-1" id="main-content" tabIndex={-1}>
-      <HomeHero hero={hero} />
-      <NewArrivals products={loaderData.featuredProducts} />
-      <ShopByCategory collections={loaderData.featuredCollections} />
+      <HeroSection
+        title={hero.heading}
+        description={hero.description ?? undefined}
+        image={hero.image}
+        actions={[{ label: "Shop now", to: hero.to, variant: "primary" }]}
+        variant={hero.image ? "overlay" : "minimal"}
+        align="start"
+        className={hero.image ? "min-h-hero" : "py-16 md:py-20"}
+      />
+      <ProductGridSection
+        id="new-arrivals"
+        heading="New arrivals"
+        products={loaderData.featuredProducts}
+        action={{ label: "Collections", to: "/collections" }}
+      />
+      <CollectionGridSection
+        id="shop-by-category"
+        heading="Shop by category"
+        collections={loaderData.featuredCollections}
+        columns={3}
+      />
     </main>
   );
 }
