@@ -1,12 +1,26 @@
+import {
+  Alert,
+  Badge,
+  Button,
+  CartItem,
+  EmptyState,
+  IconButton,
+  Minus,
+  Plus,
+  Price,
+  Skeleton,
+  Trash,
+  X,
+} from "@agency/components";
 import { ShopPayButton } from "@shopify/hydrogen/react";
 import { useEffect, useMemo, useState, type SubmitEvent } from "react";
-import { Link } from "react-router";
 
 import { useCart, useCartForm } from "~/lib/cart";
 import { closeCartDrawer, configureOpenCartAction, CART_DRAWER_ID } from "~/lib/cart-drawer";
 import { formatPrice } from "~/lib/money";
 
 import { publishCartViewed } from "./AnalyticsTrackers";
+import { ButtonAnchor } from "./ui";
 
 function CartErrorBanner() {
   const errors = useCart((state) => state.errors);
@@ -19,24 +33,20 @@ function CartErrorBanner() {
   if (messages.length === 0 || errors.lastUpdatedAt <= dismissedAt) return null;
 
   return (
-    <div className="border-border bg-surface-secondary mx-4 mb-2 rounded p-3 text-sm" role="alert">
-      <div className="flex items-start justify-between gap-3">
-        <div className="grid gap-1">
-          {messages.map((message) => (
-            <p key={message} className="text-critical">
-              {message}
-            </p>
-          ))}
-        </div>
-        <button
-          type="button"
-          className="button-ghost focus-visible:outline-accent rounded px-2 py-1 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-          onClick={() => setDismissedAt(errors.lastUpdatedAt)}
-        >
-          Dismiss
-        </button>
+    <Alert
+      variant="soft"
+      tone="danger"
+      dismissible
+      dismissLabel="Dismiss cart error"
+      onDismiss={() => setDismissedAt(errors.lastUpdatedAt)}
+      className="mx-4 mb-2"
+    >
+      <div className="grid gap-1">
+        {messages.map((message) => (
+          <p key={message}>{message}</p>
+        ))}
       </div>
-    </div>
+    </Alert>
   );
 }
 
@@ -90,13 +100,12 @@ export function CartLineItem({
   const merchandise = line.merchandise;
   const product = merchandise?.product;
   const pending = pendingLines.has(line.id);
+  const failed = Boolean(lineError?.userErrors.length);
   const optionText = merchandise?.selectedOptions
     ?.map((option: { name: string; value: string }) => option.value)
     .join(" / ");
   const errorId = `cart-line-error-${line.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
 
-  // Removing a line unmounts the control that holds focus. Move focus to the same
-  // control on a neighbouring line (or `emptyCartFocusId`) while the line still exists.
   const moveFocusBeforeRemoval = (event: SubmitEvent<HTMLFormElement>) => {
     const form = event.currentTarget;
     if (!form.contains(document.activeElement)) return;
@@ -117,89 +126,93 @@ export function CartLineItem({
   };
 
   return (
-    <li
-      className={`flex gap-3 py-4 transition-opacity ${pending ? "opacity-60" : ""}`}
-      data-testid="cart-line"
-      {...(pending ? { "aria-busy": "true" } : {})}
-    >
-      <div className="bg-surface-secondary size-20 shrink-0 overflow-hidden">
-        {merchandise?.image ? (
-          <img
-            src={merchandise.image.url}
-            alt={merchandise.image.altText ?? product?.title ?? merchandise.title ?? ""}
-            className="h-full w-full object-cover"
-            loading="lazy"
-          />
-        ) : null}
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="type-body-sm text-on-surface font-medium">
-          {product?.handle ? (
-            <Link to={`/products/${product.handle}`} className="text-on-surface no-underline">
-              {product.title ?? merchandise?.title ?? "Product"}
-            </Link>
-          ) : (
-            (product?.title ?? merchandise?.title ?? "Product")
-          )}
-        </p>
-        {optionText ? <p className="text-on-surface-secondary mt-1 text-xs">{optionText}</p> : null}
-        {line.attributes
+    <CartItem
+      variant="row"
+      state={failed ? "failed" : pending ? "updating" : "default"}
+      lineKey={line.id}
+      title={product?.title ?? merchandise?.title ?? "Product"}
+      href={product?.handle ? `/products/${product.handle}` : undefined}
+      image={
+        merchandise?.image
+          ? {
+              src: merchandise.image.url,
+              alt: merchandise.image.altText ?? product?.title ?? merchandise.title ?? "",
+            }
+          : undefined
+      }
+      options={merchandise?.selectedOptions?.map((option) => ({
+        label: option.name,
+        value: option.value,
+      }))}
+      note={
+        line.attributes
           ?.filter((attr) => !attr.key.startsWith("_") && attr.value != null)
-          .map((attr) => (
-            <p key={attr.key} className="text-on-surface-secondary mt-1 text-xs italic">
-              {attr.key}: {attr.value}
-            </p>
-          ))}
-        <p className={`text-on-surface mt-2 text-sm ${pending ? "opacity-50" : ""}`}>
-          {formatPrice(line.cost.totalAmount)}
-        </p>
+          .map((attr) => `${attr.key}: ${attr.value}`)
+          .join(" · ") || undefined
+      }
+      lineTotal={
+        <Price
+          variant="compact"
+          amount={Number.parseFloat(line.cost.totalAmount.amount)}
+          formatted={formatPrice(line.cost.totalAmount)}
+        />
+      }
+      errorMessage={lineError?.userErrors[0]?.message}
+      quantitySlot={
         <form
           {...formProps({ beforeSubmit: moveFocusBeforeRemoval })}
-          className="mt-3 flex items-center gap-2"
+          className="flex items-center gap-2"
         >
           <button {...register("set")} />
           <input type="hidden" {...register("lineId", { value: line.id })} />
-          <div className="quantity-selector-outlined rounded-input inline-flex items-center">
-            <button
+          <div
+            className="quantity-selector-outlined rounded-input inline-flex items-center"
+            aria-busy={pending || undefined}
+          >
+            <Button
               type="submit"
+              variant="ghost"
+              size="md"
+              iconOnly
               {...register("decrease")}
-              className="text-on-surface-secondary hover:text-on-surface inline-flex size-11 items-center justify-center disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[color,transform] motion-safe:active:scale-[0.90]"
+              className="text-on-surface-secondary hover:text-on-surface motion-safe:active:scale-[0.90]"
               aria-label={`Decrease quantity for ${product?.title ?? merchandise?.title ?? "item"}`}
             >
-              <img src="/icons/icon-minus.svg" alt="" className="size-4" aria-hidden="true" />
-            </button>
+              <Minus className="size-4" aria-hidden="true" />
+            </Button>
             <input
               {...register("quantity", { value: line.quantity, interactive: true })}
               className={`number-reset text-on-surface h-11 w-12 rounded-none border-0 bg-transparent p-0 text-center text-sm ${pending ? "opacity-50" : ""}`}
               aria-label="Quantity"
-              aria-describedby={lineError?.userErrors.length ? errorId : undefined}
-              aria-invalid={lineError?.userErrors.length ? true : undefined}
+              aria-describedby={failed ? errorId : undefined}
+              aria-invalid={failed ? true : undefined}
             />
-            <button
+            <Button
               type="submit"
+              variant="ghost"
+              size="md"
+              iconOnly
               {...register("increase")}
-              className="text-on-surface-secondary hover:text-on-surface inline-flex size-11 items-center justify-center disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[color,transform] motion-safe:active:scale-[0.90]"
+              className="text-on-surface-secondary hover:text-on-surface motion-safe:active:scale-[0.90]"
               aria-label={`Increase quantity for ${product?.title ?? merchandise?.title ?? "item"}`}
             >
-              <img src="/icons/icon-plus.svg" alt="" className="size-4" aria-hidden="true" />
-            </button>
+              <Plus className="size-4" aria-hidden="true" />
+            </Button>
           </div>
-          <button
+          <Button
             type="submit"
+            variant="ghost"
+            size="md"
+            iconOnly
             {...register("remove")}
-            className="text-on-surface-secondary hover:text-on-surface inline-flex size-11 items-center justify-center rounded motion-safe:transition-[color,transform] motion-safe:active:scale-[0.90]"
+            className="text-on-surface-secondary hover:text-on-surface motion-safe:active:scale-[0.90]"
             aria-label={`Remove ${product?.title ?? merchandise?.title ?? "item"}`}
           >
-            <img src="/icons/icon-trash.svg" alt="" className="size-5" aria-hidden="true" />
-          </button>
+            <Trash className="size-5" aria-hidden="true" />
+          </Button>
         </form>
-        {lineError?.userErrors.length ? (
-          <p id={errorId} className="text-critical mt-2 text-sm" role="alert">
-            {lineError.userErrors[0]?.message}
-          </p>
-        ) : null}
-      </div>
-    </li>
+      }
+    />
   );
 }
 
@@ -208,17 +221,26 @@ function CartLines() {
   const lines = useCart((state) => state.data.lines.nodes);
 
   if (loading) {
-    return <p className="text-on-surface-secondary type-body-sm">Loading cart…</p>;
+    return (
+      <div className="grid gap-4" aria-busy="true">
+        <span role="status" className="sr-only">
+          Loading cart
+        </span>
+        <Skeleton variant="row" />
+        <Skeleton variant="row" />
+        <Skeleton variant="row" />
+      </div>
+    );
   }
 
   if (lines.length === 0) {
     return (
-      <div className="flex h-full flex-col items-center justify-center text-center">
-        <p className="text-on-surface font-medium">Your cart is empty.</p>
-        <p className="text-on-surface-secondary mt-2 text-sm">
-          Looks like you haven&apos;t added anything to your cart yet.
-        </p>
-      </div>
+      <EmptyState
+        variant="plain"
+        title="Your cart is empty"
+        description="Looks like you haven't added anything to your cart yet."
+        className="h-full justify-center"
+      />
     );
   }
 
@@ -248,11 +270,12 @@ function CartFooter() {
             Estimated total
             {isPending ? <span aria-hidden="true"> (updating)</span> : null}
           </span>
-          <span
-            className={`text-on-surface text-base font-medium ${isPending ? "text-on-surface-secondary" : ""}`}
-          >
-            {formatPrice(cart.cost.totalAmount)}
-          </span>
+          <Price
+            variant="compact"
+            amount={Number.parseFloat(cart.cost.totalAmount.amount)}
+            formatted={formatPrice(cart.cost.totalAmount)}
+            className="text-base"
+          />
         </div>
         <p className="text-on-surface-secondary text-xs">
           Taxes and shipping calculated at checkout
@@ -260,12 +283,9 @@ function CartFooter() {
         {cart.checkoutUrl ? (
           <>
             <ShopPayButton width="100%" borderRadius="8px" />
-            <a
-              href={cart.checkoutUrl}
-              className="rounded-button button-primary focus-visible:outline-accent inline-flex h-11 w-full items-center justify-center gap-2 px-4 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-            >
+            <ButtonAnchor href={cart.checkoutUrl} variant="primary" size="md" block>
               Checkout
-            </a>
+            </ButtonAnchor>
           </>
         ) : null}
       </div>
@@ -310,25 +330,23 @@ export function CartDrawer() {
         <div className="flex h-full flex-col">
           <div className="flex shrink-0 items-center py-2 ps-4">
             <div className="flex flex-1 items-center gap-2">
-              <h2
-                id="cart-drawer-title"
-                tabIndex={-1}
-                className="text-on-surface text-lg font-medium"
-              >
+              <h2 id="cart-drawer-title" tabIndex={-1} className="text-on-surface text-lg font-medium">
                 Cart
               </h2>
-              <span className="cart-count-badge">{totalQuantity}</span>
+              <Badge variant="soft" tone="neutral" size="sm">
+                {totalQuantity}
+              </Badge>
             </div>
-            <button
-              type="button"
+            <IconButton
+              label="Close"
+              variant="quiet"
+              size="md"
               commandfor={CART_DRAWER_ID}
               command="close"
-              className="button-icon focus-visible:outline-accent inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-              aria-label="Close"
               onClick={() => closeCartDrawer()}
             >
-              <img src="/icons/icon-x.svg" alt="" className="size-5" aria-hidden="true" />
-            </button>
+              <X className="size-5" aria-hidden="true" />
+            </IconButton>
           </div>
           <CartErrorBanner />
           <div className="flex-1 overflow-y-auto p-4">

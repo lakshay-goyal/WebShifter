@@ -1,3 +1,4 @@
+import { Badge } from "@agency/components";
 import { useState } from "react";
 
 import { getPaymentMethodIconUrl } from "~/lib/payment-icons";
@@ -9,9 +10,15 @@ export function PaymentMethodIcon({ method }: { method: PaymentMethodLabel }) {
 
   if (!src || src === failedSrc) {
     return (
-      <span className="border-border text-on-surface-secondary inline-flex min-h-6 max-w-full items-center rounded-sm border px-2 text-xs wrap-anywhere">
+      <Badge
+        variant="outline"
+        tone="neutral"
+        size="sm"
+        shape="square"
+        className="min-h-6 max-w-full px-2 text-xs"
+      >
         {method}
-      </span>
+      </Badge>
     );
   }
 
@@ -23,7 +30,6 @@ export function PaymentMethodIcon({ method }: { method: PaymentMethodLabel }) {
       width={38}
       height={24}
       className="block h-6 w-[38px]"
-      // An SSR image can fail before hydration attaches onError, so also check on mount.
       ref={(img) => {
         if (img?.complete && img.naturalWidth === 0) setFailedSrc(src);
       }}

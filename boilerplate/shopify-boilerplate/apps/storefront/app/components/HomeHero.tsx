@@ -1,51 +1,57 @@
+import { Hero } from "@agency/components";
 import { useState } from "react";
-import { Link } from "react-router";
 
 import type { HomeHeroData } from "~/lib/home-hero";
+
+import { ButtonLink } from "./ui";
 
 export function HomeHero({ hero }: { hero: HomeHeroData }) {
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
   const image = hero.image && hero.image.url !== failedImageUrl ? hero.image : null;
+  const action = (
+    <ButtonLink to={hero.to} variant="primary" size="md">
+      Shop now
+    </ButtonLink>
+  );
+  const typeStyles =
+    "[&_[data-slot=hero-title]]:max-w-2xl [&_[data-slot=hero-title]]:text-[36px] [&_[data-slot=hero-title]]:font-light [&_[data-slot=hero-title]]:leading-[1.25] [&_[data-slot=hero-description]]:text-[18px]";
+
+  if (!image) {
+    return (
+      <Hero
+        variant="minimal"
+        tone="transparent"
+        titleAs="h1"
+        title={hero.heading}
+        description={hero.description ?? undefined}
+        primaryAction={action}
+        className={`text-on-surface py-16 md:py-20 [&>[data-slot=container]]:px-margin! ${typeStyles}`}
+      />
+    );
+  }
 
   return (
-    <section className="max-w-page px-margin mx-auto w-full" aria-labelledby="hero-heading">
-      <div className="bleed-full bg-surface-secondary relative overflow-hidden">
-        {image ? (
-          <>
-            <img
-              src={image.url}
-              alt={image.altText ?? ""}
-              className="absolute inset-0 h-full w-full object-cover"
-              loading="eager"
-              fetchPriority="high"
-              // An SSR image can fail before hydration attaches onError, so also check on mount.
-              ref={(img) => {
-                if (img?.complete && img.naturalWidth === 0) setFailedImageUrl(image.url);
-              }}
-              onError={() => setFailedImageUrl(image.url)}
-            />
-            <div className="overlay-dark pointer-events-none absolute inset-0" aria-hidden="true" />
-          </>
-        ) : null}
-        <div
-          className={`max-w-page px-margin relative z-10 mx-auto flex flex-col items-start justify-end ${image ? "text-interactive-text min-h-hero p-8 pb-12" : "text-on-surface py-16 md:py-20"}`}
-        >
-          <h1 id="hero-heading" className="type-display max-w-2xl wrap-anywhere">
-            {hero.heading}
-          </h1>
-          {hero.description ? (
-            <p className="type-body-lg mt-3 max-w-prose wrap-anywhere whitespace-pre-line opacity-90">
-              {hero.description}
-            </p>
-          ) : null}
-          <Link
-            to={hero.to}
-            className="rounded-button button-primary focus-visible:outline-accent mt-6 inline-flex h-11 shrink-0 items-center justify-center gap-2 px-5 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-          >
-            Shop now
-          </Link>
-        </div>
-      </div>
-    </section>
+    <Hero
+      variant="overlay"
+      align="start"
+      titleAs="h1"
+      title={hero.heading}
+      description={hero.description ?? undefined}
+      primaryAction={action}
+      className={`min-h-hero [&>[data-slot=container]]:items-end [&>[data-slot=container]]:px-margin! [&>[data-slot=container]]:pb-12 [&>[data-slot=hero-scrim]]:bg-[linear-gradient(to_top,rgb(0_0_0/0.8)_0%,rgb(0_0_0/0.4)_60%,transparent_100%)] ${typeStyles}`}
+      media={
+        <img
+          src={image.url}
+          alt={image.altText ?? ""}
+          className="h-full w-full object-cover"
+          loading="eager"
+          fetchPriority="high"
+          ref={(node) => {
+            if (node?.complete && node.naturalWidth === 0) setFailedImageUrl(image.url);
+          }}
+          onError={() => setFailedImageUrl(image.url)}
+        />
+      }
+    />
   );
 }

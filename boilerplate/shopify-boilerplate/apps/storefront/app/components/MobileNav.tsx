@@ -1,6 +1,8 @@
-import { Link } from "react-router";
+import { IconButton, Menu, X } from "@agency/components";
 
 import { closeMobileNavDrawer, MOBILE_NAV_DRAWER_ID, openDialogFallback } from "~/lib/cart-drawer";
+
+import { TextLink } from "./ui";
 
 export function MobileNav() {
   return (
@@ -20,28 +22,32 @@ export function MobileNav() {
           >
             Mobile navigation
           </span>
-          <button
-            type="button"
-            commandfor={MOBILE_NAV_DRAWER_ID}
-            command="close"
-            className="button-icon focus-visible:outline-accent ms-auto inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-            aria-label="Close"
-            onClick={() => closeMobileNavDrawer()}
-          >
-            <img src="/icons/icon-x.svg" alt="" className="size-5" aria-hidden="true" />
-          </button>
+          <div className="ms-auto">
+            <IconButton
+              label="Close"
+              variant="quiet"
+              size="md"
+              commandfor={MOBILE_NAV_DRAWER_ID}
+              command="close"
+              className="text-on-surface"
+              onClick={() => closeMobileNavDrawer()}
+            >
+              <X className="size-5" aria-hidden="true" />
+            </IconButton>
+          </div>
         </div>
         <div className="flex-1 overflow-y-auto p-4">
           <nav aria-label="Mobile navigation">
             <ul role="list" className="flex flex-col">
               <li>
-                <Link
+                <TextLink
                   to="/collections"
-                  className="min-h-touch-target text-on-surface flex items-center rounded-sm text-xl font-normal no-underline hover:opacity-70 motion-safe:transition-opacity"
+                  variant="navigation"
+                  className="min-h-touch-target flex items-center text-xl font-normal hover:no-underline"
                   onClick={() => closeMobileNavDrawer()}
                 >
                   Collections
-                </Link>
+                </TextLink>
               </li>
             </ul>
           </nav>
@@ -53,18 +59,19 @@ export function MobileNav() {
 
 export function MobileNavTrigger() {
   return (
-    <button
-      type="button"
+    <IconButton
+      label="Menu"
+      variant="quiet"
+      size="md"
       commandfor={MOBILE_NAV_DRAWER_ID}
       command="show-modal"
-      className="button-icon focus-visible:outline-accent inline-flex h-11 w-11 cursor-pointer items-center justify-center gap-2 rounded font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-      aria-label="Menu"
+      className="text-on-surface"
       aria-controls={MOBILE_NAV_DRAWER_ID}
       aria-haspopup="dialog"
       data-testid="nav-trigger"
       onClick={() => openDialogFallback(MOBILE_NAV_DRAWER_ID)}
     >
-      <img src="/icons/icon-menu.svg" alt="" className="size-5" aria-hidden="true" />
-    </button>
+      <Menu className="size-5" aria-hidden="true" />
+    </IconButton>
   );
 }

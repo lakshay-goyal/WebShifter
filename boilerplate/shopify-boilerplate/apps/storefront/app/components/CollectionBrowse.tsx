@@ -10,10 +10,26 @@ import {
   type ProductFilter,
 } from "@shopify/hydrogen";
 import { useCollection, useCollectionForm } from "@shopify/hydrogen/react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Badge,
+  Button,
+  Checkbox,
+  Filter,
+  IconButton,
+  Select,
+  TextInput,
+  X,
+} from "@agency/components";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Link, useFetcher, useLocation } from "react-router";
+import { useFetcher, useLocation } from "react-router";
 
 import { DEFAULT_MONEY_LOCALE, formatPrice } from "~/lib/money";
+
+import { ButtonLink, TextLink } from "./ui";
 
 export type SortOption = {
   label: string;
@@ -229,35 +245,24 @@ function FacetGroup({
   const labelId = useId();
 
   return (
-    <details className="group block" open>
-      <summary className="marker-hidden text-on-surface flex w-full cursor-pointer items-center justify-between py-4 text-sm font-medium motion-safe:transition motion-safe:active:scale-[0.97]">
-        <span className="inline-flex items-center gap-1.5" aria-hidden="true">
-          <span id={labelId} aria-hidden="true">
-            {filter.label}
-          </span>
+    <AccordionItem value={filter.id} className="block">
+      <AccordionTrigger className="text-sm font-medium">
+        <span className="inline-flex items-center gap-1.5">
+          <span id={labelId}>{filter.label}</span>
           {selectedCount > 0 ? (
-            <span
-              className="bg-interactive text-interactive-text inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-medium"
-              aria-hidden="true"
-            >
+            <Badge variant="solid" tone="neutral" size="xs">
               {selectedCount}
-            </span>
+            </Badge>
           ) : null}
         </span>
-        <span className="sr-only">
-          {selectedCount > 0 ? `${filter.label}, ${selectedCount} selected` : filter.label}
-        </span>
-        <span
-          className="inline-flex size-4 shrink-0 items-center justify-center group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200"
-          aria-hidden="true"
-        >
-          <img src="/icons/icon-chevron-down.svg" alt="" className="size-4" />
-        </span>
-      </summary>
-      <div className="pb-4">
+        {selectedCount > 0 ? (
+          <span className="sr-only">{`${filter.label}, ${selectedCount} selected`}</span>
+        ) : null}
+      </AccordionTrigger>
+      <AccordionContent>
         <FacetBody filter={filter} state={state} labelId={labelId} currencyCode={currencyCode} />
-      </div>
-    </details>
+      </AccordionContent>
+    </AccordionItem>
   );
 }
 
@@ -280,39 +285,35 @@ function ListFacet({
     const valueId = `${id}-${encodeURIComponent(value.id)}`;
 
     return (
-      <li key={value.id}>
-        <label
-          data-testid="facet-option"
-          className="min-h-touch-target text-on-surface flex cursor-pointer items-center gap-2 py-1 text-sm motion-safe:transition-transform motion-safe:active:scale-[0.97]"
-        >
-          <input
-            type="checkbox"
-            name={name}
-            value={paramValue}
-            checked={isActive}
-            aria-labelledby={`${valueId}-label`}
-            aria-describedby={`${valueId}-count`}
-            className="sr-only"
-            onChange={(event) => {
-              if (event.currentTarget.checked && isMutuallyExclusive(filter, name)) {
-                uncheckSiblings(event.currentTarget);
-              }
-              requestFormSubmit(event);
-            }}
-          />
-          <span className="filter-checkbox shrink-0">
-            <CheckIcon />
-          </span>
-          <span id={`${valueId}-label`} className="flex-1">
-            {value.label}
-          </span>
-          <span className="text-on-surface-secondary text-xs" aria-hidden="true">
-            ({value.count})
-          </span>
-          <span id={`${valueId}-count`} className="sr-only" aria-hidden="true">
-            {`${value.count} ${value.count === 1 ? "product" : "products"}`}
-          </span>
-        </label>
+      <li key={value.id} data-testid="facet-option">
+        <Checkbox
+          name={name}
+          value={paramValue}
+          checked={isActive}
+          size="md"
+          className="min-h-touch-target py-1 text-sm"
+          aria-labelledby={`${valueId}-label`}
+          aria-describedby={`${valueId}-count`}
+          onChange={(event) => {
+            if (event.currentTarget.checked && isMutuallyExclusive(filter, name)) {
+              uncheckSiblings(event.currentTarget);
+            }
+            requestFormSubmit(event);
+          }}
+          label={
+            <span className="flex min-w-0 flex-1 items-center justify-between gap-3">
+              <span id={`${valueId}-label`} className="min-w-0 flex-1">
+                {value.label}
+              </span>
+              <span className="text-on-surface-secondary text-xs" aria-hidden="true">
+                ({value.count})
+              </span>
+              <span id={`${valueId}-count`} className="sr-only">
+                {`${value.count} ${value.count === 1 ? "product" : "products"}`}
+              </span>
+            </span>
+          }
+        />
       </li>
     );
   });
@@ -390,49 +391,39 @@ function PriceRangeFacet({
   return (
     <div className="min-w-0 pt-2">
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
-        <label
-          htmlFor={minId}
-          className="border-border rounded-input bg-surface has-[input:focus-visible]:outline-interactive flex min-w-0 items-center gap-1 border px-2 py-2 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2"
-        >
-          <span className="text-on-surface-secondary shrink-0 text-sm" aria-hidden="true">
-            {currencySymbol}
-          </span>
-          <input
-            type="number"
-            ref={minInput}
-            id={minId}
-            aria-label={`Minimum price in ${currencyCode}`}
-            name={PRICE_MIN_PARAM}
-            min="0"
-            step="any"
-            placeholder="Min"
-            defaultValue={min}
-            className="bg-surface text-on-surface w-full min-w-0 flex-1 rounded-none border-0 p-0 text-sm focus-visible:outline-none"
-            onChange={submitAfterTyping}
-          />
-        </label>
+        <TextInput
+          type="number"
+          ref={minInput}
+          id={minId}
+          aria-label={`Minimum price in ${currencyCode}`}
+          name={PRICE_MIN_PARAM}
+          min="0"
+          step="any"
+          placeholder="Min"
+          defaultValue={min}
+          size="sm"
+          startIcon={<span className="text-sm">{currencySymbol}</span>}
+          wrapperClassName="min-w-0"
+          className="text-sm"
+          onChange={submitAfterTyping}
+        />
         <span className="text-on-surface-secondary text-center text-sm">to</span>
-        <label
-          htmlFor={maxId}
-          className="border-border rounded-input bg-surface has-[input:focus-visible]:outline-interactive flex min-w-0 items-center gap-1 border px-2 py-2 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2"
-        >
-          <span className="text-on-surface-secondary shrink-0 text-sm" aria-hidden="true">
-            {currencySymbol}
-          </span>
-          <input
-            type="number"
-            ref={maxInput}
-            id={maxId}
-            aria-label={`Maximum price in ${currencyCode}`}
-            name={PRICE_MAX_PARAM}
-            min="0"
-            step="any"
-            placeholder="Max"
-            defaultValue={max}
-            className="bg-surface text-on-surface w-full min-w-0 flex-1 rounded-none border-0 p-0 text-sm focus-visible:outline-none"
-            onChange={submitAfterTyping}
-          />
-        </label>
+        <TextInput
+          type="number"
+          ref={maxInput}
+          id={maxId}
+          aria-label={`Maximum price in ${currencyCode}`}
+          name={PRICE_MAX_PARAM}
+          min="0"
+          step="any"
+          placeholder="Max"
+          defaultValue={max}
+          size="sm"
+          startIcon={<span className="text-sm">{currencySymbol}</span>}
+          wrapperClassName="min-w-0"
+          className="text-sm"
+          onChange={submitAfterTyping}
+        />
       </div>
     </div>
   );
@@ -538,23 +529,20 @@ export function Toolbar({
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
       <div className="flex min-w-0 flex-wrap items-center gap-4">
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="sm"
           commandfor={filterDrawerId}
           command="show-modal"
-          className="button-outline rounded-button focus-visible:outline-accent min-h-touch-target inline-flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97] lg:hidden"
+          className="min-h-touch-target border-2 border-[var(--ui-primary)] text-[var(--ui-primary)] lg:hidden"
           aria-controls={filterDrawerId}
           aria-haspopup="dialog"
           onClick={() => openDialogFallback(filterDrawerId)}
         >
-          <span
-            className="inline-flex size-5 shrink-0 items-center justify-center"
-            aria-hidden="true"
-          >
-            <img src="/icons/icon-filter.svg" alt="" className="size-5" />
-          </span>
+          <Filter className="size-5" aria-hidden="true" />
           Filters
-        </button>
+        </Button>
         <span className="text-on-surface-secondary min-w-0 text-sm break-words" aria-live="polite">
           {countText}
         </span>
@@ -568,26 +556,20 @@ export function Toolbar({
         >
           Sort by
         </label>
-        <select
+        <Select
           id="sort-by"
           name="sort_by"
           value={resolvedSortValue}
-          className="w-auto max-w-full cursor-pointer font-medium"
+          options={sortOptions}
+          size="sm"
+          wrapperClassName="w-auto max-w-full"
+          className="w-auto max-w-full font-medium"
           onChange={requestFormSubmit}
-        >
-          {sortOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+        />
         <noscript>
-          <button
-            type="submit"
-            className="button-outline rounded-button focus-visible:outline-accent min-h-touch-target inline-flex shrink-0 cursor-pointer items-center justify-center px-3 py-1.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
+          <Button type="submit" variant="outline" size="sm" className="shrink-0 border-2 border-[var(--ui-primary)] text-[var(--ui-primary)]">
             Sort
-          </button>
+          </Button>
         </noscript>
       </form>
     </div>
@@ -611,18 +593,19 @@ export function FacetForm({
     <form {...formProps()} method="get">
       {sort ? <input type="hidden" name="sort_by" value={sort} /> : null}
       {extraHiddenInputs}
-      <div key={state.handle} className="divide-border divide-y">
+      <Accordion
+        key={state.handle}
+        variant="divided"
+        defaultOpen={availableFilters.map((filter) => filter.id)}
+      >
         {availableFilters.map((filter) => (
           <FacetGroup key={filter.id} filter={filter} state={state} currencyCode={currencyCode} />
         ))}
-      </div>
+      </Accordion>
       <noscript>
-        <button
-          type="submit"
-          className="rounded-button button-primary focus-visible:outline-accent mt-4 inline-flex h-11 items-center justify-center px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
+        <Button type="submit" className="mt-4">
           Apply filters
-        </button>
+        </Button>
       </noscript>
     </form>
   );
@@ -651,16 +634,16 @@ export function FilterDrawer({
           <h2 id="filter-drawer-title" className="text-on-surface flex-1 text-lg font-medium">
             Filters
           </h2>
-          <button
-            type="button"
+          <IconButton
+            label="Close"
+            variant="quiet"
+            size="md"
             commandfor={id}
             command="close"
-            className="button-icon focus-visible:outline-accent inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-            aria-label="Close"
             onClick={() => closeDialog(id)}
           >
-            <img src="/icons/icon-x.svg" alt="" className="size-5" aria-hidden="true" />
-          </button>
+            <X className="size-5" aria-hidden="true" />
+          </IconButton>
         </div>
         <div className="flex-1 overflow-y-auto p-4">
           <FacetForm
@@ -700,26 +683,27 @@ export function ActiveFilterChips({
         const to = buildPathWithRemoval(basePath, removal);
 
         return (
-          <Link
+          <TextLink
             key={`${label}-${index}-${removal}`}
             to={to}
             preventScrollReset
-            className="chip-filled hover:bg-border min-h-touch-target inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
+            variant="navigation"
+            className="chip-filled hover:bg-border min-h-touch-target inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-normal hover:no-underline"
             aria-label={`Remove ${label} filter`}
+            endIcon={<X className="size-4" />}
           >
             {label}
-            <span
-              className="inline-flex size-4 shrink-0 items-center justify-center"
-              aria-hidden="true"
-            >
-              <img src="/icons/icon-x.svg" alt="" className="size-4" />
-            </span>
-          </Link>
+          </TextLink>
         );
       })}
-      <Link to={clearAllTo} preventScrollReset className="text-accent text-sm hover:underline">
+      <TextLink
+        to={clearAllTo}
+        preventScrollReset
+        variant="navigation"
+        className="text-accent text-sm hover:underline"
+      >
         Clear all
-      </Link>
+      </TextLink>
     </div>
   );
 }
@@ -791,18 +775,20 @@ export function LoadMore({
       <p className="text-on-surface-secondary text-sm">
         {countLabel ?? `Showing ${loadedCount} products`}
       </p>
-      <Link
+      <ButtonLink
         to={href}
         preventScrollReset
+        variant="outline"
+        size="md"
         aria-disabled={isLoading}
-        className={`button-outline rounded-button focus-visible:outline-accent inline-flex h-11 items-center justify-center gap-2 px-6 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97] ${isLoading ? "pointer-events-none opacity-50" : ""}`}
+        className={`border-2 border-[var(--ui-primary)] px-6 text-[var(--ui-primary)] ${isLoading ? "pointer-events-none opacity-50" : ""}`}
         onClick={(event) => {
           event.preventDefault();
           if (!isLoading) onLoad(href, nextSearch);
         }}
       >
         {isLoading ? "Loading…" : "Load more"}
-      </Link>
+      </ButtonLink>
     </div>
   );
 }

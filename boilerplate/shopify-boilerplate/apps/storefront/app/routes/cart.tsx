@@ -1,8 +1,10 @@
+import { CartSummary, EmptyState, Price, Skeleton } from "@agency/components";
 import { ShopPayButton } from "@shopify/hydrogen/react";
 import { useEffect } from "react";
 
 import { publishCartViewed } from "~/components/AnalyticsTrackers";
 import { CartLineItem } from "~/components/CartDrawer";
+import { ButtonAnchor, PageContainer } from "~/components/ui";
 import { useCart } from "~/lib/cart";
 import { formatPrice } from "~/lib/money";
 import { formatPageTitle, getShopNameFromRootMatch } from "~/lib/storefront-shop";
@@ -23,54 +25,69 @@ export default function CartRoute() {
   }, [cart]);
 
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="max-w-page px-margin mx-auto w-full flex-1 py-12"
-    >
-      <h1 id="cart-page-title" tabIndex={-1} className="type-display text-on-surface mb-8">
-        Cart
-      </h1>
-      {loading ? <p className="text-on-surface-secondary">Loading cart…</p> : null}
-      {!loading && lines.length === 0 ? (
-        <div>
-          <p className="text-on-surface font-medium">Your cart is empty.</p>
-          <p className="text-on-surface-secondary mt-2 text-sm">
-            Looks like you haven&apos;t added anything to your cart yet.
-          </p>
-        </div>
-      ) : null}
-      {lines.length > 0 ? (
-        <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
-          <ul role="list" className="divide-border divide-y">
-            {lines.map((line) => (
-              <CartLineItem key={line.id} line={line} emptyCartFocusId="cart-page-title" />
-            ))}
-          </ul>
-          <aside className="border-border h-fit rounded border p-4" aria-label="Cart summary">
-            <div className="flex items-center justify-between">
-              <span className="text-on-surface text-sm font-medium">Estimated total</span>
-              <span className="text-on-surface text-base font-medium">
-                {formatPrice(cart.cost.totalAmount)}
-              </span>
-            </div>
-            <p className="text-on-surface-secondary mt-3 text-xs">
-              Taxes and shipping calculated at checkout
-            </p>
-            {cart.checkoutUrl ? (
-              <div className="mt-4 grid gap-3">
-                <ShopPayButton width="100%" borderRadius="8px" />
-                <a
-                  href={cart.checkoutUrl}
-                  className="rounded-button button-primary focus-visible:outline-accent inline-flex h-11 w-full items-center justify-center gap-2 px-4 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-                >
-                  Checkout
-                </a>
-              </div>
-            ) : null}
-          </aside>
-        </div>
-      ) : null}
+    <main id="main-content" tabIndex={-1} className="flex-1">
+      <PageContainer className="py-12">
+        <h1 id="cart-page-title" tabIndex={-1} className="type-display text-on-surface mb-8">
+          Cart
+        </h1>
+        {loading ? (
+          <div className="grid gap-4" aria-busy="true">
+            <span role="status" className="sr-only">
+              Loading cart
+            </span>
+            <Skeleton variant="row" />
+            <Skeleton variant="row" />
+          </div>
+        ) : null}
+        {!loading && lines.length === 0 ? (
+          <EmptyState
+            variant="panel"
+            title="Your cart is empty"
+            description="Looks like you haven't added anything to your cart yet."
+          />
+        ) : null}
+        {lines.length > 0 ? (
+          <div className="grid gap-8 lg:grid-cols-[2fr_1fr] lg:items-start">
+            <ul role="list" className="divide-border divide-y">
+              {lines.map((line) => (
+                <CartLineItem key={line.id} line={line} emptyCartFocusId="cart-page-title" />
+              ))}
+            </ul>
+            <CartSummary
+              variant="panel"
+              heading="Cart summary"
+              headingAs="h2"
+              lines={
+                <span className="sr-only">
+                  {lines.length} {lines.length === 1 ? "item" : "items"} in your cart.
+                </span>
+              }
+              total={
+                <Price
+                  variant="compact"
+                  amount={Number.parseFloat(cart.cost.totalAmount.amount)}
+                  formatted={formatPrice(cart.cost.totalAmount)}
+                  className="text-base"
+                />
+              }
+              totalLabel="Estimated total"
+              shipping={null}
+              tax={null}
+              note="Taxes and shipping calculated at checkout"
+              checkoutAction={
+                cart.checkoutUrl ? (
+                  <div className="grid gap-3">
+                    <ShopPayButton width="100%" borderRadius="8px" />
+                    <ButtonAnchor href={cart.checkoutUrl} variant="primary" size="md" block>
+                      Checkout
+                    </ButtonAnchor>
+                  </div>
+                ) : undefined
+              }
+            />
+          </div>
+        ) : null}
+      </PageContainer>
     </main>
   );
 }

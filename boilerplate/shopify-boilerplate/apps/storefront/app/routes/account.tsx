@@ -1,6 +1,18 @@
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  EmptyState,
+  Price,
+} from "@agency/components";
 import { gql } from "@shopify/hydrogen/customer-account";
-import { Link, useNavigation } from "react-router";
+import { useNavigation } from "react-router";
 
+import { ButtonAnchor, ButtonLink, PageContainer } from "~/components/ui";
 import { customerAccountContext } from "~/lib/customer-account";
 import { formatPrice } from "~/lib/money";
 
@@ -48,9 +60,6 @@ const ACCOUNT_QUERY = gql(`
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
-const buttonClass =
-  "rounded-button focus-visible:outline-accent inline-flex h-11 items-center justify-center px-5 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]";
-
 export function meta({}: Route.MetaArgs) {
   return [{ title: "Account · CORE" }];
 }
@@ -60,7 +69,6 @@ export async function loader({ context, request }: Route.LoaderArgs) {
   if (!customerAccount) return { status: "unavailable" } as const;
 
   const { client, session, sessionManager, requestContext } = customerAccount;
-  // Reading the token marks the response as personalized, so it is never cached.
   const accessToken = await session.getOrRefreshAccessToken(sessionManager, requestContext);
   const searchParams = new URL(request.url).searchParams;
   if (!accessToken) {
@@ -88,69 +96,75 @@ export async function loader({ context, request }: Route.LoaderArgs) {
 
 export default function AccountRoute({ loaderData }: Route.ComponentProps) {
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="max-w-page px-margin mx-auto w-full flex-1 py-12"
-    >
-      <h1 className="type-display text-on-surface mb-8">Account</h1>
-      {loaderData.status === "unavailable" ? <Unavailable /> : null}
-      {loaderData.status === "signed-out" ? <SignIn loginFailed={loaderData.loginFailed} /> : null}
-      {loaderData.status === "error" ? (
-        <>
-          <p role="alert" className="border-border bg-surface-secondary rounded border p-4">
-            {loaderData.message}
-          </p>
-          <LogoutForm />
-        </>
-      ) : null}
-      {loaderData.status === "signed-in" ? <Customer customer={loaderData.customer} /> : null}
+    <main id="main-content" tabIndex={-1} className="flex-1">
+      <PageContainer className="py-12">
+        <h1 className="type-display text-on-surface mb-8">Account</h1>
+        {loaderData.status === "unavailable" ? <Unavailable /> : null}
+        {loaderData.status === "signed-out" ? <SignIn loginFailed={loaderData.loginFailed} /> : null}
+        {loaderData.status === "error" ? (
+          <>
+            <Alert variant="soft" tone="danger" description={loaderData.message} />
+            <LogoutForm />
+          </>
+        ) : null}
+        {loaderData.status === "signed-in" ? <Customer customer={loaderData.customer} /> : null}
+      </PageContainer>
     </main>
   );
 }
 
 function Unavailable() {
   return (
-    <section className="border-border rounded border p-8" aria-labelledby="unavailable-heading">
-      <h2 id="unavailable-heading" className="type-heading-md text-on-surface mb-3">
-        Customer Accounts aren&apos;t set up
-      </h2>
-      <p className="text-on-surface-secondary max-w-xl">
-        Customer Accounts need a real store, <code>SHOP_ID</code>,{" "}
-        <code>PUBLIC_CUSTOMER_ACCOUNT_API_CLIENT_ID</code>, <code>SESSION_SECRET</code>, and HTTPS
-        (use <code>npm run dev:https</code> locally).
-      </p>
-    </section>
+    <Card aria-labelledby="unavailable-heading">
+      <CardHeader>
+        <CardTitle as="h2" id="unavailable-heading">
+          Customer Accounts aren&apos;t set up
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-on-surface-secondary m-0 max-w-xl">
+          Customer Accounts need a real store, <code>SHOP_ID</code>,{" "}
+          <code>PUBLIC_CUSTOMER_ACCOUNT_API_CLIENT_ID</code>, <code>SESSION_SECRET</code>, and HTTPS
+          (use <code>npm run dev:https</code> locally).
+        </p>
+      </CardContent>
+    </Card>
   );
 }
 
 function SignIn({ loginFailed }: { loginFailed: boolean }) {
   return (
-    <section className="border-border rounded border p-8" aria-labelledby="sign-in-heading">
-      <h2 id="sign-in-heading" className="type-heading-md text-on-surface mb-3">
-        Sign in
-      </h2>
-      <p className="text-on-surface-secondary mb-6 max-w-xl">Sign in to see your orders.</p>
-      {loginFailed ? (
-        <p role="alert" className="border-border bg-surface-secondary mb-6 rounded border p-4">
-          We couldn&apos;t sign you in. Try again.
-        </p>
-      ) : null}
-      {/* A plain <a>: the OAuth redirect needs a full page navigation. */}
-      <a href="/account/login" className={`button-primary ${buttonClass}`}>
-        Sign in
-      </a>
-    </section>
+    <Card aria-labelledby="sign-in-heading">
+      <CardHeader>
+        <CardTitle as="h2" id="sign-in-heading">
+          Sign in
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-4">
+        <p className="text-on-surface-secondary m-0 max-w-xl">Sign in to see your orders.</p>
+        {loginFailed ? (
+          <Alert variant="soft" tone="danger" description="We couldn't sign you in. Try again." />
+        ) : null}
+        <div>
+          <ButtonAnchor href="/account/login" variant="primary" size="md">
+            Sign in
+          </ButtonAnchor>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 
 function LogoutForm() {
-  // A plain <form>: the logout redirect needs a full page navigation.
   return (
     <form method="post" action="/account/logout" className="mt-6">
-      <button type="submit" className={`button-outline cursor-pointer ${buttonClass}`}>
+      <Button
+        type="submit"
+        variant="outline"
+        className="border-2 border-[var(--ui-primary)] text-[var(--ui-primary)]"
+      >
         Log out
-      </button>
+      </Button>
     </form>
   );
 }
@@ -187,12 +201,16 @@ function Orders({ orders }: { orders: Customer["orders"] }) {
         Orders
       </h2>
       {orders.nodes.length === 0 ? (
-        <div>
-          <p className="text-on-surface font-medium">You haven&apos;t placed any orders yet.</p>
-          <Link to="/collections" className={`button-primary mt-6 ${buttonClass}`}>
-            Start shopping
-          </Link>
-        </div>
+        <EmptyState
+          variant="panel"
+          title="No orders yet"
+          description="You haven't placed any orders yet."
+          actions={
+            <ButtonLink to="/collections" variant="primary">
+              Start shopping
+            </ButtonLink>
+          }
+        />
       ) : (
         <ul
           role="list"
@@ -201,21 +219,23 @@ function Orders({ orders }: { orders: Customer["orders"] }) {
         >
           {orders.nodes.map((order) => (
             <li key={order.id} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-4">
-              <a
+              <ButtonAnchor
                 href={order.statusPageUrl}
-                className="text-on-surface font-medium underline-offset-4 hover:underline"
+                variant="link"
+                className="p-0 text-sm font-medium"
               >
                 Order {order.name}
-              </a>
+              </ButtonAnchor>
               <time dateTime={order.processedAt} className="text-on-surface-secondary text-sm">
                 {dateFormat.format(new Date(order.processedAt))}
               </time>
-              <span className="text-on-surface-secondary text-sm">
-                {formatStatus(order.financialStatus)}
-              </span>
-              <span className="text-on-surface ms-auto font-medium">
-                {formatPrice(order.totalPrice)}
-              </span>
+              <OrderStatus status={order.financialStatus} />
+              <Price
+                variant="compact"
+                amount={Number.parseFloat(order.totalPrice.amount)}
+                formatted={formatPrice(order.totalPrice)}
+                className="text-on-surface ms-auto"
+              />
             </li>
           ))}
         </ul>
@@ -223,24 +243,26 @@ function Orders({ orders }: { orders: Customer["orders"] }) {
       {pageInfo.hasPreviousPage || pageInfo.hasNextPage ? (
         <nav aria-label="Orders pagination" className="mt-6 flex justify-between gap-4">
           {pageInfo.hasPreviousPage && pageInfo.startCursor ? (
-            <Link
+            <ButtonLink
               to={`?before=${encodeURIComponent(pageInfo.startCursor)}`}
               preventScrollReset
-              className={`button-outline ${buttonClass}`}
+              variant="outline"
+              className="border-2 border-[var(--ui-primary)] text-[var(--ui-primary)]"
             >
               Newer orders
-            </Link>
+            </ButtonLink>
           ) : (
             <span />
           )}
           {pageInfo.hasNextPage && pageInfo.endCursor ? (
-            <Link
+            <ButtonLink
               to={`?after=${encodeURIComponent(pageInfo.endCursor)}`}
               preventScrollReset
-              className={`button-outline ${buttonClass}`}
+              variant="outline"
+              className="border-2 border-[var(--ui-primary)] text-[var(--ui-primary)]"
             >
               Older orders
-            </Link>
+            </ButtonLink>
           ) : null}
         </nav>
       ) : null}
@@ -248,8 +270,22 @@ function Orders({ orders }: { orders: Customer["orders"] }) {
   );
 }
 
-function formatStatus(status: string | null | undefined) {
-  if (!status) return "";
+function OrderStatus({ status }: { status: string | null | undefined }) {
+  if (!status) return null;
   const text = status.toLowerCase().replaceAll("_", " ");
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  const label = text.charAt(0).toUpperCase() + text.slice(1);
+  const tone =
+    status === "PAID" || status === "FULFILLED"
+      ? "success"
+      : status === "PENDING" || status === "AUTHORIZED"
+        ? "warning"
+        : status === "REFUNDED" || status === "VOIDED"
+          ? "danger"
+          : "neutral";
+
+  return (
+    <Badge variant="soft" tone={tone} size="sm">
+      {label}
+    </Badge>
+  );
 }

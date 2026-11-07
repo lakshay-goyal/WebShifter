@@ -1,5 +1,6 @@
+import { ArrowRight, Grid, Section } from "@agency/components";
 import { gql } from "@shopify/hydrogen";
-import { Link, useRouteLoaderData } from "react-router";
+import { useRouteLoaderData } from "react-router";
 
 import {
   CollectionCard,
@@ -8,6 +9,7 @@ import {
 } from "~/components/CollectionCard";
 import { HomeHero } from "~/components/HomeHero";
 import { ProductCard, PRODUCT_CARD_FRAGMENT, type ProductCardData } from "~/components/ProductCard";
+import { PageContainer, TextLink } from "~/components/ui";
 import { selectHomeHero } from "~/lib/home-hero";
 import { storefrontClientContext } from "~/lib/storefront";
 import {
@@ -71,12 +73,8 @@ export async function loader({ context }: Route.LoaderArgs) {
   const storefrontClient = context.get(storefrontClientContext);
   const { data } = await storefrontClient.graphql(HOME_QUERY);
 
-  // New arrivals: the most recently created products (by creation date, not
-  // publication date), newest first, in the order the Storefront API returns.
   const featuredProducts: ProductCardData[] = data?.products.nodes ?? [];
   const featuredCollections: CollectionCardData[] = data?.collections.nodes ?? [];
-  // The hero features the most recently updated collection, independent of the
-  // category list above.
   const heroCollections = data?.heroCollections.nodes ?? [];
 
   return {
@@ -88,70 +86,71 @@ export async function loader({ context }: Route.LoaderArgs) {
 
 function NewArrivals({ products }: { products: readonly ProductCardData[] }) {
   return (
-    <section className="bg-surface w-full pt-20 pb-12" aria-labelledby="new-arrivals-heading">
-      <div className="max-w-page px-margin mx-auto mb-4 flex items-center justify-between gap-4">
+    <Section
+      tone="surface"
+      spacing="none"
+      container="none"
+      className="w-full pt-20 pb-12"
+      aria-labelledby="new-arrivals-heading"
+    >
+      <PageContainer className="mb-4 flex items-center justify-between gap-4">
         <h2 id="new-arrivals-heading" className="type-heading-xl">
           New arrivals
         </h2>
-        <Link
+        <TextLink
           to="/collections"
-          className="min-h-touch-target text-on-surface focus-visible:outline-accent inline-flex items-center gap-1 rounded-sm text-sm font-normal no-underline hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-opacity"
+          variant="navigation"
+          className="min-h-touch-target text-on-surface inline-flex items-center gap-1 text-sm font-normal hover:no-underline"
+          endIcon={<ArrowRight className="size-4" />}
         >
-          <span>Collections</span>
-          <span
-            className="inline-flex size-4 shrink-0 items-center justify-center"
-            aria-hidden="true"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-4"
-            >
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </span>
-        </Link>
-      </div>
+          Collections
+        </TextLink>
+      </PageContainer>
 
       {products.length > 0 ? (
-        <div className="max-w-page px-margin mx-auto contain-paint">
-          <ul
+        <PageContainer className="contain-paint">
+          <Grid
+            as="ul"
             role="list"
-            className="grid grid-cols-1 gap-x-1 gap-y-10 md:grid-cols-2 lg:grid-cols-4"
+            columns={4}
+            gap="0.25rem 2.5rem"
+            className="m-0 list-none p-0"
           >
             {products.map((product) => (
               <li key={product.handle}>
                 <ProductCard product={product} />
               </li>
             ))}
-          </ul>
-        </div>
+          </Grid>
+        </PageContainer>
       ) : null}
-    </section>
+    </Section>
   );
 }
 
 function ShopByCategory({ collections }: { collections: readonly CollectionCardData[] }) {
   return (
-    <section className="w-full py-12" aria-labelledby="category-heading">
-      <h2 id="category-heading" className="type-heading-xl max-w-page px-margin mx-auto mb-4">
-        Shop by category
-      </h2>
-      {collections.length > 0 ? (
-        <ul role="list" className="max-w-page px-margin mx-auto grid grid-cols-1 md:grid-cols-3">
-          {collections.map((collection) => (
-            <li key={collection.handle}>
-              <CollectionCard collection={collection} />
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </section>
+    <Section
+      spacing="none"
+      container="none"
+      className="w-full py-12"
+      aria-labelledby="category-heading"
+    >
+      <PageContainer>
+        <h2 id="category-heading" className="type-heading-xl mb-4">
+          Shop by category
+        </h2>
+        {collections.length > 0 ? (
+          <Grid as="ul" role="list" columns={3} gap="none" className="m-0 list-none p-0">
+            {collections.map((collection) => (
+              <li key={collection.handle}>
+                <CollectionCard collection={collection} />
+              </li>
+            ))}
+          </Grid>
+        ) : null}
+      </PageContainer>
+    </Section>
   );
 }
 

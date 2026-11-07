@@ -1,7 +1,13 @@
+import { Breadcrumbs, EmptyState, Grid, Image } from "@agency/components";
 import { AnalyticsEvent, getSortByValue } from "@shopify/hydrogen";
 import { CollectionProvider } from "@shopify/hydrogen/react";
 import { useEffect } from "react";
-import { Link, useLocation, useNavigate, useNavigation, useSearchParams } from "react-router";
+import {
+  useLocation,
+  useNavigate,
+  useNavigation,
+  useSearchParams,
+} from "react-router";
 
 import {
   ActiveFilterChips,
@@ -13,6 +19,7 @@ import {
   useLoadMore,
 } from "~/components/CollectionBrowse";
 import { ProductCard } from "~/components/ProductCard";
+import { ButtonLink, PageContainer } from "~/components/ui";
 import { loadCollectionPage } from "~/lib/collection";
 import { storefrontClientContext } from "~/lib/storefront";
 import { formatPageTitle, getShopNameFromRootMatch } from "~/lib/storefront-shop";
@@ -77,31 +84,6 @@ function BreadcrumbJsonLd({ collection, origin }: { collection: CollectionData; 
   return <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>;
 }
 
-function Breadcrumb({ collection }: { collection: CollectionData }) {
-  return (
-    <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="text-on-surface-secondary flex items-center gap-1.5 text-sm">
-        <li>
-          <Link
-            to="/"
-            className="hover:text-on-surface rounded-sm py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-safe:transition-colors"
-          >
-            Home
-          </Link>
-        </li>
-        <li aria-hidden="true" className="text-on-surface-secondary">
-          /
-        </li>
-        <li>
-          <span aria-current="page" className="text-on-surface font-medium">
-            {collection.title}
-          </span>
-        </li>
-      </ol>
-    </nav>
-  );
-}
-
 function CollectionHeader({ collection }: { collection: CollectionData }) {
   return (
     <div className="mb-8">
@@ -115,17 +97,17 @@ function CollectionHeader({ collection }: { collection: CollectionData }) {
           ) : null}
         </div>
         {collection.image ? (
-          <div className="bg-surface-secondary aspect-landscape rounded-card overflow-hidden">
-            <img
-              src={collection.image.url}
-              alt={collection.image.altText ?? collection.title}
-              width={collection.image.width ?? undefined}
-              height={collection.image.height ?? undefined}
-              className="h-full w-full object-cover"
-              loading="eager"
-              fetchPriority="high"
-            />
-          </div>
+          <Image
+            src={collection.image.url}
+            alt={collection.image.altText ?? collection.title}
+            width={collection.image.width ?? undefined}
+            height={collection.image.height ?? undefined}
+            ratio="wide"
+            radius="lg"
+            fit="cover"
+            loading="eager"
+            fetchPriority="high"
+          />
         ) : null}
       </div>
     </div>
@@ -137,37 +119,37 @@ function ProductGrid({ products }: { products: readonly ProductNode[] }) {
 
   return (
     <div className="px-1 contain-paint">
-      <ul
+      <Grid
+        as="ul"
         id="product-grid"
         data-testid="product-grid"
         role="list"
-        className="grid grid-cols-2 gap-x-1 gap-y-10 lg:grid-cols-3"
+        columns={3}
+        gap="0.25rem 2.5rem"
+        className="m-0 list-none grid-cols-2 p-0 lg:grid-cols-3"
       >
         {products.map((product, index) => (
           <li key={`${product.handle}-${index}`}>
             <ProductCard product={product} priority={index < 3} />
           </li>
         ))}
-      </ul>
+      </Grid>
     </div>
   );
 }
 
-function EmptyState({ collectionPath }: { collectionPath: string }) {
+function EmptyStateBlock({ collectionPath }: { collectionPath: string }) {
   return (
-    <div className="border-border bg-surface-secondary rounded-card border p-8 text-center">
-      <h2 className="type-heading-md text-on-surface">No products found</h2>
-      <p className="text-on-surface-secondary mt-2 text-sm">
-        Try removing filters to see more products in this collection.
-      </p>
-      <Link
-        to={collectionPath}
-        preventScrollReset
-        className="rounded-button button-primary focus-visible:outline-accent mt-6 inline-flex h-11 items-center justify-center px-4 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-      >
-        Clear all filters
-      </Link>
-    </div>
+    <EmptyState
+      variant="panel"
+      title="No products found"
+      description="Try removing filters to see more products in this collection."
+      actions={
+        <ButtonLink to={collectionPath} preventScrollReset variant="primary">
+          Clear all filters
+        </ButtonLink>
+      }
+    />
   );
 }
 
@@ -207,7 +189,7 @@ function CollectionResults({ loaderData }: { loaderData: Route.ComponentProps["l
         {nodes.length > 0 ? (
           <ProductGrid products={nodes} />
         ) : (
-          <EmptyState collectionPath={collectionPath} />
+          <EmptyStateBlock collectionPath={collectionPath} />
         )}
       </div>
       <LoadMore
@@ -247,9 +229,16 @@ export default function CollectionRoute({ loaderData }: Route.ComponentProps) {
     >
       <CollectionViewedTracker collection={loaderData.collection} />
       <main className="flex-1" id="main-content" tabIndex={-1}>
-        <div className="max-w-page px-margin mx-auto w-full py-8 md:py-12">
+        <PageContainer className="py-8 md:py-12">
           <BreadcrumbJsonLd collection={loaderData.collection} origin={loaderData.origin} />
-          <Breadcrumb collection={loaderData.collection} />
+          <Breadcrumbs
+            className="mb-6"
+            separator="slash"
+            items={[
+              { label: "Home", href: "/" },
+              { label: loaderData.collection.title, current: true },
+            ]}
+          />
           <CollectionHeader collection={loaderData.collection} />
           <div className="lg:grid lg:grid-cols-[15rem_1fr] lg:gap-10">
             <aside className="hidden lg:block" aria-label="Filters">
@@ -265,7 +254,7 @@ export default function CollectionRoute({ loaderData }: Route.ComponentProps) {
               <CollectionResults loaderData={loaderData} />
             </div>
           </div>
-        </div>
+        </PageContainer>
       </main>
     </CollectionProvider>
   );

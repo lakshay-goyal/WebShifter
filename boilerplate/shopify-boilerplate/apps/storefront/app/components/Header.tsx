@@ -1,3 +1,11 @@
+import {
+  Container,
+  Header as SiteHeader,
+  HeaderNav,
+  Search,
+  ShoppingBag,
+  User,
+} from "@agency/components";
 import { useState } from "react";
 import { Link } from "react-router";
 
@@ -6,6 +14,7 @@ import { CART_DRAWER_ID, SEARCH_DRAWER_ID, openDialogFromLinkClick } from "~/lib
 import type { StorefrontShop } from "~/lib/storefront-shop";
 
 import { MobileNav, MobileNavTrigger } from "./MobileNav";
+import { IconLink, TextLink } from "./ui";
 
 function cartCountLabel(count: number) {
   return count === 1 ? "Cart (1 item)" : `Cart (${count} items)`;
@@ -25,13 +34,17 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
   const logo = shopInfo.logo;
 
   return (
-    <header className="border-border bg-surface sticky top-0 z-40 border-b">
-      <div
-        className="max-w-page px-margin mx-auto flex h-16 w-full items-center justify-between"
-        data-header-nav-group
-      >
-        <div className="flex min-w-0 flex-1 items-center gap-2 pe-3 md:max-w-48 md:flex-none md:pe-0">
-          <div className="-ms-2 hidden shrink-0 max-md:block" data-hamburger-wrapper>
+    <SiteHeader
+      variant="promo"
+      sticky
+      className="border-border bg-surface shadow-none! [&>[data-slot=header-bar]]:mx-auto [&>[data-slot=header-bar]]:h-16 [&>[data-slot=header-bar]]:min-h-0 [&>[data-slot=header-bar]]:w-full [&>[data-slot=header-bar]]:max-w-page [&>[data-slot=header-bar]]:flex-nowrap [&>[data-slot=header-bar]]:gap-2 [&>[data-slot=header-bar]]:px-margin [&>[data-slot=header-bar]]:py-0"
+      logo={
+        <Container
+          max="full"
+          gutter="none"
+          className="mx-0 flex min-w-0 flex-1 items-center gap-2 pe-3 md:max-w-48 md:flex-none md:pe-0"
+        >
+          <div className="-ms-2 shrink-0 md:hidden" data-hamburger-wrapper>
             <MobileNavTrigger />
           </div>
           <Link
@@ -47,7 +60,6 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
                 width={logo.width ?? undefined}
                 height={logo.height ?? undefined}
                 className="h-auto max-h-10 w-auto max-w-full object-contain"
-                // An SSR image can fail before hydration attaches onError, so also check on mount.
                 ref={(img) => {
                   if (img?.complete && img.naturalWidth === 0) setFailedLogoUrl(logo.url);
                 }}
@@ -57,67 +69,66 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
               <span className="line-clamp-2 leading-tight wrap-anywhere">{shopInfo.name}</span>
             )}
           </Link>
-        </div>
-
-        <nav
-          aria-label="Main navigation"
-          className="mx-8 hidden min-w-0 flex-1 items-center gap-8 overflow-x-auto md:flex"
-          data-desktop-nav
+        </Container>
+      }
+      navigation={
+        <HeaderNav
+          label="Main navigation"
+          className="mx-8 hidden min-w-0 flex-1 items-center overflow-x-auto md:flex [&>ul]:items-center [&>ul]:gap-8"
         >
-          <Link
-            to="/collections"
-            className="text-on-surface focus-visible:outline-accent shrink-0 rounded-sm text-sm font-normal whitespace-nowrap no-underline hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-opacity"
-          >
-            Collections
-          </Link>
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-0">
-          <Link
+          <li>
+            <TextLink
+              to="/collections"
+              variant="navigation"
+              className="shrink-0 text-sm font-normal whitespace-nowrap hover:no-underline"
+            >
+              Collections
+            </TextLink>
+          </li>
+        </HeaderNav>
+      }
+      actions={
+        <>
+          <IconLink
             to="/search"
-            className="button-icon focus-visible:outline-accent inline-flex h-11 w-11 cursor-pointer items-center justify-center gap-2 rounded font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-            aria-label="Search"
+            label="Search"
+            variant="quiet"
+            className="text-on-surface"
             aria-controls={SEARCH_DRAWER_ID}
             aria-haspopup="dialog"
             data-testid="search-trigger"
             onClick={(event) => openDialogFromLinkClick(event, SEARCH_DRAWER_ID)}
           >
-            <img src="/icons/icon-search.svg" alt="" className="size-5" aria-hidden="true" />
-          </Link>
-          <Link
+            <Search className="size-5" aria-hidden="true" />
+          </IconLink>
+          <IconLink
             to="/account"
-            className="text-on-surface focus-visible:outline-accent inline-flex h-11 w-11 items-center justify-center rounded hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-opacity"
-            aria-label="Account"
+            label="Account"
+            variant="quiet"
+            className="text-on-surface"
           >
-            <img src="/icons/icon-user.svg" alt="" className="size-5" aria-hidden="true" />
-          </Link>
-          <Link
+            <User className="size-5" aria-hidden="true" />
+          </IconLink>
+          <IconLink
             to="/cart"
-            className="text-on-surface focus-visible:outline-accent relative inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition motion-safe:active:scale-[0.97]"
-            aria-label={cartCountLabel(totalQuantity)}
+            label={cartCountLabel(totalQuantity)}
+            variant="quiet"
+            className="text-on-surface"
+            badge={totalQuantity > 0 ? displayCount(totalQuantity) : undefined}
             aria-controls={CART_DRAWER_ID}
             aria-haspopup="dialog"
             data-testid="cart-trigger"
             onClick={(event) => openDialogFromLinkClick(event, CART_DRAWER_ID)}
           >
-            <span
-              className="relative inline-flex size-5 shrink-0 items-center justify-center"
-              aria-hidden="true"
-            >
-              <img src="/icons/icon-cart.svg" alt="" className="size-5" />
-              {totalQuantity > 0 ? (
-                <span className="bg-interactive text-interactive-text absolute end-0 top-0 flex h-5 min-w-5 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full px-1 text-xs font-medium">
-                  {displayCount(totalQuantity)}
-                </span>
-              ) : null}
-            </span>
-          </Link>
+            <ShoppingBag className="size-5" aria-hidden="true" />
+          </IconLink>
           <span aria-live="polite" aria-atomic="true" className="sr-only">
             {liveCartCountLabel(totalQuantity)}
           </span>
-        </div>
-      </div>
+        </>
+      }
+    >
       <MobileNav />
-    </header>
+    </SiteHeader>
   );
 }

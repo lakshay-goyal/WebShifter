@@ -1,7 +1,9 @@
+import { Badge, Card, CardContent, CardMedia, Price } from "@agency/components";
 import { gql, type StorefrontApi } from "@shopify/hydrogen";
-import { Link } from "react-router";
 
 import { compareMoney, formatPrice } from "~/lib/money";
+
+import { TextLink } from "./ui";
 
 export const PRODUCT_CARD_FRAGMENT = gql(`
   fragment ProductCard on Product {
@@ -56,15 +58,16 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const compareAt = product.compareAtPriceRange.minVariantPrice;
   const onSale = compareMoney(compareAt, price) > 0;
   const badge = !product.availableForSale ? "Sold out" : onSale ? "Sale" : null;
-  const badgeClass = !product.availableForSale ? "badge-soldout" : "badge-sale";
 
   return (
-    <article
+    <Card
+      variant="plain"
+      padding="none"
       className="group card flex flex-col gap-2"
       aria-label={product.title}
       data-testid="product-card"
     >
-      <div className="rounded-card bg-surface-secondary relative block aspect-square overflow-hidden">
+      <CardMedia ratio="square" className="rounded-card! bg-[var(--ui-muted)]">
         {primaryImage ? (
           <div className="h-full w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]">
             <img
@@ -87,39 +90,39 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           </div>
         ) : null}
         {badge ? (
-          <span
-            className={`${badgeClass} absolute start-2 top-2 inline-flex items-center rounded-full font-medium`}
+          <Badge
+            variant="solid"
+            tone={product.availableForSale ? "sale" : "neutral"}
+            size="sm"
+            className="absolute start-2 top-2 z-10"
           >
             {badge}
-          </span>
+          </Badge>
         ) : null}
-      </div>
-      <div className="flex flex-col gap-0.5 text-left">
+      </CardMedia>
+      <CardContent className="flex flex-col gap-0.5 p-0 text-left [&>*+*]:mt-0">
         <h3 className="type-body-sm text-on-surface line-clamp-2 font-medium">
-          <Link to={`/products/${product.handle}`} className="card-link text-on-surface">
+          <TextLink
+            to={`/products/${product.handle}`}
+            variant="navigation"
+            className="card-link text-on-surface hover:no-underline"
+          >
             {product.title}
-          </Link>
+          </TextLink>
         </h3>
         <div className="inline-flex flex-wrap items-baseline gap-2 text-sm">
-          {onSale ? (
-            <>
-              <span className="text-sale font-medium">
-                <span className="sr-only">Sale price: </span>
-                {formatPrice(price)}
-              </span>
-              <s className="text-compare text-sm">
-                <span className="sr-only">Regular price: </span>
-                {formatPrice(compareAt)}
-              </s>
-            </>
-          ) : (
-            <span className="text-on-surface font-medium">
-              <span className="sr-only">Price: </span>
-              {formatPrice(price)}
-            </span>
-          )}
+          <Price
+            variant="inline"
+            amount={Number.parseFloat(price.amount)}
+            formatted={formatPrice(price)}
+            compareAt={
+              onSale ? Number.parseFloat(compareAt.amount) : undefined
+            }
+            compareAtFormatted={onSale ? formatPrice(compareAt) : undefined}
+            className="text-sm"
+          />
         </div>
-      </div>
-    </article>
+      </CardContent>
+    </Card>
   );
 }

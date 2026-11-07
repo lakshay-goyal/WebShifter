@@ -18,6 +18,7 @@ import { CartDrawer } from "~/components/CartDrawer";
 import { Footer } from "~/components/Footer";
 import { Header } from "~/components/Header";
 import { SearchDrawer } from "~/components/SearchDrawer";
+import { PageContainer } from "~/components/ui";
 import { CartProvider } from "~/lib/cart";
 import { cartHandlers } from "~/lib/cart-handlers";
 import { createRequestCustomerAccount, customerAccountContext } from "~/lib/customer-account";
@@ -176,18 +177,16 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="max-w-page px-margin mx-auto w-full flex-1 py-12"
-    >
-      <h1 className="type-display text-on-surface">{message}</h1>
-      <p className="text-on-surface-secondary mt-4">{details}</p>
-      {stack ? (
-        <pre className="border-border mt-6 w-full overflow-x-auto rounded border p-4 text-sm">
-          <code>{stack}</code>
-        </pre>
-      ) : null}
+    <main id="main-content" tabIndex={-1} className="flex-1">
+      <PageContainer className="py-12">
+        <h1 className="type-display text-on-surface">{message}</h1>
+        <p className="text-on-surface-secondary mt-4">{details}</p>
+        {stack ? (
+          <pre className="border-border mt-6 w-full overflow-x-auto rounded border p-4 text-sm">
+            <code>{stack}</code>
+          </pre>
+        ) : null}
+      </PageContainer>
     </main>
   );
 }

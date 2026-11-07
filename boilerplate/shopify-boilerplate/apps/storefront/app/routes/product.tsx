@@ -1,4 +1,19 @@
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  Badge,
+  Button,
+  Grid,
+  Image,
+  Price,
+  QuantitySelector as SharedQuantitySelector,
+  Section,
+  Stack,
+} from "@agency/components";
+import {
   AnalyticsEvent,
   buildProductSelectionSearchParams,
   canAddToCart,
@@ -11,6 +26,7 @@ import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
 import { ProductCard, PRODUCT_CARD_FRAGMENT } from "~/components/ProductCard";
+import { PageContainer } from "~/components/ui";
 import { openCartDrawer } from "~/lib/cart-drawer";
 import { formatPrice, salePercent } from "~/lib/money";
 import { ProductProvider, useProductForm } from "~/lib/product";
@@ -309,18 +325,18 @@ function ProductGallery({
               aria-label={`Slide ${index + 1} of ${images.length}`}
               className="w-full shrink-0 snap-center contain-paint md:w-auto md:shrink"
             >
-              <div className="bg-surface-secondary aspect-square overflow-hidden">
-                <img
-                  src={image.url}
-                  alt={image.altText ?? product.title}
-                  width={image.width ?? undefined}
-                  height={image.height ?? undefined}
-                  className="h-full w-full object-cover"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "auto"}
-                  data-testid={index === 0 ? "product-gallery-image" : undefined}
-                />
-              </div>
+              <Image
+                src={image.url}
+                alt={image.altText ?? product.title}
+                width={image.width ?? undefined}
+                height={image.height ?? undefined}
+                ratio="square"
+                radius="none"
+                fit="cover"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                data-testid={index === 0 ? "product-gallery-image" : undefined}
+              />
             </div>
           ))}
         </div>
@@ -356,28 +372,15 @@ function PriceBlock({
 
   return (
     <div className="mt-4" data-product-price>
-      <div className="inline-flex flex-wrap items-baseline gap-2">
-        {compareAt && percent ? (
-          <>
-            <span className="text-sale font-medium">
-              <span className="sr-only">Sale price: </span>
-              {formatPrice(price)}
-            </span>
-            <s className="text-compare text-sm">
-              <span className="sr-only">Regular price: </span>
-              {formatPrice(compareAt)}
-            </s>
-            <span className="text-sale text-sm font-medium" aria-label={`Save ${percent}%`}>
-              (-{percent}%)
-            </span>
-          </>
-        ) : (
-          <span className="text-on-surface font-medium">
-            <span className="sr-only">Price: </span>
-            {formatPrice(price)}
-          </span>
-        )}
-      </div>
+      <Price
+        amount={Number.parseFloat(price.amount)}
+        formatted={formatPrice(price)}
+        compareAt={compareAt && percent ? Number.parseFloat(compareAt.amount) : undefined}
+        compareAtFormatted={compareAt && percent ? formatPrice(compareAt) : undefined}
+        discountLabel={percent ? `-${percent}%` : undefined}
+        variant="standard"
+        state={selectedVariant && !selectedVariant.availableForSale ? "unavailable" : "default"}
+      />
     </div>
   );
 }
@@ -386,14 +389,10 @@ function InventoryHint({ selectedVariant }: { selectedVariant: ProductVariant | 
   if (!selectedVariant) return null;
   if (!selectedVariant.availableForSale) {
     return (
-      <div className="mt-3">
-        <div className="flex items-center gap-2 text-sm" data-product-inventory>
-          <span
-            className="bg-critical inline-block h-2 w-2 shrink-0 rounded-full"
-            aria-hidden="true"
-          />
-          <span className="text-critical font-medium">Out of stock</span>
-        </div>
+      <div className="mt-3" data-product-inventory>
+        <Badge variant="soft" tone="danger" size="sm" dot>
+          Out of stock
+        </Badge>
       </div>
     );
   }
@@ -402,14 +401,10 @@ function InventoryHint({ selectedVariant }: { selectedVariant: ProductVariant | 
   if (quantity == null || quantity > 5) return null;
 
   return (
-    <div className="mt-3">
-      <div className="flex items-center gap-2 text-sm" data-product-inventory>
-        <span
-          className="bg-warning inline-block h-2 w-2 shrink-0 rounded-full"
-          aria-hidden="true"
-        />
-        <span className="text-warning font-medium">Only {quantity} left in stock</span>
-      </div>
+    <div className="mt-3" data-product-inventory>
+      <Badge variant="soft" tone="warning" size="sm" dot>
+        Only {quantity} left in stock
+      </Badge>
     </div>
   );
 }
@@ -564,51 +559,17 @@ function QuantitySelector({
   quantity: number;
   setQuantity: (quantity: number) => void;
 }) {
-  const { register } = useProductForm();
-  const clamp = (value: number) => Math.min(99, Math.max(1, value));
-
   return (
-    <div className="shrink-0">
-      <label className="text-on-surface mb-2 block text-sm font-medium" htmlFor="quantity">
-        Quantity
-      </label>
-      <div
-        className="quantity-selector-outlined rounded-input inline-flex items-center"
-        data-testid="quantity-stepper"
-      >
-        <button
-          type="button"
-          className="text-on-surface-secondary hover:text-on-surface inline-flex size-11 items-center justify-center disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[color,transform] motion-safe:active:scale-[0.90]"
-          aria-label="Decrease quantity"
-          onClick={() => setQuantity(clamp(quantity - 1))}
-          disabled={quantity <= 1}
-        >
-          <img src="/icons/icon-minus.svg" alt="" className="size-4" aria-hidden="true" />
-        </button>
-        <input
-          type="number"
-          id="quantity"
-          {...register("quantity", { value: quantity })}
-          min={1}
-          max={99}
-          step={1}
-          className="number-reset text-on-surface h-11 w-12 rounded-none border-0 bg-transparent p-0 text-center text-sm"
-          aria-label="Quantity"
-          onChange={(event) =>
-            setQuantity(clamp(Number.parseInt(event.currentTarget.value, 10) || 1))
-          }
-        />
-        <button
-          type="button"
-          className="text-on-surface-secondary hover:text-on-surface inline-flex size-11 items-center justify-center disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[color,transform] motion-safe:active:scale-[0.90]"
-          aria-label="Increase quantity"
-          onClick={() => setQuantity(clamp(quantity + 1))}
-          disabled={quantity >= 99}
-        >
-          <img src="/icons/icon-plus.svg" alt="" className="size-4" aria-hidden="true" />
-        </button>
-      </div>
-    </div>
+    <SharedQuantitySelector
+      name="quantity"
+      label="Quantity"
+      value={quantity}
+      min={1}
+      max={99}
+      size="md"
+      onValueChange={setQuantity}
+      data-testid="quantity-stepper"
+    />
   );
 }
 
@@ -634,14 +595,15 @@ function AddToCart({
           <QuantitySelector quantity={quantity} setQuantity={setQuantity} />
         </div>
         <input type="hidden" {...register("merchandiseId", {})} />
-        <button
+        <Button
+          size="md"
+          block
           {...register("addToCart", {})}
-          className="rounded-button button-primary focus-visible:outline-accent inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
           disabled={!addable || pending}
           data-testid="add-to-cart"
         >
           {buttonText}
-        </button>
+        </Button>
       </form>
       {selectedVariant ? (
         <div className="mt-3">
@@ -654,23 +616,32 @@ function AddToCart({
         </div>
       ) : null}
       {[...errors.userErrors, ...errors.warnings, ...errors.networkErrors].length ? (
-        <div className="mt-3 grid gap-1 text-sm" role="alert">
+        <Stack gap="sm" className="mt-3">
           {errors.userErrors.map((error) => (
-            <p key={error.message} className="text-critical">
-              {error.message}
-            </p>
+            <Alert
+              key={error.message}
+              variant="soft"
+              tone="danger"
+              description={error.message}
+            />
           ))}
           {errors.warnings.map((warning) => (
-            <p key={warning.message} className="text-warning">
-              {warning.message}
-            </p>
+            <Alert
+              key={warning.message}
+              variant="soft"
+              tone="warning"
+              description={warning.message}
+            />
           ))}
           {errors.networkErrors.map((error) => (
-            <p key={error.message} className="text-critical">
-              {error.message}
-            </p>
+            <Alert
+              key={error.message}
+              variant="soft"
+              tone="danger"
+              description={error.message}
+            />
           ))}
-        </div>
+        </Stack>
       ) : null}
     </>
   );
@@ -718,24 +689,20 @@ function ProductInfo({
       </div>
 
       <h2 className="sr-only">Product details</h2>
-      <details className="group border-border border-t border-b" name="product-details" open>
-        <summary className="marker-hidden text-on-surface hover:text-on-surface-secondary flex cursor-pointer items-center justify-between px-1 py-4 text-sm font-medium">
-          <span className="text-sm font-medium">Description</span>
-          <span
-            className="ms-4 size-4 shrink-0 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200"
-            aria-hidden="true"
-          >
-            <img src="/icons/icon-chevron-down.svg" alt="" className="size-4" />
-          </span>
-        </summary>
-        <div className="richtext text-on-surface-secondary px-1 pb-4 text-sm">
-          {product.descriptionHtml ? (
-            <div dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
-          ) : (
-            <p>{product.description}</p>
-          )}
-        </div>
-      </details>
+      <Accordion variant="divided" defaultOpen="description">
+        <AccordionItem value="description">
+          <AccordionTrigger>Description</AccordionTrigger>
+          <AccordionContent>
+            <div className="richtext text-on-surface-secondary text-sm">
+              {product.descriptionHtml ? (
+                <div dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
+              ) : (
+                <p>{product.description}</p>
+              )}
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </div>
   );
 }
@@ -744,12 +711,12 @@ function ProductPageContent({ product }: { product: ProductData }) {
   const { selectedVariant } = useProductForm();
 
   return (
-    <section className="max-w-page px-margin mx-auto w-full pb-4">
+    <PageContainer as="section" className="pb-4">
       <div className="product-grid mb-16 grid grid-cols-1 gap-6 md:gap-12">
         <ProductGallery product={product} selectedVariant={selectedVariant} />
         <ProductInfo product={product} selectedVariant={selectedVariant} />
       </div>
-    </section>
+    </PageContainer>
   );
 }
 
@@ -757,28 +724,28 @@ function RelatedProducts({ products }: { products: RelatedProduct[] }) {
   if (products.length === 0) return null;
 
   return (
-    <section className="py-4" aria-labelledby="related-products-heading">
-      <div className="border-border border-t pt-12">
-        <h2
-          id="related-products-heading"
-          className="type-heading-xl max-w-page px-margin mx-auto mb-8"
-        >
+    <Section spacing="none" container="none" className="py-4" aria-labelledby="related-products-heading">
+      <PageContainer className="border-border border-t pt-12">
+        <h2 id="related-products-heading" className="type-heading-xl mb-8">
           More products
         </h2>
-        <div className="max-w-page px-margin mx-auto contain-paint">
-          <ul
+        <div className="contain-paint">
+          <Grid
+            as="ul"
             role="list"
-            className="grid grid-cols-1 gap-x-1 gap-y-10 md:grid-cols-2 lg:grid-cols-4"
+            columns={4}
+            gap="0.25rem 2.5rem"
+            className="m-0 list-none p-0"
           >
             {products.map((product) => (
               <li key={product.handle}>
                 <ProductCard product={product} />
               </li>
             ))}
-          </ul>
+          </Grid>
         </div>
-      </div>
-    </section>
+      </PageContainer>
+    </Section>
   );
 }
 

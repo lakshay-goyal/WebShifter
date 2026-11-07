@@ -1,5 +1,7 @@
+import { Card, CardMedia } from "@agency/components";
 import { gql, type StorefrontApi } from "@shopify/hydrogen";
-import { Link } from "react-router";
+
+import { TextLink } from "./ui";
 
 export const COLLECTION_CARD_PRODUCT_COUNT_LIMIT = 100;
 
@@ -75,13 +77,14 @@ export function CollectionCard({
   const imageHeight = collection.image?.height ?? undefined;
 
   return (
-    <Link
-      to={`/collections/${collection.handle}`}
-      className="card group rounded-card focus-visible:outline-accent relative block overflow-hidden no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+    <Card
+      variant="plain"
+      padding="none"
+      className="card group rounded-card relative block overflow-hidden"
       aria-label={collection.title}
       data-testid="collection-card"
     >
-      <div className="bg-surface-secondary relative block aspect-square overflow-hidden">
+      <CardMedia ratio="square" className="rounded-card!">
         {image ? (
           <div className="h-full w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]">
             <img
@@ -95,14 +98,23 @@ export function CollectionCard({
             />
           </div>
         ) : null}
-      </div>
-      <div className="overlay-dark pointer-events-none absolute inset-0" />
+      </CardMedia>
+      <div className="overlay-dark pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="text-interactive-text absolute inset-x-0 bottom-0 z-10 p-4 text-left">
         <h3 className="type-body-lg font-medium">{collection.title}</h3>
         <p className="type-body-sm mt-0.5 opacity-80">
           {productCountText(collection, productCount)}
         </p>
       </div>
-    </Link>
+      <TextLink
+        to={`/collections/${collection.handle}`}
+        variant="navigation"
+        aria-label={collection.title}
+        className="absolute inset-0 z-20 rounded-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ui-ring)]"
+        tabIndex={0}
+      >
+        <span className="sr-only">{collection.title}</span>
+      </TextLink>
+    </Card>
   );
 }
