@@ -1,0 +1,15 @@
+{
+  "id": "patterns",
+  "requested_url": "https://developer.wordpress.org/themes/features/block-patterns/",
+  "retrieved_at": "2026-11-08T07:53:05.760671+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/features/block-patterns/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "43c2325ed0df31124b05e35f3546f4462f9464db24676568ece1f1c5290943ac",
+  "title": "Block Patterns (Archived) \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 3620,
+  "excerpt": "Block Patterns (Archived) In this article Table of Contents What are block patterns? Working with block patterns Creating block patterns",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

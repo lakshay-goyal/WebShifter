@@ -234,6 +234,7 @@ bun packages/design-tokens/bin/apply-theme.mjs --dry-run
 
 ## Documentation
 
+- [WordPress Obsidian vault](wordpress-vault/README.md) — repo-mapped context, all service contracts, official-source evidence, task routing and maintenance tools
 - [Getting started](docs/getting-started.md)
 - [Architecture](docs/architecture/overview.md)
 - [Module contract](docs/architecture/module-contract.md)

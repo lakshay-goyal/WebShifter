@@ -1,0 +1,15 @@
+{
+  "id": "theme-handbook",
+  "requested_url": "https://developer.wordpress.org/themes/",
+  "retrieved_at": "2026-11-08T07:53:03.095886+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "dce06f8e31bcf0e18adadc0a00d10943c91992acec5b3122797f2b593c8beea5",
+  "title": "Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 357,
+  "excerpt": "Theme Handbook Copy page View as Markdown Back to top Welcome to the WordPress Theme Developer Handbook, your resource for",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

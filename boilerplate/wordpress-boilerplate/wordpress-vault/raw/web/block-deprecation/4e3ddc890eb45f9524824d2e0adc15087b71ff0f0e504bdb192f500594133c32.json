@@ -1,0 +1,15 @@
+{
+  "id": "block-deprecation",
+  "requested_url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-deprecation/",
+  "retrieved_at": "2026-11-08T07:53:20.945057+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-deprecation/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "4e3ddc890eb45f9524824d2e0adc15087b71ff0f0e504bdb192f500594133c32",
+  "title": "Deprecation \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1381,
+  "excerpt": "Deprecation In this article Table of Contents Changing the attributes set Changing the innerBlocks Copy page View as Markdown Back",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

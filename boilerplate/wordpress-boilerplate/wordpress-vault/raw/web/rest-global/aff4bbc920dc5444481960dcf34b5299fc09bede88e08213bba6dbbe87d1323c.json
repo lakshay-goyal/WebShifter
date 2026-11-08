@@ -1,0 +1,15 @@
+{
+  "id": "rest-global",
+  "requested_url": "https://developer.wordpress.org/rest-api/using-the-rest-api/global-parameters/",
+  "retrieved_at": "2026-11-08T07:52:49.446467+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/global-parameters/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "aff4bbc920dc5444481960dcf34b5299fc09bede88e08213bba6dbbe87d1323c",
+  "title": "Global Parameters \u2013 REST API Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1004,
+  "excerpt": "Global Parameters In this article Table of Contents _fields _embed _method (or X-HTTP-Method-Override header) _envelope _jsonp Copy page View as",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

@@ -1,0 +1,61 @@
+---
+title: "Capability matrix"
+type: "repository"
+updated: "2026-11-08"
+status: "guidance"
+summary: "Separate catalogue, composition, runtime enablement, dependencies, and verification."
+sources: []
+repo_paths: ["agency.config.json", "modules"]
+tags: ["wordpress", "01-repository"]
+api_versions: []
+---
+
+# Capability matrix
+
+The baseline selects 15 modules from 26 real service modules. `_template` is excluded. A selected module can still do no work because its settings/provider/credentials/dependency are inactive. These are repository observations; external-service activation is not inferred.
+
+| Module | Baseline | Default enabled | Plugin prerequisite | Owning reference |
+|---|---|---|---|---|
+| `accessibility` | selected | `true` | none | [[05-Services/accessibility]] |
+| `admin-ux` | selected | `true` | none | [[05-Services/admin-ux]] |
+| `ai-abilities` | optional | `true` | none | [[05-Services/ai-abilities]] |
+| `analytics` | selected | `true` | none | [[05-Services/analytics]] |
+| `backups` | optional | `true` | none | [[05-Services/backups]] |
+| `blocks` | selected | `true` | none | [[05-Services/blocks]] |
+| `cdn` | optional | `false` | none | [[05-Services/cdn]] |
+| `comments` | selected | `true` | none | [[05-Services/comments]] |
+| `consent` | selected | `true` | none | [[05-Services/consent]] |
+| `core` | selected | `n/a` | none | [[05-Services/core]] |
+| `crm-webhooks` | optional | `false` | none | [[05-Services/crm-webhooks]] |
+| `diagnostics` | selected | `true` | none | [[05-Services/diagnostics]] |
+| `email` | selected | `true` | none | [[05-Services/email]] |
+| `forms` | selected | `true` | none | [[05-Services/forms]] |
+| `headless` | optional | `false` | none | [[05-Services/headless]] |
+| `maintenance` | optional | `false` | none | [[05-Services/maintenance]] |
+| `mcp` | optional | `false` | mcp-adapter | [[05-Services/mcp]] |
+| `media` | selected | `true` | none | [[05-Services/media]] |
+| `multilingual` | optional | `false` | none | [[05-Services/multilingual]] |
+| `performance` | selected | `true` | none | [[05-Services/performance]] |
+| `privacy` | optional | `true` | none | [[05-Services/privacy]] |
+| `redirects` | selected | `true` | none | [[05-Services/redirects]] |
+| `search` | optional | `true` | none | [[05-Services/search]] |
+| `security` | selected | `true` | none | [[05-Services/security]] |
+| `seo` | selected | `true` | none | [[05-Services/seo]] |
+| `woocommerce` | optional | `true` | woocommerce | [[05-Services/woocommerce]] |
+
+## Capabilities that need additional implementation or activation
+
+- Redis/full-page cache/CDN edge rules: external provisioning, not supplied by the performance block.
+- Backup schedule/retention/off-host/encryption/alerts/restore: platform operations, not implemented by policy declarations alone.
+- Translation engine: choose/configure an integration; multilingual helpers only route/tag/switch.
+- Decoupled frontend and authenticated preview/revalidation receiver: separate app work.
+- Checkout Block field parity: separate supported Woo field API; classic filters are insufficient.
+- MCP authenticated transport/client session: verify actual adapter/runtime integration.
+- Custom Interactivity stores, Binding sources, Typebot, ERP-specific connectors: not implemented by this vault.
+
+Use [[01-Repository/Verification Record]] for actual checks performed and [[01-Repository/Consistency Register]] for known issues.
+
+## Repository evidence
+
+- [agency.config.json](<../../agency.config.json>)
+- [modules](<../../modules>)

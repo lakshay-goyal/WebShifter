@@ -1,0 +1,15 @@
+{
+  "id": "capabilities",
+  "requested_url": "https://developer.wordpress.org/plugins/users/roles-and-capabilities/",
+  "retrieved_at": "2026-11-08T07:52:46.928633+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/users/roles-and-capabilities/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "b392dac8440d7fcf9a3ad58af25824dfbb938b2e5cc03c78d930fe6e3904d7a6",
+  "title": "Roles and Capabilities \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 703,
+  "excerpt": "Roles and Capabilities In this article Table of Contents Roles Adding Roles Removing Roles Capabilities Adding Capabilities Removing Capabilities Using",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

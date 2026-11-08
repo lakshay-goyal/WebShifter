@@ -1,0 +1,15 @@
+{
+  "id": "nonces",
+  "requested_url": "https://developer.wordpress.org/apis/security/nonces/",
+  "retrieved_at": "2026-11-08T07:52:46.991521+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/apis/security/nonces/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "1c8c212a7543c990a0f5a2f019a7863a62cf9302fef4e46b1eeae6da957ec752",
+  "title": "Nonces \u2013 Common APIs Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1651,
+  "excerpt": "Nonces In this article Table of Contents Why use a nonce? Creating a nonce Customize nonces for guests (non logged-in",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

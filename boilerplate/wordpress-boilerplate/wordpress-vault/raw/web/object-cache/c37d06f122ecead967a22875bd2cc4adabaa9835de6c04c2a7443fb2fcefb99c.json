@@ -1,0 +1,15 @@
+{
+  "id": "object-cache",
+  "requested_url": "https://developer.wordpress.org/reference/classes/wp_object_cache/",
+  "retrieved_at": "2026-11-08T07:52:53.659253+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/classes/wp_object_cache/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "c37d06f122ecead967a22875bd2cc4adabaa9835de6c04c2a7443fb2fcefb99c",
+  "title": "WP_Object_Cache \u2013 Class | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 4599,
+  "excerpt": "class WP_Object_Cache {} In this article Table of Contents Description More Information Role of the WordPress Object Cache wp_cache_* functions",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

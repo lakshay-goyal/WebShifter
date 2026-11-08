@@ -1,0 +1,15 @@
+{
+  "id": "mcp-adapter",
+  "requested_url": "https://github.com/WordPress/mcp-adapter",
+  "retrieved_at": "2026-11-08T07:53:32.753731+00:00",
+  "status": 200,
+  "url": "https://github.com/WordPress/mcp-adapter",
+  "content_type": "text/html; charset=utf-8",
+  "last_modified": null,
+  "etag": "W/\"e05e977bab7dc027b70d3ad617494b82\"",
+  "sha256": "961a42345d609a5b62ea118a8b2adbfaa95aefded134a37b6bde9d69340f0f8a",
+  "title": "GitHub - WordPress/mcp-adapter: An MCP adapter that bridges the Abilities API to the Model Context Protocol, enabling MCP clients to discover and invoke WordPress plugin, theme, and core abilities programmatically. \u00b7 GitHub",
+  "extracted_words": 524,
+  "excerpt": "WordPress mcp-adapter Repository navigation Code Issues66 (66) Pull requests37 (37) Actions Projects Security and quality1 (1) InsightsMore items mcp-adapterPublic NotificationsYou",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

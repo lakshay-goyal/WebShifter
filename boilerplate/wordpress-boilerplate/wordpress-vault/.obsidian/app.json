@@ -1,0 +1,10 @@
+{
+  "attachmentFolderPath": "raw/assets",
+  "useMarkdownLinks": false,
+  "newLinkFormat": "absolute",
+  "showUnsupportedFiles": false,
+  "userIgnoreFilters": [
+    "raw/",
+    "tools/"
+  ]
+}

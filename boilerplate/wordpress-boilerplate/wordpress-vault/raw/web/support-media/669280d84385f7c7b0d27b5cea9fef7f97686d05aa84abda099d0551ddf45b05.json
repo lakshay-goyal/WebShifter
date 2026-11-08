@@ -1,0 +1,15 @@
+{
+  "id": "support-media",
+  "requested_url": "https://wordpress.org/documentation/article/media-library-screen/",
+  "retrieved_at": "2026-11-08T07:53:30.774288+00:00",
+  "status": 200,
+  "url": "https://wordpress.org/documentation/article/media-library-screen/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "669280d84385f7c7b0d27b5cea9fef7f97686d05aa84abda099d0551ddf45b05",
+  "title": "Media Library screen | Documentation | WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 2477,
+  "excerpt": "Media Library screen In this article Table of Contents Media \u2192\ufe0e Library Media library Media library grid view Grid infinite",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "safe-http",
+  "requested_url": "https://developer.wordpress.org/reference/functions/wp_safe_remote_post/",
+  "retrieved_at": "2026-11-08T07:52:56.125365+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/functions/wp_safe_remote_post/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "b44b4282e25a6a3df2dae054014357737b71fcf324ad60d3de96a0280646c52b",
+  "title": "wp_safe_remote_post() \u2013 Function | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 254,
+  "excerpt": "wp_safe_remote_post( string $url, array $args = array() ): array|WP_Error In this article Table of Contents Description See also Parameters Return",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "migration",
+  "requested_url": "https://developer.wordpress.org/advanced-administration/upgrade/migrating/",
+  "retrieved_at": "2026-11-08T07:53:28.212229+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/advanced-administration/upgrade/migrating/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "621049a6ab9f85b3824d9ee50b33e399febd36af5a22027d90c877fbdc863883",
+  "title": "Migrating WordPress \u2013 Advanced Administration Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 5778,
+  "excerpt": "Migrating WordPress In this article Table of Contents Changing The Site URL Moving Sites Moving WordPress Moving to a New",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

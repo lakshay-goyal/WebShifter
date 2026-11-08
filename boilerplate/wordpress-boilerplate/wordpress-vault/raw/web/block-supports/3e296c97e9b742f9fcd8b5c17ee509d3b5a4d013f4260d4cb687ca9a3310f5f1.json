@@ -1,0 +1,15 @@
+{
+  "id": "block-supports",
+  "requested_url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-supports/",
+  "retrieved_at": "2026-11-08T07:53:19.793746+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-supports/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "3e296c97e9b742f9fcd8b5c17ee509d3b5a4d013f4260d4cb687ca9a3310f5f1",
+  "title": "Supports \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 5544,
+  "excerpt": "Supports In this article Table of Contents allowedBlocks anchor autoRegister align alignWide ariaLabel background className color color.background color.button color.enableContrastChecker color.__experimentalDuotone",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

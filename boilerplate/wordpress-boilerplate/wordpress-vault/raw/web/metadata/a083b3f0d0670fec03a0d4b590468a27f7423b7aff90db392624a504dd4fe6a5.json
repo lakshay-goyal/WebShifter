@@ -1,0 +1,15 @@
+{
+  "id": "metadata",
+  "requested_url": "https://developer.wordpress.org/plugins/metadata/",
+  "retrieved_at": "2026-11-08T07:52:51.640654+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/metadata/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "a083b3f0d0670fec03a0d4b590468a27f7423b7aff90db392624a504dd4fe6a5",
+  "title": "Metadata \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 101,
+  "excerpt": "Metadata Copy page View as Markdown Back to top Metadata is information about information. In the case of WordPress, it\u2019s",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

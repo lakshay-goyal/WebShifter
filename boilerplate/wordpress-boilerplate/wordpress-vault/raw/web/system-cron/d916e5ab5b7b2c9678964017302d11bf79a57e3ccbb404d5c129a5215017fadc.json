@@ -1,0 +1,15 @@
+{
+  "id": "system-cron",
+  "requested_url": "https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/",
+  "retrieved_at": "2026-11-08T07:52:57.045381+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "d916e5ab5b7b2c9678964017302d11bf79a57e3ccbb404d5c129a5215017fadc",
+  "title": "Hooking WP-Cron Into the System Task Scheduler \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 426,
+  "excerpt": "Hooking WP-Cron Into the System Task Scheduler In this article Table of Contents Windows MacOS and Linux Copy page View",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

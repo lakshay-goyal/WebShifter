@@ -1,0 +1,15 @@
+{
+  "id": "woo-store-api",
+  "requested_url": "https://developer.woocommerce.com/docs/apis/store-api/",
+  "retrieved_at": "2026-11-08T07:53:32.200564+00:00",
+  "status": 200,
+  "url": "https://developer.woocommerce.com/docs/apis/store-api/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "c6efa310e87ccaa1011ff651511db644356ef95582d6b2992a30e495710c6185",
+  "title": "WooCommerce Store API | WooCommerce developer docs",
+  "extracted_words": 1198,
+  "excerpt": "Store APIOn this pageCopy markdownCopies the current page content as markdown format to your clipboard WooCommerce Store API The Store",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

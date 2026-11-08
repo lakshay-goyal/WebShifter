@@ -1,0 +1,15 @@
+{
+  "id": "debugging",
+  "requested_url": "https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/",
+  "retrieved_at": "2026-11-08T07:53:26.777575+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "fe36f319592b4add0dd42dbedd827984f8deacc4c704211dfe4fe0ba1106ec12",
+  "title": "Debugging in WordPress \u2013 Advanced Administration Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1302,
+  "excerpt": "Debugging in WordPress In this article Table of Contents Example wp-config.php for Debugging WP_DEBUG PHP Errors, Warnings, and Notices Custom",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

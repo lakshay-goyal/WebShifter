@@ -1,0 +1,15 @@
+{
+  "id": "support-publishing",
+  "requested_url": "https://wordpress.org/documentation/article/post-status/",
+  "retrieved_at": "2026-11-08T07:58:48.979036+00:00",
+  "status": 200,
+  "url": "https://wordpress.org/documentation/article/post-status/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "9a3c135a491a706ec34375dacc4af4240d0863db00c250a9239a0c5d2edfece6",
+  "title": "Post Status | Documentation | WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 648,
+  "excerpt": "Post Status In this article Table of Contents Workflow Default Statuses Publish Future Draft Pending Private Trash Auto-Draft Inherit Custom",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

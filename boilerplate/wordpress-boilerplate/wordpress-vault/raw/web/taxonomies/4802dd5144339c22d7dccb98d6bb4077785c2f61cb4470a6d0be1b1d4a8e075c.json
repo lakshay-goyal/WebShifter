@@ -1,0 +1,15 @@
+{
+  "id": "taxonomies",
+  "requested_url": "https://developer.wordpress.org/plugins/taxonomies/working-with-custom-taxonomies/",
+  "retrieved_at": "2026-11-08T07:52:51.625365+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/taxonomies/working-with-custom-taxonomies/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "4802dd5144339c22d7dccb98d6bb4077785c2f61cb4470a6d0be1b1d4a8e075c",
+  "title": "Working with Custom Taxonomies \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 888,
+  "excerpt": "Working with Custom Taxonomies In this article Table of Contents Introduction to Taxonomies Custom Taxonomies Why Use Custom Taxonomies? Example:",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

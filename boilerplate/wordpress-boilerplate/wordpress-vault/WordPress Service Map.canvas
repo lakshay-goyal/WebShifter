@@ -1,0 +1,226 @@
+{
+  "nodes": [
+    {
+      "id": "composition",
+      "type": "file",
+      "file": "01-Repository/Composition and Settings.md",
+      "x": 0,
+      "y": 0,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "runtime",
+      "type": "file",
+      "file": "02-Architecture/Runtime and Hooks.md",
+      "x": 500,
+      "y": 0,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "ui",
+      "type": "file",
+      "file": "03-Theme/UI and Design Consistency.md",
+      "x": 1000,
+      "y": 0,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "tokens",
+      "type": "file",
+      "file": "03-Theme/Tokens and Theme JSON.md",
+      "x": 1000,
+      "y": -350,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "data",
+      "type": "file",
+      "file": "02-Architecture/Data Ownership.md",
+      "x": 500,
+      "y": 380,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "forms",
+      "type": "file",
+      "file": "06-Integrations/Forms Email and CRM.md",
+      "x": 0,
+      "y": 760,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "woo",
+      "type": "file",
+      "file": "06-Integrations/WooCommerce and HPOS.md",
+      "x": 500,
+      "y": 760,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "cache",
+      "type": "file",
+      "file": "02-Architecture/Caching and Consistency.md",
+      "x": 1000,
+      "y": 380,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "ai",
+      "type": "file",
+      "file": "07-Agents/Abilities and MCP.md",
+      "x": 1500,
+      "y": 0,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "ops",
+      "type": "file",
+      "file": "08-Operations/Verification Strategy.md",
+      "x": 1000,
+      "y": 760,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "headless",
+      "type": "file",
+      "file": "06-Integrations/Headless Previews and Revalidation.md",
+      "x": 1500,
+      "y": 380,
+      "width": 420,
+      "height": 240
+    },
+    {
+      "id": "gaps",
+      "type": "file",
+      "file": "01-Repository/Consistency Register.md",
+      "x": 1500,
+      "y": 760,
+      "width": 420,
+      "height": 240
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "fromNode": "composition",
+      "fromSide": "right",
+      "toNode": "runtime",
+      "toSide": "left",
+      "label": "selects/generates"
+    },
+    {
+      "id": "e1",
+      "fromNode": "runtime",
+      "fromSide": "right",
+      "toNode": "ui",
+      "toSide": "left",
+      "label": "registers/renders"
+    },
+    {
+      "id": "e2",
+      "fromNode": "tokens",
+      "fromSide": "right",
+      "toNode": "ui",
+      "toSide": "left",
+      "label": "semantic values"
+    },
+    {
+      "id": "e3",
+      "fromNode": "runtime",
+      "fromSide": "right",
+      "toNode": "data",
+      "toSide": "left",
+      "label": "supported APIs"
+    },
+    {
+      "id": "e4",
+      "fromNode": "data",
+      "fromSide": "right",
+      "toNode": "forms",
+      "toSide": "left",
+      "label": "private submissions/events"
+    },
+    {
+      "id": "e5",
+      "fromNode": "data",
+      "fromSide": "right",
+      "toNode": "woo",
+      "toSide": "left",
+      "label": "commerce CRUD"
+    },
+    {
+      "id": "e6",
+      "fromNode": "ui",
+      "fromSide": "right",
+      "toNode": "cache",
+      "toSide": "left",
+      "label": "public representations"
+    },
+    {
+      "id": "e7",
+      "fromNode": "data",
+      "fromSide": "right",
+      "toNode": "cache",
+      "toSide": "left",
+      "label": "invalidation"
+    },
+    {
+      "id": "e8",
+      "fromNode": "runtime",
+      "fromSide": "right",
+      "toNode": "ai",
+      "toSide": "left",
+      "label": "permissions/schemas"
+    },
+    {
+      "id": "e9",
+      "fromNode": "cache",
+      "fromSide": "right",
+      "toNode": "headless",
+      "toSide": "left",
+      "label": "signed revalidation"
+    },
+    {
+      "id": "e10",
+      "fromNode": "forms",
+      "fromSide": "right",
+      "toNode": "ops",
+      "toSide": "left",
+      "label": "mail/queue checks"
+    },
+    {
+      "id": "e11",
+      "fromNode": "woo",
+      "fromSide": "right",
+      "toNode": "ops",
+      "toSide": "left",
+      "label": "cart/checkout tests"
+    },
+    {
+      "id": "e12",
+      "fromNode": "headless",
+      "fromSide": "right",
+      "toNode": "ops",
+      "toSide": "left",
+      "label": "auth/receiver tests"
+    },
+    {
+      "id": "e13",
+      "fromNode": "ops",
+      "fromSide": "right",
+      "toNode": "gaps",
+      "toSide": "left",
+      "label": "records evidence"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "privacy",
+  "requested_url": "https://developer.wordpress.org/plugins/privacy/",
+  "retrieved_at": "2026-11-08T07:52:58.515310+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/privacy/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "8f2a8d81cf2096c6a7318d498e9fedf04f518dff98f5f07382d51786ac69bb78",
+  "title": "Privacy \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1151,
+  "excerpt": "Privacy In this article Table of Contents What is Privacy? Privacy By Design Food for Thought for Your Plugin External",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

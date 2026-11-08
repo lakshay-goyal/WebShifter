@@ -1,0 +1,15 @@
+{
+  "id": "pre-get-posts",
+  "requested_url": "https://developer.wordpress.org/reference/hooks/pre_get_posts/",
+  "retrieved_at": "2026-11-08T07:52:54.017812+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/hooks/pre_get_posts/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "13368beb8ee017857d0bc41669c7264027ed1bd2ac970fc36c92153635bab83a",
+  "title": "pre_get_posts \u2013 Hook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1610,
+  "excerpt": "do_action_ref_array( \u2018pre_get_posts\u2019, WP_Query $query ) In this article Table of Contents Description Parameters More Information Targeting the right query Default",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

@@ -2,6 +2,13 @@
 
 Operating instructions for AI agents and new engineers in this repository.
 
+## Repository knowledge vault
+
+- If `wordpress-vault/` is present, start at [the vault home](wordpress-vault/00-Start/Home.md), then use [the task router](wordpress-vault/00-Start/Task%20Router.md) and [index](wordpress-vault/index.md) to read the relevant context.
+- Check [versions](wordpress-vault/01-Repository/Version%20Matrix.md), [capability status](wordpress-vault/01-Repository/Capability%20Matrix.md), and [consistency findings](wordpress-vault/01-Repository/Consistency%20Register.md) against current code. The wiki is dated context; it does not prove service activation or replace current official API verification.
+- Follow [the wiki schema](wordpress-vault/AGENTS.md) for durable findings: preserve raw evidence, update affected notes/index, append the log, and run `python3 wordpress-vault/tools/wiki.py lint --strict`. Use `repo-audit` to detect source drift.
+- The current client scaffolder does not copy the vault. In client repositories without it, use `docs/` and local manifests/readmes; a copied client vault must be reconciled against that client's selected modules.
+
 ## The model
 
 - A **block** is a directory under `modules/<id>/` with `module.json`, a PHP

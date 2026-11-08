@@ -1,0 +1,15 @@
+{
+  "id": "theme-assets",
+  "requested_url": "https://developer.wordpress.org/themes/core-concepts/including-assets/",
+  "retrieved_at": "2026-11-08T07:53:12.496076+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/core-concepts/including-assets/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "1eeb97896f84ba1bcf0e7ffb2d301e9518c89de4f3ffe0601e499530b3aa08fd",
+  "title": "Including Assets \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 2073,
+  "excerpt": "Including Assets In this article Table of Contents URL and directory path functions Including CSS Front-end stylesheets Inline styles Editor",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

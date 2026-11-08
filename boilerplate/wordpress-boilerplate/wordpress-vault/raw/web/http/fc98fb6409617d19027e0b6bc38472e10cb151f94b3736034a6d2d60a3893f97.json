@@ -1,0 +1,15 @@
+{
+  "id": "http",
+  "requested_url": "https://developer.wordpress.org/plugins/http-api/",
+  "retrieved_at": "2026-11-08T07:52:55.839261+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/http-api/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "fc98fb6409617d19027e0b6bc38472e10cb151f94b3736034a6d2d60a3893f97",
+  "title": "HTTP API \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 2893,
+  "excerpt": "HTTP API In this article Table of Contents Introduction HTTP methods Response codes GETting data from an API GET the",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

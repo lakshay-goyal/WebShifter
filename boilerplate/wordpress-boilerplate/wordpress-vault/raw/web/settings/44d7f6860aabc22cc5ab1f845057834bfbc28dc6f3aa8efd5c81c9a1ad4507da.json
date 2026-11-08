@@ -1,0 +1,15 @@
+{
+  "id": "settings",
+  "requested_url": "https://developer.wordpress.org/plugins/settings/settings-api/",
+  "retrieved_at": "2026-11-08T07:52:51.777385+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/settings/settings-api/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "44d7f6860aabc22cc5ab1f845057834bfbc28dc6f3aa8efd5c81c9a1ad4507da",
+  "title": "Settings API \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 433,
+  "excerpt": "Settings API In this article Table of Contents Why Use the Setting API? Visual Consistency Robustness (Future-Proofing!) Less Work! Function",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

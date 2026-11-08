@@ -1,0 +1,15 @@
+{
+  "id": "template-hierarchy",
+  "requested_url": "https://developer.wordpress.org/themes/templates/template-hierarchy/",
+  "retrieved_at": "2026-11-08T07:53:04.761564+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/templates/template-hierarchy/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "bacb4917daa83b4a6f8a7c67241513d3a8bbcf9628bd4412fc11c3f6b31ec3cb",
+  "title": "Template Hierarchy \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1783,
+  "excerpt": "Template Hierarchy In this article Table of Contents Overview Visual overview The template hierarchy by query type Front page hierarchy",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

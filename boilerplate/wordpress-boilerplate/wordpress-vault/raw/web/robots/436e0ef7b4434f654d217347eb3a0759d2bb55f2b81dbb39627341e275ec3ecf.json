@@ -1,0 +1,15 @@
+{
+  "id": "robots",
+  "requested_url": "https://developer.wordpress.org/reference/functions/wp_robots/",
+  "retrieved_at": "2026-11-08T07:53:25.935389+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/functions/wp_robots/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "436e0ef7b4434f654d217347eb3a0759d2bb55f2b81dbb39627341e275ec3ecf",
+  "title": "wp_robots() \u2013 Function | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 316,
+  "excerpt": "wp_robots() In this article Table of Contents Description Source Hooks Related Changelog Copy page View as Markdown Back to top",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

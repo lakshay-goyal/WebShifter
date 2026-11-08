@@ -1,0 +1,15 @@
+{
+  "id": "shortcodes",
+  "requested_url": "https://developer.wordpress.org/plugins/shortcodes/",
+  "retrieved_at": "2026-11-08T07:53:24.410001+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/shortcodes/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "396b6138b209b40c54bab565be0827a1b3fc636545fb10646eff60684a1b8b49",
+  "title": "Shortcodes \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 356,
+  "excerpt": "Shortcodes In this article Table of Contents Why Shortcodes? Built-in Shortcodes Shortcode Best Practices Quick Reference External Resources Copy page",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

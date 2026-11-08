@@ -1,0 +1,15 @@
+{
+  "id": "rest-auth",
+  "requested_url": "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/",
+  "retrieved_at": "2026-11-08T07:52:49.396145+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "a407fe7f0098edbfcbfe037f026f66b2ad55b01260cb71eec64fd07db0835029",
+  "title": "Authentication \u2013 REST API Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 640,
+  "excerpt": "Authentication In this article Table of Contents Cookie Authentication Basic Authentication with Application Passwords Authentication Plugins Copy page View as",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "security-api",
+  "requested_url": "https://developer.wordpress.org/apis/security/",
+  "retrieved_at": "2026-11-08T07:58:48.979673+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/apis/security/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "46e10628af1d44ec316685c88f7b8e834559f281cbb16adb16c8230857b6df0b",
+  "title": "Security \u2013 Common APIs Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 360,
+  "excerpt": "Security In this article Table of Contents Developing a Security Mindset Guiding principles Copy page View as Markdown Back to",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

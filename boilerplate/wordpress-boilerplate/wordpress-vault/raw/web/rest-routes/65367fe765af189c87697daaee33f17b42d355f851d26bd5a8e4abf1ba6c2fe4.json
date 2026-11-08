@@ -1,0 +1,15 @@
+{
+  "id": "rest-routes",
+  "requested_url": "https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/",
+  "retrieved_at": "2026-11-08T07:52:49.339496+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "65367fe765af189c87697daaee33f17b42d355f851d26bd5a8e4abf1ba6c2fe4",
+  "title": "Adding Custom Endpoints \u2013 REST API Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 3482,
+  "excerpt": "Adding Custom Endpoints In this article Table of Contents Bare Basics Namespacing Arguments Return Value Permissions Callback Discovery The Controller",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

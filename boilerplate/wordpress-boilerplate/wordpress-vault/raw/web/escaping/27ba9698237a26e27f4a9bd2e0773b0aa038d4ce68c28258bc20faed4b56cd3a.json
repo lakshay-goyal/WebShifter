@@ -1,0 +1,15 @@
+{
+  "id": "escaping",
+  "requested_url": "https://developer.wordpress.org/apis/security/escaping/",
+  "retrieved_at": "2026-11-08T07:52:49.057921+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/apis/security/escaping/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "27ba9698237a26e27f4a9bd2e0773b0aa038d4ce68c28258bc20faed4b56cd3a",
+  "title": "Escaping Data \u2013 Common APIs Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1277,
+  "excerpt": "Escaping Data In this article Table of Contents Escaping Functions Custom Escaping Example Always escape late \u2026 Except when you",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

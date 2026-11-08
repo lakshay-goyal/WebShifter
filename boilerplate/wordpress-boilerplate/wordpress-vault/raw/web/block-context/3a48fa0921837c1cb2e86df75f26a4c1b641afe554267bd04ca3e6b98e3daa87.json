@@ -1,0 +1,15 @@
+{
+  "id": "block-context",
+  "requested_url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-context/",
+  "retrieved_at": "2026-11-08T07:53:21.825516+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-context/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "3a48fa0921837c1cb2e86df75f26a4c1b641afe554267bd04ca3e6b98e3daa87",
+  "title": "Context \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 864,
+  "excerpt": "Context In this article Table of Contents Defining block context Providing block context Consuming block context Using block context JavaScript",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

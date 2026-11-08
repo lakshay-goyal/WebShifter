@@ -1,0 +1,52 @@
+---
+title: "Consistency and gap register"
+type: "repository"
+updated: "2026-11-08"
+status: "guidance"
+summary: "Concrete observed mismatches, risks to verify, and implementation follow-ups."
+sources: []
+repo_paths: ["bin/agency.mjs", "modules/security/security.php", "modules/performance/performance.php", "modules/forms/forms.php", "modules/privacy/privacy.php", "modules/cdn/cdn.php", "modules/headless/headless.php", "modules/ai-abilities/ai-abilities.php", "infrastructure/scripts/install-plugins.sh", "infrastructure/scripts/apply-composer.sh", "infrastructure/scripts/backup.sh", "packages/design-tokens/bin/apply-theme.mjs"]
+tags: ["wordpress", "01-repository"]
+api_versions: []
+---
+
+# Consistency and gap register
+
+These observations were made on 2026-11-08. “Open” means the documentation records the issue; this task does not change runtime behavior. Resolve with a linked code change and test evidence, then update dependent notes while preserving raw history.
+
+| ID | Observation/evidence | Impact and next step | Status |
+|---|---|---|---|
+| WP-01 | No Typebot files/dependencies found; user identified sibling Shopify vault as inspiration | Match wiki conventions; do not invent a Typebot runtime | Clarified for this task |
+| WP-02 | `cmdScaffold`'s `basePaths` omits `wordpress-vault` | Client agents do not inherit it automatically. Choose a future selected-service vault export/reconcile step; root instructions include a fallback | Open delivery gap |
+| WP-03 | `security.remove_version` defaults true and strips asset `ver`; `performance.remove_query_strings` defaults false | Performance setting alone does not preserve versions. Coordinate one cache-busting policy and test stale assets after deploy | Open overlap |
+| WP-04 | `agency_config()` reads generated config; only `agency_setting()`/`agency_env()` read env | Do not promise universal env overrides. Inspect actual readers, especially non-string settings; helper only coerces boolean-like strings | Documented limitation |
+| WP-05 | Woo policy uses `woocommerce_checkout_fields` | Classic checkout behavior is not Checkout Block parity. Implement/test the actual surface's supported field API when required | Open capability gap |
+| WP-06 | Backup manifest declares policy; script only exports DB and uploads locally | Schedule/retention/off-host/encryption/alerts/restore need an external implementation. Do not mark active solely from selection | External operations required |
+| WP-07 | CDN uses `post-type-*` tags; headless uses `type-*`, plus different surrounding tags | Provider/frontend cache invalidation requires explicit mapping; do not assume interoperable tags | Open integration contract |
+| WP-08 | Headless revalidation uses `blocking: false` HTTP; no delivery queue/retry is established by that path | A saved post can leave a stale frontend. Implement receiver observability and recovery/durable retries if required | Known reliability limit |
+| WP-09 | Forms and privacy both own submission cleanup policy | The effective lifecycle may be shorter than expected. Resolve retention ownership and test with representative records | Open policy reconciliation |
+| WP-10 | Analytics consent gating depends on consent module being selected; custom snippets are not universally deferred | A composition change can start normal scripts. Test fresh-browser network behavior and custom markup | Composition-sensitive behavior |
+| WP-11 | `agency_rate_limit()` increments a transient and resets its expiry after accepted requests despite a fixed-window comment | This is neither a strict fixed window nor atomic distributed limiting. Define intended semantics and test bursts/concurrency/expiry | Open comment/behavior mismatch |
+| WP-12 | Headless `canReadBlocks` uses public post visibility / `edit_post`; AI reader also reasons about public visibility; inspect password handling | Public type/status does not by itself prove a post password has been satisfied. Before enabling, test password-protected payload exposure and choose an explicit rule | Unverified access-control concern |
+| WP-13 | Plugin installer uses WordPress.org slugs, continues on install failures, and suppresses activation errors; Composer application is separate | Setup completion is not plugin activation/version evidence. Inspect actual plugin list/versions; align dependency install strategy | Open readiness/version gap |
+| WP-14 | Theme has local theme.json settings; token generator does not automatically apply them; default apply command points at canonical output | Pass the desired client fragment explicitly and inspect computed styles/Site Editor overrides | Deliberate manual gate |
+| WP-15 | Modern Interactivity/Bindings docs describe APIs absent from current custom blocks | Treat pages as implementation guidance, not installed features | Explicitly not implemented |
+| WP-16 | PHP/module validation and health pass on baseline; Woo/MCP/headless not selected in tested runtime | Do not infer optional integration/cart/checkout/authenticated transport verification | Evidence scope |
+| WP-17 | Older patterns guide is archived; old plugin-security page is a move notice; original post-editing URL returned 404 | Use current patterns/security/post-status records. Preserve old source evidence and requested/resolved URLs | Sources reconciled |
+
+For each future resolution, record affected compositions, source/core/plugin versions, positive/negative tests, deployment/activation status, and any remaining limits. See [[00-Start/Maintenance]] and [[templates/Decision Record]].
+
+## Repository evidence
+
+- [bin/agency.mjs](<../../bin/agency.mjs>)
+- [modules/security/security.php](<../../modules/security/security.php>)
+- [modules/performance/performance.php](<../../modules/performance/performance.php>)
+- [modules/forms/forms.php](<../../modules/forms/forms.php>)
+- [modules/privacy/privacy.php](<../../modules/privacy/privacy.php>)
+- [modules/cdn/cdn.php](<../../modules/cdn/cdn.php>)
+- [modules/headless/headless.php](<../../modules/headless/headless.php>)
+- [modules/ai-abilities/ai-abilities.php](<../../modules/ai-abilities/ai-abilities.php>)
+- [infrastructure/scripts/install-plugins.sh](<../../infrastructure/scripts/install-plugins.sh>)
+- [infrastructure/scripts/apply-composer.sh](<../../infrastructure/scripts/apply-composer.sh>)
+- [infrastructure/scripts/backup.sh](<../../infrastructure/scripts/backup.sh>)
+- [packages/design-tokens/bin/apply-theme.mjs](<../../packages/design-tokens/bin/apply-theme.mjs>)
