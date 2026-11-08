@@ -1,0 +1,30 @@
+{
+  "name": "agency-wordpress-blocks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.14",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "agency": "bun bin/agency.mjs",
+    "blocks:list": "bun bin/agency.mjs list",
+    "blocks:show": "bun bin/agency.mjs show",
+    "blocks:plan": "bun bin/agency.mjs plan",
+    "blocks:sync": "bun bin/agency.mjs sync",
+    "blocks:validate": "bun bin/agency.mjs validate",
+    "blocks:doctor": "bun bin/agency.mjs doctor",
+    "blocks:new": "bun bin/agency.mjs new-module",
+    "blocks:catalog": "bun bin/agency.mjs catalog --out docs/reference/module-catalog.md",
+    "blocks:scaffold": "bun bin/agency.mjs scaffold",
+    "setup": "bun bin/agency.mjs setup",
+    "wp": "bun bin/agency.mjs wp",
+    "test": "bun test tests/cli",
+    "check": "bun run blocks:validate && bun test tests/cli"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

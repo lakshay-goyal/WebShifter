@@ -1,0 +1,117 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "ai-abilities",
+  "name": "AI Abilities",
+  "version": "1.0.0",
+  "description": "Typed, permissioned site/content/search abilities for the WordPress Abilities API, with a guarded REST fallback for older WordPress versions.",
+  "category": "ai",
+  "type": "mu-plugin",
+  "entry": "ai-abilities.php",
+  "requires": ["core"],
+  "recommends": ["mcp"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["ai", "abilities", "rest", "mcp"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Register the Abilities API surface and the agency/v1/ai/* REST fallback."
+    },
+    "expose_site_info": {
+      "type": "boolean",
+      "default": true,
+      "label": "Expose site info",
+      "description": "Register agency/site-info with site name, URL, locale, theme and published content counts."
+    },
+    "expose_content_summary": {
+      "type": "boolean",
+      "default": true,
+      "label": "Expose content summary",
+      "description": "Register agency/content-summary for title, excerpt, word count and status of a single post."
+    },
+    "expose_search": {
+      "type": "boolean",
+      "default": true,
+      "label": "Expose search",
+      "description": "Register agency/search-content for published-post search results."
+    },
+    "expose_post_reader": {
+      "type": "boolean",
+      "default": true,
+      "label": "Expose post reader",
+      "description": "Register agency/read-post with sanitized content and an explicit post-meta allowlist."
+    },
+    "required_capability": {
+      "type": "string",
+      "default": "edit_posts",
+      "label": "Required capability",
+      "description": "Capability every ability and fallback REST route requires. Use manage_options for a tighter surface."
+    },
+    "rate_limit": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 300,
+      "label": "Rate limit",
+      "description": "Maximum ability executions per rate window and client IP."
+    },
+    "rate_window": {
+      "type": "integer",
+      "default": 60,
+      "minimum": 10,
+      "label": "Rate window (seconds)",
+      "description": "Fixed window length for the rate limiter."
+    },
+    "max_results": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 50,
+      "label": "Maximum search results",
+      "description": "Hard cap on results returned by agency/search-content."
+    },
+    "allow_write": {
+      "type": "boolean",
+      "default": false,
+      "label": "Allow draft creation",
+      "description": "Register one guarded agency/create-draft ability that can only create drafts, never publish."
+    }
+  },
+  "presets": {
+    "readonly": {
+      "label": "Read only",
+      "description": "All read abilities, no draft creation.",
+      "settings": {
+        "enabled": true,
+        "expose_site_info": true,
+        "expose_content_summary": true,
+        "expose_search": true,
+        "expose_post_reader": true,
+        "allow_write": false
+      }
+    },
+    "assistant": {
+      "label": "Assistant",
+      "description": "Read abilities plus guarded draft creation for editorial assistants.",
+      "settings": {
+        "allow_write": true,
+        "rate_limit": 60,
+        "max_results": 20
+      }
+    },
+    "admin": {
+      "label": "Admin",
+      "description": "All abilities, restricted to manage_options, with a higher rate limit.",
+      "settings": {
+        "allow_write": true,
+        "required_capability": "manage_options",
+        "rate_limit": 120,
+        "max_results": 50
+      }
+    }
+  }
+}

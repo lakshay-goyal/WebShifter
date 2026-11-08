@@ -1,0 +1,67 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "accessibility",
+  "name": "Accessibility Baseline",
+  "version": "1.0.0",
+  "description": "Adds a skip link, visible focus styles, reduced-motion and touch-target CSS, language attributes and optional external-link indicators.",
+  "category": "design",
+  "type": "mu-plugin",
+  "entry": "accessibility.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["a11y", "focus", "skip-link", "css"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn the accessibility baseline on or off without removing it from the composition."
+    },
+    "skip_link": {
+      "type": "boolean",
+      "default": true,
+      "label": "Skip link",
+      "description": "Render a skip-to-content link at wp_body_open and style it to become visible on focus."
+    },
+    "focus_styles": {
+      "type": "boolean",
+      "default": true,
+      "label": "Focus styles",
+      "description": "Add a consistent :focus-visible outline for keyboard users."
+    },
+    "reduced_motion": {
+      "type": "boolean",
+      "default": true,
+      "label": "Reduced motion",
+      "description": "Respect prefers-reduced-motion by shortening animations and transitions."
+    },
+    "min_touch_target": {
+      "type": "boolean",
+      "default": true,
+      "label": "Touch targets",
+      "description": "Apply a 44px minimum touch target to links and buttons on coarse-pointer devices."
+    },
+    "fix_language_attributes": {
+      "type": "boolean",
+      "default": true,
+      "label": "Language attributes",
+      "description": "Ensure the html element receives a lang attribute when the theme omits one."
+    },
+    "external_link_indicator": {
+      "type": "boolean",
+      "default": false,
+      "label": "External link indicator",
+      "description": "Mark cross-origin links with a class and a screen-reader-only label using a small inline script."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    }
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agency.example/schemas/design-tokens.schema.json",
+  "title": "Agency design tokens",
+  "description": "Canonical semantic tokens for @agency/design-tokens. Client files may provide any subset of this object and are deep-merged over the canonical tokens.",
+  "type": "object",
+  "required": [
+    "brand",
+    "color",
+    "space",
+    "radius",
+    "font",
+    "text",
+    "shadow",
+    "transition",
+    "container"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cssPrefix": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "tagline": {
+          "type": "string"
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": [
+        "base",
+        "contrast",
+        "primary",
+        "primary-hover",
+        "secondary",
+        "tertiary",
+        "muted",
+        "surface",
+        "border",
+        "success",
+        "danger"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "properties": {
+        "base": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contrast": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary-hover": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hover state for primary actions."
+        },
+        "secondary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tertiary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "muted": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "border": {
+          "type": "string",
+          "minLength": 1
+        },
+        "success": {
+          "type": "string",
+          "minLength": 1
+        },
+        "danger": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "space": {
+      "type": "object",
+      "required": [
+        "10",
+        "20",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/tokenEntry"
+      },
+      "properties": {
+        "10": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "20": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "30": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "40": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "50": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "60": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "70": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "80": {
+          "$ref": "#/$defs/tokenEntry"
+        }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "required": [
+        "sm",
+        "md",
+        "lg",
+        "pill"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "properties": {
+        "sm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "md": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pill": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "font": {
+      "type": "object",
+      "required": [
+        "body",
+        "display",
+        "mono"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "properties": {
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mono": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "required": [
+        "small",
+        "medium",
+        "large",
+        "x-large",
+        "xx-large",
+        "xxx-large"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/tokenEntry"
+      },
+      "properties": {
+        "small": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "medium": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "large": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "x-large": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "xx-large": {
+          "$ref": "#/$defs/tokenEntry"
+        },
+        "xxx-large": {
+          "$ref": "#/$defs/tokenEntry"
+        }
+      }
+    },
+    "shadow": {
+      "type": "object",
+      "required": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "properties": {
+        "sm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "md": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lg": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "fast",
+        "base"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "properties": {
+        "fast": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "container": {
+      "type": "object",
+      "required": [
+        "narrow",
+        "default",
+        "wide"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "properties": {
+        "narrow": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wide": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tokenEntry": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable name used in WordPress presets."
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "description": "CSS value."
+        },
+        "min": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Fluid minimum CSS value."
+        },
+        "max": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Fluid maximum CSS value."
+        },
+        "fluid": {
+          "type": "boolean",
+          "description": "Set false to omit the WordPress fluid object for this size."
+        }
+      }
+    }
+  }
+}

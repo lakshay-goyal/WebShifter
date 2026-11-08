@@ -1,0 +1,37 @@
+{
+  "name": "@agency/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free semantic design tokens for the agency WordPress boilerplate.",
+  "license": "UNLICENSED",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.json": "./tokens.json",
+    "./generated/css-vars.css": "./generated/css-vars.css",
+    "./generated/theme-json.tokens.json": "./generated/theme-json.tokens.json",
+    "./generated/react": "./generated/react.ts",
+    "./generated/native": "./generated/native.ts",
+    "./generated/tokens.schema.json": "./generated/tokens.schema.json"
+  },
+  "bin": {
+    "agency-design-tokens": "./bin/generate.mjs"
+  },
+  "files": [
+    "bin",
+    "clients",
+    "generated",
+    "src",
+    "README.md",
+    "tokens.json"
+  ],
+  "scripts": {
+    "generate": "node bin/generate.mjs",
+    "generate:example": "node bin/generate.mjs --client example-brand --out generated/example-brand",
+    "apply": "node bin/apply-theme.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

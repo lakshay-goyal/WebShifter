@@ -1,0 +1,19 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "agency-wordpress-blocks",
+    },
+    "packages/design-tokens": {
+      "name": "@agency/design-tokens",
+      "version": "0.1.0",
+      "bin": {
+        "agency-design-tokens": "./bin/generate.mjs",
+      },
+    },
+  },
+  "packages": {
+    "@agency/design-tokens": ["@agency/design-tokens@workspace:packages/design-tokens"],
+  }
+}

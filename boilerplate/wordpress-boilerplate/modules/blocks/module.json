@@ -1,0 +1,43 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "blocks",
+  "name": "Agency Gutenberg Blocks",
+  "version": "1.0.0",
+  "description": "Three build-free dynamic Gutenberg blocks (hero, feature grid, CTA) registered from block.json with server-side rendering and shared editor conventions.",
+  "category": "design",
+  "type": "mu-plugin",
+  "entry": "blocks.php",
+  "requires": ["core"],
+  "recommends": ["accessibility"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["gutenberg", "blocks", "editor", "design"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Register the agency/hero, agency/feature-grid and agency/cta blocks."
+    },
+    "category": {
+      "type": "string",
+      "default": "agency",
+      "label": "Block category",
+      "description": "Slug of the editor category used by all three blocks. The category is registered automatically."
+    },
+    "load_styles": {
+      "type": "boolean",
+      "default": true,
+      "label": "Load block styles",
+      "description": "Register each block's style.css for the front end and editor. Disable when the theme owns all block styling."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    }
+  }
+}

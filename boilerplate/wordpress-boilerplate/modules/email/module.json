@@ -1,0 +1,145 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "email",
+  "name": "Email Delivery",
+  "version": "1.0.0",
+  "description": "SMTP configuration, sender filters, optional email suppression, return-path handling and a capped recipients/subject log with admin misconfiguration notices.",
+  "category": "operations",
+  "type": "mu-plugin",
+  "entry": "email.php",
+  "requires": [
+    "core"
+  ],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": [
+    "email",
+    "smtp",
+    "mailpit",
+    "deliverability",
+    "operations"
+  ],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn this block's behaviour on or off without removing it from the composition."
+    },
+    "smtp_enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "SMTP",
+      "description": "Send mail through the configured SMTP server instead of PHP mail().",
+      "env": "AGENCY_EMAIL_SMTP_ENABLED"
+    },
+    "host": {
+      "type": "string",
+      "default": "mailpit",
+      "label": "SMTP host",
+      "description": "SMTP server hostname. The local stack uses the mailpit service name.",
+      "env": "AGENCY_EMAIL_HOST"
+    },
+    "port": {
+      "type": "integer",
+      "default": 1025,
+      "minimum": 1,
+      "maximum": 65535,
+      "label": "SMTP port",
+      "description": "SMTP port. Local Mailpit uses 1025; production typically uses 587 (TLS) or 465 (SSL).",
+      "env": "AGENCY_EMAIL_PORT"
+    },
+    "encryption": {
+      "type": "string",
+      "default": "none",
+      "enum": [
+        "none",
+        "tls",
+        "ssl"
+      ],
+      "label": "Encryption",
+      "description": "SMTP encryption mode. none also disables opportunistic STARTTLS so local Mailpit works reliably.",
+      "env": "AGENCY_EMAIL_ENCRYPTION"
+    },
+    "username": {
+      "type": "string",
+      "default": "",
+      "label": "SMTP username",
+      "description": "SMTP username. Leave empty for anonymous relays such as local Mailpit.",
+      "env": "AGENCY_EMAIL_USERNAME"
+    },
+    "password": {
+      "type": "string",
+      "default": "",
+      "sensitive": true,
+      "env": "AGENCY_EMAIL_PASSWORD",
+      "label": "SMTP password",
+      "description": "SMTP password. Prefer the AGENCY_EMAIL_PASSWORD environment variable; values in the generated config are visible to anyone who can read it."
+    },
+    "from_email": {
+      "type": "string",
+      "default": "",
+      "label": "From address",
+      "description": "Envelope and visible From address for all site mail. Leave empty to use WordPress's default.",
+      "env": "AGENCY_EMAIL_FROM_EMAIL"
+    },
+    "from_name": {
+      "type": "string",
+      "default": "",
+      "label": "From name",
+      "description": "Visible From name for all site mail. Leave empty to use WordPress's default.",
+      "env": "AGENCY_EMAIL_FROM_NAME"
+    },
+    "disable_emails": {
+      "type": "boolean",
+      "default": false,
+      "label": "Disable all email",
+      "description": "Short-circuit every wp_mail() call. Useful on staging clones that must never contact real people."
+    },
+    "log_emails": {
+      "type": "boolean",
+      "default": true,
+      "label": "Log email metadata",
+      "description": "Keep a capped log of recipients and subjects in the agency_email_log option. Bodies are never logged."
+    },
+    "return_path": {
+      "type": "boolean",
+      "default": true,
+      "label": "Set return path",
+      "description": "Use the configured From address as the PHPMailer Sender/Return-Path when one is set."
+    }
+  },
+  "presets": {
+    "local": {
+      "label": "Local Mailpit",
+      "description": "Send everything to the local Mailpit container and keep a metadata log.",
+      "settings": {
+        "smtp_enabled": true,
+        "host": "mailpit",
+        "port": 1025,
+        "encryption": "none",
+        "username": "",
+        "password": "",
+        "log_emails": true,
+        "return_path": true
+      }
+    },
+    "production": {
+      "label": "Production SMTP",
+      "description": "STARTTLS on port 587 with credentials from AGENCY_EMAIL_PASSWORD. Fill host, username and from address per client.",
+      "settings": {
+        "smtp_enabled": true,
+        "host": "",
+        "port": 587,
+        "encryption": "tls",
+        "username": "",
+        "password": "",
+        "log_emails": false,
+        "return_path": true
+      }
+    }
+  }
+}

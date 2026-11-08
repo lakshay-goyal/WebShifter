@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+vendor/
+bun.lockb
+package-lock.json
+yarn.lock
+
+# WordPress runtime
+wordpress/site/web/wp/
+wordpress/site/web/app/uploads/*
+!wordpress/site/web/app/uploads/.gitkeep
+wordpress/site/web/app/mu-plugins/agency/
+wordpress/site/web/app/mu-plugins/agency-loader.php
+wordpress/site/.env
+wordpress/site/.env.*
+!wordpress/site/.env.example
+wordpress/site/agency.generated.json
+
+# Generated client repositories
+clients/
+dist/
+build/
+.turbo/
+coverage/
+*.log
+.DS_Store
+
+# Editor / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json

@@ -1,0 +1,119 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "consent",
+  "name": "Consent Banner",
+  "version": "1.0.0",
+  "description": "Accessible cookie consent banner with category preferences, a cookie/localStorage store, a window.agencyConsent API and script deferral by category.",
+  "category": "marketing",
+  "type": "mu-plugin",
+  "entry": "consent.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["consent", "cookies", "gdpr", "privacy", "accessibility"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn this block's behaviour on or off without removing it from the composition."
+    },
+    "position": {
+      "type": "string",
+      "default": "bottom",
+      "enum": ["bottom", "bottom-left", "bottom-right", "center"],
+      "label": "Banner position",
+      "description": "Where the consent dialog appears on the page."
+    },
+    "theme": {
+      "type": "string",
+      "default": "light",
+      "enum": ["light", "dark", "auto"],
+      "label": "Banner theme",
+      "description": "Color scheme for the banner. Auto follows prefers-color-scheme."
+    },
+    "title": {
+      "type": "string",
+      "default": "Cookies",
+      "label": "Title",
+      "description": "Heading announced by assistive technology and shown above the message."
+    },
+    "message": {
+      "type": "string",
+      "default": "We use cookies to run this site and, with your permission, to understand how it is used. You can change your choice at any time.",
+      "label": "Message",
+      "description": "Plain-text explanation of cookie use. Line breaks are preserved."
+    },
+    "accept_label": {
+      "type": "string",
+      "default": "Accept all",
+      "label": "Accept button label",
+      "description": "Text for the button that enables every optional category."
+    },
+    "reject_label": {
+      "type": "string",
+      "default": "Reject optional",
+      "label": "Reject button label",
+      "description": "Text for the button that keeps every optional category disabled."
+    },
+    "preferences_label": {
+      "type": "string",
+      "default": "Preferences",
+      "label": "Preferences button label",
+      "description": "Text for the button that reveals per-category controls."
+    },
+    "policy_url": {
+      "type": "string",
+      "default": "/privacy-policy/",
+      "label": "Privacy policy URL",
+      "description": "Link shown in the banner. Relative paths are allowed."
+    },
+    "require_explicit": {
+      "type": "boolean",
+      "default": false,
+      "label": "Require explicit choice",
+      "description": "Show category toggles and a save button by default instead of only accept/reject actions."
+    },
+    "categories": {
+      "type": "array",
+      "default": ["necessary", "analytics", "marketing"],
+      "label": "Categories",
+      "description": "Categories offered in the banner. necessary is always required; analytics and marketing may be toggled."
+    },
+    "cookie_name": {
+      "type": "string",
+      "default": "agency_consent",
+      "label": "Cookie name",
+      "description": "Name of the first-party cookie storing the consent record."
+    },
+    "expiry_days": {
+      "type": "integer",
+      "default": 180,
+      "minimum": 1,
+      "maximum": 730,
+      "label": "Expiry (days)",
+      "description": "How long the consent cookie and localStorage mirror remain valid before the banner appears again."
+    }
+  },
+  "presets": {
+    "simple": {
+      "label": "Simple",
+      "description": "Accept/reject banner with optional preferences, suitable for low-risk marketing sites.",
+      "settings": {
+        "require_explicit": false,
+        "categories": ["necessary", "analytics", "marketing"]
+      }
+    },
+    "gdpr": {
+      "label": "GDPR",
+      "description": "Explicit category choice with a save action and no pre-selected optional categories.",
+      "settings": {
+        "require_explicit": true,
+        "categories": ["necessary", "analytics", "marketing"]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  composition:
+    name: Blocks and composition
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile || bun install
+      - run: bun run blocks:validate
+      - run: bun run agency lint --all
+      - run: bun test tests/cli
+      - run: bun run blocks:plan
+      - name: Example compositions
+        run: |
+          for config in config/clients/example-store.json config/clients/example-headless.json config/clients/example-marketing.json; do
+            if [ -f "$config" ]; then bun run blocks:plan --config "$config"; fi
+          done
+
+  php:
+    name: PHP syntax and Composer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - name: Lint block PHP
+        run: |
+          find modules wordpress/themes -name '*.php' -not -path '*/node_modules/*' -print0 \
+            | xargs -0 -n1 php -l
+      - name: Validate Composer manifest
+        working-directory: wordpress/site
+        run: composer validate --strict
+      - name: Install PHP dependencies
+        working-directory: wordpress/site
+        run: composer install --no-interaction --prefer-dist --no-progress

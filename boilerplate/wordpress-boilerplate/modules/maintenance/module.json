@@ -1,0 +1,84 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "maintenance",
+  "name": "Maintenance Mode",
+  "version": "1.0.0",
+  "description": "Serves a branded maintenance response with administrator, IP allowlist, bypass-cookie and feed exemptions plus optional automatic expiry.",
+  "category": "operations",
+  "type": "mu-plugin",
+  "entry": "maintenance.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["maintenance", "operations", "503"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Enabled",
+      "description": "Serve the maintenance response to visitors. Disabled by default."
+    },
+    "title": {
+      "type": "string",
+      "default": "Temporarily offline",
+      "label": "Title",
+      "description": "Heading shown on the maintenance page."
+    },
+    "message": {
+      "type": "string",
+      "default": "We are performing scheduled maintenance. Please check back soon.",
+      "label": "Message",
+      "description": "Body copy shown on the maintenance page. Basic HTML is allowed."
+    },
+    "allow_admins": {
+      "type": "boolean",
+      "default": true,
+      "label": "Allow administrators",
+      "description": "Let users with manage_options bypass maintenance mode."
+    },
+    "allowed_ips": {
+      "type": "array",
+      "default": [],
+      "label": "Allowed IPs",
+      "description": "Client IP addresses that always bypass maintenance mode, for example QA or monitoring hosts.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bypass_key": {
+      "type": "string",
+      "default": "",
+      "label": "Bypass key",
+      "description": "Query key that grants a temporary bypass, for example ?preview=1. Treat it as a shared secret; rotating it invalidates existing cookies.",
+      "sensitive": false
+    },
+    "status_code": {
+      "type": "integer",
+      "default": 503,
+      "enum": [503, 307],
+      "label": "HTTP status",
+      "description": "Response status for the maintenance page. 503 is recommended; 307 is available for proxy-driven temporary redirects."
+    },
+    "end_time": {
+      "type": "string",
+      "default": "",
+      "label": "End time",
+      "description": "Optional ISO 8601 or strtotime-compatible date/time. Maintenance stops automatically at this instant."
+    },
+    "allow_feeds": {
+      "type": "boolean",
+      "default": false,
+      "label": "Allow feeds",
+      "description": "Let feed requests through while the rest of the site is in maintenance mode."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    }
+  }
+}

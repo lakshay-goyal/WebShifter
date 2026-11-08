@@ -1,0 +1,53 @@
+{
+  "$schema": "./config/schema/client.schema.json",
+  "name": "agency-boilerplate",
+  "site": {
+    "title": "Agency Client",
+    "tagline": "Built with composable WordPress service blocks",
+    "locale": "en_US",
+    "timezone": "UTC",
+    "adminEmail": "dev@example.test",
+    "permalinkStructure": "/%postname%/",
+    "frontPage": "Home",
+    "postsPage": "Journal",
+    "pages": ["Home", "About", "Contact", "Privacy Policy", "Journal"],
+    "dateFormat": "F j, Y",
+    "timeFormat": "g:i a",
+    "weekStartsOn": 1,
+    "searchVisibility": false
+  },
+  "modules": [
+    "core",
+    "accessibility",
+    "admin-ux",
+    "analytics",
+    "blocks",
+    "comments",
+    "consent",
+    "diagnostics",
+    "email",
+    "forms",
+    "media",
+    "performance",
+    "redirects",
+    "security",
+    "seo"
+  ],
+  "presets": {
+    "security": "balanced"
+  },
+  "settings": {
+    "core": {
+      "brand_name": "Agency",
+      "support_email": "hello@example.test"
+    },
+    "seo": {
+      "organization_name": "Agency Client",
+      "twitter_handle": ""
+    },
+    "analytics": {
+      "provider": "none"
+    }
+  },
+  "notes": "Neutral marketing baseline. Enable commerce, AI or headless blocks per client."
+}

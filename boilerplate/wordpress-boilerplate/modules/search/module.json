@@ -1,0 +1,90 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "search",
+  "name": "Search",
+  "version": "1.0.0",
+  "description": "Weighted title, excerpt and content relevance for front-end search, post-type and exclusion limits, short-query handling and optional admin search improvements.",
+  "category": "content",
+  "type": "mu-plugin",
+  "entry": "search.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["search", "relevance", "query", "woocommerce"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn this block's behaviour on or off without removing it from the composition."
+    },
+    "post_types": {
+      "type": "array",
+      "default": ["post", "page", "product"],
+      "label": "Post types",
+      "description": "Post types included in front-end search. Missing types (for example product without WooCommerce) are ignored."
+    },
+    "exclude_ids": {
+      "type": "array",
+      "default": [],
+      "label": "Excluded IDs",
+      "description": "Post or page IDs removed from search results, useful for legal, thank-you or internal pages."
+    },
+    "min_length": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "label": "Minimum query length",
+      "description": "Queries shorter than this many characters return no results. Set 0 to allow any query."
+    },
+    "weight_title": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "label": "Title weight",
+      "description": "Relative relevance score for a title match."
+    },
+    "weight_content": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "label": "Content weight",
+      "description": "Relative relevance score for a content match."
+    },
+    "weight_excerpt": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "label": "Excerpt weight",
+      "description": "Relative relevance score for an excerpt match."
+    },
+    "admin_search": {
+      "type": "boolean",
+      "default": false,
+      "label": "Improve admin search",
+      "description": "Apply the same weighted relevance to the main search in wp-admin."
+    },
+    "order_by_relevance": {
+      "type": "boolean",
+      "default": true,
+      "label": "Order by relevance",
+      "description": "Order results by weighted relevance before date. Explicit orderby/order query arguments are respected."
+    },
+    "search_everything": {
+      "type": "boolean",
+      "default": false,
+      "label": "Search everything",
+      "description": "Ignore the post_types list and search every post type that is publicly searchable. Admin search is never post-type limited."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "description": "Search posts, pages and products, with title matches ranked above excerpts and content.",
+      "settings": {}
+    }
+  }
+}

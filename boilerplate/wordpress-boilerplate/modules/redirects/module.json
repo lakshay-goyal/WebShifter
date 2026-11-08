@@ -1,0 +1,70 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "redirects",
+  "name": "Redirects and 404 Log",
+  "version": "1.0.0",
+  "description": "Config-driven exact, slash and opt-in regex redirects, optional 404 forwarding, a capped 404 log and a Tools screen for promoting missed paths into redirects.",
+  "category": "operations",
+  "type": "mu-plugin",
+  "entry": "redirects.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["redirects", "404", "seo", "operations", "admin"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn this block's behaviour on or off without removing it from the composition."
+    },
+    "rules": {
+      "type": "array",
+      "default": [],
+      "label": "Redirect rules",
+      "description": "Array of {from, to, status} objects. from is a site-relative path; prefix it with regex: to use a PCRE pattern. status is 301, 302, 307 or 308."
+    },
+    "log_404": {
+      "type": "boolean",
+      "default": true,
+      "label": "Log 404s",
+      "description": "Record recent front-end 404 paths in a capped option for review under Tools."
+    },
+    "redirect_404_to": {
+      "type": "string",
+      "default": "",
+      "label": "404 destination",
+      "description": "Optional site-relative path or absolute URL that receives a 302 after a 404 is logged. Leave empty to keep the 404 response."
+    },
+    "preserve_query": {
+      "type": "boolean",
+      "default": true,
+      "label": "Preserve query string",
+      "description": "Append the original query string to redirect destinations that do not already include one."
+    },
+    "case_sensitive": {
+      "type": "boolean",
+      "default": false,
+      "label": "Case-sensitive matching",
+      "description": "Match paths case-sensitively. Leave false to treat /About and /about as the same path."
+    },
+    "max_log_rows": {
+      "type": "integer",
+      "default": 500,
+      "minimum": 10,
+      "maximum": 5000,
+      "label": "404 log cap",
+      "description": "Maximum number of recent 404 records kept in the option. Oldest rows are discarded first."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "description": "Log 404s, preserve query strings and match paths case-insensitively.",
+      "settings": {}
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "cdn",
+  "name": "CDN & Cache Purging",
+  "version": "1.0.0",
+  "description": "Edge cache integration: Cloudflare/Fastly/custom purges on content changes, extra response headers and a preview cache-bypass cookie.",
+  "category": "performance",
+  "type": "mu-plugin",
+  "entry": "cdn.php",
+  "requires": ["core"],
+  "recommends": ["performance"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["cdn", "cloudflare", "fastly", "cache"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Enabled",
+      "description": "Enable purge triggers, response headers and cache-bypass handling."
+    },
+    "provider": {
+      "type": "string",
+      "default": "none",
+      "enum": ["none", "cloudflare", "fastly", "custom"],
+      "label": "CDN provider",
+      "description": "Purge API to call. Use none when purging is handled at the edge or by another plugin."
+    },
+    "zone_id": {
+      "type": "string",
+      "default": "",
+      "label": "Zone or service ID",
+      "description": "Cloudflare zone ID, or Fastly service ID for surrogate-key and purge-all requests."
+    },
+    "api_token": {
+      "type": "string",
+      "default": "",
+      "sensitive": true,
+      "env": "AGENCY_CDN_API_TOKEN",
+      "label": "API token",
+      "description": "Cloudflare API token or Fastly API key. Read with agency_setting() so AGENCY_CDN_API_TOKEN overrides it. Never printed or logged."
+    },
+    "purge_on_post_save": {
+      "type": "boolean",
+      "default": true,
+      "label": "Purge on post save",
+      "description": "Purge the post URL, home URL and post-type archive when a published public post is saved."
+    },
+    "purge_on_comment": {
+      "type": "boolean",
+      "default": false,
+      "label": "Purge on comment approval",
+      "description": "Purge the commented post when a comment becomes approved."
+    },
+    "purge_on_plugin_update": {
+      "type": "boolean",
+      "default": false,
+      "label": "Purge on plugin update",
+      "description": "Request a full cache purge after plugin, theme or core updates."
+    },
+    "custom_purge_url": {
+      "type": "string",
+      "default": "",
+      "label": "Custom purge URL",
+      "description": "Endpoint receiving a JSON POST for the custom provider. It should accept urls, tags and purge_everything."
+    },
+    "cache_bypass_cookie": {
+      "type": "string",
+      "default": "agency_bypass",
+      "label": "Bypass cookie",
+      "description": "Cookie name that marks a request as uncacheable. The edge must be configured to honour it; the block also sends no-store headers."
+    },
+    "headers": {
+      "type": "object",
+      "default": {},
+      "label": "Extra response headers",
+      "description": "Map of header name to value added to origin responses. Protected transport headers and Set-Cookie are ignored."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    },
+    "cloudflare": {
+      "label": "Cloudflare",
+      "description": "Cloudflare purges on content and comments, full purge after updates.",
+      "settings": {
+        "provider": "cloudflare",
+        "purge_on_post_save": true,
+        "purge_on_comment": true,
+        "purge_on_plugin_update": true
+      }
+    }
+  }
+}
