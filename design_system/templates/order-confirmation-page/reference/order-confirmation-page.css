@@ -1,0 +1,17 @@
+/* Page recipe: Order confirmation. Confirmed state, progress, items, delivery and authoritative totals. */
+.ss-order-confirm { @apply grid; @apply [gap:var(--ss-space-6)]; @apply [min-inline-size:0]; }
+.ss-order-confirm-head { @apply grid; @apply [gap:var(--ss-space-3)]; @apply [justify-items:start]; @apply [min-inline-size:0]; }
+.ss-order-confirm-title { @apply [margin:0]; @apply [font-size:var(--ss-type-h2)]; @apply [line-height:var(--ss-leading-heading)]; @apply [letter-spacing:-.01em]; @apply [overflow-wrap:anywhere]; }
+.ss-order-confirm-lead { @apply [margin:0]; @apply [max-inline-size:42rem]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-order-confirm-layout { @apply grid; @apply [grid-template-columns:minmax(0,1fr)]; @apply [gap:var(--ss-space-6)]; @apply [align-items:start]; @apply [min-inline-size:0]; }
+.ss-order-confirm-main { @apply grid; @apply [gap:var(--ss-space-4)]; @apply [min-inline-size:0]; }
+.ss-order-confirm .ss-card-header { @apply flex; @apply [flex-wrap:wrap]; @apply [align-items:center]; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-3)]; }
+.ss-order-confirm-grid { @apply grid; @apply [grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))]; @apply [gap:var(--ss-space-4)]; }
+.ss-order-confirm-address { @apply [margin:0]; @apply [line-height:var(--ss-leading-body)]; }
+.ss-order-confirm-note { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-order-confirm-address + .ss-order-confirm-note { @apply [margin-block-start:var(--ss-space-2)]; }
+.ss-order-confirm-actions { @apply flex; @apply [flex-wrap:wrap]; @apply [gap:var(--ss-space-2)]; @apply [margin-block-start:var(--ss-space-3)]; }
+.ss-order-confirm .ss-cart-summary { @apply [position:static]; }
+@media (min-width:64rem) {
+  .ss-order-confirm-layout { @apply [grid-template-columns:minmax(0,1fr)_minmax(18rem,22rem)]; @apply [gap:var(--ss-space-8)]; }
+}

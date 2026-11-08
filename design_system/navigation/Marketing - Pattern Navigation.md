@@ -10,3 +10,4 @@
 | `pricing-comparison` | Pricing comparison | pattern | [patterns/marketing/pricing-comparison/Pricing Comparison - Pattern.md](../patterns/marketing/pricing-comparison/Pricing%20Comparison%20-%20Pattern.md) |
 | `site-footer` | Site footer | pattern | [patterns/marketing/site-footer/Site Footer - Pattern.md](../patterns/marketing/site-footer/Site%20Footer%20-%20Pattern.md) |
 | `testimonial` | Testimonial section | pattern | [patterns/marketing/testimonial/Testimonial Section - Pattern.md](../patterns/marketing/testimonial/Testimonial%20Section%20-%20Pattern.md) |
+| `faq` | FAQ section | pattern | [patterns/marketing/faq/FAQ Section - Pattern.md](../patterns/marketing/faq/FAQ%20Section%20-%20Pattern.md) |

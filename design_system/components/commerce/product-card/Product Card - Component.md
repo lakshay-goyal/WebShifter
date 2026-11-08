@@ -74,7 +74,6 @@ Tiles must survive 320px: clamp titles, wrap price parts, hide the delivery line
 | `--ss-product-card-delivery-color` / `-stock-color` | text-muted / warning | Meta line inks. |
 | `--ss-product-card-border-hover` | `--ss-color-text-muted` | Documented hover/focus border hook. |
 | `--ss-product-media-radius` | `--ss-radius-card` | Media corner radius. |
-| `--ss-product-media-radius` | `--ss-card-radius` | Media corner radius. |
 
 ## Dependencies and adoption
 

@@ -11,7 +11,8 @@
     "report": "python3 tools/report.py",
     "test:tenant": "python3 tools/tenant-check.py",
     "test:commerce": "node tools/commerce-check.mjs",
-    "figma:snapshot": "node tools/figma-snapshot.mjs"
+    "figma:snapshot": "node tools/figma-snapshot.mjs",
+    "figma:nodeids": "python3 tools/figma_nodeids.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",

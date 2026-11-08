@@ -1,0 +1,24 @@
+{
+  "id": "trust-signals",
+  "title": "Trust signals",
+  "kind": "pattern",
+  "category": "trust",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/trust/trust-signals/Trust Signals - Pattern.md",
+  "html": "patterns/trust/trust-signals/reference/trust-signals-reference.html",
+  "css": "patterns/trust/trust-signals/reference/trust-signals.css",
+  "dependencies": [
+    "icon"
+  ],
+  "metadata": "patterns/trust/trust-signals/trust-signals.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "schemaVersion": 1,
+  "order": 75,
+  "aliases": [
+    "service reassurance",
+    "policy strip"
+  ],
+  "summary": "A compact band of real delivery, returns, payment and support facts."
+}

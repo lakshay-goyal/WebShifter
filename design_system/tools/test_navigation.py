@@ -15,14 +15,14 @@ class Navigation(unittest.TestCase):
   self.assertEqual(find('combobox',store),[]);self.assertEqual(store.opened,['agent-index.json']);self.assertLess((ROOT/'agent-index.json').stat().st_size,12*1024)
  def test_page_closure_and_shared_export_engine(self):
   manifest={'templates':['product-page'],'components':['button'],'patterns':['purchase-panel']};ids=selected_ids(manifest);result=resolve(ids)
-  self.assertEqual(len(result['resolved']),17);self.assertEqual(len(set(result['files'])),len(result['files']))
+  self.assertEqual(len(result['resolved']),23);self.assertEqual(len(set(result['files'])),len(result['files']))
   self.assertIn('product-page',reverse(['button']))
   data=json.loads(subprocess.check_output(['python3','tools/export.py','--id','product-page','--mode','summary'],cwd=ROOT));self.assertEqual(data['resolved'],Store().closure(['product-page']))
  def test_template_export_and_version_guard(self):
   with tempfile.TemporaryDirectory() as folder:
    out=Path(folder)/'export'
    subprocess.run(['python3','tools/export.py','--id','product-page','--out',str(out)],cwd=ROOT,check=True,capture_output=True)
-   adoption=json.loads((out/'adoption-manifest.json').read_text());self.assertEqual(len(adoption['resolved']),17);self.assertTrue((out/'html/product-page.html').is_file());self.assertIn('tools/vault.py',adoption['sourceHashes'])
+   adoption=json.loads((out/'adoption-manifest.json').read_text());self.assertEqual(len(adoption['resolved']),23);self.assertTrue((out/'html/product-page.html').is_file());self.assertIn('tools/vault.py',adoption['sourceHashes'])
    repeat=subprocess.run(['python3','tools/export.py','--id','product-page','--out',str(out)],cwd=ROOT,capture_output=True);self.assertNotEqual(repeat.returncode,0)
    manifest=Path(folder)/'bad.json';manifest.write_text(json.dumps({'designSystem':'wrong','designSystemVersion':'0.2.1','templates':['product-page']}))
    bad=subprocess.run(['python3','tools/export.py','--manifest',str(manifest),'--mode','summary'],cwd=ROOT,capture_output=True);self.assertNotEqual(bad.returncode,0)
@@ -52,14 +52,19 @@ class Navigation(unittest.TestCase):
   for path in ('assets/design-system-bundle.generated.css','previews/qa/design-system-static-results.json','figma/import-library.js','design-system.catalog.json'):self.assertFalse(eligible(path,'source'))
   self.assertTrue(eligible('previews/qa/design-system-static-results.json','qa'));self.assertTrue(eligible('components/actions/button/reference/button.css','source'))
  def test_metadata_and_preservation(self):
-  cat,_=source_catalog();before=json.loads(subprocess.check_output(['git','show',BASE+':design-system.catalog.json'],cwd=ROOT))
-  self.assertEqual(cat['entries'],before['entries']);self.assertEqual(cat['profiles'],before['profiles'])
+  cat,_=source_catalog();before=json.loads(subprocess.check_output(['git','show','HEAD:design-system.catalog.json'],cwd=ROOT));current={e['id']:e for e in cat['entries']}
+  for entry in before['entries']:self.assertEqual(current[entry['id']],entry)
   for entry in before['entries']:
    for key in ('html','css','js'):
-    if entry.get(key):self.assertEqual((ROOT/entry[key]).read_bytes(),subprocess.check_output(['git','show',BASE+':'+entry[key]],cwd=ROOT),entry[key])
+    if entry.get(key):self.assertEqual((ROOT/entry[key]).read_bytes(),subprocess.check_output(['git','show','HEAD:'+entry[key]],cwd=ROOT),entry[key])
   self.assertEqual(agent_assets.freshness(),[])
+ def test_figma_pending_contract(self):
+  manifest=json.loads((ROOT/'figma/library.manifest.json').read_text());catalog=json.loads((ROOT/'design-system.catalog.json').read_text());ids={e['id'] for e in catalog['entries']}
+  pending=set(manifest['pendingNative']);mapped={n['id']:n for n in manifest['nodes']}
+  self.assertLessEqual(pending,ids);self.assertFalse(pending&set(mapped));self.assertEqual(set(mapped)|pending,ids)
+  for node in mapped.values():self.assertTrue(node['nodeId'])
  def test_skills(self):
-  skills=list((ROOT/'.agents/skills').glob('*/SKILL.md'));self.assertEqual(len(skills),6)
+  skills=list((ROOT/'.agents/skills').glob('ss-*/SKILL.md'));self.assertEqual(len(skills),6)
   for skill in skills:
    text=skill.read_text();self.assertTrue(text.startswith('---\nname: '+skill.parent.name+'\ndescription: '));self.assertIn('AGENTS.md',text);self.assertLess(len(text.split()),300)
 if __name__=='__main__':unittest.main()

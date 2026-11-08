@@ -6,28 +6,28 @@ This report summarizes saved automated results for the canonical reference libra
 
 ## Static checks
 
-Run: 2026-10-19T18:43:20.369069+00:00 · Result: **PASS**
+Run: 2026-11-08T04:35:47.768008+00:00 · Result: **PASS**
 
 | Check | Count |
 | --- | ---: |
 | generated_navigation_artifacts | 18 |
-| Unique Obsidian graph note labels | 201 |
-| Existing local Markdown/HTML/CSS-import targets | 1448 |
-| Markdown notes | 208 |
-| Standalone HTML pages including catalog | 74 |
+| Unique Obsidian graph note labels | 211 |
+| Existing local Markdown/HTML/CSS-import targets | 1589 |
+| Markdown notes | 218 |
+| Standalone HTML pages including catalog | 81 |
 | figma_reference_mappings | 73 |
 | Base tokens resolved | 217 |
 | Selected contrast pairs across four brand/mode combinations | 104 |
-| Unique catalog entries with metadata/dependency checks | 73 |
+| Unique catalog entries with metadata/dependency checks | 80 |
 
 Metadata/catalog agreement, acyclic dependency IDs, unique HTML IDs, ARIA/label targets, required CSS variables and selected text/UI color pairings were checked. [Raw static results](design-system-static-results.json).
 
 ## Browser reference checks
 
-Run: 2026-10-19T18:43:34.278Z · Result: **PASS** · Chromium engine: 155.0.8059.40
+Run: 2026-11-08T04:23:43.067Z · Result: **PASS** · Chromium engine: 156.0.8078.74
 
-- 584 reference cases: 73 references × 2 brands × 2 modes × 2 widths (1280px and 320px).
-- 292 axe scans at desktop width with WCAG A/AA rule tags; mobile cases check page overflow.
+- 640 reference cases: 80 references × 2 brands × 2 modes × 2 widths (1280px and 320px).
+- 320 axe scans at desktop width with WCAG A/AA rule tags; mobile cases check page overflow.
 - 0 cases with page-level horizontal overflow.
 - 14 interaction/flow checks, including keyboard widgets, modal background/focus, forms, preview theme messaging, reduced motion, no-JS fallback and source export.
 - The checker used the installed compatible Chromium browser when the Playwright download was incomplete. Its explicit browser option allows reproduction.
@@ -57,7 +57,7 @@ Result: **PASS**; 16 purchase-form cases, 2 tenant scope checks and 2 compiled/s
 
 ## Figma handoff
 
-73 catalog IDs mapped to native editable references, plus a multi-variant Button family (nine appearances from 0.5.0; the native file requires a manual re-import). No complete-UI raster fills appear in the audited pages. Shared variable bindings and text styles are recorded in [Figma results](figma-results.json). Visual review sampled the cover, action/form/commerce specimens and product composition; this is not a claim that every client content/theme combination was reviewed. Inter substitutes for the web system-ui stack.
+73 catalog IDs mapped to native editable references; seven local-only references are listed in `pendingNative`. The audited native file records the 0.2.0 Button family and requires the documented re-import to match the 0.5.0 source set. No complete-UI raster fills appear in the audited pages. Shared variable bindings and text styles are recorded in [Figma results](figma-results.json). Visual review sampled the cover, action/form/commerce specimens and product composition; this is not a claim that every client content/theme combination was reviewed. Inter substitutes for the web system-ui stack.
 
 ## Agent navigation
 

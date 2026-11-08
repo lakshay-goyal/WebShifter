@@ -16,6 +16,8 @@ Shared UX contracts for storefront, marketplace, grocery and delivery applicatio
 | Find a component | [Vault map](Vault%20Map%20-%20Navigation.md) → [compact index](agent-index.json) → [staged context](guides/Agent%20Context%20Loading%20-%20Workflow.md) |
 | Inspect HTML and Tailwind | [Browser catalog](previews/index.html) → component `reference/` |
 | Brand a client | [Token guide](tokens/Design%20Tokens%20-%20Guide.md) → [tenant architecture](guides/Client%20Tenants%20-%20Architecture.md) |
+| Design a journey or state | [Commerce journeys](guides/Commerce%20Journeys%20-%20Guide.md) → [state matrix](foundations/Interaction%20States%20-%20Foundation.md) |
+| Approve and hand off | [Client deliverables](guides/Client%20Deliverables%20-%20Presentation%20and%20Implementation.md) → [project setup](guides/Client%20Project%20Setup%20-%20Guide.md) |
 | Open editable designs | [Figma library](figma/Figma%20Library%20-%20Index.md) |
 | Integrate platform data | [Adapters](adapters/Platform%20Adapters%20-%20Overview.md), exact platform/version/surface |
 | Change the system | [Agent rules](AGENTS.md), [contribution template](governance/Component%20Documentation%20-%20Authoring%20Template.md), [release rules](governance/Releases%20and%20Client%20Upgrades%20-%20Guide.md) |

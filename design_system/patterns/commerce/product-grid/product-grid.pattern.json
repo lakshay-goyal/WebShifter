@@ -1,0 +1,25 @@
+{
+  "id": "product-grid",
+  "title": "Product grid",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/commerce/product-grid/Product Grid - Pattern.md",
+  "html": "patterns/commerce/product-grid/reference/product-grid-reference.html",
+  "css": "patterns/commerce/product-grid/reference/product-grid.css",
+  "dependencies": [
+    "product-card",
+    "link"
+  ],
+  "metadata": "patterns/commerce/product-grid/product-grid.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "schemaVersion": 1,
+  "order": 73,
+  "aliases": [
+    "product listing grid",
+    "recommendation rail"
+  ],
+  "summary": "Responsive product card grid with an optional scroll-snapped recommendation rail."
+}

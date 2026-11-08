@@ -1060,6 +1060,127 @@
         "patterns/commerce/order-status/order-status.pattern.json"
       ],
       "status": "reference"
+    },
+    {
+      "id": "product-grid",
+      "type": "pattern",
+      "dependencies": [
+        "product-card",
+        "link"
+      ],
+      "files": [
+        "patterns/commerce/product-grid/Product Grid - Pattern.md",
+        "patterns/commerce/product-grid/reference/product-grid-reference.html",
+        "patterns/commerce/product-grid/reference/product-grid.css",
+        "patterns/commerce/product-grid/product-grid.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "faq",
+      "type": "pattern",
+      "dependencies": [
+        "accordion",
+        "link"
+      ],
+      "files": [
+        "patterns/marketing/faq/FAQ Section - Pattern.md",
+        "patterns/marketing/faq/reference/faq-reference.html",
+        "patterns/marketing/faq/reference/faq.css",
+        "patterns/marketing/faq/faq.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "trust-signals",
+      "type": "pattern",
+      "dependencies": [
+        "icon"
+      ],
+      "files": [
+        "patterns/trust/trust-signals/Trust Signals - Pattern.md",
+        "patterns/trust/trust-signals/reference/trust-signals-reference.html",
+        "patterns/trust/trust-signals/reference/trust-signals.css",
+        "patterns/trust/trust-signals/trust-signals.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "search-page",
+      "type": "template",
+      "dependencies": [
+        "search-input",
+        "collection-filters",
+        "product-grid",
+        "pagination",
+        "empty-state",
+        "alert",
+        "button"
+      ],
+      "files": [
+        "templates/search-page/Search Results Page - Page Recipe.md",
+        "templates/search-page/reference/search-page-reference.html",
+        "templates/search-page/reference/search-page.css",
+        "templates/search-page/search-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "account-page",
+      "type": "template",
+      "dependencies": [
+        "sidebar",
+        "card",
+        "button",
+        "badge",
+        "empty-state",
+        "link"
+      ],
+      "files": [
+        "templates/account-page/Account Page - Page Recipe.md",
+        "templates/account-page/reference/account-page-reference.html",
+        "templates/account-page/reference/account-page.css",
+        "templates/account-page/account-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "order-confirmation-page",
+      "type": "template",
+      "dependencies": [
+        "stepper",
+        "cart-item",
+        "price",
+        "card",
+        "badge",
+        "cart-summary",
+        "button"
+      ],
+      "files": [
+        "templates/order-confirmation-page/Order Confirmation Page - Page Recipe.md",
+        "templates/order-confirmation-page/reference/order-confirmation-page-reference.html",
+        "templates/order-confirmation-page/reference/order-confirmation-page.css",
+        "templates/order-confirmation-page/order-confirmation-page.template.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "checkout-handoff",
+      "type": "template",
+      "dependencies": [
+        "cart-summary",
+        "alert",
+        "card",
+        "list",
+        "button"
+      ],
+      "files": [
+        "templates/checkout-handoff/Checkout Handoff - Page Recipe.md",
+        "templates/checkout-handoff/reference/checkout-handoff-reference.html",
+        "templates/checkout-handoff/reference/checkout-handoff.css",
+        "templates/checkout-handoff/checkout-handoff.template.json"
+      ],
+      "status": "reference"
     }
   ]
 }

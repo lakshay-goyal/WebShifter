@@ -22,7 +22,7 @@ if commerce_path.exists():
 figma_path=QA/'figma-results.json'
 if figma_path.exists():
  figma=json.loads(figma_path.read_text())
- lines += ['','## Figma handoff','',f'{figma["nativeReferenceCount"]} catalog IDs mapped to native editable references, plus a multi-variant Button family (nine appearances from 0.5.0; the native file requires a manual re-import). No complete-UI raster fills appear in the audited pages. Shared variable bindings and text styles are recorded in [Figma results](figma-results.json). Visual review sampled the cover, action/form/commerce specimens and product composition; this is not a claim that every client content/theme combination was reviewed. Inter substitutes for the web system-ui stack.']
+ lines += ['','## Figma handoff','',f'{figma["nativeReferenceCount"]} catalog IDs mapped to native editable references; seven local-only references are listed in `pendingNative`. The audited native file records the 0.2.0 Button family and requires the documented re-import to match the 0.5.0 source set. No complete-UI raster fills appear in the audited pages. Shared variable bindings and text styles are recorded in [Figma results](figma-results.json). Visual review sampled the cover, action/form/commerce specimens and product composition; this is not a claim that every client content/theme combination was reviewed. Inter substitutes for the web system-ui stack.']
 benchmark_path=ROOT/'benchmarks/results/summary.json'
 if benchmark_path.exists():
  benchmark=json.loads(benchmark_path.read_text())

@@ -10,6 +10,8 @@
 6. Record local overrides and design decisions. Include a reason and affected source file for each structural departure.
 7. Assemble pages and verify complete flows. Keep adoption evidence with the client project, not personal client data in the central vault.
 
+Prepare the two client deliverables separately: a curated presentation and a detailed implementation specification. See [presentation and implementation](Client%20Deliverables%20-%20Presentation%20and%20Implementation.md).
+
 A brand theme can change font, color, radius, scale and rhythm. It cannot automatically turn a utilitarian grid into an editorial composition. Treat a different composition as a pattern variant with its own reading order and content requirements.
 
 For a first real adoption, use a small vertical slice: collection → product → quantity/variant selection → cart. Connect it to the actual Shopify or WooCommerce data flow before expanding the library.

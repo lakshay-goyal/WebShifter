@@ -89,11 +89,19 @@ def main():
     if (ROOT/'previews/component-catalog.generated.js').read_text()!=expected_browser:errors.append('Browser catalog content is stale')
     figma_path=ROOT/'figma/library.manifest.json'
     if figma_path.exists():
-        fm=json.loads(figma_path.read_text());fn={n['id']:n for n in fm['nodes']}
-        if len(fn)!=len(fm['nodes']) or set(fn)!=set(byid):errors.append('Figma/catalog coverage mismatch')
-        if any(fm['version']!=e['version'] for e in entries):errors.append('Figma/reference design version mismatch')
+        fm=json.loads(figma_path.read_text());nodes=fm['nodes'];fn={n['id']:n for n in nodes};pending=set(fm.get('pendingNative',[]))
+        if len(fn)!=len(nodes):errors.append('Duplicate Figma node mapping')
+        if set(fn)-set(byid):errors.append('Figma mapping for unknown IDs: '+', '.join(sorted(set(fn)-set(byid))))
+        if pending-set(byid):errors.append('Figma pending entry for unknown IDs: '+', '.join(sorted(pending-set(byid))))
+        if set(fn)&pending:errors.append('Figma ID both mapped and pending: '+', '.join(sorted(set(fn)&pending)))
         for id,n in fn.items():
-            if id in byid and byid[id].get('figma',{}).get('nodeId')!=n['nodeId']:errors.append('Figma node mismatch: '+id)
+            if not isinstance(n.get('nodeId'),str) or not n['nodeId'].strip():errors.append('Figma node ID missing: '+id)
+            if byid[id].get('figma',{}).get('nodeId')!=n['nodeId']:errors.append('Figma node mismatch: '+id)
+        for id,e in byid.items():
+            mapped=e.get('figma',{}).get('nodeId')
+            if mapped and id not in fn:errors.append('Figma mapping missing: '+id)
+            if not mapped and id not in pending:errors.append('Figma mapping or pending entry required: '+id)
+        if any(fm['version']!=e['version'] for e in entries):errors.append('Figma/reference design version mismatch')
         snapshot=json.loads((ROOT/'figma/reference-snapshot.generated.json').read_text())
         if snapshot['tokens']!=json.loads((ROOT/'tokens/resolved-design-tokens.generated.json').read_text()):errors.append('Figma token snapshot stale')
         if {e['id'] for e in snapshot['entries']}!=set(byid):errors.append('Figma snapshot coverage mismatch')

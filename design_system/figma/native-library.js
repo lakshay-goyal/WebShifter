@@ -96,7 +96,7 @@ async function buildLibrary(data, options={}) {
    const set=figma.combineAsVariants(variants,page);set.name='UI / Button';set.description='Reusable button variants matching the canonical reference states.';set.x=options.x||0;set.y=sheet.height+100;set.resize(640,220);set.fills=[];
    const labelKey=set.addComponentProperty('Label','TEXT','Add to cart');
    variants.forEach((c,i)=>{c.x=24+(i%3)*200;c.y=24+Math.floor(i/3)*90;c.counterAxisSizingMode='FIXED';c.resize(170,i===3?40:44);const label=c.findOne(n=>n.type==='TEXT');if(label){label.componentPropertyReferences={characters:labelKey};label.layoutSizingHorizontal='FILL';label.textAutoResize='HEIGHT';label.resize(138,20);if(i>=4){label.componentPropertyReferences={};label.characters=i===4?'Unavailable':'Saving…';}}c.primaryAxisSizingMode='AUTO';});
-   ledger.families=[{id:'button',familyNodeId:set.id,variantCount:variants.length}];
+   ledger.families=[{id:'button',familyNodeId:set.id,variantCount:variants.length,variantIds:variants.map(v=>v.id)}];
   }
   const typeStyles=new Map((await figma.getLocalTextStylesAsync()).map(s=>[s.name,s]));
   for(const target of [sheet,...await Promise.all(ledger.components.filter(c=>c.pageId===page.id).map(c=>figma.getNodeByIdAsync(c.nodeId)))]){

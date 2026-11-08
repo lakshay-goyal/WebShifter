@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Search results · Starter Shifter</title><link rel="stylesheet" href="../../../assets/design-system-bundle.generated.css"></head>
+<body><main class="ss-demo min-w-0"><header><p>Page recipe / sample composition</p><h1>Search results</h1><p>Query → filters → result count → product grid → pagination, with explicit no-results and failed-request states.</p><a href="../../../previews/index.html">Catalog</a></header>
+<section class="ss-demo-stage" aria-label="Search results page recipe" data-reference>
+<div class="ss-search-page">
+<div class="ss-search-page-head">
+<p class="ss-search-eyebrow">Search</p>
+<h2 class="ss-search-title">Results for “canvas tote”</h2>
+<form class="ss-search" role="search" aria-label="Search products">
+<div class="ss-field"><label for="search-page-query">Search products</label><div class="ss-input-group"><svg class="ss-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="ss-input" type="search" id="search-page-query" name="q" value="canvas tote"></div></div>
+<button class="ss-button" type="submit">Search</button>
+</form>
+</div>
+<div class="ss-search-layout">
+<aside class="ss-search-filters" aria-label="Filter search results">
+<p class="ss-search-filters-title">Filters</p>
+<div class="ss-filters-panel">
+<fieldset><legend>Category</legend><label class="ss-choice"><input type="checkbox" checked> Bags</label><label class="ss-choice"><input type="checkbox"> Accessories</label><label class="ss-choice"><input type="checkbox"> Home</label></fieldset>
+<fieldset><legend>Availability</legend><label class="ss-choice"><input type="checkbox" checked> In stock</label><label class="ss-choice"><input type="checkbox"> On sale</label></fieldset>
+<fieldset><legend>Price</legend><label class="ss-choice"><input type="checkbox"> Under USD 25</label><label class="ss-choice"><input type="checkbox" checked> USD 25–50</label><label class="ss-choice"><input type="checkbox"> USD 50+</label></fieldset>
+<p class="ss-search-filters-note">Reference controls only. The adapter owns live counts and URL state.</p>
+</div>
+</aside>
+<div class="ss-search-results">
+<p class="ss-search-summary">24 results · Sorted by relevance</p>
+<div class="ss-product-grid">
+<article class="ss-product-card"><div class="ss-product-card-media"><a class="ss-product-card-link" href="#search-tote" tabindex="-1" aria-hidden="true"><img src="../../../assets/product-placeholder.svg" width="800" height="1000" alt=""></a><div class="ss-product-card-badges"><span class="ss-badge ss-badge--solid ss-badge--sale ss-badge--sm">20% off</span></div></div><div class="ss-product-card-body"><h3 class="ss-product-card-title"><a href="#search-tote">Everyday canvas tote</a></h3><p class="ss-rating ss-rating--compact" role="img" aria-label="Rated 4.6 out of 5 from 28 sample reviews"><span class="ss-rating-stars" aria-hidden="true" style="--ss-rating-value:92%"><span class="ss-rating-stars-empty">★★★★★</span><span class="ss-rating-stars-fill">★★★★★</span></span><span class="ss-rating-count" aria-hidden="true">4.6 · 28</span></p><p class="ss-price ss-price--compact ss-product-card-price"><span class="ss-price-current">USD 32.00</span><s class="ss-price-compare">USD 40.00</s></p><div class="ss-product-card-actions"><button class="ss-button ss-product-card-action" type="button" data-size="sm">Add to cart</button></div></div></article>
+<article class="ss-product-card"><div class="ss-product-card-media"><a class="ss-product-card-link" href="#search-mini" tabindex="-1" aria-hidden="true"><img src="../../../assets/product-placeholder.svg" width="800" height="1000" alt=""></a></div><div class="ss-product-card-body"><h3 class="ss-product-card-title"><a href="#search-mini">Mini canvas tote</a></h3><p class="ss-rating ss-rating--compact" role="img" aria-label="Rated 4.2 out of 5 from 9 sample reviews"><span class="ss-rating-stars" aria-hidden="true" style="--ss-rating-value:84%"><span class="ss-rating-stars-empty">★★★★★</span><span class="ss-rating-stars-fill">★★★★★</span></span><span class="ss-rating-count" aria-hidden="true">4.2 · 9</span></p><p class="ss-price ss-price--compact ss-product-card-price"><span class="ss-price-current">USD 24.00</span></p><div class="ss-product-card-actions"><button class="ss-button ss-product-card-action" type="button" data-size="sm">Add to cart</button></div></div></article>
+<article class="ss-product-card" data-state="out-of-stock"><div class="ss-product-card-media"><a class="ss-product-card-link" href="#search-travel" tabindex="-1" aria-hidden="true"><img src="../../../assets/product-placeholder.svg" width="800" height="1000" alt=""></a><div class="ss-product-card-badges"><span class="ss-badge ss-badge--soft ss-badge--danger ss-badge--sm">Out of stock</span></div></div><div class="ss-product-card-body"><h3 class="ss-product-card-title"><a href="#search-travel">Canvas travel pouch</a></h3><p class="ss-price ss-price--compact ss-product-card-price" data-state="unavailable"><span class="ss-price-current">USD 32.00</span></p><div class="ss-product-card-actions"><button class="ss-button ss-product-card-action" type="button" data-size="sm">Notify me</button></div></div></article>
+</div>
+<nav aria-label="Search result pages"><p class="ss-pagination-summary">Showing 1–24 of 156 products</p><ul class="ss-pagination ss-pagination--pill"><li><span>Previous</span></li><li><a href="#page-1" aria-label="Page 1" aria-current="page">1</a></li><li><a href="#page-2" aria-label="Page 2">2</a></li><li><a href="#page-3" aria-label="Page 3">3</a></li><li><a href="#page-2">Next</a></li></ul></nav>
+</div>
+</div>
+</div>
+<div class="ss-search-states">
+<div class="ss-empty ss-empty--search">
+<span class="ss-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span>
+<h3 class="ss-empty-title">No results for “canvas totes extra large”</h3>
+<p class="ss-empty-description">Check the spelling or try a broader term. The query is echoed exactly as typed.</p>
+<ul class="ss-empty-state-suggestions"><li><a href="#suggest-totes">Try canvas totes</a></li><li><a href="#suggest-bags">Browse all bags</a></li></ul>
+<div class="ss-empty-actions"><button class="ss-button" type="button">Clear search</button><button class="ss-button ss-button--ghost" type="button">Browse all products</button></div>
+</div>
+<div class="ss-alert ss-search-error" data-tone="danger"><svg class="ss-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16h.01"/></svg><div class="ss-alert-body" role="alert"><p class="ss-alert-title">Search is temporarily unavailable</p><p class="ss-alert-message">This is a failed request, not an empty result. Keep the query and offer retry.</p></div><div class="ss-alert-actions"><button class="ss-button ss-button--secondary" type="button">Retry</button></div></div>
+</div>
+</section>
+<p class="ss-demo-note">Composed reference states and illustrative data. Search, filters and result counts belong to the platform adapter.</p></main>
+<script src="../../../previews/reference-theme-bridge.js" defer></script></body></html>

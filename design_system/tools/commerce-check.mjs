@@ -31,7 +31,7 @@ try{
   const source=await readFile(join(out,'css/source.tailwind.css'),'utf8');assert.doesNotMatch(source,/\/Users\//);assert.match(source,/@apply/);results.exportChecks++;
  }finally{await rm(tmp,{recursive:true,force:true});}
  await page.goto(base+'/previews/');await page.waitForFunction(()=>document.querySelectorAll('#catalog-list button').length>0);
- assert.equal(await page.locator('#catalog-list button').count(),43);await page.locator('#catalog-scope').selectOption('all');assert.equal(await page.locator('#catalog-list button').count(),73);
+ assert.equal(await page.locator('#catalog-list button').count(),53);await page.locator('#catalog-scope').selectOption('all');assert.equal(await page.locator('#catalog-list button').count(),80);
  // Scan the newly added trust references at a stable default theme.
  for(const id of ['delivery-promise','order-status']){
   await page.goto(base+'/'+c.entries.find(e=>e.id===id).html);const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag22aa']).analyze();assert.equal(scan.violations.length,0);

@@ -13,3 +13,7 @@
 | `settings-page` | Settings page | template | [templates/settings-page/Settings Page - Page Recipe.md](../templates/settings-page/Settings%20Page%20-%20Page%20Recipe.md) |
 | `content-page` | Editorial content page | template | [templates/content-page/Editorial Content Page - Page Recipe.md](../templates/content-page/Editorial%20Content%20Page%20-%20Page%20Recipe.md) |
 | `onboarding-page` | Onboarding page | template | [templates/onboarding-page/Onboarding Page - Page Recipe.md](../templates/onboarding-page/Onboarding%20Page%20-%20Page%20Recipe.md) |
+| `search-page` | Search results page | template | [templates/search-page/Search Results Page - Page Recipe.md](../templates/search-page/Search%20Results%20Page%20-%20Page%20Recipe.md) |
+| `account-page` | Account page | template | [templates/account-page/Account Page - Page Recipe.md](../templates/account-page/Account%20Page%20-%20Page%20Recipe.md) |
+| `order-confirmation-page` | Order confirmation page | template | [templates/order-confirmation-page/Order Confirmation Page - Page Recipe.md](../templates/order-confirmation-page/Order%20Confirmation%20Page%20-%20Page%20Recipe.md) |
+| `checkout-handoff` | Checkout handoff | template | [templates/checkout-handoff/Checkout Handoff - Page Recipe.md](../templates/checkout-handoff/Checkout%20Handoff%20-%20Page%20Recipe.md) |

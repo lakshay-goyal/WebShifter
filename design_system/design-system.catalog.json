@@ -24,7 +24,14 @@
         "drawer",
         "form-validation",
         "consent-banner",
-        "site-footer"
+        "site-footer",
+        "product-grid",
+        "faq",
+        "trust-signals",
+        "search-page",
+        "account-page",
+        "order-confirmation-page",
+        "checkout-handoff"
       ],
       "resolved": [
         "text-input",
@@ -69,7 +76,17 @@
         "form-validation",
         "consent-banner",
         "container",
-        "site-footer"
+        "site-footer",
+        "product-grid",
+        "faq",
+        "icon",
+        "trust-signals",
+        "empty-state",
+        "search-page",
+        "sidebar",
+        "account-page",
+        "order-confirmation-page",
+        "checkout-handoff"
       ]
     },
     "optional": {
@@ -84,14 +101,11 @@
         "tabs",
         "disclosure-nav",
         "progress",
-        "empty-state",
         "avatar",
-        "icon",
         "divider",
         "table",
         "stat",
         "tooltip",
-        "sidebar",
         "section",
         "hero",
         "feature-grid",
@@ -1936,6 +1950,148 @@
         "referenceNodeId": "5:3012",
         "coverage": "reference states"
       }
+    },
+    {
+      "id": "product-grid",
+      "title": "Product grid",
+      "kind": "pattern",
+      "category": "commerce",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "patterns/commerce/product-grid/Product Grid - Pattern.md",
+      "html": "patterns/commerce/product-grid/reference/product-grid-reference.html",
+      "css": "patterns/commerce/product-grid/reference/product-grid.css",
+      "dependencies": [
+        "product-card",
+        "link"
+      ],
+      "metadata": "patterns/commerce/product-grid/product-grid.pattern.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": []
+    },
+    {
+      "id": "faq",
+      "title": "FAQ section",
+      "kind": "pattern",
+      "category": "marketing",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "patterns/marketing/faq/FAQ Section - Pattern.md",
+      "html": "patterns/marketing/faq/reference/faq-reference.html",
+      "css": "patterns/marketing/faq/reference/faq.css",
+      "dependencies": [
+        "accordion",
+        "link"
+      ],
+      "metadata": "patterns/marketing/faq/faq.pattern.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": []
+    },
+    {
+      "id": "trust-signals",
+      "title": "Trust signals",
+      "kind": "pattern",
+      "category": "trust",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "patterns/trust/trust-signals/Trust Signals - Pattern.md",
+      "html": "patterns/trust/trust-signals/reference/trust-signals-reference.html",
+      "css": "patterns/trust/trust-signals/reference/trust-signals.css",
+      "dependencies": [
+        "icon"
+      ],
+      "metadata": "patterns/trust/trust-signals/trust-signals.pattern.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": []
+    },
+    {
+      "id": "search-page",
+      "title": "Search results page",
+      "kind": "template",
+      "category": "pages",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "templates/search-page/Search Results Page - Page Recipe.md",
+      "html": "templates/search-page/reference/search-page-reference.html",
+      "css": "templates/search-page/reference/search-page.css",
+      "dependencies": [
+        "search-input",
+        "collection-filters",
+        "product-grid",
+        "pagination",
+        "empty-state",
+        "alert",
+        "button"
+      ],
+      "metadata": "templates/search-page/search-page.template.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": []
+    },
+    {
+      "id": "account-page",
+      "title": "Account page",
+      "kind": "template",
+      "category": "pages",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "templates/account-page/Account Page - Page Recipe.md",
+      "html": "templates/account-page/reference/account-page-reference.html",
+      "css": "templates/account-page/reference/account-page.css",
+      "dependencies": [
+        "sidebar",
+        "card",
+        "button",
+        "badge",
+        "empty-state",
+        "link"
+      ],
+      "metadata": "templates/account-page/account-page.template.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": []
+    },
+    {
+      "id": "order-confirmation-page",
+      "title": "Order confirmation page",
+      "kind": "template",
+      "category": "pages",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "templates/order-confirmation-page/Order Confirmation Page - Page Recipe.md",
+      "html": "templates/order-confirmation-page/reference/order-confirmation-page-reference.html",
+      "css": "templates/order-confirmation-page/reference/order-confirmation-page.css",
+      "dependencies": [
+        "stepper",
+        "cart-item",
+        "price",
+        "card",
+        "badge",
+        "cart-summary",
+        "button"
+      ],
+      "metadata": "templates/order-confirmation-page/order-confirmation-page.template.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": []
+    },
+    {
+      "id": "checkout-handoff",
+      "title": "Checkout handoff",
+      "kind": "template",
+      "category": "pages",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "templates/checkout-handoff/Checkout Handoff - Page Recipe.md",
+      "html": "templates/checkout-handoff/reference/checkout-handoff-reference.html",
+      "css": "templates/checkout-handoff/reference/checkout-handoff.css",
+      "dependencies": [
+        "cart-summary",
+        "alert",
+        "card",
+        "list",
+        "button"
+      ],
+      "metadata": "templates/checkout-handoff/checkout-handoff.template.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": []
     }
   ]
 }

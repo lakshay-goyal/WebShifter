@@ -1,0 +1,30 @@
+{
+  "id": "search-page",
+  "title": "Search results page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "templates/search-page/Search Results Page - Page Recipe.md",
+  "html": "templates/search-page/reference/search-page-reference.html",
+  "css": "templates/search-page/reference/search-page.css",
+  "dependencies": [
+    "search-input",
+    "collection-filters",
+    "product-grid",
+    "pagination",
+    "empty-state",
+    "alert",
+    "button"
+  ],
+  "metadata": "templates/search-page/search-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "schemaVersion": 1,
+  "order": 76,
+  "aliases": [
+    "search results",
+    "search page"
+  ],
+  "summary": "Query, filters, result count and grid with explicit no-results and failed-request recovery."
+}

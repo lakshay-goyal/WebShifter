@@ -731,5 +731,14 @@
       "kind": "template",
       "coverage": "Recorded canonical reference states; application states remain adapter requirements"
     }
+  ],
+  "pendingNative": [
+    "product-grid",
+    "faq",
+    "trust-signals",
+    "search-page",
+    "account-page",
+    "order-confirmation-page",
+    "checkout-handoff"
   ]
 }

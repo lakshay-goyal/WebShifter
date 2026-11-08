@@ -10,3 +10,4 @@
 | `cart-summary` | Cart summary | pattern | [patterns/commerce/cart-summary/Cart Summary - Pattern.md](../patterns/commerce/cart-summary/Cart%20Summary%20-%20Pattern.md) |
 | `media-gallery` | Product media gallery | pattern | [patterns/commerce/media-gallery/Product Media Gallery - Pattern.md](../patterns/commerce/media-gallery/Product%20Media%20Gallery%20-%20Pattern.md) |
 | `order-status` | Order status | pattern | [patterns/commerce/order-status/Order Status - Pattern.md](../patterns/commerce/order-status/Order%20Status%20-%20Pattern.md) |
+| `product-grid` | Product grid | pattern | [patterns/commerce/product-grid/Product Grid - Pattern.md](../patterns/commerce/product-grid/Product%20Grid%20-%20Pattern.md) |

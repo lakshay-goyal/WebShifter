@@ -69,3 +69,10 @@
 @import "../patterns/marketing/testimonial/reference/testimonial.css";
 @import "../components/commerce/delivery-promise/reference/delivery-promise.css";
 @import "../patterns/commerce/order-status/reference/order-status.css";
+@import "../patterns/commerce/product-grid/reference/product-grid.css";
+@import "../patterns/marketing/faq/reference/faq.css";
+@import "../patterns/trust/trust-signals/reference/trust-signals.css";
+@import "../templates/search-page/reference/search-page.css";
+@import "../templates/account-page/reference/account-page.css";
+@import "../templates/order-confirmation-page/reference/order-confirmation-page.css";
+@import "../templates/checkout-handoff/reference/checkout-handoff.css";

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Account page · Starter Shifter</title><link rel="stylesheet" href="../../../assets/design-system-bundle.generated.css"></head>
+<body><main class="ss-demo min-w-0"><header><p>Page recipe / sample composition</p><h1>Account page</h1><p>Profile → orders → addresses → saved items, with an explicit empty and restricted state.</p><a href="../../../previews/index.html">Catalog</a></header>
+<section class="ss-demo-stage" aria-label="Account page recipe" data-reference>
+<div class="ss-account">
+<header class="ss-account-head">
+<p class="ss-account-eyebrow">Account</p>
+<h2 class="ss-account-title">Welcome back, Alex</h2>
+<p class="ss-account-lead">Sample account overview. Real identity, orders and addresses come from the platform session.</p>
+</header>
+<div class="ss-sidebar ss-account-layout">
+<nav class="ss-account-nav" aria-label="Account">
+<a href="#account-overview" aria-current="page">Overview</a>
+<a href="#account-orders">Orders</a>
+<a href="#account-addresses">Addresses</a>
+<a href="#account-saved">Saved items</a>
+<a href="#account-settings">Settings</a>
+</nav>
+<div class="ss-account-main">
+<section class="ss-card ss-card--bordered" aria-labelledby="account-profile-title">
+<div class="ss-card-header"><h3 class="ss-card-title" id="account-profile-title">Profile</h3><span class="ss-badge ss-badge--soft ss-badge--success ss-badge--sm">Verified</span></div>
+<div class="ss-card-content">
+<dl class="ss-account-details">
+<div><dt>Name</dt><dd>Alex Morgan</dd></div>
+<div><dt>Email</dt><dd>alex@example.test</dd></div>
+<div><dt>Locale</dt><dd>English · USD</dd></div>
+</dl>
+</div>
+<div class="ss-card-footer"><button class="ss-button ss-button--secondary" type="button">Edit profile</button><a class="ss-button ss-button--ghost" href="#account-signout">Sign out</a></div>
+</section>
+<section class="ss-card ss-card--bordered" aria-labelledby="account-orders-title">
+<div class="ss-card-header"><h3 class="ss-card-title" id="account-orders-title">Recent orders</h3><a class="ss-link" href="#account-orders">View all</a></div>
+<div class="ss-card-content">
+<ul class="ss-account-orders">
+<li class="ss-account-order"><div><a class="ss-account-order-link" href="#order-2048">#SS-2048</a><p class="ss-account-order-meta">12 Oct 2026 · 2 items · USD 64.00</p></div><span class="ss-badge ss-badge--soft ss-badge--info ss-badge--sm">In transit</span></li>
+<li class="ss-account-order"><div><a class="ss-account-order-link" href="#order-1990">#SS-1990</a><p class="ss-account-order-meta">28 Sep 2026 · 1 item · USD 32.00</p></div><span class="ss-badge ss-badge--soft ss-badge--success ss-badge--sm">Delivered</span></li>
+</ul>
+</div>
+</section>
+<section class="ss-account-section" aria-labelledby="account-addresses-title">
+<div class="ss-account-section-head"><h3 class="ss-account-section-title" id="account-addresses-title">Addresses</h3><button class="ss-button ss-button--secondary" type="button" data-size="sm">Add address</button></div>
+<div class="ss-account-addresses">
+<article class="ss-account-address"><p class="ss-account-address-label">Default delivery</p><p>Alex Morgan<br>14 Sample Street<br>Bengaluru 560001<br>India</p><div class="ss-account-address-actions"><button class="ss-button ss-button--ghost" type="button" data-size="sm">Edit</button><button class="ss-button ss-button--ghost" type="button" data-size="sm">Remove</button></div></article>
+<article class="ss-account-address"><p class="ss-account-address-label">Billing</p><p>Same as delivery</p><div class="ss-account-address-actions"><button class="ss-button ss-button--ghost" type="button" data-size="sm">Edit</button></div></article>
+</div>
+</section>
+<section class="ss-card ss-card--bordered" aria-labelledby="account-saved-title">
+<div class="ss-card-header"><h3 class="ss-card-title" id="account-saved-title">Saved items</h3></div>
+<div class="ss-card-content">
+<div class="ss-empty ss-empty--inline"><span class="ss-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"/></svg></span><p class="ss-empty-title">No saved items yet</p><p class="ss-empty-description">Save a product to compare sizes and prices later.</p><div class="ss-empty-actions"><a class="ss-button ss-button--secondary" href="#browse">Browse products</a></div></div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</section>
+<p class="ss-demo-note">Sample account data. Authentication, tenant isolation, session expiry and order access belong to the platform adapter.</p></main>
+<script src="../../../previews/reference-theme-bridge.js" defer></script></body></html>

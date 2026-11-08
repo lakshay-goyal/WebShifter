@@ -1,0 +1,25 @@
+{
+  "id": "faq",
+  "title": "FAQ section",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/marketing/faq/FAQ Section - Pattern.md",
+  "html": "patterns/marketing/faq/reference/faq-reference.html",
+  "css": "patterns/marketing/faq/reference/faq.css",
+  "dependencies": [
+    "accordion",
+    "link"
+  ],
+  "metadata": "patterns/marketing/faq/faq.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "schemaVersion": 1,
+  "order": 74,
+  "aliases": [
+    "frequently asked questions",
+    "help section"
+  ],
+  "summary": "Intro copy beside native disclosures for genuine purchase questions."
+}

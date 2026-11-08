@@ -23,6 +23,13 @@
     "drawer",
     "form-validation",
     "consent-banner",
-    "site-footer"
+    "site-footer",
+    "product-grid",
+    "faq",
+    "trust-signals",
+    "search-page",
+    "account-page",
+    "order-confirmation-page",
+    "checkout-handoff"
   ]
 }

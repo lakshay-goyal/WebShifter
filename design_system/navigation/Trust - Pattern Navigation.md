@@ -6,3 +6,4 @@
 | ID | Title | Kind | Location / contract |
 | --- | --- | --- | --- |
 | `consent-banner` | Preference banner | pattern | [patterns/trust/consent-banner/Preference Banner - Pattern.md](../patterns/trust/consent-banner/Preference%20Banner%20-%20Pattern.md) |
+| `trust-signals` | Trust signals | pattern | [patterns/trust/trust-signals/Trust Signals - Pattern.md](../patterns/trust/trust-signals/Trust%20Signals%20-%20Pattern.md) |

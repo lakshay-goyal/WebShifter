@@ -4,3 +4,4 @@ node_modules/
 previews/qa/*.png
 test-results/
 __pycache__/
+figma/import-ledger.json
