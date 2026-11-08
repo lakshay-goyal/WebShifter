@@ -124,3 +124,20 @@ export type {
 
 export { ConsentBanner } from "./consent-banner";
 export type { ConsentBannerProps, ConsentBannerVariant } from "./consent-banner";
+
+export { ProductGrid, productGridVariants } from "./product-grid";
+export type {
+  ProductGridColumns,
+  ProductGridProps,
+  ProductGridVariant,
+} from "./product-grid";
+
+export { Faq, faqVariants } from "./faq";
+export type { FaqItem, FaqProps, FaqVariant } from "./faq";
+
+export { TrustSignals, trustSignalsVariants } from "./trust-signals";
+export type {
+  TrustSignal,
+  TrustSignalsProps,
+  TrustSignalsVariant,
+} from "./trust-signals";

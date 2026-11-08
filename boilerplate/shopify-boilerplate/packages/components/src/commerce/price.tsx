@@ -5,14 +5,14 @@ import { cn } from "../lib/cn";
 export type PriceVariant = "standard" | "compact" | "inline" | "hero" | "deal";
 export type PriceState = "default" | "unavailable";
 
-const priceVariants = cva("inline-flex flex-col items-start gap-1", {
+const priceVariants = cva("inline-flex flex-col items-start gap-1 tabular-nums", {
   variants: {
     variant: {
-      standard: "text-base text-[var(--ui-foreground)]",
-      compact: "text-sm text-[var(--ui-foreground)]",
+      standard: "text-[1.125rem] text-[var(--ui-foreground)]",
+      compact: "text-base text-[var(--ui-foreground)]",
       inline: "inline-flex flex-row flex-wrap items-baseline gap-x-2 text-base text-[var(--ui-foreground)]",
-      hero: "text-xl text-[var(--ui-foreground)]",
-      deal: "text-base text-[var(--ui-sale)]",
+      hero: "text-2xl text-[var(--ui-foreground)]",
+      deal: "text-[1.125rem] text-[var(--ui-sale)]",
     },
     state: {
       default: "",
@@ -22,14 +22,14 @@ const priceVariants = cva("inline-flex flex-col items-start gap-1", {
   defaultVariants: { variant: "standard", state: "default" },
 });
 
-const currentVariants = cva("tabular-nums", {
+const currentVariants = cva("tabular-nums font-bold", {
   variants: {
     variant: {
-      standard: "text-lg font-semibold",
-      compact: "text-sm font-semibold",
-      inline: "font-semibold",
-      hero: "text-xl font-bold",
-      deal: "font-bold",
+      standard: "text-lg",
+      compact: "text-base",
+      inline: "",
+      hero: "text-2xl",
+      deal: "",
     },
     state: {
       default: "",

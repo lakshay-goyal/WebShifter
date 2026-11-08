@@ -18,6 +18,7 @@ import {
   PRODUCTS_QUERY,
   storefrontClient,
 } from '@agency/commerce';
+import {tokens} from '@agency/design-tokens';
 
 const domain = process.env.EXPO_PUBLIC_SHOPIFY_STORE_DOMAIN ?? '';
 const publicToken = process.env.EXPO_PUBLIC_SHOPIFY_STOREFRONT_TOKEN ?? '';
@@ -154,26 +155,26 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  safe: {flex: 1, backgroundColor: '#FFFFFF'},
+  safe: {flex: 1, backgroundColor: tokens.colors.surface},
   container: {flex: 1, paddingHorizontal: 16},
   center: {flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12},
   list: {paddingVertical: 16, gap: 12},
   card: {
     borderWidth: 1,
-    borderColor: '#E2E8E4',
-    borderRadius: 8,
+    borderColor: tokens.colors.border,
+    borderRadius: tokens.radius.control,
     padding: 16,
     gap: 12,
   },
-  title: {fontSize: 17, fontWeight: '600', color: '#17201B'},
+  title: {fontSize: 17, fontWeight: '600', color: tokens.colors.text},
   button: {
-    backgroundColor: '#245B47',
+    backgroundColor: tokens.colors.action,
     paddingVertical: 10,
-    borderRadius: 8,
+    borderRadius: tokens.radius.control,
     alignItems: 'center',
   },
   buttonDisabled: {opacity: 0.45},
-  buttonText: {color: '#FFFFFF', fontWeight: '600'},
-  muted: {color: '#52605A'},
-  error: {color: '#9B1C1C', paddingTop: 12},
+  buttonText: {color: tokens.colors.onAction, fontWeight: '600'},
+  muted: {color: tokens.colors.textMuted},
+  error: {color: tokens.colors.danger, paddingTop: 12},
 });

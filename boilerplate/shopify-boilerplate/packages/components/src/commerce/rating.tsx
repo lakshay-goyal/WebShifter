@@ -96,7 +96,7 @@ function Stars({
             <Star
               className={cn(
                 iconClass,
-                "text-[color-mix(in_oklab,var(--ui-muted-foreground)_45%,transparent)]",
+                "text-[color-mix(in_oklab,var(--ui-border-strong)_82%,transparent)]",
               )}
             />
             {fraction > 0 ? (
@@ -104,7 +104,7 @@ function Stars({
                 className="absolute inset-y-0 left-0 overflow-hidden"
                 style={{ width: `${fraction * 100}%` }}
               >
-                <Star className={cn(iconClass, "text-[var(--ui-rating)]")} fill="currentColor" />
+                <Star className={cn(iconClass, "text-[var(--ui-rating-star)]")} fill="currentColor" />
               </span>
             ) : null}
           </span>
@@ -216,8 +216,8 @@ export const Rating = forwardRef<HTMLDivElement, RatingProps>(
                       className={cn(
                         starSizes[size],
                         filled
-                          ? "text-[var(--ui-rating)]"
-                          : "text-[color-mix(in_oklab,var(--ui-muted-foreground)_45%,transparent)]",
+                          ? "text-[var(--ui-rating-star)]"
+                          : "text-[color-mix(in_oklab,var(--ui-border-strong)_82%,transparent)]",
                       )}
                       fill={filled ? "currentColor" : "none"}
                     />

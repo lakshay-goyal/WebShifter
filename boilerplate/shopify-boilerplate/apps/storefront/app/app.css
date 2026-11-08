@@ -13,7 +13,7 @@
  * app-owned and live here.
  *
  * Do NOT add web fonts or @theme font overrides here: the core tokens lock the
- * example typography to system-ui.
+ * example typography to an Inter-first system stack (no network font request).
  */
 
 /* Drawer slide-in animation.

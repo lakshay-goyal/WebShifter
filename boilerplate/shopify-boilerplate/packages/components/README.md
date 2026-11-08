@@ -103,7 +103,7 @@ Host applications remain in charge of when dark mode applies.
 | Overlays | Dialog, Drawer, Tooltip |
 | Commerce | Price, Rating, QuantitySelector, VariantPicker, ProductCard, CartItem, DeliveryPromise |
 | Layouts | Container, Stack, Cluster, Grid, Sidebar, Section |
-| Patterns | Hero, FeatureGrid, PricingComparison, SiteFooter, Testimonial, PurchasePanel, CollectionFilters, CartSummary, MediaGallery, OrderStatus, FormValidation, AuthForm, DashboardToolbar, ConsentBanner |
+| Patterns | Hero, FeatureGrid, PricingComparison, SiteFooter, Testimonial, PurchasePanel, ProductGrid, CollectionFilters, CartSummary, MediaGallery, OrderStatus, FormValidation, AuthForm, DashboardToolbar, ConsentBanner, Faq, TrustSignals |
 
 ## Conventions
 
@@ -119,7 +119,7 @@ Host applications remain in charge of when dark mode applies.
 
 ```bash
 bun run typecheck
-bun run test          # SSR-renders 68 primitive, layout and pattern families
+bun run test          # SSR-renders 71 primitive, layout and pattern families
 bun run test:render   # same check, explicit name for local use
 ```
 

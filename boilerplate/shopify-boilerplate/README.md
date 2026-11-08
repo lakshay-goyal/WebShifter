@@ -74,6 +74,7 @@ bun run dev            # turbo run dev --parallel
 bun run typecheck
 bun run test
 bun run build
+bun run check:design-system   # token parity with the sibling design_system repo
 
 bun run --cwd apps/storefront dev
 bun run --cwd apps/mobile dev

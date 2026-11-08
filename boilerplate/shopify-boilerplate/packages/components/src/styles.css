@@ -25,7 +25,7 @@
   --ui-font-weight-bold: 700;
 
   /* Shape */
-  --ui-radius: var(--radius, 0.625rem);
+  --ui-radius: var(--radius, 0.5rem);
   --ui-radius-sm: var(--radius-sm, calc(var(--ui-radius) - 0.25rem));
   --ui-radius-md: var(--ui-radius);
   --ui-radius-lg: var(--radius-lg, calc(var(--ui-radius) + 0.25rem));
@@ -38,17 +38,18 @@
 
   /* Surfaces and ink */
   --ui-background: var(--color-surface, #ffffff);
-  --ui-foreground: var(--color-on-surface, #18181b);
+  --ui-canvas: var(--color-canvas, #f8f7f3);
+  --ui-foreground: var(--color-on-surface, #17231d);
   --ui-card: var(--color-surface, #ffffff);
-  --ui-card-foreground: var(--color-on-surface, #18181b);
+  --ui-card-foreground: var(--color-on-surface, #17231d);
   --ui-popover: var(--color-surface, #ffffff);
-  --ui-popover-foreground: var(--color-on-surface, #18181b);
-  --ui-muted: var(--color-surface-secondary, #f4f4f5);
-  --ui-muted-foreground: var(--color-on-surface-secondary, #71717a);
+  --ui-popover-foreground: var(--color-on-surface, #17231d);
+  --ui-muted: var(--color-surface-secondary, #f2f0eb);
+  --ui-muted-foreground: var(--color-on-surface-secondary, #5a665e);
   --ui-subtle: color-mix(in oklab, var(--ui-muted) 55%, var(--ui-background));
 
   /* Brand */
-  --ui-primary: var(--color-primary, #4f46e5);
+  --ui-primary: var(--color-primary, #126747);
   --ui-primary-hover: var(
     --color-interactive-hover,
     color-mix(in oklab, var(--ui-primary) 88%, black)
@@ -66,40 +67,50 @@
   --ui-accent-foreground: color-mix(in oklab, var(--ui-primary) 78%, black);
 
   /* Status */
-  --ui-success: var(--color-success, #047857);
+  --ui-success: var(--color-success, #087443);
   --ui-success-subtle: color-mix(in oklab, var(--ui-success) 12%, var(--ui-background));
   --ui-success-foreground: #ffffff;
-  --ui-warning: var(--color-warning, #b45309);
+  --ui-warning: var(--color-warning, #b54708);
   --ui-warning-subtle: color-mix(in oklab, var(--ui-warning) 12%, var(--ui-background));
   --ui-warning-foreground: #ffffff;
-  --ui-danger: var(--color-critical, #dc2626);
+  --ui-danger: var(--color-danger, var(--color-critical, #b42318));
   --ui-danger-subtle: color-mix(in oklab, var(--ui-danger) 10%, var(--ui-background));
   --ui-danger-foreground: #ffffff;
-  --ui-info: var(--color-info, #2563eb);
+  --ui-info: var(--color-info, #175cd3);
   --ui-info-subtle: color-mix(in oklab, var(--ui-info) 10%, var(--ui-background));
   --ui-info-foreground: #ffffff;
-  --ui-sale: var(--color-sale, #dc2626);
+  --ui-sale: var(--color-sale, #c2410c);
   --ui-sale-subtle: color-mix(in oklab, var(--ui-sale) 10%, var(--ui-background));
   --ui-sale-foreground: #ffffff;
-  --ui-rating: #d97706;
-  --ui-rating-subtle: color-mix(in oklab, var(--ui-rating) 12%, var(--ui-background));
+  /* Rating text uses the darker gold for 4.5:1; stars and rating bars use the
+   * dedicated bright star fill. */
+  --ui-rating: var(--color-rating, #946200);
+  --ui-rating-ink: var(--color-rating-ink, #8a5a00);
+  --ui-rating-star: var(--color-rating-star, #f2b01e);
+  --ui-rating-subtle: color-mix(in oklab, var(--ui-rating-star) 14%, var(--ui-background));
   --ui-express: var(--color-button-shop-pay, #5433eb);
   --ui-express-hover: color-mix(in oklab, var(--ui-express) 88%, black);
   --ui-express-foreground: var(--color-button-shop-pay-text, #ffffff);
 
   /* Lines, focus and overlays */
-  --ui-border: var(--color-border, #e4e4e7);
-  --ui-border-strong: color-mix(in oklab, var(--ui-border) 70%, var(--ui-foreground));
-  --ui-input: var(--color-input-border, var(--ui-border));
-  --ui-ring: var(--color-accent, color-mix(in oklab, var(--ui-primary) 45%, white));
+  --ui-border: var(--color-border, #e2dfd8);
+  --ui-border-strong: var(
+    --color-border-strong,
+    color-mix(in oklab, var(--ui-border) 70%, var(--ui-foreground))
+  );
+  --ui-input: var(--color-input-border, var(--ui-border-strong));
+  --ui-ring: var(
+    --color-focus,
+    var(--color-accent, color-mix(in oklab, var(--ui-primary) 45%, white))
+  );
   --ui-overlay: var(--color-overlay-strong, rgb(0 0 0 / 0.6));
-  --ui-focus-ring-width: 2px;
-  --ui-focus-ring-offset: 2px;
+  --ui-focus-ring-width: 3px;
+  --ui-focus-ring-offset: 3px;
 
   /* Elevation */
-  --ui-shadow-sm: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
-  --ui-shadow-md: var(--shadow, 0 4px 12px -2px rgb(0 0 0 / 0.12));
-  --ui-shadow-lg: var(--shadow-lg, 0 18px 40px -12px rgb(0 0 0 / 0.22));
+  --ui-shadow-sm: var(--shadow-sm, 0 1px 3px 0 rgb(23 35 29 / 0.07));
+  --ui-shadow-md: var(--shadow, 0 12px 32px 0 rgb(23 35 29 / 0.14));
+  --ui-shadow-lg: var(--shadow-lg, 0 18px 40px -12px rgb(23 35 29 / 0.18));
 
   /* Controls */
   --ui-control-height-xs: 1.75rem;
@@ -150,7 +161,10 @@
   --ui-danger-subtle: color-mix(in oklab, var(--ui-danger) 22%, #09090b);
   --ui-info-subtle: color-mix(in oklab, var(--ui-info) 22%, #09090b);
   --ui-sale-subtle: color-mix(in oklab, var(--ui-sale) 22%, #09090b);
-  --ui-rating-subtle: color-mix(in oklab, var(--ui-rating) 22%, #09090b);
+  --ui-rating: #ffc94a;
+  --ui-rating-ink: #ffc94a;
+  --ui-rating-star: #f2b01e;
+  --ui-rating-subtle: color-mix(in oklab, var(--ui-rating-star) 22%, #09090b);
 }
 
 /* Optional density theme. Add data-ui-density="compact" to a subtree for

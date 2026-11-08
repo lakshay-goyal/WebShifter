@@ -1,9 +1,9 @@
 ---
 title: "UI and design consistency"
 type: "topic"
-updated: "2026-11-07"
+updated: "2026-11-08"
 status: "guidance"
-summary: "Use the shared @agency/components package and host semantic tokens to keep UI and commerce contracts consistent."
+summary: "Use the shared @agency/components package and synchronized semantic tokens to keep UI and commerce contracts consistent."
 sources: ["hydrogen-products", "hydrogen-cart", "polaris"]
 repo_paths: ["apps/storefront/app/tokens.css", "apps/storefront/app/app.css", "apps/storefront/app/routes/design-system.tsx", "apps/storefront/app/components/ProductCard.tsx", "apps/storefront/app/root.tsx", "packages/components/src/index.ts", "packages/components/src/styles.css", "packages/design-tokens/tokens.json", "apps/mobile/App.tsx"]
 tags: ["shopify", "storefront"]
@@ -14,11 +14,11 @@ api_versions: []
 
 ## Actual token ownership
 
-The storefront imports Tailwind then `tokens.css` from `app.css`. Web styling defines surfaces, text, interactive states, sale/status colors, typography, layout, and drawer classes. The current primary web brand is burgundy (`#5d0707`) with derived hover/active/accent colors. System fonts are intentional in the current token file.
+The storefront imports Tailwind then `tokens.css` from `app.css`. Web styling defines surfaces, text, interactive states, sale/status colors, typography, layout, and drawer classes. The current web brand is the design-system agency-default evergreen (`#126747`) on a warm canvas (`#f8f7f3`) with white surfaces; hairline card borders and a stronger control border are separate roles. System fonts (Inter first when installed) are intentional in the current token file.
 
-`packages/design-tokens/tokens.json` separately defines a green brand (`#245B47`) and a few spacing/radius values. Native styles hardcode similar green values. Neither is automatically synchronized with storefront CSS. Treat this as a documented mapping gap, not proof of one shared design system. The token file's inherited comments mention tooling absent from this repo; do not run nonexistent scripts.
+`packages/design-tokens/tokens.json` mirrors the same semantic roles (canvas, surface, text, muted, border, border-strong, action, sale, rating/rating-star) for native and other non-DOM consumers. The Expo app imports it through `@agency/design-tokens`, so native surfaces (canvas, card border, action button, muted/error text, control radius) now read the same values as the storefront instead of hardcoding a near-match. It is a data mirror, not an automatic generator. CSS consumers read `--color-*` in the storefront and `--ui-*` in `@agency/components`; all three now resolve to the same contract, so a brand change still starts from the `--color-primary` knob and the token file.
 
-`packages/components` (`@agency/components`) is the shared React UI layer. Its `styles.css` defines `--ui-*` tokens that chain to the storefront semantic tokens and can be overridden globally or per subtree. It ships 45 component families, six layouts and fourteen patterns, plus opt-in genre presets and a compact density. The storefront gallery at `/design-system` renders the package through the real Tailwind pipeline. See [[01-Repository/Shared Component Package]].
+`packages/components` (`@agency/components`) is the shared React UI layer. Its `styles.css` defines `--ui-*` tokens that chain to the storefront semantic tokens and can be overridden globally or per subtree. It ships 45 component families, six layouts and seventeen patterns, plus opt-in genre presets and a compact density. The storefront gallery at `/design-system` renders the package through the real Tailwind pipeline. See [[01-Repository/Shared Component Package]].
 
 ## Component generation rules
 

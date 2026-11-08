@@ -7,21 +7,21 @@ import {
 import { cn } from "../lib/cn";
 
 const textInputVariants = cva(
-  "w-full min-w-0 rounded-[var(--ui-radius-input)] text-[var(--ui-foreground)] transition-colors ui-focus-ring placeholder:text-[color-mix(in_oklab,var(--ui-muted-foreground)_80%,transparent)] disabled:cursor-not-allowed disabled:opacity-55 read-only:bg-[var(--ui-subtle)]",
+  "w-full min-w-0 rounded-[var(--ui-radius-input)] text-[var(--ui-foreground)] shadow-[inset_0_1px_2px_color-mix(in_srgb,var(--ui-foreground)_4%,transparent)] transition-[color,background-color,border-color,box-shadow] placeholder:text-[color-mix(in_oklab,var(--ui-muted-foreground)_80%,transparent)] focus-visible:border-[var(--ui-primary)] focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--ui-primary)_16%,transparent)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none read-only:bg-[var(--ui-subtle)]",
   {
     variants: {
       variant: {
         outline:
-          "border border-[var(--ui-input)] bg-[var(--ui-card)] focus-visible:border-[var(--ui-primary)]",
+          "border border-[var(--ui-input)] bg-[var(--ui-card)]",
         filled:
-          "border border-transparent bg-[var(--ui-muted)] focus-visible:border-[var(--ui-primary)]",
+          "border border-transparent bg-[var(--ui-muted)] shadow-none",
         underline:
-          "rounded-none border-0 border-b border-[var(--ui-input)] bg-transparent focus-visible:border-[var(--ui-primary)]",
+          "rounded-none border-0 border-b border-[var(--ui-input)] bg-transparent shadow-none",
       },
       size: {
-        sm: "min-h-[var(--ui-control-height-sm)] px-3 py-1.5 text-sm",
-        md: "min-h-[var(--ui-control-height-md)] px-4 py-2.5 text-base",
-        lg: "min-h-[var(--ui-control-height-lg)] px-5 py-3 text-lg",
+        sm: "min-h-10 px-3 py-2 text-sm",
+        md: "min-h-[var(--ui-control-height-md)] px-4 py-3 text-base",
+        lg: "min-h-[var(--ui-control-height-lg)] px-5 py-3.5 text-lg",
       },
     },
     defaultVariants: { variant: "outline", size: "md" },
@@ -84,7 +84,6 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       attached &&
         "rounded-[var(--ui-radius-input)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--ui-ring)]",
     );
-
     return (
       <div
         data-slot="text-input"

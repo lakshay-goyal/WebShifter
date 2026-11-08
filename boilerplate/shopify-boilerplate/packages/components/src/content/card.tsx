@@ -12,7 +12,8 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        bordered: "border border-[var(--ui-border)] bg-[var(--ui-card)]",
+        bordered:
+          "border border-[var(--ui-border)] bg-[var(--ui-card)] shadow-[var(--ui-shadow-sm)]",
         soft: "border border-transparent bg-[var(--ui-muted)]",
         raised:
           "border border-transparent bg-[var(--ui-card)] shadow-[var(--ui-shadow-md)]",

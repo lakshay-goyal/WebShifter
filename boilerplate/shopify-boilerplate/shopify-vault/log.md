@@ -47,3 +47,50 @@ Added the [[01-Repository/Shared Component Package|Shared Component Package]] re
 ## [2026-11-07] implement | Commerce core and storefront sections
 
 Added `packages/commerce-core` (`@agency/commerce-core`) with framework-free money, variant, filter, cart, checkout, auth, pagination, search, recommendation, SEO and validation rules plus 26 Bun tests. Added parameter-driven sections under `apps/storefront/app/components/sections` (hero, grids, PDP layout/gallery/accordions/reviews, filters, breadcrumbs, FAQ, newsletter, footer, recently viewed, wishlist, cart summary, free shipping, value props, testimonials, rich text, trust badges), a `noindex` live gallery at `/sections`, storefront adapters for checkout/auth/newsletter/recently-viewed/wishlist, and integrated home, collection filtering, PDP recently-viewed tracking and optional free-shipping progress. Extended `SiteFooter` with a caller-owned payment-method slot. Workspace typecheck, tests and storefront production build passed; no live store, checkout, account OAuth or cross-browser QA was performed.
+
+## [2026-11-08] implement | Sync design-system 0.5 tokens and patterns
+
+Mirrored the external `design_system` 0.5 storefront refresh into the Shopify boilerplate. Updated `apps/storefront/app/tokens.css` to the agency-default palette (warm canvas, white surfaces, evergreen action, burnt-red sale, rating-star/rating-ink split, hairline + strong control borders, 8px controls, 12px cards, 1px/3px and 12px/32px shadows, 600 button weight). Updated `packages/components/src/styles.css` to expose the same roles through `--ui-*`, including `--ui-rating-star`, `--ui-border-strong` and `--ui-input`. Replaced the stale green/native token file with the synchronized semantic mirror in `packages/design-tokens/tokens.json`.
+
+Synced the visual contracts in the React package: borderless edge-to-edge 4:5 product card with uppercase badges and glass wishlist, rating star vs rating-text colors, ink-selected variant chips/swatches, stronger control borders and inset field shadows, neutral product-card add-to-cart action, and the 0.5 button/price/card variants. Added `ProductGrid`, `Faq` and `TrustSignals` patterns from the new design-system pattern library and exported them from the package index.
+
+Verification: `packages/components` typecheck and SSR smoke test passed (71 families); `packages/design-tokens` typecheck passed; storefront typecheck (including `hydrogen gql check`) and production build passed. This is compilation/render evidence, not cross-browser visual QA or live-store verification. The design-system's new checkout-handoff and order-confirmation recipes stay platform-owned: the cart already hands off to Shopify checkout, and the account route links to Shopify's order status page rather than inventing a local confirmation.
+
+## [2026-11-08] implement | Design-system parity check and gallery coverage
+
+Added `scripts/check-design-system-parity.mjs` and the root `check:design-system`
+script. It compares the agency-default light roles (colors, radius, control
+height, layout widths, shadows, body font) with `apps/storefront/app/tokens.css`
+and skips cleanly when the sibling design-system repository is not present.
+Exposed the new `ProductGrid`, `Faq` and `TrustSignals` patterns in the
+`/design-system` gallery so their real render is reviewable next to the existing
+patterns. Documented the command in [[01-Repository/Shared Component Package]].
+
+Verification: parity check reports 20 roles in sync; component package typecheck
+and 71-family SSR smoke test passed; storefront typecheck and production build
+passed; vault lint passed.
+
+## [2026-11-08] implement | Storefront chrome follows the 0.5 direction
+
+Applied the remaining storefront-level parts of the 0.5 direction: the body now
+uses the warm canvas while cards and the header stay white, page headings use
+the 600/700 weight scale, focus rings use the action green, and control borders
+use the strong tier. The header gained the design's desktop pill search (the
+drawer trigger stays on mobile) and the cart summary now states the Shopify
+checkout boundary explicitly.
+
+Verification: storefront typecheck and production build passed; token parity
+reports 25 roles in sync; component package typecheck and 71-family SSR smoke
+test passed; vault lint passed. Visual review in a real browser and on a
+connected store remains required.
+
+## [2026-11-08] implement | Native surface consumes the shared token file
+
+Added `@agency/design-tokens` as a workspace dependency of `apps/mobile` and
+replaced the hardcoded near-match colors/radius in `App.tsx` with
+`tokens.colors.surface/border/text/action/onAction/textMuted/danger` and
+`tokens.radius.control`. The Expo app now shares the semantic contract with the
+storefront and `@agency/components` instead of drifting independently.
+
+Verification: `apps/mobile` typecheck passed; workspace lockfile updated only
+with the new workspace dependency. No simulator build or device QA was run.

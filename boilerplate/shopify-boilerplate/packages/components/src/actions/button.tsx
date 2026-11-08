@@ -4,32 +4,32 @@ import { cn } from "../lib/cn";
 import { Check, Loader } from "../icons";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-normal rounded-[var(--ui-radius-button)] font-medium transition-colors [overflow-wrap:anywhere] ui-focus-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-normal rounded-[var(--ui-radius-button)] font-semibold shadow-[var(--ui-shadow-sm)] transition-colors [overflow-wrap:anywhere] ui-focus-ring disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45",
   {
     variants: {
       variant: {
         primary:
           "bg-[var(--ui-primary)] text-[var(--ui-primary-foreground)] hover:bg-[var(--ui-primary-hover)] active:bg-[var(--ui-primary-active)]",
         secondary:
-          "border border-[var(--ui-border)] bg-[var(--ui-secondary)] text-[var(--ui-secondary-foreground)] hover:bg-[var(--ui-secondary-hover)]",
-        soft: "bg-[var(--ui-accent)] text-[var(--ui-accent-foreground)] hover:bg-[var(--ui-accent-hover)]",
+          "border border-[var(--ui-border-strong)] bg-[var(--ui-card)] text-[var(--ui-foreground)] hover:border-[var(--ui-foreground)] hover:bg-[var(--ui-muted)]",
+        soft: "bg-[var(--ui-accent)] text-[var(--ui-accent-foreground)] shadow-none hover:bg-[var(--ui-accent-hover)]",
         outline:
-          "border border-[var(--ui-border)] bg-transparent text-[var(--ui-foreground)] hover:bg-[var(--ui-muted)]",
+          "border border-[var(--ui-border-strong)] bg-transparent text-[var(--ui-foreground)] shadow-none hover:border-[var(--ui-foreground)] hover:bg-[var(--ui-muted)]",
         ghost:
-          "bg-transparent text-[var(--ui-foreground)] hover:bg-[var(--ui-muted)]",
-        link: "bg-transparent text-[var(--ui-primary)] underline-offset-4 hover:text-[var(--ui-primary-hover)] hover:underline",
+          "bg-transparent text-[var(--ui-foreground)] shadow-none hover:bg-[var(--ui-muted)]",
+        link: "bg-transparent text-[var(--ui-primary)] shadow-none underline-offset-4 hover:text-[var(--ui-primary-hover)] hover:underline",
         express:
-          "bg-[var(--ui-express)] text-[var(--ui-express-foreground)] shadow-[var(--ui-shadow-sm)] hover:bg-[var(--ui-express-hover)]",
+          "bg-[var(--ui-express)] text-[var(--ui-express-foreground)] hover:bg-[var(--ui-express-hover)]",
         sale: "bg-[var(--ui-sale)] text-[var(--ui-sale-foreground)] hover:bg-[color-mix(in_oklab,var(--ui-sale)_88%,black)]",
         danger:
           "bg-[var(--ui-danger)] text-[var(--ui-danger-foreground)] hover:bg-[color-mix(in_oklab,var(--ui-danger)_88%,black)]",
       },
       size: {
-        xs: "min-h-[var(--ui-control-height-xs)] px-2.5 py-1 text-xs",
+        xs: "min-h-[var(--ui-control-height-xs)] px-2.5 py-1 text-xs shadow-none",
         sm: "min-h-[var(--ui-control-height-sm)] px-3 py-1.5 text-sm [@media(pointer:coarse)]:min-h-11",
         md: "min-h-[var(--ui-control-height-md)] px-4 py-2.5 text-sm",
-        lg: "min-h-[var(--ui-control-height-lg)] px-5 py-3 text-base",
-        xl: "min-h-[var(--ui-control-height-xl)] px-6 py-3.5 text-base",
+        lg: "min-h-12 px-5 py-3 text-base",
+        xl: "min-h-14 px-6 py-4 text-lg",
       },
       shape: {
         default: "",

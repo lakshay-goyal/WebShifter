@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@agency/commerce": "workspace:*",
+    "@agency/design-tokens": "workspace:*",
     "@shopify/checkout-kit-protocol": "workspace:*",
     "@shopify/checkout-kit-react-native": "4.0.0",
     "expo": "~58.0.23",

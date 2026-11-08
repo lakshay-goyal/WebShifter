@@ -15,7 +15,8 @@
     "dev": "turbo run dev --parallel",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "check:design-system": "node scripts/check-design-system-parity.mjs"
   },
   "devDependencies": {
     "@shopify/cli": "5.0.1",

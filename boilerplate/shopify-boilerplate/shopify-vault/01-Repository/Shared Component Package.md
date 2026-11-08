@@ -1,11 +1,11 @@
 ---
 title: "Shared component package"
 type: "repository"
-updated: "2026-11-07"
+updated: "2026-11-08"
 status: "verified with evidence"
 summary: "The workspace now has a reusable shadcn-style React UI package that implements the agency design system for storefront and other web surfaces."
 sources: []
-repo_paths: ["packages/components/package.json", "packages/components/src/index.ts", "packages/components/src/styles.css", "packages/components/SPEC.md", "packages/components/SPEC-PATTERNS.md", "packages/components/scripts/smoke.tsx", "apps/storefront/app/app.css", "apps/storefront/app/routes/design-system.tsx"]
+repo_paths: ["packages/components/package.json", "packages/components/src/index.ts", "packages/components/src/styles.css", "packages/components/SPEC.md", "packages/components/SPEC-PATTERNS.md", "packages/components/scripts/smoke.tsx", "packages/design-tokens/tokens.json", "apps/storefront/app/tokens.css", "apps/storefront/app/app.css", "apps/storefront/app/routes/design-system.tsx"]
 tags: ["shopify", "storefront", "ui", "repository"]
 api_versions: []
 ---
@@ -23,7 +23,7 @@ controlled/uncontrolled state, and caller-owned commerce behavior.
 |---|---|---|
 | Actions, content, feedback, forms, navigation, overlays, commerce | 45 component families | `Button`, `Field`, `Alert`, `Tabs`, `Dialog`, `ProductCard` |
 | Layout primitives | 6 | `Container`, `Stack`, `Cluster`, `Grid`, `Sidebar`, `Section` |
-| Pattern compositions | 14 | `Hero`, `PricingComparison`, `PurchasePanel`, `CollectionFilters`, `CartSummary`, `OrderStatus`, `AuthForm`, `ConsentBanner` |
+| Pattern compositions | 17 | `Hero`, `PricingComparison`, `PurchasePanel`, `ProductGrid`, `Faq`, `TrustSignals`, `CollectionFilters`, `CartSummary`, `OrderStatus`, `AuthForm`, `ConsentBanner` |
 
 All public components are exported from `src/index.ts`. Each group also has a
 barrel for narrower imports. `SPEC.md` and `SPEC-PATTERNS.md` are the build
@@ -34,8 +34,16 @@ contracts; they are the first files to read before adding components.
 `src/styles.css` defines a complete `--ui-*` token contract: surfaces, ink,
 brand, status, borders, focus ring, elevation, control heights, motion, layout,
 and density. Defaults chain to the host storefront's existing semantic tokens
-(`--color-primary`, `--color-surface`, `--color-on-surface`, `--font-body`,
-`--radius`, `--shadow-*`) and fall back to neutral values when used standalone.
+(`--color-canvas`, `--color-primary`, `--color-surface`, `--color-on-surface`,
+`--color-border-strong`, `--color-rating-star`, `--font-body`, `--radius`,
+`--shadow-*`) and fall back to neutral values when used standalone.
+
+The 0.5 refresh is mirrored here: warm canvas + white surfaces, hairline
+`--ui-border` for cards and a stronger `--ui-input`/`--ui-border-strong` for
+controls, dedicated `--ui-rating` text and `--ui-rating-star` fills, 8px
+controls, 12px cards, 600-weight buttons and a 1px/3px + 12px/32px elevation
+pair. `packages/design-tokens/tokens.json` is the cross-platform mirror of the
+same semantic roles for non-DOM surfaces.
 
 - Global override: set `--ui-*` on `:root`.
 - Scoped override: set tokens on any subtree (`.client-brand { --ui-primary: … }`).
@@ -79,10 +87,17 @@ On 2026-11-07 the following passed locally:
 
 ```bash
 bun run --cwd packages/components typecheck
-bun run --cwd packages/components test:render   # 68 families SSR-rendered
+bun run --cwd packages/components test:render   # 71 families SSR-rendered
+bun run check:design-system                      # token parity with the sibling repo
 bunx turbo run typecheck --filter=@agency/components --filter=@agency/storefront
 bunx turbo run build --filter=@agency/storefront
 ```
+
+`bun run check:design-system` reads `../design_system/tokens/resolved-design-tokens.generated.json`
+(override with `DESIGN_SYSTEM_DIR`) and compares the agency-default light
+roles with `apps/storefront/app/tokens.css`. It skips with a notice when the
+sibling repository is absent, so it is safe in CI clones that only contain this
+repository.
 
 The storefront build emits the package's Tailwind utilities and theme layer
 (`--ui-*` occurrences are present in the built CSS). This proves compilation and

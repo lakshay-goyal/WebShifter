@@ -63,13 +63,13 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     <Card
       variant="plain"
       padding="none"
-      className="group card flex flex-col gap-2"
+      className="group card flex flex-col gap-0"
       aria-label={product.title}
       data-testid="product-card"
     >
-      <CardMedia ratio="square" className="rounded-card! bg-[var(--ui-muted)]">
+      <CardMedia ratio="product" className="rounded-card! bg-[var(--ui-muted)]">
         {primaryImage ? (
-          <div className="h-full w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]">
+          <div className="h-full w-full motion-safe:transition-transform motion-safe:duration-[450ms] motion-safe:ease-[var(--ease-ui)] motion-safe:group-hover:scale-[1.035]">
             <img
               src={primaryImage.url}
               alt={primaryImage.altText ?? product.title}
@@ -94,23 +94,23 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             variant="solid"
             tone={product.availableForSale ? "sale" : "neutral"}
             size="sm"
-            className="absolute start-2 top-2 z-10"
+            className="absolute start-2 top-2 z-10 rounded-[var(--radius-sm)] px-2 text-[0.6875rem] font-bold tracking-[0.03em] uppercase shadow-[var(--shadow-sm)]"
           >
             {badge}
           </Badge>
         ) : null}
       </CardMedia>
-      <CardContent className="flex flex-col gap-0.5 p-0 text-left [&>*+*]:mt-0">
-        <h3 className="type-body-sm text-on-surface line-clamp-2 font-medium">
+      <CardContent className="flex flex-col gap-1 px-1 pt-3 text-left [&>*+*]:mt-0">
+        <h3 className="text-on-surface line-clamp-2 min-h-[2.7em] text-sm leading-[1.35] font-medium">
           <TextLink
             to={`/products/${product.handle}`}
             variant="navigation"
-            className="card-link text-on-surface hover:no-underline"
+            className="card-link text-on-surface hover:underline hover:underline-offset-[0.15em]"
           >
             {product.title}
           </TextLink>
         </h3>
-        <div className="inline-flex flex-wrap items-baseline gap-2 text-sm">
+        <div className="inline-flex flex-wrap items-baseline gap-2 text-[0.9375rem] font-semibold">
           <Price
             variant="inline"
             amount={Number.parseFloat(price.amount)}
@@ -119,7 +119,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               onSale ? Number.parseFloat(compareAt.amount) : undefined
             }
             compareAtFormatted={onSale ? formatPrice(compareAt) : undefined}
-            className="text-sm"
+            className="text-[0.9375rem] font-semibold"
           />
         </div>
       </CardContent>

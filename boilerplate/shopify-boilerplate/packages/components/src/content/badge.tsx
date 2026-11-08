@@ -3,7 +3,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 
 const badgeVariants = cva(
-  "inline-flex max-w-full items-center justify-center gap-1.5 whitespace-normal break-words border font-medium leading-none [overflow-wrap:anywhere]",
+  "inline-flex max-w-full items-center justify-center gap-1.5 whitespace-normal break-words border font-semibold leading-none [overflow-wrap:anywhere]",
   {
     variants: {
       variant: {
@@ -73,7 +73,7 @@ const badgeVariants = cva(
       {
         variant: "solid",
         tone: "rating",
-        class: "bg-[var(--ui-rating)] text-[var(--ui-background)]",
+        class: "bg-[var(--ui-rating-ink)] text-[var(--ui-background)]",
       },
       {
         variant: "count",

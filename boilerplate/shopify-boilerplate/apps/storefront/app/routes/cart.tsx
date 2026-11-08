@@ -87,6 +87,9 @@ export default function CartRoute() {
                     />
                   ) : null}
                   <span>Taxes and shipping calculated at checkout</span>
+                  <span className="text-on-surface-secondary text-xs">
+                    You’ll complete payment on Shopify’s secure checkout.
+                  </span>
                 </div>
               }
               checkoutAction={

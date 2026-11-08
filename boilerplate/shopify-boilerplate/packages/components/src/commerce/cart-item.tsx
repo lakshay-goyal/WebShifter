@@ -148,7 +148,7 @@ export const CartItem = forwardRef<HTMLLIElement, CartItemProps>(
     const isRemoved = state === "removed";
     const quantityDisabled = isUnavailable || isUpdating || !onQuantityChange;
     const titleClassName = cn(
-      "font-medium leading-snug [overflow-wrap:anywhere] ui-focus-ring",
+      "font-semibold leading-snug [overflow-wrap:anywhere] ui-focus-ring",
       (isRemoved || isUnavailable) && "line-through",
     );
 

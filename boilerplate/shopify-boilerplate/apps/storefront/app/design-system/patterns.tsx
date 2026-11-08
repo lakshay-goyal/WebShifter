@@ -9,6 +9,7 @@ import {
   ConsentBanner,
   DashboardToolbar,
   DeliveryPromise,
+  Faq,
   FeatureGrid,
   Field,
   FormErrorSummary,
@@ -22,12 +23,15 @@ import {
   Pagination,
   Price,
   PricingComparison,
+  ProductCard,
+  ProductGrid,
   PurchasePanel,
   SearchInput,
   SiteFooter,
   Sparkles,
   TestimonialSection,
   TextInput,
+  TrustSignals,
   Truck,
   type CartSummaryLine,
   type CollectionFilterGroup,
@@ -1351,6 +1355,94 @@ export function PatternsSection() {
             />
           </Example>
         </div>
+      </GalleryGroup>
+
+      <GalleryGroup id="patterns-product-grid" title="ProductGrid" headingAs="p">
+        <div className="grid gap-4">
+          <Example title="Grid" wide>
+            <ProductGrid
+              eyebrow="Gallery"
+              heading="Sample product set"
+              description="Fictional cards exercising the shared card contract."
+              action={
+                <Button size="sm" variant="outline">
+                  View all
+                </Button>
+              }
+              items={[1, 2, 3, 4].map((index) => (
+                <ProductCard
+                  key={index}
+                  href="#sample-product"
+                  image={{ src: SAMPLE_IMAGE, alt: "" }}
+                  title={`Sample product ${index}`}
+                  price={
+                    <Price
+                      variant="compact"
+                      amount={index * 24}
+                      formatted={`$${index * 24}.00`}
+                    />
+                  }
+                />
+              ))}
+            />
+          </Example>
+          <Example title="Rail" wide>
+            <ProductGrid
+              variant="rail"
+              heading="Recently viewed"
+              listLabel="Recently viewed sample products"
+              items={[1, 2, 3, 4].map((index) => (
+                <ProductCard
+                  key={index}
+                  href="#sample-rail-product"
+                  image={{ src: SAMPLE_IMAGE, alt: "" }}
+                  title={`Sample rail product ${index}`}
+                  price={
+                    <Price
+                      variant="compact"
+                      amount={index * 18}
+                      formatted={`$${index * 18}.00`}
+                    />
+                  }
+                />
+              ))}
+            />
+          </Example>
+        </div>
+      </GalleryGroup>
+
+      <GalleryGroup id="patterns-faq" title="Faq" headingAs="p">
+        <Example title="Split" wide>
+          <Faq
+            eyebrow="Support"
+            heading="Sample questions"
+            description="Sample copy only. Real policy, stock and delivery facts stay outside the disclosure."
+            supportAction={<Button size="sm" variant="outline">Contact support</Button>}
+            items={[
+              {
+                question: "How long does sample delivery take?",
+                answer: "The estimate comes from the destination and the carrier, not from this gallery.",
+              },
+              {
+                question: "Can I return a sample item?",
+                answer: "The client policy owns the return window and the label destination.",
+              },
+            ]}
+          />
+        </Example>
+      </GalleryGroup>
+
+      <GalleryGroup id="patterns-trust" title="TrustSignals" headingAs="p">
+        <Example title="Band" wide>
+          <TrustSignals
+            heading="Sample service facts"
+            signals={[
+              { icon: <Truck />, title: "Delivery", description: "Real threshold and destination rules only." },
+              { icon: <Package />, title: "Returns", description: "The client policy owns the window." },
+              { icon: <Lock />, title: "Payment", description: "Card details stay in platform checkout." },
+            ]}
+          />
+        </Example>
       </GalleryGroup>
 
       <GalleryGroup id="patterns-consent" title="ConsentBanner" headingAs="p">

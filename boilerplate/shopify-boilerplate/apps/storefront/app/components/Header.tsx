@@ -71,6 +71,30 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
           </Link>
         </Container>
       }
+      search={
+        <form
+          action="/search"
+          method="get"
+          role="search"
+          aria-label="Search"
+          className="mx-auto hidden w-full max-w-md min-w-0 md:block"
+        >
+          <div className="relative">
+            <Search
+              className="text-on-surface-secondary pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2"
+              aria-hidden="true"
+            />
+            <input
+              id="header-search"
+              type="search"
+              name="q"
+              placeholder="Search products"
+              aria-label="Search products"
+              className="border-border-strong bg-surface text-on-surface h-11 w-full rounded-full border py-2 ps-9 pe-4 text-sm"
+            />
+          </div>
+        </form>
+      }
       navigation={
         <HeaderNav
           label="Main navigation"
@@ -93,7 +117,7 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
             to="/search"
             label="Search"
             variant="quiet"
-            className="text-on-surface"
+            className="text-on-surface md:hidden"
             aria-controls={SEARCH_DRAWER_ID}
             aria-haspopup="dialog"
             data-testid="search-trigger"

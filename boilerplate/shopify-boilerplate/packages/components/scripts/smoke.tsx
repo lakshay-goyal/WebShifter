@@ -71,6 +71,9 @@ const nodes: Array<[string, ReactElement]> = [
   ["AuthForm", <UI.AuthForm title="Sign in" onSubmit={() => {}} />],
   ["DashboardToolbar", <UI.DashboardToolbar heading="Dashboard" />],
   ["ConsentBanner", <UI.ConsentBanner title="Cookies" description="Choose" onAccept={() => {}} onReject={() => {}} />],
+  ["ProductGrid", <UI.ProductGrid heading="Products" items={[<UI.Badge key="one">One</UI.Badge>]} />],
+  ["Faq", <UI.Faq heading="Questions" items={[{ question: "What?", answer: "This." }]} />],
+  ["TrustSignals", <UI.TrustSignals heading="Service" signals={[{ title: "Delivery", description: "Real facts only." }]} />],
 ];
 
 let failed = 0;

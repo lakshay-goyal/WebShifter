@@ -52,7 +52,7 @@ const optionsVariants = cva("", {
 });
 
 const optionVariants = cva(
-  "relative inline-flex cursor-pointer select-none items-center gap-2 border border-[var(--ui-border)] bg-[var(--ui-background)] text-left text-[var(--ui-foreground)] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ui-ring)] has-[:focus-visible]:ring-offset-2 data-[selected=true]:border-[var(--ui-primary)] data-[selected=true]:bg-[var(--ui-accent)] data-[selected=true]:ring-1 data-[selected=true]:ring-inset data-[selected=true]:ring-[var(--ui-primary)] data-[available=false]:cursor-not-allowed data-[available=false]:opacity-60",
+  "relative inline-flex cursor-pointer select-none items-center gap-2 border border-[var(--ui-border)] bg-[var(--ui-background)] text-left text-[var(--ui-foreground)] transition-[border-color,background-color,color] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ui-ring)] has-[:focus-visible]:ring-offset-2 data-[available=false]:cursor-not-allowed data-[available=false]:bg-[var(--ui-muted)] data-[available=false]:text-[var(--ui-muted-foreground)]",
   {
     variants: {
       variant: {
@@ -160,7 +160,7 @@ export const VariantPicker = forwardRef<HTMLFieldSetElement, VariantPickerProps>
       setValues([event.target.value]);
     };
 
-    const renderSwatch = (option: VariantOption) => {
+    const renderSwatch = (option: VariantOption, checked: boolean) => {
       if (variant === "image-swatches" && option.image) {
         return (
           <img
@@ -168,7 +168,11 @@ export const VariantPicker = forwardRef<HTMLFieldSetElement, VariantPickerProps>
             alt=""
             width={40}
             height={40}
-            className="h-7 w-7 shrink-0 rounded-[var(--ui-radius-sm)] border border-[var(--ui-border)] object-cover"
+            className={cn(
+              "h-7 w-7 shrink-0 rounded-[var(--ui-radius-sm)] border border-[var(--ui-border)] object-cover",
+              checked &&
+                "ring-2 ring-[var(--ui-foreground)] ring-offset-2 ring-offset-[var(--ui-card)]",
+            )}
           />
         );
       }
@@ -177,13 +181,22 @@ export const VariantPicker = forwardRef<HTMLFieldSetElement, VariantPickerProps>
           <span
             aria-hidden="true"
             data-slot="variant-swatch"
-            className="h-7 w-7 shrink-0 rounded-[var(--ui-radius-full)] border border-[var(--ui-border-strong)]"
+            className={cn(
+              "h-7 w-7 shrink-0 rounded-[var(--ui-radius-full)] border border-[var(--ui-border-strong)]",
+              checked &&
+                "ring-2 ring-[var(--ui-foreground)] ring-offset-2 ring-offset-[var(--ui-card)]",
+            )}
             style={{ backgroundColor: option.color ?? "var(--ui-muted)" }}
           />
         );
       }
       return null;
     };
+
+    const selectedStyles =
+      variant === "swatches" || variant === "image-swatches"
+        ? "data-[selected=true]:border-[var(--ui-border)] data-[selected=true]:bg-[var(--ui-card)] data-[selected=true]:text-[var(--ui-foreground)]"
+        : "data-[selected=true]:border-[var(--ui-foreground)] data-[selected=true]:bg-[var(--ui-foreground)] data-[selected=true]:text-[var(--ui-background)]";
 
     return (
       <fieldset
@@ -243,6 +256,7 @@ export const VariantPicker = forwardRef<HTMLFieldSetElement, VariantPickerProps>
                   className={cn(
                     "group",
                     optionVariants({ variant, size }),
+                    selectedStyles,
                     !available && "cursor-not-allowed",
                   )}
                 >
@@ -255,7 +269,7 @@ export const VariantPicker = forwardRef<HTMLFieldSetElement, VariantPickerProps>
                     disabled={!available || disabled}
                     onChange={() => handleSelect(option.value)}
                   />
-                  {renderSwatch(option)}
+                  {renderSwatch(option, checked)}
                   <span className="inline-flex min-w-0 flex-col">
                     <span
                       data-slot="variant-label"
@@ -266,13 +280,16 @@ export const VariantPicker = forwardRef<HTMLFieldSetElement, VariantPickerProps>
                     {variant === "tiles" && option.description ? (
                       <span
                         data-slot="variant-description"
-                        className="text-xs text-[var(--ui-muted-foreground)] group-data-[available=false]:no-underline"
+                        className="text-xs text-[var(--ui-muted-foreground)] group-data-[available=false]:no-underline group-data-[selected=true]:text-[color-mix(in_srgb,var(--ui-background)_78%,transparent)]"
                       >
                         {option.description}
                       </span>
                     ) : null}
                     {variant === "tiles" && option.price ? (
-                      <span data-slot="variant-price" className="text-xs font-medium">
+                      <span
+                        data-slot="variant-price"
+                        className="text-xs font-medium group-data-[selected=true]:text-[color-mix(in_srgb,var(--ui-background)_90%,transparent)]"
+                      >
                         {option.price}
                       </span>
                     ) : null}
@@ -280,7 +297,7 @@ export const VariantPicker = forwardRef<HTMLFieldSetElement, VariantPickerProps>
                   {!available ? (
                     <span
                       data-slot="variant-stock"
-                      className="text-xs font-medium text-[var(--ui-danger)] no-underline"
+                      className="text-xs font-medium text-[var(--ui-danger)] no-underline group-data-[selected=true]:text-[color-mix(in_srgb,var(--ui-background)_78%,transparent)]"
                     >
                       Sold out
                     </span>
