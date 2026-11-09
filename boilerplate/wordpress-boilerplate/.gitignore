@@ -18,6 +18,12 @@ wordpress/site/agency.generated.json
 
 # Generated client repositories
 clients/
+
+# Keep the curated example compositions tracked; generated client repos stay
+# ignored. The broad clients/ rule above would otherwise hide config/clients.
+!config/clients/
+!config/clients/*.json
+
 dist/
 build/
 .turbo/

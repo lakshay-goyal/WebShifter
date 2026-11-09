@@ -1,7 +1,7 @@
 ---
 title: "Service map and interaction ownership"
 type: "hub"
-updated: "2026-11-08"
+updated: "2026-11-09"
 status: "guidance"
 summary: "Follow dependency chains from UI to service, storage, background work, and external systems."
 sources: []
@@ -21,7 +21,8 @@ Composition CLI → generated mu-plugin loader → selected service callbacks �
 | Publish a page | editor, content APIs, theme, SEO, search, CDN, optional headless/CRM | Status/visibility, derived pages, reliable invalidation/events |
 | Submit a lead | forms → private CPT → mail/event → CRM queue; privacy | Intended public submit, no public stored reads, honest failure state |
 | Consent and tracking | consent → deferred analytics/custom scripts | No unwanted pre-choice requests, one tracking owner, revoke limits |
-| Buy a product | Woo → cart/session → checkout/payment → order store → email/CRM/privacy | Real totals/stock/payment, buyer isolation, CRUD/HPOS |
+| Browse and filter | commerce → ProductRepository/Filters → section components → theme | Published data only, safe query parsing, component escaping |
+| Buy a product | commerce → Woo cart/session → checkout/payment → order store → email/CRM/privacy | Real totals/stock/payment, buyer isolation, CRUD/HPOS |
 | Serve an image | media sizes/format → attachment rendering → theme → CDN | Responsive dimensions/quality/alternatives, cache variants |
 | Run AI content tools | abilities → capability/object guards → REST/MCP | Least privilege, schemas, bounded reads, optional draft-only writes |
 | Operate and recover | diagnostics/security/maintenance/backups + host scheduler | Restricted evidence, safe statuses, real backup copies and restore |

@@ -1,0 +1,131 @@
+{
+  "id": "order-list",
+  "title": "Order list",
+  "category": "sections",
+  "description": "A customer account order history with status, dates, item recap, totals, reorder, pay, cancel and view actions plus an empty state.",
+  "icon": "list-view",
+  "keywords": ["orders", "account", "history", "reorder", "status", "my account"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "rows",
+      "values": ["rows", "cards"],
+      "description": "rows is a compact table-like account list, cards gives each order its own framed panel."
+    },
+    {
+      "name": "showStatus",
+      "label": "Show status",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the order status badge."
+    },
+    {
+      "name": "showItems",
+      "label": "Show items",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the item recap inside each order."
+    },
+    {
+      "name": "showActions",
+      "label": "Show actions",
+      "type": "boolean",
+      "default": true,
+      "description": "Render view, pay, cancel and reorder links."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Your orders",
+      "control": "text",
+      "format": "text"
+    },
+    "orders": {
+      "label": "Orders",
+      "type": "array",
+      "default": [
+        {
+          "id": 1042,
+          "number": "1042",
+          "status": "completed",
+          "status_label": "Completed",
+          "date": "2026-10-12",
+          "date_label": "12 October 2026",
+          "total": "USD 69.12",
+          "total_raw": 69.12,
+          "currency": "USD",
+          "item_count": 2,
+          "items": [
+            { "name": "Everyday canvas tote", "quantity": 2, "total": "USD 64.00", "url": "/shop/everyday-canvas-tote", "image": null }
+          ],
+          "payment_method": "Card",
+          "shipping_method": "Standard delivery",
+          "needs_payment": false,
+          "can_cancel": false,
+          "urls": {
+            "view": "/my-account/view-order/1042",
+            "pay": "",
+            "cancel": "",
+            "reorder": "/cart/?order_again=1042"
+          }
+        }
+      ],
+      "control": "json",
+      "description": "Order objects as JSON. The commerce service supplies this shape from Orders::normalize()."
+    },
+    "emptyTitle": {
+      "label": "Empty title",
+      "type": "string",
+      "default": "No orders yet",
+      "control": "text",
+      "format": "text"
+    },
+    "emptyText": {
+      "label": "Empty text",
+      "type": "string",
+      "default": "When you place an order it will appear here.",
+      "control": "textarea",
+      "format": "text"
+    },
+    "emptyActionLabel": {
+      "label": "Empty action label",
+      "type": "string",
+      "default": "Start shopping",
+      "control": "text",
+      "format": "text"
+    },
+    "emptyActionUrl": {
+      "label": "Empty action URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "type": "object",
+      "default": { "page": 1, "pages": 1, "total": 1 },
+      "control": "json",
+      "description": "Pagination object as JSON: page, pages and total."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-order-list-gap", "default": "var(--agency-ui-space-4)", "affects": "space between orders" },
+    { "variable": "--agency-ui-order-list-padding", "default": "var(--agency-ui-card-padding)", "affects": "card and row padding" },
+    { "variable": "--agency-ui-order-list-radius", "default": "var(--agency-ui-radius-card)", "affects": "card and row radius" },
+    { "variable": "--agency-ui-order-list-border", "default": "var(--agency-ui-color-border)", "affects": "separators and card frame" },
+    { "variable": "--agency-ui-order-list-muted", "default": "var(--agency-ui-color-text-muted)", "affects": "date, meta and item quantity" },
+    { "variable": "--agency-ui-order-list-thumb-size", "default": "2.5rem", "affects": "item thumbnail size" },
+    { "variable": "--agency-ui-order-list-total-size", "default": "var(--agency-ui-text-md)", "affects": "order total scale" }
+  ],
+  "examples": [
+    { "variant": "rows" },
+    { "variant": "cards", "showItems": true },
+    { "showActions": false, "showStatus": false }
+  ]
+}

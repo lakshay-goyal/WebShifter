@@ -264,6 +264,126 @@ Controls comment windows, pingbacks, author website fields, existing comment vis
 - **open** — Open: Standard WordPress discussion: comments and pings stay open, website fields remain. Overrides: `disable_comments=false`, `close_after_days=0`, `remove_author_url=false`, `disable_pings=false`, `hide_existing=false`, `disable_comments_admin_menu=false`
 - **closed** — Closed: Close comments and pings, hide existing discussion and remove the admin menu. Overrides: `disable_comments=true`, `close_after_days=0`, `remove_author_url=true`, `disable_pings=true`, `hide_existing=true`, `disable_comments_admin_menu=true`
 
+## `commerce` — Commerce Services
+
+Reusable storefront domain layer: catalogue queries and filters, money formatting, cart mutations, coupons, wishlist, customer authentication, checkout state, orders and address book. Every behaviour is a typed setting or filter.
+
+| | |
+| --- | --- |
+| Category | commerce |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core, woocommerce |
+| Requires plugins | woocommerce |
+| Composer | — |
+| Presets | `default` (Default), `storefront` (Storefront), `marketplace` (Marketplace), `membership` (Membership), `minimal` (Minimal) |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enabled` | boolean | `true` | Load the commerce domain layer, REST routes and optional shortcodes. |
+| `enqueue_assets` | boolean | `true` | Enqueue the progressive-enhancement script and utility stylesheet on storefront requests. |
+| `enable_shortcodes` | boolean | `true` | Expose [agency_commerce_*] shortcodes so any theme or pattern can render a section without writing PHP. |
+| `rest_enabled` | boolean | `true` | Register the agency/v1 cart, wishlist, auth, account, checkout and catalogue routes. |
+| `store_currency` | string | `""` | ISO 4217 code used for formatting when it differs from the WooCommerce currency. Leave empty to follow WooCommerce. |
+| `price_decimals` | integer | `2` | Number of decimal places used by the reusable money formatter. Range: 0..4. |
+| `price_decimal_separator` | string | `"."` | Character placed before the decimal digits, for example a comma in many European locales. |
+| `price_thousand_separator` | string | `","` | Character grouping thousands. Use an empty string to disable grouping. |
+| `price_display_mode` | string | `"auto"` | auto follows the WooCommerce tax display setting. incl and excl are explicit for catalogue summaries. One of: `auto`, `incl`, `excl`. |
+| `catalog_page_size` | integer | `12` | Default number of products returned by catalogue queries and grids. Range: 1..100. |
+| `low_stock_threshold` | integer | `3` | Quantity at or below which a product badge says how many are left. Set 0 to disable the badge. Range: 0..100. |
+| `product_image_ratio` | string | `"4 / 3"` | Default media ratio passed to product cards and product detail galleries. One of: `4 / 3`, `1 / 1`, `4 / 5`, `3 / 4`, `16 / 9`. |
+| `enable_reviews` | boolean | `true` | Expose review summaries through the commerce templates and show review sections when the product has reviews. |
+| `enable_wishlist` | boolean | `true` | Allow logged-in customers and guests to save products through the wishlist service and REST route. |
+| `wishlist_storage` | string | `"user_meta"` | user_meta persists per customer. session uses the WooCommerce session where available and falls back to a signed guest cookie. One of: `user_meta`, `session`. |
+| `wishlist_max_items` | integer | `50` | Maximum number of saved product ids per customer. Set 0 to disable new saves. Range: 0..500. |
+| `wishlist_ttl_days` | integer | `30` | Days a guest wishlist survives before the cookie token and transient expire. Range: 1..365. |
+| `cart_page` | string | `"cart"` | WooCommerce page slug used for cart links. Leave the default when the standard Woo pages are installed. |
+| `checkout_page` | string | `"checkout"` | WooCommerce page slug used for checkout links. |
+| `account_page` | string | `"my-account"` | WooCommerce page slug used for login, registration and customer account links. |
+| `shop_page` | string | `"shop"` | Catalogue landing page slug used by filters, breadcrumbs and empty states. |
+| `add_to_cart_redirect` | string | `"none"` | Where the progressive enhancement script sends the customer after a successful add. none keeps the current page and updates the mini cart. One of: `none`, `cart`, `checkout`, `url`. |
+| `add_to_cart_redirect_url` | string | `""` | Absolute or relative URL used when add_to_cart_redirect is url. Empty falls back to the current page. |
+| `mini_cart_mode` | string | `"drawer"` | drawer opens the cart drawer component, page links to the cart page and none hides the mini cart trigger. One of: `drawer`, `page`, `none`. |
+| `free_shipping_threshold` | number | `0` | Subtotal at which the cart progress message says shipping is free. Set 0 to hide the progress message. Range: 0..—. |
+| `coupons_enabled` | boolean | `true` | Allow the cart service and REST route to apply and remove coupon codes. |
+| `checkout_guest` | boolean | `true` | Allow signed-out customers to submit checkout. Turn off for membership and B2B stores. |
+| `checkout_terms_page` | string | `""` | Optional page slug linked from the checkout terms checkbox. Empty falls back to the WooCommerce terms page setting. |
+| `checkout_phone_required` | boolean | `false` | Make the billing phone field required in the checkout field map and validation. |
+| `checkout_newsletter_opt_in` | boolean | `false` | Show an optional marketing consent field in the checkout field map. |
+| `auth_allow_registration` | boolean | `true` | Allow the registration service when WordPress registration is also open. |
+| `auth_require_terms` | boolean | `true` | Require the terms checkbox on registration and expose the terms URL to the auth section. |
+| `auth_min_password_length` | integer | `8` | Minimum number of characters accepted by the registration and password reset services. Range: 6..72. |
+| `auth_login_redirect` | string | `""` | Relative or absolute destination after login. Empty uses the account page. |
+| `auth_logout_redirect` | string | `""` | Relative or absolute destination after logout. Empty uses the site home page. |
+| `auth_rate_limit` | integer | `10` | Maximum login, registration and password-reset attempts per IP in the rate-limit window. Range: 1..1000. |
+| `auth_rate_window` | integer | `300` | Length of the fixed rate-limit window for authentication attempts. Range: 10..86400. |
+| `catalog_filters` | array | `["category","price","rating","stock","attribute"]` | Filter groups exposed by the filter service and the product-filters section. Unknown values are ignored. |
+| `footer_menu_location` | string | `"footer"` | Navigation menu location rendered as footer columns. Leave empty to rely on the component's JSON columns. |
+| `footer_legal_menu_location` | string | `"legal"` | Navigation menu location rendered as the footer legal row. |
+| `delivery_note` | string | `"Free delivery over {threshold}"` | Product-level delivery line. {threshold} is replaced by the formatted free-shipping threshold. Leave empty to hide. |
+| `returns_note` | string | `"30-day returns"` | Trust note shown in product detail sections. Leave empty to hide. |
+| `dispatch_note` | string | `"Dispatches in 1–2 business days"` | Dispatch expectation shown in product detail sections. Leave empty to hide. |
+| `announcement_enabled` | boolean | `false` | Render the announcement section when the shortcode or template is used. |
+| `announcement_text` | string | `"Free delivery on orders over {threshold}"` | Message for the announcement section. {threshold} is replaced by the formatted free-shipping threshold. |
+| `announcement_label` | string | `"Shop the collection"` | Visible label for the announcement link. Leave empty to show the message only. |
+| `announcement_url` | string | `""` | Destination for the announcement link. Empty uses the shop page. |
+| `announcement_tone` | string | `"contrast"` | Colour treatment for the announcement bar. One of: `contrast`, `action`, `sale`, `success`, `warning`, `soft`, `outline`. |
+
+### Presets
+
+- **default** — Default: Standard WooCommerce storefront with guest checkout, drawer mini cart and reviews. — inherits all defaults.
+- **storefront** — Storefront: Balanced direct-to-consumer defaults: drawer cart, guest checkout, wishlist and reviews. Overrides: `mini_cart_mode="drawer"`, `checkout_guest=true`, `enable_reviews=true`, `enable_wishlist=true`, `catalog_page_size=12`
+- **marketplace** — Marketplace: Denser catalogue with square media, a larger page size and a visible wishlist. Overrides: `product_image_ratio="1 / 1"`, `catalog_page_size=24`, `enable_wishlist=true`, `mini_cart_mode="drawer"`
+- **membership** — Membership: Accounts-first store: no guest checkout, terms required and a persistent wishlist. Overrides: `checkout_guest=false`, `auth_require_terms=true`, `wishlist_storage="user_meta"`, `enable_wishlist=true`
+- **minimal** — Minimal: Catalogue-first store with a page mini cart, no wishlist and no reviews. Overrides: `mini_cart_mode="page"`, `enable_wishlist=false`, `enable_reviews=false`, `catalog_page_size=16`
+
+## `components` — Agency UI Components
+
+A theme-agnostic, token-driven component package with 59 shadcn-style primitives and full e-commerce sections, tunable props and per-client presets. Every component is a PHP renderer, a dynamic Gutenberg block and a scoped stylesheet.
+
+| | |
+| --- | --- |
+| Category | design |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core |
+| Requires plugins | — |
+| Composer | — |
+| Presets | `default` (Default), `editorial` (Editorial), `luxury` (Luxury), `playful` (Playful), `compact` (Compact), `dark` (Dark) |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enabled` | boolean | `true` | Load the component registry, renderer, styles and Gutenberg blocks. |
+| `enable_blocks` | boolean | `true` | Register one dynamic block per component (agency-ui/button, agency-ui/card, ...). Disable when only the PHP helper is used. |
+| `category` | string | `"agency-ui"` | Slug of the Gutenberg category used by all component blocks. The category is registered automatically. |
+| `theme_preset` | string | `"inherit"` | Starting personality for the component layer. inherit keeps the theme.json palette untouched. Individual values can still be overridden with the settings below or CSS variables. One of: `inherit`, `neutral`, `editorial`, `warm`, `luxury`, `playful`, `contrast`, `dark`. |
+| `color_mode` | string | `"light"` | light follows the theme palette, dark forces the dark semantic layer, auto follows prefers-color-scheme. One of: `light`, `dark`, `auto`. |
+| `density` | string | `"comfortable"` | Control heights, padding and gaps across every component. compact suits dashboards and dense commerce tables. One of: `comfortable`, `compact`, `spacious`. |
+| `radius_scale` | string | `"inherit"` | Global corner treatment. inherit uses the theme.json radius tokens. pill rounds every control and surface. One of: `inherit`, `sharp`, `soft`, `rounded`, `pill`. |
+| `accent_color` | string | `""` | Optional CSS colour for --agency-ui-color-action. Empty inherits the theme primary colour. |
+| `accent_hover_color` | string | `""` | Optional hover colour for --agency-ui-color-action-hover. Empty derives from accent_color or the theme. |
+| `surface_color` | string | `""` | Optional CSS colour for --agency-ui-color-surface. Empty inherits the theme base colour. |
+| `text_color` | string | `""` | Optional CSS colour for --agency-ui-color-text. Empty inherits the theme contrast colour. |
+| `font_family` | string | `""` | Optional CSS font stack for --agency-ui-font-body. Empty inherits the theme body font. |
+| `heading_font_family` | string | `""` | Optional CSS font stack for --agency-ui-font-display. Empty inherits the theme display font. |
+| `motion` | string | `"full"` | full keeps component transitions, reduced shortens them, none removes them. prefers-reduced-motion is always respected. One of: `full`, `reduced`, `none`. |
+| `load_styles` | boolean | `true` | Register the shared token layer and component stylesheets. Disable when the theme provides the complete component CSS. |
+| `load_mode` | string | `"per-component"` | per-component enqueues only the stylesheets used on a request. bundle concatenates every component stylesheet into one inline block for the fewest requests; it is a large payload, so prefer per-component for normal sites. One of: `per-component`, `bundle`. |
+| `editor_preview` | boolean | `true` | Render live server-side previews inside the Gutenberg editor. Disable when the REST block renderer endpoint is locked down. |
+
+### Presets
+
+- **default** — Default: Inherit the active theme palette with comfortable density and theme corner radii. — inherits all defaults.
+- **editorial** — Editorial: Serif display type, tighter radii and calm spacing for magazines, publishers and content-led brands. Overrides: `theme_preset="editorial"`
+- **luxury** — Luxury: Sharp geometry, display serif headings and restrained motion for premium and boutique storefronts. Overrides: `theme_preset="luxury"`, `motion="reduced"`
+- **playful** — Playful: Rounded, high-energy controls for consumer, kids, food and lifestyle brands. Overrides: `theme_preset="playful"`
+- **compact** — Compact: Dense controls and tables for dashboards, admin surfaces and B2B ordering. Overrides: `density="compact"`, `radius_scale="sharp"`
+- **dark** — Dark: Dark semantic layer for night-mode storefronts and dashboards. Overrides: `color_mode="dark"`
+
 ## `consent` — Consent Banner
 
 Accessible cookie consent banner with category preferences, a cookie/localStorage store, a window.agencyConsent API and script deferral by category.

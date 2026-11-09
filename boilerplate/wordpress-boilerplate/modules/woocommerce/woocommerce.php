@@ -127,8 +127,9 @@ final class Plugin
         return in_array($mode, ['hidden', 'optional', 'required'], true) ? $mode : 'optional';
     }
 
-    public function filterCurrency(string $currency): string
+    public function filterCurrency(?string $currency): string
     {
+        $currency ??= '';
         $configured = strtoupper(trim((string) agency_config('woocommerce', 'currency', '')));
         if ($configured === '' || !preg_match('/^[A-Z]{3}$/', $configured)) {
             return $currency;
@@ -137,24 +138,24 @@ final class Plugin
         return $configured;
     }
 
-    public function filterDefaultBillingCountry(string $country): string
+    public function filterDefaultBillingCountry(?string $country): string
     {
-        return $this->countryPart($country, 0);
+        return $this->countryPart($country ?? '', 0);
     }
 
-    public function filterDefaultShippingCountry(string $country): string
+    public function filterDefaultShippingCountry(?string $country): string
     {
-        return $this->countryPart($country, 0);
+        return $this->countryPart($country ?? '', 0);
     }
 
-    public function filterDefaultBillingState(string $state): string
+    public function filterDefaultBillingState(?string $state): string
     {
-        return $this->countryPart($state, 1);
+        return $this->countryPart($state ?? '', 1);
     }
 
-    public function filterDefaultShippingState(string $state): string
+    public function filterDefaultShippingState(?string $state): string
     {
-        return $this->countryPart($state, 1);
+        return $this->countryPart($state ?? '', 1);
     }
 
     /**

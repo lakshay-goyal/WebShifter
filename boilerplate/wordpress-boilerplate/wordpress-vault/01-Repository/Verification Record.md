@@ -3,9 +3,9 @@ title: "Vault creation verification record"
 type: "repository"
 updated: "2026-11-09"
 status: "verified-with-scope"
-summary: "Record actual checks for the vault addition and the component package, and explicitly bound their meaning."
+summary: "Record actual checks for the vault addition, the component package, and the commerce services block, and explicitly bound their meaning."
 sources: []
-repo_paths: ["AGENTS.md", "tests/cli/composition.test.mjs", "agency.config.json"]
+repo_paths: ["AGENTS.md", "tests/cli/composition.test.mjs", "agency.config.json", "modules/commerce"]
 tags: ["wordpress", "01-repository"]
 api_versions: []
 ---
@@ -46,6 +46,22 @@ This task adds a repository knowledge vault and agent/navigation references. It 
 - Browser QA with Playwright/Chromium at 1440, 768 and 390 px: 45 component roots, no console errors, no page errors, no failed requests, no horizontal overflow, and zero axe-core WCAG 2 A/AA violations. Desktop and mobile screenshots were reviewed, including the accordion, delivery panel, cart line, form controls, price/rating, product card, tabs, table, toast and overlays.
 
 This verifies structural rendering, asset wiring and a first-pass responsive/accessibility review. It does not claim editor interaction tests, WooCommerce cart/checkout tests, REST permission matrices or external-service delivery.
+
+## Commerce services and sections verification on 2026-11-09
+
+- `node bin/components.mjs check --strict`: 59 components, 447 props, 484 slots, 738 documented variables; no errors or warnings. Categories include `sections: 14`.
+- `bun run blocks:validate`: 28 block manifests valid; baseline resolves to 16 modules and `config/clients/example-store.json` resolves to 22 modules, including `commerce` and its `woocommerce` dependency.
+- `bun run agency lint --all`: all 28 real blocks passed.
+- `bun test tests/cli`: 9 tests passed, 29 assertions.
+- PHP lint of `modules/commerce`, all new section templates and `modules/woocommerce`: passed with PHP 8.3 in Docker.
+- Live stack: WooCommerce 11.2.2 installed; `bun run agency sync --config config/clients/example-store.json` generated the store composition; `/wp-json/agency/v1/health` returned `ok: true`.
+- Created a simple product (23) and a variable product (24) through Woo CRUD. Product DTO, card, detail, grid, filters, toolbar, reviews, category nav, footer and announcement rendered non-empty; the variable detail rendered both attribute options.
+- `/wp-json/agency/v1/products`, `/products/23` and `/products/filters` returned normalised payloads.
+- Cookie-backed REST cart add/get returned the line and totals; checkout state returned four field groups and the COD gateway after enabling it; the rendered checkout contained the WooCommerce process nonce and ship-to-different-address field.
+- Guest wishlist toggle persisted. Login, account, registration, logout and `/auth/nonce` worked with a cookie jar, including a valid post-login REST nonce.
+- The smoke test found and fixed two pre-existing/runtime issues: the WooCommerce block's nullable country/state/currency filter type hints, and the missing `WC()->initialize_cart()` path for REST cart requests.
+
+Not claimed: real payment, order placement, refund, HPOS migration, production tax rules, email delivery, editor interaction or a browser accessibility pass for the 14 new sections.
 
 ## Not claimed
 

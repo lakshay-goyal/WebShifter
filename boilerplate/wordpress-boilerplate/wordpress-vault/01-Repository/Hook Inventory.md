@@ -1,7 +1,7 @@
 ---
 title: "Runtime hook inventory"
 type: "reference"
-updated: "2026-11-08"
+updated: "2026-11-09"
 status: "guidance"
 summary: "Literal action/filter registrations across all module entry files, with source locations."
 sources: ["hooks"]
@@ -55,6 +55,10 @@ This is a static inventory of **literal** `add_action`/`add_filter` calls in mod
 | [[05-Services/comments]] | `add_filter` | `comments_array` | `modules/comments/comments.php:38` |
 | [[05-Services/comments]] | `add_filter` | `get_comments_number` | `modules/comments/comments.php:39` |
 | [[05-Services/comments]] | `add_action` | `admin_menu` | `modules/comments/comments.php:43` |
+| [[05-Services/commerce]] | `add_action` | `init` | `modules/commerce/commerce.php:62` |
+| [[05-Services/commerce]] | `add_action` | `wp_enqueue_scripts` | `modules/commerce/commerce.php:63` |
+| [[05-Services/commerce]] | `add_action` | `admin_notices` | `modules/commerce/commerce.php:64` |
+| [[05-Services/commerce]] | `add_action` | `rest_api_init` | `modules/commerce/commerce.php:70` |
 | [[05-Services/consent]] | `add_action` | `init` | `modules/consent/consent.php:37` |
 | [[05-Services/consent]] | `add_action` | `wp_footer` | `modules/consent/consent.php:38` |
 | [[05-Services/core]] | `add_action` | `rest_api_init` | `modules/core/core.php:28` |

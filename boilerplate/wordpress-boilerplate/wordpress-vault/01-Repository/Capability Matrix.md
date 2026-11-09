@@ -1,7 +1,7 @@
 ---
 title: "Capability matrix"
 type: "repository"
-updated: "2026-11-08"
+updated: "2026-11-09"
 status: "guidance"
 summary: "Separate catalogue, composition, runtime enablement, dependencies, and verification."
 sources: []
@@ -12,7 +12,7 @@ api_versions: []
 
 # Capability matrix
 
-The baseline selects 16 modules from 27 real service modules. `_template` is excluded. A selected module can still do no work because its settings/provider/credentials/dependency are inactive. These are repository observations; external-service activation is not inferred.
+The baseline selects 16 modules from 28 real service modules. `_template` is excluded. A selected module can still do no work because its settings/provider/credentials/dependency are inactive. These are repository observations; external-service activation is not inferred.
 
 | Module | Baseline | Default enabled | Plugin prerequisite | Owning reference |
 |---|---|---|---|---|
@@ -24,6 +24,7 @@ The baseline selects 16 modules from 27 real service modules. `_template` is exc
 | `blocks` | selected | `true` | none | [[05-Services/blocks]] |
 | `cdn` | optional | `false` | none | [[05-Services/cdn]] |
 | `comments` | selected | `true` | none | [[05-Services/comments]] |
+| `commerce` | optional | `true` | woocommerce | [[05-Services/commerce]] |
 | `components` | selected | `true` | none | [[05-Services/components]] |
 | `consent` | selected | `true` | none | [[05-Services/consent]] |
 | `core` | selected | `n/a` | none | [[05-Services/core]] |

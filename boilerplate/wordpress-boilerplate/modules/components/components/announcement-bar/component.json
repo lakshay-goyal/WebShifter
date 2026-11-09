@@ -1,0 +1,106 @@
+{
+  "id": "announcement-bar",
+  "title": "Announcement bar",
+  "category": "sections",
+  "description": "A compact storefront announcement with an optional icon, link, tone and dismiss control for shipping, launches and campaign messages.",
+  "icon": "megaphone",
+  "keywords": ["announcement", "promo", "bar", "shipping", "banner", "campaign"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "solid",
+      "values": ["solid", "soft", "outline"],
+      "description": "Surface treatment: solid fills the bar, soft tints it and outline keeps a hairline frame on the page canvas."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "contrast",
+      "values": ["contrast", "action", "sale", "success", "warning"],
+      "description": "Semantic colour role. contrast is the neutral editorial bar; sale uses the store's sale token."
+    },
+    {
+      "name": "dismissible",
+      "label": "Dismissible",
+      "type": "boolean",
+      "default": true,
+      "description": "Render a close control. The progressive-enhancement script remembers dismissal in local storage."
+    },
+    {
+      "name": "sticky",
+      "label": "Sticky",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the bar pinned to the top of the viewport while the customer scrolls."
+    },
+    {
+      "name": "align",
+      "label": "Alignment",
+      "type": "string",
+      "default": "center",
+      "values": ["start", "center", "end"],
+      "description": "Inline alignment of the message, link and close control."
+    },
+    {
+      "name": "iconName",
+      "label": "Icon",
+      "type": "string",
+      "default": "truck",
+      "control": "icon",
+      "description": "Trusted icon from the shared set. Use none to hide the leading icon."
+    }
+  ],
+  "slots": {
+    "message": {
+      "label": "Message",
+      "type": "string",
+      "default": "Free delivery on orders over USD 50",
+      "control": "text",
+      "format": "text",
+      "description": "One short sentence. Keep the line readable at 320px."
+    },
+    "linkLabel": {
+      "label": "Link label",
+      "type": "string",
+      "default": "Shop now",
+      "control": "text",
+      "format": "text",
+      "description": "Optional link label. Leave empty to show the message only."
+    },
+    "linkUrl": {
+      "label": "Link URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    },
+    "closeLabel": {
+      "label": "Close label",
+      "type": "string",
+      "default": "Dismiss announcement",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible name for the icon-only close control."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-announcement-padding-y", "default": "var(--agency-ui-space-2)", "affects": "vertical padding of the bar" },
+    { "variable": "--agency-ui-announcement-padding-x", "default": "var(--agency-ui-space-4)", "affects": "inline padding of the bar" },
+    { "variable": "--agency-ui-announcement-gap", "default": "var(--agency-ui-space-3)", "affects": "gap between icon, message and link" },
+    { "variable": "--agency-ui-announcement-font-size", "default": "var(--agency-ui-text-sm)", "affects": "message scale" },
+    { "variable": "--agency-ui-announcement-background", "default": "var(--agency-ui-color-text)", "affects": "solid fill before the tone selector" },
+    { "variable": "--agency-ui-announcement-color", "default": "var(--agency-ui-color-surface)", "affects": "message ink on a solid bar" },
+    { "variable": "--agency-ui-announcement-link-color", "default": "currentColor", "affects": "link ink and underline" },
+    { "variable": "--agency-ui-announcement-radius", "default": "0", "affects": "corner radius; soft and outline presets can round it" },
+    { "variable": "--agency-ui-announcement-close-size", "default": "2rem", "affects": "close hit area" }
+  ],
+  "examples": [
+    { "tone": "contrast", "message": "Free delivery on orders over USD 50", "linkLabel": "Shop now" },
+    { "variant": "soft", "tone": "sale", "iconName": "gift", "message": "Mid-season sale: up to 30% off", "linkLabel": "Shop the sale" },
+    { "variant": "outline", "tone": "action", "iconName": "info", "message": "New collection drops Friday", "linkLabel": "Get early access", "dismissible": false }
+  ]
+}

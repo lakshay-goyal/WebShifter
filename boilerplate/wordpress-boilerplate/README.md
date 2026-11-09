@@ -178,6 +178,8 @@ Secrets belong in `.env` / the host's secret manager, never in `agency.config.js
 | `blocks` | Agency Gutenberg Blocks | design | mu-plugin | Three build-free dynamic Gutenberg blocks (hero, feature grid, CTA) registered from `block.json` with server-side rendering. |
 | `cdn` | CDN & Cache Purging | performance | mu-plugin | Edge cache integration: Cloudflare/Fastly/custom purges on content changes, response headers and a preview cache-bypass cookie. |
 | `comments` | Comment Policy | content | mu-plugin | Controls comment windows, pingbacks, author website fields, existing comment visibility and the comments admin menu. |
+| `commerce` | Commerce Services | commerce | mu-plugin | Reusable WooCommerce domain layer: catalogue queries and filters, cart/coupon mutation, wishlist, auth, checkout state, orders and section adapters. |
+| `components` | Agency UI Components | design | mu-plugin | Theme-agnostic token-driven primitives and 14 e-commerce sections as PHP renderers, dynamic blocks and scoped CSS. |
 | `consent` | Consent Banner | marketing | mu-plugin | Accessible cookie consent banner with category preferences, a cookie/localStorage store, a `window.agencyConsent` API and category script deferral. |
 | `core` | Agency Core | foundation | mu-plugin | Runtime helpers, health endpoint and the read-only block inspector. Always enabled. |
 | `crm-webhooks` | CRM Webhooks | integration | mu-plugin | Outbound JSON webhooks for orders, users, forms and published content, with HMAC signatures, retries and a private delivery log. |

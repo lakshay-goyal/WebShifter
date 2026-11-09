@@ -1,0 +1,163 @@
+{
+  "id": "account-nav",
+  "title": "Account navigation",
+  "category": "sections",
+  "description": "A customer account header and navigation with avatar, order and spend summary, address, payment, download and wishlist links plus sign-out.",
+  "icon": "admin-users",
+  "keywords": ["account", "customer", "navigation", "orders", "addresses", "wishlist", "logout"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "layout",
+      "label": "Layout",
+      "type": "string",
+      "default": "sidebar",
+      "values": ["sidebar", "tabs", "compact"],
+      "description": "sidebar is the account column, tabs is a horizontal strip and compact is a single band."
+    },
+    {
+      "name": "active",
+      "label": "Active item",
+      "type": "string",
+      "default": "dashboard",
+      "control": "text",
+      "description": "Key or label of the current account section."
+    },
+    {
+      "name": "showAvatar",
+      "label": "Show avatar",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the customer avatar when a URL is supplied."
+    },
+    {
+      "name": "showOrders",
+      "label": "Show orders",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the orders link."
+    },
+    {
+      "name": "showDownloads",
+      "label": "Show downloads",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the downloads link."
+    },
+    {
+      "name": "showAddresses",
+      "label": "Show addresses",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the addresses link."
+    },
+    {
+      "name": "showPayment",
+      "label": "Show payment methods",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the payment methods link."
+    },
+    {
+      "name": "showWishlist",
+      "label": "Show wishlist",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the wishlist link."
+    },
+    {
+      "name": "showLogout",
+      "label": "Show sign out",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the sign-out link."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "My account",
+      "control": "text",
+      "format": "text"
+    },
+    "userName": {
+      "label": "User name",
+      "type": "string",
+      "default": "Alex Morgan",
+      "control": "text",
+      "format": "text"
+    },
+    "userEmail": {
+      "label": "User email",
+      "type": "string",
+      "default": "alex@example.test",
+      "control": "text",
+      "format": "text"
+    },
+    "avatarUrl": {
+      "label": "Avatar URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url"
+    },
+    "items": {
+      "label": "Navigation items",
+      "type": "array",
+      "default": [
+        { "key": "dashboard", "label": "Dashboard", "url": "/my-account", "icon": "home", "count": 0, "badge": "", "selected": true },
+        { "key": "orders", "label": "Orders", "url": "/my-account/orders", "icon": "package", "count": 3, "badge": "", "selected": false },
+        { "key": "downloads", "label": "Downloads", "url": "/my-account/downloads", "icon": "download", "count": 0, "badge": "", "selected": false },
+        { "key": "edit-address", "label": "Addresses", "url": "/my-account/edit-address", "icon": "map-pin", "count": 0, "badge": "", "selected": false },
+        { "key": "payment-methods", "label": "Payment methods", "url": "/my-account/payment-methods", "icon": "credit-card", "count": 0, "badge": "", "selected": false },
+        { "key": "wishlist", "label": "Wishlist", "url": "/my-account/wishlist", "icon": "heart", "count": 0, "badge": "4", "selected": false },
+        { "key": "customer-logout", "label": "Sign out", "url": "/my-account/customer-logout", "icon": "logout", "count": 0, "badge": "", "selected": false }
+      ],
+      "control": "json",
+      "description": "Navigation objects as JSON: key, label, url, icon, count, badge and selected."
+    },
+    "logoutUrl": {
+      "label": "Logout URL",
+      "type": "string",
+      "default": "/my-account/customer-logout",
+      "control": "url",
+      "format": "url"
+    },
+    "logoutLabel": {
+      "label": "Logout label",
+      "type": "string",
+      "default": "Sign out",
+      "control": "text",
+      "format": "text"
+    },
+    "ordersCount": {
+      "label": "Orders count",
+      "type": "integer",
+      "default": 3,
+      "min": 0,
+      "description": "Number of customer orders shown in the summary."
+    },
+    "totalSpent": {
+      "label": "Total spent",
+      "type": "string",
+      "default": "USD 184.00",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-account-nav-width", "default": "17rem", "affects": "sidebar width" },
+    { "variable": "--agency-ui-account-nav-padding", "default": "var(--agency-ui-card-padding)", "affects": "panel padding" },
+    { "variable": "--agency-ui-account-nav-radius", "default": "var(--agency-ui-radius-card)", "affects": "panel and item radius" },
+    { "variable": "--agency-ui-account-nav-border", "default": "var(--agency-ui-color-border)", "affects": "panel frame and separators" },
+    { "variable": "--agency-ui-account-nav-avatar-size", "default": "3rem", "affects": "avatar diameter" },
+    { "variable": "--agency-ui-account-nav-muted", "default": "var(--agency-ui-color-text-muted)", "affects": "email and stat labels" },
+    { "variable": "--agency-ui-account-nav-gap", "default": "var(--agency-ui-space-1)", "affects": "space between navigation items" }
+  ],
+  "examples": [
+    { "layout": "sidebar", "active": "dashboard" },
+    { "layout": "tabs", "active": "orders" },
+    { "layout": "compact", "showAvatar": false, "showWishlist": false }
+  ]
+}

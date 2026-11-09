@@ -1,0 +1,280 @@
+{
+  "id": "auth-form",
+  "title": "Auth form",
+  "category": "sections",
+  "description": "A login, registration, lost-password or reset-password section with validation hooks, remember, terms, social options and a switch link.",
+  "icon": "lock",
+  "keywords": ["login", "register", "account", "password", "auth", "sign in", "customer"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "mode",
+      "label": "Mode",
+      "type": "string",
+      "default": "login",
+      "values": ["login", "register", "lost"],
+      "description": "Which credential flow to render: sign in, create account or request a reset link."
+    },
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "card",
+      "values": ["card", "split", "inline"],
+      "description": "card is a centred panel, split pairs the form with a statement and inline is a compact band."
+    },
+    {
+      "name": "showRemember",
+      "label": "Show remember me",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the remember-me checkbox on the login form."
+    },
+    {
+      "name": "showForgot",
+      "label": "Show forgot password",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the forgot-password link on the login form."
+    },
+    {
+      "name": "showSocial",
+      "label": "Show social sign-in",
+      "type": "boolean",
+      "default": false,
+      "description": "Render social provider links when the social array is supplied."
+    },
+    {
+      "name": "showTerms",
+      "label": "Show terms",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the terms checkbox on registration."
+    },
+    {
+      "name": "showName",
+      "label": "Show name",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the name field on registration."
+    },
+    {
+      "name": "showPhone",
+      "label": "Show phone",
+      "type": "boolean",
+      "default": false,
+      "description": "Render an optional phone field on registration."
+    },
+    {
+      "name": "showPasswordConfirm",
+      "label": "Show password confirmation",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the repeat-password field on registration."
+    },
+    {
+      "name": "requireTerms",
+      "label": "Require terms",
+      "type": "boolean",
+      "default": true,
+      "description": "Make the registration terms checkbox required."
+    },
+    {
+      "name": "registerOpen",
+      "label": "Registration open",
+      "type": "boolean",
+      "default": true,
+      "description": "Expose whether account creation is currently allowed."
+    },
+    {
+      "name": "method",
+      "label": "Form method",
+      "type": "string",
+      "default": "post",
+      "values": ["post", "get"],
+      "description": "Native form method used when JavaScript is unavailable."
+    }
+  ],
+  "slots": {
+    "actionUrl": {
+      "label": "Form action",
+      "type": "string",
+      "default": "/my-account",
+      "control": "url",
+      "format": "url"
+    },
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Welcome back",
+      "control": "text",
+      "format": "text"
+    },
+    "subtitle": {
+      "label": "Subtitle",
+      "type": "string",
+      "default": "Sign in to continue to your account.",
+      "control": "textarea",
+      "format": "text"
+    },
+    "emailLabel": {
+      "label": "Email label",
+      "type": "string",
+      "default": "Email address",
+      "control": "text",
+      "format": "text"
+    },
+    "passwordLabel": {
+      "label": "Password label",
+      "type": "string",
+      "default": "Password",
+      "control": "text",
+      "format": "text"
+    },
+    "nameLabel": {
+      "label": "Name label",
+      "type": "string",
+      "default": "Full name",
+      "control": "text",
+      "format": "text"
+    },
+    "phoneLabel": {
+      "label": "Phone label",
+      "type": "string",
+      "default": "Phone",
+      "control": "text",
+      "format": "text"
+    },
+    "rememberLabel": {
+      "label": "Remember label",
+      "type": "string",
+      "default": "Remember me",
+      "control": "text",
+      "format": "text"
+    },
+    "forgotLabel": {
+      "label": "Forgot label",
+      "type": "string",
+      "default": "Forgot password?",
+      "control": "text",
+      "format": "text"
+    },
+    "forgotUrl": {
+      "label": "Forgot URL",
+      "type": "string",
+      "default": "/my-account/lost-password",
+      "control": "url",
+      "format": "url"
+    },
+    "submitLabel": {
+      "label": "Submit label",
+      "type": "string",
+      "default": "Sign in",
+      "control": "text",
+      "format": "text"
+    },
+    "registerLabel": {
+      "label": "Register label",
+      "type": "string",
+      "default": "Create an account",
+      "control": "text",
+      "format": "text"
+    },
+    "registerUrl": {
+      "label": "Register URL",
+      "type": "string",
+      "default": "/my-account",
+      "control": "url",
+      "format": "url"
+    },
+    "loginLabel": {
+      "label": "Login label",
+      "type": "string",
+      "default": "Sign in",
+      "control": "text",
+      "format": "text"
+    },
+    "loginUrl": {
+      "label": "Login URL",
+      "type": "string",
+      "default": "/my-account",
+      "control": "url",
+      "format": "url"
+    },
+    "socialLabel": {
+      "label": "Social label",
+      "type": "string",
+      "default": "Or continue with",
+      "control": "text",
+      "format": "text"
+    },
+    "social": {
+      "label": "Social providers",
+      "type": "array",
+      "default": [
+        { "label": "Google", "url": "#", "icon": "external" },
+        { "label": "Apple", "url": "#", "icon": "external" }
+      ],
+      "control": "json",
+      "description": "Provider objects as JSON: label, url and trusted icon."
+    },
+    "termsLabel": {
+      "label": "Terms label",
+      "type": "string",
+      "default": "I agree to the terms and privacy policy.",
+      "control": "text",
+      "format": "text"
+    },
+    "termsUrl": {
+      "label": "Terms URL",
+      "type": "string",
+      "default": "/terms",
+      "control": "url",
+      "format": "url"
+    },
+    "notice": {
+      "label": "Notice",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional informational message above the form."
+    },
+    "error": {
+      "label": "Error",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional validation message above the form."
+    },
+    "redirect": {
+      "label": "Redirect",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "attr"
+    },
+    "nonce": {
+      "label": "Nonce",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-auth-form-width", "default": "26rem", "affects": "maximum card width" },
+    { "variable": "--agency-ui-auth-form-padding", "default": "var(--agency-ui-card-padding)", "affects": "card padding" },
+    { "variable": "--agency-ui-auth-form-radius", "default": "var(--agency-ui-radius-card)", "affects": "card radius" },
+    { "variable": "--agency-ui-auth-form-border", "default": "var(--agency-ui-color-border)", "affects": "card and field frame" },
+    { "variable": "--agency-ui-auth-form-gap", "default": "var(--agency-ui-space-3)", "affects": "space between fields" },
+    { "variable": "--agency-ui-auth-form-muted", "default": "var(--agency-ui-color-text-muted)", "affects": "subtitle and help ink" },
+    { "variable": "--agency-ui-auth-form-split-gap", "default": "var(--agency-ui-space-10)", "affects": "space in the split variant" }
+  ],
+  "examples": [
+    { "mode": "login" },
+    { "mode": "register", "showPhone": true },
+    { "mode": "lost", "showRemember": false, "showForgot": false }
+  ]
+}

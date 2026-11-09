@@ -1,0 +1,379 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "commerce",
+  "name": "Commerce Services",
+  "version": "1.0.0",
+  "description": "Reusable storefront domain layer: catalogue queries and filters, money formatting, cart mutations, coupons, wishlist, customer authentication, checkout state, orders and address book. Every behaviour is a typed setting or filter.",
+  "category": "commerce",
+  "type": "mu-plugin",
+  "entry": "commerce.php",
+  "requires": ["core", "woocommerce"],
+  "recommends": ["components", "email", "crm-webhooks"],
+  "conflicts": [],
+  "requiresPlugins": ["woocommerce"],
+  "composer": [],
+  "tags": ["commerce", "cart", "checkout", "auth", "wishlist", "orders", "catalogue", "rest"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Load the commerce domain layer, REST routes and optional shortcodes."
+    },
+    "enqueue_assets": {
+      "type": "boolean",
+      "default": true,
+      "label": "Load front-end assets",
+      "description": "Enqueue the progressive-enhancement script and utility stylesheet on storefront requests."
+    },
+    "enable_shortcodes": {
+      "type": "boolean",
+      "default": true,
+      "label": "Register shortcodes",
+      "description": "Expose [agency_commerce_*] shortcodes so any theme or pattern can render a section without writing PHP."
+    },
+    "rest_enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enable REST routes",
+      "description": "Register the agency/v1 cart, wishlist, auth, account, checkout and catalogue routes."
+    },
+    "store_currency": {
+      "type": "string",
+      "default": "",
+      "label": "Display currency",
+      "description": "ISO 4217 code used for formatting when it differs from the WooCommerce currency. Leave empty to follow WooCommerce."
+    },
+    "price_decimals": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 4,
+      "label": "Price decimals",
+      "description": "Number of decimal places used by the reusable money formatter."
+    },
+    "price_decimal_separator": {
+      "type": "string",
+      "default": ".",
+      "label": "Decimal separator",
+      "description": "Character placed before the decimal digits, for example a comma in many European locales."
+    },
+    "price_thousand_separator": {
+      "type": "string",
+      "default": ",",
+      "label": "Thousand separator",
+      "description": "Character grouping thousands. Use an empty string to disable grouping."
+    },
+    "price_display_mode": {
+      "type": "string",
+      "default": "auto",
+      "enum": ["auto", "incl", "excl"],
+      "label": "Tax display mode",
+      "description": "auto follows the WooCommerce tax display setting. incl and excl are explicit for catalogue summaries."
+    },
+    "catalog_page_size": {
+      "type": "integer",
+      "default": 12,
+      "minimum": 1,
+      "maximum": 100,
+      "label": "Catalogue page size",
+      "description": "Default number of products returned by catalogue queries and grids."
+    },
+    "low_stock_threshold": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 100,
+      "label": "Low stock threshold",
+      "description": "Quantity at or below which a product badge says how many are left. Set 0 to disable the badge."
+    },
+    "product_image_ratio": {
+      "type": "string",
+      "default": "4 / 3",
+      "enum": ["4 / 3", "1 / 1", "4 / 5", "3 / 4", "16 / 9"],
+      "label": "Catalogue image ratio",
+      "description": "Default media ratio passed to product cards and product detail galleries."
+    },
+    "enable_reviews": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enable reviews",
+      "description": "Expose review summaries through the commerce templates and show review sections when the product has reviews."
+    },
+    "enable_wishlist": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enable wishlist",
+      "description": "Allow logged-in customers and guests to save products through the wishlist service and REST route."
+    },
+    "wishlist_storage": {
+      "type": "string",
+      "default": "user_meta",
+      "enum": ["user_meta", "session"],
+      "label": "Wishlist storage",
+      "description": "user_meta persists per customer. session uses the WooCommerce session where available and falls back to a signed guest cookie."
+    },
+    "wishlist_max_items": {
+      "type": "integer",
+      "default": 50,
+      "minimum": 0,
+      "maximum": 500,
+      "label": "Wishlist limit",
+      "description": "Maximum number of saved product ids per customer. Set 0 to disable new saves."
+    },
+    "wishlist_ttl_days": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 365,
+      "label": "Guest wishlist lifetime",
+      "description": "Days a guest wishlist survives before the cookie token and transient expire."
+    },
+    "cart_page": {
+      "type": "string",
+      "default": "cart",
+      "label": "Cart page slug",
+      "description": "WooCommerce page slug used for cart links. Leave the default when the standard Woo pages are installed."
+    },
+    "checkout_page": {
+      "type": "string",
+      "default": "checkout",
+      "label": "Checkout page slug",
+      "description": "WooCommerce page slug used for checkout links."
+    },
+    "account_page": {
+      "type": "string",
+      "default": "my-account",
+      "label": "Account page slug",
+      "description": "WooCommerce page slug used for login, registration and customer account links."
+    },
+    "shop_page": {
+      "type": "string",
+      "default": "shop",
+      "label": "Shop page slug",
+      "description": "Catalogue landing page slug used by filters, breadcrumbs and empty states."
+    },
+    "add_to_cart_redirect": {
+      "type": "string",
+      "default": "none",
+      "enum": ["none", "cart", "checkout", "url"],
+      "label": "After add to cart",
+      "description": "Where the progressive enhancement script sends the customer after a successful add. none keeps the current page and updates the mini cart."
+    },
+    "add_to_cart_redirect_url": {
+      "type": "string",
+      "default": "",
+      "label": "Custom add-to-cart redirect",
+      "description": "Absolute or relative URL used when add_to_cart_redirect is url. Empty falls back to the current page."
+    },
+    "mini_cart_mode": {
+      "type": "string",
+      "default": "drawer",
+      "enum": ["drawer", "page", "none"],
+      "label": "Mini cart",
+      "description": "drawer opens the cart drawer component, page links to the cart page and none hides the mini cart trigger."
+    },
+    "free_shipping_threshold": {
+      "type": "number",
+      "default": 0,
+      "minimum": 0,
+      "label": "Free shipping threshold",
+      "description": "Subtotal at which the cart progress message says shipping is free. Set 0 to hide the progress message."
+    },
+    "coupons_enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enable coupons",
+      "description": "Allow the cart service and REST route to apply and remove coupon codes."
+    },
+    "checkout_guest": {
+      "type": "boolean",
+      "default": true,
+      "label": "Guest checkout",
+      "description": "Allow signed-out customers to submit checkout. Turn off for membership and B2B stores."
+    },
+    "checkout_terms_page": {
+      "type": "string",
+      "default": "",
+      "label": "Terms page slug",
+      "description": "Optional page slug linked from the checkout terms checkbox. Empty falls back to the WooCommerce terms page setting."
+    },
+    "checkout_phone_required": {
+      "type": "boolean",
+      "default": false,
+      "label": "Require checkout phone",
+      "description": "Make the billing phone field required in the checkout field map and validation."
+    },
+    "checkout_newsletter_opt_in": {
+      "type": "boolean",
+      "default": false,
+      "label": "Checkout newsletter opt-in",
+      "description": "Show an optional marketing consent field in the checkout field map."
+    },
+    "auth_allow_registration": {
+      "type": "boolean",
+      "default": true,
+      "label": "Allow registration",
+      "description": "Allow the registration service when WordPress registration is also open."
+    },
+    "auth_require_terms": {
+      "type": "boolean",
+      "default": true,
+      "label": "Require account terms",
+      "description": "Require the terms checkbox on registration and expose the terms URL to the auth section."
+    },
+    "auth_min_password_length": {
+      "type": "integer",
+      "default": 8,
+      "minimum": 6,
+      "maximum": 72,
+      "label": "Minimum password length",
+      "description": "Minimum number of characters accepted by the registration and password reset services."
+    },
+    "auth_login_redirect": {
+      "type": "string",
+      "default": "",
+      "label": "After login",
+      "description": "Relative or absolute destination after login. Empty uses the account page."
+    },
+    "auth_logout_redirect": {
+      "type": "string",
+      "default": "",
+      "label": "After logout",
+      "description": "Relative or absolute destination after logout. Empty uses the site home page."
+    },
+    "auth_rate_limit": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 1000,
+      "label": "Auth attempts per window",
+      "description": "Maximum login, registration and password-reset attempts per IP in the rate-limit window."
+    },
+    "auth_rate_window": {
+      "type": "integer",
+      "default": 300,
+      "minimum": 10,
+      "maximum": 86400,
+      "label": "Auth rate window (seconds)",
+      "description": "Length of the fixed rate-limit window for authentication attempts."
+    },
+    "catalog_filters": {
+      "type": "array",
+      "default": ["category", "price", "rating", "stock", "attribute"],
+      "items": { "type": "string" },
+      "label": "Catalogue filters",
+      "description": "Filter groups exposed by the filter service and the product-filters section. Unknown values are ignored."
+    },
+    "footer_menu_location": {
+      "type": "string",
+      "default": "footer",
+      "label": "Footer menu location",
+      "description": "Navigation menu location rendered as footer columns. Leave empty to rely on the component's JSON columns."
+    },
+    "footer_legal_menu_location": {
+      "type": "string",
+      "default": "legal",
+      "label": "Legal menu location",
+      "description": "Navigation menu location rendered as the footer legal row."
+    },
+    "delivery_note": {
+      "type": "string",
+      "default": "Free delivery over {threshold}",
+      "label": "Delivery note",
+      "description": "Product-level delivery line. {threshold} is replaced by the formatted free-shipping threshold. Leave empty to hide."
+    },
+    "returns_note": {
+      "type": "string",
+      "default": "30-day returns",
+      "label": "Returns note",
+      "description": "Trust note shown in product detail sections. Leave empty to hide."
+    },
+    "dispatch_note": {
+      "type": "string",
+      "default": "Dispatches in 1–2 business days",
+      "label": "Dispatch note",
+      "description": "Dispatch expectation shown in product detail sections. Leave empty to hide."
+    },
+    "announcement_enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Announcement bar",
+      "description": "Render the announcement section when the shortcode or template is used."
+    },
+    "announcement_text": {
+      "type": "string",
+      "default": "Free delivery on orders over {threshold}",
+      "label": "Announcement message",
+      "description": "Message for the announcement section. {threshold} is replaced by the formatted free-shipping threshold."
+    },
+    "announcement_label": {
+      "type": "string",
+      "default": "Shop the collection",
+      "label": "Announcement link label",
+      "description": "Visible label for the announcement link. Leave empty to show the message only."
+    },
+    "announcement_url": {
+      "type": "string",
+      "default": "",
+      "label": "Announcement link URL",
+      "description": "Destination for the announcement link. Empty uses the shop page."
+    },
+    "announcement_tone": {
+      "type": "string",
+      "default": "contrast",
+      "enum": ["contrast", "action", "sale", "success", "warning", "soft", "outline"],
+      "label": "Announcement tone",
+      "description": "Colour treatment for the announcement bar."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "description": "Standard WooCommerce storefront with guest checkout, drawer mini cart and reviews.",
+      "settings": {}
+    },
+    "storefront": {
+      "label": "Storefront",
+      "description": "Balanced direct-to-consumer defaults: drawer cart, guest checkout, wishlist and reviews.",
+      "settings": {
+        "mini_cart_mode": "drawer",
+        "checkout_guest": true,
+        "enable_reviews": true,
+        "enable_wishlist": true,
+        "catalog_page_size": 12
+      }
+    },
+    "marketplace": {
+      "label": "Marketplace",
+      "description": "Denser catalogue with square media, a larger page size and a visible wishlist.",
+      "settings": {
+        "product_image_ratio": "1 / 1",
+        "catalog_page_size": 24,
+        "enable_wishlist": true,
+        "mini_cart_mode": "drawer"
+      }
+    },
+    "membership": {
+      "label": "Membership",
+      "description": "Accounts-first store: no guest checkout, terms required and a persistent wishlist.",
+      "settings": {
+        "checkout_guest": false,
+        "auth_require_terms": true,
+        "wishlist_storage": "user_meta",
+        "enable_wishlist": true
+      }
+    },
+    "minimal": {
+      "label": "Minimal",
+      "description": "Catalogue-first store with a page mini cart, no wishlist and no reviews.",
+      "settings": {
+        "mini_cart_mode": "page",
+        "enable_wishlist": false,
+        "enable_reviews": false,
+        "catalog_page_size": 16
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/client.schema.json",
+  "name": "example-store",
+  "extends": "../../agency.config.json",
+  "include": [
+    "backups",
+    "cdn",
+    "commerce",
+    "crm-webhooks",
+    "privacy",
+    "search",
+    "woocommerce"
+  ],
+  "exclude": ["comments", "maintenance"],
+  "presets": {
+    "commerce": "storefront"
+  },
+  "settings": {
+    "core": {
+      "brand_name": "Atelier Store"
+    },
+    "woocommerce": {
+      "enabled": true,
+      "declare_hpos_compatibility": true,
+      "disable_cart_fragments": true,
+      "checkout_company_field": "optional"
+    },
+    "analytics": {
+      "provider": "ga4",
+      "measurement_id": "G-XXXXXXXXXX",
+      "respect_consent": true
+    },
+    "consent": {
+      "position": "bottom",
+      "require_explicit": true
+    },
+    "crm-webhooks": {
+      "enabled": true,
+      "endpoints": [
+        {
+          "url": "https://hooks.example.test/woocommerce",
+          "secret": "replace-me",
+          "events": ["order.created", "order.status_changed", "user.registered"]
+        }
+      ]
+    },
+    "cdn": {
+      "provider": "cloudflare",
+      "purge_on_post_save": true
+    },
+    "backups": {
+      "schedule": "daily",
+      "retention_days": 14
+    }
+  },
+  "notes": "Native WooCommerce store with consent-gated analytics, CRM webhooks and CDN purge."
+}

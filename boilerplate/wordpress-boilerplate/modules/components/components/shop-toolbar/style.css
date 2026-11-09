@@ -1,0 +1,196 @@
+/*
+ * Shop toolbar — sections/shop-toolbar
+ *
+ * The toolbar keeps result context, sort and view controls on one line and lets
+ * active filter chips wrap underneath. Every value is a token.
+ */
+
+.agency-ui-shop-toolbar {
+  --agency-ui-shop-toolbar-gap: var(--agency-ui-space-3);
+  --agency-ui-shop-toolbar-padding-y: var(--agency-ui-space-3);
+  --agency-ui-shop-toolbar-padding-x: 0;
+  --agency-ui-shop-toolbar-border: var(--agency-ui-color-border);
+  --agency-ui-shop-toolbar-background: var(--agency-ui-color-surface);
+  --agency-ui-shop-toolbar-chip-radius: var(--agency-ui-radius-pill);
+  --agency-ui-shop-toolbar-label-color: var(--agency-ui-color-text-muted);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--agency-ui-shop-toolbar-gap);
+  padding-block: var(--agency-ui-shop-toolbar-padding-y);
+  padding-inline: var(--agency-ui-shop-toolbar-padding-x);
+  border-block-end: var(--agency-ui-border-thin) solid var(--agency-ui-shop-toolbar-border);
+  color: var(--agency-ui-color-text);
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-shop-toolbar[data-sticky="true"] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--agency-ui-z-sticky);
+  background: var(--agency-ui-shop-toolbar-background);
+}
+
+.agency-ui-shop-toolbar__leading,
+.agency-ui-shop-toolbar__trailing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--agency-ui-shop-toolbar-gap);
+  min-inline-size: 0;
+}
+
+.agency-ui-shop-toolbar__filters {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--agency-ui-space-1);
+  min-block-size: 2.5rem;
+  padding-inline: var(--agency-ui-space-3);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-shop-toolbar-border);
+  border-radius: var(--agency-ui-radius-control);
+  color: inherit;
+  text-decoration: none;
+  font-weight: var(--agency-ui-weight-medium);
+}
+
+.agency-ui-shop-toolbar__filters svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.agency-ui-shop-toolbar__filters:hover {
+  background: var(--agency-ui-color-surface-subtle);
+}
+
+.agency-ui-shop-toolbar__count {
+  margin: 0;
+  color: var(--agency-ui-shop-toolbar-label-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.agency-ui-shop-toolbar__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--agency-ui-space-2);
+  margin: 0;
+}
+
+.agency-ui-shop-toolbar__sort-label {
+  color: var(--agency-ui-shop-toolbar-label-color);
+  white-space: nowrap;
+}
+
+.agency-ui-shop-toolbar__select {
+  min-block-size: 2.5rem;
+  padding-block: var(--agency-ui-space-1);
+  padding-inline: var(--agency-ui-space-2);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-shop-toolbar-border);
+  border-radius: var(--agency-ui-radius-control);
+  background: var(--agency-ui-color-surface);
+  color: var(--agency-ui-color-text);
+  font: inherit;
+}
+
+.agency-ui-shop-toolbar__select:focus-visible,
+.agency-ui-shop-toolbar__filters:focus-visible,
+.agency-ui-shop-toolbar__view:focus-visible,
+.agency-ui-shop-toolbar__chip:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-shop-toolbar__apply {
+  min-block-size: 2.5rem;
+  padding-inline: var(--agency-ui-space-2);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-shop-toolbar-border);
+  border-radius: var(--agency-ui-radius-control);
+  background: var(--agency-ui-color-surface);
+  font: inherit;
+}
+
+.agency-ui-shop-toolbar__views {
+  display: inline-flex;
+  gap: var(--agency-ui-space-1);
+}
+
+.agency-ui-shop-toolbar__view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: var(--agency-ui-border-thin) solid transparent;
+  border-radius: var(--agency-ui-radius-control);
+  color: var(--agency-ui-shop-toolbar-label-color);
+}
+
+.agency-ui-shop-toolbar__view[aria-current="true"] {
+  border-color: var(--agency-ui-shop-toolbar-border);
+  background: var(--agency-ui-color-surface-subtle);
+  color: var(--agency-ui-color-text);
+}
+
+.agency-ui-shop-toolbar__view svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.agency-ui-shop-toolbar__active {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--agency-ui-space-2);
+}
+
+.agency-ui-shop-toolbar__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--agency-ui-space-1);
+  min-block-size: 1.75rem;
+  padding-inline: var(--agency-ui-space-2);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-shop-toolbar-border);
+  border-radius: var(--agency-ui-shop-toolbar-chip-radius);
+  color: var(--agency-ui-color-text);
+  text-decoration: none;
+  font-size: var(--agency-ui-text-xs);
+}
+
+.agency-ui-shop-toolbar__chip:hover {
+  border-color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-shop-toolbar__chip svg {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+
+.agency-ui-shop-toolbar__clear {
+  color: var(--agency-ui-color-action);
+  font-size: var(--agency-ui-text-xs);
+  font-weight: var(--agency-ui-weight-strong);
+  text-decoration: none;
+}
+
+.agency-ui-shop-toolbar__clear:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 40rem) {
+  .agency-ui-shop-toolbar__trailing {
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+
+  .agency-ui-shop-toolbar__sort {
+    flex: 1 1 auto;
+  }
+
+  .agency-ui-shop-toolbar__select {
+    inline-size: 100%;
+  }
+}

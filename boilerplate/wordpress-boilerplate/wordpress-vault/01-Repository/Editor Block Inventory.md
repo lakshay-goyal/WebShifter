@@ -27,8 +27,9 @@ individual contracts rather than guessing attributes from a screenshot.
 ## Component blocks (`modules/components`)
 
 The `components` service registers **one dynamic block per component manifest**
-under the `agency-ui/*` namespace. There are 45 blocks, generated at runtime by
-`Blocks::register()` from `components/*/component.json`. Examples:
+under the `agency-ui/*` namespace. There are 59 blocks (45 primitives and 14
+`agency-ui/*` e-commerce sections), generated at runtime by `Blocks::register()`
+from `components/*/component.json`. Examples:
 
 - `agency-ui/button`, `agency-ui/card`, `agency-ui/badge`
 - `agency-ui/text-input`, `agency-ui/checkbox`, `agency-ui/search-input`

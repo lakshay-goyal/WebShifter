@@ -3,7 +3,7 @@
   "id": "components",
   "name": "Agency UI Components",
   "version": "1.0.0",
-  "description": "A theme-agnostic, token-driven component package with 45 shadcn-style primitives, tunable props and per-client presets. Every component is a PHP renderer, a dynamic Gutenberg block and a scoped stylesheet.",
+  "description": "A theme-agnostic, token-driven component package with 59 shadcn-style primitives and full e-commerce sections, tunable props and per-client presets. Every component is a PHP renderer, a dynamic Gutenberg block and a scoped stylesheet.",
   "category": "design",
   "type": "mu-plugin",
   "entry": "components.php",

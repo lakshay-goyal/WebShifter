@@ -5,8 +5,8 @@ ports the complete Starter Shifter design-system component library into
 WordPress as **one manifest, one PHP renderer and one dynamic Gutenberg block per
 component**, with a tunable CSS-variable layer instead of hard-coded branding.
 
-- **45 components** across actions, forms, navigation, feedback, content,
-  overlays and commerce.
+- **59 components** across actions, forms, navigation, feedback, content,
+  commerce, overlays and 14 full e-commerce sections.
 - **Shadcn-style props**: `variant`, `size`, `tone`, `shape`, `state`,
   `align`, `loading`, `disabled`, `selected`, `density`-aware tokens and more,
   depending on the component.
@@ -200,6 +200,35 @@ All settings are per-client and are read through `agency_config('components', ..
 The presets live in `tokens/presets.json`. Add a client personality by adding an
 entry there; the settings enum in `module.json` should be extended at the same
 time.
+
+## E-commerce sections
+
+The package also ships 14 full sections. They are still one manifest, one PHP
+template and one stylesheet, but they compose primitives (product-card, price,
+rating, cart-item, quantity-selector, variant-picker, empty-state) into complete
+storefront regions:
+
+| Section | Composes |
+| --- | --- |
+| `announcement-bar` | icon, link, dismiss |
+| `category-nav` | recursive category tree, counts, images |
+| `site-footer` | brand, columns, newsletter, social, payments, legal |
+| `product-grid` | heading, product-card grid/list/carousel, empty state |
+| `shop-toolbar` | result count, sort, view switch, active chips |
+| `product-filters` | native filter form, categories, price, rating, stock, attributes |
+| `product-detail` | gallery, rating, price, variants, quantity, add-to-cart, trust, tabs |
+| `reviews-summary` | average, histogram, review list, verified badges |
+| `cart-drawer` | cart-item list, free-shipping progress, coupon, totals |
+| `order-summary` | line recap, coupons, totals, checkout/edit actions |
+| `order-list` | account order history, status, actions |
+| `checkout-form` | grouped fields, gateways, terms, order review |
+| `auth-form` | login, registration, lost password |
+| `account-nav` | avatar, stats, account menu, sign out |
+
+The `commerce` service block maps live WooCommerce data onto these sections
+through `agency_commerce_render('product-detail', ['id' => 42])`. You can also
+insert any section from the editor and tune it without the commerce block; the
+section renders sample values until it is wired.
 
 ## Adding a component
 

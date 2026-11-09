@@ -1,7 +1,7 @@
 ---
 title: "Repository code map"
 type: "repository"
-updated: "2026-11-08"
+updated: "2026-11-09"
 status: "guidance"
 summary: "Locate authoritative configuration, behavior, presentation, infrastructure, and generated output."
 sources: []
@@ -20,7 +20,8 @@ api_versions: []
 | `bin/agency.mjs` | Registry, resolver, generators, scaffolder, WP wrapper | Shared platform code; change deliberately |
 | `modules/<id>/module.json` | Typed settings, dependencies, presets | Read before implementation |
 | `modules/<id>/<id>.php` | Durable service behavior | Edit original source only |
-| `modules/components/` | Theme-agnostic UI component package, dynamic blocks, tokens and renderer | Read the component contract before adding a component |
+| `modules/components/` | Theme-agnostic UI component package, 59 primitives/sections, dynamic blocks, tokens and renderer | Read the component contract before adding a component |
+| `modules/commerce/` | WooCommerce domain services plus section adapters and REST routes | Read `lib/` before changing store behavior |
 | `wordpress/themes/agency-block-theme/` | `theme.json`, CSS, templates, parts, patterns | Own UI and presentation |
 | `packages/design-tokens/tokens.json` | Canonical design values | Generate outputs, then review/apply |
 | `wordpress/site/composer.json` and lock | Bedrock and core dependency graph | Review declared and locked versions separately |

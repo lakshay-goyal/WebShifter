@@ -1,0 +1,135 @@
+{
+  "id": "category-nav",
+  "title": "Category navigation",
+  "category": "sections",
+  "description": "A shop category strip, mega menu or sidebar with nested children, optional icons, counts and category imagery.",
+  "icon": "category",
+  "keywords": ["category", "navigation", "mega menu", "shop", "catalogue", "sidebar", "collections"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "layout",
+      "label": "Layout",
+      "type": "string",
+      "default": "bar",
+      "values": ["bar", "mega", "sidebar"],
+      "description": "bar is a horizontal row, mega opens a multi-column panel and sidebar is a vertical catalogue tree."
+    },
+    {
+      "name": "showIcons",
+      "label": "Show icons",
+      "type": "boolean",
+      "default": false,
+      "description": "Render a trusted icon beside each top-level category when the item supplies an icon name."
+    },
+    {
+      "name": "showCounts",
+      "label": "Show counts",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the product count as a quiet trailing number."
+    },
+    {
+      "name": "showImages",
+      "label": "Show images",
+      "type": "boolean",
+      "default": false,
+      "description": "Render category imagery in the mega layout when the item supplies an image URL."
+    },
+    {
+      "name": "sticky",
+      "label": "Sticky",
+      "type": "boolean",
+      "default": false,
+      "description": "Pin the bar to the top of the viewport on scroll."
+    },
+    {
+      "name": "depth",
+      "label": "Depth",
+      "type": "integer",
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "description": "Maximum number of nested category levels to render. Deeper input is ignored."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Shop by category",
+      "control": "text",
+      "format": "text"
+    },
+    "items": {
+      "label": "Categories",
+      "type": "array",
+      "default": [
+        {
+          "label": "New in",
+          "url": "/shop/new",
+          "count": 24,
+          "icon": "star",
+          "image": "",
+          "description": "",
+          "children": []
+        },
+        {
+          "label": "Bags",
+          "url": "/shop/bags",
+          "count": 18,
+          "icon": "bag",
+          "image": "",
+          "description": "Totes, shoulder bags and travel pieces.",
+          "children": [
+            { "label": "Totes", "url": "/shop/bags/totes", "count": 9, "icon": "", "image": "", "description": "", "children": [] },
+            { "label": "Crossbody", "url": "/shop/bags/crossbody", "count": 6, "icon": "", "image": "", "description": "", "children": [] }
+          ]
+        },
+        {
+          "label": "Accessories",
+          "url": "/shop/accessories",
+          "count": 31,
+          "icon": "gift",
+          "image": "",
+          "description": "",
+          "children": []
+        }
+      ],
+      "control": "json",
+      "description": "Category objects as JSON: label, url, count, icon, image, description and children."
+    },
+    "moreLabel": {
+      "label": "More label",
+      "type": "string",
+      "default": "All categories",
+      "control": "text",
+      "format": "text",
+      "description": "Optional trailing link. Leave empty to hide."
+    },
+    "moreUrl": {
+      "label": "More URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-category-nav-gap", "default": "var(--agency-ui-space-2)", "affects": "space between top-level categories" },
+    { "variable": "--agency-ui-category-nav-padding-y", "default": "var(--agency-ui-space-3)", "affects": "vertical padding of the bar" },
+    { "variable": "--agency-ui-category-nav-padding-x", "default": "var(--agency-ui-space-4)", "affects": "inline padding of the bar" },
+    { "variable": "--agency-ui-category-nav-radius", "default": "var(--agency-ui-radius-control)", "affects": "hover and focus surface radius" },
+    { "variable": "--agency-ui-category-nav-font-size", "default": "var(--agency-ui-text-sm)", "affects": "top-level label size" },
+    { "variable": "--agency-ui-category-nav-count-color", "default": "var(--agency-ui-color-text-muted)", "affects": "product count ink" },
+    { "variable": "--agency-ui-category-nav-child-gap", "default": "var(--agency-ui-space-1)", "affects": "space between child links" },
+    { "variable": "--agency-ui-category-nav-mega-columns", "default": "3", "affects": "number of mega-panel columns" },
+    { "variable": "--agency-ui-category-nav-sidebar-width", "default": "16rem", "affects": "sidebar inline size" },
+    { "variable": "--agency-ui-category-nav-image-size", "default": "2.5rem", "affects": "mega category thumbnail size" }
+  ],
+  "examples": [
+    { "layout": "bar" },
+    { "layout": "mega", "showImages": true },
+    { "layout": "sidebar", "showIcons": true, "showCounts": true }
+  ]
+}

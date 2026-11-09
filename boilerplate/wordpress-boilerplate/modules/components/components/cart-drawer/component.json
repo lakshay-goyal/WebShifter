@@ -1,0 +1,342 @@
+{
+  "id": "cart-drawer",
+  "title": "Cart drawer",
+  "category": "sections",
+  "description": "A complete mini-cart or cart page: line items, free-shipping progress, coupon form, totals, checkout action and an honest empty state.",
+  "icon": "cart",
+  "keywords": ["cart", "basket", "mini cart", "drawer", "checkout", "coupon", "totals", "bag"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "drawer",
+      "values": ["drawer", "panel", "page"],
+      "description": "drawer is the overlay mini-cart, panel is an inline side cart and page is the full cart page layout."
+    },
+    {
+      "name": "position",
+      "label": "Position",
+      "type": "string",
+      "default": "end",
+      "values": ["start", "end"],
+      "description": "Edge used by the drawer variant."
+    },
+    {
+      "name": "open",
+      "label": "Open",
+      "type": "boolean",
+      "default": false,
+      "description": "Initial open state. The progressive-enhancement script toggles it. Page variant is always visible."
+    },
+    {
+      "name": "showContinue",
+      "label": "Show continue link",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the continue-shopping link."
+    },
+    {
+      "name": "showCoupon",
+      "label": "Show coupon form",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the coupon code form and applied coupon list."
+    },
+    {
+      "name": "showShippingNote",
+      "label": "Show shipping note",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the shipping and tax note under the totals."
+    },
+    {
+      "name": "showProgress",
+      "label": "Show free-shipping progress",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the free-shipping progress bar when a threshold is configured."
+    },
+    {
+      "name": "stickyFooter",
+      "label": "Sticky footer",
+      "type": "boolean",
+      "default": true,
+      "description": "Keep totals and checkout pinned while the line list scrolls."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Your bag",
+      "control": "text",
+      "format": "text"
+    },
+    "closeLabel": {
+      "label": "Close label",
+      "type": "string",
+      "default": "Close cart",
+      "control": "text",
+      "format": "text"
+    },
+    "items": {
+      "label": "Cart items",
+      "type": "array",
+      "default": [
+        {
+          "variant": "compact",
+          "state": "default",
+          "lineKey": "sample-line-1",
+          "quantity": 2,
+          "min": 1,
+          "max": 10,
+          "savedForLater": false,
+          "options": [{ "label": "Colour", "value": "Forest" }],
+          "showQuantitySelector": true,
+          "title": "Everyday canvas tote",
+          "url": "/shop/everyday-canvas-tote",
+          "imageSrc": "",
+          "imageAlt": "",
+          "variantText": "Forest · One size",
+          "unitPrice": "USD 32.00",
+          "priceCurrent": "USD 64.00",
+          "priceValue": "64.00",
+          "priceCompare": "",
+          "priceOff": "",
+          "delivery": "Free delivery over USD 50",
+          "note": "",
+          "quantityPrefix": "Qty",
+          "quantityLabel": "Quantity",
+          "saveLabel": "Save for later",
+          "removeLabel": "Remove Everyday canvas tote from cart"
+        }
+      ],
+      "control": "json",
+      "description": "Cart-item argument objects as JSON. Each line is rendered with the cart-item component."
+    },
+    "itemCount": {
+      "label": "Item count",
+      "type": "string",
+      "default": "2 items",
+      "control": "text",
+      "format": "text"
+    },
+    "subtotalLabel": {
+      "label": "Subtotal label",
+      "type": "string",
+      "default": "Subtotal",
+      "control": "text",
+      "format": "text"
+    },
+    "subtotal": {
+      "label": "Subtotal",
+      "type": "string",
+      "default": "USD 64.00",
+      "control": "text",
+      "format": "text"
+    },
+    "discountLabel": {
+      "label": "Discount label",
+      "type": "string",
+      "default": "Discount",
+      "control": "text",
+      "format": "text"
+    },
+    "discount": {
+      "label": "Discount",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text"
+    },
+    "shippingLabel": {
+      "label": "Shipping label",
+      "type": "string",
+      "default": "Shipping",
+      "control": "text",
+      "format": "text"
+    },
+    "shipping": {
+      "label": "Shipping",
+      "type": "string",
+      "default": "Calculated at checkout",
+      "control": "text",
+      "format": "text"
+    },
+    "taxLabel": {
+      "label": "Tax label",
+      "type": "string",
+      "default": "Tax",
+      "control": "text",
+      "format": "text"
+    },
+    "tax": {
+      "label": "Tax",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text"
+    },
+    "totalLabel": {
+      "label": "Total label",
+      "type": "string",
+      "default": "Total",
+      "control": "text",
+      "format": "text"
+    },
+    "total": {
+      "label": "Total",
+      "type": "string",
+      "default": "USD 64.00",
+      "control": "text",
+      "format": "text"
+    },
+    "checkoutLabel": {
+      "label": "Checkout label",
+      "type": "string",
+      "default": "Checkout",
+      "control": "text",
+      "format": "text"
+    },
+    "checkoutUrl": {
+      "label": "Checkout URL",
+      "type": "string",
+      "default": "/checkout",
+      "control": "url",
+      "format": "url"
+    },
+    "cartUrl": {
+      "label": "Cart URL",
+      "type": "string",
+      "default": "/cart",
+      "control": "url",
+      "format": "url"
+    },
+    "continueLabel": {
+      "label": "Continue label",
+      "type": "string",
+      "default": "Continue shopping",
+      "control": "text",
+      "format": "text"
+    },
+    "continueUrl": {
+      "label": "Continue URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    },
+    "couponLabel": {
+      "label": "Coupon label",
+      "type": "string",
+      "default": "Discount code",
+      "control": "text",
+      "format": "text"
+    },
+    "couponNonce": {
+      "label": "Coupon nonce field",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "form",
+      "description": "Optional hidden form-control markup. The commerce adapter supplies WooCommerce's cart nonce for no-JavaScript coupon submission."
+    },
+    "couponPlaceholder": {
+      "label": "Coupon placeholder",
+      "type": "string",
+      "default": "Enter code",
+      "control": "text",
+      "format": "text"
+    },
+    "couponValue": {
+      "label": "Coupon value",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    },
+    "couponAction": {
+      "label": "Coupon action",
+      "type": "string",
+      "default": "Apply",
+      "control": "text",
+      "format": "text"
+    },
+    "shippingNote": {
+      "label": "Shipping note",
+      "type": "string",
+      "default": "Shipping and taxes are calculated at checkout.",
+      "control": "text",
+      "format": "text"
+    },
+    "emptyTitle": {
+      "label": "Empty title",
+      "type": "string",
+      "default": "Your bag is empty",
+      "control": "text",
+      "format": "text"
+    },
+    "emptyText": {
+      "label": "Empty text",
+      "type": "string",
+      "default": "Add something you love and it will appear here.",
+      "control": "textarea",
+      "format": "text"
+    },
+    "emptyActionLabel": {
+      "label": "Empty action label",
+      "type": "string",
+      "default": "Start shopping",
+      "control": "text",
+      "format": "text"
+    },
+    "emptyActionUrl": {
+      "label": "Empty action URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    },
+    "freeShippingMessage": {
+      "label": "Free-shipping message",
+      "type": "string",
+      "default": "Add USD 10.00 more for free shipping.",
+      "control": "text",
+      "format": "text"
+    },
+    "progressValue": {
+      "label": "Progress value",
+      "type": "number",
+      "default": 72,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "Percentage of the free-shipping threshold reached."
+    },
+    "coupons": {
+      "label": "Applied coupons",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Coupon objects as JSON: code, label and discount."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-cart-drawer-width", "default": "26rem", "affects": "drawer and panel inline size" },
+    { "variable": "--agency-ui-cart-drawer-padding", "default": "var(--agency-ui-card-padding)", "affects": "inner padding" },
+    { "variable": "--agency-ui-cart-drawer-radius", "default": "0", "affects": "drawer edge radius; page variant uses the card radius" },
+    { "variable": "--agency-ui-cart-drawer-background", "default": "var(--agency-ui-color-surface)", "affects": "panel surface" },
+    { "variable": "--agency-ui-cart-drawer-overlay", "default": "color-mix(in srgb, var(--agency-ui-color-text) 55%, transparent)", "affects": "backdrop scrim" },
+    { "variable": "--agency-ui-cart-drawer-border", "default": "var(--agency-ui-color-border)", "affects": "separators and coupon frame" },
+    { "variable": "--agency-ui-cart-drawer-total-size", "default": "var(--agency-ui-text-lg)", "affects": "total row scale" },
+    { "variable": "--agency-ui-cart-drawer-progress-height", "default": "0.5rem", "affects": "free-shipping bar height" },
+    { "variable": "--agency-ui-cart-drawer-progress-color", "default": "var(--agency-ui-color-success)", "affects": "free-shipping bar fill" }
+  ],
+  "examples": [
+    { "variant": "drawer", "open": true, "itemCount": "2 items" },
+    { "variant": "panel", "itemCount": "1 item" },
+    { "variant": "page", "open": true, "stickyFooter": false }
+  ]
+}

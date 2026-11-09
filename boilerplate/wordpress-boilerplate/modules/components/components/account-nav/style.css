@@ -1,0 +1,257 @@
+/*
+ * Account navigation — sections/account-nav
+ *
+ * Identity, a small stats pair and the account menu. Tabs and compact layouts
+ * reuse the same items; only flow and surface change.
+ */
+
+.agency-ui-account-nav {
+  --agency-ui-account-nav-width: 17rem;
+  --agency-ui-account-nav-padding: var(--agency-ui-card-padding);
+  --agency-ui-account-nav-radius: var(--agency-ui-radius-card);
+  --agency-ui-account-nav-border: var(--agency-ui-color-border);
+  --agency-ui-account-nav-avatar-size: 3rem;
+  --agency-ui-account-nav-muted: var(--agency-ui-color-text-muted);
+  --agency-ui-account-nav-gap: var(--agency-ui-space-1);
+
+  display: grid;
+  gap: var(--agency-ui-space-4);
+  inline-size: 100%;
+  padding: var(--agency-ui-account-nav-padding);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-account-nav-border);
+  border-radius: var(--agency-ui-account-nav-radius);
+  background: var(--agency-ui-color-surface);
+  color: var(--agency-ui-color-text);
+  font-family: var(--agency-ui-font-body);
+}
+
+.agency-ui-account-nav[data-layout="sidebar"] {
+  max-inline-size: var(--agency-ui-account-nav-width);
+}
+
+.agency-ui-account-nav[data-layout="tabs"],
+.agency-ui-account-nav[data-layout="compact"] {
+  max-inline-size: none;
+}
+
+.agency-ui-account-nav__header {
+  display: flex;
+  align-items: center;
+  gap: var(--agency-ui-space-3);
+  min-inline-size: 0;
+}
+
+.agency-ui-account-nav__avatar {
+  flex: none;
+  inline-size: var(--agency-ui-account-nav-avatar-size);
+  block-size: var(--agency-ui-account-nav-avatar-size);
+  border-radius: var(--agency-ui-radius-pill);
+  object-fit: cover;
+}
+
+.agency-ui-account-nav__identity {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.agency-ui-account-nav__eyebrow {
+  color: var(--agency-ui-account-nav-muted);
+  font-size: var(--agency-ui-text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.agency-ui-account-nav__name {
+  font-weight: var(--agency-ui-weight-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agency-ui-account-nav__email {
+  color: var(--agency-ui-account-nav-muted);
+  font-size: var(--agency-ui-text-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agency-ui-account-nav__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--agency-ui-space-2);
+  margin: 0;
+  padding-block: var(--agency-ui-space-2);
+  border-block: var(--agency-ui-border-thin) solid var(--agency-ui-account-nav-border);
+}
+
+.agency-ui-account-nav__stats div {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.agency-ui-account-nav__stats dt {
+  color: var(--agency-ui-account-nav-muted);
+  font-size: var(--agency-ui-text-xs);
+}
+
+.agency-ui-account-nav__stats dd {
+  margin: 0;
+  font-weight: var(--agency-ui-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.agency-ui-account-nav__items {
+  display: grid;
+  gap: var(--agency-ui-account-nav-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agency-ui-account-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--agency-ui-space-2);
+  min-block-size: 2.5rem;
+  padding-block: var(--agency-ui-space-1);
+  padding-inline: var(--agency-ui-space-2);
+  border-radius: var(--agency-ui-radius-control);
+  color: var(--agency-ui-color-text);
+  text-decoration: none;
+}
+
+.agency-ui-account-nav__link:hover {
+  background: var(--agency-ui-color-surface-subtle);
+}
+
+.agency-ui-account-nav__link[aria-current="page"] {
+  background: var(--agency-ui-color-accent-subtle);
+  font-weight: var(--agency-ui-weight-strong);
+}
+
+.agency-ui-account-nav__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--agency-ui-account-nav-muted);
+}
+
+.agency-ui-account-nav__icon svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+.agency-ui-account-nav__label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.agency-ui-account-nav__count,
+.agency-ui-account-nav__badge {
+  flex: none;
+  min-inline-size: 1.25rem;
+  padding-inline: 0.35rem;
+  border-radius: var(--agency-ui-radius-pill);
+  background: var(--agency-ui-color-surface-subtle);
+  color: var(--agency-ui-account-nav-muted);
+  font-size: var(--agency-ui-text-xs);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.agency-ui-account-nav__badge {
+  background: var(--agency-ui-color-action);
+  color: var(--agency-ui-color-on-action);
+}
+
+.agency-ui-account-nav__logout {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--agency-ui-space-2);
+  min-block-size: 2.5rem;
+  padding-inline: var(--agency-ui-space-2);
+  color: var(--agency-ui-account-nav-muted);
+  text-decoration: none;
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-account-nav__logout:hover {
+  color: var(--agency-ui-color-danger);
+}
+
+.agency-ui-account-nav__logout svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.agency-ui-account-nav__link:focus-visible,
+.agency-ui-account-nav__logout:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+/* Tabs ------------------------------------------------------------------- */
+
+.agency-ui-account-nav[data-layout="tabs"] {
+  gap: var(--agency-ui-space-3);
+}
+
+.agency-ui-account-nav[data-layout="tabs"] .agency-ui-account-nav__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--agency-ui-space-1);
+  overflow-x: auto;
+}
+
+.agency-ui-account-nav[data-layout="tabs"] .agency-ui-account-nav__link {
+  white-space: nowrap;
+}
+
+.agency-ui-account-nav[data-layout="tabs"] .agency-ui-account-nav__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--agency-ui-space-4);
+  border-block-end: 0;
+}
+
+.agency-ui-account-nav[data-layout="tabs"] .agency-ui-account-nav__logout {
+  justify-self: start;
+}
+
+/* Compact ---------------------------------------------------------------- */
+
+.agency-ui-account-nav[data-layout="compact"] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.agency-ui-account-nav[data-layout="compact"] .agency-ui-account-nav__stats {
+  display: none;
+}
+
+.agency-ui-account-nav[data-layout="compact"] .agency-ui-account-nav__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--agency-ui-space-1);
+}
+
+.agency-ui-account-nav[data-layout="compact"] .agency-ui-account-nav__logout {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+@media (max-width: 48rem) {
+  .agency-ui-account-nav[data-layout="sidebar"] {
+    max-inline-size: none;
+  }
+
+  .agency-ui-account-nav[data-layout="compact"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agency-ui-account-nav[data-layout="compact"] .agency-ui-account-nav__logout {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

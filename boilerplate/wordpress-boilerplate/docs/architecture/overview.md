@@ -101,6 +101,12 @@ All routes use the `agency/v1` namespace:
 | `/ai/*` | GET/POST | `edit_posts` by default |
 | `/mcp` | GET | `manage_options` |
 | `/menus`, `/blocks` | GET | public content, CORS allowlist |
+| `/products`, `/products/{id}`, `/products/filters` | GET | public, non-mutating catalogue data |
+| `/cart/*` | GET/POST/PATCH/DELETE | REST nonce + rate limit |
+| `/wishlist/*` | GET/POST/DELETE | wishlist enabled + REST nonce |
+| `/auth/nonce` | GET | public; nonce for the current cookie |
+| `/auth/login`, `/auth/register`, `/auth/lost-password` | POST | REST nonce + service rate limit |
+| `/account/*`, `/checkout/*` | GET/POST | signed-in customer or configured guest policy |
 
 ## Front-end rendering
 
@@ -109,7 +115,10 @@ opt-in and adds CORS, menu/block endpoints, preview links, cache tags and
 signed revalidation. It does not turn the default template into a Next.js app.
 
 WooCommerce checkout remains native by default. The `woocommerce` block changes
-store policy and compatibility, not the checkout architecture.
+store policy and compatibility, not the checkout architecture. The `commerce`
+block is the reusable domain layer (catalogue, cart, wishlist, auth, checkout
+state, orders) and maps live store data onto the section components; it does not
+replace WooCommerce's checkout handler or order storage.
 
 ## Data ownership
 

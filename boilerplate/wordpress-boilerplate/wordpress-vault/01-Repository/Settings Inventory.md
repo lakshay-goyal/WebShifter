@@ -1,7 +1,7 @@
 ---
 title: "Service settings inventory"
 type: "reference"
-updated: "2026-11-08"
+updated: "2026-11-09"
 status: "guidance"
 summary: "All typed setting keys and consuming modules, with links to complete contracts."
 sources: []
@@ -82,6 +82,54 @@ This is a navigation index of manifest keys; full defaults/bounds/env/purpose/pr
 | [[05-Services/comments]] | `disable_pings` | boolean | `` | no |
 | [[05-Services/comments]] | `hide_existing` | boolean | `` | no |
 | [[05-Services/comments]] | `disable_comments_admin_menu` | boolean | `` | no |
+| [[05-Services/commerce]] | `enabled` | boolean | `` | no |
+| [[05-Services/commerce]] | `enqueue_assets` | boolean | `` | no |
+| [[05-Services/commerce]] | `enable_shortcodes` | boolean | `` | no |
+| [[05-Services/commerce]] | `rest_enabled` | boolean | `` | no |
+| [[05-Services/commerce]] | `store_currency` | string | `` | no |
+| [[05-Services/commerce]] | `price_decimals` | integer | `` | no |
+| [[05-Services/commerce]] | `price_decimal_separator` | string | `` | no |
+| [[05-Services/commerce]] | `price_thousand_separator` | string | `` | no |
+| [[05-Services/commerce]] | `price_display_mode` | string | `` | no |
+| [[05-Services/commerce]] | `catalog_page_size` | integer | `` | no |
+| [[05-Services/commerce]] | `low_stock_threshold` | integer | `` | no |
+| [[05-Services/commerce]] | `product_image_ratio` | string | `` | no |
+| [[05-Services/commerce]] | `enable_reviews` | boolean | `` | no |
+| [[05-Services/commerce]] | `enable_wishlist` | boolean | `` | no |
+| [[05-Services/commerce]] | `wishlist_storage` | string | `` | no |
+| [[05-Services/commerce]] | `wishlist_max_items` | integer | `` | no |
+| [[05-Services/commerce]] | `wishlist_ttl_days` | integer | `` | no |
+| [[05-Services/commerce]] | `cart_page` | string | `` | no |
+| [[05-Services/commerce]] | `checkout_page` | string | `` | no |
+| [[05-Services/commerce]] | `account_page` | string | `` | no |
+| [[05-Services/commerce]] | `shop_page` | string | `` | no |
+| [[05-Services/commerce]] | `add_to_cart_redirect` | string | `` | no |
+| [[05-Services/commerce]] | `add_to_cart_redirect_url` | string | `` | no |
+| [[05-Services/commerce]] | `mini_cart_mode` | string | `` | no |
+| [[05-Services/commerce]] | `free_shipping_threshold` | number | `` | no |
+| [[05-Services/commerce]] | `coupons_enabled` | boolean | `` | no |
+| [[05-Services/commerce]] | `checkout_guest` | boolean | `` | no |
+| [[05-Services/commerce]] | `checkout_terms_page` | string | `` | no |
+| [[05-Services/commerce]] | `checkout_phone_required` | boolean | `` | no |
+| [[05-Services/commerce]] | `checkout_newsletter_opt_in` | boolean | `` | no |
+| [[05-Services/commerce]] | `auth_allow_registration` | boolean | `` | no |
+| [[05-Services/commerce]] | `auth_require_terms` | boolean | `` | no |
+| [[05-Services/commerce]] | `auth_min_password_length` | integer | `` | no |
+| [[05-Services/commerce]] | `auth_login_redirect` | string | `` | no |
+| [[05-Services/commerce]] | `auth_logout_redirect` | string | `` | no |
+| [[05-Services/commerce]] | `auth_rate_limit` | integer | `` | no |
+| [[05-Services/commerce]] | `auth_rate_window` | integer | `` | no |
+| [[05-Services/commerce]] | `catalog_filters` | array | `` | no |
+| [[05-Services/commerce]] | `footer_menu_location` | string | `` | no |
+| [[05-Services/commerce]] | `footer_legal_menu_location` | string | `` | no |
+| [[05-Services/commerce]] | `delivery_note` | string | `` | no |
+| [[05-Services/commerce]] | `returns_note` | string | `` | no |
+| [[05-Services/commerce]] | `dispatch_note` | string | `` | no |
+| [[05-Services/commerce]] | `announcement_enabled` | boolean | `` | no |
+| [[05-Services/commerce]] | `announcement_text` | string | `` | no |
+| [[05-Services/commerce]] | `announcement_label` | string | `` | no |
+| [[05-Services/commerce]] | `announcement_url` | string | `` | no |
+| [[05-Services/commerce]] | `announcement_tone` | string | `` | no |
 | [[05-Services/components]] | `enabled` | boolean | `` | no |
 | [[05-Services/components]] | `enable_blocks` | boolean | `` | no |
 | [[05-Services/components]] | `category` | string | `` | no |

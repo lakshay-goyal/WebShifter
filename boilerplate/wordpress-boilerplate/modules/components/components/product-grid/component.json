@@ -1,0 +1,187 @@
+{
+  "id": "product-grid",
+  "title": "Product grid",
+  "category": "sections",
+  "description": "A complete catalogue section: heading, result context, responsive product-card grid, empty state and optional footer action.",
+  "icon": "grid-view",
+  "keywords": ["product grid", "catalogue", "collection", "shop", "products", "listing", "carousel"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "grid",
+      "values": ["grid", "list", "carousel"],
+      "description": "grid is the standard responsive tile grid, list switches cards to horizontal rows and carousel becomes a scroll-snap strip."
+    },
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "integer",
+      "default": 4,
+      "min": 2,
+      "max": 6,
+      "description": "Maximum number of columns on wide screens. Narrow screens collapse responsively."
+    },
+    {
+      "name": "gap",
+      "label": "Gap",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md", "lg"],
+      "description": "Space between cards. sm suits dense catalogues, lg suits editorial collections."
+    },
+    {
+      "name": "showHeading",
+      "label": "Show heading",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the section heading."
+    },
+    {
+      "name": "showSubheading",
+      "label": "Show subheading",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the result count or supporting line."
+    },
+    {
+      "name": "showAction",
+      "label": "Show header action",
+      "type": "boolean",
+      "default": false,
+      "description": "Render the optional header link, for example View all."
+    },
+    {
+      "name": "showResultCount",
+      "label": "Show result count",
+      "type": "boolean",
+      "default": true,
+      "description": "Render a visually quiet result count beside the heading."
+    }
+  ],
+  "slots": {
+    "heading": {
+      "label": "Heading",
+      "type": "string",
+      "default": "New arrivals",
+      "control": "text",
+      "format": "text"
+    },
+    "subheading": {
+      "label": "Subheading",
+      "type": "string",
+      "default": "12 products",
+      "control": "text",
+      "format": "text"
+    },
+    "actionLabel": {
+      "label": "Action label",
+      "type": "string",
+      "default": "View all",
+      "control": "text",
+      "format": "text",
+      "description": "Optional header action. Leave empty to hide."
+    },
+    "actionUrl": {
+      "label": "Action URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    },
+    "products": {
+      "label": "Products",
+      "type": "array",
+      "default": [
+        {
+          "variant": "marketplace",
+          "url": "/shop/everyday-canvas-tote",
+          "title": "Everyday canvas tote",
+          "imageSrc": "",
+          "imageAlt": "Everyday canvas tote",
+          "badgeLabel": "20% off",
+          "badgeTone": "sale",
+          "ratingValue": 4.6,
+          "ratingCount": "28 ratings",
+          "ratingCountShort": "28",
+          "priceCurrent": "USD 32.00",
+          "priceValue": "32.00",
+          "priceCompare": "USD 40.00",
+          "priceCompareValue": "40.00",
+          "priceOff": "20% off",
+          "delivery": "Free delivery over USD 50",
+          "ctaLabel": "Add to cart",
+          "ctaUrl": "/shop/everyday-canvas-tote"
+        },
+        {
+          "variant": "marketplace",
+          "url": "/shop/linen-shirt",
+          "title": "Relaxed linen shirt",
+          "imageSrc": "",
+          "imageAlt": "Relaxed linen shirt",
+          "badgeLabel": "",
+          "ratingValue": 4.8,
+          "ratingCount": "41 ratings",
+          "ratingCountShort": "41",
+          "priceCurrent": "USD 58.00",
+          "priceValue": "58.00",
+          "ctaLabel": "Add to cart",
+          "ctaUrl": "/shop/linen-shirt"
+        }
+      ],
+      "control": "json",
+      "description": "Product-card argument objects as JSON. Each entry is rendered with the product-card component."
+    },
+    "emptyTitle": {
+      "label": "Empty title",
+      "type": "string",
+      "default": "No products found",
+      "control": "text",
+      "format": "text"
+    },
+    "emptyText": {
+      "label": "Empty description",
+      "type": "string",
+      "default": "Try removing a filter or searching for a broader term.",
+      "control": "textarea",
+      "format": "text"
+    },
+    "emptyActionLabel": {
+      "label": "Empty action label",
+      "type": "string",
+      "default": "Clear filters",
+      "control": "text",
+      "format": "text"
+    },
+    "emptyActionUrl": {
+      "label": "Empty action URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    },
+    "footerNote": {
+      "label": "Footer note",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional line below the grid, for example a delivery promise."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-product-grid-columns", "default": "4", "affects": "maximum wide-screen columns; the columns prop sets it" },
+    { "variable": "--agency-ui-product-grid-gap", "default": "var(--agency-ui-space-6)", "affects": "space between cards" },
+    { "variable": "--agency-ui-product-grid-padding-y", "default": "var(--agency-ui-space-12)", "affects": "vertical section padding" },
+    { "variable": "--agency-ui-product-grid-heading-size", "default": "var(--agency-ui-text-2xl)", "affects": "heading scale" },
+    { "variable": "--agency-ui-product-grid-subheading-color", "default": "var(--agency-ui-color-text-muted)", "affects": "result count and supporting copy" },
+    { "variable": "--agency-ui-product-grid-carousel-width", "default": "18rem", "affects": "card width in the carousel variant" }
+  ],
+  "examples": [
+    { "variant": "grid", "columns": 4, "heading": "New arrivals" },
+    { "variant": "list", "columns": 2, "heading": "Search results" },
+    { "variant": "carousel", "columns": 3, "heading": "Complete the look" }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/client.schema.json",
+  "name": "example-marketing",
+  "extends": "../../agency.config.json",
+  "include": ["search", "maintenance"],
+  "exclude": ["comments"],
+  "presets": {
+    "security": "strict"
+  },
+  "settings": {
+    "core": {
+      "brand_name": "Northwind Studio"
+    },
+    "analytics": {
+      "provider": "plausible",
+      "domain": "northwind.example"
+    },
+    "consent": {
+      "position": "bottom-left",
+      "policy_url": "/privacy-policy/"
+    },
+    "forms": {
+      "recipients": ["hello@northwind.example"],
+      "store_submissions": true
+    },
+    "seo": {
+      "organization_name": "Northwind Studio",
+      "default_description": "Brand, web and commerce work for independent businesses."
+    }
+  },
+  "notes": "Content-led marketing site with consent-gated analytics and a contact form."
+}

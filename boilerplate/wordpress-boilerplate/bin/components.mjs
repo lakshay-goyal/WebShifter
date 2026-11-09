@@ -15,7 +15,7 @@ const PACKAGE_DIR = path.join(ROOT, 'modules', 'components');
 const COMPONENTS_DIR = path.join(PACKAGE_DIR, 'components');
 const CATALOG_FILE = path.join(PACKAGE_DIR, 'docs', 'COMPONENT-CATALOG.md');
 
-const CATEGORY_ORDER = ['actions', 'forms', 'navigation', 'feedback', 'content', 'commerce', 'overlays'];
+const CATEGORY_ORDER = ['actions', 'forms', 'navigation', 'feedback', 'content', 'commerce', 'sections', 'overlays'];
 const TYPES = new Set(['string', 'boolean', 'integer', 'number', 'array', 'object']);
 const FORMATS = new Set(['text', 'html', 'form', 'url', 'attr']);
 

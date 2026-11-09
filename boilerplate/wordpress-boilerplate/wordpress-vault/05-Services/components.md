@@ -3,7 +3,7 @@ title: "Agency UI Components service"
 type: "reference"
 updated: "2026-11-09"
 status: "repository-observation"
-summary: "Theme-agnostic component package: 45 design-system primitives exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
+summary: "Theme-agnostic component package: 59 design-system primitives and 14 full e-commerce sections exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
 sources: []
 repo_paths: ["modules/components/module.json", "modules/components/README.md", "modules/components/components.php", "modules/components/docs/COMPONENT-CATALOG.md"]
 tags: ["wordpress", "05-services", "design-system", "components"]
@@ -86,10 +86,14 @@ The package covers the full design-system component set. The generated
 | Content | `badge`, `avatar`, `icon`, `image`, `card`, `accordion`, `divider`, `table`, `stat`, `list` |
 | Overlays | `dialog`, `drawer`, `tooltip` |
 | Commerce | `price`, `rating`, `quantity-selector`, `variant-picker`, `product-card`, `cart-item`, `delivery-promise` |
+| Sections | `announcement-bar`, `category-nav`, `site-footer`, `product-grid`, `shop-toolbar`, `product-filters`, `product-detail`, `reviews-summary`, `cart-drawer`, `order-summary`, `order-list`, `checkout-form`, `auth-form`, `account-nav` |
 
 Every component is available through all three consumers. Commerce components
 are presentation only; WooCommerce CRUD/HPOS remains the source of truth for
-prices, stock, carts and orders.
+prices, stock, carts and orders. The 14 section components compose those
+primitives into complete storefront regions and accept the same manifest-driven
+props, slots and CSS-variable tuning as every other block. The [[05-Services/commerce]]
+service maps live store data onto them through `agency_commerce_render()`.
 
 ## Runtime architecture
 

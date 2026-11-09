@@ -1,7 +1,7 @@
 ---
 title: "Agency REST inventory"
 type: "reference"
-updated: "2026-11-08"
+updated: "2026-11-09"
 status: "guidance"
 summary: "Static route registrations with method/permission references and runtime caveats."
 sources: ["rest-routes", "rest-auth"]
@@ -13,6 +13,8 @@ api_versions: []
 # Agency REST inventory
 
 The table extracts literal `register_rest_route` calls from module entry files. Dynamic MCP namespace/route values are not included; inspect `modules/mcp/mcp.php` and its settings. AI registration may be conditional. Stored source does not mean the route is selected/enabled at runtime.
+
+`commerce` registers its routes in `modules/commerce/lib/Rest.php`, outside the entry-file scope of this table. [[05-Services/commerce]] documents the catalogue, cart, wishlist, auth, account and checkout routes and their permission callbacks.
 
 | Service | Namespace / route | Methods expression | Permission expression | Entry line |
 |---|---|---|---|---|

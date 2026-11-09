@@ -42,7 +42,7 @@ components/<id>/
 
 - `id` must be kebab-case and match the directory.
 - `category` is one of `actions`, `forms`, `navigation`, `feedback`, `content`,
-  `commerce`, `overlays`.
+  `commerce`, `sections`, `overlays`.
 - `icon` is a Dashicon slug. `description` is shown in the block inserter.
 - `props` is an array. `slots` may be an object keyed by slot name or an array.
 - Every prop and slot needs `type` and `default`. `name` is required for array
