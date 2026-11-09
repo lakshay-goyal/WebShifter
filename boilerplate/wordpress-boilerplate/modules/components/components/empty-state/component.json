@@ -1,0 +1,143 @@
+{
+  "id": "empty-state",
+  "title": "Empty state",
+  "category": "feedback",
+  "description": "Explain why a region has no content and how to continue, with four container variants and a recovery action.",
+  "icon": "search",
+  "keywords": ["empty", "no results", "nothing here", "placeholder", "recovery"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "plain",
+      "values": ["plain", "panel", "inline", "search"],
+      "description": "Container treatment only: plain draws nothing, panel adds a dashed frame, inline compacts to a row and search opens into a no-results block."
+    },
+    {
+      "name": "iconName",
+      "label": "Icon",
+      "type": "string",
+      "default": "search",
+      "control": "icon",
+      "description": "Trusted decorative icon inside the round chip. Use none to remove the chip."
+    },
+    {
+      "name": "titleLevel",
+      "label": "Title heading level",
+      "type": "string",
+      "default": "h3",
+      "values": ["h2", "h3", "p"],
+      "description": "Heading level that fits the surrounding outline. Use p only when the region already has a heading."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "No products match these filters",
+      "control": "text",
+      "format": "text"
+    },
+    "description": {
+      "label": "Description",
+      "type": "string",
+      "default": "Try removing a filter or searching for a broader term.",
+      "control": "textarea",
+      "format": "text",
+      "description": "One or two short sentences explaining why the region is empty and what comes next."
+    },
+    "actionLabel": {
+      "label": "Primary action label",
+      "type": "string",
+      "default": "Clear filters",
+      "control": "text",
+      "format": "text"
+    },
+    "actionUrl": {
+      "label": "Primary action URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "When empty the primary action renders as a button instead of a link."
+    },
+    "secondaryLabel": {
+      "label": "Secondary action label",
+      "type": "string",
+      "default": "Browse all products",
+      "control": "text",
+      "format": "text",
+      "description": "Optional quieter exit. Leave empty to hide the second action."
+    },
+    "secondaryUrl": {
+      "label": "Secondary action URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url"
+    },
+    "suggestions": {
+      "label": "Suggestions",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Optional suggestion links for search: [{ \"label\": \"Try canvas totes\", \"url\": \"/collections/totes\" }]."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-empty-state-padding", "default": "var(--agency-ui-space-12) var(--agency-ui-space-4)", "affects": "padding of the plain, panel and search variants" },
+    { "variable": "--agency-ui-empty-state-padding-compact", "default": "var(--agency-ui-space-4)", "affects": "padding of the inline variant" },
+    { "variable": "--agency-ui-empty-state-radius", "default": "var(--agency-ui-radius-card)", "affects": "corner radius of the panel frame" },
+    { "variable": "--agency-ui-empty-state-background", "default": "transparent", "affects": "panel fill" },
+    { "variable": "--agency-ui-empty-state-border-color", "default": "var(--agency-ui-color-border)", "affects": "panel dashed border colour" },
+    { "variable": "--agency-ui-empty-state-gap", "default": "var(--agency-ui-space-2)", "affects": "space between icon, title, description, suggestions and actions" },
+    { "variable": "--agency-ui-empty-state-icon-size", "default": "3rem", "affects": "icon chip size" },
+    { "variable": "--agency-ui-empty-state-icon-size-compact", "default": "2.25rem", "affects": "icon chip size in the inline variant" },
+    { "variable": "--agency-ui-empty-state-icon-glyph-size", "default": "1.5rem", "affects": "decorative glyph size inside the chip" },
+    { "variable": "--agency-ui-empty-state-icon-fill", "default": "var(--agency-ui-color-surface-subtle)", "affects": "icon chip fill" },
+    { "variable": "--agency-ui-empty-state-icon-ink", "default": "var(--agency-ui-color-text-muted)", "affects": "icon glyph colour" },
+    { "variable": "--agency-ui-empty-state-title-size", "default": "var(--agency-ui-text-lg)", "affects": "title size; the inline variant uses the body size" },
+    { "variable": "--agency-ui-empty-state-description-color", "default": "var(--agency-ui-color-text-muted)", "affects": "description colour" },
+    { "variable": "--agency-ui-empty-state-description-width", "default": "var(--agency-ui-container-narrow)", "affects": "description line length" },
+    { "variable": "--agency-ui-empty-state-suggestions-gap", "default": "var(--agency-ui-space-2)", "affects": "row gap of the suggestions list" },
+    { "variable": "--agency-ui-empty-state-suggestions-margin", "default": "var(--agency-ui-space-1)", "affects": "space above the suggestions list" },
+    { "variable": "--agency-ui-empty-state-actions-gap", "default": "var(--agency-ui-space-3)", "affects": "space between recovery actions" },
+    { "variable": "--agency-ui-empty-state-search-gap", "default": "var(--agency-ui-space-3)", "affects": "gap inside the search variant" },
+    { "variable": "--agency-ui-empty-state-search-padding", "default": "var(--agency-ui-space-16)", "affects": "block padding of the search variant" },
+    { "variable": "--agency-ui-empty-state-search-padding-inline", "default": "var(--agency-ui-space-4)", "affects": "inline padding of the search variant" },
+    { "variable": "--agency-ui-empty-state-search-description-width", "default": "32rem", "affects": "description line length in the search variant" }
+  ],
+  "examples": [
+    {
+      "variant": "panel",
+      "iconName": "search",
+      "title": "No products match these filters",
+      "description": "Try removing a filter or searching for a broader term.",
+      "actionLabel": "Clear filters",
+      "secondaryLabel": "Browse all products"
+    },
+    {
+      "variant": "search",
+      "iconName": "search",
+      "title": "No results for “canvas tote”",
+      "description": "Check the spelling or try a broader search.",
+      "actionLabel": "Clear search",
+      "secondaryLabel": "",
+      "suggestions": [
+        { "label": "Try canvas totes", "url": "#" },
+        { "label": "Try leather bags", "url": "#" },
+        { "label": "Browse new arrivals", "url": "#" }
+      ]
+    },
+    {
+      "variant": "inline",
+      "iconName": "map-pin",
+      "title": "No addresses saved",
+      "description": "Add one to speed up checkout next time.",
+      "actionLabel": "Add address",
+      "secondaryLabel": ""
+    }
+  ]
+}

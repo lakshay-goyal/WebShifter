@@ -1,0 +1,138 @@
+{
+  "id": "stat",
+  "title": "Metric card",
+  "category": "content",
+  "description": "Present a metric with its label, value, comparison context and honest loading, stale or unavailable states.",
+  "icon": "chart-bar",
+  "keywords": ["metric", "kpi", "number", "dashboard", "trend", "revenue"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "standard",
+      "values": ["standard", "soft", "inline", "compact"],
+      "description": "Surface treatment. standard is a bordered card, soft sits on a subtle fill, inline becomes one wrapping row, and compact tightens a dense grid."
+    },
+    {
+      "name": "trend",
+      "label": "Trend direction",
+      "type": "string",
+      "default": "flat",
+      "values": ["up", "down", "flat"],
+      "description": "Direction of the comparison sentence. up and down colour the trend row; the sentence itself always states the change."
+    },
+    {
+      "name": "tone",
+      "label": "Value tone",
+      "type": "string",
+      "default": "none",
+      "values": ["none", "sale", "success"],
+      "description": "Optional value ink. sale marks an amount the shopper actually saved; success marks a confirmed positive result."
+    },
+    {
+      "name": "state",
+      "label": "Data state",
+      "type": "string",
+      "default": "current",
+      "values": ["current", "stale", "loading", "unavailable"],
+      "description": "Freshness state. loading shows an em dash and sets aria-busy; unavailable keeps a quieter value and an explanatory note."
+    },
+    {
+      "name": "busy",
+      "label": "Busy",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the metric as updating even when the state is not loading."
+    },
+    {
+      "name": "iconName",
+      "label": "Trend icon",
+      "type": "string",
+      "default": "arrow-down",
+      "control": "icon",
+      "description": "Trusted icon used for up and down trends. The up direction rotates it; flat always uses a minus."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Revenue this week",
+      "control": "text",
+      "format": "text",
+      "description": "Name of the measure. Use a heading outside the component when the metric is its own section."
+    },
+    "value": {
+      "label": "Value",
+      "type": "string",
+      "default": "USD 12,480",
+      "control": "text",
+      "format": "text",
+      "description": "Formatted metric value. Uses tabular numerals so digits line up between cards."
+    },
+    "delta": {
+      "label": "Comparison",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Sentence describing the change, for example 8.2% vs last week. Shown only when non-empty."
+    },
+    "note": {
+      "label": "Note",
+      "type": "string",
+      "default": "Sample data · last 7 days",
+      "control": "text",
+      "format": "text",
+      "description": "Period, timezone, freshness or sample-data label."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-stat-size", "default": "var(--agency-ui-text-2xl)", "affects": "value size; inline and compact set their own" },
+    { "variable": "--agency-ui-stat-inline-size", "default": "var(--agency-ui-text-lg)", "affects": "value size of the inline variant" },
+    { "variable": "--agency-ui-stat-compact-size", "default": "var(--agency-ui-text-xl)", "affects": "value size of the compact variant" },
+    { "variable": "--agency-ui-stat-unavailable-size", "default": "var(--agency-ui-text-lg)", "affects": "value size when the metric is unavailable" },
+    { "variable": "--agency-ui-stat-value-color", "default": "inherit", "affects": "value ink; tone overrides it" },
+    { "variable": "--agency-ui-stat-sale-color", "default": "var(--agency-ui-color-sale)", "affects": "value ink for the sale tone" },
+    { "variable": "--agency-ui-stat-label-size", "default": "var(--agency-ui-text-sm)", "affects": "label size" },
+    { "variable": "--agency-ui-stat-label-color", "default": "var(--agency-ui-color-text-muted)", "affects": "label ink" },
+    { "variable": "--agency-ui-stat-note-color", "default": "var(--agency-ui-color-text-muted)", "affects": "note ink; stale switches it to the warning tone" },
+    { "variable": "--agency-ui-stat-trend-up-color", "default": "var(--agency-ui-color-success)", "affects": "tone of an up trend" },
+    { "variable": "--agency-ui-stat-trend-down-color", "default": "var(--agency-ui-color-danger)", "affects": "tone of a down trend" },
+    { "variable": "--agency-ui-stat-stale-border-color", "default": "var(--agency-ui-color-warning)", "affects": "border of a stale metric" },
+    { "variable": "--agency-ui-stat-padding", "default": "var(--agency-ui-card-padding)", "affects": "card padding; inline removes it and compact tightens it" },
+    { "variable": "--agency-ui-stat-radius", "default": "var(--agency-ui-radius-card)", "affects": "card corner radius" },
+    { "variable": "--agency-ui-stat-background", "default": "var(--agency-ui-color-surface)", "affects": "card fill" },
+    { "variable": "--agency-ui-stat-border-color", "default": "var(--agency-ui-color-border)", "affects": "card border colour" },
+    { "variable": "--agency-ui-stat-gap", "default": "var(--agency-ui-space-2)", "affects": "gap between label, value, trend and note" },
+    { "variable": "--agency-ui-stat-value-weight", "default": "var(--agency-ui-weight-bold)", "affects": "value weight" },
+    { "variable": "--agency-ui-stat-label-weight", "default": "var(--agency-ui-weight-medium)", "affects": "label weight" },
+    { "variable": "--agency-ui-stat-trend-size", "default": "var(--agency-ui-text-sm)", "affects": "trend sentence size" },
+    { "variable": "--agency-ui-stat-note-size", "default": "var(--agency-ui-text-sm)", "affects": "note size" },
+    { "variable": "--agency-ui-stat-arrow-size", "default": "1rem", "affects": "trend arrow icon size" }
+  ],
+  "examples": [
+    {
+      "label": "Revenue this week",
+      "value": "USD 12,480",
+      "delta": "8.2% vs last week",
+      "trend": "up"
+    },
+    {
+      "label": "Total saved this order",
+      "value": "USD 32.00",
+      "tone": "sale",
+      "delta": "Sample order · no further offers",
+      "trend": "flat"
+    },
+    {
+      "label": "Revenue today",
+      "value": "—",
+      "state": "loading",
+      "delta": "",
+      "note": "Updating…"
+    }
+  ]
+}

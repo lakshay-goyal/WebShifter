@@ -1,0 +1,294 @@
+{
+  "id": "select",
+  "title": "Select",
+  "category": "forms",
+  "description": "Choose one item from a native option list with three surfaces, three sizes, grouped options, placeholder and validation states.",
+  "icon": "arrow-down-alt2",
+  "keywords": [
+    "dropdown",
+    "option list",
+    "country",
+    "sort",
+    "filter",
+    "optgroup"
+  ],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Surface",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "filled",
+        "underline"
+      ],
+      "description": "outline is the default bordered field. filled uses the subtle surface; underline keeps only the block-end rule."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "Control height and text scale. md is the 44px touch target."
+    },
+    {
+      "name": "multiple",
+      "label": "Multiple",
+      "type": "boolean",
+      "default": false,
+      "description": "Allow more than one selection. The custom chevron is removed for multi-selects."
+    },
+    {
+      "name": "required",
+      "label": "Required",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the control as required for native form validation."
+    },
+    {
+      "name": "empty",
+      "label": "Placeholder option",
+      "type": "boolean",
+      "default": false,
+      "description": "Render a value=\"\" placeholder option so an unfinished choice reads muted."
+    },
+    {
+      "name": "success",
+      "label": "Success",
+      "type": "boolean",
+      "default": false,
+      "description": "Set data-state=success after an authoritative check and reveal the success message."
+    },
+    {
+      "name": "invalid",
+      "label": "Invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Set aria-invalid and the danger border after validation fails."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the control and remove it from the tab order."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Sort products",
+      "control": "text",
+      "format": "text"
+    },
+    "selectId": {
+      "label": "Select ID",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    },
+    "name": {
+      "label": "Name",
+      "type": "string",
+      "default": "sort",
+      "control": "text",
+      "format": "attr"
+    },
+    "value": {
+      "label": "Selected value",
+      "type": "string",
+      "default": "featured",
+      "control": "text",
+      "format": "attr",
+      "description": "For multiple selects, provide a comma-separated list of values."
+    },
+    "placeholder": {
+      "label": "Placeholder option",
+      "type": "string",
+      "default": "Choose an option",
+      "control": "text",
+      "format": "text"
+    },
+    "options": {
+      "label": "Options",
+      "type": "array",
+      "default": [
+        {
+          "value": "featured",
+          "label": "Featured"
+        },
+        {
+          "value": "price-asc",
+          "label": "Price: low to high"
+        },
+        {
+          "value": "price-desc",
+          "label": "Price: high to low"
+        },
+        {
+          "value": "newest",
+          "label": "Newest"
+        }
+      ],
+      "control": "textarea",
+      "description": "JSON array of {value,label} entries, or grouped entries {label, options:[{value,label}]} rendered as optgroups."
+    },
+    "help": {
+      "label": "Help text",
+      "type": "string",
+      "default": "Applies to every product list.",
+      "control": "text",
+      "format": "text"
+    },
+    "error": {
+      "label": "Error message",
+      "type": "string",
+      "default": "Choose a sorting option to continue.",
+      "control": "text",
+      "format": "text"
+    },
+    "successMessage": {
+      "label": "Success message",
+      "type": "string",
+      "default": "Sort order saved for this collection.",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-select-padding-end",
+      "default": "var(--agency-ui-space-10)",
+      "affects": "space reserved for the chevron"
+    },
+    {
+      "variable": "--agency-ui-select-chevron",
+      "default": "inline SVG data URI",
+      "affects": "chevron image of a single select"
+    },
+    {
+      "variable": "--agency-ui-select-chevron-size",
+      "default": "0.75rem",
+      "affects": "chevron width; height follows the image ratio"
+    },
+    {
+      "variable": "--agency-ui-select-gap",
+      "default": "var(--agency-ui-space-2)",
+      "affects": "space between label, control and help text"
+    },
+    {
+      "variable": "--agency-ui-select-placeholder-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "closed select while the placeholder option is chosen"
+    },
+    {
+      "variable": "--agency-ui-select-radius",
+      "default": "var(--agency-ui-radius-control)",
+      "affects": "corner radius of every surface"
+    },
+    {
+      "variable": "--agency-ui-select-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "field fill; filled and underline set their own"
+    },
+    {
+      "variable": "--agency-ui-select-border-color",
+      "default": "var(--agency-ui-color-border-strong)",
+      "affects": "resting border"
+    },
+    {
+      "variable": "--agency-ui-select-border-color-hover",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "border while hovered"
+    },
+    {
+      "variable": "--agency-ui-select-padding-x",
+      "default": "var(--agency-ui-control-padding-x)",
+      "affects": "inline padding before the reserved chevron space"
+    },
+    {
+      "variable": "--agency-ui-select-min-block-size",
+      "default": "var(--agency-ui-control-height)",
+      "affects": "control height"
+    },
+    {
+      "variable": "--agency-ui-select-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "selected text colour"
+    },
+    {
+      "variable": "--agency-ui-select-danger-color",
+      "default": "var(--agency-ui-color-danger)",
+      "affects": "invalid border and message"
+    },
+    {
+      "variable": "--agency-ui-select-success-color",
+      "default": "var(--agency-ui-color-success)",
+      "affects": "success border and message"
+    }
+  ],
+  "examples": [
+    {
+      "label": "Sort products",
+      "options": [
+        {
+          "value": "featured",
+          "label": "Featured"
+        },
+        {
+          "value": "price-asc",
+          "label": "Price: low to high"
+        },
+        {
+          "value": "newest",
+          "label": "Newest"
+        }
+      ]
+    },
+    {
+      "variant": "filled",
+      "label": "Ship to",
+      "name": "country",
+      "empty": true,
+      "value": "",
+      "placeholder": "Choose a country",
+      "options": [
+        {
+          "label": "Asia",
+          "options": [
+            {
+              "value": "in",
+              "label": "India"
+            },
+            {
+              "value": "jp",
+              "label": "Japan"
+            }
+          ]
+        },
+        {
+          "label": "Europe",
+          "options": [
+            {
+              "value": "de",
+              "label": "Germany"
+            },
+            {
+              "value": "pt",
+              "label": "Portugal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

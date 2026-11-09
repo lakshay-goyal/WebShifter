@@ -1,0 +1,104 @@
+/*
+ * Divider — content/divider
+ *
+ * A native hr for unlabelled breaks and a separator role when a label or a
+ * vertical rule needs a container. Style, orientation and spacing only.
+ */
+
+.agency-ui-divider {
+  --agency-ui-divider-color: var(--agency-ui-color-border);
+  --agency-ui-divider-style: solid;
+  --agency-ui-divider-space: var(--agency-ui-space-6);
+  --agency-ui-divider-space-sm: var(--agency-ui-space-3);
+  --agency-ui-divider-space-md: var(--agency-ui-space-6);
+  --agency-ui-divider-space-lg: var(--agency-ui-space-10);
+  --agency-ui-divider-label-gap: var(--agency-ui-space-3);
+  --agency-ui-divider-label-color: var(--agency-ui-color-text-muted);
+  --agency-ui-divider-label-size: var(--agency-ui-text-sm);
+  --agency-ui-divider-min-block-size: 1.5rem;
+
+  block-size: 0;
+  margin-block: var(--agency-ui-divider-space);
+  margin-inline: 0;
+  border: 0;
+  border-block-start: var(--agency-ui-border-thin) var(--agency-ui-divider-style) var(--agency-ui-divider-color);
+}
+
+.agency-ui-divider[data-variant="solid"] {
+  --agency-ui-divider-style: solid;
+}
+
+.agency-ui-divider[data-variant="dashed"] {
+  --agency-ui-divider-style: dashed;
+}
+
+.agency-ui-divider[data-variant="dotted"] {
+  --agency-ui-divider-style: dotted;
+}
+
+.agency-ui-divider[data-spacing="sm"] {
+  --agency-ui-divider-space: var(--agency-ui-divider-space-sm);
+}
+
+.agency-ui-divider[data-spacing="md"] {
+  --agency-ui-divider-space: var(--agency-ui-divider-space-md);
+}
+
+.agency-ui-divider[data-spacing="lg"] {
+  --agency-ui-divider-space: var(--agency-ui-divider-space-lg);
+}
+
+/* Labelled horizontal rule ----------------------------------------------- */
+
+.agency-ui-divider[data-labeled="true"] {
+  display: flex;
+  align-items: center;
+  gap: var(--agency-ui-divider-label-gap);
+  block-size: auto;
+  min-inline-size: 0;
+  margin-block: var(--agency-ui-divider-space);
+  border-block-start: 0;
+}
+
+.agency-ui-divider[data-labeled="true"]::before,
+.agency-ui-divider[data-labeled="true"]::after {
+  content: "";
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  border-block-start: var(--agency-ui-border-thin) var(--agency-ui-divider-style) var(--agency-ui-divider-color);
+}
+
+.agency-ui-divider__label {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  color: var(--agency-ui-divider-label-color);
+  font-size: var(--agency-ui-divider-label-size);
+  font-weight: var(--agency-ui-weight-medium);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Vertical rule ---------------------------------------------------------- */
+
+.agency-ui-divider[data-orientation="vertical"] {
+  inline-size: 0;
+  block-size: auto;
+  min-block-size: var(--agency-ui-divider-min-block-size);
+  align-self: stretch;
+  margin-block: 0;
+  margin-inline: var(--agency-ui-divider-space);
+  border-block-start: 0;
+  border-inline-start: var(--agency-ui-border-thin) var(--agency-ui-divider-style) var(--agency-ui-divider-color);
+}
+
+/* Responsive ------------------------------------------------------------- */
+
+@media (max-width: 20rem) {
+  .agency-ui-divider[data-labeled="true"] {
+    gap: var(--agency-ui-space-2);
+  }
+
+  .agency-ui-divider__label {
+    font-size: var(--agency-ui-text-xs);
+  }
+}

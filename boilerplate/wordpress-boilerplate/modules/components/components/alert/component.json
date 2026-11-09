@@ -1,0 +1,141 @@
+{
+  "id": "alert",
+  "title": "Alert",
+  "category": "feedback",
+  "description": "Present contextual feedback that stays in the layout until the situation changes, in four appearances and six tones.",
+  "icon": "warning",
+  "keywords": ["alert", "notice", "message", "warning", "error", "success", "banner"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "soft",
+      "values": ["soft", "outline", "rail", "banner"],
+      "description": "Paint level. soft fills the region, outline draws the tone on the border, rail reduces it to an inline-start accent, banner becomes a full-width strip."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "info",
+      "values": ["info", "neutral", "success", "warning", "danger", "sale"],
+      "description": "Meaning colour pair for fill, ink, border and icon. The wording still carries the message."
+    },
+    {
+      "name": "dismissible",
+      "label": "Dismissible",
+      "type": "boolean",
+      "default": false,
+      "description": "Show a close button with an accessible name. The application owns the dismissal behaviour and any undo."
+    },
+    {
+      "name": "iconName",
+      "label": "Icon",
+      "type": "string",
+      "default": "",
+      "control": "icon",
+      "description": "Trusted icon from the shared set. Empty follows the tone icon; none removes the icon."
+    },
+    {
+      "name": "live",
+      "label": "Live announcement",
+      "type": "string",
+      "default": "auto",
+      "values": ["auto", "polite", "assertive", "off"],
+      "description": "How the message container is announced. auto uses assertive role=alert for danger and polite role=status for every other tone."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Free delivery over $50",
+      "control": "text",
+      "format": "text"
+    },
+    "message": {
+      "label": "Message",
+      "type": "string",
+      "default": "Your bag is at $38.00. Add $12.00 more to qualify.",
+      "control": "textarea",
+      "format": "html",
+      "description": "One specific outcome plus the next step. Rich text is allowed; keep it to a short paragraph."
+    },
+    "actions": {
+      "label": "Actions",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Up to two recovery links: [{ \"label\": \"Try another card\", \"url\": \"/checkout\" }]."
+    },
+    "dismissLabel": {
+      "label": "Dismiss label",
+      "type": "string",
+      "default": "Dismiss",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible name for the close button when dismissible is on."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-alert-ink", "default": "var(--agency-ui-color-info)", "affects": "text and icon colour; each tone sets its own" },
+    { "variable": "--agency-ui-alert-fill", "default": "var(--agency-ui-color-info-subtle)", "affects": "fill of the soft and banner variants; each tone sets its own" },
+    { "variable": "--agency-ui-alert-surface", "default": "var(--agency-ui-color-surface)", "affects": "fill of the outline and rail variants" },
+    { "variable": "--agency-ui-alert-border-color", "default": "transparent", "affects": "border paint" },
+    { "variable": "--agency-ui-alert-border-width", "default": "var(--agency-ui-border-thin)", "affects": "border thickness" },
+    { "variable": "--agency-ui-alert-rail-width", "default": "var(--agency-ui-space-1)", "affects": "inline-start accent thickness in the rail variant" },
+    { "variable": "--agency-ui-alert-rail-color", "default": "currentColor", "affects": "inline-start accent colour in the rail variant" },
+    { "variable": "--agency-ui-alert-radius", "default": "var(--agency-ui-radius-control)", "affects": "corner radius of every variant; the banner sets zero" },
+    { "variable": "--agency-ui-alert-padding", "default": "var(--agency-ui-card-padding)", "affects": "inner padding" },
+    { "variable": "--agency-ui-alert-gap", "default": "var(--agency-ui-space-3)", "affects": "space between icon, body and close button" },
+    { "variable": "--agency-ui-alert-align", "default": "flex-start", "affects": "cross-axis alignment of the row; the banner centres it" },
+    { "variable": "--agency-ui-alert-icon-size", "default": "1.25rem", "affects": "decorative icon box" },
+    { "variable": "--agency-ui-alert-icon-offset", "default": "0.125rem", "affects": "optical offset of the icon from the first text line" },
+    { "variable": "--agency-ui-alert-body-gap", "default": "var(--agency-ui-space-1)", "affects": "space between title, message and actions" },
+    { "variable": "--agency-ui-alert-title-size", "default": "var(--agency-ui-text-lg)", "affects": "title size" },
+    { "variable": "--agency-ui-alert-actions-gap", "default": "var(--agency-ui-space-2)", "affects": "space between action links" },
+    { "variable": "--agency-ui-alert-actions-margin", "default": "var(--agency-ui-space-2)", "affects": "space above the action row" },
+    { "variable": "--agency-ui-alert-actions-justify", "default": "flex-start", "affects": "inline alignment of the action row" },
+    { "variable": "--agency-ui-alert-close-size", "default": "2rem", "affects": "touch target of the close button" },
+    { "variable": "--agency-ui-alert-banner-radius", "default": "0px", "affects": "corner radius in the banner variant" },
+    { "variable": "--agency-ui-alert-banner-padding", "default": "var(--agency-ui-space-3) var(--agency-ui-card-padding)", "affects": "inner padding in the banner variant" },
+    { "variable": "--agency-ui-alert-banner-justify", "default": "center", "affects": "content alignment in the banner variant" }
+  ],
+  "examples": [
+    {
+      "variant": "soft",
+      "tone": "info",
+      "title": "Free delivery over $50",
+      "message": "Your bag is at $38.00. Add $12.00 more to qualify.",
+      "iconName": "cart"
+    },
+    {
+      "variant": "outline",
+      "tone": "danger",
+      "title": "Payment failed",
+      "message": "The card ending 4242 was declined. Try another card or payment method.",
+      "actions": [
+        { "label": "Try another card", "url": "#" },
+        { "label": "Choose a different method", "url": "#" }
+      ],
+      "iconName": "warning"
+    },
+    {
+      "variant": "rail",
+      "tone": "warning",
+      "title": "Only 2 left in stock",
+      "message": "Size M in natural canvas.",
+      "iconName": "warning"
+    },
+    {
+      "variant": "banner",
+      "tone": "sale",
+      "dismissible": true,
+      "message": "Free shipping this week on orders over $50.",
+      "actions": [{ "label": "See the offer", "url": "#" }],
+      "iconName": "tag"
+    }
+  ]
+}

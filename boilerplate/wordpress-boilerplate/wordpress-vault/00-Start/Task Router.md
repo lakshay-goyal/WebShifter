@@ -17,6 +17,7 @@ Start with root/nearest instructions and current composition/version/gap checks.
 | Intent | Read | Own source |
 |---|---|---|
 | Page, header/footer, navigation | [[09-Playbooks/Build a WordPress UI]], [[03-Theme/Templates Parts and Hierarchy]] | Theme templates/parts/patterns |
+| UI components / design-system primitives | [[05-Services/components]], [[01-Repository/Editor Block Inventory]] | `modules/components` |
 | Tokens/brand/styles | [[03-Theme/Tokens and Theme JSON]], [[03-Theme/UI and Design Consistency]] | Canonical token package + reviewed theme apply |
 | Editor block | [[09-Playbooks/Build a Gutenberg Block]], [[01-Repository/Editor Block Inventory]] | `modules/blocks` |
 | Content model/CPT/meta/search | [[02-Architecture/Content Models and Queries]], [[02-Architecture/Options Metadata and Settings]] | Owning service + search |

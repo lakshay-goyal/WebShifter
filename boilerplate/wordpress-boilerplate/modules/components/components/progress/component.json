@@ -1,0 +1,142 @@
+{
+  "id": "progress",
+  "title": "Progress indicator",
+  "category": "feedback",
+  "description": "Show measurable task progress or an explicitly unknown duration with a labelled bar in three thicknesses.",
+  "icon": "chart-bar",
+  "keywords": ["progress", "meter", "bar", "loading", "threshold", "steps"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "standard",
+      "values": ["standard", "slim", "strong"],
+      "description": "Thickness only: standard is 12px, slim is 4px and strong is 20px by default."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "action",
+      "values": ["action", "success", "danger", "sale"],
+      "description": "Fill colour. action is neutral work in progress; the complete state always paints success."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "determinate",
+      "values": ["determinate", "complete", "indeterminate"],
+      "description": "determinate uses value and max, complete fills the track and paints success, indeterminate omits aria-valuenow."
+    },
+    {
+      "name": "currentValue",
+      "label": "Current value",
+      "type": "integer",
+      "default": 32,
+      "min": 0,
+      "max": 1000000,
+      "description": "Current count. Keep it in the same unit as max and state the unit in the visible value text."
+    },
+    {
+      "name": "max",
+      "label": "Maximum",
+      "type": "integer",
+      "default": 50,
+      "min": 1,
+      "max": 1000000,
+      "description": "Target count. Use the real threshold the store can verify."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Free delivery progress",
+      "control": "text",
+      "format": "text"
+    },
+    "value": {
+      "label": "Value text",
+      "type": "string",
+      "default": "USD 32 of USD 50",
+      "control": "text",
+      "format": "text",
+      "description": "Visible count in words. Also used as aria-valuetext so a raw percentage is never the only output."
+    },
+    "message": {
+      "label": "Message",
+      "type": "string",
+      "default": "Add USD 18.00 more for free delivery.",
+      "control": "text",
+      "format": "text",
+      "description": "One sentence under the bar explaining what is still missing."
+    },
+    "ariaLabel": {
+      "label": "Accessible label",
+      "type": "string",
+      "default": "Progress",
+      "control": "text",
+      "format": "text",
+      "description": "Fallback name when the visible label is cleared."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-progress-height", "default": "0.75rem", "affects": "bar thickness; each variant declares its own" },
+    { "variable": "--agency-ui-progress-standard-height", "default": "0.75rem", "affects": "thickness of the standard variant" },
+    { "variable": "--agency-ui-progress-slim-height", "default": "0.25rem", "affects": "thickness of the slim variant" },
+    { "variable": "--agency-ui-progress-strong-height", "default": "1.25rem", "affects": "thickness of the strong variant" },
+    { "variable": "--agency-ui-progress-accent", "default": "var(--agency-ui-color-action)", "affects": "fill colour; tones and the complete state override it" },
+    { "variable": "--agency-ui-progress-track", "default": "var(--agency-ui-color-surface-subtle)", "affects": "track behind the fill" },
+    { "variable": "--agency-ui-progress-radius", "default": "var(--agency-ui-radius-pill)", "affects": "corner radius of track and fill" },
+    { "variable": "--agency-ui-progress-label-gap", "default": "var(--agency-ui-space-2)", "affects": "space between the label and the numeric value" },
+    { "variable": "--agency-ui-progress-label-margin", "default": "var(--agency-ui-space-2)", "affects": "space below the label row" },
+    { "variable": "--agency-ui-progress-value-color", "default": "inherit", "affects": "numeric output colour" },
+    { "variable": "--agency-ui-progress-value-complete-color", "default": "var(--agency-ui-color-success)", "affects": "numeric output colour in the complete state" },
+    { "variable": "--agency-ui-progress-message-color", "default": "var(--agency-ui-color-text-muted)", "affects": "sentence under the bar" },
+    { "variable": "--agency-ui-progress-message-margin", "default": "var(--agency-ui-space-2)", "affects": "space above the sentence" },
+    { "variable": "--agency-ui-progress-message-complete-color", "default": "var(--agency-ui-color-success)", "affects": "sentence colour in the complete state" },
+    { "variable": "--agency-ui-progress-indeterminate-color", "default": "var(--agency-ui-color-text-muted)", "affects": "sweep colour when the duration is unknown" },
+    { "variable": "--agency-ui-progress-duration", "default": "var(--agency-ui-duration-base)", "affects": "fill transition and sweep duration" }
+  ],
+  "examples": [
+    {
+      "variant": "standard",
+      "tone": "action",
+      "label": "Free delivery progress",
+      "value": "USD 32 of USD 50",
+      "message": "Add USD 18.00 more for free delivery.",
+      "currentValue": 32,
+      "max": 50
+    },
+    {
+      "variant": "standard",
+      "tone": "success",
+      "state": "complete",
+      "label": "Order steps",
+      "value": "5 of 5",
+      "message": "All steps are done.",
+      "currentValue": 5,
+      "max": 5
+    },
+    {
+      "variant": "slim",
+      "label": "Importing products",
+      "value": "42 of 130",
+      "message": "",
+      "currentValue": 42,
+      "max": 130
+    },
+    {
+      "variant": "standard",
+      "state": "indeterminate",
+      "label": "Preparing images",
+      "value": "Duration unknown",
+      "message": "We will add the gallery as soon as it is ready.",
+      "currentValue": 0,
+      "max": 100
+    }
+  ]
+}

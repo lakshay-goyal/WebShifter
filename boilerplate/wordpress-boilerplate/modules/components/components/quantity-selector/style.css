@@ -1,0 +1,290 @@
+/*
+ * Quantity selector — commerce/quantity-selector
+ *
+ * The frame and the controls share one set of variables. Variants and sizes
+ * only change geometry and paint, so stepping behaviour stays identical.
+ */
+
+.agency-ui-quantity-selector {
+  --agency-ui-quantity-selector-width: 3.5rem;
+  --agency-ui-quantity-selector-radius: var(--agency-ui-radius-control);
+  --agency-ui-quantity-selector-background: var(--agency-ui-color-surface);
+  --agency-ui-quantity-selector-border-color: var(--agency-ui-color-border-strong);
+  --agency-ui-quantity-selector-border-width: var(--agency-ui-border-thin);
+  --agency-ui-quantity-selector-color: var(--agency-ui-color-text);
+  --agency-ui-quantity-selector-button-size: var(--agency-ui-control-height);
+  --agency-ui-quantity-selector-button-color: var(--agency-ui-color-text);
+  --agency-ui-quantity-selector-button-hover-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-quantity-selector-glyph-size: 1.25em;
+  --agency-ui-quantity-selector-gap: var(--agency-ui-space-2);
+  --agency-ui-quantity-selector-font-size: var(--agency-ui-text-md);
+
+  display: grid;
+  gap: var(--agency-ui-space-1);
+  min-inline-size: 0;
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-quantity-selector-font-size);
+}
+
+.agency-ui-quantity-selector__label {
+  color: var(--agency-ui-color-text);
+  font-size: var(--agency-ui-text-sm);
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-control);
+}
+
+.agency-ui-quantity-selector__frame {
+  display: inline-flex;
+  align-items: stretch;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  border: var(--agency-ui-quantity-selector-border-width) solid var(--agency-ui-quantity-selector-border-color);
+  border-radius: var(--agency-ui-quantity-selector-radius);
+  background: var(--agency-ui-quantity-selector-background);
+  overflow: hidden;
+  transition: border-color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-quantity-selector__button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--agency-ui-quantity-selector-button-size);
+  min-block-size: var(--agency-ui-quantity-selector-button-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--agency-ui-quantity-selector-button-color);
+  font: inherit;
+  font-size: var(--agency-ui-quantity-selector-glyph-size);
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-quantity-selector__button svg {
+  display: block;
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.agency-ui-quantity-selector__button:hover:not(:disabled) {
+  background: var(--agency-ui-quantity-selector-button-hover-background);
+}
+
+.agency-ui-quantity-selector__button:active:not(:disabled) {
+  background: var(--agency-ui-color-accent-subtle);
+}
+
+.agency-ui-quantity-selector__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.agency-ui-quantity-selector__button:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: calc(var(--agency-ui-focus-offset) * -1 - 1px);
+}
+
+.agency-ui-quantity-selector__input {
+  inline-size: var(--agency-ui-quantity-selector-width);
+  min-inline-size: 0;
+  flex: 0 1 auto;
+  padding-block: var(--agency-ui-space-1);
+  padding-inline: var(--agency-ui-space-1);
+  border: 0;
+  border-inline: var(--agency-ui-quantity-selector-border-width) solid var(--agency-ui-quantity-selector-border-color);
+  background: transparent;
+  color: var(--agency-ui-quantity-selector-color);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+}
+
+.agency-ui-quantity-selector__input::-webkit-outer-spin-button,
+.agency-ui-quantity-selector__input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.agency-ui-quantity-selector__input:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: calc(var(--agency-ui-focus-offset) * -1 - 1px);
+}
+
+.agency-ui-quantity-selector__select {
+  inline-size: 100%;
+  min-block-size: var(--agency-ui-quantity-selector-button-size);
+  padding-block: var(--agency-ui-space-2);
+  padding-inline: var(--agency-ui-space-3);
+  border: var(--agency-ui-quantity-selector-border-width) solid var(--agency-ui-quantity-selector-border-color);
+  border-radius: var(--agency-ui-quantity-selector-radius);
+  background: var(--agency-ui-quantity-selector-background);
+  color: var(--agency-ui-quantity-selector-color);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.agency-ui-quantity-selector__select:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: calc(var(--agency-ui-focus-offset) * -1 - 1px);
+}
+
+.agency-ui-quantity-selector__help,
+.agency-ui-quantity-selector__error {
+  margin: 0;
+  font-size: var(--agency-ui-text-sm);
+  line-height: var(--agency-ui-leading-body);
+}
+
+.agency-ui-quantity-selector__help {
+  color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-quantity-selector__error {
+  color: var(--agency-ui-color-danger);
+  font-weight: var(--agency-ui-weight-medium);
+}
+
+/* Invalid and busy ------------------------------------------------------- */
+
+.agency-ui-quantity-selector[data-state="invalid"] {
+  --agency-ui-quantity-selector-border-color: var(--agency-ui-color-danger);
+  --agency-ui-quantity-selector-border-width: var(--agency-ui-border-strong);
+  --agency-ui-quantity-selector-color: var(--agency-ui-color-danger);
+}
+
+.agency-ui-quantity-selector:has(.agency-ui-quantity-selector__input[aria-invalid="true"]) {
+  --agency-ui-quantity-selector-border-color: var(--agency-ui-color-danger);
+  --agency-ui-quantity-selector-border-width: var(--agency-ui-border-strong);
+  --agency-ui-quantity-selector-color: var(--agency-ui-color-danger);
+}
+
+.agency-ui-quantity-selector[aria-busy="true"],
+.agency-ui-quantity-selector[data-busy="true"] {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.agency-ui-quantity-selector[data-disabled="true"] .agency-ui-quantity-selector__frame,
+.agency-ui-quantity-selector:has(.agency-ui-quantity-selector__input:disabled),
+.agency-ui-quantity-selector:has(.agency-ui-quantity-selector__select:disabled) {
+  --agency-ui-quantity-selector-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-quantity-selector-color: var(--agency-ui-color-text-muted);
+  opacity: 0.65;
+}
+
+.agency-ui-quantity-selector[data-state="at-min"] .agency-ui-quantity-selector__button[data-step="-1"],
+.agency-ui-quantity-selector[data-state="at-max"] .agency-ui-quantity-selector__button[data-step="1"] {
+  opacity: 0.5;
+}
+
+/* Variants --------------------------------------------------------------- */
+
+.agency-ui-quantity-selector[data-variant="outline"] {
+  --agency-ui-quantity-selector-background: var(--agency-ui-color-surface);
+  --agency-ui-quantity-selector-border-color: var(--agency-ui-color-border-strong);
+}
+
+.agency-ui-quantity-selector[data-variant="soft"] {
+  --agency-ui-quantity-selector-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-quantity-selector-border-color: transparent;
+}
+
+.agency-ui-quantity-selector[data-variant="soft"] .agency-ui-quantity-selector__button:hover:not(:disabled) {
+  background: var(--agency-ui-color-surface);
+}
+
+.agency-ui-quantity-selector[data-variant="separated"] .agency-ui-quantity-selector__frame {
+  gap: var(--agency-ui-quantity-selector-gap);
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.agency-ui-quantity-selector[data-variant="separated"] .agency-ui-quantity-selector__button,
+.agency-ui-quantity-selector[data-variant="separated"] .agency-ui-quantity-selector__input {
+  border: var(--agency-ui-quantity-selector-border-width) solid var(--agency-ui-quantity-selector-border-color);
+  border-radius: var(--agency-ui-quantity-selector-radius);
+  background: var(--agency-ui-quantity-selector-background);
+}
+
+.agency-ui-quantity-selector[data-variant="inline"] .agency-ui-quantity-selector__frame {
+  gap: var(--agency-ui-space-1);
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.agency-ui-quantity-selector[data-variant="inline"] .agency-ui-quantity-selector__input {
+  border-inline: 0;
+}
+
+.agency-ui-quantity-selector[data-variant="inline"] .agency-ui-quantity-selector__button {
+  border-radius: var(--agency-ui-radius-sm);
+}
+
+.agency-ui-quantity-selector[data-variant="inline"] .agency-ui-quantity-selector__button:hover:not(:disabled) {
+  background: var(--agency-ui-color-surface-subtle);
+}
+
+.agency-ui-quantity-selector[data-variant="pill"] {
+  --agency-ui-quantity-selector-radius: var(--agency-ui-radius-pill);
+}
+
+.agency-ui-quantity-selector[data-variant="select"] .agency-ui-quantity-selector__frame {
+  display: block;
+  inline-size: 100%;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+/* Sizes ------------------------------------------------------------------ */
+
+.agency-ui-quantity-selector[data-size="sm"] {
+  --agency-ui-quantity-selector-button-size: var(--agency-ui-control-height-sm);
+  --agency-ui-quantity-selector-width: 3rem;
+  --agency-ui-quantity-selector-font-size: var(--agency-ui-text-sm);
+  --agency-ui-quantity-selector-radius: var(--agency-ui-radius-sm);
+}
+
+.agency-ui-quantity-selector[data-size="md"] {
+  --agency-ui-quantity-selector-button-size: var(--agency-ui-control-height);
+  --agency-ui-quantity-selector-width: 3.5rem;
+}
+
+.agency-ui-quantity-selector[data-size="lg"] {
+  --agency-ui-quantity-selector-button-size: var(--agency-ui-control-height-lg);
+  --agency-ui-quantity-selector-width: 4rem;
+  --agency-ui-quantity-selector-font-size: var(--agency-ui-text-lg);
+  --agency-ui-quantity-selector-glyph-size: 1.5em;
+}
+
+@media (max-width: 20rem) {
+  .agency-ui-quantity-selector__frame {
+    inline-size: 100%;
+  }
+
+  .agency-ui-quantity-selector__input {
+    inline-size: auto;
+    flex: 1 1 auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .agency-ui-quantity-selector[data-size="sm"] {
+    --agency-ui-quantity-selector-button-size: max(2.75rem, var(--agency-ui-control-height-sm));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-quantity-selector,
+  .agency-ui-quantity-selector * {
+    transition: none;
+    animation: none;
+  }
+}

@@ -19,10 +19,15 @@
     "blocks:new": "bun bin/agency.mjs new-module",
     "blocks:catalog": "bun bin/agency.mjs catalog --out docs/reference/module-catalog.md",
     "blocks:scaffold": "bun bin/agency.mjs scaffold",
+    "components:check": "node bin/components.mjs check",
+    "components:check:strict": "node bin/components.mjs check --strict",
+    "components:catalog": "node bin/components.mjs catalog",
+    "components:smoke": "docker compose exec -T wordpress wp eval-file /var/www/html/web/app/mu-plugins/agency/modules/components/tests/render-smoke.php --path=/var/www/html/web/wp --allow-root",
+    "components:gallery": "docker compose exec -T wordpress wp eval-file /var/www/html/web/app/mu-plugins/agency/modules/components/tests/gallery-smoke.php --path=/var/www/html/web/wp --allow-root",
     "setup": "bun bin/agency.mjs setup",
     "wp": "bun bin/agency.mjs wp",
     "test": "bun test tests/cli",
-    "check": "bun run blocks:validate && bun test tests/cli"
+    "check": "bun run blocks:validate && node bin/components.mjs check --strict && bun test tests/cli"
   },
   "engines": {
     "node": ">=22"

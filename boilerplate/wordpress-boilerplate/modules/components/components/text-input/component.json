@@ -1,0 +1,286 @@
+{
+  "id": "text-input",
+  "title": "Text input",
+  "category": "forms",
+  "description": "Capture a short single-line value with native semantics, three surfaces, three sizes, validation states, affixes and a leading icon.",
+  "icon": "editor-textcolor",
+  "keywords": [
+    "input",
+    "text field",
+    "email",
+    "phone",
+    "coupon",
+    "affix"
+  ],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Surface",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "filled",
+        "underline"
+      ],
+      "description": "outline is the default bordered field. filled uses the subtle surface; underline keeps only the block-end rule for editorial layouts."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "Control height and text scale. md is the 44px touch target; lg suits a single hero or checkout field."
+    },
+    {
+      "name": "inputType",
+      "label": "Input type",
+      "type": "string",
+      "default": "text",
+      "values": [
+        "text",
+        "email",
+        "tel",
+        "password",
+        "number",
+        "url",
+        "search"
+      ],
+      "description": "Native input type. Keeps platform autofill, validation and keyboards working."
+    },
+    {
+      "name": "invalid",
+      "label": "Invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Set aria-invalid and the danger border after validation fails."
+    },
+    {
+      "name": "success",
+      "label": "Success",
+      "type": "boolean",
+      "default": false,
+      "description": "Set data-state=success after an authoritative check and reveal the success message."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the control and remove it from the tab order."
+    },
+    {
+      "name": "readonly",
+      "label": "Read only",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the value selectable and submittable without allowing edits."
+    },
+    {
+      "name": "required",
+      "label": "Required",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the control as required for native form validation."
+    },
+    {
+      "name": "attached",
+      "label": "Attached action",
+      "type": "boolean",
+      "default": false,
+      "description": "Fuse a trailing action button to the field for the coupon-code pattern. The button label comes from the actionLabel slot."
+    },
+    {
+      "name": "leadingIcon",
+      "label": "Leading icon",
+      "type": "string",
+      "default": "",
+      "control": "icon",
+      "description": "Trusted icon from the shared set shown at the start of the field as a decorative purpose cue."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Email address",
+      "control": "text",
+      "format": "text"
+    },
+    "inputId": {
+      "label": "Input ID",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    },
+    "name": {
+      "label": "Name",
+      "type": "string",
+      "default": "email",
+      "control": "text",
+      "format": "attr"
+    },
+    "value": {
+      "label": "Value",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    },
+    "placeholder": {
+      "label": "Placeholder",
+      "type": "string",
+      "default": "name@example.com",
+      "control": "text",
+      "format": "text"
+    },
+    "autocomplete": {
+      "label": "Autocomplete token",
+      "type": "string",
+      "default": "email",
+      "control": "text",
+      "format": "attr",
+      "description": "Purpose-specific token such as email, tel or postal-code."
+    },
+    "affixStart": {
+      "label": "Start affix",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Short static prefix such as USD or a unit."
+    },
+    "affixEnd": {
+      "label": "End affix",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Short static suffix such as per card."
+    },
+    "actionLabel": {
+      "label": "Attached action label",
+      "type": "string",
+      "default": "Apply",
+      "control": "text",
+      "format": "text"
+    },
+    "help": {
+      "label": "Help text",
+      "type": "string",
+      "default": "Order confirmations go to this address.",
+      "control": "text",
+      "format": "text"
+    },
+    "error": {
+      "label": "Error message",
+      "type": "string",
+      "default": "Enter an email address such as name@example.com.",
+      "control": "text",
+      "format": "text"
+    },
+    "successMessage": {
+      "label": "Success message",
+      "type": "string",
+      "default": "Address verified — standard delivery is available.",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-text-input-radius",
+      "default": "var(--agency-ui-radius-control)",
+      "affects": "corner radius of every surface and the attached button"
+    },
+    {
+      "variable": "--agency-ui-text-input-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "field fill; filled and underline set their own"
+    },
+    {
+      "variable": "--agency-ui-text-input-border-color",
+      "default": "var(--agency-ui-color-border-strong)",
+      "affects": "resting border"
+    },
+    {
+      "variable": "--agency-ui-text-input-border-color-hover",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "border while hovered"
+    },
+    {
+      "variable": "--agency-ui-text-input-padding-x",
+      "default": "var(--agency-ui-control-padding-x)",
+      "affects": "inline padding"
+    },
+    {
+      "variable": "--agency-ui-text-input-padding-y",
+      "default": "var(--agency-ui-control-padding-y)",
+      "affects": "block padding"
+    },
+    {
+      "variable": "--agency-ui-text-input-min-block-size",
+      "default": "var(--agency-ui-control-height)",
+      "affects": "control height"
+    },
+    {
+      "variable": "--agency-ui-text-input-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "entered text colour"
+    },
+    {
+      "variable": "--agency-ui-text-input-danger-color",
+      "default": "var(--agency-ui-color-danger)",
+      "affects": "invalid border and message"
+    },
+    {
+      "variable": "--agency-ui-text-input-success-color",
+      "default": "var(--agency-ui-color-success)",
+      "affects": "success border and message"
+    },
+    {
+      "variable": "--agency-ui-text-input-affix-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "affix text"
+    },
+    {
+      "variable": "--agency-ui-text-input-affix-gap",
+      "default": "var(--agency-ui-space-2)",
+      "affects": "space between an affix and the value"
+    }
+  ],
+  "examples": [
+    {
+      "label": "Email address",
+      "inputType": "email",
+      "placeholder": "name@example.com"
+    },
+    {
+      "variant": "filled",
+      "label": "Full name",
+      "name": "full-name",
+      "autocomplete": "name",
+      "placeholder": "Alex Morgan"
+    },
+    {
+      "variant": "underline",
+      "label": "Order reference",
+      "name": "reference",
+      "placeholder": "SS-10482"
+    },
+    {
+      "label": "Find a product",
+      "inputType": "search",
+      "name": "query",
+      "placeholder": "Canvas tote",
+      "leadingIcon": "search"
+    }
+  ]
+}

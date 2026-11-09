@@ -1,0 +1,161 @@
+{
+  "id": "file-input",
+  "title": "File input",
+  "category": "forms",
+  "description": "Choose files through the native picker with an outline control, a large drop panel or a quiet link, plus an optional file list.",
+  "icon": "media-default",
+  "keywords": ["form", "upload", "attachment", "dropzone", "file"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "outline",
+      "values": ["outline", "panel", "minimal"],
+      "description": "outline styles the native picker, panel shows a dashed drop-zone label and minimal styles the picker as a link."
+    },
+    {
+      "name": "accept",
+      "label": "Accepted types",
+      "type": "string",
+      "default": "image/png,image/jpeg,image/webp",
+      "description": "Picker hint only. The server must validate the real content, size and count."
+    },
+    {
+      "name": "multiple",
+      "label": "Allow multiple",
+      "type": "boolean",
+      "default": false,
+      "description": "Allow more than one file. State the limit in the help text."
+    },
+    {
+      "name": "dragover",
+      "label": "Drag over",
+      "type": "boolean",
+      "default": false,
+      "description": "Paint the drag-over state. The adapter toggles it on dragenter and clears it on dragleave, drop or dragend."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the picker and remove it from the tab order."
+    },
+    {
+      "name": "invalid",
+      "label": "Invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark a rejected file and link the error message."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "uploading", "rejected"],
+      "description": "Group-level state used as the default for file rows. uploading pairs with aria-busy."
+    },
+    {
+      "name": "name",
+      "label": "Field name",
+      "type": "string",
+      "default": "artwork",
+      "description": "Submission key for the native file input."
+    },
+    {
+      "name": "required",
+      "label": "Required",
+      "type": "boolean",
+      "default": false,
+      "description": "Add the native required attribute."
+    },
+    {
+      "name": "iconName",
+      "label": "Drop icon",
+      "type": "string",
+      "default": "upload",
+      "control": "icon",
+      "description": "Trusted icon shown in the panel drop zone."
+    },
+    {
+      "name": "files",
+      "label": "File rows",
+      "type": "array",
+      "default": [],
+      "description": "Optional preview rows for server-rendered state. Each entry accepts name, size, preview, state and progress. The adapter owns the real selected files."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Upload your design",
+      "control": "text",
+      "format": "text"
+    },
+    "hint": {
+      "label": "Panel hint",
+      "type": "string",
+      "default": "JPG, PNG or WebP · up to 10 MB",
+      "control": "text",
+      "format": "text",
+      "description": "Shown inside the panel drop zone."
+    },
+    "help": {
+      "label": "Help text",
+      "type": "string",
+      "default": "We check the format and the size again when the file reaches the server.",
+      "control": "text",
+      "format": "text"
+    },
+    "error": {
+      "label": "Error message",
+      "type": "string",
+      "default": "This file is over the 10 MB limit. Choose a smaller file.",
+      "control": "text",
+      "format": "text",
+      "description": "Shown and linked with aria-describedby when invalid is true."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-file-input-gap", "default": "var(--agency-ui-space-3)", "affects": "space between label, control, panel and help text" },
+    { "variable": "--agency-ui-file-input-radius", "default": "var(--agency-ui-radius-control)", "affects": "panel, drop zone and file row corner radius" },
+    { "variable": "--agency-ui-file-input-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "panel and drop-zone fill" },
+    { "variable": "--agency-ui-file-input-border-color", "default": "var(--agency-ui-color-border)", "affects": "panel dashed border" },
+    { "variable": "--agency-ui-file-input-border-style", "default": "dashed", "affects": "panel border style" },
+    { "variable": "--agency-ui-file-input-padding-block", "default": "var(--agency-ui-space-6)", "affects": "panel block padding" },
+    { "variable": "--agency-ui-file-input-padding-inline", "default": "var(--agency-ui-space-4)", "affects": "panel inline padding" },
+    { "variable": "--agency-ui-file-input-input-background", "default": "var(--agency-ui-color-surface)", "affects": "native picker fill" },
+    { "variable": "--agency-ui-file-input-input-border-color", "default": "var(--agency-ui-color-border)", "affects": "native picker border" },
+    { "variable": "--agency-ui-file-input-input-radius", "default": "var(--agency-ui-radius-control)", "affects": "native picker corner radius" },
+    { "variable": "--agency-ui-file-input-input-padding", "default": "var(--agency-ui-space-2) var(--agency-ui-space-3)", "affects": "native picker padding" },
+    { "variable": "--agency-ui-file-input-progress", "default": "40%", "affects": "fill width of an uploading progress bar" },
+    { "variable": "--agency-ui-file-input-preview-size", "default": "2.5rem", "affects": "file row preview box" },
+    { "variable": "--agency-ui-file-input-icon-size", "default": "1.5rem", "affects": "drop-zone icon box" },
+    { "variable": "--agency-ui-file-input-help-color", "default": "var(--agency-ui-color-text-muted)", "affects": "help text" },
+    { "variable": "--agency-ui-file-input-error-color", "default": "var(--agency-ui-color-danger)", "affects": "invalid border, rejected row and error message" }
+  ],
+  "examples": [
+    {
+      "label": "Product photos",
+      "hint": "PNG or JPEG, up to 5 MB each, at most 6 files.",
+      "accept": "image/png,image/jpeg",
+      "multiple": true
+    },
+    {
+      "variant": "panel",
+      "label": "Upload your design",
+      "hint": "JPG, PNG or WebP · up to 10 MB",
+      "accept": "image/*"
+    },
+    {
+      "variant": "minimal",
+      "label": "Return photo",
+      "hint": "One photo helps us review the return faster.",
+      "accept": "image/*"
+    }
+  ]
+}

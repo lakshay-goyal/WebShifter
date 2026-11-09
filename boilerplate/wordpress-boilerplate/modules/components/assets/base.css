@@ -1,0 +1,194 @@
+/*
+ * Agency UI base token layer.
+ *
+ * This file is the contract between the component package and any WordPress
+ * theme. Components read --agency-ui-* variables with a fallback; every value
+ * below can be overridden globally, per section, or per component instance.
+ *
+ * No Tailwind, no build step, no hard-coded brand colours. The defaults follow
+ * the active theme.json palette when it exposes the agency preset slugs.
+ */
+
+:root {
+  /* Typography */
+  --agency-ui-font-body: var(--wp--preset--font-family--body, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --agency-ui-font-display: var(--wp--preset--font-family--display, var(--agency-ui-font-body));
+  --agency-ui-font-mono: var(--wp--preset--font-family--mono, ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace);
+  --agency-ui-text-xs: 0.75rem;
+  --agency-ui-text-sm: var(--wp--preset--font-size--small, 0.875rem);
+  --agency-ui-text-md: var(--wp--preset--font-size--medium, 1rem);
+  --agency-ui-text-lg: var(--wp--preset--font-size--large, 1.25rem);
+  --agency-ui-text-xl: var(--wp--preset--font-size--x-large, 1.75rem);
+  --agency-ui-text-2xl: var(--wp--preset--font-size--xx-large, clamp(2.25rem, 1.8rem + 2.2vw, 3.5rem));
+  --agency-ui-text-3xl: var(--wp--preset--font-size--xxx-large, clamp(2.75rem, 2rem + 3.5vw, 5rem));
+  --agency-ui-weight-normal: 400;
+  --agency-ui-weight-medium: 500;
+  --agency-ui-weight-strong: 600;
+  --agency-ui-weight-bold: 700;
+  --agency-ui-leading-body: 1.55;
+  --agency-ui-leading-heading: 1.15;
+  --agency-ui-leading-control: 1.25;
+  --agency-ui-tracking-body: 0em;
+  --agency-ui-tracking-heading: -0.015em;
+
+  /* Space scale */
+  --agency-ui-space-1: var(--wp--preset--spacing--10, 0.25rem);
+  --agency-ui-space-2: var(--wp--preset--spacing--20, 0.5rem);
+  --agency-ui-space-3: var(--wp--preset--spacing--30, 0.75rem);
+  --agency-ui-space-4: var(--wp--preset--spacing--40, 1rem);
+  --agency-ui-space-5: 1.25rem;
+  --agency-ui-space-6: var(--wp--preset--spacing--50, 1.5rem);
+  --agency-ui-space-8: 2rem;
+  --agency-ui-space-10: var(--wp--preset--spacing--60, 2.5rem);
+  --agency-ui-space-12: 3rem;
+  --agency-ui-space-16: var(--wp--preset--spacing--70, 4rem);
+  --agency-ui-space-24: var(--wp--preset--spacing--80, 6rem);
+
+  /* Radius */
+  --agency-ui-radius-none: 0px;
+  --agency-ui-radius-sm: var(--wp--custom--radius--sm, 6px);
+  --agency-ui-radius-md: var(--wp--custom--radius--md, 12px);
+  --agency-ui-radius-lg: var(--wp--custom--radius--lg, 20px);
+  --agency-ui-radius-pill: var(--wp--custom--radius--pill, 999px);
+  --agency-ui-radius-control: var(--agency-ui-radius-md);
+  --agency-ui-radius-card: var(--agency-ui-radius-lg);
+
+  /* Lines and focus */
+  --agency-ui-border-thin: 1px;
+  --agency-ui-border-strong: 2px;
+  --agency-ui-focus-width: 3px;
+  --agency-ui-focus-offset: 2px;
+  --agency-ui-focus-color: var(--agency-ui-color-action);
+  --agency-ui-focus-ring: 0 0 0 var(--agency-ui-focus-width) color-mix(in srgb, var(--agency-ui-color-action) 30%, transparent);
+
+  /* Motion */
+  --agency-ui-duration-fast: 120ms;
+  --agency-ui-duration-base: 200ms;
+  --agency-ui-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Elevation */
+  --agency-ui-shadow-sm: var(--wp--preset--shadow--sm, 0 1px 2px rgba(17, 19, 24, 0.08));
+  --agency-ui-shadow-md: var(--wp--preset--shadow--md, 0 10px 30px rgba(17, 19, 24, 0.10));
+  --agency-ui-shadow-lg: var(--wp--preset--shadow--lg, 0 24px 60px rgba(17, 19, 24, 0.16));
+
+  /* Controls */
+  --agency-ui-control-height: 2.75rem;
+  --agency-ui-control-height-xs: 2rem;
+  --agency-ui-control-height-sm: 2.5rem;
+  --agency-ui-control-height-lg: 3.25rem;
+  --agency-ui-control-height-xl: 3.75rem;
+  --agency-ui-control-padding-y: 0.625rem;
+  --agency-ui-control-padding-x: 1rem;
+  --agency-ui-gap: 0.75rem;
+  --agency-ui-card-padding: 1.25rem;
+  --agency-ui-row-padding-y: 0.75rem;
+  --agency-ui-row-padding-x: 1rem;
+  --agency-ui-section-gap: 1.5rem;
+  --agency-ui-icon-size: 1.25rem;
+
+  /* Colour roles */
+  --agency-ui-color-canvas: var(--wp--preset--color--base, #ffffff);
+  --agency-ui-color-surface: var(--wp--preset--color--base, #ffffff);
+  --agency-ui-color-surface-subtle: var(--wp--preset--color--surface, #f5f6f8);
+  --agency-ui-color-text: var(--wp--preset--color--contrast, #111318);
+  --agency-ui-color-text-muted: var(--wp--preset--color--muted, #5b6472);
+  --agency-ui-color-border: var(--wp--preset--color--border, #dfe3ea);
+  --agency-ui-color-border-strong: #9aa3b2;
+  --agency-ui-color-border-strong: color-mix(in srgb, var(--agency-ui-color-text) 32%, var(--agency-ui-color-border));
+  --agency-ui-color-action: var(--wp--preset--color--primary, #1f4bff);
+  --agency-ui-color-action-hover: var(--wp--preset--color--primary-hover, #1739c9);
+  --agency-ui-color-on-action: var(--wp--preset--color--base, #ffffff);
+  --agency-ui-color-accent-subtle: #eef2ff;
+  --agency-ui-color-accent-subtle: color-mix(in srgb, var(--agency-ui-color-action) 8%, var(--agency-ui-color-surface));
+  --agency-ui-color-danger: var(--wp--preset--color--danger, #b91c1c);
+  --agency-ui-color-danger-subtle: #fef2f2;
+  --agency-ui-color-danger-subtle: color-mix(in srgb, var(--agency-ui-color-danger) 8%, var(--agency-ui-color-surface));
+  --agency-ui-color-success: var(--wp--preset--color--success, #15803d);
+  --agency-ui-color-success-subtle: #ecfdf5;
+  --agency-ui-color-success-subtle: color-mix(in srgb, var(--agency-ui-color-success) 6%, var(--agency-ui-color-surface));
+  --agency-ui-color-warning: #b45309;
+  --agency-ui-color-warning-subtle: #fffbeb;
+  --agency-ui-color-warning-subtle: color-mix(in srgb, var(--agency-ui-color-warning) 6%, var(--agency-ui-color-surface));
+  --agency-ui-color-info: #175cd3;
+  --agency-ui-color-info-subtle: #eff8ff;
+  --agency-ui-color-info-subtle: color-mix(in srgb, var(--agency-ui-color-info) 8%, var(--agency-ui-color-surface));
+  --agency-ui-color-sale: #c2410c;
+  --agency-ui-color-sale-subtle: #fff7ed;
+  --agency-ui-color-sale-subtle: color-mix(in srgb, var(--agency-ui-color-sale) 6%, var(--agency-ui-color-surface));
+  --agency-ui-color-rating: #f2b01e;
+  --agency-ui-color-rating-subtle: #fffaeb;
+  --agency-ui-color-rating-subtle: color-mix(in srgb, var(--agency-ui-color-rating) 18%, var(--agency-ui-color-surface));
+  --agency-ui-color-overlay: rgba(8, 10, 15, 0.56);
+  --agency-ui-color-on-dark: #ffffff;
+
+  /* Layering */
+  --agency-ui-z-sticky: 10;
+  --agency-ui-z-overlay: 1000;
+  --agency-ui-z-dialog: 1100;
+  --agency-ui-z-drawer: 1100;
+  --agency-ui-z-toast: 1200;
+  --agency-ui-z-tooltip: 1300;
+
+  /* Layout */
+  --agency-ui-container-narrow: 560px;
+  --agency-ui-container-default: 720px;
+  --agency-ui-container-wide: var(--wp--style--global--wide-size, 1200px);
+  --agency-ui-media-radius: var(--agency-ui-radius-md);
+}
+
+/* Every component root and descendant inherits a predictable box model. */
+[class*="agency-ui-"],
+[class*="agency-ui-"]::before,
+[class*="agency-ui-"]::after {
+  box-sizing: border-box;
+}
+
+.agency-ui {
+  color: var(--agency-ui-color-text);
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-text-md);
+  line-height: var(--agency-ui-leading-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+.agency-ui-visually-hidden,
+.agency-ui-sr-only {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.agency-ui-focusable:focus-visible,
+.agency-ui :focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-truncate {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agency-ui-divider-rule {
+  border: 0;
+  border-block-start: var(--agency-ui-border-thin) solid var(--agency-ui-color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="agency-ui-"],
+  [class*="agency-ui-"]::before,
+  [class*="agency-ui-"]::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

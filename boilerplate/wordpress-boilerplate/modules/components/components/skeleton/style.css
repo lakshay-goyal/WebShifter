@@ -1,0 +1,175 @@
+/*
+ * Skeleton — feedback/skeleton
+ *
+ * The fill is a derived colour and the shimmer only exists when motion is
+ * allowed, so the reduced-motion state stays a flat placeholder at exactly the
+ * same size. Every value can be overridden with --agency-ui-skeleton-*.
+ */
+
+.agency-ui-skeleton {
+  --agency-ui-skeleton-radius: var(--agency-ui-radius-control);
+  --agency-ui-skeleton-background: color-mix(in srgb, var(--agency-ui-color-surface-subtle) 70%, var(--agency-ui-color-border));
+  --agency-ui-skeleton-highlight: rgb(255 255 255 / 0.35);
+  --agency-ui-skeleton-gap: var(--agency-ui-space-3);
+  --agency-ui-skeleton-text-gap: var(--agency-ui-space-2);
+  --agency-ui-skeleton-lines-gap: var(--agency-ui-space-2);
+  --agency-ui-skeleton-media-radius: var(--agency-ui-radius-card);
+  --agency-ui-skeleton-media-aspect: 4 / 3;
+  --agency-ui-skeleton-product-aspect: 4 / 5;
+  --agency-ui-skeleton-detail-aspect: 16 / 9;
+  --agency-ui-skeleton-line-height: 0.9rem;
+  --agency-ui-skeleton-heading-height: 1.5rem;
+  --agency-ui-skeleton-block-height: var(--agency-ui-control-height);
+  --agency-ui-skeleton-shimmer-duration: 1.6s;
+
+  display: grid;
+  min-inline-size: 0;
+}
+
+.agency-ui-skeleton__body {
+  display: grid;
+  inline-size: 100%;
+  min-inline-size: 0;
+  gap: var(--agency-ui-skeleton-gap);
+}
+
+.agency-ui-skeleton__media,
+.agency-ui-skeleton__line,
+.agency-ui-skeleton__block {
+  --agency-ui-skeleton-fill: var(--agency-ui-skeleton-background);
+  --agency-ui-skeleton-shine: var(--agency-ui-skeleton-highlight);
+
+  border-radius: var(--agency-ui-skeleton-radius);
+  background-color: var(--agency-ui-skeleton-fill);
+}
+
+.agency-ui-skeleton__media {
+  inline-size: 100%;
+  aspect-ratio: var(--agency-ui-skeleton-media-aspect);
+  border-radius: var(--agency-ui-skeleton-media-radius);
+}
+
+.agency-ui-skeleton__line {
+  block-size: var(--agency-ui-skeleton-line-height);
+  inline-size: var(--agency-ui-skeleton-item-inline-size, 60%);
+}
+
+.agency-ui-skeleton__line[data-size="heading"] {
+  block-size: var(--agency-ui-skeleton-heading-height);
+}
+
+.agency-ui-skeleton__line[data-size="text"] {
+  block-size: var(--agency-ui-skeleton-line-height);
+}
+
+.agency-ui-skeleton__block {
+  block-size: var(--agency-ui-skeleton-block-height);
+  inline-size: var(--agency-ui-skeleton-item-inline-size, 100%);
+}
+
+.agency-ui-skeleton__lines {
+  display: grid;
+  inline-size: 100%;
+  min-inline-size: 0;
+  gap: var(--agency-ui-skeleton-lines-gap);
+}
+
+/* Width steps ------------------------------------------------------------- */
+
+.agency-ui-skeleton__line[data-width="full"],
+.agency-ui-skeleton__block[data-width="full"] {
+  --agency-ui-skeleton-item-inline-size: 100%;
+}
+
+.agency-ui-skeleton__line[data-width="long"],
+.agency-ui-skeleton__block[data-width="long"] {
+  --agency-ui-skeleton-item-inline-size: 85%;
+}
+
+.agency-ui-skeleton__line[data-width="medium"],
+.agency-ui-skeleton__block[data-width="medium"] {
+  --agency-ui-skeleton-item-inline-size: 60%;
+}
+
+.agency-ui-skeleton__line[data-width="short"],
+.agency-ui-skeleton__block[data-width="short"] {
+  --agency-ui-skeleton-item-inline-size: 40%;
+}
+
+.agency-ui-skeleton__line[data-width="tiny"],
+.agency-ui-skeleton__block[data-width="tiny"] {
+  --agency-ui-skeleton-item-inline-size: 25%;
+}
+
+/* Variants ---------------------------------------------------------------- */
+
+.agency-ui-skeleton[data-variant="text"] .agency-ui-skeleton__body {
+  gap: var(--agency-ui-skeleton-text-gap);
+}
+
+.agency-ui-skeleton[data-variant="product"] .agency-ui-skeleton__media {
+  aspect-ratio: var(--agency-ui-skeleton-product-aspect);
+}
+
+.agency-ui-skeleton[data-variant="row"] .agency-ui-skeleton__body {
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+}
+
+.agency-ui-skeleton[data-variant="row"] .agency-ui-skeleton__media {
+  grid-column: 1;
+  grid-row: span 2;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: var(--agency-ui-radius-pill);
+}
+
+.agency-ui-skeleton[data-variant="row"] .agency-ui-skeleton__line {
+  grid-column: 2;
+}
+
+.agency-ui-skeleton[data-variant="detail"] .agency-ui-skeleton__media {
+  aspect-ratio: var(--agency-ui-skeleton-detail-aspect);
+}
+
+.agency-ui-skeleton[data-variant="media"] .agency-ui-skeleton__body {
+  gap: 0;
+}
+
+.agency-ui-skeleton[data-variant="media"] .agency-ui-skeleton__media {
+  aspect-ratio: var(--agency-ui-skeleton-detail-aspect);
+}
+
+/* Shimmer ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .agency-ui-skeleton__media,
+  .agency-ui-skeleton__line,
+  .agency-ui-skeleton__block {
+    background-image: linear-gradient(100deg, transparent 30%, var(--agency-ui-skeleton-shine) 50%, transparent 70%);
+    background-repeat: no-repeat;
+    background-size: 220% 100%;
+    animation: agency-ui-skeleton-shimmer var(--agency-ui-skeleton-shimmer-duration) linear infinite;
+  }
+}
+
+@keyframes agency-ui-skeleton-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-skeleton__media,
+  .agency-ui-skeleton__line,
+  .agency-ui-skeleton__block {
+    background-image: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "skeleton",
+  "title": "Skeleton",
+  "category": "feedback",
+  "description": "Reserve space while actual content loads with text, product, row, detail and media placeholder layouts.",
+  "icon": "image-filter",
+  "keywords": ["skeleton", "loading", "placeholder", "shimmer", "busy"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "text",
+      "values": ["text", "product", "row", "detail", "media"],
+      "description": "Layout preset that copies the content it replaces: text, product card, row, product detail or one wide media surface."
+    },
+    {
+      "name": "width",
+      "label": "Lead line width",
+      "type": "string",
+      "default": "medium",
+      "values": ["full", "long", "medium", "short", "tiny"],
+      "description": "Width of the lead line or heading placeholder, from full to tiny. Ignored by the media variant."
+    },
+    {
+      "name": "size",
+      "label": "Body line size",
+      "type": "string",
+      "default": "text",
+      "values": ["text", "heading"],
+      "description": "Height of the generated body lines. Heading lines are taller; structural headings stay heading sized."
+    },
+    {
+      "name": "lines",
+      "label": "Paragraph lines",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "description": "Number of body lines in the text and detail variants."
+    },
+    {
+      "name": "busy",
+      "label": "Busy region",
+      "type": "boolean",
+      "default": true,
+      "description": "Add aria-busy to the placeholder region. Clear it only after the real content is on screen."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Loading label",
+      "type": "string",
+      "default": "Loading content…",
+      "control": "text",
+      "format": "text",
+      "description": "Screen-reader label for the loading region. The placeholder parts themselves are hidden from assistive technology."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-skeleton-radius", "default": "var(--agency-ui-radius-control)", "affects": "corner radius of lines and blocks" },
+    { "variable": "--agency-ui-skeleton-background", "default": "color-mix(in srgb, var(--agency-ui-color-surface-subtle) 70%, var(--agency-ui-color-border))", "affects": "placeholder fill for every part" },
+    { "variable": "--agency-ui-skeleton-fill", "default": "resolved --agency-ui-skeleton-background", "affects": "low-level resolved fill used by the parts" },
+    { "variable": "--agency-ui-skeleton-highlight", "default": "rgb(255 255 255 / 0.35)", "affects": "sheen band of the shimmer; ignored when motion is reduced" },
+    { "variable": "--agency-ui-skeleton-shine", "default": "resolved --agency-ui-skeleton-highlight", "affects": "low-level resolved sheen used by the shimmer gradient" },
+    { "variable": "--agency-ui-skeleton-gap", "default": "var(--agency-ui-space-3)", "affects": "space between placeholder parts" },
+    { "variable": "--agency-ui-skeleton-text-gap", "default": "var(--agency-ui-space-2)", "affects": "gap inside the text variant" },
+    { "variable": "--agency-ui-skeleton-lines-gap", "default": "var(--agency-ui-space-2)", "affects": "space between lines inside the paragraph composition" },
+    { "variable": "--agency-ui-skeleton-media-radius", "default": "var(--agency-ui-radius-card)", "affects": "corner radius of the media block" },
+    { "variable": "--agency-ui-skeleton-media-aspect", "default": "4 / 3", "affects": "media ratio; the media variant uses 16 / 9" },
+    { "variable": "--agency-ui-skeleton-product-aspect", "default": "4 / 5", "affects": "media ratio in the product variant" },
+    { "variable": "--agency-ui-skeleton-detail-aspect", "default": "16 / 9", "affects": "media ratio in the detail variant" },
+    { "variable": "--agency-ui-skeleton-line-height", "default": "0.9rem", "affects": "height of a text line" },
+    { "variable": "--agency-ui-skeleton-heading-height", "default": "1.5rem", "affects": "height of a heading line" },
+    { "variable": "--agency-ui-skeleton-block-height", "default": "var(--agency-ui-control-height)", "affects": "height of a block placeholder such as a button" },
+    { "variable": "--agency-ui-skeleton-item-inline-size", "default": "60%", "affects": "line or block width, set by data-width steps" },
+    { "variable": "--agency-ui-skeleton-shimmer-duration", "default": "1.6s", "affects": "duration of the shimmer sweep" }
+  ],
+  "examples": [
+    {
+      "variant": "text",
+      "width": "medium",
+      "size": "text",
+      "lines": 3,
+      "label": "Loading the product description…"
+    },
+    {
+      "variant": "product",
+      "width": "long",
+      "lines": 3,
+      "label": "Loading products…"
+    },
+    {
+      "variant": "row",
+      "width": "medium",
+      "label": "Loading your bag…"
+    },
+    {
+      "variant": "media",
+      "label": "Loading gallery…"
+    }
+  ]
+}

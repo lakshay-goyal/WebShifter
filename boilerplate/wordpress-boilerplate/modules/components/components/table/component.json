@@ -1,0 +1,136 @@
+{
+  "id": "table",
+  "title": "Data table",
+  "category": "content",
+  "description": "Compare structured records by row and column with a real table, responsive scroll region and compact card reading.",
+  "icon": "editor-table",
+  "keywords": ["data", "records", "orders", "rows", "columns", "report"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "standard",
+      "values": ["standard", "striped", "minimal", "cards"],
+      "description": "Reading style. standard is the default report, striped helps the eye hold a long row, minimal removes outer chrome, and cards reads one record at a time."
+    },
+    {
+      "name": "size",
+      "label": "Density",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md"],
+      "description": "Cell padding and type size. sm is for dense admin lists and relaxes on coarse pointers."
+    },
+    {
+      "name": "sticky",
+      "label": "Sticky header",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the heading row visible inside a bounded scroll region with an opaque background."
+    },
+    {
+      "name": "cellLabel",
+      "label": "Card labels",
+      "type": "boolean",
+      "default": true,
+      "description": "Print each column heading above its value in cards mode, matching the data-label contract."
+    },
+    {
+      "name": "numeric",
+      "label": "Numeric alignment",
+      "type": "boolean",
+      "default": true,
+      "description": "End-align columns marked numeric and use tabular numerals. Per-column numeric flags still decide which columns qualify."
+    },
+    {
+      "name": "rowHeader",
+      "label": "Row heading",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the first cell of every row as a th scope=row row heading."
+    }
+  ],
+  "slots": {
+    "caption": {
+      "label": "Caption",
+      "type": "string",
+      "default": "Recent orders",
+      "control": "text",
+      "format": "text",
+      "description": "Visible topic for the table, printed at the top left and also used as the scroll region name when no explicit label is set."
+    },
+    "columns": {
+      "label": "Columns",
+      "type": "array",
+      "default": [
+        { "label": "Order", "numeric": false },
+        { "label": "Customer", "numeric": false },
+        { "label": "Status", "numeric": false },
+        { "label": "Total", "numeric": true }
+      ],
+      "description": "JSON array of columns. Each entry is a heading string or an object with label and an optional numeric boolean."
+    },
+    "rows": {
+      "label": "Rows",
+      "type": "array",
+      "default": [
+        ["#1042", "Alex Morgan", "Paid", "USD 64.00"],
+        ["#1041", "Sam Taylor", "Pending", "USD 32.00"],
+        ["#1040", "Rita Chen", "Refunded", "USD 18.50"]
+      ],
+      "description": "JSON array of rows. Each row is an array of cell values; a cell may be a string or an object with text, optional url, optional html, and optional numeric override."
+    },
+    "empty": {
+      "label": "Empty message",
+      "type": "string",
+      "default": "No records in this period.",
+      "control": "text",
+      "format": "text",
+      "description": "Full-width message shown when rows is empty. It must say what the empty result means."
+    },
+    "scrollLabel": {
+      "label": "Scroll region label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible name for the focusable overflow region. Falls back to the caption, then Data table."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-table-cell-padding", "default": "var(--agency-ui-space-3)", "affects": "cell padding; the sm size uses a tighter default" },
+    { "variable": "--agency-ui-table-cell-min-inline-size", "default": "5rem", "affects": "minimum cell width so the labelled region scrolls instead of squeezing a column" },
+    { "variable": "--agency-ui-table-border-color", "default": "var(--agency-ui-color-border)", "affects": "cell, header and card rules" },
+    { "variable": "--agency-ui-table-header-color", "default": "var(--agency-ui-color-text)", "affects": "column heading text" },
+    { "variable": "--agency-ui-table-header-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "header row fill" },
+    { "variable": "--agency-ui-table-row-hover", "default": "var(--agency-ui-color-surface-subtle)", "affects": "row hover fill" },
+    { "variable": "--agency-ui-table-stripe-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "even-row tint in the striped variant" },
+    { "variable": "--agency-ui-table-sticky-background", "default": "var(--agency-ui-table-header-background)", "affects": "opaque fill of a sticky heading row" },
+    { "variable": "--agency-ui-table-sticky-offset", "default": "0", "affects": "sticky offset for pages with a sticky site header" },
+    { "variable": "--agency-ui-table-sticky-z", "default": "1", "affects": "stacking of the sticky heading row" },
+    { "variable": "--agency-ui-table-card-background", "default": "var(--agency-ui-color-surface)", "affects": "card fill in cards mode" },
+    { "variable": "--agency-ui-table-card-border-color", "default": "var(--agency-ui-table-border-color)", "affects": "card border in cards mode" },
+    { "variable": "--agency-ui-table-card-radius", "default": "var(--agency-ui-radius-control)", "affects": "card corner radius in cards mode" },
+    { "variable": "--agency-ui-table-card-padding", "default": "var(--agency-ui-space-4)", "affects": "card padding in cards mode" },
+    { "variable": "--agency-ui-table-label-color", "default": "var(--agency-ui-color-text-muted)", "affects": "generated cell label in cards mode" },
+    { "variable": "--agency-ui-table-scroll-max-block-size", "default": "none", "affects": "bounds the scroll region so a sticky header has a scroll container" },
+    { "variable": "--agency-ui-table-font-size", "default": "var(--agency-ui-text-md)", "affects": "table type size; the sm size sets a smaller default" }
+  ],
+  "examples": [
+    {
+      "caption": "Orders this week",
+      "variant": "standard"
+    },
+    {
+      "caption": "Inventory movements",
+      "variant": "striped",
+      "size": "sm"
+    },
+    {
+      "caption": "Order history",
+      "variant": "cards"
+    }
+  ]
+}

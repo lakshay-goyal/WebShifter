@@ -1,0 +1,255 @@
+{
+  "id": "search-input",
+  "title": "Search input",
+  "category": "forms",
+  "description": "Submit a query through a real GET search form with a shared icon, three presentations, an optional clear action, status line and suggestion panel.",
+  "icon": "search",
+  "keywords": [
+    "search",
+    "query",
+    "find",
+    "autocomplete",
+    "suggestions",
+    "header search"
+  ],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Presentation",
+      "type": "string",
+      "default": "bar",
+      "values": [
+        "bar",
+        "pill",
+        "minimal"
+      ],
+      "description": "bar is the default boxed field. pill rounds the field and submit button; minimal removes the box and keeps a block-end rule."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "md",
+        "lg"
+      ],
+      "description": "Control height. md is the 44px touch target; lg suits a hero or empty-results page."
+    },
+    {
+      "name": "position",
+      "label": "Suggestions position",
+      "type": "string",
+      "default": "static",
+      "values": [
+        "static",
+        "overlay"
+      ],
+      "description": "static keeps the panel in flow for the no-JS fallback; overlay floats it under the field for live autocomplete."
+    },
+    {
+      "name": "busy",
+      "label": "Busy",
+      "type": "boolean",
+      "default": false,
+      "description": "Set aria-busy while a request is in flight and the status line explains what is happening."
+    },
+    {
+      "name": "clearable",
+      "label": "Clear action",
+      "type": "boolean",
+      "default": false,
+      "description": "Show an in-field reset button with the shared close icon. The button clears the search form without JavaScript."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Visible label",
+      "type": "string",
+      "default": "Search products",
+      "control": "text",
+      "format": "text"
+    },
+    "ariaLabel": {
+      "label": "Landmark label",
+      "type": "string",
+      "default": "Product search",
+      "control": "text",
+      "format": "attr",
+      "description": "Accessible name for the search landmark when it is the page's search region."
+    },
+    "inputId": {
+      "label": "Input ID",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    },
+    "name": {
+      "label": "Query name",
+      "type": "string",
+      "default": "q",
+      "control": "text",
+      "format": "attr"
+    },
+    "value": {
+      "label": "Value",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    },
+    "placeholder": {
+      "label": "Placeholder",
+      "type": "string",
+      "default": "Totes, mugs, tees…",
+      "control": "text",
+      "format": "text"
+    },
+    "action": {
+      "label": "Form action",
+      "type": "string",
+      "default": "/search",
+      "control": "url",
+      "format": "url",
+      "description": "GET endpoint that receives the query. Empty submits to the current page."
+    },
+    "submitLabel": {
+      "label": "Submit label",
+      "type": "string",
+      "default": "Search",
+      "control": "text",
+      "format": "text"
+    },
+    "clearLabel": {
+      "label": "Clear label",
+      "type": "string",
+      "default": "Clear search",
+      "control": "text",
+      "format": "text"
+    },
+    "status": {
+      "label": "Status line",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional polite status such as a result count or pending message."
+    },
+    "suggestionsHeading": {
+      "label": "Suggestions heading",
+      "type": "string",
+      "default": "Suggestions",
+      "control": "text",
+      "format": "text"
+    },
+    "suggestions": {
+      "label": "Suggestions",
+      "type": "array",
+      "default": [],
+      "control": "textarea",
+      "description": "JSON array of {label,url,meta,price} entries. Render only when real results back each suggestion."
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-search-input-radius",
+      "default": "var(--agency-ui-radius-control)",
+      "affects": "input and submit button radius; pill sets the pill radius"
+    },
+    {
+      "variable": "--agency-ui-search-input-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "search field fill; minimal sets transparent"
+    },
+    {
+      "variable": "--agency-ui-search-input-suggestions-radius",
+      "default": "var(--agency-ui-radius-control)",
+      "affects": "suggestions panel corner radius"
+    },
+    {
+      "variable": "--agency-ui-search-input-suggestions-max-height",
+      "default": "21rem",
+      "affects": "panel height before the list scrolls"
+    },
+    {
+      "variable": "--agency-ui-search-input-gap",
+      "default": "var(--agency-ui-space-3)",
+      "affects": "space between the field, submit button and status line"
+    },
+    {
+      "variable": "--agency-ui-search-input-field-gap",
+      "default": "var(--agency-ui-space-2)",
+      "affects": "space between the visible label and the input group"
+    },
+    {
+      "variable": "--agency-ui-search-input-border-color",
+      "default": "var(--agency-ui-color-border-strong)",
+      "affects": "resting border"
+    },
+    {
+      "variable": "--agency-ui-search-input-border-color-hover",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "border while hovered"
+    },
+    {
+      "variable": "--agency-ui-search-input-padding-x",
+      "default": "var(--agency-ui-control-padding-x)",
+      "affects": "inline padding after the search icon"
+    },
+    {
+      "variable": "--agency-ui-search-input-min-block-size",
+      "default": "var(--agency-ui-control-height)",
+      "affects": "input height"
+    },
+    {
+      "variable": "--agency-ui-search-input-icon-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "leading search icon"
+    },
+    {
+      "variable": "--agency-ui-search-input-suggestion-radius",
+      "default": "var(--agency-ui-radius-sm)",
+      "affects": "suggestion row radius"
+    }
+  ],
+  "examples": [
+    {
+      "label": "Search products",
+      "placeholder": "Totes, mugs, tees…"
+    },
+    {
+      "variant": "pill",
+      "label": "Search this collection",
+      "placeholder": "Linen, canvas, wool…"
+    },
+    {
+      "variant": "minimal",
+      "size": "lg",
+      "label": "Search the store",
+      "placeholder": "Order number, product…",
+      "clearable": true,
+      "busy": true,
+      "status": "Searching “linen shirt”…"
+    },
+    {
+      "label": "Search products",
+      "position": "overlay",
+      "suggestions": [
+        {
+          "label": "Everyday canvas tote",
+          "url": "/products/canvas-tote",
+          "meta": "Bags",
+          "price": "USD 32.00"
+        },
+        {
+          "label": "Linen shirt",
+          "url": "/products/linen-shirt",
+          "meta": "Shirts",
+          "price": "USD 68.00"
+        }
+      ]
+    }
+  ]
+}

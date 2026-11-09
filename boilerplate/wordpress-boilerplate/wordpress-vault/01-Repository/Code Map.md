@@ -20,6 +20,7 @@ api_versions: []
 | `bin/agency.mjs` | Registry, resolver, generators, scaffolder, WP wrapper | Shared platform code; change deliberately |
 | `modules/<id>/module.json` | Typed settings, dependencies, presets | Read before implementation |
 | `modules/<id>/<id>.php` | Durable service behavior | Edit original source only |
+| `modules/components/` | Theme-agnostic UI component package, dynamic blocks, tokens and renderer | Read the component contract before adding a component |
 | `wordpress/themes/agency-block-theme/` | `theme.json`, CSS, templates, parts, patterns | Own UI and presentation |
 | `packages/design-tokens/tokens.json` | Canonical design values | Generate outputs, then review/apply |
 | `wordpress/site/composer.json` and lock | Bedrock and core dependency graph | Review declared and locked versions separately |

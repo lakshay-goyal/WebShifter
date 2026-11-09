@@ -1,0 +1,195 @@
+{
+  "id": "date-input",
+  "title": "Date input",
+  "category": "forms",
+  "description": "Collect a calendar date with the native date control, three surfaces, three sizes, min and max windows and validation messaging.",
+  "icon": "calendar-alt",
+  "keywords": [
+    "date",
+    "calendar",
+    "delivery date",
+    "booking",
+    "min",
+    "max"
+  ],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Surface",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "filled",
+        "underline"
+      ],
+      "description": "outline is the default bordered field. filled uses the subtle surface; underline keeps only the block-end rule."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "description": "Control height and text scale. md is the 44px touch target; coarse pointers raise sm to 48px."
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "string",
+      "default": "",
+      "description": "ISO yyyy-mm-dd value. The browser renders it in the visitor's locale."
+    },
+    {
+      "name": "min",
+      "label": "Earliest date",
+      "type": "string",
+      "default": "",
+      "description": "ISO yyyy-mm-dd lower bound. State the window in the help text as well."
+    },
+    {
+      "name": "max",
+      "label": "Latest date",
+      "type": "string",
+      "default": "",
+      "description": "ISO yyyy-mm-dd upper bound. State the window in the help text as well."
+    },
+    {
+      "name": "invalid",
+      "label": "Invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Set aria-invalid and the danger border after validation fails."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the control and remove it from the tab order."
+    },
+    {
+      "name": "required",
+      "label": "Required",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the control as required for native form validation."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Preferred delivery date",
+      "control": "text",
+      "format": "text"
+    },
+    "inputId": {
+      "label": "Input ID",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    },
+    "name": {
+      "label": "Name",
+      "type": "string",
+      "default": "delivery-date",
+      "control": "text",
+      "format": "attr"
+    },
+    "help": {
+      "label": "Help text",
+      "type": "string",
+      "default": "Choose a date on or after 20 Oct 2026.",
+      "control": "text",
+      "format": "text"
+    },
+    "error": {
+      "label": "Error message",
+      "type": "string",
+      "default": "Choose a date within the available delivery window.",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-date-input-gap",
+      "default": "var(--agency-ui-space-2)",
+      "affects": "space between label, control and help text"
+    },
+    {
+      "variable": "--agency-ui-date-input-indicator-opacity",
+      "default": "0.65",
+      "affects": "opacity of the platform calendar indicator"
+    },
+    {
+      "variable": "--agency-ui-date-input-radius",
+      "default": "var(--agency-ui-radius-control)",
+      "affects": "corner radius of every surface"
+    },
+    {
+      "variable": "--agency-ui-date-input-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "field fill; filled and underline set their own"
+    },
+    {
+      "variable": "--agency-ui-date-input-border-color",
+      "default": "var(--agency-ui-color-border-strong)",
+      "affects": "resting border"
+    },
+    {
+      "variable": "--agency-ui-date-input-border-color-hover",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "border while hovered"
+    },
+    {
+      "variable": "--agency-ui-date-input-padding-x",
+      "default": "var(--agency-ui-control-padding-x)",
+      "affects": "inline padding"
+    },
+    {
+      "variable": "--agency-ui-date-input-padding-y",
+      "default": "var(--agency-ui-control-padding-y)",
+      "affects": "block padding"
+    },
+    {
+      "variable": "--agency-ui-date-input-min-block-size",
+      "default": "var(--agency-ui-control-height)",
+      "affects": "control height; coarse pointers raise it to 48px"
+    },
+    {
+      "variable": "--agency-ui-date-input-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "entered date colour"
+    },
+    {
+      "variable": "--agency-ui-date-input-danger-color",
+      "default": "var(--agency-ui-color-danger)",
+      "affects": "invalid and out-of-range border and message"
+    }
+  ],
+  "examples": [
+    {
+      "label": "Preferred delivery date",
+      "min": "2026-10-20",
+      "max": "2026-11-30"
+    },
+    {
+      "variant": "filled",
+      "label": "Return the parcel by",
+      "value": "2026-11-04"
+    },
+    {
+      "variant": "underline",
+      "size": "sm",
+      "label": "Rental start"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+---
+title: "Agency UI Components service"
+type: "reference"
+updated: "2026-11-09"
+status: "repository-observation"
+summary: "Theme-agnostic component package: 45 design-system primitives exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
+sources: []
+repo_paths: ["modules/components/module.json", "modules/components/README.md", "modules/components/components.php", "modules/components/docs/COMPONENT-CATALOG.md"]
+tags: ["wordpress", "05-services", "design-system", "components"]
+api_versions: []
+---
+
+# Agency UI Components service
+
+## Responsibility and activation
+
+`components` ports the Starter Shifter design-system component library into the
+boilerplate as a reusable presentation package. Every component has one
+`component.json` contract, one `render.php` template and one scoped `style.css`.
+The package exposes three consumers:
+
+1. **PHP**: `agency_component( 'button', [ ... ] )` for service blocks, patterns
+   and theme templates.
+2. **Editor**: one dynamic block per component under **Agency UI Components**
+   (`agency-ui/button`, `agency-ui/card`, `agency-ui/price`, ...).
+3. **CSS**: `--agency-ui-*` semantic tokens and `--agency-ui-<id>-*` component
+   hooks, plus theme, density, radius, dark and motion presets.
+
+Type: `mu-plugin`; version: `1.0.0`. Baseline selection: **selected**. Runtime
+manifest default `enabled`: `true`. Selection, resolved enabled value, installed
+plugin, external credentials and runtime verification remain separate gates.
+
+Hard module dependencies: `core`. Recommends: `blocks`, `accessibility`.
+WordPress plugin dependencies and Composer declarations: none.
+
+## Settings contract
+
+These are **manifest defaults**, not resolved client/environment values. Inspect
+`bun run agency show components` and the selected composition.
+
+| Key | Type | Default | Constraints / environment | Purpose |
+|---|---|---|---|---|
+| `enabled` | boolean | `true` | — | Load the registry, renderer, styles and blocks |
+| `enable_blocks` | boolean | `true` | — | Register one dynamic block per component |
+| `category` | string | `"agency-ui"` | sanitised | Gutenberg category slug |
+| `theme_preset` | string | `"inherit"` | `inherit`, `neutral`, `editorial`, `warm`, `luxury`, `playful`, `contrast`, `dark` | Personality preset |
+| `color_mode` | string | `"light"` | `light`, `dark`, `auto` | Semantic colour layer |
+| `density` | string | `"comfortable"` | `comfortable`, `compact`, `spacious` | Control heights, padding, gaps |
+| `radius_scale` | string | `"inherit"` | `inherit`, `sharp`, `soft`, `rounded`, `pill` | Global corner treatment |
+| `accent_color` | string | `""` | CSS colour | Override action colour |
+| `accent_hover_color` | string | `""` | CSS colour | Override action hover |
+| `surface_color` | string | `""` | CSS colour | Override surface |
+| `text_color` | string | `""` | CSS colour | Override text |
+| `font_family` | string | `""` | CSS font stack | Override body font |
+| `heading_font_family` | string | `""` | CSS font stack | Override display font |
+| `motion` | string | `"full"` | `full`, `reduced`, `none` | Transitions and animation |
+| `load_styles` | boolean | `true` | — | Register base and component styles |
+| `load_mode` | string | `"per-component"` | `per-component`, `bundle` | Style loading strategy |
+| `editor_preview` | boolean | `true` | — | Server-rendered editor previews |
+
+## Presets
+
+- `default`: inherits the active palette, comfortable density, theme radii.
+- `editorial`: serif display type, tighter radii, calm spacing.
+- `luxury`: sharp geometry, display serif, reduced motion.
+- `playful`: rounded, high-energy consumer controls.
+- `compact`: dense dashboards and B2B ordering.
+- `dark`: dark semantic layer.
+
+Preset token values live in `modules/components/tokens/presets.json`. The same
+scopes are available without PHP through `data-agency-ui-theme`,
+`data-agency-ui-density`, `data-agency-ui-radius`, `data-agency-ui-mode` and
+`data-agency-ui-motion`, or their matching classes.
+
+## Component catalogue
+
+The package covers the full design-system component set. The generated
+[component catalogue](<../../modules/components/docs/COMPONENT-CATALOG.md>) lists every block, prop and slot.
+
+| Category | Components |
+|---|---|
+| Actions | `button`, `icon-button`, `link` |
+| Forms | `field`, `text-input`, `textarea`, `select`, `checkbox`, `radio`, `switch`, `file-input`, `range`, `date-input`, `search-input` |
+| Navigation | `header`, `breadcrumbs`, `pagination`, `tabs`, `disclosure-nav`, `stepper` |
+| Feedback | `alert`, `toast`, `progress`, `skeleton`, `empty-state` |
+| Content | `badge`, `avatar`, `icon`, `image`, `card`, `accordion`, `divider`, `table`, `stat`, `list` |
+| Overlays | `dialog`, `drawer`, `tooltip` |
+| Commerce | `price`, `rating`, `quantity-selector`, `variant-picker`, `product-card`, `cart-item`, `delivery-promise` |
+
+Every component is available through all three consumers. Commerce components
+are presentation only; WooCommerce CRUD/HPOS remains the source of truth for
+prices, stock, carts and orders.
+
+## Runtime architecture
+
+`Registry` loads `components/*/component.json`; `Renderer` merges defaults,
+normalises types, validates enums, builds `data-*` attributes and safe CSS
+variables, and includes `render.php`; `Blocks` registers `agency-ui/<id>` with
+attributes derived from props and slots; `Assets` registers the base token layer,
+one stylesheet per component and the shared editor script. `Settings` turns
+client settings into `:root` custom properties and scoped preset selectors.
+
+`assets/editor.js` registers every block and generates inspector controls from
+the manifest. Each block preview uses `ServerSideRender`, so the editor shows the
+real PHP output. No build step or per-component JavaScript exists.
+
+## Tuning and extension
+
+- Add a component by adding `components/<id>/` with the three files and running
+  `node bin/components.mjs check --strict` and `catalog`.
+- Add an icon to `src/Icons.php`; it appears in every icon control.
+- Add a personality to `tokens/presets.json` and the `theme_preset` enum.
+- Every block also accepts an appearance-level `variables` JSON object for
+  one-off `--agency-ui-*` overrides.
+- Service blocks that render components should declare
+  `"requires": ["components"]` and call `agency_component()` rather than copying
+  markup.
+
+## Cross-service consequences
+
+Provides the presentation contract used by every service and the theme. Disabling
+it removes all component blocks and the PHP helper (calling the helper without
+the module is a fatal `undefined function`, so dependent service blocks must
+declare the requirement). Stored `agency-ui/*` blocks render empty custom HTML
+when the service is absent because dynamic block rendering is unavailable.
+
+## Verification specific to this service
+
+- `node bin/components.mjs check --strict`
+- `node bin/components.mjs catalog`
+- `bun run agency lint components` and `bun run blocks:validate`
+- PHP lint for every file under `modules/components`
+- `bun run components:smoke` after sync: renders every component and every block
+- `bun run components:gallery` after sync: renders all blocks through `do_blocks`
+- Browser check for responsive layout, focus states, contrast and editor previews
+
+The smoke scripts exercise structural rendering. A Playwright/Chromium pass at
+1440, 768 and 390 px found no console/page errors, failed requests, horizontal
+overflow or axe-core WCAG 2 A/AA violations. This is a first-pass review, not a
+replacement for a full editor interaction test or WooCommerce cart/checkout
+testing.
+
+## Operator reference
+
+The package README documents the settings, presets, PHP API, editor usage, CSS
+variable scopes, extension workflow and loading modes. The component contract
+documents the renderer variables, escaping rules and dead-prop check.
+
+## Repository evidence
+
+- [module.json](<../../modules/components/module.json>)
+- [components.php](<../../modules/components/components.php>)
+- [README](<../../modules/components/README.md>)
+- [component catalogue](<../../modules/components/docs/COMPONENT-CATALOG.md>)
+- [component contract](<../../modules/components/docs/COMPONENT-CONTRACT.md>)
+- [tokens/presets.json](<../../modules/components/tokens/presets.json>)
+- [assets/base.css](<../../modules/components/assets/base.css>)
+- [bin/components.mjs](<../../bin/components.mjs>)

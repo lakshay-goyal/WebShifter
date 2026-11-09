@@ -1,0 +1,152 @@
+{
+  "id": "radio",
+  "title": "Radio group",
+  "category": "forms",
+  "description": "Select exactly one option from a visible set, with plain, soft and priced option-card appearances.",
+  "icon": "marker",
+  "keywords": ["form", "choice", "option", "shipping", "payment"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "plain",
+      "values": ["plain", "soft", "tile"],
+      "description": "Surface around each option. tile adds room for a note and a price."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md", "small", "medium"],
+      "description": "md is the 44px checkout row; sm suits dense desktop lists. small and medium are accepted aliases."
+    },
+    {
+      "name": "name",
+      "label": "Group name",
+      "type": "string",
+      "default": "delivery",
+      "description": "Shared submission key for every radio in the group."
+    },
+    {
+      "name": "checked",
+      "label": "Checked",
+      "type": "boolean",
+      "default": false,
+      "description": "Select the first enabled option when no option already sets checked."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable every option in the group."
+    },
+    {
+      "name": "state",
+      "label": "Group state",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "sold-out"],
+      "description": "sold-out keeps options visible but marks them unavailable. Per-option state overrides it."
+    },
+    {
+      "name": "invalid",
+      "label": "Invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark a required group with no choice and link the error message on the fieldset."
+    },
+    {
+      "name": "required",
+      "label": "Required",
+      "type": "boolean",
+      "default": false,
+      "description": "Add the native required attribute to each radio."
+    },
+    {
+      "name": "options",
+      "label": "Options",
+      "type": "array",
+      "default": [
+        {
+          "label": "Standard delivery",
+          "value": "standard",
+          "note": "Arrives in 3–5 business days.",
+          "price": "Free",
+          "checked": true
+        },
+        {
+          "label": "Express delivery",
+          "value": "express",
+          "note": "Arrives in 1–2 business days.",
+          "price": "USD 12.00"
+        }
+      ],
+      "description": "Each option accepts label, value, note, price, checked, disabled and state. Entries may also be plain strings."
+    }
+  ],
+  "slots": {
+    "legend": {
+      "label": "Group label",
+      "type": "string",
+      "default": "Delivery speed",
+      "control": "text",
+      "format": "text"
+    },
+    "help": {
+      "label": "Help text",
+      "type": "string",
+      "default": "Costs and delivery estimates are confirmed at checkout.",
+      "control": "text",
+      "format": "text"
+    },
+    "error": {
+      "label": "Error message",
+      "type": "string",
+      "default": "Choose a delivery speed before continuing.",
+      "control": "text",
+      "format": "text",
+      "description": "Shown and linked with aria-describedby when invalid is true."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-radio-size", "default": "1.25rem (sm: 1rem)", "affects": "radio control size" },
+    { "variable": "--agency-ui-radio-radius", "default": "var(--agency-ui-radius-sm)", "affects": "soft and tile option corner radius" },
+    { "variable": "--agency-ui-radio-background", "default": "var(--agency-ui-color-surface)", "affects": "unselected control fill" },
+    { "variable": "--agency-ui-radio-accent", "default": "var(--agency-ui-color-action)", "affects": "selected dot, ring and selected tile border" },
+    { "variable": "--agency-ui-radio-surface", "default": "soft: surface-subtle, tile: surface", "affects": "soft and tile option surface" },
+    { "variable": "--agency-ui-radio-surface-selected", "default": "var(--agency-ui-color-accent-subtle)", "affects": "selected soft and tile surface" },
+    { "variable": "--agency-ui-radio-gap", "default": "var(--agency-ui-space-2)", "affects": "space between control, text and price" },
+    { "variable": "--agency-ui-radio-padding-block", "default": "var(--agency-ui-space-1)", "affects": "option block padding; soft and tile set roomier defaults" },
+    { "variable": "--agency-ui-radio-padding-inline", "default": "0", "affects": "option inline padding; soft and tile set their own" },
+    { "variable": "--agency-ui-radio-note-color", "default": "var(--agency-ui-color-text-muted)", "affects": "note and sold-out copy" },
+    { "variable": "--agency-ui-radio-price-color", "default": "var(--agency-ui-color-text)", "affects": "price line" },
+    { "variable": "--agency-ui-radio-error-color", "default": "var(--agency-ui-color-danger)", "affects": "invalid border and error message" }
+  ],
+  "examples": [
+    {
+      "legend": "Payment method",
+      "variant": "soft",
+      "options": [
+        { "label": "Card", "value": "card", "note": "Visa, Mastercard, Amex.", "checked": true },
+        { "label": "Wallet", "value": "wallet", "note": "Shown only when available for this region." }
+      ]
+    },
+    {
+      "legend": "Shipping speed",
+      "variant": "tile",
+      "options": [
+        { "label": "Standard delivery", "value": "standard", "note": "Arrives in 3–5 business days.", "price": "Free", "checked": true },
+        { "label": "Express delivery", "value": "express", "note": "Arrives in 1–2 business days.", "price": "USD 12.00" }
+      ]
+    },
+    {
+      "legend": "Delivery speed",
+      "required": true,
+      "invalid": true
+    }
+  ]
+}

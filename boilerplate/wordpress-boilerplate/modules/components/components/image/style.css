@@ -1,0 +1,173 @@
+/*
+ * Responsive image — content/image
+ *
+ * The root reserves the ratio, radius and fill; the frame clips the file. Ratio,
+ * fit, radius, position and zoom are independent hooks and every value reads an
+ * --agency-ui-image-* variable with a shared-token fallback.
+ */
+
+.agency-ui-image {
+  --agency-ui-image-ratio: var(--agency-ui-image-ratio-product, 4 / 5);
+  --agency-ui-image-ratio-product: 4 / 5;
+  --agency-ui-image-ratio-square: 1 / 1;
+  --agency-ui-image-ratio-portrait: 4 / 5;
+  --agency-ui-image-ratio-wide: 16 / 9;
+  --agency-ui-image-ratio-video: 16 / 9;
+  --agency-ui-image-fit: cover;
+  --agency-ui-image-position: center;
+  --agency-ui-image-radius: var(--agency-ui-image-radius-lg, var(--agency-ui-radius-card));
+  --agency-ui-image-radius-none: var(--agency-ui-radius-none);
+  --agency-ui-image-radius-sm: var(--agency-ui-radius-sm);
+  --agency-ui-image-radius-md: var(--agency-ui-radius-control);
+  --agency-ui-image-radius-lg: var(--agency-ui-radius-card);
+  --agency-ui-image-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-image-missing-border-color: var(--agency-ui-color-border);
+  --agency-ui-image-zoom-scale: 1.06;
+  --agency-ui-image-zoom-duration: var(--agency-ui-duration-base);
+
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.agency-ui-image__frame {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: var(--agency-ui-image-ratio, 4 / 5);
+  border-radius: var(--agency-ui-image-radius, var(--agency-ui-radius-card));
+  background: var(--agency-ui-image-background, var(--agency-ui-color-surface-subtle));
+  overflow: hidden;
+}
+
+.agency-ui-image__file {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: var(--agency-ui-image-fit, cover);
+  object-position: var(--agency-ui-image-position, center);
+}
+
+/* Ratios ----------------------------------------------------------------- */
+
+.agency-ui-image[data-ratio="product"] {
+  --agency-ui-image-ratio: var(--agency-ui-image-ratio-product, 4 / 5);
+}
+
+.agency-ui-image[data-ratio="square"] {
+  --agency-ui-image-ratio: var(--agency-ui-image-ratio-square, 1 / 1);
+}
+
+.agency-ui-image[data-ratio="portrait"] {
+  --agency-ui-image-ratio: var(--agency-ui-image-ratio-portrait, 4 / 5);
+}
+
+.agency-ui-image[data-ratio="wide"] {
+  --agency-ui-image-ratio: var(--agency-ui-image-ratio-wide, 16 / 9);
+}
+
+.agency-ui-image[data-ratio="video"] {
+  --agency-ui-image-ratio: var(--agency-ui-image-ratio-video, 16 / 9);
+}
+
+.agency-ui-image[data-ratio="free"] {
+  --agency-ui-image-ratio: auto;
+}
+
+.agency-ui-image[data-ratio="free"] .agency-ui-image__file {
+  block-size: auto;
+}
+
+/* Fit, radius and crop anchor -------------------------------------------- */
+
+.agency-ui-image[data-fit="contain"] {
+  --agency-ui-image-fit: contain;
+}
+
+.agency-ui-image[data-radius="none"] {
+  --agency-ui-image-radius: var(--agency-ui-image-radius-none, var(--agency-ui-radius-none));
+}
+
+.agency-ui-image[data-radius="sm"] {
+  --agency-ui-image-radius: var(--agency-ui-image-radius-sm, var(--agency-ui-radius-sm));
+}
+
+.agency-ui-image[data-radius="md"] {
+  --agency-ui-image-radius: var(--agency-ui-image-radius-md, var(--agency-ui-radius-control));
+}
+
+.agency-ui-image[data-radius="lg"] {
+  --agency-ui-image-radius: var(--agency-ui-image-radius-lg, var(--agency-ui-radius-card));
+}
+
+.agency-ui-image[data-position="top"] {
+  --agency-ui-image-position: top;
+}
+
+.agency-ui-image[data-position="bottom"] {
+  --agency-ui-image-position: bottom;
+}
+
+.agency-ui-image[data-position="left"] {
+  --agency-ui-image-position: left;
+}
+
+.agency-ui-image[data-position="right"] {
+  --agency-ui-image-position: right;
+}
+
+/* Zoom ------------------------------------------------------------------- */
+
+.agency-ui-image[data-zoom="true"] .agency-ui-image__file {
+  transition: transform var(--agency-ui-image-zoom-duration, var(--agency-ui-duration-base)) var(--agency-ui-ease);
+}
+
+.agency-ui-image[data-zoom="true"]:hover .agency-ui-image__file,
+.agency-ui-image[data-zoom="true"]:focus-within .agency-ui-image__file {
+  transform: scale(var(--agency-ui-image-zoom-scale, 1.06));
+}
+
+/* Missing state ---------------------------------------------------------- */
+
+.agency-ui-image__missing {
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 8rem;
+  place-items: center;
+  gap: var(--agency-ui-space-2);
+  padding: var(--agency-ui-space-4);
+  border: var(--agency-ui-border-thin) dashed var(--agency-ui-image-missing-border-color, var(--agency-ui-color-border));
+  border-radius: inherit;
+  background: var(--agency-ui-image-background, var(--agency-ui-color-surface-subtle));
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-text-sm);
+  line-height: var(--agency-ui-leading-body);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-image__missing-label {
+  max-inline-size: 24ch;
+}
+
+/* Caption ---------------------------------------------------------------- */
+
+.agency-ui-image__caption {
+  display: block;
+  margin-block-start: var(--agency-ui-space-2);
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-text-sm);
+  line-height: var(--agency-ui-leading-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-image[data-zoom="true"] .agency-ui-image__file {
+    transition: none;
+  }
+
+  .agency-ui-image[data-zoom="true"]:hover .agency-ui-image__file,
+  .agency-ui-image[data-zoom="true"]:focus-within .agency-ui-image__file {
+    transform: none;
+  }
+}

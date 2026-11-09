@@ -1,0 +1,273 @@
+/*
+ * Icon button — actions/icon-button
+ *
+ * Variants set local paint variables; the base rule reads them. Every value
+ * can be overridden with --agency-ui-icon-button-* on the component or any
+ * ancestor. The application owns toggled state and failure recovery.
+ */
+
+.agency-ui-icon-button {
+  --agency-ui-icon-button-size: var(--agency-ui-control-height);
+  --agency-ui-icon-button-icon-size: 1.25rem;
+  --agency-ui-icon-button-radius: var(--agency-ui-radius-control);
+  --agency-ui-icon-button-background: var(--agency-ui-color-action);
+  --agency-ui-icon-button-background-hover: var(--agency-ui-color-action-hover);
+  --agency-ui-icon-button-color: var(--agency-ui-color-on-action);
+  --agency-ui-icon-button-color-hover: var(--agency-ui-color-on-action);
+  --agency-ui-icon-button-border-color: transparent;
+  --agency-ui-icon-button-border-color-hover: var(--agency-ui-icon-button-border-color);
+  --agency-ui-icon-button-border-width: var(--agency-ui-border-thin);
+  --agency-ui-icon-button-shadow: none;
+  --agency-ui-icon-button-shadow-hover: var(--agency-ui-icon-button-shadow);
+  --agency-ui-icon-button-badge-background: var(--agency-ui-color-sale);
+  --agency-ui-icon-button-badge-color: var(--agency-ui-color-on-action);
+  --agency-ui-icon-button-badge-size: 1.25rem;
+  --agency-ui-icon-button-badge-font-size: 0.6875rem;
+  --agency-ui-icon-button-badge-offset: 0.25rem;
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--agency-ui-icon-button-size);
+  block-size: var(--agency-ui-icon-button-size);
+  min-inline-size: 0;
+  padding: 0;
+  border: var(--agency-ui-icon-button-border-width) solid var(--agency-ui-icon-button-border-color);
+  border-radius: var(--agency-ui-icon-button-radius);
+  background: var(--agency-ui-icon-button-background);
+  box-shadow: var(--agency-ui-icon-button-shadow);
+  color: var(--agency-ui-icon-button-color);
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-text-md);
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    border-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    box-shadow var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    transform var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-icon-button:hover {
+  background: var(--agency-ui-icon-button-background-hover);
+  border-color: var(--agency-ui-icon-button-border-color-hover);
+  color: var(--agency-ui-icon-button-color-hover);
+  box-shadow: var(--agency-ui-icon-button-shadow-hover);
+}
+
+.agency-ui-icon-button:active:not(:disabled, [aria-disabled="true"]) {
+  transform: translateY(1px);
+}
+
+.agency-ui-icon-button:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-icon-button:disabled,
+.agency-ui-icon-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.agency-ui-icon-button[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.9;
+}
+
+/* Sizes and shapes ------------------------------------------------------- */
+
+.agency-ui-icon-button[data-size="xs"] {
+  --agency-ui-icon-button-size: var(--agency-ui-control-height-xs);
+  --agency-ui-icon-button-icon-size: 1rem;
+}
+
+.agency-ui-icon-button[data-size="sm"] {
+  --agency-ui-icon-button-size: var(--agency-ui-control-height-sm);
+  --agency-ui-icon-button-icon-size: 1.125rem;
+}
+
+.agency-ui-icon-button[data-size="lg"] {
+  --agency-ui-icon-button-size: var(--agency-ui-control-height-lg);
+  --agency-ui-icon-button-icon-size: 1.5rem;
+}
+
+.agency-ui-icon-button[data-shape="square"] {
+  --agency-ui-icon-button-radius: var(--agency-ui-radius-sm);
+}
+
+.agency-ui-icon-button[data-shape="circle"] {
+  --agency-ui-icon-button-radius: var(--agency-ui-radius-pill);
+}
+
+/* Variants --------------------------------------------------------------- */
+
+.agency-ui-icon-button[data-variant="solid"] {
+  --agency-ui-icon-button-background: var(--agency-ui-color-action);
+  --agency-ui-icon-button-background-hover: var(--agency-ui-color-action-hover);
+  --agency-ui-icon-button-color: var(--agency-ui-color-on-action);
+  --agency-ui-icon-button-color-hover: var(--agency-ui-color-on-action);
+  --agency-ui-icon-button-border-color: transparent;
+  --agency-ui-icon-button-border-color-hover: transparent;
+}
+
+.agency-ui-icon-button[data-variant="soft"] {
+  --agency-ui-icon-button-background: color-mix(in srgb, var(--agency-ui-color-action) 14%, var(--agency-ui-color-surface));
+  --agency-ui-icon-button-background-hover: color-mix(in srgb, var(--agency-ui-color-action) 24%, var(--agency-ui-color-surface));
+  --agency-ui-icon-button-color: var(--agency-ui-color-action);
+  --agency-ui-icon-button-color-hover: var(--agency-ui-color-action);
+  --agency-ui-icon-button-border-color: transparent;
+  --agency-ui-icon-button-border-color-hover: transparent;
+}
+
+.agency-ui-icon-button[data-variant="outline"] {
+  --agency-ui-icon-button-background: transparent;
+  --agency-ui-icon-button-background-hover: var(--agency-ui-color-surface-subtle);
+  --agency-ui-icon-button-color: var(--agency-ui-color-text);
+  --agency-ui-icon-button-color-hover: var(--agency-ui-color-text);
+  --agency-ui-icon-button-border-color: var(--agency-ui-color-border);
+  --agency-ui-icon-button-border-color-hover: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-icon-button[data-variant="quiet"] {
+  --agency-ui-icon-button-background: transparent;
+  --agency-ui-icon-button-background-hover: var(--agency-ui-color-surface-subtle);
+  --agency-ui-icon-button-color: var(--agency-ui-color-text-muted);
+  --agency-ui-icon-button-color-hover: var(--agency-ui-color-text);
+  --agency-ui-icon-button-border-color: transparent;
+  --agency-ui-icon-button-border-color-hover: transparent;
+}
+
+.agency-ui-icon-button[data-variant="contrast"] {
+  --agency-ui-icon-button-background: color-mix(in srgb, var(--agency-ui-color-text) 78%, transparent);
+  --agency-ui-icon-button-background-hover: color-mix(in srgb, var(--agency-ui-color-text) 92%, transparent);
+  --agency-ui-icon-button-color: var(--agency-ui-color-surface);
+  --agency-ui-icon-button-color-hover: var(--agency-ui-color-surface);
+  --agency-ui-icon-button-border-color: transparent;
+  --agency-ui-icon-button-border-color-hover: transparent;
+  --agency-ui-icon-button-radius: var(--agency-ui-radius-pill);
+}
+
+.agency-ui-icon-button[data-variant="floating"] {
+  --agency-ui-icon-button-background: var(--agency-ui-color-surface);
+  --agency-ui-icon-button-background-hover: var(--agency-ui-color-surface-subtle);
+  --agency-ui-icon-button-color: var(--agency-ui-color-text);
+  --agency-ui-icon-button-color-hover: var(--agency-ui-color-text);
+  --agency-ui-icon-button-border-color: var(--agency-ui-color-border);
+  --agency-ui-icon-button-border-color-hover: var(--agency-ui-color-text-muted);
+  --agency-ui-icon-button-shadow: var(--agency-ui-shadow-sm);
+  --agency-ui-icon-button-radius: var(--agency-ui-radius-pill);
+}
+
+.agency-ui-icon-button[data-variant="danger"] {
+  --agency-ui-icon-button-background: var(--agency-ui-color-danger-subtle);
+  --agency-ui-icon-button-background-hover: color-mix(in srgb, var(--agency-ui-color-danger) 22%, var(--agency-ui-color-surface));
+  --agency-ui-icon-button-color: var(--agency-ui-color-danger);
+  --agency-ui-icon-button-color-hover: var(--agency-ui-color-danger);
+  --agency-ui-icon-button-border-color: transparent;
+  --agency-ui-icon-button-border-color-hover: transparent;
+}
+
+/* Toggle state ----------------------------------------------------------- */
+
+.agency-ui-icon-button[aria-pressed="true"] {
+  --agency-ui-icon-button-background: var(--agency-ui-color-action);
+  --agency-ui-icon-button-background-hover: var(--agency-ui-color-action-hover);
+  --agency-ui-icon-button-color: var(--agency-ui-color-on-action);
+  --agency-ui-icon-button-color-hover: var(--agency-ui-color-on-action);
+  --agency-ui-icon-button-border-color: transparent;
+  --agency-ui-icon-button-border-color-hover: transparent;
+}
+
+/* Icon, progress and badge ---------------------------------------------- */
+
+.agency-ui-icon-button__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.agency-ui-icon-button__icon svg {
+  inline-size: var(--agency-ui-icon-button-icon-size);
+  block-size: var(--agency-ui-icon-button-icon-size);
+}
+
+.agency-ui-icon-button__spinner {
+  display: none;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: var(--agency-ui-radius-pill);
+}
+
+.agency-ui-icon-button[aria-busy="true"] .agency-ui-icon-button__spinner {
+  display: inline-block;
+  animation: agency-ui-icon-button-spin 700ms linear infinite;
+}
+
+.agency-ui-icon-button[aria-busy="true"] .agency-ui-icon-button__icon {
+  display: none;
+}
+
+.agency-ui-icon-button__badge {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--agency-ui-icon-button-badge-offset));
+  inset-inline-end: calc(-1 * var(--agency-ui-icon-button-badge-offset));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--agency-ui-icon-button-badge-size);
+  block-size: var(--agency-ui-icon-button-badge-size);
+  padding-inline: var(--agency-ui-space-1);
+  border-radius: var(--agency-ui-radius-pill);
+  background: var(--agency-ui-icon-button-badge-background);
+  box-shadow: 0 0 0 2px var(--agency-ui-color-surface);
+  color: var(--agency-ui-icon-button-badge-color);
+  font-size: var(--agency-ui-icon-button-badge-font-size);
+  font-weight: var(--agency-ui-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.agency-ui-icon-button__badge:empty {
+  display: none;
+}
+
+@keyframes agency-ui-icon-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (pointer: coarse) {
+  .agency-ui-icon-button[data-size="sm"] {
+    --agency-ui-icon-button-size: max(2.75rem, var(--agency-ui-control-height-sm));
+  }
+
+  .agency-ui-icon-button[data-size="xs"] {
+    --agency-ui-icon-button-size: max(2.5rem, var(--agency-ui-control-height-xs));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-icon-button {
+    transition: none;
+  }
+
+  .agency-ui-icon-button:active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+  }
+
+  .agency-ui-icon-button[aria-busy="true"] .agency-ui-icon-button__spinner {
+    animation: none;
+  }
+}

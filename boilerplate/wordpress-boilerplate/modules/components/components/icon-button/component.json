@@ -1,0 +1,117 @@
+{
+  "id": "icon-button",
+  "title": "Icon button",
+  "category": "actions",
+  "description": "Expose one compact action with a shared icon, an explicit accessible name, seven appearances and a count badge.",
+  "icon": "button",
+  "keywords": ["icon button", "compact action", "toolbar", "wishlist", "cart", "quick view"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "solid",
+      "values": ["solid", "soft", "outline", "quiet", "contrast", "floating", "danger"],
+      "description": "Visual role. solid for a primary compact action, soft for tinted card actions, outline for toolbars, quiet for header and row actions, contrast and floating for photography, danger for destructive rows."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["xs", "sm", "md", "lg"],
+      "description": "Square box and glyph scale. md and lg meet the 44px touch target; xs and sm grow under a coarse pointer."
+    },
+    {
+      "name": "shape",
+      "label": "Shape",
+      "type": "string",
+      "default": "square",
+      "values": ["square", "circle"],
+      "description": "Corner treatment. Use circle for media overlays and pressable toggles."
+    },
+    {
+      "name": "iconName",
+      "label": "Icon",
+      "type": "string",
+      "default": "heart",
+      "control": "icon",
+      "description": "Trusted icon from the shared set, rendered as a decorative glyph."
+    },
+    {
+      "name": "toggle",
+      "label": "Toggle action",
+      "type": "boolean",
+      "default": false,
+      "description": "Emit aria-pressed so assistive technology announces the pressed state. The application owns persistence and failure reset."
+    },
+    {
+      "name": "pressed",
+      "label": "Pressed",
+      "type": "boolean",
+      "default": false,
+      "description": "Pressed state for a toggle. Fills the control with the action colour when toggle is on."
+    },
+    {
+      "name": "loading",
+      "label": "Loading",
+      "type": "boolean",
+      "default": false,
+      "description": "Show a spinner, set aria-busy and keep the control size stable."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the native control."
+    },
+    {
+      "name": "buttonType",
+      "label": "Button type",
+      "type": "string",
+      "default": "button",
+      "values": ["button", "submit", "reset"],
+      "description": "Native type for the button element."
+    }
+  ],
+  "slots": {
+    "ariaLabel": {
+      "label": "Accessible label",
+      "type": "string",
+      "default": "Save to wishlist",
+      "control": "text",
+      "format": "text",
+      "description": "Required accessible name. Name the action, not the icon, and include the count when a badge is present."
+    },
+    "badge": {
+      "label": "Badge",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional count bubble. Decorative; repeat the count in the accessible label. Numeric values above 99 render as 99+ and zero hides the badge."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-icon-button-size", "default": "var(--agency-ui-control-height)", "affects": "square box size; each size sets its own default" },
+    { "variable": "--agency-ui-icon-button-icon-size", "default": "1.25rem", "affects": "glyph size independent of the box" },
+    { "variable": "--agency-ui-icon-button-radius", "default": "var(--agency-ui-radius-control)", "affects": "corner radius; square and circle set it too" },
+    { "variable": "--agency-ui-icon-button-background", "default": "var(--agency-ui-color-action)", "affects": "resting fill; each variant sets its own" },
+    { "variable": "--agency-ui-icon-button-background-hover", "default": "var(--agency-ui-color-action-hover)", "affects": "hover fill" },
+    { "variable": "--agency-ui-icon-button-color", "default": "var(--agency-ui-color-on-action)", "affects": "glyph colour" },
+    { "variable": "--agency-ui-icon-button-color-hover", "default": "variant ink", "affects": "hover glyph colour" },
+    { "variable": "--agency-ui-icon-button-border-color", "default": "transparent", "affects": "outline, contrast and floating border" },
+    { "variable": "--agency-ui-icon-button-border-color-hover", "default": "variant border colour", "affects": "hover border colour" },
+    { "variable": "--agency-ui-icon-button-border-width", "default": "var(--agency-ui-border-thin)", "affects": "border width" },
+    { "variable": "--agency-ui-icon-button-shadow", "default": "none", "affects": "elevation; floating sets the shared subtle shadow" },
+    { "variable": "--agency-ui-icon-button-badge-background", "default": "var(--agency-ui-color-sale)", "affects": "count bubble fill" },
+    { "variable": "--agency-ui-icon-button-badge-size", "default": "1.25rem", "affects": "count bubble minimum box" }
+  ],
+  "examples": [
+    { "iconName": "heart", "ariaLabel": "Save to wishlist" },
+    { "variant": "danger", "iconName": "trash", "size": "sm", "ariaLabel": "Remove from cart" },
+    { "variant": "floating", "shape": "circle", "iconName": "heart", "ariaLabel": "Save to wishlist", "badge": "3" }
+  ]
+}

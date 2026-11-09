@@ -20,7 +20,34 @@ wordpress/site                Composer-managed Bedrock application
 wordpress/themes              custom block theme + patterns
 infrastructure                Docker, WP-CLI bootstrap, content seed, backups
 packages/design-tokens        canonical tokens -> CSS, theme.json, React, Native
+modules/components            theme-agnostic UI component package (45 primitives + blocks)
 ```
+
+## UI components
+
+`modules/components` is a reusable, theme-agnostic component package ported from
+the agency design system. It ships 45 primitives (button, card, price, product
+card, form controls, navigation, feedback, overlays and more) as:
+
+- a PHP API: `agency_component('button', ['variant' => 'sale', 'label' => 'Buy']);`
+- one dynamic Gutenberg block per component (`agency-ui/button`, ...)
+- scoped plain CSS driven by `--agency-ui-*` variables, with theme, density,
+  radius and dark presets.
+
+It is enabled in the baseline, so every service block can call the helper. A
+client can change personality without editing components:
+
+```json
+{
+  "presets": { "components": "editorial" },
+  "settings": {
+    "components": { "density": "compact", "accent_color": "#0f766e" }
+  }
+}
+```
+
+Read [the package README](modules/components/README.md) and the
+[full component catalogue](modules/components/docs/COMPONENT-CATALOG.md).
 
 ## Why blocks
 

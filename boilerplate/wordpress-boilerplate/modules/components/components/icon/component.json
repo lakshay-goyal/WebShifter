@@ -1,0 +1,70 @@
+{
+  "id": "icon",
+  "title": "Icon",
+  "category": "content",
+  "description": "Render one trusted vector symbol from the shared set with independent size, emphasis and semantic tone.",
+  "icon": "star-filled",
+  "keywords": ["symbol", "glyph", "vector", "status", "tone", "emphasis"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "iconName",
+      "label": "Icon",
+      "type": "string",
+      "default": "star",
+      "control": "icon",
+      "description": "Name from the shared icon set. Unknown names render nothing rather than unsafe markup."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["xs", "sm", "md", "lg", "xl"],
+      "description": "Square icon size: xs 0.75rem, sm 1rem, md 1.25rem, lg 1.5rem, xl 2rem."
+    },
+    {
+      "name": "emphasis",
+      "label": "Emphasis",
+      "type": "string",
+      "default": "inherit",
+      "values": ["inherit", "muted", "emphasis", "on-action"],
+      "description": "How loud the icon reads. inherit follows the parent color; a tone wins when both are set."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "none",
+      "values": ["none", "info", "success", "warning", "danger", "sale", "rating"],
+      "description": "Semantic colour role. Tone overrides emphasis when both are present."
+    }
+  ],
+  "slots": {
+    "ariaLabel": {
+      "label": "Accessible label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Set only when the icon is the sole indicator. The SVG then receives role img and this label; otherwise it is decorative."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-icon-size", "default": "1.25rem", "affects": "width and height; each size sets its own step" },
+    { "variable": "--agency-ui-icon-stroke", "default": "2", "affects": "stroke width of every icon" },
+    { "variable": "--agency-ui-icon-color", "default": "currentColor", "affects": "icon ink; emphasis and tone set it, a wrapper can scope it" },
+    { "variable": "--agency-ui-icon-size-xs", "default": "0.75rem", "affects": "xs step" },
+    { "variable": "--agency-ui-icon-size-sm", "default": "1rem", "affects": "sm step" },
+    { "variable": "--agency-ui-icon-size-lg", "default": "1.5rem", "affects": "lg step" },
+    { "variable": "--agency-ui-icon-size-xl", "default": "2rem", "affects": "xl step" },
+    { "variable": "--agency-ui-icon-muted-color", "default": "var(--agency-ui-color-text-muted)", "affects": "muted emphasis ink" },
+    { "variable": "--agency-ui-icon-emphasis-color", "default": "var(--agency-ui-color-action)", "affects": "emphasis ink" },
+    { "variable": "--agency-ui-icon-on-action-color", "default": "var(--agency-ui-color-on-action)", "affects": "on-action emphasis ink" }
+  ],
+  "examples": [
+    { "iconName": "cart" },
+    { "iconName": "check", "tone": "success", "size": "lg" },
+    { "iconName": "star-filled", "tone": "rating", "ariaLabel": "Rated 4.6 out of 5" }
+  ]
+}

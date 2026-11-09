@@ -1,0 +1,255 @@
+/*
+ * Radio group — forms/radio
+ *
+ * A native fieldset/legend wraps real radio inputs. The shared option wrapper
+ * carries plain, soft and tile surfaces; every value reads a
+ * --agency-ui-radio-* hook with a shared-token fallback.
+ */
+
+.agency-ui-radio {
+  display: grid;
+  gap: var(--agency-ui-radio-gap, var(--agency-ui-space-1));
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-radio__legend {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--agency-ui-radio-legend-color, var(--agency-ui-color-text));
+  font-size: var(--agency-ui-radio-legend-size, var(--agency-ui-text-md));
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-body);
+}
+
+.agency-ui-radio__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--agency-ui-radio-gap, var(--agency-ui-space-2));
+  min-inline-size: 0;
+  min-block-size: var(--agency-ui-radio-min-block-size, var(--agency-ui-control-height));
+  padding-block: var(--agency-ui-radio-padding-block, var(--agency-ui-space-1));
+  padding-inline: var(--agency-ui-radio-padding-inline, 0);
+  color: var(--agency-ui-radio-label-color, var(--agency-ui-color-text));
+  cursor: pointer;
+  transition:
+    background-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    border-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-radio__option:has(.agency-ui-radio__input:disabled) {
+  color: var(--agency-ui-radio-note-color, var(--agency-ui-color-text-muted));
+  cursor: not-allowed;
+}
+
+.agency-ui-radio__input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: none;
+  inline-size: var(--agency-ui-radio-size, 1.25rem);
+  block-size: var(--agency-ui-radio-size, 1.25rem);
+  margin: 0;
+  margin-block-start: var(--agency-ui-radio-input-offset, 0.2em);
+  border: var(--agency-ui-radio-border-width, var(--agency-ui-border-thin)) solid
+    var(--agency-ui-radio-border-color, var(--agency-ui-color-border-strong));
+  border-radius: var(--agency-ui-radius-pill);
+  background: var(--agency-ui-radio-background, var(--agency-ui-color-surface));
+  color: var(--agency-ui-radio-dot-color, var(--agency-ui-color-on-action));
+  cursor: pointer;
+  transition:
+    background-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    border-color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-radio__input::before {
+  content: "";
+  inline-size: var(--agency-ui-radio-dot-size, 0.5em);
+  block-size: var(--agency-ui-radio-dot-size, 0.5em);
+  border-radius: var(--agency-ui-radius-pill);
+  background: currentColor;
+  transform: scale(0);
+  transition: transform var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-radio__input:checked {
+  border-color: var(--agency-ui-radio-accent, var(--agency-ui-color-action));
+  background: var(--agency-ui-radio-accent, var(--agency-ui-color-action));
+}
+
+.agency-ui-radio__input:checked::before {
+  transform: scale(1);
+}
+
+.agency-ui-radio__option:hover .agency-ui-radio__input:not(:disabled):not(:checked) {
+  border-color: var(--agency-ui-radio-border-color-hover, var(--agency-ui-color-text-muted));
+}
+
+.agency-ui-radio__input:disabled {
+  border-color: var(--agency-ui-color-border);
+  background: var(--agency-ui-color-surface-subtle);
+  color: var(--agency-ui-color-text-muted);
+  cursor: not-allowed;
+}
+
+.agency-ui-radio[data-invalid="true"] .agency-ui-radio__input,
+.agency-ui-radio__input[aria-invalid="true"] {
+  border-color: var(--agency-ui-radio-error-color, var(--agency-ui-color-danger));
+}
+
+.agency-ui-radio__input:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-radio__text {
+  display: block;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.agency-ui-radio__label {
+  display: block;
+}
+
+.agency-ui-radio__note {
+  display: block;
+  margin-block-start: var(--agency-ui-space-1);
+  color: var(--agency-ui-radio-note-color, var(--agency-ui-color-text-muted));
+  font-size: var(--agency-ui-radio-note-size, var(--agency-ui-text-sm));
+  font-weight: var(--agency-ui-weight-normal);
+}
+
+.agency-ui-radio__price {
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline-start: var(--agency-ui-space-2);
+  color: var(--agency-ui-radio-price-color, var(--agency-ui-color-text));
+  font-weight: var(--agency-ui-weight-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Surfaces --------------------------------------------------------------- */
+
+.agency-ui-radio[data-variant="soft"] .agency-ui-radio__option {
+  padding-block: var(--agency-ui-radio-padding-block, var(--agency-ui-space-3));
+  padding-inline: var(--agency-ui-radio-padding-inline, var(--agency-ui-space-3));
+  border-radius: var(--agency-ui-radio-radius, var(--agency-ui-radius-control));
+  background: var(--agency-ui-radio-surface, var(--agency-ui-color-surface-subtle));
+}
+
+.agency-ui-radio[data-variant="tile"] .agency-ui-radio__option {
+  padding-block: var(--agency-ui-radio-padding-block, var(--agency-ui-space-4));
+  padding-inline: var(--agency-ui-radio-padding-inline, var(--agency-ui-space-4));
+  border: var(--agency-ui-radio-border-width, var(--agency-ui-border-thin)) solid
+    var(--agency-ui-radio-border-color, var(--agency-ui-color-border));
+  border-radius: var(--agency-ui-radio-radius, var(--agency-ui-radius-control));
+  background: var(--agency-ui-radio-surface, var(--agency-ui-color-surface));
+}
+
+.agency-ui-radio[data-variant="tile"] .agency-ui-radio__option:hover {
+  border-color: var(--agency-ui-radio-border-color-hover, var(--agency-ui-color-text-muted));
+}
+
+.agency-ui-radio[data-variant="tile"] .agency-ui-radio__label {
+  font-weight: var(--agency-ui-weight-medium);
+}
+
+.agency-ui-radio[data-variant="soft"] .agency-ui-radio__option:has(.agency-ui-radio__input:checked) {
+  background: var(--agency-ui-radio-surface-selected, var(--agency-ui-color-accent-subtle));
+}
+
+.agency-ui-radio[data-variant="tile"] .agency-ui-radio__option:has(.agency-ui-radio__input:checked) {
+  border-color: var(--agency-ui-radio-accent, var(--agency-ui-color-action));
+  background: var(--agency-ui-radio-surface-selected, var(--agency-ui-color-accent-subtle));
+}
+
+/* Sold out --------------------------------------------------------------- */
+
+.agency-ui-radio__option[data-state="sold-out"] .agency-ui-radio__label,
+.agency-ui-radio__option[data-state="sold-out"] .agency-ui-radio__price {
+  color: var(--agency-ui-radio-note-color, var(--agency-ui-color-text-muted));
+}
+
+.agency-ui-radio__option[data-state="sold-out"] .agency-ui-radio__price {
+  font-weight: var(--agency-ui-weight-normal);
+}
+
+.agency-ui-radio[data-variant="tile"] .agency-ui-radio__option[data-state="sold-out"] {
+  background: var(--agency-ui-color-surface-subtle);
+}
+
+.agency-ui-radio[data-variant="tile"] .agency-ui-radio__option[data-state="sold-out"]:hover {
+  border-color: var(--agency-ui-radio-border-color, var(--agency-ui-color-border));
+}
+
+.agency-ui-radio__option[data-state="sold-out"] .agency-ui-radio__input:disabled {
+  background: var(--agency-ui-color-surface);
+}
+
+/* Sizes ------------------------------------------------------------------ */
+
+.agency-ui-radio[data-size="sm"] .agency-ui-radio__option,
+.agency-ui-radio[data-size="small"] .agency-ui-radio__option {
+  min-block-size: var(--agency-ui-radio-min-block-size-sm, var(--agency-ui-control-height-xs));
+  padding-block: var(--agency-ui-radio-padding-block, var(--agency-ui-space-2));
+  padding-inline: var(--agency-ui-radio-padding-inline, var(--agency-ui-space-3));
+  font-size: var(--agency-ui-radio-label-size, var(--agency-ui-text-sm));
+}
+
+.agency-ui-radio[data-size="sm"] .agency-ui-radio__input,
+.agency-ui-radio[data-size="small"] .agency-ui-radio__input {
+  inline-size: var(--agency-ui-radio-size, 1rem);
+  block-size: var(--agency-ui-radio-size, 1rem);
+}
+
+/* Help and error --------------------------------------------------------- */
+
+.agency-ui-radio__help {
+  margin: 0;
+  color: var(--agency-ui-radio-help-color, var(--agency-ui-color-text-muted));
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-radio__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--agency-ui-space-1);
+  margin: 0;
+  color: var(--agency-ui-radio-error-color, var(--agency-ui-color-danger));
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-radio__error svg {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  margin-block-start: 0.15em;
+}
+
+@media (pointer: coarse) {
+  .agency-ui-radio__option {
+    min-block-size: max(2.75rem, var(--agency-ui-radio-min-block-size, var(--agency-ui-control-height)));
+  }
+
+  .agency-ui-radio[data-size="sm"] .agency-ui-radio__input,
+  .agency-ui-radio[data-size="small"] .agency-ui-radio__input {
+    inline-size: var(--agency-ui-radio-size, 1.25rem);
+    block-size: var(--agency-ui-radio-size, 1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-radio__option,
+  .agency-ui-radio__input,
+  .agency-ui-radio__input::before {
+    transition: none;
+  }
+}

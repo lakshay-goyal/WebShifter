@@ -1,0 +1,245 @@
+{
+  "id": "drawer",
+  "title": "Drawer",
+  "category": "overlays",
+  "description": "Use an edge-aligned panel for a short contextual task such as a mini cart, filters or mobile navigation.",
+  "icon": "align-pull-right",
+  "keywords": ["side panel", "panel", "basket", "cart", "filters", "navigation", "sheet"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "end",
+      "values": ["end", "start", "bottom", "filter", "cart", "full"],
+      "description": "Edge and chrome. end and start are side panels, bottom is a capped sheet, filter and cart are side presets and full covers the viewport."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md", "lg", "small", "medium", "large"],
+      "description": "Width preset 20rem, 26rem or 32rem, and bottom-sheet height cap 60dvh, 80dvh or 92dvh. small, medium and large are accepted aliases. full overrides the width."
+    },
+    {
+      "name": "openDialog",
+      "label": "Dialog id",
+      "type": "string",
+      "default": "",
+      "description": "Optional id applied to the root so an external trigger using data-open-dialog can target this drawer."
+    },
+    {
+      "name": "showClose",
+      "label": "Show close control",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the icon close button in the header. Keep a secondary footer action when this is off."
+    },
+    {
+      "name": "closeIcon",
+      "label": "Close icon",
+      "type": "string",
+      "default": "close",
+      "control": "icon",
+      "description": "Trusted icon used by the close control."
+    },
+    {
+      "name": "presentation",
+      "label": "Presentation",
+      "type": "string",
+      "default": "inline",
+      "values": ["inline", "overlay"],
+      "description": "Inline renders a static visual fixture in the page flow. overlay pins the panel to its viewport edge with the backdrop scrim; the application still owns focus trapping and dismissal."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Your bag",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible name of the drawer through aria-labelledby."
+    },
+    "description": {
+      "label": "Description",
+      "type": "string",
+      "default": "2 items · sample data",
+      "control": "text",
+      "format": "text",
+      "description": "Short summary referenced by aria-describedby."
+    },
+    "body": {
+      "label": "Body",
+      "type": "string",
+      "default": "<p>Your bag is ready. Review your items before continuing to checkout.</p>",
+      "control": "textarea",
+      "format": "html",
+      "description": "Primary drawer content. Long content scrolls while the header and footer stay pinned."
+    },
+    "primaryLabel": {
+      "label": "Primary action",
+      "type": "string",
+      "default": "Checkout",
+      "control": "text",
+      "format": "text",
+      "description": "Main footer action."
+    },
+    "secondaryLabel": {
+      "label": "Secondary action",
+      "type": "string",
+      "default": "Continue shopping",
+      "control": "text",
+      "format": "text",
+      "description": "Optional quiet footer action below the primary one."
+    },
+    "closeLabel": {
+      "label": "Close label",
+      "type": "string",
+      "default": "Close drawer",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible name for the icon close control."
+    },
+    "itemTitle": {
+      "label": "Item title",
+      "type": "string",
+      "default": "Everyday canvas tote",
+      "control": "text",
+      "format": "text",
+      "description": "Mini-cart line title shown by the cart variant."
+    },
+    "itemMeta": {
+      "label": "Item meta",
+      "type": "string",
+      "default": "Forest · One size · Qty 2",
+      "control": "text",
+      "format": "text",
+      "description": "Muted variant and quantity line for the mini-cart item."
+    },
+    "itemPrice": {
+      "label": "Item price",
+      "type": "string",
+      "default": "USD 64.00",
+      "control": "text",
+      "format": "text",
+      "description": "Line total shown by the cart variant."
+    },
+    "itemMediaUrl": {
+      "label": "Item image URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Mini-cart thumbnail. Falls back to a decorative bag icon when empty."
+    },
+    "itemMediaAlt": {
+      "label": "Item image alternative text",
+      "type": "string",
+      "default": "Product thumbnail",
+      "control": "text",
+      "format": "text",
+      "description": "Alternative text for the mini-cart thumbnail."
+    },
+    "summaryLabel": {
+      "label": "Summary label",
+      "type": "string",
+      "default": "Subtotal",
+      "control": "text",
+      "format": "text",
+      "description": "Label of the pinned subtotal row."
+    },
+    "summaryValue": {
+      "label": "Summary value",
+      "type": "string",
+      "default": "USD 64.00",
+      "control": "text",
+      "format": "text",
+      "description": "Value of the pinned subtotal row."
+    },
+    "totalLabel": {
+      "label": "Total label",
+      "type": "string",
+      "default": "Total",
+      "control": "text",
+      "format": "text",
+      "description": "Label of the pinned total row."
+    },
+    "totalValue": {
+      "label": "Total value",
+      "type": "string",
+      "default": "USD 64.00",
+      "control": "text",
+      "format": "text",
+      "description": "Value of the pinned total row."
+    },
+    "note": {
+      "label": "Note",
+      "type": "string",
+      "default": "Shipping is calculated at checkout.",
+      "control": "text",
+      "format": "text",
+      "description": "Muted supporting line under the mini-cart items."
+    },
+    "nav": {
+      "label": "Navigation links",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "html",
+      "description": "Optional list markup for the start and full navigation variants, for example <ul><li><a href=\"#\">New in</a></li></ul>."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-drawer-width", "default": "26rem", "affects": "inline size of end, start, filter and cart drawers; variants and sizes set it" },
+    { "variable": "--agency-ui-drawer-max-block-size", "default": "80dvh", "affects": "height cap of the bottom sheet; sizes set it" },
+    { "variable": "--agency-ui-drawer-radius", "default": "0", "affects": "edge corner radius; the bottom sheet uses it for its top corners" },
+    { "variable": "--agency-ui-drawer-safe-area", "default": "env(safe-area-inset-bottom, 0px)", "affects": "bottom padding floor for bottom, cart and filter variants" },
+    { "variable": "--agency-ui-drawer-backdrop", "default": "color-mix(in srgb, var(--agency-ui-color-text) 55%, transparent)", "affects": "backdrop scrim used by the overlay presentation" },
+    { "variable": "--agency-ui-drawer-background", "default": "var(--agency-ui-color-surface)", "affects": "surface fill" },
+    { "variable": "--agency-ui-drawer-color", "default": "var(--agency-ui-color-text)", "affects": "surface ink" },
+    { "variable": "--agency-ui-drawer-shadow", "default": "var(--agency-ui-shadow-lg)", "affects": "surface elevation" },
+    { "variable": "--agency-ui-drawer-padding", "default": "var(--agency-ui-card-padding)", "affects": "inner spacing; shared with the dialog rhythm" },
+    { "variable": "--agency-ui-drawer-z-index", "default": "var(--agency-ui-z-drawer)", "affects": "stacking order in the overlay presentation" }
+  ],
+  "examples": [
+    {
+      "label": "Mini cart",
+      "variant": "cart",
+      "title": "Your bag",
+      "description": "2 items · sample data",
+      "primaryLabel": "Checkout",
+      "secondaryLabel": "View bag"
+    },
+    {
+      "label": "Mobile filters",
+      "variant": "filter",
+      "title": "Filters",
+      "description": "4 options selected",
+      "body": "<fieldset><legend>Category</legend><p><label><input type=\"checkbox\" checked> Totes &amp; bags</label></p><p><label><input type=\"checkbox\"> Accessories</label></p></fieldset>",
+      "primaryLabel": "Apply filters",
+      "secondaryLabel": "Reset"
+    },
+    {
+      "label": "Bottom sheet",
+      "variant": "bottom",
+      "title": "Filter and sort",
+      "description": "One-handed sheet",
+      "body": "<p>Choose how results are ordered before the sheet closes.</p>",
+      "primaryLabel": "Show results",
+      "secondaryLabel": "Reset"
+    },
+    {
+      "label": "Full navigation",
+      "variant": "full",
+      "title": "Shop menu",
+      "description": "Full-screen navigation on compact screens",
+      "body": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "nav": "<ul><li><a href=\"#\">New in</a></li><li><a href=\"#\">Totes &amp; bags</a></li><li><a href=\"#\">Accessories</a></li><li><a href=\"#\">Help</a></li><li><a href=\"#\">Account</a></li></ul>"
+    }
+  ]
+}

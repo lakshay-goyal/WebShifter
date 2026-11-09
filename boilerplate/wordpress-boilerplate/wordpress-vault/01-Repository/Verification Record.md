@@ -1,9 +1,9 @@
 ---
 title: "Vault creation verification record"
 type: "repository"
-updated: "2026-11-08"
+updated: "2026-11-09"
 status: "verified-with-scope"
-summary: "Record actual checks for this documentation addition and explicitly bound their meaning."
+summary: "Record actual checks for the vault addition and the component package, and explicitly bound their meaning."
 sources: []
 repo_paths: ["AGENTS.md", "tests/cli/composition.test.mjs", "agency.config.json"]
 tags: ["wordpress", "01-repository"]
@@ -29,6 +29,23 @@ This task adds a repository knowledge vault and agent/navigation references. It 
 - `python3 wordpress-vault/tools/wiki.py lint --strict`: 199 notes, 1,337 resolved note links, 94 source IDs, zero errors/warnings.
 - Repository audit: matches the final baseline of 182 source paths. CLI search and Python compilation passed.
 - Disposable-copy negative checks detected broken links, altered raw records, missing Canvas targets, omitted index notes, and source drift. Mocked HTTP checked append-only capture and failure recording. See the final log entry for scope.
+
+## Component package verification on 2026-11-09
+
+- `node bin/components.mjs check --strict`: 45 components, 320 props, 272 slots, 622 documented variables; no errors or warnings.
+- `bun run agency lint components`: 17 settings, 6 presets; passed.
+- `bun run blocks:validate`: 27 block manifests valid; baseline resolves to 16 modules; entry files exist.
+- `bun test tests/cli`: 9 tests passed, 29 assertions; no failures.
+- PHP lint of every file under `modules/components` (render templates, package classes, tests): passed with PHP 8.3 in Docker.
+- `bun run agency sync`: regenerated 16 module artifacts and the loader.
+- `bun run components:smoke`: rendered all 45 components and all 45 `agency-ui/*` blocks with WordPress loaded; no warnings, empty output or script tags.
+- `bun run components:gallery`: rendered all 45 blocks in one `do_blocks()` request (83,449 bytes); base style enqueued, no duplicate ids.
+- Live page with all 45 blocks: HTTP 200, 189,804 bytes, no fatal error, unique ids, field input present and 45 component stylesheets registered.
+- Editor boot: `agency-ui-editor` queued and the localised component catalogue present after `enqueue_block_editor_assets`.
+- Scaffold check with `config/clients/example-store.json`: 21 selected blocks copied, `components` selected, component bootstrap and button files present.
+- Browser QA with Playwright/Chromium at 1440, 768 and 390 px: 45 component roots, no console errors, no page errors, no failed requests, no horizontal overflow, and zero axe-core WCAG 2 A/AA violations. Desktop and mobile screenshots were reviewed, including the accordion, delivery panel, cart line, form controls, price/rating, product card, tabs, table, toast and overlays.
+
+This verifies structural rendering, asset wiring and a first-pass responsive/accessibility review. It does not claim editor interaction tests, WooCommerce cart/checkout tests, REST permission matrices or external-service delivery.
 
 ## Not claimed
 

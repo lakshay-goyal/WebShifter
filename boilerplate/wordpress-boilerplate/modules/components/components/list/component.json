@@ -1,0 +1,84 @@
+{
+  "id": "list",
+  "title": "Structured list",
+  "category": "content",
+  "description": "Present related content as a definition list or a bullet list with six readable rhythms and check icons.",
+  "icon": "editor-ul",
+  "keywords": ["description list", "specifications", "bullets", "benefits", "key value", "summary"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "divided",
+      "values": ["divided", "striped", "compact", "inline", "specs", "check"],
+      "description": "Reading rhythm. divided rules every row, striped tints odd rows, compact tightens spacing, inline removes separators, specs builds a label column, and check marks confirmed pairs."
+    },
+    {
+      "name": "root",
+      "label": "List element",
+      "type": "string",
+      "default": "dl",
+      "values": ["dl", "ul", "ol"],
+      "description": "Semantic root. dl renders term/value rows, while ul and ol render sequenced list items; same hooks and variants apply."
+    },
+    {
+      "name": "benefitList",
+      "label": "Benefit bullets",
+      "type": "boolean",
+      "default": false,
+      "description": "Force a ul/li benefit list with a shared check icon before every item. This is the companion form to the check variant."
+    }
+  ],
+  "slots": {
+    "items": {
+      "label": "Items",
+      "type": "array",
+      "default": [
+        { "term": "Material", "value": "Heavy cotton canvas" },
+        { "term": "Capacity", "value": "18 litres" },
+        { "term": "Care", "value": "Spot clean and air dry" }
+      ],
+      "description": "JSON array of items. For dl entries use term and value; for ul or ol entries a plain string or the value field is read. An optional url links the value."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-list-gap", "default": "var(--agency-ui-space-3)", "affects": "gap between rows and row padding in the divided rhythm" },
+    { "variable": "--agency-ui-list-row-gap", "default": "var(--agency-ui-space-3)", "affects": "gap between the term and the value inside one row" },
+    { "variable": "--agency-ui-list-border-color", "default": "var(--agency-ui-color-border)", "affects": "separator colour of the divided and specs rhythms" },
+    { "variable": "--agency-ui-list-stripe-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "tint of odd rows in the striped variant" },
+    { "variable": "--agency-ui-list-compact-gap", "default": "var(--agency-ui-space-2)", "affects": "row gap in the compact variant" },
+    { "variable": "--agency-ui-list-term-weight", "default": "var(--agency-ui-weight-strong)", "affects": "term weight" },
+    { "variable": "--agency-ui-list-specs-label-inline-size", "default": "10rem", "affects": "width of the specs label column, with a 6rem minimum" },
+    { "variable": "--agency-ui-list-specs-padding", "default": "var(--agency-ui-space-2)", "affects": "block padding of each specs cell" },
+    { "variable": "--agency-ui-list-specs-label-color", "default": "var(--agency-ui-color-text-muted)", "affects": "ink of the specs label column" },
+    { "variable": "--agency-ui-list-check-gap", "default": "var(--agency-ui-space-2)", "affects": "row gap of the check rhythm" },
+    { "variable": "--agency-ui-list-check-color", "default": "var(--agency-ui-color-success)", "affects": "check icon colour" },
+    { "variable": "--agency-ui-list-check-icon-size", "default": "1rem", "affects": "size of the shared check icon" },
+    { "variable": "--agency-ui-list-check-font-size", "default": "inherit", "affects": "type size of the benefit bullet list" }
+  ],
+  "examples": [
+    {
+      "variant": "divided"
+    },
+    {
+      "variant": "specs",
+      "items": [
+        { "term": "Display", "value": "6.1 inch OLED, 2556 × 1179" },
+        { "term": "Storage", "value": "128 GB" },
+        { "term": "Battery", "value": "4,200 mAh, 25 W charging" },
+        { "term": "Weight", "value": "198 g" }
+      ]
+    },
+    {
+      "root": "ul",
+      "benefitList": true,
+      "items": [
+        "Free returns within 30 days",
+        "Ships in 24 hours from the studio",
+        "2-year warranty on the hardware"
+      ]
+    }
+  ]
+}

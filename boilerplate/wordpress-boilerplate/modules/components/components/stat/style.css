@@ -1,0 +1,229 @@
+/*
+ * Metric card — content/stat
+ *
+ * A definition list pairs the label with its value. Variants remap the card
+ * surface; trend, tone and data states only change paint and type.
+ */
+
+.agency-ui-stat {
+  --agency-ui-stat-size: var(--agency-ui-text-2xl);
+  --agency-ui-stat-inline-size: var(--agency-ui-text-lg);
+  --agency-ui-stat-compact-size: var(--agency-ui-text-xl);
+  --agency-ui-stat-unavailable-size: var(--agency-ui-text-lg);
+  --agency-ui-stat-value-color: inherit;
+  --agency-ui-stat-sale-color: var(--agency-ui-color-sale);
+  --agency-ui-stat-label-size: var(--agency-ui-text-sm);
+  --agency-ui-stat-label-color: var(--agency-ui-color-text-muted);
+  --agency-ui-stat-note-color: var(--agency-ui-color-text-muted);
+  --agency-ui-stat-trend-up-color: var(--agency-ui-color-success);
+  --agency-ui-stat-trend-down-color: var(--agency-ui-color-danger);
+  --agency-ui-stat-stale-border-color: var(--agency-ui-color-warning);
+  --agency-ui-stat-padding: var(--agency-ui-card-padding);
+  --agency-ui-stat-radius: var(--agency-ui-radius-card);
+  --agency-ui-stat-background: var(--agency-ui-color-surface);
+  --agency-ui-stat-border-color: var(--agency-ui-color-border);
+  --agency-ui-stat-gap: var(--agency-ui-space-2);
+  --agency-ui-stat-value-weight: var(--agency-ui-weight-bold);
+  --agency-ui-stat-label-weight: var(--agency-ui-weight-medium);
+  --agency-ui-stat-trend-size: var(--agency-ui-text-sm);
+  --agency-ui-stat-note-size: var(--agency-ui-text-sm);
+  --agency-ui-stat-arrow-size: 1rem;
+
+  display: grid;
+  gap: var(--agency-ui-stat-gap);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--agency-ui-stat-padding);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-stat-border-color);
+  border-radius: var(--agency-ui-stat-radius);
+  background: var(--agency-ui-stat-background);
+}
+
+.agency-ui-stat__label {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--agency-ui-stat-label-color);
+  font-size: var(--agency-ui-stat-label-size);
+  font-weight: var(--agency-ui-stat-label-weight);
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-stat__value {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--agency-ui-stat-value-color);
+  font-size: var(--agency-ui-stat-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--agency-ui-stat-value-weight);
+  line-height: var(--agency-ui-leading-heading);
+  letter-spacing: var(--agency-ui-tracking-heading);
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-stat__meta {
+  display: grid;
+  gap: var(--agency-ui-space-1);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.agency-ui-stat__trend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--agency-ui-space-1);
+  min-inline-size: 0;
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-stat-trend-size);
+  font-weight: var(--agency-ui-weight-medium);
+}
+
+.agency-ui-stat__arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  align-self: center;
+  transform-origin: center;
+  transition: transform var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-stat__arrow svg {
+  inline-size: var(--agency-ui-stat-arrow-size);
+  block-size: var(--agency-ui-stat-arrow-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.agency-ui-stat__delta {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-stat__note {
+  color: var(--agency-ui-stat-note-color);
+  font-size: var(--agency-ui-stat-note-size);
+  overflow-wrap: anywhere;
+}
+
+/* Trend and tone --------------------------------------------------------- */
+
+.agency-ui-stat[data-trend="up"] .agency-ui-stat__trend {
+  color: var(--agency-ui-stat-trend-up-color);
+}
+
+.agency-ui-stat[data-trend="up"] .agency-ui-stat__arrow {
+  transform: rotate(180deg);
+}
+
+.agency-ui-stat[data-trend="down"] .agency-ui-stat__trend {
+  color: var(--agency-ui-stat-trend-down-color);
+}
+
+.agency-ui-stat[data-trend="flat"] .agency-ui-stat__trend {
+  color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-stat[data-tone="sale"] .agency-ui-stat__value {
+  color: var(--agency-ui-stat-sale-color);
+}
+
+.agency-ui-stat[data-tone="success"] .agency-ui-stat__value {
+  color: var(--agency-ui-color-success);
+}
+
+/* Variants --------------------------------------------------------------- */
+
+.agency-ui-stat[data-variant="standard"] {
+  --agency-ui-stat-background: var(--agency-ui-color-surface);
+  --agency-ui-stat-border-color: var(--agency-ui-color-border);
+}
+
+.agency-ui-stat[data-variant="soft"] {
+  --agency-ui-stat-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-stat-border-color: transparent;
+}
+
+.agency-ui-stat[data-variant="inline"] {
+  --agency-ui-stat-size: var(--agency-ui-stat-inline-size);
+  --agency-ui-stat-padding: 0;
+  --agency-ui-stat-background: transparent;
+  --agency-ui-stat-border-color: transparent;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--agency-ui-space-2) var(--agency-ui-space-3);
+  border: 0;
+}
+
+.agency-ui-stat[data-variant="inline"] .agency-ui-stat__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--agency-ui-space-1) var(--agency-ui-space-2);
+}
+
+.agency-ui-stat[data-variant="compact"] {
+  --agency-ui-stat-size: var(--agency-ui-stat-compact-size);
+  --agency-ui-stat-padding: var(--agency-ui-space-3);
+  --agency-ui-stat-gap: var(--agency-ui-space-2);
+  --agency-ui-stat-label-size: var(--agency-ui-text-xs);
+  --agency-ui-stat-note-size: var(--agency-ui-text-xs);
+
+  font-size: var(--agency-ui-text-sm);
+}
+
+/* Data states ------------------------------------------------------------ */
+
+.agency-ui-stat[data-state="stale"] {
+  --agency-ui-stat-border-color: var(--agency-ui-stat-stale-border-color);
+}
+
+.agency-ui-stat[data-state="stale"] .agency-ui-stat__note {
+  color: var(--agency-ui-color-warning);
+}
+
+.agency-ui-stat[data-state="loading"] {
+  cursor: progress;
+}
+
+.agency-ui-stat[data-state="loading"] .agency-ui-stat__value {
+  color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-stat[data-state="unavailable"] .agency-ui-stat__value {
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-stat-unavailable-size);
+  font-weight: var(--agency-ui-weight-medium);
+}
+
+.agency-ui-stat[data-state="unavailable"] .agency-ui-stat__note {
+  color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-stat[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* Responsive and motion -------------------------------------------------- */
+
+@media (max-width: 20rem) {
+  .agency-ui-stat[data-variant="inline"] {
+    display: grid;
+    gap: var(--agency-ui-space-1);
+  }
+
+  .agency-ui-stat[data-variant="inline"] .agency-ui-stat__meta {
+    display: grid;
+    gap: var(--agency-ui-space-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-stat__arrow {
+    transition: none;
+  }
+}

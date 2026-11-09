@@ -1,0 +1,178 @@
+/*
+ * Date input — forms/date-input
+ *
+ * Keeps the native date control and its picker. Every value reads a
+ * --agency-ui-date-input-* variable with a shared-token fallback.
+ */
+
+.agency-ui-date-input {
+  --agency-ui-date-input-gap: var(--agency-ui-space-2);
+  --agency-ui-date-input-indicator-opacity: 0.65;
+  --agency-ui-date-input-radius: var(--agency-ui-radius-control);
+  --agency-ui-date-input-background: var(--agency-ui-color-surface);
+  --agency-ui-date-input-border-color: var(--agency-ui-color-border-strong);
+  --agency-ui-date-input-border-color-hover: var(--agency-ui-color-text-muted);
+  --agency-ui-date-input-padding-x: var(--agency-ui-control-padding-x);
+  --agency-ui-date-input-padding-y: var(--agency-ui-control-padding-y);
+  --agency-ui-date-input-min-block-size: var(--agency-ui-control-height);
+  --agency-ui-date-input-color: var(--agency-ui-color-text);
+  --agency-ui-date-input-danger-color: var(--agency-ui-color-danger);
+
+  display: grid;
+  gap: var(--agency-ui-date-input-gap, var(--agency-ui-space-2));
+  min-inline-size: 0;
+}
+
+.agency-ui-date-input__label {
+  color: var(--agency-ui-color-text);
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-text-md);
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-control);
+}
+
+.agency-ui-date-input__control {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--agency-ui-date-input-min-block-size, var(--agency-ui-control-height));
+  padding: var(--agency-ui-date-input-padding-y, var(--agency-ui-control-padding-y)) var(--agency-ui-date-input-padding-x, var(--agency-ui-control-padding-x));
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-date-input-border-color, var(--agency-ui-color-border-strong));
+  border-radius: var(--agency-ui-date-input-radius, var(--agency-ui-radius-control));
+  background: var(--agency-ui-date-input-background, var(--agency-ui-color-surface));
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--agency-ui-color-text) 4%, transparent);
+  color: var(--agency-ui-date-input-color, var(--agency-ui-color-text));
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-text-md);
+  line-height: var(--agency-ui-leading-control);
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    background var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    box-shadow var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-date-input__control::-webkit-calendar-picker-indicator {
+  opacity: var(--agency-ui-date-input-indicator-opacity, 0.65);
+  cursor: pointer;
+  transition: opacity var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-date-input__control::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.agency-ui-date-input__control:disabled::-webkit-calendar-picker-indicator {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.agency-ui-date-input__control:hover:not(:focus):not(:disabled) {
+  border-color: var(--agency-ui-date-input-border-color-hover, var(--agency-ui-color-text-muted));
+}
+
+.agency-ui-date-input__control:focus-visible {
+  border-color: var(--agency-ui-color-action);
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-date-input__control[aria-invalid="true"],
+.agency-ui-date-input__control:out-of-range:not(:disabled) {
+  border-color: var(--agency-ui-date-input-danger-color, var(--agency-ui-color-danger));
+}
+
+.agency-ui-date-input__control[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--agency-ui-date-input-danger-color, var(--agency-ui-color-danger)) 16%, transparent);
+}
+
+.agency-ui-date-input__control:disabled {
+  border-color: var(--agency-ui-color-border);
+  background: var(--agency-ui-color-surface-subtle);
+  box-shadow: none;
+  color: var(--agency-ui-color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Surfaces and sizes ----------------------------------------------------- */
+
+.agency-ui-date-input[data-variant="filled"] {
+  --agency-ui-date-input-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-date-input-border-color: transparent;
+}
+
+.agency-ui-date-input[data-variant="filled"] .agency-ui-date-input__control {
+  box-shadow: none;
+}
+
+.agency-ui-date-input[data-variant="underline"] {
+  --agency-ui-date-input-background: transparent;
+}
+
+.agency-ui-date-input[data-variant="underline"] .agency-ui-date-input__control {
+  border-block-start-width: 0;
+  border-inline-width: 0;
+  border-block-end-width: var(--agency-ui-border-thin);
+  border-block-end-style: solid;
+  border-radius: 0;
+  padding-inline: 0;
+  box-shadow: none;
+}
+
+.agency-ui-date-input[data-size="sm"] {
+  --agency-ui-date-input-min-block-size: var(--agency-ui-control-height-sm);
+  --agency-ui-date-input-padding-y: var(--agency-ui-space-2);
+  --agency-ui-date-input-padding-x: var(--agency-ui-space-3);
+}
+
+.agency-ui-date-input[data-size="sm"] .agency-ui-date-input__control {
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-date-input[data-size="lg"] {
+  --agency-ui-date-input-min-block-size: var(--agency-ui-control-height-lg);
+  --agency-ui-date-input-padding-y: var(--agency-ui-space-4);
+  --agency-ui-date-input-padding-x: var(--agency-ui-space-5);
+}
+
+.agency-ui-date-input[data-size="lg"] .agency-ui-date-input__control {
+  font-size: var(--agency-ui-text-lg);
+}
+
+/* Messages --------------------------------------------------------------- */
+
+.agency-ui-date-input__help,
+.agency-ui-date-input__error {
+  margin: 0;
+  font-size: var(--agency-ui-text-sm);
+  line-height: var(--agency-ui-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-date-input__help {
+  color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-date-input__error {
+  color: var(--agency-ui-date-input-danger-color, var(--agency-ui-color-danger));
+}
+
+@media (pointer: coarse) {
+  .agency-ui-date-input {
+    --agency-ui-date-input-min-block-size: 3rem;
+  }
+
+  .agency-ui-date-input[data-size="lg"] {
+    --agency-ui-date-input-min-block-size: var(--agency-ui-control-height-lg);
+  }
+
+  .agency-ui-date-input[data-size="sm"] .agency-ui-date-input__control {
+    font-size: max(var(--agency-ui-text-md), 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-date-input__control,
+  .agency-ui-date-input__control::-webkit-calendar-picker-indicator {
+    transition: none;
+  }
+}

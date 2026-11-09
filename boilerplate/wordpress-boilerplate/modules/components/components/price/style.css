@@ -1,0 +1,168 @@
+/*
+ * Price — commerce/price
+ *
+ * Variants set scale and paint through local variables; the base and subpart
+ * rules read them. Override --agency-ui-price-* on the component or any
+ * ancestor to re-skin every amount without editing this file.
+ */
+
+.agency-ui-price {
+  --agency-ui-price-size: var(--agency-ui-text-lg);
+  --agency-ui-price-color: var(--agency-ui-color-text);
+  --agency-ui-price-gap: var(--agency-ui-space-2);
+  --agency-ui-price-row-gap: var(--agency-ui-space-1);
+  --agency-ui-price-current-weight: var(--agency-ui-weight-bold);
+  --agency-ui-price-compare-size: var(--agency-ui-text-md);
+  --agency-ui-price-compare-color: var(--agency-ui-color-text-muted);
+  --agency-ui-price-off-background: var(--agency-ui-color-sale-subtle);
+  --agency-ui-price-off-color: var(--agency-ui-color-sale);
+  --agency-ui-price-off-size: var(--agency-ui-text-sm);
+  --agency-ui-price-save-color: var(--agency-ui-color-sale);
+  --agency-ui-price-emi-color: var(--agency-ui-color-text-muted);
+  --agency-ui-price-free-color: var(--agency-ui-color-success);
+  --agency-ui-price-note-color: var(--agency-ui-color-text-muted);
+  --agency-ui-price-note-size: var(--agency-ui-text-sm);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--agency-ui-price-gap);
+  row-gap: var(--agency-ui-price-row-gap);
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--agency-ui-price-color);
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-price-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--agency-ui-leading-control);
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-price__current {
+  font-weight: var(--agency-ui-price-current-weight);
+}
+
+.agency-ui-price__compare,
+.agency-ui-price s {
+  font-size: var(--agency-ui-price-compare-size);
+  font-weight: var(--agency-ui-weight-normal);
+  color: var(--agency-ui-price-compare-color);
+  text-decoration: line-through;
+  text-decoration-thickness: 0.08em;
+}
+
+.agency-ui-price__off {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0;
+  padding-inline: var(--agency-ui-space-2);
+  border-radius: var(--agency-ui-radius-pill);
+  background: var(--agency-ui-price-off-background);
+  color: var(--agency-ui-price-off-color);
+  font-size: var(--agency-ui-price-off-size);
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-control);
+  white-space: nowrap;
+}
+
+.agency-ui-price__save {
+  flex-basis: 100%;
+  color: var(--agency-ui-price-save-color);
+  font-size: var(--agency-ui-price-note-size);
+  font-weight: var(--agency-ui-weight-strong);
+}
+
+.agency-ui-price__emi {
+  flex-basis: 100%;
+  color: var(--agency-ui-price-emi-color);
+  font-size: var(--agency-ui-price-note-size);
+  line-height: var(--agency-ui-leading-body);
+}
+
+.agency-ui-price__emi strong {
+  color: var(--agency-ui-color-text);
+  font-weight: var(--agency-ui-weight-strong);
+}
+
+.agency-ui-price__free {
+  color: var(--agency-ui-price-free-color);
+  font-weight: var(--agency-ui-weight-bold);
+}
+
+.agency-ui-price__note {
+  display: block;
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--agency-ui-price-note-color);
+  font-size: var(--agency-ui-price-note-size);
+  line-height: var(--agency-ui-leading-body);
+}
+
+/* Variants --------------------------------------------------------------- */
+
+.agency-ui-price[data-variant="standard"] {
+  --agency-ui-price-size: var(--agency-ui-text-lg);
+  --agency-ui-price-compare-size: var(--agency-ui-text-md);
+}
+
+.agency-ui-price[data-variant="compact"] {
+  --agency-ui-price-size: var(--agency-ui-text-md);
+  --agency-ui-price-compare-size: var(--agency-ui-text-sm);
+  --agency-ui-price-gap: var(--agency-ui-space-1);
+  --agency-ui-price-note-size: var(--agency-ui-text-xs);
+}
+
+.agency-ui-price[data-variant="inline"] {
+  --agency-ui-price-size: inherit;
+  --agency-ui-price-compare-size: inherit;
+  --agency-ui-price-gap: var(--agency-ui-space-1);
+}
+
+.agency-ui-price[data-variant="hero"] {
+  --agency-ui-price-size: var(--agency-ui-text-2xl);
+  --agency-ui-price-compare-size: var(--agency-ui-text-lg);
+  --agency-ui-price-gap: var(--agency-ui-space-3);
+}
+
+.agency-ui-price[data-variant="deal"] {
+  --agency-ui-price-color: var(--agency-ui-color-sale);
+  --agency-ui-price-off-background: var(--agency-ui-color-sale);
+  --agency-ui-price-off-color: var(--agency-ui-color-on-action);
+}
+
+.agency-ui-price[data-as="span"] {
+  display: inline-flex;
+}
+
+/* States ----------------------------------------------------------------- */
+
+.agency-ui-price[data-state="unavailable"] {
+  --agency-ui-price-color: var(--agency-ui-color-text-muted);
+  --agency-ui-price-off-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-price-off-color: var(--agency-ui-color-text-muted);
+  --agency-ui-price-save-color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-price[data-state="unavailable"] .agency-ui-price__current,
+.agency-ui-price[data-state="unavailable"] .agency-ui-price__current data {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.08em;
+}
+
+@media (max-width: 20rem) {
+  .agency-ui-price {
+    --agency-ui-price-gap: var(--agency-ui-space-1);
+  }
+
+  .agency-ui-price__off {
+    padding-inline: var(--agency-ui-space-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-price,
+  .agency-ui-price * {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "rating",
+  "title": "Rating summary",
+  "category": "commerce",
+  "description": "Show review scores with stars, compact rows, marketplace chips, a review panel and an accessible star input.",
+  "icon": "star-filled",
+  "keywords": ["rating", "reviews", "stars", "score", "trust", "testimonial"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "stars",
+      "values": ["stars", "compact", "chip", "panel", "input"],
+      "description": "Summary shape. stars is the default product surface, compact is one dense line, chip is a marketplace score chip, panel adds a histogram and input is a native radio group."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["xs", "sm", "md", "lg"],
+      "description": "Text and star scale. Card stars stay small; product detail summaries use lg."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "empty"],
+      "description": "empty says there are no ratings instead of drawing fake zero stars."
+    },
+    {
+      "name": "tone",
+      "label": "Chip tone",
+      "type": "string",
+      "default": "success",
+      "values": ["success", "rating"],
+      "description": "Chip paint only. success is the marketplace convention; rating is the pure gold score chip."
+    },
+    {
+      "name": "value",
+      "label": "Score value",
+      "type": "number",
+      "default": 4.6,
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "description": "Numeric score used for the star fill and the accessible sentence. Never round a score up."
+    },
+    {
+      "name": "max",
+      "label": "Maximum score",
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 10,
+      "description": "Scale maximum used in the fill percentage and the accessible sentence."
+    },
+    {
+      "name": "name",
+      "label": "Input group name",
+      "type": "string",
+      "default": "rating",
+      "description": "Radio group name for the input variant. Use one unique name per review form."
+    },
+    {
+      "name": "histogram",
+      "label": "Histogram",
+      "type": "array",
+      "default": [
+        { "stars": 5, "count": 22, "href": "" },
+        { "stars": 4, "count": 3, "href": "" },
+        { "stars": 3, "count": 1, "href": "" },
+        { "stars": 2, "count": 1, "href": "" },
+        { "stars": 1, "count": 1, "href": "" }
+      ],
+      "description": "Panel rows as JSON. Each row accepts stars, count and an optional href; counts drive the bar widths."
+    }
+  ],
+  "slots": {
+    "score": {
+      "label": "Visible score",
+      "type": "string",
+      "default": "4.6",
+      "control": "text",
+      "format": "text",
+      "description": "Locale-formatted score shown beside the stars."
+    },
+    "count": {
+      "label": "Review count",
+      "type": "string",
+      "default": "28 ratings",
+      "control": "text",
+      "format": "text",
+      "description": "Visible and announced review count, for example 28 ratings."
+    },
+    "countShort": {
+      "label": "Short count",
+      "type": "string",
+      "default": "28",
+      "control": "text",
+      "format": "text",
+      "description": "Compact count used inside the chip."
+    },
+    "title": {
+      "label": "Panel heading",
+      "type": "string",
+      "default": "Customer reviews",
+      "control": "text",
+      "format": "text"
+    },
+    "legend": {
+      "label": "Input legend",
+      "type": "string",
+      "default": "Rate this product",
+      "control": "text",
+      "format": "text"
+    },
+    "emptyLabel": {
+      "label": "Empty label",
+      "type": "string",
+      "default": "No ratings yet",
+      "control": "text",
+      "format": "text"
+    },
+    "ariaLabel": {
+      "label": "Accessible label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional full sentence override. When empty the component builds one from the score, maximum and count."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-rating-size", "default": "var(--agency-ui-text-md)", "affects": "text scale; each size sets its own" },
+    { "variable": "--agency-ui-rating-star-size", "default": "1rem", "affects": "star glyph scale" },
+    { "variable": "--agency-ui-rating-star-color", "default": "var(--agency-ui-color-rating)", "affects": "filled stars, histogram bars and input selection" },
+    { "variable": "--agency-ui-rating-empty-color", "default": "var(--agency-ui-color-text-muted)", "affects": "empty star track" },
+    { "variable": "--agency-ui-rating-value", "default": "100%", "affects": "fill percentage of stars and histogram bars" },
+    { "variable": "--agency-ui-rating-gap", "default": "var(--agency-ui-space-2)", "affects": "space between stars, score and count" },
+    { "variable": "--agency-ui-rating-chip-background", "default": "var(--agency-ui-color-success)", "affects": "chip fill; tone rating uses the gold token" },
+    { "variable": "--agency-ui-rating-chip-color", "default": "var(--agency-ui-color-surface)", "affects": "chip ink" }
+  ],
+  "examples": [
+    { "variant": "stars", "value": 4.6, "score": "4.6", "count": "28 ratings" },
+    { "variant": "chip", "value": 4.3, "score": "4.3", "countShort": "1,204" },
+    { "variant": "input", "value": 5, "name": "sample-score" }
+  ]
+}

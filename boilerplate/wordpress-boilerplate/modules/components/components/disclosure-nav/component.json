@@ -1,0 +1,94 @@
+{
+  "id": "disclosure-nav",
+  "title": "Disclosure navigation",
+  "category": "navigation",
+  "description": "Reveal a grouped set of navigation links with a real button, aria-expanded and aria-controls across four treatments.",
+  "icon": "list-view",
+  "keywords": ["disclosure", "accordion nav", "mobile menu", "footer links", "grouped links"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "bordered",
+      "values": ["bordered", "soft", "rail", "columns"],
+      "description": "Treatment. bordered adds an edge, soft sits on a subtle panel, rail adds an inline-start accent, columns flows the links into as many columns as fit."
+    },
+    {
+      "name": "open",
+      "label": "Open",
+      "type": "boolean",
+      "default": false,
+      "description": "Expanded state. The application toggles it; the button exposes aria-expanded."
+    },
+    {
+      "name": "openPreview",
+      "label": "Open preview",
+      "type": "boolean",
+      "default": false,
+      "description": "Appearance-only expanded state for static previews and server-rendered fixtures."
+    },
+    {
+      "name": "set",
+      "label": "Group set",
+      "type": "boolean",
+      "default": false,
+      "description": "Stack several disclosures in one panel with the standard gap; adds the set layout hook."
+    },
+    {
+      "name": "iconName",
+      "label": "Marker icon",
+      "type": "string",
+      "default": "chevron-down",
+      "control": "icon",
+      "description": "Trusted icon used as the disclosure marker. It rotates when expanded."
+    }
+  ],
+  "slots": {
+    "summary": {
+      "label": "Summary",
+      "type": "string",
+      "default": "Categories",
+      "control": "text",
+      "format": "text"
+    },
+    "links": {
+      "label": "Links",
+      "type": "array",
+      "default": [
+        { "label": "New arrivals", "url": "#" },
+        { "label": "Bags", "url": "#" },
+        { "label": "Accessories", "url": "#" },
+        { "label": "Sale", "url": "#" }
+      ],
+      "control": "textarea",
+      "description": "Ordered navigation links. Set current: true on the destination being viewed."
+    },
+    "ariaLabel": {
+      "label": "Navigation label",
+      "type": "string",
+      "default": "Shop categories",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-disclosure-nav-padding", "default": "var(--agency-ui-space-4)", "affects": "padding inside every variant; columns sets 0" },
+    { "variable": "--agency-ui-disclosure-nav-radius", "default": "var(--agency-ui-radius-control)", "affects": "corner radius; rail and columns set 0" },
+    { "variable": "--agency-ui-disclosure-nav-background", "default": "transparent", "affects": "root fill; soft uses the subtle surface" },
+    { "variable": "--agency-ui-disclosure-nav-border-color", "default": "var(--agency-ui-color-border)", "affects": "outer edge; transparent for soft, rail and columns" },
+    { "variable": "--agency-ui-disclosure-nav-divider-color", "default": "var(--agency-ui-color-border)", "affects": "rule between the summary and the link list" },
+    { "variable": "--agency-ui-disclosure-nav-head-color", "default": "var(--agency-ui-color-text)", "affects": "summary text colour" },
+    { "variable": "--agency-ui-disclosure-nav-head-color-hover", "default": "var(--agency-ui-color-action)", "affects": "summary hover colour" },
+    { "variable": "--agency-ui-disclosure-nav-open-color", "default": "var(--agency-ui-color-action)", "affects": "summary colour while open" },
+    { "variable": "--agency-ui-disclosure-nav-link-radius", "default": "var(--agency-ui-radius-sm)", "affects": "link row radius" },
+    { "variable": "--agency-ui-disclosure-nav-link-background-hover", "default": "var(--agency-ui-color-surface-subtle)", "affects": "link row hover fill; soft lifts it to the surface" },
+    { "variable": "--agency-ui-disclosure-nav-marker-size", "default": "1rem", "affects": "marker icon box" }
+  ],
+  "examples": [
+    {},
+    { "variant": "soft", "open": true },
+    { "variant": "columns", "open": true }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "variant-picker",
+  "title": "Variant picker",
+  "category": "commerce",
+  "description": "Select a product option with chips, colour swatches, image swatches, tiles or a native dropdown and explicit availability.",
+  "icon": "forms",
+  "keywords": ["variant", "options", "size", "colour", "swatch", "product options"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "chips",
+      "values": ["chips", "swatches", "image-swatches", "tiles", "dropdown"],
+      "description": "Option shape. dropdown is one native select for ten or more values; every other variant keeps the radio-group pattern."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md"],
+      "description": "Option height and padding. Coarse pointers grow every option back to a 44px target."
+    },
+    {
+      "name": "options",
+      "label": "Options",
+      "type": "array",
+      "default": [
+        { "value": "xs", "label": "XS" },
+        { "value": "s", "label": "S", "selected": true },
+        { "value": "m", "label": "M" },
+        { "value": "l", "label": "L", "stock": "Sold out", "disabled": true }
+      ],
+      "description": "Option objects as JSON: value, label, stock, price, swatch, image, disabled and selected. Availability must come from product data."
+    },
+    {
+      "name": "selected",
+      "label": "Selected value",
+      "type": "string",
+      "default": "",
+      "description": "Value of the checked radio or selected option. Per-option selected flags are used when this is empty."
+    },
+    {
+      "name": "swatchColor",
+      "label": "Fallback swatch colour",
+      "type": "string",
+      "default": "",
+      "description": "Fallback CSS colour for swatch options without their own swatch value. Hex, named, rgb and hsl values are accepted."
+    },
+    {
+      "name": "image",
+      "label": "Fallback image URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "description": "Fallback thumbnail URL for image-swatch options without their own image."
+    },
+    {
+      "name": "name",
+      "label": "Field name",
+      "type": "string",
+      "default": "variant",
+      "description": "Radio group or select name. Use one unique name per product option group."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the whole group, for example until a prerequisite option is chosen."
+    },
+    {
+      "name": "note",
+      "label": "Availability note",
+      "type": "string",
+      "default": "",
+      "description": "Group-level availability sentence, for example Not available in this colour."
+    }
+  ],
+  "slots": {
+    "legend": {
+      "label": "Legend",
+      "type": "string",
+      "default": "Size",
+      "control": "text",
+      "format": "text",
+      "description": "Names the option group: Size, Colour, Configuration."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-variant-radius", "default": "var(--agency-ui-radius-control)", "affects": "chip, tile and select corner radius" },
+    { "variable": "--agency-ui-variant-gap", "default": "var(--agency-ui-space-2)", "affects": "space between options; sm uses a tighter gap" },
+    { "variable": "--agency-ui-variant-selected-border", "default": "var(--agency-ui-color-action)", "affects": "selected border, inset ring and swatch ring" },
+    { "variable": "--agency-ui-variant-selected-background", "default": "var(--agency-ui-color-text)", "affects": "selected chip, tile and dropdown paint" },
+    { "variable": "--agency-ui-variant-selected-color", "default": "var(--agency-ui-color-surface)", "affects": "selected option ink" },
+    { "variable": "--agency-ui-variant-swatch-size", "default": "1.5rem", "affects": "colour circle diameter; swatch variants fall back to 2.5rem" },
+    { "variable": "--agency-ui-variant-swatch-target-size", "default": "2.5rem", "affects": "swatch-variant diameter when the swatch size is unset" },
+    { "variable": "--agency-ui-variant-swatch-color", "default": "var(--agency-ui-color-surface-subtle)", "affects": "per-option colour value, set inline from product data" },
+    { "variable": "--agency-ui-variant-image-size", "default": "2.5rem", "affects": "thumbnail square in image-swatches" },
+    { "variable": "--agency-ui-variant-image-radius", "default": "var(--agency-ui-radius-sm)", "affects": "thumbnail corner radius" },
+    { "variable": "--agency-ui-variant-note-color", "default": "var(--agency-ui-color-warning)", "affects": "group availability note ink" },
+    { "variable": "--agency-ui-variant-select-max", "default": "24rem", "affects": "maximum inline size of the dropdown select" }
+  ],
+  "examples": [
+    { "variant": "chips", "selected": "s" },
+    { "variant": "swatches", "legend": "Colour" },
+    { "variant": "dropdown", "name": "size-length", "options": [{ "value": "26", "label": "26 in" }, { "value": "28", "label": "28 in", "selected": true }, { "value": "30", "label": "30 in" }] }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "range",
+  "title": "Range slider",
+  "category": "forms",
+  "description": "Choose an approximate bounded number with a native range, a visible output and a dual price-window layout.",
+  "icon": "image-filter",
+  "keywords": ["form", "slider", "filter", "number", "price"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "standard",
+      "values": ["standard", "panel", "minimal", "dual"],
+      "description": "standard is the base slider, panel sits on a filter surface, minimal reduces the track and dual shows two number inputs with a rail."
+    },
+    {
+      "name": "min",
+      "label": "Minimum",
+      "type": "number",
+      "default": 0,
+      "description": "Lowest allowed value. Always set min, max and step."
+    },
+    {
+      "name": "max",
+      "label": "Maximum",
+      "type": "number",
+      "default": 100,
+      "description": "Highest allowed value."
+    },
+    {
+      "name": "step",
+      "label": "Step",
+      "type": "number",
+      "default": 1,
+      "description": "Keyboard and picker increment."
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "number",
+      "default": 50,
+      "description": "Current value for the single control, or the low value for dual."
+    },
+    {
+      "name": "valueMax",
+      "label": "High value",
+      "type": "number",
+      "default": 80,
+      "description": "High value used by the dual variant."
+    },
+    {
+      "name": "unit",
+      "label": "Unit",
+      "type": "string",
+      "default": "%",
+      "description": "Suffix appended to the readout, for example % or km."
+    },
+    {
+      "name": "prefix",
+      "label": "Prefix",
+      "type": "string",
+      "default": "",
+      "description": "Text before each number in the readout, for example USD ."
+    },
+    {
+      "name": "decimals",
+      "label": "Decimals",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "description": "Decimal places used in the readout."
+    },
+    {
+      "name": "name",
+      "label": "Field name",
+      "type": "string",
+      "default": "amount",
+      "description": "Submission key. The dual variant appends -min and -max."
+    },
+    {
+      "name": "readout",
+      "label": "Readout style",
+      "type": "string",
+      "default": "plain",
+      "values": ["plain", "chip"],
+      "description": "plain output text or a bordered chip for filter rows."
+    },
+    {
+      "name": "output",
+      "label": "Readout override",
+      "type": "string",
+      "default": "",
+      "description": "Optional text that replaces the computed readout. Leave empty to show value plus unit."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the control while keeping the current value visible."
+    },
+    {
+      "name": "updating",
+      "label": "Updating",
+      "type": "boolean",
+      "default": false,
+      "description": "Mute the readout and show a progress cursor while a debounced request is in flight."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Product image zoom",
+      "control": "text",
+      "format": "text"
+    },
+    "help": {
+      "label": "Help text",
+      "type": "string",
+      "default": "Use the arrow keys, Page keys, Home and End.",
+      "control": "text",
+      "format": "text"
+    },
+    "fromLabel": {
+      "label": "Low input label",
+      "type": "string",
+      "default": "From",
+      "control": "text",
+      "format": "text",
+      "description": "Label for the low number input in the dual variant."
+    },
+    "toLabel": {
+      "label": "High input label",
+      "type": "string",
+      "default": "To",
+      "control": "text",
+      "format": "text",
+      "description": "Label for the high number input in the dual variant."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-range-accent", "default": "var(--agency-ui-color-action)", "affects": "thumb fill, focus ring and dual rail fill" },
+    { "variable": "--agency-ui-range-thickness", "default": ".375rem", "affects": "track and dual rail thickness" },
+    { "variable": "--agency-ui-range-thumb-size", "default": "1.25rem", "affects": "thumb diameter" },
+    { "variable": "--agency-ui-range-track", "default": "var(--agency-ui-color-surface-subtle)", "affects": "track and rail fill" },
+    { "variable": "--agency-ui-range-thumb-ring", "default": "var(--agency-ui-color-surface)", "affects": "ring that separates the thumb from the track" },
+    { "variable": "--agency-ui-range-gap", "default": "var(--agency-ui-space-2)", "affects": "space between label row, control and help" },
+    { "variable": "--agency-ui-range-radius", "default": "var(--agency-ui-radius-control)", "affects": "panel and chip corner radius" },
+    { "variable": "--agency-ui-range-panel-padding", "default": "var(--agency-ui-space-4)", "affects": "panel padding" },
+    { "variable": "--agency-ui-range-output-color", "default": "var(--agency-ui-color-text)", "affects": "value output colour" },
+    { "variable": "--agency-ui-range-chip-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "chip fill" },
+    { "variable": "--agency-ui-range-chip-border", "default": "var(--agency-ui-color-border)", "affects": "chip border" },
+    { "variable": "--agency-ui-range-dual-start", "default": "0%", "affects": "dual rail fill start" },
+    { "variable": "--agency-ui-range-dual-end", "default": "100%", "affects": "dual rail fill end" },
+    { "variable": "--agency-ui-range-min-block-size", "default": "var(--agency-ui-control-height)", "affects": "minimum touch height of the slider" }
+  ],
+  "examples": [
+    {
+      "label": "Product image zoom",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "value": 120,
+      "unit": "%"
+    },
+    {
+      "variant": "panel",
+      "label": "Minimum discount",
+      "min": 0,
+      "max": 70,
+      "step": 5,
+      "value": 30,
+      "unit": "%",
+      "readout": "chip"
+    },
+    {
+      "variant": "dual",
+      "label": "Price",
+      "min": 0,
+      "max": 100,
+      "value": 20,
+      "valueMax": 80,
+      "prefix": "USD ",
+      "decimals": 2,
+      "unit": "",
+      "readout": "chip"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "toast",
+  "title": "Toast",
+  "category": "feedback",
+  "description": "Announce a noncritical result without moving focus, with five appearances, six tones, cart media and an optional recovery action.",
+  "icon": "info",
+  "keywords": ["toast", "notification", "confirmation", "snackbar", "message"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "surface",
+      "values": ["surface", "success", "outline", "cart", "promo"],
+      "description": "How much paint the confirmation carries. cart adds room for media and a price; promo uses the sale tone fill."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "neutral",
+      "values": ["neutral", "info", "success", "warning", "danger", "sale"],
+      "description": "Tints the icon accent and border while message text keeps full contrast."
+    },
+    {
+      "name": "hidden",
+      "label": "Start hidden",
+      "type": "boolean",
+      "default": false,
+      "description": "Add the native hidden attribute. Set it when the platform inserts the toast and owns the reveal."
+    },
+    {
+      "name": "iconName",
+      "label": "Icon",
+      "type": "string",
+      "default": "",
+      "control": "icon",
+      "description": "Trusted icon from the shared set. Empty follows the tone icon; none removes it. Media replaces the icon in the cart variant."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Changes saved",
+      "control": "text",
+      "format": "text"
+    },
+    "message": {
+      "label": "Message",
+      "type": "string",
+      "default": "Your preferences are up to date.",
+      "control": "textarea",
+      "format": "html",
+      "description": "The short result announced by the live region. Keep it to one sentence."
+    },
+    "price": {
+      "label": "Price",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Tabular price line for cart confirmations, for example USD 32.00."
+    },
+    "mediaUrl": {
+      "label": "Media URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Optional square product thumbnail for cart confirmations. Decorative, because the message repeats the product name."
+    },
+    "actions": {
+      "label": "Actions",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "One or two optional actions: [{ \"label\": \"View cart\", \"url\": \"/cart\" }]."
+    },
+    "closeLabel": {
+      "label": "Close label",
+      "type": "string",
+      "default": "Dismiss",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible name for the close button."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-toast-width", "default": "28rem", "affects": "maximum inline size before the message wraps" },
+    { "variable": "--agency-ui-toast-radius", "default": "var(--agency-ui-radius-control)", "affects": "corner radius of the toast and its close button" },
+    { "variable": "--agency-ui-toast-background", "default": "var(--agency-ui-color-surface)", "affects": "fill; each variant declares its own" },
+    { "variable": "--agency-ui-toast-ink", "default": "var(--agency-ui-color-text)", "affects": "text colour; the success variant sets its own" },
+    { "variable": "--agency-ui-toast-border-color", "default": "var(--agency-ui-color-border)", "affects": "border colour; tones and the success and promo variants set their own" },
+    { "variable": "--agency-ui-toast-accent", "default": "var(--agency-ui-color-text-muted)", "affects": "icon colour; each tone sets its own" },
+    { "variable": "--agency-ui-toast-shadow", "default": "var(--agency-ui-shadow-md)", "affects": "elevation; the outline variant removes it" },
+    { "variable": "--agency-ui-toast-cart-shadow", "default": "var(--agency-ui-shadow-md)", "affects": "elevation in the cart variant" },
+    { "variable": "--agency-ui-toast-padding", "default": "var(--agency-ui-space-4)", "affects": "inner padding" },
+    { "variable": "--agency-ui-toast-gap", "default": "var(--agency-ui-space-3)", "affects": "space between icon, media, body and close button" },
+    { "variable": "--agency-ui-toast-icon-size", "default": "1.25rem", "affects": "decorative icon box" },
+    { "variable": "--agency-ui-toast-icon-offset", "default": "0.125rem", "affects": "optical offset of the icon and thumbnail from the first text line" },
+    { "variable": "--agency-ui-toast-media-size", "default": "3rem", "affects": "square size of the cart thumbnail" },
+    { "variable": "--agency-ui-toast-media-radius", "default": "var(--agency-ui-radius-control)", "affects": "corner radius of the cart thumbnail" },
+    { "variable": "--agency-ui-toast-media-fill", "default": "var(--agency-ui-color-surface-subtle)", "affects": "fill behind the cart thumbnail" },
+    { "variable": "--agency-ui-toast-price-color", "default": "var(--agency-ui-color-text)", "affects": "cart price line colour" },
+    { "variable": "--agency-ui-toast-actions-gap", "default": "var(--agency-ui-space-2)", "affects": "space between the toast actions" },
+    { "variable": "--agency-ui-toast-close-size", "default": "2rem", "affects": "touch target of the close button" }
+  ],
+  "examples": [
+    {
+      "variant": "cart",
+      "tone": "success",
+      "title": "Added to your bag",
+      "message": "Everyday canvas tote · Natural",
+      "price": "USD 32.00",
+      "iconName": "cart",
+      "actions": [{ "label": "View cart", "url": "#" }]
+    },
+    {
+      "variant": "promo",
+      "tone": "sale",
+      "title": "SPRING10 applied",
+      "message": "10% off full-price items.",
+      "iconName": "tag",
+      "actions": [{ "label": "See the offer", "url": "#" }]
+    },
+    {
+      "variant": "outline",
+      "tone": "warning",
+      "title": "Delivery date changed",
+      "message": "Check the new estimate before checkout.",
+      "iconName": "warning"
+    },
+    {
+      "variant": "surface",
+      "tone": "neutral",
+      "title": "Receipt sent",
+      "message": "Check the inbox for the order receipt.",
+      "iconName": "mail"
+    }
+  ]
+}

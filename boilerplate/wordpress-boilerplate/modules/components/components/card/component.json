@@ -1,0 +1,192 @@
+{
+  "id": "card",
+  "title": "Card",
+  "category": "content",
+  "description": "Group a coherent unit of content and optional actions with four surfaces, padding steps, selection and an interactive lift.",
+  "icon": "index-card",
+  "keywords": ["panel", "tile", "record", "surface", "media", "group"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "bordered",
+      "values": ["bordered", "soft", "raised", "plain"],
+      "description": "Surface treatment. bordered keeps a visible edge, soft sits on the subtle surface, raised adds elevation, plain removes box and padding."
+    },
+    {
+      "name": "padding",
+      "label": "Padding",
+      "type": "string",
+      "default": "md",
+      "values": ["none", "sm", "md", "lg"],
+      "description": "Inner spacing step. plain starts at zero; an explicit none, sm or lg step still overrides it."
+    },
+    {
+      "name": "interactive",
+      "label": "Interactive lift",
+      "type": "boolean",
+      "default": false,
+      "description": "Change border and shadow when the card is hovered or holds focus. Paint only, so nothing shifts. The card is never the control."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "none",
+      "values": ["none", "selected"],
+      "description": "Visual echo of a checked checkbox or radio. The real control still carries the state."
+    },
+    {
+      "name": "headingLevel",
+      "label": "Heading level",
+      "type": "integer",
+      "default": 3,
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "description": "Heading element used by the title, so a list of records keeps one scannable heading level."
+    },
+    {
+      "name": "imageRatio",
+      "label": "Media ratio",
+      "type": "string",
+      "default": "wide",
+      "values": ["product", "square", "portrait", "wide", "video", "free"],
+      "description": "Ratio passed to the composed image when imageSrc is set."
+    },
+    {
+      "name": "badgeTone",
+      "label": "Badge tone",
+      "type": "string",
+      "default": "sale",
+      "values": ["neutral", "info", "success", "warning", "danger", "sale", "rating"],
+      "description": "Tone passed to the composed badge when badgeLabel is set."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Canvas tote",
+      "control": "text",
+      "format": "text"
+    },
+    "description": {
+      "label": "Description",
+      "type": "string",
+      "default": "Heavy cotton canvas with reinforced handles",
+      "control": "text",
+      "format": "text"
+    },
+    "content": {
+      "label": "Content",
+      "type": "string",
+      "default": "<p>Made in a small run. Spot clean only; air dry away from direct sunlight.</p>",
+      "control": "textarea",
+      "format": "html"
+    },
+    "footer": {
+      "label": "Footer text",
+      "type": "string",
+      "default": "Ships in 2 business days",
+      "control": "text",
+      "format": "text"
+    },
+    "imageSrc": {
+      "label": "Media URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "When set, the card composes the responsive image component in its media slot."
+    },
+    "imageAlt": {
+      "label": "Media alternative",
+      "type": "string",
+      "default": "Sample product photo",
+      "control": "text",
+      "format": "attr"
+    },
+    "badgeLabel": {
+      "label": "Badge label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "When set, the card composes a small badge above the title."
+    },
+    "avatarSrc": {
+      "label": "Avatar URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "When set, the card composes an avatar beside the heading."
+    },
+    "avatarAlt": {
+      "label": "Avatar alternative",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    },
+    "avatarInitials": {
+      "label": "Avatar initials",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Initials fallback for the composed avatar."
+    },
+    "actionLabel": {
+      "label": "Action label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "When set, the card composes a secondary button in the footer."
+    },
+    "actionUrl": {
+      "label": "Action URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-card-radius", "default": "var(--agency-ui-radius-card)", "affects": "corner radius of every surface" },
+    { "variable": "--agency-ui-card-padding", "default": "1.25rem", "affects": "inner padding; the padding prop and plain set their own" },
+    { "variable": "--agency-ui-card-padding-none", "default": "0", "affects": "padding step none" },
+    { "variable": "--agency-ui-card-padding-sm", "default": "var(--agency-ui-space-3)", "affects": "padding step sm" },
+    { "variable": "--agency-ui-card-padding-md", "default": "1.25rem", "affects": "padding step md" },
+    { "variable": "--agency-ui-card-padding-lg", "default": "var(--agency-ui-space-6)", "affects": "padding step lg" },
+    { "variable": "--agency-ui-card-background", "default": "var(--agency-ui-color-surface)", "affects": "fill; each variant sets its own" },
+    { "variable": "--agency-ui-card-color", "default": "var(--agency-ui-color-text)", "affects": "body ink" },
+    { "variable": "--agency-ui-card-border-color", "default": "var(--agency-ui-color-border)", "affects": "border and default footer separator colour" },
+    { "variable": "--agency-ui-card-border-width", "default": "var(--agency-ui-border-thin)", "affects": "border weight" },
+    { "variable": "--agency-ui-card-border-color-hover", "default": "var(--agency-ui-color-text-muted)", "affects": "border colour while an interactive card is hovered or holds focus" },
+    { "variable": "--agency-ui-card-shadow", "default": "none", "affects": "resting elevation" },
+    { "variable": "--agency-ui-card-shadow-hover", "default": "var(--agency-ui-shadow-md)", "affects": "elevation while an interactive card is hovered or holds focus" },
+    { "variable": "--agency-ui-card-ring", "default": "0 0 0 0 transparent", "affects": "selection ring shadow slot" },
+    { "variable": "--agency-ui-card-ring-width", "default": "var(--agency-ui-border-strong)", "affects": "selection ring thickness" },
+    { "variable": "--agency-ui-card-selected-border", "default": "var(--agency-ui-color-action)", "affects": "selection border colour" },
+    { "variable": "--agency-ui-card-selected-ring", "default": "40% action ring", "affects": "selection ring paint" },
+    { "variable": "--agency-ui-card-gap", "default": "var(--agency-ui-space-4)", "affects": "space between subparts" },
+    { "variable": "--agency-ui-card-media-radius", "default": "var(--agency-ui-radius-control)", "affects": "media frame corner radius" },
+    { "variable": "--agency-ui-card-title-size", "default": "var(--agency-ui-text-lg)", "affects": "title size" },
+    { "variable": "--agency-ui-card-title-font-weight", "default": "var(--agency-ui-weight-strong)", "affects": "title weight" },
+    { "variable": "--agency-ui-card-description-color", "default": "var(--agency-ui-color-text-muted)", "affects": "description ink; selected strengthens it" },
+    { "variable": "--agency-ui-card-description-size", "default": "var(--agency-ui-text-sm)", "affects": "description size" },
+    { "variable": "--agency-ui-card-footer-border-color", "default": "card border colour", "affects": "footer separator colour" },
+    { "variable": "--agency-ui-card-footer-padding", "default": "var(--agency-ui-space-4)", "affects": "space above the footer rule" },
+    { "variable": "--agency-ui-card-actions-gap", "default": "var(--agency-ui-space-2)", "affects": "space between footer actions" }
+  ],
+  "examples": [
+    { "badgeLabel": "New", "badgeTone": "success", "actionLabel": "View product", "actionUrl": "#product" },
+    { "variant": "raised", "padding": "sm", "state": "selected", "badgeLabel": "Bestseller", "badgeTone": "info" },
+    { "variant": "soft", "avatarInitials": "RC", "description": "Verified purchase · sample record" }
+  ]
+}
