@@ -153,7 +153,7 @@ available to native/consumer output.
 ```ts
 import { tokens, cssVars, cssVar } from "@agency/design-tokens/generated/react";
 
-tokens.color.primary;       // "#1f4bff"
+tokens.color.primary;       // "#126747"
 tokens.space["40"];         // "1rem"
 tokens.text.xLarge;         // "1.75rem"
 
@@ -175,7 +175,7 @@ The generator fails loudly when the generated preset slugs drift from the theme
 contract:
 
 - colours: `base`, `contrast`, `primary`, `primary-hover`, `secondary`,
-  `tertiary`, `muted`, `surface`, `border`, `success`, `danger`
+  `tertiary`, `muted`, `surface`, `border`, `border-strong`, `success`, `danger`
 - font sizes: `small`, `medium`, `large`, `x-large`, `xx-large`, `xxx-large`
 - font families: `body`, `display`, `mono`
 - spacing: `10`, `20`, `30`, `40`, `50`, `60`, `70`, `80`

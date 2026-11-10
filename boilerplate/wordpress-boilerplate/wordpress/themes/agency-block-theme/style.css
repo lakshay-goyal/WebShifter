@@ -7,7 +7,7 @@ Description: A neutral, token-driven block theme designed to be branded per clie
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.3
-Version: 1.0.0
+Version: 1.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: agency-block-theme
@@ -16,3 +16,280 @@ Tags: block-theme, full-site-editing, accessibility-ready, custom-colors, wide-b
 
 /* The visual system lives in theme.json. Keep this file for progressive
    enhancement and small structural rules only. */
+
+/* Header chrome --------------------------------------------------------- */
+
+.agency-header-search-wrap {
+	display: flex;
+	flex: 1 1 auto;
+	justify-content: center;
+	margin-inline: 1.5rem;
+	max-width: 28rem;
+	min-width: 0;
+}
+
+.agency-header-search {
+	margin: 0;
+	width: 100%;
+}
+
+.agency-header-search .wp-block-search__inside-wrapper {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.agency-header-search .wp-block-search__input {
+	appearance: none;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--border-strong);
+	border-radius: 999px;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--small);
+	height: 2.75rem;
+	line-height: 1.25;
+	padding: 0 1rem 0 2.75rem;
+	transition:
+		border-color 120ms cubic-bezier(0.2, 0, 0, 1),
+		box-shadow 120ms cubic-bezier(0.2, 0, 0, 1);
+	width: 100%;
+}
+
+.agency-header-search .wp-block-search__input::placeholder {
+	color: var(--wp--preset--color--muted);
+}
+
+.agency-header-search .wp-block-search__input:focus {
+	border-color: var(--wp--preset--color--primary);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--primary) 22%, transparent);
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+}
+
+.agency-header-search .wp-block-search__button {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	color: var(--wp--preset--color--muted);
+	cursor: pointer;
+	display: inline-flex;
+	height: 2.25rem;
+	inset-block-start: 50%;
+	inset-inline-end: auto;
+	inset-inline-start: 0.25rem;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	position: absolute;
+	transform: translateY(-50%);
+	width: 2.25rem;
+}
+
+.agency-header-search .wp-block-search__button:hover {
+	color: var(--wp--preset--color--contrast);
+}
+
+.agency-header-search .wp-block-search__button svg {
+	height: 1rem;
+	width: 1rem;
+}
+
+.agency-header-actions {
+	align-items: center;
+	display: flex;
+	gap: 0.25rem;
+}
+
+.agency-header-actions a {
+	align-items: center;
+	border-radius: 999px;
+	color: var(--wp--preset--color--contrast);
+	display: inline-flex;
+	height: 2.75rem;
+	justify-content: center;
+	text-decoration: none;
+	width: 2.75rem;
+}
+
+.agency-header-actions a:hover {
+	background: var(--wp--preset--color--secondary);
+}
+
+.agency-header-actions svg {
+	height: 1.25rem;
+	width: 1.25rem;
+}
+
+@media (max-width: 56rem) {
+	.agency-header-search-wrap {
+		display: none;
+	}
+}
+
+/* Home composition ------------------------------------------------------ */
+
+.agency-hero {
+	align-items: center;
+	background-color: #071f17;
+	color: #ffffff;
+	display: flex;
+	min-height: 35rem;
+	position: relative;
+}
+
+.agency-hero::before {
+	background:
+		linear-gradient(90deg, rgba(4, 16, 12, 0.88) 0%, rgba(4, 16, 12, 0.58) 44%, rgba(4, 16, 12, 0.16) 100%),
+		linear-gradient(0deg, rgba(4, 16, 12, 0.55) 0%, transparent 58%);
+	content: "";
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+	z-index: 0;
+}
+
+.agency-hero > * {
+	position: relative;
+	z-index: 1;
+}
+
+.agency-hero__inner {
+	margin-inline: auto !important;
+	max-width: 1216px;
+	width: 100%;
+}
+
+.agency-hero__copy {
+	margin-inline: 0 !important;
+	max-width: 40rem;
+	width: 100%;
+}
+
+.agency-hero__copy h1 {
+	margin-block: 0.5rem 0;
+	text-shadow: 0 2px 28px rgba(0, 0, 0, 0.28);
+	text-wrap: balance;
+}
+
+.agency-hero__description {
+	color: rgba(255, 255, 255, 0.8);
+	margin-block: 1rem 0;
+	max-width: 34rem;
+}
+
+.agency-hero .agency-overline {
+	color: rgba(255, 255, 255, 0.72);
+	margin: 0;
+}
+
+.agency-overline {
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	margin: 0 0 0.5rem;
+	text-transform: uppercase;
+}
+
+.agency-section__header {
+	gap: 1.5rem;
+}
+
+.agency-section__header h2 {
+	margin: 0;
+}
+
+.agency-section__header .wp-block-buttons {
+	margin: 0;
+}
+
+.agency-card-media {
+	border-radius: var(--wp--custom--radius--lg);
+	margin: 0;
+	overflow: hidden;
+}
+
+.agency-card-media img {
+	aspect-ratio: 4 / 5;
+	background: var(--wp--preset--color--secondary);
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+	width: 100%;
+}
+
+.agency-card-media--wide img {
+	aspect-ratio: 4 / 3;
+}
+
+.agency-work-card,
+.agency-service-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	min-width: 0;
+}
+
+.agency-work-card h3,
+.agency-service-card h3 {
+	margin: 0.5rem 0 0;
+}
+
+.agency-work-card p,
+.agency-service-card p {
+	margin: 0;
+}
+
+.agency-work-card:hover .agency-card-media img,
+.agency-service-card:hover .agency-card-media img {
+	transform: scale(1.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.agency-card-media img {
+		transition: none;
+	}
+
+	.agency-work-card:hover .agency-card-media img,
+	.agency-service-card:hover .agency-card-media img {
+		transform: none;
+	}
+}
+
+/* Responsive card grids ------------------------------------------------ */
+
+.agency-work-grid,
+.agency-service-grid {
+	display: grid !important;
+	gap: var(--wp--preset--spacing--50);
+}
+
+.agency-work-grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.agency-service-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 64rem) {
+	.agency-work-grid,
+	.agency-service-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+@media (max-width: 40rem) {
+	.agency-work-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	.agency-service-grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.agency-work-card h3 {
+		font-size: var(--wp--preset--font-size--small);
+	}
+}

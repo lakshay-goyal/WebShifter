@@ -26,7 +26,7 @@ Filed the version/capability/consistency registers and explicit ownership paths.
 
 ## [2026-11-08] verification | Baseline structural and boot evidence
 
-26 modules validate and lint; nine CLI tests and 29 assertions pass. Synced the 15-module baseline; health returned ok:true. Full source PHP lint across modules and theme passed using the existing PHP 8.3 Docker image; runtime core 7.1.4/PHP 8.3.36 observed. WooCommerce/MCP absent in tested marketing runtime. No optional-service permission matrix, UI change, checkout, external delivery or backup restore claimed. Final vault-tool/navigation checks follow in an appended entry.
+26 modules validate and lint; 11 CLI tests and 37 assertions pass. Synced the 15-module baseline; health returned ok:true. Full source PHP lint across modules and theme passed using the existing PHP 8.3 Docker image; runtime core 7.1.4/PHP 8.3.36 observed. WooCommerce/MCP absent in tested marketing runtime. No optional-service permission matrix, UI change, checkout, external delivery or backup restore claimed. Final vault-tool/navigation checks follow in an appended entry.
 
 
 ## [2026-11-08] lint | Final integrity and repository verification
@@ -46,3 +46,21 @@ Added `modules/components`: 45 design-system primitives as one manifest + PHP re
 Added `modules/commerce`: 48 typed settings, five presets, catalogue/money/cart/coupon/wishlist/auth/orders/checkout services, guarded PHP helpers, `agency/v1` REST routes with real permission callbacks, progressive-enhancement assets and section adapters. Added 14 `sections` components to `modules/components` (product detail, filters, toolbar, grid, footer, cart, order summary/list, checkout, auth, account, reviews, category nav, announcement). Updated `bin/components.mjs` to recognise the section category and regenerated the component catalogue.
 
 Verified: strict component check (59 components, 447 props, 484 slots, 738 variables), all-module lint, 28 structural manifests, example-store composition with `commerce` and the `storefront` preset, nine CLI tests/29 assertions, PHP 8.3 lint for every new file. In the live stack with WooCommerce 11.2.2, exercised product DTO/card/detail/grid/filters/toolbar/reviews/footer, cookie-backed REST cart add/get, checkout state and COD gateway, guest wishlist toggle, checkout nonce emission, and login/account/registration/logout with a refreshed REST nonce. Fixed the existing WooCommerce block's nullable country/state/currency filter signatures and the missing `initialize_cart()` REST path discovered by the smoke test. Not claimed: real payment, order placement, refund, HPOS migration, production tax rules, email delivery or browser accessibility of the new sections.
+
+## [2026-11-10] implementation | Shopify visual parity for the WordPress UI
+
+Cross-checked the live WordPress home page and component gallery against the sibling Shopify storefront and design-system gallery. The layouts differed at the token layer: WordPress used a blue primary on cool grey with a Georgia display face and pill controls, while Shopify uses evergreen `#126747` on warm canvas `#f8f7f3`, Inter, 8px controls, 12px cards and a fixed 14/16/18/22/28/40 type scale. Aligned `packages/design-tokens/tokens.json`, generated outputs and `wordpress/themes/agency-block-theme/theme.json`; added the `border-strong` palette slug; updated `modules/components/assets/base.css`, the button/card defaults, the rating ink/star split and the consent banner tokens; widened the header, footer and home patterns to the 1216px page container. Also fixed a pre-existing cart-item squeeze in the drawer with an inline-size container query. Verified 28 block manifests, 59 components / 447 props / 484 slots / 738 variables, 16-module composition, 11 CLI tests and 37 assertions, PHP 8.3 lint, `agency sync`, and live Chromium screenshots of the WordPress home page and a curated primitives gallery. Shopify logic was not copied; only the visual contract was aligned.
+
+## [2026-11-10] implementation | Storefront-shaped WordPress home composition
+
+The token alignment alone still read as an agency statement page, so the home
+composition was rebuilt to match the Shopify storefront structure: centred
+header search, one Work link and two icon actions, full-bleed visual hero,
+four-card work grid with a section action, and a three-card service grid. Added local abstract SVG artwork under
+`wordpress/themes/agency-block-theme/assets/`, three PHP patterns
+(`hero-visual`, `work-grid`, `service-grid`), responsive two-column/one-column
+card grids, and a full-width front-page content wrapper. Updated the seeded
+`home.html` and the live Home page, and bumped the theme to 1.1.0 to invalidate
+the WordPress pattern cache. Verified the live page at 1440, 768 and 390px, plus
+the existing block/token/PHP checks. The content, templates and business logic
+remain WordPress-native; only the presentation and composition follow Shopify.

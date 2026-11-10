@@ -248,7 +248,10 @@ survive theme changes. Regeneration is deterministic; never edit generated files
 ## Theme and design tokens
 
 `wordpress/themes/agency-block-theme` is a block theme with `theme.json` v3,
-templates, parts, six patterns and a neutral token-driven visual system.
+templates, parts, nine patterns and a neutral token-driven visual system. The
+home page mirrors the Shopify storefront composition — header search, full-bleed
+visual hero, four-card work grid and three-card service grid — while the content
+and page logic stay WordPress-native.
 
 `packages/design-tokens` is the canonical token source:
 

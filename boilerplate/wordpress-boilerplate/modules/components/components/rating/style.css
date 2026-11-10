@@ -9,8 +9,8 @@
 .agency-ui-rating {
   --agency-ui-rating-size: var(--agency-ui-text-md);
   --agency-ui-rating-star-size: 1rem;
-  --agency-ui-rating-star-color: var(--agency-ui-color-rating);
-  --agency-ui-rating-empty-color: var(--agency-ui-color-text-muted);
+  --agency-ui-rating-star-color: var(--agency-ui-color-rating-star);
+  --agency-ui-rating-empty-color: var(--agency-ui-color-border-strong);
   --agency-ui-rating-value: 100%;
   --agency-ui-rating-gap: var(--agency-ui-space-2);
   --agency-ui-rating-chip-background: var(--agency-ui-color-success);
@@ -65,7 +65,7 @@
 
 .agency-ui-rating__text {
   font-weight: var(--agency-ui-weight-medium);
-  color: var(--agency-ui-color-text);
+  color: var(--agency-ui-color-rating);
 }
 
 .agency-ui-rating__count,
@@ -129,7 +129,7 @@
 }
 
 .agency-ui-rating[data-variant="chip"][data-tone="rating"] {
-  --agency-ui-rating-chip-background: var(--agency-ui-color-rating);
+  --agency-ui-rating-chip-background: var(--agency-ui-color-rating-subtle);
   --agency-ui-rating-chip-color: var(--agency-ui-color-text);
 }
 

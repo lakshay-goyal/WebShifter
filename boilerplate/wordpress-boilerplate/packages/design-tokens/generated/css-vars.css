@@ -5,16 +5,17 @@
 
 :root {
   --agency-color-base: #ffffff;
-  --agency-color-contrast: #111318;
-  --agency-color-primary: #1f4bff;
-  --agency-color-primary-hover: #1739c9;
-  --agency-color-secondary: #0f766e;
-  --agency-color-tertiary: #f59e0b;
-  --agency-color-muted: #5b6472;
-  --agency-color-surface: #f5f6f8;
-  --agency-color-border: #dfe3ea;
-  --agency-color-success: #15803d;
-  --agency-color-danger: #b91c1c;
+  --agency-color-contrast: #17231d;
+  --agency-color-primary: #126747;
+  --agency-color-primary-hover: #0b5239;
+  --agency-color-secondary: #f2f0eb;
+  --agency-color-tertiary: #f2b01e;
+  --agency-color-muted: #5a665e;
+  --agency-color-surface: #f8f7f3;
+  --agency-color-border: #e2dfd8;
+  --agency-color-border-strong: #8a928c;
+  --agency-color-success: #087443;
+  --agency-color-danger: #b42318;
   --agency-space-10: 0.25rem;
   --agency-space-20: 0.5rem;
   --agency-space-30: 0.75rem;
@@ -23,27 +24,27 @@
   --agency-space-60: 2.5rem;
   --agency-space-70: 4rem;
   --agency-space-80: 6rem;
-  --agency-radius-sm: 6px;
-  --agency-radius-md: 12px;
-  --agency-radius-lg: 20px;
+  --agency-radius-sm: 4px;
+  --agency-radius-md: 8px;
+  --agency-radius-lg: 12px;
   --agency-radius-pill: 999px;
-  --agency-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --agency-font-display: Georgia, 'Times New Roman', serif;
+  --agency-font-body: Inter, 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --agency-font-display: Inter, 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --agency-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   --agency-text-small: 0.875rem;
   --agency-text-medium: 1rem;
-  --agency-text-large: 1.25rem;
-  --agency-text-x-large: 1.75rem;
-  --agency-text-xx-large: clamp(2.25rem, 1.8rem + 2.2vw, 3.5rem);
-  --agency-text-xxx-large: clamp(2.75rem, 2rem + 3.5vw, 5rem);
-  --agency-shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.08);
-  --agency-shadow-md: 0 10px 30px rgba(17, 19, 24, 0.10);
-  --agency-shadow-lg: 0 24px 60px rgba(17, 19, 24, 0.16);
-  --agency-transition-fast: 150ms ease;
-  --agency-transition-base: 220ms ease;
+  --agency-text-large: 1.125rem;
+  --agency-text-x-large: 1.375rem;
+  --agency-text-xx-large: 1.75rem;
+  --agency-text-xxx-large: 2.5rem;
+  --agency-shadow-sm: 0 1px 3px 0 rgba(23, 35, 29, 0.07);
+  --agency-shadow-md: 0 12px 32px 0 rgba(23, 35, 29, 0.14);
+  --agency-shadow-lg: 0 18px 40px -12px rgba(23, 35, 29, 0.18);
+  --agency-transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --agency-transition-base: 180ms cubic-bezier(0.2, 0, 0, 1);
   --agency-container-narrow: 560px;
   --agency-container-default: 720px;
-  --agency-container-wide: 1200px;
+  --agency-container-wide: 1216px;
 }
 
 /* Short semantic aliases. Canonical WordPress slugs above stay authoritative. */

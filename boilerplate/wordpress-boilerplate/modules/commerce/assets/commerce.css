@@ -21,9 +21,9 @@
   margin-inline: auto;
   padding-block: 0.75rem;
   padding-inline: 1rem;
-  border: 1px solid var(--agency-ui-color-border, #dfe3ea);
+  border: 1px solid var(--agency-ui-color-border, #e2dfd8);
   border-radius: var(--agency-ui-radius-control, 12px);
-  background: var(--agency-ui-color-text, #111318);
+  background: var(--agency-ui-color-text, #17231d);
   color: var(--agency-ui-color-surface, #fff);
   box-shadow: var(--agency-ui-shadow-lg, 0 24px 60px rgba(17, 19, 24, 0.16));
   font-family: var(--agency-ui-font-body, system-ui, sans-serif);
@@ -56,14 +56,14 @@ html.agency-commerce-drawer-open {
 .agency-commerce-specs td {
   padding-block: 0.5rem;
   padding-inline: 0;
-  border-block-end: 1px solid var(--agency-ui-color-border, #dfe3ea);
+  border-block-end: 1px solid var(--agency-ui-color-border, #e2dfd8);
   text-align: start;
   vertical-align: top;
 }
 
 .agency-commerce-specs th {
   inline-size: 40%;
-  color: var(--agency-ui-color-text-muted, #5b6472);
+  color: var(--agency-ui-color-text-muted, #5a665e);
   font-weight: var(--agency-ui-weight-medium, 500);
 }
 
@@ -76,9 +76,9 @@ html.agency-commerce-drawer-open {
 .agency-commerce-add__button {
   min-block-size: 2.75rem;
   padding-inline: 1rem;
-  border: 1px solid var(--agency-ui-color-action, #1f4bff);
+  border: 1px solid var(--agency-ui-color-action, #126747);
   border-radius: var(--agency-ui-radius-control, 12px);
-  background: var(--agency-ui-color-action, #1f4bff);
+  background: var(--agency-ui-color-action, #126747);
   color: var(--agency-ui-color-on-action, #fff);
   font: inherit;
   font-weight: var(--agency-ui-weight-strong, 600);

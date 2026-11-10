@@ -361,3 +361,21 @@
     transition: none;
   }
 }
+
+/* The drawer is a narrow container even on a wide viewport, so the cart item
+ * must respond to its own width, not the browser width. Without this the
+ * three-column row squeezes the title into a single-character column. */
+.agency-ui-cart-drawer__item {
+  container-type: inline-size;
+}
+
+@container (max-width: 30rem) {
+  .agency-ui-cart-drawer__item .agency-ui-cart-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .agency-ui-cart-drawer__item .agency-ui-cart-item__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}

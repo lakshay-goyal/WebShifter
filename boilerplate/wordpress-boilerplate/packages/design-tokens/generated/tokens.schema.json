@@ -52,6 +52,7 @@
         "muted",
         "surface",
         "border",
+        "border-strong",
         "success",
         "danger"
       ],
@@ -94,6 +95,10 @@
           "minLength": 1
         },
         "border": {
+          "type": "string",
+          "minLength": 1
+        },
+        "border-strong": {
           "type": "string",
           "minLength": 1
         },

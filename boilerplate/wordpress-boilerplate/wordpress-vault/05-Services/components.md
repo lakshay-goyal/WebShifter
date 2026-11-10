@@ -1,7 +1,7 @@
 ---
 title: "Agency UI Components service"
 type: "reference"
-updated: "2026-11-09"
+updated: "2026-11-10"
 status: "repository-observation"
 summary: "Theme-agnostic component package: 59 design-system primitives and 14 full e-commerce sections exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
 sources: []
@@ -94,6 +94,17 @@ prices, stock, carts and orders. The 14 section components compose those
 primitives into complete storefront regions and accept the same manifest-driven
 props, slots and CSS-variable tuning as every other block. The [[05-Services/commerce]]
 service maps live store data onto them through `agency_commerce_render()`.
+
+## Default visual contract
+
+The default token layer follows the sibling Shopify agency design system:
+warm canvas, white surfaces, evergreen action colour, Inter, an 8px control
+radius and a 12px card radius. `modules/components/assets/base.css` exposes
+`--agency-ui-color-rating-ink` and `--agency-ui-color-rating-star` as separate
+roles, and the cart drawer uses an inline-size container query so a cart line
+stacks its actions instead of squeezing the title on a wide desktop viewport.
+Client settings and presets can still override every value; the catalogue is
+not locked to one brand.
 
 ## Runtime architecture
 

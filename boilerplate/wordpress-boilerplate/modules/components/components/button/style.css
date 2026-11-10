@@ -18,7 +18,7 @@
   --agency-ui-button-padding-y: var(--agency-ui-control-padding-y);
   --agency-ui-button-padding-x: var(--agency-ui-control-padding-x);
   --agency-ui-button-gap: var(--agency-ui-space-2);
-  --agency-ui-button-font-size: var(--agency-ui-text-md);
+  --agency-ui-button-font-size: var(--agency-ui-text-sm);
   --agency-ui-button-font-weight: var(--agency-ui-weight-strong);
   --agency-ui-button-icon-size: 1.25em;
   --agency-ui-button-shadow: var(--agency-ui-shadow-sm);
@@ -40,7 +40,7 @@
   font-size: var(--agency-ui-button-font-size);
   font-weight: var(--agency-ui-button-font-weight);
   line-height: var(--agency-ui-leading-control);
-  letter-spacing: 0.005em;
+  letter-spacing: normal;
   text-align: center;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -171,8 +171,8 @@
 
 .agency-ui-button[data-size="xs"] {
   --agency-ui-button-min-block-size: var(--agency-ui-control-height-xs);
-  --agency-ui-button-padding-y: var(--agency-ui-space-1);
-  --agency-ui-button-padding-x: var(--agency-ui-space-2);
+  --agency-ui-button-padding-y: 0.25rem;
+  --agency-ui-button-padding-x: 0.625rem;
   --agency-ui-button-font-size: var(--agency-ui-text-xs);
   --agency-ui-button-gap: var(--agency-ui-space-1);
   --agency-ui-button-shadow: none;
@@ -180,21 +180,22 @@
 
 .agency-ui-button[data-size="sm"] {
   --agency-ui-button-min-block-size: var(--agency-ui-control-height-sm);
-  --agency-ui-button-padding-y: var(--agency-ui-space-2);
-  --agency-ui-button-padding-x: var(--agency-ui-space-3);
+  --agency-ui-button-padding-y: 0.375rem;
+  --agency-ui-button-padding-x: 0.75rem;
   --agency-ui-button-font-size: var(--agency-ui-text-sm);
 }
 
 .agency-ui-button[data-size="lg"] {
-  --agency-ui-button-min-block-size: var(--agency-ui-control-height-lg);
-  --agency-ui-button-padding-y: var(--agency-ui-space-3);
-  --agency-ui-button-padding-x: var(--agency-ui-space-5);
+  --agency-ui-button-min-block-size: 3rem;
+  --agency-ui-button-padding-y: 0.75rem;
+  --agency-ui-button-padding-x: 1.25rem;
+  --agency-ui-button-font-size: var(--agency-ui-text-md);
 }
 
 .agency-ui-button[data-size="xl"] {
-  --agency-ui-button-min-block-size: var(--agency-ui-control-height-xl);
-  --agency-ui-button-padding-y: var(--agency-ui-space-4);
-  --agency-ui-button-padding-x: var(--agency-ui-space-6);
+  --agency-ui-button-min-block-size: 3.5rem;
+  --agency-ui-button-padding-y: 1rem;
+  --agency-ui-button-padding-x: 1.5rem;
   --agency-ui-button-font-size: var(--agency-ui-text-lg);
 }
 

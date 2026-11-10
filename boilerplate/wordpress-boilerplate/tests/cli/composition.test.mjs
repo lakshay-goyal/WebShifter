@@ -118,3 +118,26 @@ describe('scaffold', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 });
+
+describe('design tokens', () => {
+  const theme = JSON.parse(
+    readFileSync(join(ROOT, 'wordpress/themes/agency-block-theme/theme.json'), 'utf8'),
+  ).settings;
+  const generated = JSON.parse(
+    readFileSync(join(ROOT, 'packages/design-tokens/generated/theme-json.tokens.json'), 'utf8'),
+  ).settings;
+
+  test('theme.json presets stay in lockstep with generated tokens', () => {
+    expect(theme.color.palette).toEqual(generated.color.palette);
+    expect(theme.typography.fontSizes).toEqual(generated.typography.fontSizes);
+    expect(theme.typography.fontFamilies).toEqual(generated.typography.fontFamilies);
+    expect(theme.spacing.spacingSizes).toEqual(generated.spacing.spacingSizes);
+    expect(theme.shadow.presets).toEqual(generated.shadow.presets);
+    expect(theme.custom.radius).toEqual(generated.custom.radius);
+  });
+
+  test('fluid typography stays off so the fixed type scale is preserved', () => {
+    expect(theme.typography.fluid).toBe(false);
+    expect(theme.typography.defaultFontSizes).toBe(false);
+  });
+});

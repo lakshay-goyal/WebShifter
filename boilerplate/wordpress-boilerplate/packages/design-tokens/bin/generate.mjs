@@ -31,6 +31,7 @@ const EXPECTED_COLOR_SLUGS = [
   'muted',
   'surface',
   'border',
+  'border-strong',
   'success',
   'danger',
 ];

@@ -6,7 +6,7 @@
     "useRootPaddingAwareAlignments": true,
     "layout": {
       "contentSize": "720px",
-      "wideSize": "1200px"
+      "wideSize": "1216px"
     },
     "color": {
       "defaultPalette": false,
@@ -16,32 +16,34 @@
       "customDuotone": false,
       "palette": [
         { "slug": "base", "name": "Base", "color": "#ffffff" },
-        { "slug": "contrast", "name": "Contrast", "color": "#111318" },
-        { "slug": "primary", "name": "Primary", "color": "#1f4bff" },
-        { "slug": "primary-hover", "name": "Primary hover", "color": "#1739c9" },
-        { "slug": "secondary", "name": "Secondary", "color": "#0f766e" },
-        { "slug": "tertiary", "name": "Tertiary", "color": "#f59e0b" },
-        { "slug": "muted", "name": "Muted", "color": "#5b6472" },
-        { "slug": "surface", "name": "Surface", "color": "#f5f6f8" },
-        { "slug": "border", "name": "Border", "color": "#dfe3ea" },
-        { "slug": "success", "name": "Success", "color": "#15803d" },
-        { "slug": "danger", "name": "Danger", "color": "#b91c1c" }
+        { "slug": "contrast", "name": "Contrast", "color": "#17231d" },
+        { "slug": "primary", "name": "Primary", "color": "#126747" },
+        { "slug": "primary-hover", "name": "Primary hover", "color": "#0b5239" },
+        { "slug": "secondary", "name": "Secondary", "color": "#f2f0eb" },
+        { "slug": "tertiary", "name": "Tertiary", "color": "#f2b01e" },
+        { "slug": "muted", "name": "Muted", "color": "#5a665e" },
+        { "slug": "surface", "name": "Surface", "color": "#f8f7f3" },
+        { "slug": "border", "name": "Border", "color": "#e2dfd8" },
+        { "slug": "border-strong", "name": "Border strong", "color": "#8a928c" },
+        { "slug": "success", "name": "Success", "color": "#087443" },
+        { "slug": "danger", "name": "Danger", "color": "#b42318" }
       ],
       "gradients": [
         {
           "slug": "primary-fade",
           "name": "Primary fade",
-          "gradient": "linear-gradient(135deg, #1f4bff 0%, #0f766e 100%)"
+          "gradient": "linear-gradient(135deg, #126747 0%, #0b5239 100%)"
         },
         {
           "slug": "surface-fade",
           "name": "Surface fade",
-          "gradient": "linear-gradient(180deg, #ffffff 0%, #f5f6f8 100%)"
+          "gradient": "linear-gradient(180deg, #ffffff 0%, #f8f7f3 100%)"
         }
       ]
     },
     "typography": {
-      "fluid": true,
+      "fluid": false,
+      "defaultFontSizes": false,
       "lineHeight": true,
       "letterSpacing": true,
       "textDecoration": true,
@@ -53,12 +55,12 @@
         {
           "slug": "body",
           "name": "Body",
-          "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+          "fontFamily": "Inter, 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
         },
         {
           "slug": "display",
           "name": "Display",
-          "fontFamily": "Georgia, 'Times New Roman', serif"
+          "fontFamily": "Inter, 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
         },
         {
           "slug": "mono",
@@ -70,36 +72,32 @@
         {
           "slug": "small",
           "name": "Small",
-          "size": "0.875rem",
-          "fluid": { "min": "0.8rem", "max": "0.9rem" }
+          "size": "0.875rem"
         },
         {
           "slug": "medium",
           "name": "Medium",
-          "size": "1rem",
-          "fluid": { "min": "0.95rem", "max": "1.05rem" }
+          "size": "1rem"
         },
         {
           "slug": "large",
           "name": "Large",
-          "size": "1.25rem",
-          "fluid": { "min": "1.15rem", "max": "1.4rem" }
+          "size": "1.125rem"
         },
         {
           "slug": "x-large",
           "name": "Extra large",
-          "size": "1.75rem",
-          "fluid": { "min": "1.5rem", "max": "2rem" }
+          "size": "1.375rem"
         },
         {
           "slug": "xx-large",
           "name": "Display",
-          "size": "clamp(2.25rem, 1.8rem + 2.2vw, 3.5rem)"
+          "size": "1.75rem"
         },
         {
           "slug": "xxx-large",
           "name": "Hero",
-          "size": "clamp(2.75rem, 2rem + 3.5vw, 5rem)"
+          "size": "2.5rem"
         }
       ]
     },
@@ -132,47 +130,47 @@
         {
           "slug": "sm",
           "name": "Small",
-          "shadow": "0 1px 2px rgba(17, 19, 24, 0.08)"
+          "shadow": "0 1px 3px 0 rgba(23, 35, 29, 0.07)"
         },
         {
           "slug": "md",
           "name": "Medium",
-          "shadow": "0 10px 30px rgba(17, 19, 24, 0.10)"
+          "shadow": "0 12px 32px 0 rgba(23, 35, 29, 0.14)"
         },
         {
           "slug": "lg",
           "name": "Large",
-          "shadow": "0 24px 60px rgba(17, 19, 24, 0.16)"
+          "shadow": "0 18px 40px -12px rgba(23, 35, 29, 0.18)"
         }
       ]
     },
     "custom": {
       "radius": {
-        "sm": "6px",
-        "md": "12px",
-        "lg": "20px",
+        "sm": "4px",
+        "md": "8px",
+        "lg": "12px",
         "pill": "999px"
       },
       "transition": {
-        "fast": "150ms ease",
-        "base": "220ms ease"
+        "fast": "120ms cubic-bezier(0.2, 0, 0, 1)",
+        "base": "180ms cubic-bezier(0.2, 0, 0, 1)"
       },
       "container": {
         "narrow": "560px",
         "default": "720px",
-        "wide": "1200px"
+        "wide": "1216px"
       }
     }
   },
   "styles": {
     "color": {
-      "background": "var:preset|color|base",
+      "background": "var:preset|color|surface",
       "text": "var:preset|color|contrast"
     },
     "typography": {
       "fontFamily": "var:preset|font-family|body",
       "fontSize": "var:preset|font-size|medium",
-      "lineHeight": "1.65"
+      "lineHeight": "1.625"
     },
     "spacing": {
       "blockGap": "var:preset|spacing|50",
@@ -184,7 +182,7 @@
     "elements": {
       "button": {
         "border": {
-          "radius": "var:custom|radius|pill"
+          "radius": "var:custom|radius|md"
         },
         "color": {
           "background": "var:preset|color|primary",
@@ -192,14 +190,14 @@
         },
         "typography": {
           "fontWeight": "600",
-          "fontSize": "var:preset|font-size|medium"
+          "fontSize": "var:preset|font-size|small"
         },
         "spacing": {
           "padding": {
-            "top": "0.75rem",
-            "bottom": "0.75rem",
-            "left": "1.5rem",
-            "right": "1.5rem"
+            "top": "0.625rem",
+            "bottom": "0.625rem",
+            "left": "1rem",
+            "right": "1rem"
           }
         },
         ":hover": {
@@ -212,7 +210,7 @@
           "outline": {
             "width": "3px",
             "style": "solid",
-            "color": "var:preset|color|tertiary"
+            "color": "var:preset|color|primary"
           }
         }
       },
@@ -232,16 +230,16 @@
           "outline": {
             "width": "3px",
             "style": "solid",
-            "color": "var:preset|color|tertiary"
+            "color": "var:preset|color|primary"
           }
         }
       },
       "heading": {
         "typography": {
-          "fontFamily": "var:preset|font-family|display",
-          "fontWeight": "600",
+          "fontFamily": "var:preset|font-family|body",
+          "fontWeight": "700",
           "lineHeight": "1.15",
-          "letterSpacing": "-0.02em"
+          "letterSpacing": "0"
         }
       },
       "h1": {
@@ -263,15 +261,15 @@
     "blocks": {
       "core/site-title": {
         "typography": {
-          "fontFamily": "var:preset|font-family|display",
+          "fontFamily": "var:preset|font-family|body",
           "fontSize": "var:preset|font-size|large",
-          "fontWeight": "700"
+          "fontWeight": "600"
         }
       },
       "core/navigation": {
         "typography": {
           "fontSize": "var:preset|font-size|small",
-          "fontWeight": "600"
+          "fontWeight": "500"
         }
       },
       "core/quote": {

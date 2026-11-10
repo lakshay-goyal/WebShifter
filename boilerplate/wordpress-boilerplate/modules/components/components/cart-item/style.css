@@ -251,6 +251,7 @@
 
 .agency-ui-cart-item[data-variant="compact"] {
   --agency-ui-cart-item-image-size: 3.5rem;
+  --agency-ui-cart-item-title-size: var(--agency-ui-text-sm);
 
   gap: var(--agency-ui-space-3);
   padding-block: var(--agency-ui-space-3);
