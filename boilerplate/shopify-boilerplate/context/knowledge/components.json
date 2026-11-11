@@ -1,0 +1,2232 @@
+{
+  "components": [
+    {
+      "category": "components",
+      "exports": [
+        "CartAnalyticsTracker",
+        "PageViewedTracker",
+        "publishCartViewed"
+      ],
+      "id": "apps/storefront/app/components/AnalyticsTrackers.tsx",
+      "import_package": "local application adapter",
+      "name": "AnalyticsTrackers",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "5bfec8c9541b8cec16250c239f635bc1fbb7345959756d63f0f0a148547dca9a",
+      "source": "apps/storefront/app/components/AnalyticsTrackers.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "AnnouncementBar"
+      ],
+      "id": "apps/storefront/app/components/AnnouncementBar.tsx",
+      "import_package": "local application adapter",
+      "name": "AnnouncementBar",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "940f244d632c9cc7c6de7ec7dc5a5bac87543686aac399c0649c91b9546145bb",
+      "source": "apps/storefront/app/components/AnnouncementBar.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "CartDrawer",
+        "CartLineItem"
+      ],
+      "id": "apps/storefront/app/components/CartDrawer.tsx",
+      "import_package": "local application adapter",
+      "name": "CartDrawer",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "9bda8fed085b33fbd292b2470144597e296f12354c2b753e530b939944378885",
+      "source": "apps/storefront/app/components/CartDrawer.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "ActiveFilterChips",
+        "BrowseFilter",
+        "BrowseFilterValue",
+        "BrowsePageInfo",
+        "COLLECTION_SORT_OPTIONS",
+        "FacetForm",
+        "FilterDrawer",
+        "LoadMore",
+        "SEARCH_SORT_OPTIONS",
+        "SortOption",
+        "Toolbar",
+        "useLoadMore"
+      ],
+      "id": "apps/storefront/app/components/CollectionBrowse.tsx",
+      "import_package": "local application adapter",
+      "name": "CollectionBrowse",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "256c3d54ae15c916b396b5d242714e9e3d7b1fdfacd54e715abb09743e58bd4d",
+      "source": "apps/storefront/app/components/CollectionBrowse.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "COLLECTION_CARD_FRAGMENT",
+        "COLLECTION_CARD_PRODUCT_COUNT_LIMIT",
+        "CollectionCard",
+        "CollectionCardData",
+        "CollectionCardProps"
+      ],
+      "id": "apps/storefront/app/components/CollectionCard.tsx",
+      "import_package": "local application adapter",
+      "name": "CollectionCard",
+      "props_type_excerpts": [
+        {
+          "declaration": "collection: CollectionCardData;\n  priority?: boolean;\n  productCount?: number;\n  useProductImageFallback?: boolean;",
+          "name": "CollectionCardProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "3ca7bf2f11344103d6f4a776b5af195a899ab30a5fd33f9f41d42353c975099d",
+      "source": "apps/storefront/app/components/CollectionCard.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "Footer"
+      ],
+      "id": "apps/storefront/app/components/Footer.tsx",
+      "import_package": "local application adapter",
+      "name": "Footer",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "17c346c060711757b43ce59ba4e6e7e7e1f41fe4ff1cae9032e60dacccc14072",
+      "source": "apps/storefront/app/components/Footer.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "Header"
+      ],
+      "id": "apps/storefront/app/components/Header.tsx",
+      "import_package": "local application adapter",
+      "name": "Header",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "649131c3bce7a5f1739d276957f714584436d2e034b1bf1917130cac91a29b61",
+      "source": "apps/storefront/app/components/Header.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "HomeHero"
+      ],
+      "id": "apps/storefront/app/components/HomeHero.tsx",
+      "import_package": "local application adapter",
+      "name": "HomeHero",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "a9136d7dfe2eeb5e9216896ba93553bd803a9e9c9f2cb00fb7f48ae01f1bd15b",
+      "source": "apps/storefront/app/components/HomeHero.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "MobileNav",
+        "MobileNavTrigger"
+      ],
+      "id": "apps/storefront/app/components/MobileNav.tsx",
+      "import_package": "local application adapter",
+      "name": "MobileNav",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "c03ed61fecddb5471ca6725756a54807c48475628b8343cc0115ca483ca7c427",
+      "source": "apps/storefront/app/components/MobileNav.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "PaymentMethodIcon"
+      ],
+      "id": "apps/storefront/app/components/PaymentMethodIcon.tsx",
+      "import_package": "local application adapter",
+      "name": "PaymentMethodIcon",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "006c8d763b92bc2ca0cd241269ce9741f1ef3dc329cf4f1e923a9bac0c075864",
+      "source": "apps/storefront/app/components/PaymentMethodIcon.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "PRODUCT_CARD_FRAGMENT",
+        "ProductCard",
+        "ProductCardData"
+      ],
+      "id": "apps/storefront/app/components/ProductCard.tsx",
+      "import_package": "local application adapter",
+      "name": "ProductCard",
+      "props_type_excerpts": [
+        {
+          "declaration": "product: ProductCardData;\n  priority?: boolean;",
+          "name": "ProductCardProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "0936446990a06b50e8c2e713440dacb9ab21f80fd11da89a4aa27817ee00dd78",
+      "source": "apps/storefront/app/components/ProductCard.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "SearchDrawer"
+      ],
+      "id": "apps/storefront/app/components/SearchDrawer.tsx",
+      "import_package": "local application adapter",
+      "name": "SearchDrawer",
+      "props_type_excerpts": [
+        {
+          "declaration": "products: readonly PredictiveSearchProductItem[];\n  term: string;\n  stale?: boolean;",
+          "name": "SuggestionListProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "aa6b462adf551a55262dcb78df76680ab708518f3751a3f62be97e5431951de8",
+      "source": "apps/storefront/app/components/SearchDrawer.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
+      "exports": [
+        "ButtonAnchor",
+        "ButtonAnchorProps",
+        "ButtonLink",
+        "ButtonLinkProps",
+        "IconLink",
+        "IconLinkProps",
+        "PageContainer",
+        "PageContainerProps",
+        "TextLink",
+        "TextLinkProps"
+      ],
+      "id": "apps/storefront/app/components/ui.tsx",
+      "import_package": "local application adapter",
+      "name": "ui",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: LinkVariant;\n  size?: LinkSize;\n  tone?: LinkTone;\n  current?: boolean;\n  startIcon?: ReactNode;\n  endIcon?: ReactNode;",
+          "name": "TextLinkProps"
+        },
+        {
+          "declaration": "variant?: ButtonVariant;\n  size?: ButtonSize;\n  shape?: ButtonShape;\n  block?: boolean;\n  iconOnly?: boolean;\n  startIcon?: ReactNode;\n  endIcon?: ReactNode;",
+          "name": "ButtonLinkProps"
+        },
+        {
+          "declaration": "variant?: ButtonVariant;\n  size?: ButtonSize;\n  shape?: ButtonShape;\n  block?: boolean;\n  startIcon?: ReactNode;\n  endIcon?: ReactNode;",
+          "name": "ButtonAnchorProps"
+        },
+        {
+          "declaration": "/** Required accessible name. */\n  label: string;\n  variant?: IconButtonVariant;\n  size?: IconButtonSize;\n  shape?: IconButtonShape;\n  badge?: ReactNode;\n  icon?: ReactNode;",
+          "name": "IconLinkProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "a9856692de899e36eac52b4695741572e7e8c2809b40bbca7aa45f29fb274ad7",
+      "source": "apps/storefront/app/components/ui.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "actions",
+      "exports": [
+        "Button",
+        "ButtonGroup",
+        "ButtonGroupDirection",
+        "ButtonGroupProps",
+        "ButtonIconPosition",
+        "ButtonProps",
+        "ButtonShape",
+        "ButtonSize",
+        "ButtonState",
+        "ButtonVariant"
+      ],
+      "id": "packages/components/src/actions/button.tsx",
+      "import_package": "@agency/components",
+      "name": "button",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: ButtonVariant;\n  size?: ButtonSize;\n  shape?: ButtonShape;\n  /** Stretch the control to the inline size of its container. */\n  block?: boolean;\n  /** Square padding. Provide an accessible name through `aria-label`. */\n  iconOnly?: boolean;\n  loading?: boolean;\n  /** Nudges one-sided padding when a decorative icon sits on that side. */\n  icon?: ButtonIconPosition;\n  state?: ButtonState;\n  startIcon?: ReactNode;\n  endIcon?: ReactNode;\n  /** Visually hidden, politely announced text while `loading` is true. */\n  loadingLabel?: string;\n  /** Short confirmation shown in place of the label while `state=\"success\"`. */\n  successLabel?: ReactNode;",
+          "name": "ButtonProps"
+        },
+        {
+          "declaration": "direction?: ButtonGroupDirection;\n  /** Fuse the buttons into a single segmented control. */\n  attached?: boolean;",
+          "name": "ButtonGroupProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "1fb07c05bc4a30d7307bd426995d9a6506e74e7197000c9bfa368cb902788371",
+      "source": "packages/components/src/actions/button.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "actions",
+      "exports": [
+        "IconButton",
+        "IconButtonProps",
+        "IconButtonShape",
+        "IconButtonSize",
+        "IconButtonVariant"
+      ],
+      "id": "packages/components/src/actions/icon-button.tsx",
+      "import_package": "@agency/components",
+      "name": "icon-button",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Required accessible name. Name the action, not the glyph. */\n  label: string;\n  variant?: IconButtonVariant;\n  size?: IconButtonSize;\n  shape?: IconButtonShape;\n  loading?: boolean;\n  /** Sighted hint that repeats (never replaces) the accessible name. */\n  tooltip?: string;\n  /** Decorative count bubble. Repeat the count inside `label`. */\n  badge?: ReactNode;\n  icon?: ReactNode;\n  children?: ReactNode;",
+          "name": "IconButtonProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "dc5502bb0cb159d959ebd71a151cb3386c28886690f75a6ef2fd97fe529c55d9",
+      "source": "packages/components/src/actions/icon-button.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "actions",
+      "exports": [
+        "Link",
+        "LinkProps",
+        "LinkSize",
+        "LinkTone",
+        "LinkVariant"
+      ],
+      "id": "packages/components/src/actions/link.tsx",
+      "import_package": "@agency/components",
+      "name": "link",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Real destination; use the button component for actions. */\n  href: string;\n  variant?: LinkVariant;\n  size?: LinkSize;\n  tone?: LinkTone;\n  /** Marks the active destination with `aria-current=\"page\"`. */\n  current?: boolean;\n  /** Action-style anchors only: keeps the control non-navigating and out of tab order. */\n  disabled?: boolean;\n  startIcon?: ReactNode;\n  endIcon?: ReactNode;\n  /** Adds a decorative external-link glyph and a screen-reader hint. */\n  external?: boolean;\n  externalLabel?: string;",
+          "name": "LinkProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "000e96a7e7e46125ef21e2467ad0291fd664092d0000b3b9c015b944548f1b74",
+      "source": "packages/components/src/actions/link.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "commerce",
+      "exports": [
+        "CartItem",
+        "CartItemImage",
+        "CartItemOption",
+        "CartItemProps",
+        "CartItemState",
+        "CartItemVariant"
+      ],
+      "id": "packages/components/src/commerce/cart-item.tsx",
+      "import_package": "@agency/components",
+      "name": "cart-item",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: CartItemVariant;\n  state?: CartItemState;\n  /** Stable platform cart-line identifier. */\n  lineKey?: string;\n  quantity?: number;\n  savedForLater?: boolean;\n  min?: number;\n  max?: number;\n  step?: number;\n  image?: CartItemImage;\n  title: string;\n  href?: string;\n  /** Free-form node or structured option pairs rendered as a definition list. */\n  options?: ReactNode | CartItemOption[];\n  /** Server-confirmed unit amount. Compose with `Price`. */\n  price?: ReactNode;\n  /** Server-confirmed line total. Compose with `Price`. */\n  lineTotal?: ReactNode;\n  actions?: ReactNode;\n  /** Replaces the built-in quantity control. */\n  quantitySlot?: ReactNode;\n  onQuantityChange?: (value: number) => void;\n  onRemove?: () => void;\n  removeLabel?: string;\n  onSaveForLater?: () => void;\n  saveLabel?: string;\n  errorMessage?: ReactNode;\n  note?: ReactNode;\n  delivery?: ReactNode;",
+          "name": "CartItemProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "39a2ed45e8725df012c0247a71f160d59d16e1787a39905e46180e7526a3f9c6",
+      "source": "packages/components/src/commerce/cart-item.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "commerce",
+      "exports": [
+        "DeliveryPromise",
+        "DeliveryPromiseProps",
+        "DeliveryPromiseRow",
+        "DeliveryPromiseState",
+        "DeliveryPromiseVariant"
+      ],
+      "id": "packages/components/src/commerce/delivery-promise.tsx",
+      "import_package": "@agency/components",
+      "name": "delivery-promise",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: DeliveryPromiseVariant;\n  state?: DeliveryPromiseState;\n  pending?: boolean;\n  /** The main honest sentence, e.g. \"Free delivery over USD 50\". */\n  copy?: ReactNode;\n  icon?: ReactNode;\n  title?: ReactNode;\n  /** Secondary caveat under the main sentence. */\n  detail?: ReactNode;\n  /** Structured facts rendered as a list instead of the single default row. */\n  rows?: DeliveryPromiseRow[];\n  note?: ReactNode;\n  action?: ReactNode;\n  pincode?: string;\n  defaultPincode?: string;\n  onChangePincode?: (value: string) => void;\n  onPincodeSubmit?: (pincode: string) => void;\n  pincodeLabel?: string;\n  pincodePlaceholder?: string;\n  submitLabel?: string;\n  /** Result line announced through a polite status region. */\n  result?: ReactNode;\n  pendingLabel?: string;",
+          "name": "DeliveryPromiseProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "9e314869eb626fe8203d0e8dda9dea40409700a95bc07a480c4843c4b5c02ed7",
+      "source": "packages/components/src/commerce/delivery-promise.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "commerce",
+      "exports": [
+        "Price",
+        "PriceProps",
+        "PriceState",
+        "PriceVariant"
+      ],
+      "id": "packages/components/src/commerce/price.tsx",
+      "import_package": "@agency/components",
+      "name": "price",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Payable amount in the major currency unit. */\n  amount: number;\n  /** ISO 4217 code, default `USD`. */\n  currency?: string;\n  locale?: string | string[];\n  /** Localised amount override supplied by the platform adapter. */\n  formatted?: string;\n  /** Real previously charged amount. Omit for products without a compare price. */\n  compareAt?: number;\n  /** Localised compare amount override. */\n  compareAtFormatted?: string;\n  /** Display-only discount wording, e.g. \"20% off\". */\n  discountLabel?: string;\n  savings?: ReactNode;\n  emi?: ReactNode;\n  note?: ReactNode;\n  free?: boolean;\n  freeLabel?: string;\n  fromLabel?: string;\n  variant?: PriceVariant;\n  state?: PriceState;",
+          "name": "PriceProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "2210037f45ad5fc5349c4fd2ab36dc79b046eb10e0731a7034064a128c0cc98d",
+      "source": "packages/components/src/commerce/price.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "commerce",
+      "exports": [
+        "ProductCard",
+        "ProductCardImage",
+        "ProductCardProps",
+        "ProductCardState",
+        "ProductCardVariant"
+      ],
+      "id": "packages/components/src/commerce/product-card.tsx",
+      "import_package": "@agency/components",
+      "name": "product-card",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: ProductCardVariant;\n  state?: ProductCardState;\n  href: string;\n  image: ProductCardImage;\n  title: string;\n  vendor?: string;\n  /** Compose with `Price`. */\n  price?: ReactNode;\n  /** Takes precedence over `price` when both are supplied. */\n  priceSlot?: ReactNode;\n  /** Compose with `Rating`. */\n  rating?: ReactNode;\n  /** Compose with `Badge`; two visible flags are the documented maximum. */\n  badges?: ReactNode;\n  description?: ReactNode;\n  actions?: ReactNode;\n  /** Quick-view or quick-add control revealed on hover and focus. */\n  quickAdd?: ReactNode;\n  onWishlistToggle?: (pressed: boolean) => void;\n  wishlistPressed?: boolean;\n  wishlistLabel?: string;\n  /** CSS aspect-ratio for the media box. Defaults to the variant's ratio. */\n  mediaRatio?: string;",
+          "name": "ProductCardProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "94867daaefcbac55cf45f9afac79644b8f148a8cb0d0ed90b41cd7a47ded100a",
+      "source": "packages/components/src/commerce/product-card.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "commerce",
+      "exports": [
+        "QuantitySelector",
+        "QuantitySelectorProps",
+        "QuantitySelectorSize",
+        "QuantitySelectorState",
+        "QuantitySelectorVariant"
+      ],
+      "id": "packages/components/src/commerce/quantity-selector.tsx",
+      "import_package": "@agency/components",
+      "name": "quantity-selector",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: QuantitySelectorVariant;\n  size?: QuantitySelectorSize;\n  state?: QuantitySelectorState;\n  min?: number;\n  max?: number;\n  step?: number;\n  value?: number;\n  defaultValue?: number;\n  onValueChange?: (value: number) => void;\n  name?: string;\n  disabled?: boolean;\n  label?: string;\n  help?: ReactNode;\n  error?: ReactNode;\n  decreaseLabel?: string;\n  increaseLabel?: string;",
+          "name": "QuantitySelectorProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "907d6ed38badb0080a19b0f7a18854f91a8871170abe168d860792ce525036a5",
+      "source": "packages/components/src/commerce/quantity-selector.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "commerce",
+      "exports": [
+        "Rating",
+        "RatingProps",
+        "RatingSize",
+        "RatingState",
+        "RatingTone",
+        "RatingVariant"
+      ],
+      "id": "packages/components/src/commerce/rating.tsx",
+      "import_package": "@agency/components",
+      "name": "rating",
+      "props_type_excerpts": [
+        {
+          "declaration": "value?: number;\n  defaultValue?: number;\n  /** Defaults to 5. */\n  max?: number;\n  /** Real review count; never synthesise one. */\n  count?: number;\n  /** Group or summary label, e.g. \"Customer rating\". */\n  label?: string;\n  /** Turns the input variant into a real form control. */\n  onChange?: (value: number) => void;\n  readOnly?: boolean;\n  variant?: RatingVariant;\n  size?: RatingSize;\n  state?: RatingState;\n  /** Chip variant only. */\n  tone?: RatingTone;\n  locale?: string | string[];",
+          "name": "RatingProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "b1f93ed2a7b9912103c5e679f1b2e36624d56c5cfdca85249f316bcddae05b8b",
+      "source": "packages/components/src/commerce/rating.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "commerce",
+      "exports": [
+        "VariantOption",
+        "VariantPicker",
+        "VariantPickerProps",
+        "VariantPickerSize",
+        "VariantPickerVariant"
+      ],
+      "id": "packages/components/src/commerce/variant-picker.tsx",
+      "import_package": "@agency/components",
+      "name": "variant-picker",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: VariantPickerVariant;\n  size?: VariantPickerSize;\n  /** Option group name, e.g. \"Size\". Rendered as the fieldset legend. */\n  label: string;\n  options: VariantOption[];\n  selected?: string | string[];\n  defaultSelected?: string | string[];\n  onValueChange?: (value: string | string[]) => void;\n  /** Adapter-owned availability or combination note. */\n  note?: ReactNode;\n  multiple?: boolean;\n  name?: string;\n  disabled?: boolean;\n  /** Visible group label for the dropdown variant. */\n  placeholder?: string;",
+          "name": "VariantPickerProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ced7f76b4322749e35b52d6b7505a256a1fa6dd9d32616aaf0addc724a96871f",
+      "source": "packages/components/src/commerce/variant-picker.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "Accordion",
+        "AccordionContent",
+        "AccordionContentProps",
+        "AccordionItem",
+        "AccordionItemProps",
+        "AccordionProps",
+        "AccordionTrigger",
+        "AccordionTriggerProps"
+      ],
+      "id": "packages/components/src/content/accordion.tsx",
+      "import_package": "@agency/components",
+      "name": "accordion",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Controlled list of open item values. A string is treated as one value. */\n  open?: AccordionValue;\n  defaultOpen?: AccordionValue;\n  onOpenChange?: (open: string[]) => void;\n  /** Native details elements are independent by default; set false for one-at-a-time. */\n  allowMultiple?: boolean;\n  sign?: \"default\" | \"chevron\" | \"plus\";",
+          "name": "AccordionProps"
+        },
+        {
+          "declaration": "/** Stable value used by the root open/defaultOpen state. */\n  value?: string;\n  onOpenChange?: (open: boolean) => void;",
+          "name": "AccordionItemProps"
+        },
+        {
+          "declaration": "/** Replaces the decorative sign inside the summary. */\n  sign?: \"default\" | \"chevron\" | \"plus\";",
+          "name": "AccordionTriggerProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "e73c3ba7e1a046f8ca823cbc440a9bbd37af449ce66208776fd863ecea47429f",
+      "source": "packages/components/src/content/accordion.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "Avatar",
+        "AvatarFallback",
+        "AvatarFallbackProps",
+        "AvatarGroup",
+        "AvatarGroupProps",
+        "AvatarImage",
+        "AvatarImageProps",
+        "AvatarProps",
+        "getInitials"
+      ],
+      "id": "packages/components/src/content/avatar.tsx",
+      "import_package": "@agency/components",
+      "name": "avatar",
+      "props_type_excerpts": [
+        {
+          "declaration": "status?: \"online\" | \"away\" | \"busy\" | \"offline\";\n  /** Convenience alias for the stacked group composition. */\n  stack?: boolean;",
+          "name": "AvatarProps"
+        },
+        {
+          "declaration": "/** Extra chip that closes the row, for example \"+3\". */\n  more?: ReactNode;\n  /** Accessible name for the count chip, for example \"and 3 more people\". */\n  moreLabel?: string;\n  /** Accessible name for the whole stack when it stands alone. */\n  label?: string;",
+          "name": "AvatarGroupProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "7a6988469f01c73be52158eec1cd72b330b49b9f5cc850bd3838c2672417a240",
+      "source": "packages/components/src/content/avatar.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "Badge",
+        "BadgeProps"
+      ],
+      "id": "packages/components/src/content/badge.tsx",
+      "import_package": "@agency/components",
+      "name": "badge",
+      "props_type_excerpts": [
+        {
+          "declaration": "children?: ReactNode;\n  /** Decorative status dot. The label must repeat the meaning. */\n  dot?: boolean;\n  /** Optional leading icon, hidden from assistive technology. */\n  icon?: ReactNode;",
+          "name": "BadgeProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "3096bd78c17204ad2d1a03280a2d415e7c6025218838141b848e12d468258e4c",
+      "source": "packages/components/src/content/badge.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "Card",
+        "CardActions",
+        "CardActionsProps",
+        "CardContent",
+        "CardContentProps",
+        "CardDescription",
+        "CardDescriptionProps",
+        "CardFooter",
+        "CardFooterProps",
+        "CardHeader",
+        "CardHeaderProps",
+        "CardMedia",
+        "CardMediaProps",
+        "CardProps",
+        "CardTitle",
+        "CardTitleProps"
+      ],
+      "id": "packages/components/src/content/card.tsx",
+      "import_package": "@agency/components",
+      "name": "card",
+      "props_type_excerpts": [
+        {
+          "declaration": "as?: \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"div\";",
+          "name": "CardTitleProps"
+        },
+        {
+          "declaration": "ratio?: \"video\" | \"square\" | \"product\" | \"wide\";",
+          "name": "CardMediaProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "28adeb4d5a3fd6cd444fbf4df6ffad4d379beee9fbe51b31645bda62fe23d7d1",
+      "source": "packages/components/src/content/card.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "Divider",
+        "DividerProps"
+      ],
+      "id": "packages/components/src/content/divider.tsx",
+      "import_package": "@agency/components",
+      "name": "divider",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Optional wording split by the rule. Horizontal rules only. */\n  label?: ReactNode;",
+          "name": "DividerProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "5771f10255ff86799f0a346e5aa4614666edc992e6c2ee89641f92f5d44a7ac3",
+      "source": "packages/components/src/content/divider.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "Icon",
+        "IconProps"
+      ],
+      "id": "packages/components/src/content/icon.tsx",
+      "import_package": "@agency/components",
+      "name": "icon",
+      "props_type_excerpts": [
+        {
+          "declaration": "children: ReactNode;\n  /**\n   * When set the icon is the only indicator: it renders as `role=\"img\"` with\n   * this accessible name. Otherwise the icon is decorative.\n   */\n  label?: string;",
+          "name": "IconProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "b4c78daabdc7aaa3c167ac090d3aef053c1dbdbab5641fff84f7130d3fd8ea7d",
+      "source": "packages/components/src/content/icon.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "Image",
+        "ImageProps"
+      ],
+      "id": "packages/components/src/content/image.tsx",
+      "import_package": "@agency/components",
+      "name": "image",
+      "props_type_excerpts": [
+        {
+          "declaration": "src: string;\n  alt: string;\n  fit?: \"cover\" | \"contain\";\n  /** Any valid CSS `object-position` value. */\n  position?: string;\n  zoom?: boolean;\n  /** Rendered over the image, for example a badge or gradient. */\n  children?: ReactNode;\n  /** Optional caption below the reserved frame. */\n  caption?: ReactNode;\n  /** Fallback panel shown when the file fails to load. */\n  fallback?: ReactNode;\n  frameClassName?: string;\n  imgClassName?: string;",
+          "name": "ImageProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "df2374b4b7d71fa119dd746c03f9390514be7041d29cc109934ef9cea60d6b7f",
+      "source": "packages/components/src/content/image.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "List",
+        "ListDescription",
+        "ListDescriptionProps",
+        "ListItem",
+        "ListItemProps",
+        "ListProps",
+        "ListTerm",
+        "ListTermProps"
+      ],
+      "id": "packages/components/src/content/list.tsx",
+      "import_package": "@agency/components",
+      "name": "list",
+      "props_type_excerpts": [
+        {
+          "declaration": "as?: ListRoot;\n  /** Renders a ul/li benefit list with a decorative check icon per row. */\n  benefitList?: boolean;\n  children?: ReactNode;",
+          "name": "ListProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "8bfef9e5799ccd7c7d5f0a306cf24d25651f8af3072aca86aaa03a26e4a1582c",
+      "source": "packages/components/src/content/list.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "Stat",
+        "StatProps"
+      ],
+      "id": "packages/components/src/content/stat.tsx",
+      "import_package": "@agency/components",
+      "name": "stat",
+      "props_type_excerpts": [
+        {
+          "declaration": "label: ReactNode;\n  value: ReactNode;\n  /** Text that states the movement, for example \"8.2% vs last week\". */\n  change?: ReactNode;\n  /** Period, timezone or freshness context. */\n  comparison?: ReactNode;\n  trend?: \"up\" | \"down\" | \"flat\";\n  tone?: \"sale\" | \"success\";\n  busy?: boolean;\n  icon?: ReactNode;",
+          "name": "StatProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "b93401d72c566e50e5bd1c8d2f146062c4e96cf0f39a5a5e0ec2764ea90918d0",
+      "source": "packages/components/src/content/stat.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "content",
+      "exports": [
+        "Table",
+        "TableBody",
+        "TableBodyProps",
+        "TableCaption",
+        "TableCaptionProps",
+        "TableCell",
+        "TableCellProps",
+        "TableHead",
+        "TableHeadProps",
+        "TableHeader",
+        "TableHeaderProps",
+        "TableProps",
+        "TableRow",
+        "TableRowProps"
+      ],
+      "id": "packages/components/src/content/table.tsx",
+      "import_package": "@agency/components",
+      "name": "table",
+      "props_type_excerpts": [
+        {
+          "declaration": "sticky?: boolean;\n  /** Accessible name for the scrollable region. */\n  label?: string;\n  containerClassName?: string;",
+          "name": "TableProps"
+        },
+        {
+          "declaration": "numeric?: boolean;",
+          "name": "TableHeadProps"
+        },
+        {
+          "declaration": "numeric?: boolean;\n  /** Printed above the value in the `cards` variant. Match the column heading. */\n  cellLabel?: string;",
+          "name": "TableCellProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "4e3283cddded562584284d285ff89ec4a841a6bc1d0cb137ecabc8b748dd78dc",
+      "source": "packages/components/src/content/table.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "feedback",
+      "exports": [
+        "Alert",
+        "AlertProps"
+      ],
+      "id": "packages/components/src/feedback/alert.tsx",
+      "import_package": "@agency/components",
+      "name": "alert",
+      "props_type_excerpts": [
+        {
+          "declaration": "title?: ReactNode;\n  description?: ReactNode;\n  icon?: ReactNode;\n  action?: ReactNode;\n  dismissible?: boolean;\n  dismissLabel?: string;\n  onDismiss?: () => void;",
+          "name": "AlertProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "aa31d5ad95f6f233d3986f92e680c4bb63fe1778e0b6b299f9a9c03e11ed91db",
+      "source": "packages/components/src/feedback/alert.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "feedback",
+      "exports": [
+        "EmptyState",
+        "EmptyStateProps"
+      ],
+      "id": "packages/components/src/feedback/empty-state.tsx",
+      "import_package": "@agency/components",
+      "name": "empty-state",
+      "props_type_excerpts": [
+        {
+          "declaration": "icon?: ReactNode;\n  title?: ReactNode;\n  description?: ReactNode;\n  actions?: ReactNode;\n  /** Heading element used for the title. */\n  titleAs?: \"h2\" | \"h3\" | \"h4\" | \"p\";",
+          "name": "EmptyStateProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "220d2dce478d6a3ba7040e8bbc1c34b761be19ea616d8e6da7f54445b8078eb7",
+      "source": "packages/components/src/feedback/empty-state.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "feedback",
+      "exports": [
+        "Progress",
+        "ProgressProps"
+      ],
+      "id": "packages/components/src/feedback/progress.tsx",
+      "import_package": "@agency/components",
+      "name": "progress",
+      "props_type_excerpts": [
+        {
+          "declaration": "tone?: \"action\" | \"success\" | \"danger\" | \"sale\";\n  state?: \"determinate\" | \"complete\" | \"indeterminate\";\n  value?: number;\n  max?: number;\n  label?: ReactNode;\n  showValue?: boolean;\n  /** One sentence rendered under the bar. */\n  message?: ReactNode;",
+          "name": "ProgressProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ed8db425041a0e8e2d0ff6390540399a61e0c7148bad915004c99c9453cd0078",
+      "source": "packages/components/src/feedback/progress.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "feedback",
+      "exports": [
+        "Skeleton",
+        "SkeletonProps"
+      ],
+      "id": "packages/components/src/feedback/skeleton.tsx",
+      "import_package": "@agency/components",
+      "name": "skeleton",
+      "props_type_excerpts": [
+        {
+          "declaration": "width?: \"full\" | \"long\" | \"medium\" | \"short\" | \"tiny\";\n  size?: \"text\" | \"heading\";",
+          "name": "SkeletonProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "5cd4b91bbe9369b61895146567804d0efe28246d7b0d9799704d774e011644f9",
+      "source": "packages/components/src/feedback/skeleton.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "feedback",
+      "exports": [
+        "Toast",
+        "ToastContextValue",
+        "ToastInput",
+        "ToastItem",
+        "ToastProps",
+        "ToastProvider",
+        "ToastProviderProps",
+        "ToastTone",
+        "ToastVariant",
+        "ToastViewport",
+        "ToastViewportProps",
+        "useToast"
+      ],
+      "id": "packages/components/src/feedback/toast.tsx",
+      "import_package": "@agency/components",
+      "name": "toast",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Safe hidden state for SSR before a trigger runs. */\n  hidden?: boolean;\n  title?: ReactNode;\n  description?: ReactNode;\n  icon?: ReactNode;\n  /** Cart thumbnail; decorative because the message repeats the product. */\n  media?: ReactNode;\n  price?: ReactNode;\n  action?: ReactNode;\n  dismissLabel?: string;\n  onDismiss?: () => void;",
+          "name": "ToastProps"
+        },
+        {
+          "declaration": "children: ReactNode;\n  /** Default auto-dismiss delay in milliseconds. */\n  duration?: number;\n  /** Maximum number of stacked toasts kept in state. */\n  max?: number;",
+          "name": "ToastProviderProps"
+        },
+        {
+          "declaration": "item: ToastItem;\n  duration: number;\n  onDismiss: (id: string) => void;",
+          "name": "ToastViewportItemProps"
+        },
+        {
+          "declaration": "/** Accessible name for the notification region. */\n  label?: string;",
+          "name": "ToastViewportProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "901eb0267eb960cd3b9ea2d5d2b309bc8125fc8fdd8fd0a6274f204cf1e3a2dd",
+      "source": "packages/components/src/feedback/toast.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "Checkbox",
+        "CheckboxProps",
+        "CheckboxSize",
+        "CheckboxVariant"
+      ],
+      "id": "packages/components/src/forms/checkbox.tsx",
+      "import_package": "@agency/components",
+      "name": "checkbox",
+      "props_type_excerpts": [
+        {
+          "declaration": "checked?: boolean;\n  defaultChecked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;\n  /** Partial selection. Set as a DOM property in an effect, never an attribute. */\n  indeterminate?: boolean;\n  invalid?: boolean;\n  label?: ReactNode;\n  description?: ReactNode;\n  children?: ReactNode;",
+          "name": "CheckboxProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "bc952e029b1f089baa3299e7bae41dc35f35243af310e8a7c9d9b04cf601ac0e",
+      "source": "packages/components/src/forms/checkbox.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "DateInput",
+        "DateInputProps",
+        "DateInputSize",
+        "DateInputVariant"
+      ],
+      "id": "packages/components/src/forms/date-input.tsx",
+      "import_package": "@agency/components",
+      "name": "date-input",
+      "props_type_excerpts": [
+        {
+          "declaration": "value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;\n  invalid?: boolean;\n  success?: boolean;\n  label?: ReactNode;\n  description?: ReactNode;\n  wrapperClassName?: string;",
+          "name": "DateInputProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "deb0278a76bdc3a0c0d7450880130334d3688442256875aba20a2570e8ac6f16",
+      "source": "packages/components/src/forms/date-input.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "Field",
+        "FieldControl",
+        "FieldDescription",
+        "FieldDescriptionProps",
+        "FieldError",
+        "FieldErrorProps",
+        "FieldLabel",
+        "FieldLabelProps",
+        "FieldProps",
+        "FieldVariant"
+      ],
+      "id": "packages/components/src/forms/field.tsx",
+      "import_package": "@agency/components",
+      "name": "field",
+      "props_type_excerpts": [
+        {
+          "declaration": "id?: string;\n  disabled?: boolean;\n  \"aria-describedby\"?: string;\n  \"aria-invalid\"?: boolean | \"true\" | \"false\";\n  \"aria-required\"?: boolean | \"true\" | \"false\";",
+          "name": "FieldControlChildProps"
+        },
+        {
+          "declaration": "/** Visible question. Omit when the control supplies its own label. */\n  label?: ReactNode;\n  /** Persistent guidance, always associated with the control. */\n  description?: ReactNode;\n  /** Specific correction. Rendering is conditional \u2014 empty messages are noise. */\n  error?: ReactNode;\n  required?: boolean;\n  optional?: boolean;\n  /** Character count or any preformatted counter content. */\n  counter?: ReactNode;\n  /** When set beside a numeric counter, renders as `counter/counterMax`. */\n  counterMax?: number;\n  counterState?: \"default\" | \"limit\";\n  /** Id of the control the label points at. Generated and injected when omitted. */\n  htmlFor?: string;\n  children?: ReactNode;\n  actions?: ReactNode;\n  state?: \"default\" | \"error\" | \"disabled\" | \"success\";",
+          "name": "FieldProps"
+        },
+        {
+          "declaration": "icon?: ReactNode;",
+          "name": "FieldErrorProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "7e405407ae859025f67a0fc3a12b2434348d3b7775bfec046e970eac6d1319bb",
+      "source": "packages/components/src/forms/field.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "FileInput",
+        "FileInputProps",
+        "FileInputVariant"
+      ],
+      "id": "packages/components/src/forms/file-input.tsx",
+      "import_package": "@agency/components",
+      "name": "file-input",
+      "props_type_excerpts": [
+        {
+          "declaration": "accept?: string;\n  multiple?: boolean;\n  /** Controlled paint for the drop target. Live drag state is merged internally. */\n  dragover?: boolean;\n  state?: \"default\" | \"uploading\" | \"rejected\";\n  invalid?: boolean;\n  onFilesChange?: (files: File[]) => void;\n  label?: ReactNode;\n  hint?: ReactNode;\n  help?: ReactNode;\n  wrapperClassName?: string;",
+          "name": "FileInputProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "60d7bfe82caf021d82470800133841eb8c345effd9fa0db48990322d63a74bfc",
+      "source": "packages/components/src/forms/file-input.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "Radio",
+        "RadioGroup",
+        "RadioGroupProps",
+        "RadioProps",
+        "RadioSize",
+        "RadioVariant"
+      ],
+      "id": "packages/components/src/forms/radio.tsx",
+      "import_package": "@agency/components",
+      "name": "radio",
+      "props_type_excerpts": [
+        {
+          "declaration": "name?: string;\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  orientation?: \"vertical\" | \"horizontal\";\n  children?: ReactNode;",
+          "name": "RadioGroupProps"
+        },
+        {
+          "declaration": "value?: string;\n  checked?: boolean;\n  defaultChecked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;\n  state?: \"default\" | \"sold-out\";\n  invalid?: boolean;\n  label?: ReactNode;\n  description?: ReactNode;\n  price?: ReactNode;\n  children?: ReactNode;",
+          "name": "RadioProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "c430904075b051120627484556be778fa99c4c3afbfb95e273892ccb65974f06",
+      "source": "packages/components/src/forms/radio.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "Range",
+        "RangeProps",
+        "RangeValue",
+        "RangeVariant"
+      ],
+      "id": "packages/components/src/forms/range.tsx",
+      "import_package": "@agency/components",
+      "name": "range",
+      "props_type_excerpts": [
+        {
+          "declaration": "min?: number;\n  max?: number;\n  step?: number;\n  value?: RangeValue;\n  defaultValue?: RangeValue;\n  onValueChange?: (value: RangeValue) => void;\n  /** Toggle the visible readout, or replace it with formatted content. */\n  output?: boolean | ((value: RangeValue) => ReactNode);\n  /** Format each numeric endpoint shown by the default output. */\n  formatValue?: (value: number) => ReactNode;\n  updating?: boolean;\n  label?: ReactNode;\n  help?: ReactNode;\n  /** Accessible labels for the two number inputs in the dual variant. */\n  startLabel?: string;\n  endLabel?: string;\n  inputClassName?: string;",
+          "name": "RangeProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ae11c04800739fcb0182c46082a32579d37b0afdfa7d233bb9baaeb463b1009a",
+      "source": "packages/components/src/forms/range.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "SearchInput",
+        "SearchInputPosition",
+        "SearchInputProps",
+        "SearchInputSize",
+        "SearchInputVariant"
+      ],
+      "id": "packages/components/src/forms/search-input.tsx",
+      "import_package": "@agency/components",
+      "name": "search-input",
+      "props_type_excerpts": [
+        {
+          "declaration": "value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  /** Query parameter name. Defaults to `q`. */\n  name?: string;\n  onSubmit?: (value: string, event: FormEvent<HTMLFormElement>) => void;\n  loading?: boolean;\n  clearable?: boolean;\n  placeholder?: string;\n  label?: ReactNode;\n  /** Suggestion content rendered under the field in flow or as an overlay. */\n  suggestions?: ReactNode;\n  status?: ReactNode;\n  inputClassName?: string;\n  buttonClassName?: string;",
+          "name": "SearchInputProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "73670552c0f6f9e7e5513fd98e4a43ac15765f835dbf611b082d5ff44cf252b3",
+      "source": "packages/components/src/forms/search-input.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "Select",
+        "SelectOption",
+        "SelectProps",
+        "SelectSize",
+        "SelectVariant"
+      ],
+      "id": "packages/components/src/forms/select.tsx",
+      "import_package": "@agency/components",
+      "name": "select",
+      "props_type_excerpts": [
+        {
+          "declaration": "options?: SelectOption[];\n  placeholder?: string;\n  /** Marks a select whose only selected option is the empty placeholder. */\n  empty?: boolean;\n  success?: boolean;\n  invalid?: boolean;\n  /** Overrides the default down chevron for a single select. */\n  chevron?: ReactNode;\n  wrapperClassName?: string;",
+          "name": "SelectProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "abad4ca674ce4a6f5ebc104fb9b9dc3346cb1a0545a5cafa43efb64ec42abafb",
+      "source": "packages/components/src/forms/select.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "Switch",
+        "SwitchProps",
+        "SwitchSize",
+        "SwitchVariant"
+      ],
+      "id": "packages/components/src/forms/switch.tsx",
+      "import_package": "@agency/components",
+      "name": "switch",
+      "props_type_excerpts": [
+        {
+          "declaration": "checked?: boolean;\n  defaultChecked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;\n  label?: ReactNode;\n  description?: ReactNode;\n  children?: ReactNode;",
+          "name": "SwitchProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "6696f232226f69633cc25fe00a526710cc6cd5269a95a321528bf63ec56e6be3",
+      "source": "packages/components/src/forms/switch.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "TextInput",
+        "TextInputProps",
+        "TextInputSize",
+        "TextInputVariant"
+      ],
+      "id": "packages/components/src/forms/text-input.tsx",
+      "import_package": "@agency/components",
+      "name": "text-input",
+      "props_type_excerpts": [
+        {
+          "declaration": "invalid?: boolean;\n  success?: boolean;\n  /** Decorative icon rendered at the inline start. */\n  startIcon?: ReactNode;\n  /** Decorative icon rendered at the inline end when no action is present. */\n  endIcon?: ReactNode;\n  /** Interactive control (clear, apply\u2026) fused to the trailing edge. */\n  endAction?: ReactNode;\n  /** Paint the shared surface on a containing group so an attached action fuses to the field. */\n  attached?: boolean;\n  wrapperClassName?: string;",
+          "name": "TextInputProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "96c17bbcea05e26e94ee112d5b736c25fab048e30e2afb107cbc66e37afd9af0",
+      "source": "packages/components/src/forms/text-input.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "forms",
+      "exports": [
+        "Textarea",
+        "TextareaProps",
+        "TextareaResize",
+        "TextareaVariant"
+      ],
+      "id": "packages/components/src/forms/textarea.tsx",
+      "import_package": "@agency/components",
+      "name": "textarea",
+      "props_type_excerpts": [
+        {
+          "declaration": "value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  onChange?: (event: ChangeEvent<HTMLTextAreaElement>) => void;\n  rows?: number;\n  maxLength?: number;\n  state?: \"default\" | \"success\" | \"error\";\n  invalid?: boolean;\n  counter?: boolean | ReactNode;\n  counterState?: \"default\" | \"limit\";\n  wrapperClassName?: string;",
+          "name": "TextareaProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "58dbfe6813e407cfe71af99781869a761468aa02ec71a4493c79da699139458f",
+      "source": "packages/components/src/forms/textarea.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "src",
+      "exports": [
+        "AlertTriangle",
+        "ArrowLeft",
+        "ArrowRight",
+        "Calendar",
+        "Check",
+        "CheckCircle",
+        "ChevronDown",
+        "ChevronLeft",
+        "ChevronRight",
+        "ChevronUp",
+        "Clock",
+        "CreditCard",
+        "Eye",
+        "EyeOff",
+        "Filter",
+        "Heart",
+        "Home",
+        "Info",
+        "Loader",
+        "Lock",
+        "MapPin",
+        "Menu",
+        "Minus",
+        "Package",
+        "Plus",
+        "Search",
+        "ShoppingBag",
+        "Sliders",
+        "Sparkles",
+        "Star",
+        "SvgIconProps",
+        "Tag",
+        "Trash",
+        "Truck",
+        "Upload",
+        "User",
+        "X",
+        "XCircle"
+      ],
+      "id": "packages/components/src/icons.tsx",
+      "import_package": "@agency/components",
+      "name": "icons",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "32f7ea562956cfabb721ee93c1d250e6e308e7092134dce0742228ad77871a8d",
+      "source": "packages/components/src/icons.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "layouts",
+      "exports": [
+        "Cluster",
+        "ClusterAlign",
+        "ClusterGap",
+        "ClusterJustify",
+        "ClusterProps"
+      ],
+      "id": "packages/components/src/layouts/cluster.tsx",
+      "import_package": "@agency/components",
+      "name": "cluster",
+      "props_type_excerpts": [
+        {
+          "declaration": "as?: ElementType;\n  /** Named rhythm or any valid CSS length. */\n  gap?: ClusterGap;\n  align?: ClusterAlign;\n  justify?: ClusterJustify;\n  /** Wrapping is the default contract; opt out only for deliberate rows. */\n  wrap?: boolean;",
+          "name": "ClusterProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "6ab39b1de9e6b512c22bf45802b55909c4ec9588e0f008789747088c1d37a2ea",
+      "source": "packages/components/src/layouts/cluster.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "layouts",
+      "exports": [
+        "Container",
+        "ContainerGutter",
+        "ContainerMax",
+        "ContainerProps"
+      ],
+      "id": "packages/components/src/layouts/container.tsx",
+      "import_package": "@agency/components",
+      "name": "container",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Element rendered as the wrapper. Defaults to `div`. */\n  as?: ElementType;\n  /** Named width preset or an arbitrary CSS length. */\n  max?: ContainerMax;\n  gutter?: ContainerGutter;",
+          "name": "ContainerProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ed4b5efa85b4444a8cae18aed754359f09a2e8fa77e0b46a0f6d48c336928126",
+      "source": "packages/components/src/layouts/container.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "layouts",
+      "exports": [
+        "Grid",
+        "GridColumnCount",
+        "GridGap",
+        "GridProps"
+      ],
+      "id": "packages/components/src/layouts/grid.tsx",
+      "import_package": "@agency/components",
+      "name": "grid",
+      "props_type_excerpts": [
+        {
+          "declaration": "as?: ElementType;\n  /** Content-driven minimum column width. Defaults to 16rem. */\n  minColumn?: string;\n  /** Fixed responsive column counts. `auto` uses `minColumn`. */\n  columns?: GridColumnCount;\n  gap?: GridGap;",
+          "name": "GridProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "c1100d1d4eeefe58c980123852a45b171194b43c8650edfd0d3ddf81010062c1",
+      "source": "packages/components/src/layouts/grid.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "layouts",
+      "exports": [
+        "Section",
+        "SectionHeadingTag",
+        "SectionProps",
+        "SectionSpacing",
+        "SectionTone"
+      ],
+      "id": "packages/components/src/layouts/section.tsx",
+      "import_package": "@agency/components",
+      "name": "section",
+      "props_type_excerpts": [
+        {
+          "declaration": "as?: ElementType;\n  spacing?: SectionSpacing;\n  tone?: SectionTone;\n  heading?: ReactNode;\n  headingAs?: SectionHeadingTag;\n  headingId?: string;\n  description?: ReactNode;\n  actions?: ReactNode;\n  /** Wrap children in a Container. Defaults to `content`. */\n  container?: ContainerMax | \"none\";\n  children?: ReactNode;",
+          "name": "SectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "4553cc6fce9d093f8318f4710956ed312f8c07f13c1a258db3481bc574b4eeea",
+      "source": "packages/components/src/layouts/section.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "layouts",
+      "exports": [
+        "Sidebar",
+        "SidebarAside",
+        "SidebarCollapse",
+        "SidebarGap",
+        "SidebarPrimary",
+        "SidebarProps",
+        "SidebarRegionProps",
+        "SidebarSide"
+      ],
+      "id": "packages/components/src/layouts/sidebar.tsx",
+      "import_package": "@agency/components",
+      "name": "sidebar",
+      "props_type_excerpts": [
+        {
+          "declaration": "as?: ElementType;\n  side?: SidebarSide;\n  /** Sidebar column width, any CSS length. Defaults to `--ui-sidebar-basis`. */\n  basis?: string;\n  gap?: SidebarGap;\n  /** Breakpoint at which the two columns appear. Below it, content stacks. */\n  collapse?: SidebarCollapse;",
+          "name": "SidebarProps"
+        },
+        {
+          "declaration": "as?: ElementType;\n  children?: ReactNode;",
+          "name": "SidebarRegionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "b05659b242b633f88658b658cbce68936d54ca52c823225560fcc186c9b59373",
+      "source": "packages/components/src/layouts/sidebar.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "layouts",
+      "exports": [
+        "Stack",
+        "StackAlign",
+        "StackGap",
+        "StackProps"
+      ],
+      "id": "packages/components/src/layouts/stack.tsx",
+      "import_package": "@agency/components",
+      "name": "stack",
+      "props_type_excerpts": [
+        {
+          "declaration": "as?: ElementType;\n  /** Named rhythm or any valid CSS length. */\n  gap?: StackGap;\n  align?: StackAlign;",
+          "name": "StackProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "f6c64038a3aaca0052c51775e6b1a2c04590490618e29eee76cd82491ee08bf6",
+      "source": "packages/components/src/layouts/stack.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "navigation",
+      "exports": [
+        "BreadcrumbItem",
+        "Breadcrumbs",
+        "BreadcrumbsCollapse",
+        "BreadcrumbsProps",
+        "BreadcrumbsSeparator",
+        "BreadcrumbsVariant",
+        "breadcrumbsVariants"
+      ],
+      "id": "packages/components/src/navigation/breadcrumbs.tsx",
+      "import_package": "@agency/components",
+      "name": "breadcrumbs",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: BreadcrumbsVariant;\n  separator?: BreadcrumbsSeparator;\n  collapse?: BreadcrumbsCollapse;\n  truncate?: boolean;\n  items?: BreadcrumbItem[];\n  /** Custom list items when a data array is not convenient. */\n  children?: ReactNode;\n  backLabel?: ReactNode;",
+          "name": "BreadcrumbsProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "d368ea1a026effc57555f9b5a5854ea0f505063baf080e7d3be6da4a9589654b",
+      "source": "packages/components/src/navigation/breadcrumbs.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "navigation",
+      "exports": [
+        "DisclosureNav",
+        "DisclosureNavContent",
+        "DisclosureNavContentProps",
+        "DisclosureNavItem",
+        "DisclosureNavItemProps",
+        "DisclosureNavProps",
+        "DisclosureNavTrigger",
+        "DisclosureNavTriggerProps",
+        "DisclosureNavVariant",
+        "disclosureNavVariants"
+      ],
+      "id": "packages/components/src/navigation/disclosure-nav.tsx",
+      "import_package": "@agency/components",
+      "name": "disclosure-nav",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: DisclosureNavVariant;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  openPreview?: boolean;\n  set?: boolean;",
+          "name": "DisclosureNavProps"
+        },
+        {
+          "declaration": "href: string;\n  children?: ReactNode;",
+          "name": "DisclosureNavItemProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "160770e2d8029cce10f42119a11909a4e81f7c68616c237c761699713edd5dd5",
+      "source": "packages/components/src/navigation/disclosure-nav.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "navigation",
+      "exports": [
+        "Header",
+        "HeaderActions",
+        "HeaderActionsProps",
+        "HeaderAnnouncement",
+        "HeaderAnnouncementProps",
+        "HeaderBrand",
+        "HeaderBrandProps",
+        "HeaderNav",
+        "HeaderNavLink",
+        "HeaderNavLinkProps",
+        "HeaderNavProps",
+        "HeaderProps",
+        "HeaderVariant",
+        "headerVariants"
+      ],
+      "id": "packages/components/src/navigation/header.tsx",
+      "import_package": "@agency/components",
+      "name": "header",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: HeaderVariant;\n  sticky?: boolean;\n  dismissible?: boolean;\n  navColumns?: boolean;\n  logo?: ReactNode;\n  navigation?: ReactNode;\n  actions?: ReactNode;\n  search?: ReactNode;\n  cart?: ReactNode;\n  announcement?: ReactNode;\n  mobileMenu?: ReactNode;\n  mobileMenuLabel?: string;\n  dismissLabel?: string;\n  onAnnouncementDismiss?: () => void;",
+          "name": "HeaderProps"
+        },
+        {
+          "declaration": "href: string;",
+          "name": "HeaderBrandProps"
+        },
+        {
+          "declaration": "label?: string;\n  columns?: boolean;",
+          "name": "HeaderNavProps"
+        },
+        {
+          "declaration": "href: string;\n  current?: boolean;",
+          "name": "HeaderNavLinkProps"
+        },
+        {
+          "declaration": "dismissLabel?: string;\n  onDismiss?: () => void;",
+          "name": "HeaderAnnouncementProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "900d51817786bf274354aa46bc7b1992ded687f62c97237142d7a440bb806a22",
+      "source": "packages/components/src/navigation/header.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "navigation",
+      "exports": [
+        "Pagination",
+        "PaginationLabels",
+        "PaginationProps",
+        "PaginationSize",
+        "PaginationVariant",
+        "paginationVariants"
+      ],
+      "id": "packages/components/src/navigation/pagination.tsx",
+      "import_package": "@agency/components",
+      "name": "pagination",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: PaginationVariant;\n  size?: PaginationSize;\n  /** Current 1-based page. `page` is accepted as an alias. */\n  current?: number;\n  page?: number;\n  pageCount: number;\n  onPageChange?: (page: number) => void;\n  /** Builds a real URL for a page. When omitted, controls are buttons. */\n  hrefForPage?: (page: number) => string | undefined;\n  siblingCount?: number;\n  disabled?: boolean;\n  busy?: boolean;\n  labels?: PaginationLabels;\n  summary?: ReactNode;\n  children?: ReactNode;",
+          "name": "PaginationProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "0ebd3293432057fdb770d96dfe72f4de116a0f755685f25ad9ab42067f2549c0",
+      "source": "packages/components/src/navigation/pagination.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "navigation",
+      "exports": [
+        "StepState",
+        "Stepper",
+        "StepperItem",
+        "StepperProps",
+        "StepperSize",
+        "StepperVariant",
+        "stepperVariants"
+      ],
+      "id": "packages/components/src/navigation/stepper.tsx",
+      "import_package": "@agency/components",
+      "name": "stepper",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: StepperVariant;\n  size?: StepperSize;\n  /** Fallback state for items that do not set one. */\n  state?: StepState;\n  /** 1-based index of the step the visitor is on. */\n  current?: number;\n  progressLabel?: ReactNode;\n  items: StepperItem[];",
+          "name": "StepperProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "d2c59080da03f48743360db212b7d71a3c56d8be6729cff95df5677f80482af1",
+      "source": "packages/components/src/navigation/stepper.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "navigation",
+      "exports": [
+        "Tabs",
+        "TabsActivationMode",
+        "TabsContent",
+        "TabsContentProps",
+        "TabsList",
+        "TabsListProps",
+        "TabsOrientation",
+        "TabsProps",
+        "TabsSize",
+        "TabsTrigger",
+        "TabsTriggerProps",
+        "TabsVariant",
+        "tabsVariants"
+      ],
+      "id": "packages/components/src/navigation/tabs.tsx",
+      "import_package": "@agency/components",
+      "name": "tabs",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: TabsVariant;\n  size?: TabsSize;\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  orientation?: TabsOrientation;\n  activationMode?: TabsActivationMode;\n  scroll?: boolean;",
+          "name": "TabsProps"
+        },
+        {
+          "declaration": "label?: string;",
+          "name": "TabsListProps"
+        },
+        {
+          "declaration": "value: string;",
+          "name": "TabsTriggerProps"
+        },
+        {
+          "declaration": "value: string;",
+          "name": "TabsContentProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "e07f5a62b3fbfd4a28db61768f5327940a0be579f708493dd84741dd0c871d3b",
+      "source": "packages/components/src/navigation/tabs.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "overlays",
+      "exports": [
+        "Dialog",
+        "DialogClose",
+        "DialogCloseProps",
+        "DialogContent",
+        "DialogContentProps",
+        "DialogDescription",
+        "DialogDescriptionProps",
+        "DialogFooter",
+        "DialogFooterProps",
+        "DialogHeader",
+        "DialogHeaderProps",
+        "DialogProps",
+        "DialogSize",
+        "DialogTitle",
+        "DialogTitleProps",
+        "DialogTrigger",
+        "DialogTriggerProps",
+        "DialogVariant",
+        "dialogVariants"
+      ],
+      "id": "packages/components/src/overlays/dialog.tsx",
+      "import_package": "@agency/components",
+      "name": "dialog",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: DialogVariant;\n  size?: DialogSize;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  titleId?: string;\n  descriptionId?: string;\n  children?: ReactNode;",
+          "name": "DialogProps"
+        },
+        {
+          "declaration": "variant?: DialogVariant;\n  size?: DialogSize;\n  children?: ReactNode;\n  /** Render a labelled icon close control in the top corner. */\n  showClose?: boolean;\n  closeLabel?: string;",
+          "name": "DialogContentProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "5722c23bdcf9ca1f4a1abc2109da762a10619fc587e0b1be6aa1a61f82231fe1",
+      "source": "packages/components/src/overlays/dialog.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "overlays",
+      "exports": [
+        "Drawer",
+        "DrawerClose",
+        "DrawerCloseProps",
+        "DrawerContent",
+        "DrawerContentProps",
+        "DrawerDescription",
+        "DrawerDescriptionProps",
+        "DrawerFooter",
+        "DrawerFooterProps",
+        "DrawerHeader",
+        "DrawerHeaderProps",
+        "DrawerProps",
+        "DrawerSide",
+        "DrawerSize",
+        "DrawerTitle",
+        "DrawerTitleProps",
+        "DrawerTrigger",
+        "DrawerTriggerProps",
+        "DrawerVariant",
+        "drawerPanelVariants",
+        "getDrawerSide"
+      ],
+      "id": "packages/components/src/overlays/drawer.tsx",
+      "import_package": "@agency/components",
+      "name": "drawer",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: DrawerVariant;\n  size?: DrawerSize;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  titleId?: string;\n  descriptionId?: string;\n  children?: ReactNode;",
+          "name": "DrawerProps"
+        },
+        {
+          "declaration": "variant?: DrawerVariant;\n  size?: DrawerSize;\n  children?: ReactNode;\n  showClose?: boolean;\n  closeLabel?: string;",
+          "name": "DrawerContentProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "fd7b10292600ce6cb972ee2d952f64176ef13f1cf320b484690e47871ca81465",
+      "source": "packages/components/src/overlays/drawer.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "overlays",
+      "exports": [
+        "Tooltip",
+        "TooltipContent",
+        "TooltipContentProps",
+        "TooltipPlacement",
+        "TooltipProps",
+        "TooltipTrigger",
+        "TooltipTriggerProps",
+        "TooltipVariant",
+        "tooltipContentVariants"
+      ],
+      "id": "packages/components/src/overlays/tooltip.tsx",
+      "import_package": "@agency/components",
+      "name": "tooltip",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: TooltipVariant;\n  placement?: TooltipPlacement;\n  /** Delay before the bubble appears, in milliseconds. */\n  delay?: number;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;",
+          "name": "TooltipProps"
+        },
+        {
+          "declaration": "variant?: TooltipVariant;\n  placement?: TooltipPlacement;\n  children?: ReactNode;",
+          "name": "TooltipContentProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "a5c6b3696344993b1b4d46c4b114d4c8b792b49bfbb58acf27479f483b319359",
+      "source": "packages/components/src/overlays/tooltip.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "AuthForm",
+        "AuthFormField",
+        "AuthFormFieldType",
+        "AuthFormProps",
+        "AuthFormVariant"
+      ],
+      "id": "packages/components/src/patterns/auth-form.tsx",
+      "import_package": "@agency/components",
+      "name": "auth-form",
+      "props_type_excerpts": [
+        {
+          "declaration": "title: ReactNode;\n  description?: ReactNode;\n  /** Replace the neutral default fields when the provider needs different ones. */\n  fields?: readonly AuthFormField[];\n  submitLabel?: ReactNode;\n  pendingLabel?: string;\n  pending?: boolean;\n  /** Provider-supplied form-level error. Rendered inline and announced once. */\n  error?: ReactNode;\n  success?: ReactNode;\n  /** Real recovery destination. The link is omitted when this is absent. */\n  recoveryHref?: string;\n  recoveryLabel?: ReactNode;\n  /** Real provider controls only; the pattern never claims a provider exists. */\n  sso?: ReactNode;\n  passkey?: ReactNode;\n  footer?: ReactNode;\n  headingAs?: \"h1\" | \"h2\" | \"h3\";\n  /** Caller-owned credentials submission. The component never authenticates. */\n  onSubmit: FormEventHandler<HTMLFormElement>;",
+          "name": "AuthFormProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "e6e456814c341c09267c37674991ad18777924de5e7bc49611fde01720ee9ac3",
+      "source": "packages/components/src/patterns/auth-form.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "CartSummary",
+        "CartSummaryLine",
+        "CartSummaryLines",
+        "CartSummaryProps",
+        "CartSummaryVariant"
+      ],
+      "id": "packages/components/src/patterns/cart-summary.tsx",
+      "import_package": "@agency/components",
+      "name": "cart-summary",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: CartSummaryVariant;\n  heading?: ReactNode;\n  headingAs?: \"h2\" | \"h3\";\n  lines: CartSummaryLines;\n  subtotal?: ReactNode;\n  discounts?: ReactNode;\n  discountLabel?: ReactNode;\n  /** `undefined` renders an honest \"calculated at checkout\" row; `null` omits it. */\n  shipping?: ReactNode;\n  shippingLabel?: ReactNode;\n  /** `undefined` renders an honest \"calculated at checkout\" row; `null` omits it. */\n  tax?: ReactNode;\n  taxLabel?: ReactNode;\n  /** `undefined` renders an honest \"calculated at checkout\" total; `null` omits it. */\n  total?: ReactNode;\n  totalLabel?: ReactNode;\n  unknownShippingLabel?: ReactNode;\n  unknownTaxLabel?: ReactNode;\n  unknownTotalLabel?: ReactNode;\n  checkoutHref?: string;\n  checkoutLabel?: ReactNode;\n  checkoutAction?: ReactNode;\n  note?: ReactNode;\n  emptyState?: ReactNode;\n  loading?: boolean;\n  loadingLabel?: string;\n  pending?: boolean;\n  drawerTitle?: ReactNode;\n  drawerTriggerLabel?: ReactNode;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;",
+          "name": "CartSummaryProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "9246411a84b795c6e66f8408976e96271b59ed6fdfca4edbf81d062e6155cf4d",
+      "source": "packages/components/src/patterns/cart-summary.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "CollectionFilterFacetType",
+        "CollectionFilterGroup",
+        "CollectionFilterOption",
+        "CollectionFilterSortOption",
+        "CollectionFilters",
+        "CollectionFiltersProps",
+        "CollectionFiltersVariant"
+      ],
+      "id": "packages/components/src/patterns/collection-filters.tsx",
+      "import_package": "@agency/components",
+      "name": "collection-filters",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: CollectionFiltersVariant;\n  groups: CollectionFilterGroup[];\n  sort?: CollectionFilterSortOption[];\n  /** Current sort value. `sortValue` is accepted as a clearer alias. */\n  value?: string;\n  sortValue?: string;\n  onSortChange?: (value: string) => void;\n  sortLabel?: string;\n  sortName?: string;\n  resultCount?: number;\n  resultLabel?: ReactNode;\n  activeCount?: number;\n  onApply?: (event: FormEvent<HTMLFormElement>) => void;\n  onReset?: () => void;\n  mobileOpen?: boolean;\n  defaultMobileOpen?: boolean;\n  onMobileOpenChange?: (open: boolean) => void;\n  applyLabel?: ReactNode;\n  resetLabel?: ReactNode;\n  filtersLabel?: string;\n  resultsLabel?: string;\n  pending?: boolean;\n  heading?: ReactNode;\n  headingAs?: \"h2\" | \"h3\";\n  children?: ReactNode;\n  pagination?: ReactNode;\n  emptyState?: ReactNode;",
+          "name": "CollectionFiltersProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "87a1e0a65a3f635877fac6ede2732bd7d922ec58adecc0f5cd2458779e2b766b",
+      "source": "packages/components/src/patterns/collection-filters.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "ConsentBanner",
+        "ConsentBannerProps",
+        "ConsentBannerVariant"
+      ],
+      "id": "packages/components/src/patterns/consent-banner.tsx",
+      "import_package": "@agency/components",
+      "name": "consent-banner",
+      "props_type_excerpts": [
+        {
+          "declaration": "title: ReactNode;\n  description: ReactNode;\n  acceptLabel?: string;\n  rejectLabel?: string;\n  manageLabel?: string;\n  /** Real consent-manager callback. The pattern itself stores nothing. */\n  onAccept: () => void;\n  onReject: () => void;\n  /** Optional hook for an external preference dialog. */\n  onManage?: () => void;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** Real policy destination. Omit when no policy page exists. */\n  policyHref?: string;\n  policyLabel?: ReactNode;\n  /** Inline preference controls; manage toggles this slot. */\n  managePanel?: ReactNode;\n  /** Close after a choice is made. Callers can keep the banner for confirmation. */\n  closeOnChoice?: boolean;",
+          "name": "ConsentBannerProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ed8ea6b053287934c012f5f7ce5e5317cb03a44e7a1492d2617f9e0d59622d53",
+      "source": "packages/components/src/patterns/consent-banner.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "DashboardToolbar",
+        "DashboardToolbarProps",
+        "DashboardToolbarVariant"
+      ],
+      "id": "packages/components/src/patterns/dashboard-toolbar.tsx",
+      "import_package": "@agency/components",
+      "name": "dashboard-toolbar",
+      "props_type_excerpts": [
+        {
+          "declaration": "heading: ReactNode;\n  description?: ReactNode;\n  /**\n   * Supply a number for the generic \"n results\" wording, or any node when the\n   * surface uses different result language.\n   */\n  resultCount?: ReactNode;\n  /** A real search form (for example `SearchInput`). */\n  search?: ReactNode;\n  filters?: ReactNode;\n  primaryAction?: ReactNode;\n  /** Destructive or bulk controls. Only rendered while a selection exists. */\n  bulkActions?: ReactNode;\n  selectedCount?: number;\n  headingAs?: \"h1\" | \"h2\" | \"h3\";",
+          "name": "DashboardToolbarProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "4c6051d2a5c9ce207e89c1222ead38860b8424c41d803a6226f8cd1800f5df8b",
+      "source": "packages/components/src/patterns/dashboard-toolbar.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "Faq",
+        "FaqItem",
+        "FaqProps",
+        "FaqVariant"
+      ],
+      "id": "packages/components/src/patterns/faq.tsx",
+      "import_package": "@agency/components",
+      "name": "faq",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: FaqVariant;\n  eyebrow?: ReactNode;\n  heading?: ReactNode;\n  description?: ReactNode;\n  /** Real support destination; omit when no support route exists. */\n  supportAction?: ReactNode;\n  items: readonly FaqItem[];\n  /** Accessible name for the disclosure group. */\n  label?: string;\n  allowMultiple?: boolean;",
+          "name": "FaqProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "f8b50b58eaa1f94ef6677c196702e6b0a654043effb42a050406d5e8da6fc2ff",
+      "source": "packages/components/src/patterns/faq.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "FeatureGrid",
+        "FeatureGridColumns",
+        "FeatureGridItem",
+        "FeatureGridProps",
+        "FeatureGridVariant"
+      ],
+      "id": "packages/components/src/patterns/feature-grid.tsx",
+      "import_package": "@agency/components",
+      "name": "feature-grid",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: FeatureGridVariant;\n  eyebrow?: ReactNode;\n  heading?: ReactNode;\n  description?: ReactNode;\n  features: readonly FeatureGridItem[];\n  columns?: FeatureGridColumns;\n  action?: ReactNode;",
+          "name": "FeatureGridProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "29bb98818775cda66fa81eee8bfbcf4bd3814e2d72a9bb136358622d0be703c0",
+      "source": "packages/components/src/patterns/feature-grid.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "FormErrorSummary",
+        "FormErrorSummaryProps",
+        "FormStatus",
+        "FormStatusProps",
+        "FormStatusTone",
+        "FormValidation",
+        "FormValidationError",
+        "FormValidationProps"
+      ],
+      "id": "packages/components/src/patterns/form-validation.tsx",
+      "import_package": "@agency/components",
+      "name": "form-validation",
+      "props_type_excerpts": [
+        {
+          "declaration": "errors: readonly FormValidationError[];\n  /** Summary heading. Keep it neutral: it is announced before the field links. */\n  title?: ReactNode;",
+          "name": "FormErrorSummaryProps"
+        },
+        {
+          "declaration": "tone?: FormStatusTone;\n  children?: ReactNode;",
+          "name": "FormStatusProps"
+        },
+        {
+          "declaration": "title?: ReactNode;\n  description?: ReactNode;\n  errors: readonly FormValidationError[];\n  /** Only render this after the caller has confirmed a real success outcome. */\n  success?: ReactNode;\n  pending?: boolean;\n  submitLabel?: ReactNode;\n  pendingLabel?: ReactNode;\n  errorSummaryTitle?: ReactNode;\n  /** Caller-owned submission handler. The component never simulates success. */\n  onSubmit: FormEventHandler<HTMLFormElement>;\n  children?: ReactNode;",
+          "name": "FormValidationProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "78197544c9045830dab284d8816720413b6bb57a7fdd75dc4202d3fbbb313497",
+      "source": "packages/components/src/patterns/form-validation.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "Hero",
+        "HeroAlign",
+        "HeroHeadingTag",
+        "HeroMedia",
+        "HeroMediaImage",
+        "HeroMediaPosition",
+        "HeroProps",
+        "HeroTone",
+        "HeroVariant"
+      ],
+      "id": "packages/components/src/patterns/hero.tsx",
+      "import_package": "@agency/components",
+      "name": "hero",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: HeroVariant;\n  align?: HeroAlign;\n  tone?: HeroTone;\n  /** Only affects the `split` variant. DOM order stays content-first. */\n  mediaPosition?: HeroMediaPosition;\n  eyebrow?: ReactNode;\n  title: ReactNode;\n  /** Defaults to `h1`; override when the hero is not the page's only h1. */\n  titleAs?: HeroHeadingTag;\n  description?: ReactNode;\n  /** Expects a real `Button` or `Link`; the pattern never fakes an action. */\n  primaryAction?: ReactNode;\n  /** Expects a real `Button` or `Link`. */\n  secondaryAction?: ReactNode;\n  media?: HeroMedia;\n  badges?: ReactNode;",
+          "name": "HeroProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "a3286a8daa69c088944c39d2238ae9134b35d8ddd6537b7024e535c9d7b9b602",
+      "source": "packages/components/src/patterns/hero.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "MediaGallery",
+        "MediaGalleryCaptionTrack",
+        "MediaGalleryImage",
+        "MediaGalleryMedia",
+        "MediaGalleryProps",
+        "MediaGalleryRatio",
+        "MediaGalleryVariant",
+        "MediaGalleryVideo"
+      ],
+      "id": "packages/components/src/patterns/media-gallery.tsx",
+      "import_package": "@agency/components",
+      "name": "media-gallery",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: MediaGalleryVariant;\n  media: MediaGalleryMedia[];\n  selectedIndex?: number;\n  defaultIndex?: number;\n  onSelectedIndexChange?: (index: number) => void;\n  ratio?: MediaGalleryRatio;\n  previousLabel?: string;\n  nextLabel?: string;\n  thumbnailsLabel?: string;\n  emptyState?: ReactNode;",
+          "name": "MediaGalleryProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "181969a1fc75ef7115a0328d6b1ae2ad5715135f89c3c878e40e4993a4e9d9db",
+      "source": "packages/components/src/patterns/media-gallery.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "OrderEventState",
+        "OrderStatus",
+        "OrderStatusEvent",
+        "OrderStatusProps",
+        "OrderStatusState",
+        "OrderStatusVariant"
+      ],
+      "id": "packages/components/src/patterns/order-status.tsx",
+      "import_package": "@agency/components",
+      "name": "order-status",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: OrderStatusVariant;\n  orderNumber: ReactNode;\n  orderLabel?: ReactNode;\n  status: OrderStatusState;\n  statusLabel?: ReactNode;\n  heading?: ReactNode;\n  headingAs?: \"h1\" | \"h2\" | \"h3\";\n  description?: ReactNode;\n  events?: OrderStatusEvent[];\n  estimatedWindow?: ReactNode;\n  estimatedLabel?: ReactNode;\n  updatedAt?: string;\n  updatedAtLabel?: ReactNode;\n  timezone?: string;\n  supportAction?: ReactNode;\n  cancelAction?: ReactNode;\n  actionsLabel?: string;\n  unknownMessage?: ReactNode;",
+          "name": "OrderStatusProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ad0bfba54edf783fa505d782fc0c648c71613e89630020e2e4c9839b9edc3680",
+      "source": "packages/components/src/patterns/order-status.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "PricingBilling",
+        "PricingBillingLabels",
+        "PricingComparison",
+        "PricingComparisonProps",
+        "PricingComparisonVariant",
+        "PricingPlan",
+        "PricingPlanFeature"
+      ],
+      "id": "packages/components/src/patterns/pricing-comparison.tsx",
+      "import_package": "@agency/components",
+      "name": "pricing-comparison",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: PricingComparisonVariant;\n  heading?: ReactNode;\n  description?: ReactNode;\n  plans: readonly PricingPlan[];\n  /** Controlled billing period. */\n  billing?: PricingBilling;\n  /** Initial period when uncontrolled. Defaults to `monthly`. */\n  defaultBilling?: PricingBilling;\n  onBillingChange?: (billing: PricingBilling) => void;\n  billingLabel?: string;\n  billingLabels?: Partial<PricingBillingLabels>;\n  /** Neutral badge label used when a featured plan supplies no badge. */\n  featuredLabel?: ReactNode;\n  footnote?: ReactNode;\n  tableCaption?: string;\n  tableLabel?: string;\n  featureColumnLabel?: string;",
+          "name": "PricingComparisonProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "2f378577018139544bfd55ad6aea236888d2cb867e8f31b8e9d488b349114ad9",
+      "source": "packages/components/src/patterns/pricing-comparison.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "ProductGrid",
+        "ProductGridColumns",
+        "ProductGridProps",
+        "ProductGridVariant"
+      ],
+      "id": "packages/components/src/patterns/product-grid.tsx",
+      "import_package": "@agency/components",
+      "name": "product-grid",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: ProductGridVariant;\n  eyebrow?: ReactNode;\n  heading?: ReactNode;\n  description?: ReactNode;\n  /** \"View all\" destination; omit when the grid is the whole result set. */\n  action?: ReactNode;\n  /** Composed product cards. The adapter owns catalogue data and availability. */\n  items: readonly ReactNode[];\n  columns?: ProductGridColumns;\n  /** Reserves card geometry while the real result set is in flight. */\n  loading?: boolean;\n  loadingCount?: number;\n  /** Confirmed zero-result composition. Do not style it as an error. */\n  empty?: ReactNode;\n  /** Accessible label for the product list itself. */\n  listLabel?: string;",
+          "name": "ProductGridProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "802fc3a6568ec818682edabe310524dabf6ba1006c0e23f9d2c8142585a9a345",
+      "source": "packages/components/src/patterns/product-grid.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "PurchaseAvailability",
+        "PurchaseAvailabilityInfo",
+        "PurchasePanel",
+        "PurchasePanelProps",
+        "PurchasePanelRating",
+        "PurchasePanelVariant",
+        "PurchasePanelVariantGroup"
+      ],
+      "id": "packages/components/src/patterns/purchase-panel.tsx",
+      "import_package": "@agency/components",
+      "name": "purchase-panel",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: PurchasePanelVariant;\n  title: ReactNode;\n  /** Heading level for the product title. Defaults to `h2`. */\n  titleAs?: \"h1\" | \"h2\" | \"h3\";\n  vendor?: ReactNode;\n  /** Payable amount in the major currency unit. */\n  price: number;\n  currency?: string;\n  locale?: string | string[];\n  /** Localised amount override supplied by the platform adapter. */\n  formattedPrice?: string;\n  compareAtPrice?: number;\n  compareAtFormatted?: string;\n  discountLabel?: string;\n  priceNote?: ReactNode;\n  rating?: PurchasePanelRating | null;\n  availability: PurchaseAvailabilityInfo | PurchaseAvailability;\n  /** One entry per product option, rendered with `VariantPicker`. */\n  variants?: PurchasePanelVariantGroup[];\n  quantity?: number;\n  defaultQuantity?: number;\n  minQuantity?: number;\n  maxQuantity?: number;\n  quantityLabel?: string;\n  quantityName?: string;\n  onQuantityChange?: (value: number) => void;\n  /** Full control over the primary action. It is disabled while sold out. */\n  primaryAction?: ReactNode;\n  submitLabel?: ReactNode;\n  secondaryAction?: ReactNode;\n  /** Delivery estimate slot. Use `DeliveryPromise` for real estimates. */\n  delivery?: ReactNode;\n  description?: ReactNode;\n  note?: ReactNode;\n  pending?: boolean;\n  error?: ReactNode;\n  onSubmit?: FormEventHandler<HTMLFormElement>;",
+          "name": "PurchasePanelProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "03ad427ed3f552608e96dd1ec69bc6569cccc1638e60b02fa69a0630c67340e6",
+      "source": "packages/components/src/patterns/purchase-panel.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "SiteFooter",
+        "SiteFooterBrand",
+        "SiteFooterContact",
+        "SiteFooterGroup",
+        "SiteFooterLink",
+        "SiteFooterLogo",
+        "SiteFooterProps",
+        "SiteFooterSocial",
+        "SiteFooterVariant"
+      ],
+      "id": "packages/components/src/patterns/site-footer.tsx",
+      "import_package": "@agency/components",
+      "name": "site-footer",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: SiteFooterVariant;\n  brand?: SiteFooterBrand;\n  groups?: readonly SiteFooterGroup[];\n  contact?: SiteFooterContact;\n  social?: readonly SiteFooterSocial[];\n  legalLinks?: readonly SiteFooterLink[];\n  copyright?: ReactNode;\n  /** A real, caller-owned signup form. The footer never submits by itself. */\n  newsletter?: ReactNode;\n  /** Caller-owned payment marks. The footer only displays reported methods. */\n  paymentMethods?: ReactNode;\n  socialLabel?: string;\n  legalLabel?: string;\n  paymentsLabel?: string;\n  containerClassName?: string;",
+          "name": "SiteFooterProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "51f9ca749533e577e881045fdfcf6436889f1cf7d303cc3be23d4e117e99f473",
+      "source": "packages/components/src/patterns/site-footer.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "TestimonialAvatar",
+        "TestimonialColumns",
+        "TestimonialItem",
+        "TestimonialSection",
+        "TestimonialSectionProps",
+        "TestimonialSource",
+        "TestimonialVariant"
+      ],
+      "id": "packages/components/src/patterns/testimonial.tsx",
+      "import_package": "@agency/components",
+      "name": "testimonial",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: TestimonialVariant;\n  items: readonly TestimonialItem[];\n  heading?: ReactNode;\n  description?: ReactNode;\n  columns?: TestimonialColumns;",
+          "name": "TestimonialSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "6a05f03600ab43b362d4036cfcfac4b53ec62a6ab0dc4fbdef2193b4695285a0",
+      "source": "packages/components/src/patterns/testimonial.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "TrustSignal",
+        "TrustSignals",
+        "TrustSignalsProps",
+        "TrustSignalsVariant"
+      ],
+      "id": "packages/components/src/patterns/trust-signals.tsx",
+      "import_package": "@agency/components",
+      "name": "trust-signals",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: TrustSignalsVariant;\n  heading?: ReactNode;\n  /** Real, verifiable service facts. Never fabricate a claim. */\n  signals: readonly TrustSignal[];",
+          "name": "TrustSignalsProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "d781840640b2e0ddf12254acc0d379a7c620cf5f576c86719b2ebc40c5daf7cf",
+      "source": "packages/components/src/patterns/trust-signals.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    }
+  ],
+  "count": 82,
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "shopify",
+  "schema_version": 1,
+  "source_fingerprint": "210f2af8aa360e3f34892fca6190f4353a0fbf3e4171ce11c84817b556427236"
+}

@@ -14,3 +14,12 @@ coverage/
 playwright-report/
 test-results/
 .DS_Store
+
+# Local harness transient state and Python caches
+__pycache__/
+*.pyc
+context/state/coordinator.lock
+context/evidence/**/*.raw.log
+
+# Local inventory readers/writers coordinate through this transient lock.
+context/state/inventory.lock

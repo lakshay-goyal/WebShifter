@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness requirements",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "source",
+      "acceptance_criteria"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source": {
+        "type": "string",
+        "minLength": 1
+      },
+      "acceptance_criteria": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "selected",
+          "blocked",
+          "implemented",
+          "verified",
+          "excluded"
+        ]
+      },
+      "rationale": {
+        "type": "string",
+        "minLength": 1
+      },
+      "surfaces": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "web",
+            "admin",
+            "ios",
+            "android",
+            "api",
+            "background",
+            "external"
+          ]
+        }
+      }
+    }
+  }
+}

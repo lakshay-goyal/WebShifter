@@ -40,7 +40,7 @@ import type { Route } from "./+types/sections";
 
 const SECTIONS_QUERY = gql(
   `
-    query SectionsPreview {
+    query SectionsPreview($country: CountryCode, $language: LanguageCode) @inContext(country:$country, language:$language) {
       products(first: 12, sortKey: CREATED_AT, reverse: true) {
         nodes {
           ...ProductCard

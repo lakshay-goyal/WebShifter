@@ -1,5 +1,6 @@
 import {
   type CacheInstance,
+  type I18nConfig,
   createShopifyRequestContext,
   createStorefrontClient,
   type PublicStorefrontClient,
@@ -27,8 +28,8 @@ export function createRequestStorefrontClient(
   env: Env,
   cache: CacheInstance,
   waitUntil: ExecutionContext["waitUntil"],
+  i18n: I18nConfig = storefrontConfig.i18n,
 ): RequestStorefrontClient {
-  const { i18n } = storefrontConfig;
 
   if (shouldUseMockShop(env)) {
     return createStorefrontClient({

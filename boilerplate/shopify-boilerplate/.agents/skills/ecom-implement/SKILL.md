@@ -1,0 +1,21 @@
+---
+name: ecom-implement
+description: Implement a tested Shopify client feature with existing components, admin-bound settings and bounded workers.
+---
+
+# ecom-implement — Shopify
+
+Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Read only the relevant records from `context/knowledge/` before opening source.
+
+Require task ownership, contracts, design and red/regression baseline. Read the named inventory entries then their actual source. Reuse packages/components, storefront sections and commerce-core before adding duplicate behavior. Pass client values from verified admin-backed models; never introduce client copy/assets/rules as component defaults. Route selected custom service/mobile work to their skills.
+
+Parallelize independent owned paths with coordinator leases; default 2–3 workers, normal cap 5, exceptional cap 10, effective cap limited by runtime. No uncontrolled nested workers. Preserve Shopify auth/webhook helpers, server-only credentials and buyer/request isolation; Oxygen consumers must remain Web API compatible. Check GraphQL errors and mutation userErrors. Implement provider configuration and activation tasks separately from code completion.
+
+Run tests green, refactor, review new literals and update affected knowledge. Merge workers sequentially, then rerun integrated tests. Workers return scoped results; coordinator alone updates shared state and handoff. Never weaken assertions or claim live success from mocked tests.
+
+## Packaging and completion
+
+Complexity: **complex**. Suggested supporting subfolders: **2–3 (up to 4 only when each has a concrete use)**. Apply the shared folder/worker guidance in WORKFLOW.md.
+
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.

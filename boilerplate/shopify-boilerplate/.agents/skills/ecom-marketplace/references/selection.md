@@ -1,0 +1,13 @@
+# Shopify marketplace selection
+
+Use this only for services in the actual client PRD. No app is universally recommended and no recorded price is permanently current.
+
+1. Read mandatory requirement IDs, chosen storefront/native surfaces, existing services, forecast volumes, currency and budget. Inspect native Shopify capabilities first and existing approved subscriptions second.
+2. Search the [official Shopify App Store](https://apps.shopify.com/). Inspect full listings and vendor primary documentation for candidate fit. Search results, stars and “free to install” labels do not establish price or compatibility.
+3. For each realistic candidate, record listing/vendor URLs and retrieval date, mandatory requirement pass/fail/unknown, Hydrogen API/SDK integration, native compatibility, target eligibility, permissions/customer-data access, merchant settings, maintenance/support and uninstall/export behavior.
+4. Compare recurring fees, billing currency, annual commitment, installation fees, metered/contact/order usage, transaction/revenue share, required higher plan, paid API access, implementation work and maintenance. Calculate expected and high-usage monthly/annual total cost from client assumptions. Unknowns stay unknown. If the free tier lacks required headless API access, it is not a qualifying free option.
+5. Reject candidates missing mandatory requirements; select the least total-cost qualifying option within the client's constraints. Explain tradeoffs and sensitivity to usage. Prefer existing paid infrastructure when it reduces total cost without compromising requirements. An explicitly named provider is a constraint; alternatives require an explicit scope decision.
+6. Prototype uncertain integration in a development environment before treating it as supported. Record authenticated API, webhook, native or theme-only limits. Theme app blocks do not automatically render inside Hydrogen.
+7. Write a concrete selected plan, cost/limits and installation/activation procedure. Make any missing subscription/install permission explicit only after preparing that result. Do not install or subscribe outside existing authorization. If none qualifies, use ecom-service with a build-versus-buy rationale.
+
+`context/services/marketplace.json` should contain requirement_ids, candidates, selected_candidate, selection_rationale, forecast_assumptions, unresolved_questions and verified_at. Each candidate retains evidence URLs, costs/units and compatibility details rather than a single unverifiable score. Revalidate price/availability immediately before purchasing or enabling a service.

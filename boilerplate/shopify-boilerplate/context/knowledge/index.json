@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "components": 82,
+    "features": 15,
+    "section_source_files": 19,
+    "section_types": 20,
+    "services": 18,
+    "source_files": 707,
+    "tests": 28
+  },
+  "files": [
+    "components.json",
+    "sections.json",
+    "features.json",
+    "services.json",
+    "repo-map.json",
+    "test-map.json",
+    "dependency-map.json",
+    "source-index.json"
+  ],
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "shopify",
+  "read_first": "Use find <query> for a small packet; load individual records then owning source.",
+  "schema_version": 1,
+  "source_fingerprint": "210f2af8aa360e3f34892fca6190f4353a0fbf3e4171ce11c84817b556427236"
+}

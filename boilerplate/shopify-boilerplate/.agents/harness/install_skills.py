@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Expose canonical .agents skills to a project runner without duplicating them."""
+import argparse
+from pathlib import Path
+
+def install(root, runner, check=False):
+    root=Path(root).resolve()
+    if runner not in {'claude', 'opencode'}: raise ValueError('Unknown runner')
+    base=root/('.claude' if runner=='claude' else '.opencode')
+    for path in [root/'.agents', root/'.agents/skills', root/'.agents/harness', base, base/'skills']:
+        if path.is_symlink(): raise ValueError('Refusing symlink ancestor: '+str(path))
+    pairs=[(base/'harness',root/'.agents/harness')]
+    pairs += [(base/'skills'/d.name,d) for d in sorted((root/'.agents/skills').iterdir()) if d.is_dir() and not d.is_symlink() and (d/'SKILL.md').is_file() and not (d/'SKILL.md').is_symlink()]
+    for link,target in pairs:
+        if link.is_symlink() and link.resolve()==target.resolve(): continue
+        if link.exists() or link.is_symlink(): raise ValueError('Refusing to replace existing path: '+str(link))
+    if not check:
+        import os
+        for link,target in pairs:
+            if link.is_symlink(): continue
+            link.parent.mkdir(parents=True,exist_ok=True)
+            link.symlink_to(os.path.relpath(target,link.parent),target_is_directory=True)
+    return len(pairs)-1
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
+    p.add_argument('--runner',choices=['claude','opencode'],required=True)
+    p.add_argument('--check',action='store_true')
+    a=p.parse_args()
+    try: print(str(install(a.root,a.runner,a.check))+' skills '+('available to link' if a.check else 'linked'))
+    except ValueError as e: p.exit(1,str(e)+'\n')
+if __name__=='__main__': main()

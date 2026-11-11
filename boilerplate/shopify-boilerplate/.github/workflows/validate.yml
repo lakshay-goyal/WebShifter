@@ -20,6 +20,16 @@ jobs:
         with:
           bun-version: ${{ steps.bun.outputs.version }}
       - run: bun install --frozen-lockfile
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun run harness:check
+      - run: bun run harness:test
+      - run: bun run harness validate
+      - run: python3 .agents/harness/inventory.py --check
+      - run: bun run --cwd apps/admin prisma generate
+      - run: bun test tests/client-readiness
+      - run: python3 tests/client-readiness/test_admin_database.py
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build

@@ -1,3 +1,9 @@
+## Agency deployment and merchant settings
+
+Use [the workspace-aware deployment runbook](../../docs/runbooks/admin-deployment.md) for the supported Node24/Bun single-replica container with durable SQLite and verified backup tooling. The inherited Shopify template instructions below are background, not a standalone npm Docker recipe.
+
+Use [the merchant settings runbook](../../docs/runbooks/merchant-settings.md) for the new owner-only content/design editor, scope setup, publication and live acceptance checks. The sample product-creation page has been removed.
+
 # Shopify App Template - React Router
 
 This is a template for building a [Shopify app](https://shopify.dev/docs/apps/getting-started) using [React Router](https://reactrouter.com/). It was forked from the [Shopify Remix app template](https://github.com/Shopify/shopify-app-template-remix) and converted to React Router.

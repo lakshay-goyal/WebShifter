@@ -1,3 +1,4 @@
+import {readGraphqlData} from "@agency/commerce-core";
 import { gql, type StorefrontApi } from "@shopify/hydrogen";
 import type { StorefrontClient } from "@shopify/hydrogen";
 
@@ -7,7 +8,7 @@ export const COLLECTIONS_PAGE_SIZE = 12;
 
 export const COLLECTIONS_QUERY = gql(
   `
-    query CollectionsList($first: Int!, $after: String) {
+    query CollectionsList($first: Int!, $after: String, $country: CountryCode, $language: LanguageCode) @inContext(country:$country, language:$language) {
       collections(first: $first, after: $after) {
         pageInfo {
           hasNextPage
@@ -37,7 +38,8 @@ export async function loadCollectionsPage({
     after: url.searchParams.get("after") || null,
   };
 
-  const { data } = await storefrontClient.graphql(COLLECTIONS_QUERY, { variables });
+  const result = await storefrontClient.graphql(COLLECTIONS_QUERY, { variables });
+  const data = readGraphqlData(result);
 
   return {
     collections: data?.collections ?? {

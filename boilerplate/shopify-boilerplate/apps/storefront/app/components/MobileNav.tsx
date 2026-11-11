@@ -4,7 +4,7 @@ import { closeMobileNavDrawer, MOBILE_NAV_DRAWER_ID, openDialogFallback } from "
 
 import { TextLink } from "./ui";
 
-export function MobileNav() {
+export function MobileNav({navigation}: {navigation:readonly {title:string;url:string}[]}) {
   return (
     <dialog
       id={MOBILE_NAV_DRAWER_ID}
@@ -39,16 +39,7 @@ export function MobileNav() {
         <div className="flex-1 overflow-y-auto p-4">
           <nav aria-label="Mobile navigation">
             <ul role="list" className="flex flex-col">
-              <li>
-                <TextLink
-                  to="/collections"
-                  variant="navigation"
-                  className="min-h-touch-target flex items-center text-xl font-normal hover:no-underline"
-                  onClick={() => closeMobileNavDrawer()}
-                >
-                  Collections
-                </TextLink>
-              </li>
+              {navigation.map(item=><li key={item.url}><TextLink to={item.url} variant="navigation" className="min-h-touch-target flex items-center text-xl" onClick={()=>closeMobileNavDrawer()}>{item.title}</TextLink></li>)}
             </ul>
           </nav>
         </div>

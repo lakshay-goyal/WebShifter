@@ -3,8 +3,9 @@ name = "Workflow Action"
 handle = "workflow-action"
 type = "flow_action"
 
-description = "Your description"
-runtime_url = "https://url.com/api/execute"
+description = "Unconfigured service scaffold. Configuration is rejected until a client service is implemented."
+runtime_url = "/api/flow-action"
+validation_url = "/api/flow-action"
 
 [settings]
 

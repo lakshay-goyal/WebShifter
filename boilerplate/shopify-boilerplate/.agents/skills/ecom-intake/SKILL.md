@@ -1,0 +1,19 @@
+---
+name: ecom-intake
+description: Read all client PRD and toolbook requirements, including services and mobile deliverables, and generate questions.
+---
+
+# ecom-intake — Shopify
+
+Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Read only the relevant records from `context/knowledge/` before opening source.
+
+Read every document under context/intake, using a coverage ledger for long documents. Extract company/audience/genre, positioning, markets, locale/currency, product types, design constraints, workflows, integrations, budget, launch scope and operating owner. Treat responsive web as required; distinguish native iOS/Android, PWA and responsive web. Include non-storefront services such as CRM, fulfillment, ERP, booking, support, email, analytics, automations, reporting and custom apps whenever the PRD requires them.
+
+Write context/client-profile.json, requirements.json and intake-coverage.json. Give each requirement a stable ID, provenance, measurable criteria, target surface and dependencies. Generate context/questions.md only for missing/conflicting information; preserve existing answers. Each question explains why it matters and which task it blocks. Explicit client provider choices constrain marketplace research; never silently substitute. Continue independent work while questions are pending. Exit with every PRD section accounted for and no omitted service hidden behind a generic ecommerce label.
+
+## Packaging and completion
+
+Complexity: **medium**. Suggested supporting subfolders: **1–2**. Apply the shared folder/worker guidance in WORKFLOW.md.
+
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.

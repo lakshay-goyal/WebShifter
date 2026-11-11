@@ -300,3 +300,5 @@ Read [[00-Start/Home]] for onboarding and [[00-Start/Task Router]] for task-size
 ## Related notes
 
 [[log]] · [[00-Start/Home]]
+
+- [[01-Repository/Client Harness]] — version 2 slice history, current acceptance, reviewed exports and source catalogs.

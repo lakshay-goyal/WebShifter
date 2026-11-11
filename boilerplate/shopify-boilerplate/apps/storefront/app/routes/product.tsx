@@ -1,3 +1,4 @@
+import {readGraphqlData} from "@agency/commerce-core";
 import {
   Accordion,
   AccordionContent,
@@ -71,7 +72,7 @@ const PRODUCT_VARIANT_FRAGMENT = gql(`
 
 const PRODUCT_QUERY = gql(
   `
-    query ProductPage($handle: String!, $selectedOptions: [SelectedOptionInput!]!) {
+    query ProductPage($handle: String!, $selectedOptions: [SelectedOptionInput!]!, $country: CountryCode, $language: LanguageCode) @inContext(country:$country, language:$language) {
       product(handle: $handle) {
         id
         handle
@@ -169,9 +170,9 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
   const selectedOptions = getSelectedProductOptions({
     searchParams: new URL(request.url).searchParams,
   });
-  const { data } = await storefrontClient.graphql(PRODUCT_QUERY, {
+  const data = readGraphqlData(await storefrontClient.graphql(PRODUCT_QUERY, {
     variables: { handle, selectedOptions },
-  });
+  }));
 
   if (!data?.product) throw new Response("Not Found", { status: 404 });
 

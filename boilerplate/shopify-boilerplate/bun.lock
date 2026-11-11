@@ -14,6 +14,7 @@
     "apps/admin": {
       "name": "@agency/admin",
       "dependencies": {
+        "@agency/commerce-core": "workspace:*",
         "@prisma/client": "^6.19.0",
         "@react-router/dev": "7.18.2",
         "@react-router/fs-routes": "7.18.2",
@@ -185,6 +186,7 @@
       "version": "1.0.0",
       "dependencies": {
         "@agency/commerce": "workspace:*",
+        "@agency/commerce-core": "workspace:*",
         "@agency/design-tokens": "workspace:*",
         "@shopify/checkout-kit-protocol": "workspace:*",
         "@shopify/checkout-kit-react-native": "4.0.0",

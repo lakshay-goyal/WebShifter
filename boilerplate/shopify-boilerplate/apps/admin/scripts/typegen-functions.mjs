@@ -11,8 +11,8 @@ const extensions = [
 
 for (const extension of extensions) {
   const result = spawnSync(
-    'bunx',
-    ['shopify', 'app', 'function', 'typegen'],
+    'bun',
+    ['x', 'shopify', 'app', 'function', 'typegen'],
     {cwd: new URL(`../${extension}`, import.meta.url), stdio: 'inherit'},
   );
   if (result.status !== 0) process.exit(result.status ?? 1);

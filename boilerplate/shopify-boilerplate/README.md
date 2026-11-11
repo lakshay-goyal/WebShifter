@@ -187,3 +187,22 @@ so installs stay reproducible. Remove it when Shopify publishes the package.
 
 See `docs/activation.md` and `docs/completion-record.md` for the detailed
 checklists.
+
+## Client-generation harness
+
+Use [the executable harness guide](.agents/harness/README.md) for the complete
+PRD → marketplace/service selection → responsive/admin-editable design → TDD
+→ review → end-to-end verification → delivery workflow. Eighteen platform-specific
+skills live in `.agents/skills/`; all client inputs, generated context and evidence
+live in `context/`. Start a client in an isolated scaffold, then run:
+
+```sh
+bun run harness resume
+bun run harness:find hero
+bun run harness:check
+bun run harness:test
+```
+
+Python 3.10+ on macOS/Linux is required for local harness tools. The harness records
+and validates evidence; the coding agent executes application/provider/browser work.
+Existing template content is not certified dashboard-editable by installing the harness.

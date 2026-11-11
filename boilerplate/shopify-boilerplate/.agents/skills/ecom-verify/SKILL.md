@@ -1,0 +1,22 @@
+---
+name: ecom-verify
+description: Verify Shopify customer journeys, selected services, responsive/native surfaces and dashboard-driven changes.
+---
+
+# ecom-verify — Shopify
+
+Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Read only the relevant records from `context/knowledge/` before opening source.
+
+Create context/verification.json mapping each selected requirement to current evidence. Run applicable platform checks, then browser catalog/search -> product/variant -> cart -> test checkout -> persisted order and selected account/notification flows. Verify failure paths, stock, discounts, locale/currency, guest/authenticated isolation and provider callbacks where scoped.
+
+Verify every selected non-commerce service through its real boundary: actual email arrival, CRM receipt, automation effect, consent/network behavior, webhook duplicate/retry, reporting, or other PRD criteria. For each editability binding require source/manifest review, integration mutation/readback and dashboard edit/publish/refresh/revert without deploy; cover brand tokens, media and layout as well as text. Include representative mobile/tablet/desktop and native device evidence when selected.
+
+Store sanitized commands, screenshots, logs, versions and fingerprints in context/evidence. Distinguish passed/failed/blocked/skipped/not_applicable. Mock checkout cannot prove a real order; hidden external design-system skip cannot count as parity. Missing provider/device evidence blocks affected readiness.
+
+## Packaging and completion
+
+Complexity: **complex**. Suggested supporting subfolders: **2–3 (up to 4 only when each has a concrete use)**. Apply the shared folder/worker guidance in WORKFLOW.md.
+
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
+Write `context/acceptance.json` listing every selected requirement, surface and service plus current task acceptance_evidence. Historical red logs remain at their original revision.

@@ -1,0 +1,314 @@
+{
+  "count": 18,
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "shopify",
+  "schema_version": 1,
+  "services": [
+    {
+      "activation": "unknown",
+      "api_versions": [
+        "2026-10"
+      ],
+      "id": "apps/admin/extensions/account-tools/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "account-tools",
+      "review_depth": "static-extraction",
+      "sha256": "be91638ca07ce65164637d1c1efb3ffa03e18f62a0092a574eea24e2cdfe67b7",
+      "source": "apps/admin/extensions/account-tools/shopify.extension.toml",
+      "targets": [
+        "customer-account.order-status.block.render"
+      ],
+      "types": [
+        "ui_extension"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [],
+      "id": "apps/admin/extensions/analytics-pixel/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "analytics-pixel",
+      "review_depth": "static-extraction",
+      "sha256": "993dd010caae0871b0d34db0e312b810f54c0e0f32b3304273077a29bb93e2b6",
+      "source": "apps/admin/extensions/analytics-pixel/shopify.extension.toml",
+      "targets": [],
+      "types": [
+        "web_pixel_extension",
+        "object",
+        "single_line_text_field"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [
+        "2026-07"
+      ],
+      "id": "apps/admin/extensions/cart-validation/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "cart-validation",
+      "review_depth": "static-extraction",
+      "sha256": "65e2d9c1c4478e5e4de8afa8912ba803d535b0fe64f4c2f93d106f873625f4bb",
+      "source": "apps/admin/extensions/cart-validation/shopify.extension.toml",
+      "targets": [],
+      "types": [
+        "function"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [
+        "2026-10"
+      ],
+      "id": "apps/admin/extensions/checkout-tools/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "checkout-tools",
+      "review_depth": "static-extraction",
+      "sha256": "eb690abbbe2f2bb78fa33f681cf9caf962a30d1e2e1b701c4e7fd2ecc7342cfd",
+      "source": "apps/admin/extensions/checkout-tools/shopify.extension.toml",
+      "targets": [
+        "purchase.checkout.block.render"
+      ],
+      "types": [
+        "ui_extension"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [
+        "2026-07"
+      ],
+      "id": "apps/admin/extensions/delivery-rules/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "delivery-rules",
+      "review_depth": "static-extraction",
+      "sha256": "f7eb6431462adf104ac8296ad5d056499000160193e9e5c2fbfe15f7e2370359",
+      "source": "apps/admin/extensions/delivery-rules/shopify.extension.toml",
+      "targets": [],
+      "types": [
+        "function"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [
+        "2026-07"
+      ],
+      "id": "apps/admin/extensions/discount-rules/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "discount-rules",
+      "review_depth": "static-extraction",
+      "sha256": "4bd5e0dd6292ca8c8b3ad70d72e14d393e6637e1b03c74ddfc63e4def747a81a",
+      "source": "apps/admin/extensions/discount-rules/shopify.extension.toml",
+      "targets": [],
+      "types": [
+        "function"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [
+        "2026-07"
+      ],
+      "id": "apps/admin/extensions/merchant-tools/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "merchant-tools",
+      "review_depth": "static-extraction",
+      "sha256": "eefa54a929811b86c9bc0dfb13ab017c301c3b5f3e059074d8d2a45c512fcb5f",
+      "source": "apps/admin/extensions/merchant-tools/shopify.extension.toml",
+      "targets": [
+        "admin.product-details.action.render"
+      ],
+      "types": [
+        "ui_extension"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [
+        "2026-07"
+      ],
+      "id": "apps/admin/extensions/payment-rules/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "payment-rules",
+      "review_depth": "static-extraction",
+      "sha256": "df1a9e9de67f25cdb32a5e0ab8e451b9392ef59e508c0f2dad627b3345327d5c",
+      "source": "apps/admin/extensions/payment-rules/shopify.extension.toml",
+      "targets": [],
+      "types": [
+        "function"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [
+        "2026-10"
+      ],
+      "id": "apps/admin/extensions/pos-tools/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "pos-tools",
+      "review_depth": "static-extraction",
+      "sha256": "a41b3f4a006d3b77aba2867f14cf51856eaed3f38bc5521f3c818e771178d376",
+      "source": "apps/admin/extensions/pos-tools/shopify.extension.toml",
+      "targets": [
+        "pos.product-details.action.render",
+        "pos.product-details.block.render"
+      ],
+      "types": [
+        "ui_extension"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [],
+      "id": "apps/admin/extensions/post-purchase/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "post-purchase",
+      "review_depth": "static-extraction",
+      "sha256": "b53947159dc2cd2ddf272db5be922cb6ed430b09a983547426fc01cbdc65e95c",
+      "source": "apps/admin/extensions/post-purchase/shopify.extension.toml",
+      "targets": [],
+      "types": [
+        "checkout_post_purchase"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [],
+      "id": "apps/admin/extensions/sidekick-actions/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "sidekick-actions",
+      "review_depth": "static-extraction",
+      "sha256": "5d28c6544c5c411e7bc40dd920d38a281550ba763132d96e5bd6acce975992ce",
+      "source": "apps/admin/extensions/sidekick-actions/shopify.extension.toml",
+      "targets": [
+        "admin.app.intent.link"
+      ],
+      "types": [
+        "admin_link",
+        "application/email"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [
+        "2025-10"
+      ],
+      "id": "apps/admin/extensions/sidekick-data/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "sidekick-data",
+      "review_depth": "static-extraction",
+      "sha256": "24bf970c945dc1e0f2e40fcf62712e5a227e8197450d65cb1879990982c5c9cb",
+      "source": "apps/admin/extensions/sidekick-data/shopify.extension.toml",
+      "targets": [
+        "admin.app.tools.data"
+      ],
+      "types": [
+        "ui_extension"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [],
+      "id": "apps/admin/extensions/workflow-action/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "workflow-action",
+      "review_depth": "static-extraction",
+      "sha256": "1e61e4c49f1e6051aa8c78c4e4d5bfbf9851b4fcb1eff9f7799286dc53dea798",
+      "source": "apps/admin/extensions/workflow-action/shopify.extension.toml",
+      "targets": [],
+      "types": [
+        "flow_action"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "api_versions": [],
+      "id": "apps/admin/extensions/workflow-event/shopify.extension.toml",
+      "implementation": "scaffold-or-implementation-needs-review",
+      "kind": "shopify-extension",
+      "name": "workflow-event",
+      "review_depth": "static-extraction",
+      "sha256": "eb73bb2aadb9c84b658bd8e856cec817db9282a94c86569eb194dd3abef937e1",
+      "source": "apps/admin/extensions/workflow-event/shopify.extension.toml",
+      "targets": [],
+      "types": [
+        "flow_trigger"
+      ],
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "id": "app:storefront",
+      "implementation": "implemented-needs-client-verification",
+      "name": "storefront",
+      "source": "apps/storefront",
+      "verification": "not_run"
+    },
+    {
+      "activation": "unknown",
+      "id": "app:admin",
+      "implementation": "implemented-needs-installation",
+      "name": "admin",
+      "source": "apps/admin",
+      "verification": "not_run"
+    },
+    {
+      "activation": "unknown",
+      "id": "app:mobile",
+      "implementation": "scaffold-needs-device-verification",
+      "name": "mobile",
+      "source": "apps/mobile",
+      "verification": "not_run"
+    },
+    {
+      "activation": "unknown",
+      "id": "app:agent-service",
+      "implementation": "health-shell",
+      "name": "agent-service",
+      "source": "apps/agent-service",
+      "verification": "not_run"
+    }
+  ],
+  "source_fingerprint": "210f2af8aa360e3f34892fca6190f4353a0fbf3e4171ce11c84817b556427236"
+}

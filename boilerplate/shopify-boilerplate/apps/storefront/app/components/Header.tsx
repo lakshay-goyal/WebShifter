@@ -28,7 +28,7 @@ function displayCount(count: number) {
   return count > 99 ? "99+" : String(count);
 }
 
-export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
+export function Header({ shopInfo,navigation }: { shopInfo: StorefrontShop;navigation:readonly {title:string;url:string}[] }) {
   const totalQuantity = useCart((state) => state.data.totalQuantity);
   const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
   const logo = shopInfo.logo;
@@ -100,15 +100,7 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
           label="Main navigation"
           className="mx-8 hidden min-w-0 flex-1 items-center overflow-x-auto md:flex [&>ul]:items-center [&>ul]:gap-8"
         >
-          <li>
-            <TextLink
-              to="/collections"
-              variant="navigation"
-              className="shrink-0 text-sm font-normal whitespace-nowrap hover:no-underline"
-            >
-              Collections
-            </TextLink>
-          </li>
+          {navigation.map(item=><li key={item.url}><TextLink to={item.url} variant="navigation">{item.title}</TextLink></li>)}
         </HeaderNav>
       }
       actions={
@@ -152,7 +144,7 @@ export function Header({ shopInfo }: { shopInfo: StorefrontShop }) {
         </>
       }
     >
-      <MobileNav />
+      <MobileNav navigation={navigation} />
     </SiteHeader>
   );
 }

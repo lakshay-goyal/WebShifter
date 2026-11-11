@@ -22,3 +22,12 @@
 - Run affected type/build/test checks and record manual Shopify verification.
 - Use separate client repositories from this template; never reuse client credentials.
 - Do not use parallel agents unless the user explicitly requests them.
+
+## Client generation harness
+
+- Start workflow work at `.agents/harness/README.md` and `.agents/harness/CONTRACT.md`; platform-specific skills are `.agents/skills/ecom-*/SKILL.md`.
+- Keep all client PRD/toolbook, questions, assets, product data, inventories, decisions and evidence in `context/`. Use a separate client repository; never store another client's private inputs in this template.
+- Query `python3 .agents/harness/inventory.py --find <term> --limit 5` before broad source exploration; scan on source drift. Static extraction is not behavioral proof.
+- Track every PRD service and selected web/native/admin surface, including non-commerce scope. Research current official marketplace options before building equivalent custom functionality.
+- Client-controlled content, branding, assets and business settings require real dashboard persistence and runtime consumers. Gate delivery on source audit, admin save/readback and cross-surface propagation evidence. Existing template literals are not automatically compliant.
+- Run `bun run harness:check` and `bun run harness:test` after harness changes. Stage state and worker leases use the local CLI; only the coordinator writes shared state.

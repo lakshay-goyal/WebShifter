@@ -19,3 +19,6 @@ export * from "./search";
 export * from "./recommendations";
 export * from "./seo";
 export * from "./validation";
+
+export * from "./graphql";
+export * from "./settings";

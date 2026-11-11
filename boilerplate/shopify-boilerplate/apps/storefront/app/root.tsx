@@ -1,3 +1,6 @@
+import { parseStoreSettings, settingsCss } from "@agency/commerce-core";
+import type { I18nConfig } from "@shopify/hydrogen";
+import { loadStoreSettings, settingsContext } from "~/lib/settings";
 import { handleShopifyRedirects, handleShopifyRoutes } from "@shopify/hydrogen";
 import { ShopifyScripts } from "@shopify/hydrogen/react";
 import type { ReactNode } from "react";
@@ -12,7 +15,10 @@ import {
   useRouteLoaderData,
 } from "react-router";
 
-import { CartAnalyticsTracker, PageViewedTracker } from "~/components/AnalyticsTrackers";
+import {
+  CartAnalyticsTracker,
+  PageViewedTracker,
+} from "~/components/AnalyticsTrackers";
 import { AnnouncementBar } from "~/components/AnnouncementBar";
 import { CartDrawer } from "~/components/CartDrawer";
 import { Footer } from "~/components/Footer";
@@ -20,15 +26,23 @@ import { Header } from "~/components/Header";
 import { SearchDrawer } from "~/components/SearchDrawer";
 import { PageContainer } from "~/components/ui";
 import { CartProvider } from "~/lib/cart";
-import { cartHandlers } from "~/lib/cart-handlers";
+import { cartHandlers, cartReaderContext } from "~/lib/cart-handlers";
 import { parseMoneyAmount } from "~/lib/checkout";
-import { createRequestCustomerAccount, customerAccountContext } from "~/lib/customer-account";
+import {
+  createRequestCustomerAccount,
+  customerAccountContext,
+} from "~/lib/customer-account";
 import { envContext } from "~/lib/env";
 import { predictiveSearchHandlers } from "~/lib/predictive-search-handlers";
 import { loadRootLayout } from "~/lib/root-layout";
 import { routeTemplates } from "~/lib/route-templates";
 import { createEphemeralSessionManager } from "~/lib/session";
-import { analyticsConsent, resolveShopIdentity, storefrontConfig } from "~/lib/shop";
+import {
+  analyticsConsent,
+  resolveShopIdentity,
+  storefrontConfig,
+  shouldUseMockShop,
+} from "~/lib/shop";
 import {
   createRequestStorefrontClient,
   storefrontClientContext,
@@ -47,16 +61,43 @@ export const links: Route.LinksFunction = () => [
 export const middleware: Route.MiddlewareFunction[] = [
   async ({ context, request }, next) => {
     const env = context.get(envContext);
-    const storefrontClient = createRequestStorefrontClient(
+    let storefrontClient = createRequestStorefrontClient(
       request,
       env,
       context.cache,
       context.waitUntil,
     );
+    const settings = shouldUseMockShop(env)
+      ? parseStoreSettings({})
+      : await loadStoreSettings(storefrontClient);
+    const i18n = {
+      country: settings.country,
+      language: settings.language,
+    } as I18nConfig;
+    storefrontClient = createRequestStorefrontClient(
+      request,
+      env,
+      context.cache,
+      context.waitUntil,
+      i18n,
+    );
+    context.set(settingsContext, settings);
     const requestContext = storefrontClient.requestContext;
-    const customerAccount = await createRequestCustomerAccount(request, env, requestContext);
+    const customerAccount = await createRequestCustomerAccount(
+      request,
+      env,
+      requestContext,
+    );
     const sessionManager =
-      customerAccount?.customerAccount.sessionManager ?? createEphemeralSessionManager(request);
+      customerAccount?.customerAccount.sessionManager ??
+      createEphemeralSessionManager(request);
+
+    const selectedCartHandlers = customerAccount?.cartHandlers ?? cartHandlers;
+    context.set(cartReaderContext, () => selectedCartHandlers.get({
+      storefrontClient,
+      request,
+      ...{sessionManager, requestContext},
+    }));
 
     const shopifyRoute = handleShopifyRoutes({
       request,
@@ -65,7 +106,11 @@ export const middleware: Route.MiddlewareFunction[] = [
       storefrontClient,
       routeTemplates,
       handlers: customerAccount
-        ? [cartHandlers, predictiveSearchHandlers, customerAccount.handlers]
+        ? [
+            customerAccount.cartHandlers,
+            predictiveSearchHandlers,
+            customerAccount.handlers,
+          ]
         : [cartHandlers, predictiveSearchHandlers],
     });
 
@@ -73,11 +118,17 @@ export const middleware: Route.MiddlewareFunction[] = [
 
     context.set(storefrontClientContext, storefrontClient);
     context.set(storefrontRequestContext, requestContext);
-    context.set(customerAccountContext, customerAccount?.customerAccount ?? null);
+    context.set(
+      customerAccountContext,
+      customerAccount?.customerAccount ?? null,
+    );
 
     const response = await next();
-    const sessionHeaders = new Headers((await sessionManager.commit?.()) ?? undefined);
-    for (const [name, value] of sessionHeaders) response.headers.append(name, value);
+    const sessionHeaders = new Headers(
+      (await sessionManager.commit?.()) ?? undefined,
+    );
+    for (const [name, value] of sessionHeaders)
+      response.headers.append(name, value);
     if (response.status === 404) {
       const redirect = await handleShopifyRedirects({
         request,
@@ -89,6 +140,7 @@ export const middleware: Route.MiddlewareFunction[] = [
     }
 
     requestContext.applyResponseHeaders(response.headers);
+    response.headers.set("Cache-Control", "no-store");
     return response;
   },
 ];
@@ -96,18 +148,35 @@ export const middleware: Route.MiddlewareFunction[] = [
 export async function loader({ context, request }: Route.LoaderArgs) {
   const env = context.get(envContext);
   const storefrontClient = context.get(storefrontClientContext);
+  const settings = context.get(settingsContext);
   const [cartResult, layout] = await Promise.all([
-    cartHandlers.get({ storefrontClient, request }),
-    loadRootLayout(storefrontClient),
+    context.get(cartReaderContext)(),
+    loadRootLayout(storefrontClient, {
+      mainMenu: settings.main_menu,
+      footerMenu: settings.footer_menu,
+    }),
   ]);
 
   return {
+    settings,
     cartData: cartResult.data,
-    shopInfo: layout.shopInfo,
+    navigation: layout.navigation,
+    footerNavigation: layout.footerNavigation,
+    shopInfo: settings.logo_url
+      ? {
+          ...layout.shopInfo,
+          logo: {
+            url: settings.logo_url,
+            altText: settings.logo_alt,
+            width: null,
+            height: null,
+          },
+        }
+      : layout.shopInfo,
     shopIdentity: resolveShopIdentity(env, layout.shopId),
     currency: layout.currency,
     freeShippingThreshold: parseMoneyAmount(
-      env.PUBLIC_FREE_SHIPPING_THRESHOLD,
+      settings.free_shipping_threshold,
       layout.currency,
     ),
   };
@@ -119,13 +188,22 @@ export function Layout({ children }: { children: ReactNode }) {
   const rootData = useRouteLoaderData<typeof loader>("root");
 
   return (
-    <html lang="en">
+    <html
+      lang={rootData?.settings.language.toLowerCase() ?? "en"}
+      style={rootData ? settingsCss(rootData.settings) : undefined}
+    >
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {rootData ? (
           <ShopifyScripts
-            i18n={{ ...storefrontConfig.i18n, currency: rootData.currency }}
+            i18n={
+              {
+                country: rootData.settings.country,
+                language: rootData.settings.language,
+                currency: rootData.currency,
+              } as I18nConfig & { currency: string }
+            }
             shop={rootData.shopIdentity.scriptShop}
             analytics={{ channel: rootData.shopIdentity.analyticsShop.channel }}
             shopifyAnalytics={rootData.shopIdentity.shopifyAnalytics}
@@ -157,10 +235,17 @@ export default function App({ loaderData }: Route.ComponentProps) {
     <CartProvider initialData={loaderData.cartData}>
       <PageViewedTracker />
       <CartAnalyticsTracker />
-      <AnnouncementBar />
-      <Header shopInfo={loaderData.shopInfo} />
+      <AnnouncementBar text={loaderData.settings.announcement} />
+      <Header
+        shopInfo={loaderData.shopInfo}
+        navigation={loaderData.navigation}
+      />
       <Outlet />
-      <Footer shopInfo={loaderData.shopInfo} />
+      <Footer
+        shopInfo={loaderData.shopInfo}
+        settings={loaderData.settings}
+        navigation={loaderData.footerNavigation}
+      />
       <CartDrawer freeShippingThreshold={loaderData.freeShippingThreshold} />
       <SearchDrawer />
     </CartProvider>
@@ -175,7 +260,9 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   if (isRouteErrorResponse(error)) {
     message = error.status === 404 ? "404" : "Error";
     details =
-      error.status === 404 ? "The requested page could not be found." : error.statusText || details;
+      error.status === 404
+        ? "The requested page could not be found."
+        : error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;
     stack = error.stack;

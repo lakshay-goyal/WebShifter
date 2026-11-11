@@ -1,3 +1,4 @@
+import {readGraphqlData} from "@agency/commerce-core";
 import { gql, parseCollectionParams, type StorefrontApi } from "@shopify/hydrogen";
 import type { StorefrontClient } from "@shopify/hydrogen";
 import type { ProductFilter as StorefrontApiProductFilter } from "@shopify/hydrogen/storefront-api-types";
@@ -15,7 +16,7 @@ export const SEARCH_QUERY = gql(
       $sortKey: SearchSortKeys
       $reverse: Boolean
       $productFilters: [ProductFilter!]
-    ) {
+    , $country: CountryCode, $language: LanguageCode) @inContext(country:$country, language:$language) {
       shop {
         paymentSettings {
           currencyCode
@@ -140,7 +141,8 @@ export async function loadSearchPage({
     reverse: sortKey === "PRICE" ? browse.reverse || undefined : undefined,
   };
 
-  const { data } = await storefrontClient.graphql(SEARCH_QUERY, { variables });
+  const result = await storefrontClient.graphql(SEARCH_QUERY, { variables });
+  const data = readGraphqlData(result);
 
   if (!data?.search) throw new Response("Search unavailable", { status: 502 });
 

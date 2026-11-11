@@ -1,22 +1,6 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// Store configuration.
-//
-// Mode is auto-detected per request (see `shouldUseMockShop` below):
-//   • Real store — used automatically whenever a PRIVATE Storefront API token is
-//     present. On Oxygen, a linked storefront injects PRIVATE_STOREFRONT_API_TOKEN,
-//     PUBLIC_STORE_DOMAIN, and PUBLIC_STOREFRONT_ID; for local real-store dev set
-//     them in `.env`. PUBLIC_STOREFRONT_ID is optional; without it, Shopify
-//     analytics stay off.
-//   • mock.shop — the tokenless fallback used when no token is present (so a
-//     fresh deploy always renders), forced explicitly by MOCK_SHOP=1, and implied
-//     by a mock.shop host in PUBLIC_STORE_DOMAIN. mock.shop is many stores, each
-//     on its own host (directory: https://mock.shop/llms.txt); PUBLIC_STORE_DOMAIN
-//     picks one (e.g. pets.mock.shop), otherwise the default store at mock.shop.
-//
-// `storeDomain` below is the default used only when PUBLIC_STORE_DOMAIN is unset.
-// It points at Shopify's public Hydrogen Preview store as an EXAMPLE — replace it
-// or set PUBLIC_STORE_DOMAIN. (mock.shop is a different data source.)
-// ─────────────────────────────────────────────────────────────────────────────
+// Real stores require a domain/private token in production. Local development
+// may use tokenless mock.shop; production demos must explicitly set MOCK_SHOP=1.
+// Storefront display/content/business settings live in merchant metaobjects.
 
 import type { ShopAnalytics, ShopifyScriptsShop } from "@shopify/hydrogen";
 
@@ -25,17 +9,16 @@ export const storefrontConfig = {
   i18n: { country: "US", language: "EN" },
 } as const;
 
-// Real store iff a private Storefront API token is available and the store isn't
-// a mock.shop host; otherwise the tokenless mock.shop demo. MOCK_SHOP=1 forces
-// mock (used by the gate + as the zero-config default).
+// Refuse accidental production demos; explicitly selected demos remain supported.
 export function shouldUseMockShop(
   env: Pick<Env, "MOCK_SHOP" | "PRIVATE_STOREFRONT_API_TOKEN" | "PUBLIC_STORE_DOMAIN">,
+  mode = process.env.NODE_ENV,
 ): boolean {
-  return (
-    env.MOCK_SHOP === "1" ||
-    !env.PRIVATE_STOREFRONT_API_TOKEN ||
-    isMockShopDomain(env.PUBLIC_STORE_DOMAIN)
-  );
+  if (env.MOCK_SHOP === "1") return true;
+  if (mode === "production" && (!env.PRIVATE_STOREFRONT_API_TOKEN || !env.PUBLIC_STORE_DOMAIN || isMockShopDomain(env.PUBLIC_STORE_DOMAIN))) {
+    throw new Error("Real store credentials and domain are required in production. Use MOCK_SHOP=1 only for an intentional demo.");
+  }
+  return !env.PRIVATE_STOREFRONT_API_TOKEN || isMockShopDomain(env.PUBLIC_STORE_DOMAIN);
 }
 
 // mock.shop is a catalog of stores, not one store. The default store at mock.shop

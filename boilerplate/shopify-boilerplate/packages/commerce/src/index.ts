@@ -36,9 +36,9 @@ export function storefrontClient(config: StorefrontConfig) {
 }
 
 export const PRODUCTS_QUERY = `#graphql
-query Products($first: Int!) {
+query Products($first: Int!, $country: CountryCode, $language: LanguageCode) @inContext(country:$country,language:$language) {
   products(first: $first) {
-    nodes { id handle title variants(first: 1) { nodes { id availableForSale } } }
+    nodes { id handle title selectedOrFirstAvailableVariant { id availableForSale } }
   }
 }`;
 
@@ -49,3 +49,6 @@ mutation CartCreate($input: CartInput!) {
     userErrors { field message }
   }
 }`;
+
+/** Public published configuration; needs unauthenticated_read_metaobjects. */
+export const STORE_SETTINGS_QUERY = `query StoreSettings { metaobject(handle:{type:"agency_storefront_settings",handle:"published"}) { fields { key value } } }`;

@@ -174,27 +174,24 @@ def search(args):
     return 0
 
 def inventory():
-    packages = []
-    import os
-    package_files = []
-    for root, dirs, files in os.walk(REPO):
-        dirs[:] = sorted(d for d in dirs if d not in {'node_modules','.git','.shopify','build','dist','.expo','.turbo','shopify-vault'})
-        if 'package.json' in files: package_files.append(Path(root) / 'package.json')
-    for p in sorted(package_files):
-        d = json.loads(p.read_text())
-        packages.append({'path':str(p.relative_to(REPO)), 'name':d.get('name'),
-                         'dependencies':d.get('dependencies',{}), 'devDependencies':d.get('devDependencies',{}),
-                         'scripts':d.get('scripts',{}), 'engines':d.get('engines',{})})
-    tracked = __import__('subprocess').check_output(['git','ls-files','-z'],cwd=REPO).decode().split('\0')
-    selected = [p for p in tracked if p and not p.startswith('shopify-vault/') and not p.endswith(('.png','.ico','.lock','.tsbuildinfo'))
-                and not (Path(p).name.startswith('.env') and not p.endswith('.env.example'))]
-    files = {p:digest((REPO/p).read_bytes()) for p in selected if (REPO/p).is_file()}
-    return {'packages':packages, 'tracked_file_sha256':files}
+    # Share the first-party runtime/media ownership manifest; never scan vendor/private inputs.
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('vault_harness_inventory',REPO/'.agents/harness/inventory.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    files=module.source_files(REPO)
+    packages=[]
+    for p in files:
+        if p.name=='package.json':
+            d=json.loads(p.read_text())
+            packages.append({'path':str(p.relative_to(REPO)),'name':d.get('name'),'dependencies':d.get('dependencies',{}),'devDependencies':d.get('devDependencies',{}),'scripts':d.get('scripts',{}),'engines':d.get('engines',{})})
+    return {'packages':packages,'source_file_sha256':{p.relative_to(REPO).as_posix():digest(p.read_bytes()) for p in files}}
+
 
 def audit(args):
     current = inventory()
     if args.snapshot:
-        dest = VAULT / 'raw/repository' / (datetime.date.today().isoformat() + '.json')
+        stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H-%M-%SZ')
+        dest = VAULT / 'raw/repository' / (stamp+'-'+digest(json.dumps(current,sort_keys=True).encode())[:12]+'.json')
         dest.parent.mkdir(parents=True, exist_ok=True)
         data = json.dumps(current,indent=2) + '\n'
         if dest.exists() and dest.read_text() != data: raise ValueError('Repository snapshot exists; preserve it and use a new dated snapshot')
@@ -204,7 +201,7 @@ def audit(args):
     if not snapshots: print('No repository baseline'); return 1
     previous = read_json(snapshots[-1], {})
     if previous['packages'] != current['packages']: print('DRIFT: workspace dependencies/scripts changed')
-    old, new = previous['tracked_file_sha256'], current['tracked_file_sha256']
+    old, new = previous.get('source_file_sha256',previous.get('tracked_file_sha256',{})), current['source_file_sha256']
     changed = [p for p in sorted(old.keys() | new.keys()) if old.get(p) != new.get(p)]
     for p in changed: print('DRIFT:',p)
     if not changed and previous['packages'] == current['packages']: print('Repository matches captured baseline')

@@ -1,3 +1,4 @@
+import {createCartServerHandlers} from "@shopify/hydrogen";
 import type { ShopifyRequestContext } from "@shopify/hydrogen";
 import {
   createCustomerAccountClient,
@@ -30,6 +31,7 @@ let cached:
       key: string;
       session: ReturnType<typeof createCustomerSession>;
       handlers: ReturnType<typeof createCustomerAccountServerHandlers>;
+      cartHandlers: ReturnType<typeof createCartServerHandlers>;
     }
   | undefined;
 
@@ -53,15 +55,18 @@ export async function createRequestCustomerAccount(
   const key = `${shopId}:${customerAccountApiClientId}`;
   if (cached?.key !== key) {
     const session = createCustomerSession({ shopId, customerAccountApiClientId });
+    const cartHandlers = createCartServerHandlers({customerSession: session});
     const handlers = createCustomerAccountServerHandlers({
+      cartServerHandlers: cartHandlers,
       customerSession: session,
       defaultPostLoginRedirectPathname: "/account",
     });
-    cached = { key, session, handlers };
+    cached = { key, session, handlers, cartHandlers };
   }
 
   return {
     handlers: cached.handlers,
+    cartHandlers: cached.cartHandlers,
     customerAccount: {
       client: createCustomerAccountClient({ shopId, requestContext }),
       session: cached.session,
