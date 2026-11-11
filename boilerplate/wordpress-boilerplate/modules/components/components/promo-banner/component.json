@@ -1,0 +1,63 @@
+{
+  "id": "promo-banner",
+  "title": "Promo banner",
+  "description": "Reusable campaign copy and action.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Explore the latest collection",
+      "format": "text",
+      "label": "Content"
+    },
+    "description": {
+      "type": "string",
+      "default": "Discover what is new.",
+      "format": "text",
+      "label": "Content"
+    },
+    "actionLabel": {
+      "type": "string",
+      "default": "Explore",
+      "format": "text",
+      "label": "Content"
+    },
+    "actionUrl": {
+      "type": "string",
+      "default": "/collections/",
+      "format": "url",
+      "label": "Content"
+    }
+  },
+  "customization": [],
+  "examples": [
+    {}
+  ]
+}

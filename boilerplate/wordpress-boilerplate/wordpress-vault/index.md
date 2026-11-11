@@ -252,3 +252,5 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 - [[templates/Feature Brief]] — Connect a requested behavior to its owning layer, settings, and complete validation.
 - [[templates/Topic Note]] — A reusable structure for grounded platform/service synthesis.
 - [[templates/Verification Record]] — Distinguish an executed check from a planned check and bound every success claim.
+
+- [[01-Repository/Storefront Parity]] — Current commerce-first workspace, UI/section coverage and checkout evidence.

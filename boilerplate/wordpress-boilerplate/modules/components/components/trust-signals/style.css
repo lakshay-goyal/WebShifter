@@ -1,0 +1,7 @@
+.agency-ui-trust-signals { color:var(--agency-ui-color-text);padding:var(--agency-ui-section-padding,3rem) 1.25rem; }
+.agency-ui-trust-signals[data-tone="soft"] { background:var(--agency-ui-color-surface-subtle); }
+.agency-ui-trust-signals[data-tone="contrast"] { background:var(--agency-ui-color-text);color:var(--agency-ui-color-surface); }
+.agency-ui-trust-signals[data-align="center"] { text-align:center; }
+.agency-ui-trust-signals h2 { font-size:1.75rem;font-weight:500;line-height:1.2;margin:0 0 1rem; }
+.agency-ui-trust-signals ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.5rem;list-style:none;padding:0;}
+.agency-ui-trust-signals svg {width:1.5rem;height:1.5rem;}

@@ -1,7 +1,7 @@
 ---
 title: "Editor block inventory"
 type: "reference"
-updated: "2026-11-09"
+updated: "2026-11-11"
 status: "guidance"
 summary: "Locate exact metadata, editor scripts, render files, and attributes for the three content blocks and the generated agency-ui component blocks."
 sources: ["block-metadata"]
@@ -27,8 +27,7 @@ individual contracts rather than guessing attributes from a screenshot.
 ## Component blocks (`modules/components`)
 
 The `components` service registers **one dynamic block per component manifest**
-under the `agency-ui/*` namespace. There are 59 blocks (45 primitives and 14
-`agency-ui/*` e-commerce sections), generated at runtime by `Blocks::register()`
+under the `agency-ui/*` namespace. There are 74 blocks (45 primitives, 14 commerce sections, six layouts and nine additional storefront patterns), generated at runtime by `Blocks::register()`
 from `components/*/component.json`. Examples:
 
 - `agency-ui/button`, `agency-ui/card`, `agency-ui/badge`
@@ -69,3 +68,7 @@ requires an explicit theme/consumer styling plan.
 - [modules/blocks](<../../modules/blocks>)
 - [modules/components](<../../modules/components>)
 - [component catalogue](<../../modules/components/docs/COMPONENT-CATALOG.md>)
+
+## Live storefront adapters (2026-11-11)
+
+The theme also registers 29 `agency-storefront/*` blocks with server previews, including all 20 Shopify section catalogue types. These query native Woo data through the commerce service. See [[01-Repository/Storefront Parity]].

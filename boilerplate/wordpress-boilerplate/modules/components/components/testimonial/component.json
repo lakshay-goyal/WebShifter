@@ -1,0 +1,57 @@
+{
+  "id": "testimonial",
+  "title": "Testimonial",
+  "description": "Attributed quotation; client-provided proof only.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    }
+  ],
+  "slots": {
+    "quote": {
+      "type": "string",
+      "default": "Add a real customer quote here.",
+      "format": "text",
+      "label": "Content"
+    },
+    "author": {
+      "type": "string",
+      "default": "Customer name",
+      "format": "text",
+      "label": "Content"
+    },
+    "role": {
+      "type": "string",
+      "default": "Attribution",
+      "format": "text",
+      "label": "Content"
+    }
+  },
+  "customization": [],
+  "examples": [
+    {}
+  ]
+}

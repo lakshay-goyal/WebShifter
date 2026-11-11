@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Sweater",
+    "price": "48",
+    "category": "Essentials",
+    "image": "https://woocommerce.com/wp-content/plugins/wccom-plugins/sample-products/images/167113823-3f0757ff-c7c2-44d0-a1e9-0b006772b39a.jpeg",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ]
+  },
+  {
+    "name": "Blouse",
+    "price": "54",
+    "category": "Essentials",
+    "image": "https://woocommerce.com/wp-content/plugins/wccom-plugins/sample-products/images/167113836-efdbde32-7863-4a24-9d2d-979025b51260.jpeg"
+  },
+  {
+    "name": "Shirt",
+    "price": "38",
+    "category": "Everyday",
+    "image": "https://woocommerce.com/wp-content/plugins/wccom-plugins/sample-products/images/167113854-b669deff-4c3e-4bb0-b00f-96cfbdc4087e.jpeg"
+  },
+  {
+    "name": "Socks",
+    "price": "16",
+    "category": "Accessories",
+    "image": "https://woocommerce.com/wp-content/plugins/wccom-plugins/sample-products/images/167113857-839785e4-d25a-45f0-b647-cd8d9be8bc2d.jpeg"
+  },
+  {
+    "name": "Shoes",
+    "price": "85",
+    "category": "Accessories",
+    "image": "https://woocommerce.com/wp-content/plugins/wccom-plugins/sample-products/images/167113861-531ebbcd-f9b5-4c18-b5c7-a878d5017ca2.jpeg"
+  },
+  {
+    "name": "Shirt - Cream",
+    "price": "42",
+    "category": "Everyday",
+    "image": "https://woocommerce.com/wp-content/plugins/wccom-plugins/sample-products/images/167113864-14d59cf5-1233-4053-8193-070413ea3434.jpeg"
+  },
+  {
+    "name": "Jacket",
+    "price": "96",
+    "category": "Essentials",
+    "image": "https://woocommerce.com/wp-content/plugins/wccom-plugins/sample-products/images/167113817-0fd3751e-b81b-4def-be53-040d8fa049f2.jpeg"
+  },
+  {
+    "name": "Shirt - Green",
+    "price": "42",
+    "category": "Everyday",
+    "image": "https://woocommerce.com/wp-content/plugins/wccom-plugins/sample-products/images/167113801-fd8243b7-8465-4f82-86c1-2c54797fe296.jpeg"
+  }
+]

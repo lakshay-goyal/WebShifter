@@ -1,0 +1,87 @@
+{
+  "id": "hero",
+  "title": "Hero",
+  "description": "Content-led minimal, split or overlay storefront hero.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    },
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "minimal",
+      "description": "variant presentation setting.",
+      "values": [
+        "minimal",
+        "split",
+        "overlay"
+      ]
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Discover the collection",
+      "format": "text",
+      "label": "Content"
+    },
+    "description": {
+      "type": "string",
+      "default": "Explore new arrivals and everyday essentials.",
+      "format": "text",
+      "label": "Content"
+    },
+    "image": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "label": "Content"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Content"
+    },
+    "actionLabel": {
+      "type": "string",
+      "default": "Shop now",
+      "format": "text",
+      "label": "Content"
+    },
+    "actionUrl": {
+      "type": "string",
+      "default": "/shop/",
+      "format": "url",
+      "label": "Content"
+    }
+  },
+  "customization": [],
+  "examples": [
+    {}
+  ]
+}

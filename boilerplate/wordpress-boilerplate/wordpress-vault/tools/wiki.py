@@ -139,7 +139,7 @@ def search(args):
 
 def inventory():
     # Inspect source roots, including new untracked modules, without traversing core/vendor/runtime data.
-    roots=['bin','config','docs','modules','infrastructure','packages','tests','wordpress/themes','wordpress/site/config','.agents','.github']
+    roots=['apps','bin','config','docs','modules','infrastructure','packages','tests','wordpress/themes','wordpress/site/config','.agents','.github']
     candidates=set()
     excluded={'node_modules','vendor','.git','__pycache__','artifacts','build','dist'}
     import os
@@ -152,7 +152,7 @@ def inventory():
                 if name.startswith('.env') and not name.endswith('.example'): continue
                 if name.endswith(('.log','.sql','.gz','.zip','.pyc')): continue
                 candidates.add(Path(current)/name)
-    for name in ['AGENTS.md','README.md','package.json','agency.config.json','compose.yaml','wordpress/site/composer.json','wordpress/site/composer.lock','.gitignore']:
+    for name in ['AGENTS.md','README.md','package.json','bun.lock','agency.config.json','compose.yaml','wordpress/site/composer.json','wordpress/site/composer.lock','.gitignore']:
         if (REPO/name).is_file(): candidates.add(REPO/name)
     packages=[]
     for p in sorted(candidates):

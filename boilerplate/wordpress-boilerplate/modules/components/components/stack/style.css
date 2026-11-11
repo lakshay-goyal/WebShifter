@@ -1,0 +1,9 @@
+.agency-ui-stack { gap: var(--agency-ui-stack-gap, 1.5rem); }
+.agency-ui-stack[data-gap="none"] { gap:0; }
+.agency-ui-stack[data-gap="sm"] { gap:.75rem; }
+.agency-ui-stack[data-gap="lg"] { gap:2rem; }
+.agency-ui-stack[data-align="start"] { align-items:start; }
+.agency-ui-stack[data-align="center"] { align-items:center; }
+.agency-ui-stack[data-align="end"] { align-items:end; }
+.agency-ui-stack[data-align="stretch"] { align-items:stretch; }
+.agency-ui-stack { display:flex; flex-direction:column; flex-wrap:wrap; }

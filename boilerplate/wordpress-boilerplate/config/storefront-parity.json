@@ -1,0 +1,80 @@
+{
+  "reviewed": "2026-11-11",
+  "reference": "Sibling Shopify boilerplate, read only. Hashes preserve the reviewed design contract; different live catalogue data produces different content.",
+  "sourceSha256": {
+    "apps/storefront/app/tokens.css": "625858a3510d77aa59e4f77bfcb56c42274d63d458aa237a25c9708cef7bfcc5",
+    "apps/storefront/app/routes/home.tsx": "84f8476c77092c1e22f97b84f718367f19f46f74c330c632c999aae67ffa99fd",
+    "apps/storefront/app/components/Header.tsx": "3e094223b488e5b65cdcf6f85e696fe82442a331c9aa309c8cdc2f9aa315a27b",
+    "apps/storefront/app/components/Footer.tsx": "9d411d2d042565cf8187334baebeaffbf938cd89dad0a3fd26fb684e673a3ceb",
+    "apps/storefront/app/components/sections/index.ts": "0755e331e7d96f10035c77d7d01194270675148b99d8b1eb643abd25cecba70b",
+    "packages/components/src/layouts/index.ts": "7431ef1e140f8f6c5045ca2b004a80edb3d73aa864163805fc123a49f9dc27d7",
+    "packages/components/src/patterns/index.ts": "727e6d996d5e5086b33fdaeb31dcb660f79949bb3ea9e41d67b3a01582927d85"
+  },
+  "colors": {
+    "base": "#ffffff",
+    "contrast": "#17231d",
+    "primary": "#126747",
+    "primary-hover": "#0b5239",
+    "secondary": "#f2f0eb",
+    "tertiary": "#f2b01e",
+    "muted": "#5a665e",
+    "surface": "#f8f7f3",
+    "border": "#e2dfd8",
+    "border-strong": "#8a928c",
+    "success": "#087443",
+    "danger": "#b42318"
+  },
+  "radius": {
+    "sm": "4px",
+    "md": "8px",
+    "lg": "12px",
+    "pill": "999px"
+  },
+  "sections": [
+    "hero",
+    "product-grid",
+    "collection-grid",
+    "product-details",
+    "product-gallery",
+    "product-accordion",
+    "filters",
+    "breadcrumbs",
+    "faq",
+    "newsletter",
+    "footer",
+    "promo-banner",
+    "recently-viewed",
+    "wishlist",
+    "free-shipping",
+    "cart-summary",
+    "value-props",
+    "testimonials",
+    "rich-text",
+    "product-reviews"
+  ],
+  "layouts": [
+    "container",
+    "stack",
+    "cluster",
+    "grid",
+    "section",
+    "sidebar"
+  ],
+  "commerceClasses": [
+    "Auth",
+    "Cart",
+    "Checkout",
+    "Collections",
+    "Coupons",
+    "Filters",
+    "Money",
+    "Orders",
+    "Permission",
+    "ProductRepository",
+    "RecentlyViewed",
+    "Rest",
+    "Settings",
+    "Templates",
+    "Wishlist"
+  ]
+}

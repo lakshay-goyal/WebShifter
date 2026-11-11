@@ -22,6 +22,13 @@ Operating instructions for AI agents and new engineers in this repository.
 
 ## Commands
 
+The default composition is now a WooCommerce storefront (19 selected services).
+`bun run dev` starts the native stack and watches module/config changes. Shared
+workspaces are `apps/wordpress`, `modules/components`, `modules/commerce` and
+`packages/design-tokens`. See `docs/architecture/shopify-parity.md`. The theme
+owns live presentation adapters and registers `agency-storefront/*` sections.
+
+
 ```bash
 bun run blocks:list                  # catalogue + enabled state
 bun run agency show <id>             # settings and presets

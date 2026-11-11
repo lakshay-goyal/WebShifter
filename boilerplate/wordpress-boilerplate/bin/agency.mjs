@@ -1023,9 +1023,12 @@ function cmdScaffold(flags) {
   const basePaths = [
     'bin',
     'config/schema',
+    'config/storefront-parity.json',
     'docs',
     'infrastructure',
     'packages',
+    'apps',
+    'compose.yaml',
     'tests',
     'wordpress/themes',
     'wordpress/site',

@@ -1,0 +1,48 @@
+{
+  "id": "cluster",
+  "title": "Cluster",
+  "description": "Reusable responsive cluster layout, matching the shared storefront layout primitive.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "gap",
+      "label": "Gap",
+      "type": "string",
+      "default": "md",
+      "description": "gap presentation setting.",
+      "values": [
+        "none",
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "stretch",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "stretch"
+      ]
+    }
+  ],
+  "slots": {
+    "content": {
+      "type": "string",
+      "default": "<p>Compose reusable content here.</p>",
+      "format": "html",
+      "label": "Content"
+    }
+  },
+  "customization": [],
+  "examples": [
+    {}
+  ]
+}

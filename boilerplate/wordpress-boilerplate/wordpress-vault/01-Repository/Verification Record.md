@@ -1,7 +1,7 @@
 ---
 title: "Vault creation verification record"
 type: "repository"
-updated: "2026-11-09"
+updated: "2026-11-11"
 status: "verified-with-scope"
 summary: "Record actual checks for the vault addition, the component package, and the commerce services block, and explicitly bound their meaning."
 sources: []
@@ -74,3 +74,7 @@ The vault linter checks structure/hashes/references, not factual correctness, cu
 - [AGENTS.md](<../../AGENTS.md>)
 - [tests/cli/composition.test.mjs](<../../tests/cli/composition.test.mjs>)
 - [agency.config.json](<../../agency.config.json>)
+
+## 2026-11-11 storefront workspace and native purchase path
+
+See [[01-Repository/Storefront Parity]] and `docs/verification/storefront-parity.md`: 19-module baseline, 74 renders, 11 CLI tests / 41 assertions, native HTTP cart/variation/coupon/shipping/checkout persisted-order check, root dev startup and desktop Brave review passed. Mobile browser automation failed, and real payment/refund/production-provider acceptance remains outstanding. Earlier “not claimed” sections apply to their dated tasks.

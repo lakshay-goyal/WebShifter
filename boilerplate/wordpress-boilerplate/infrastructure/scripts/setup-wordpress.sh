@@ -11,7 +11,7 @@ cd "$ROOT"
 
 ENV_FILE="wordpress/site/.env"
 SITE_URL="${WP_HOME:-http://localhost:8080}"
-SITE_TITLE="${WP_SITE_TITLE:-Agency Client}"
+SITE_TITLE="${WP_SITE_TITLE:-Atelier Store}"
 ADMIN_USER="${WP_ADMIN_USER:-agencyadmin}"
 ADMIN_PASSWORD="${WP_ADMIN_PASSWORD:-local-development-password}"
 ADMIN_EMAIL="${WP_ADMIN_EMAIL:-dev@example.test}"
@@ -73,6 +73,8 @@ else
   bun run blocks:sync
 fi
 
+SITE_TITLE="${WP_SITE_TITLE:-$(node -p "JSON.parse(require('fs').readFileSync('wordpress/site/agency.generated.json','utf8')).site.title")}"
+
 echo "→ building PHP image"
 docker compose build wordpress
 
@@ -120,7 +122,7 @@ echo "→ activating theme"
 
 echo "→ configuring site options"
 "$WP" option update blogname "$SITE_TITLE"
-"$WP" option update blogdescription "Built with composable WordPress service blocks"
+"$WP" option update blogdescription ""
 "$WP" option update timezone_string "UTC"
 "$WP" option update date_format "F j, Y"
 "$WP" option update time_format "g:i a"
@@ -134,7 +136,7 @@ echo "→ installing plugin dependencies"
 ./infrastructure/scripts/install-plugins.sh
 
 echo "→ seeding content"
-SEED_WOO="${SEED_WOO:-0}" ./infrastructure/scripts/seed-content.sh
+SEED_WOO="${SEED_WOO:-1}" ./infrastructure/scripts/seed-content.sh
 
 echo "→ flushing rewrite rules"
 "$WP" rewrite flush --hard >/dev/null 2>&1 || true

@@ -2,8 +2,15 @@
   "$schema": "../schema/client.schema.json",
   "name": "example-marketing",
   "extends": "../../agency.config.json",
-  "include": ["search", "maintenance"],
-  "exclude": ["comments"],
+  "include": [
+    "search",
+    "maintenance"
+  ],
+  "exclude": [
+    "comments",
+    "commerce",
+    "woocommerce"
+  ],
   "presets": {
     "security": "strict"
   },
@@ -20,7 +27,9 @@
       "policy_url": "/privacy-policy/"
     },
     "forms": {
-      "recipients": ["hello@northwind.example"],
+      "recipients": [
+        "hello@northwind.example"
+      ],
       "store_submissions": true
     },
     "seo": {

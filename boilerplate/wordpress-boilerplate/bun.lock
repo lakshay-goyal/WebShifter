@@ -5,6 +5,15 @@
     "": {
       "name": "agency-wordpress-blocks",
     },
+    "apps/wordpress": {
+      "name": "@agency/wordpress",
+    },
+    "modules/commerce": {
+      "name": "@agency/commerce-core",
+    },
+    "modules/components": {
+      "name": "@agency/components",
+    },
     "packages/design-tokens": {
       "name": "@agency/design-tokens",
       "version": "0.1.0",
@@ -14,6 +23,12 @@
     },
   },
   "packages": {
+    "@agency/commerce-core": ["@agency/commerce-core@workspace:modules/commerce"],
+
+    "@agency/components": ["@agency/components@workspace:modules/components"],
+
     "@agency/design-tokens": ["@agency/design-tokens@workspace:packages/design-tokens"],
+
+    "@agency/wordpress": ["@agency/wordpress@workspace:apps/wordpress"],
   }
 }

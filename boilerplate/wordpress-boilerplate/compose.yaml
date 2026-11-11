@@ -31,6 +31,7 @@ services:
     environment:
       APACHE_DOCUMENT_ROOT: /var/www/html/web
     volumes:
+      - .:/workspace
       - ./wordpress/site:/var/www/html
       - ./wordpress/themes/agency-block-theme:/var/www/html/web/app/themes/agency-block-theme
     healthcheck:

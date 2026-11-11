@@ -21,6 +21,8 @@ modules/commerce/
 │   ├── Money.php            # currency formatting, discounts, parsing
 │   ├── Permission.php       # nonce, capability and rate-limit boundaries
 │   ├── ProductRepository.php# catalogue query + normalised product DTO
+│   ├── Collections.php      # public categories + media -> collection cards
+│   ├── RecentlyViewed.php   # bounded session-only product history
 │   ├── Filters.php          # query-string filters, chips, URLs
 │   ├── Cart.php             # add/update/remove/clear/coupons/totals
 │   ├── Coupons.php          # coupon validation over WC_Coupon
@@ -37,6 +39,18 @@ modules/commerce/
 ```
 
 ## Requirements and composition
+
+The default composition now includes this service and WooCommerce. The theme
+renders live adapters from `wordpress/themes/agency-block-theme/sections`, with
+74 reusable components under `modules/components`. Root `bun run dev` starts
+all native services; `/sections/` and `/design-system/` expose the two galleries.
+The storefront uses WooCommerce's native Mini-Cart, Cart/Checkout Blocks and
+product variation forms. The older `agency_commerce_*` render helpers remain
+available for custom client compositions.
+
+`recently_viewed_enabled` (boolean, default `true`) enables a session-only
+`woocommerce_recently_viewed` cookie containing up to 15 public product IDs.
+Set it to `false` to stop writing and consuming this history.
 
 - `requires`: `core`, `woocommerce`
 - `requiresPlugins`: `woocommerce`

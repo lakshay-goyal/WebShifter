@@ -1,0 +1,57 @@
+{
+  "id": "trust-signals",
+  "title": "Trust signals",
+  "description": "Configurable icon, heading and description list without invented store claims.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Trust signals",
+      "format": "text",
+      "label": "Content"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "icon": "package",
+          "title": "Your store feature",
+          "description": "Set the policy and description for this store."
+        }
+      ],
+      "format": "text",
+      "label": "Content"
+    }
+  },
+  "customization": [],
+  "examples": [
+    {}
+  ]
+}

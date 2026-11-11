@@ -282,6 +282,7 @@ Reusable storefront domain layer: catalogue queries and filters, money formattin
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
+| `recently_viewed_enabled` | boolean | `true` | Keep at most 15 product IDs in the first-party WooCommerce session cookie and render recent product sections. |
 | `enabled` | boolean | `true` | Load the commerce domain layer, REST routes and optional shortcodes. |
 | `enqueue_assets` | boolean | `true` | Enqueue the progressive-enhancement script and utility stylesheet on storefront requests. |
 | `enable_shortcodes` | boolean | `true` | Expose [agency_commerce_*] shortcodes so any theme or pattern can render a section without writing PHP. |
@@ -341,7 +342,7 @@ Reusable storefront domain layer: catalogue queries and filters, money formattin
 
 ## `components` — Agency UI Components
 
-A theme-agnostic, token-driven component package with 59 shadcn-style primitives and full e-commerce sections, tunable props and per-client presets. Every component is a PHP renderer, a dynamic Gutenberg block and a scoped stylesheet.
+A theme-agnostic, token-driven component package with 74 shadcn-style components, responsive layouts and storefront patterns, tunable props and per-client presets. Every component is a PHP renderer, a dynamic Gutenberg block and a scoped stylesheet.
 
 | | |
 | --- | --- |

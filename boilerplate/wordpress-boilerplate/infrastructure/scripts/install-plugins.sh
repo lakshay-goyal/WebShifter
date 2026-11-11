@@ -24,18 +24,15 @@ else
   for plugin in "${plugins[@]}"; do
     echo "→ plugin: $plugin"
     if ! "$WP" plugin is-installed "$plugin" >/dev/null 2>&1; then
-      if ! "$WP" plugin install "$plugin"; then
-        echo "  ! could not install $plugin (check the slug or network). Continuing." >&2
-        continue
-      fi
+      "$WP" plugin install "$plugin"
     fi
-    "$WP" plugin activate "$plugin" >/dev/null 2>&1 || true
+    "$WP" plugin activate "$plugin"
   done
 fi
 
 # Standard plugin-type blocks are copied to web/app/plugins and must be activated.
 while IFS= read -r plugin; do
-  [[ -n "$plugin" ]] && "$WP" plugin activate "$plugin" >/dev/null 2>&1 || true
+  if [[ -n "$plugin" ]]; then "$WP" plugin activate "$plugin"; fi
 done < <(node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));for(const mod of m.modules||[]) if (mod.type==="plugin") console.log(mod.id)' "$MANIFEST")
 
 if [[ "${INSTALL_DEV_PLUGINS:-0}" == "1" ]]; then

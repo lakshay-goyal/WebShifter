@@ -1,0 +1,9 @@
+{
+  "name": "@agency/commerce-core",
+  "private": true,
+  "description": "Native PHP/WooCommerce commerce rules and REST adapters; loaded as a must-use service.",
+  "scripts": {
+    "check": "cd ../.. && bun run agency lint commerce",
+    "test": "cd ../.. && bun run test:commerce"
+  }
+}

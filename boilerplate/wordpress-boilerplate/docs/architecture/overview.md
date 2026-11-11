@@ -1,5 +1,9 @@
 # Architecture overview
 
+The current commerce-first Bun workspaces and Shopify-to-WordPress ownership
+mapping are documented in [Shopify parity](shopify-parity.md). Root
+`bun run dev` starts the native application stack and watches service changes.
+
 ## One repository, many possible installations
 
 The repository is a catalogue plus a composition engine. It does not deploy every

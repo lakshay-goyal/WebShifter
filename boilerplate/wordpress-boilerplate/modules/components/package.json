@@ -1,0 +1,9 @@
+{
+  "name": "@agency/components",
+  "private": true,
+  "description": "Shared PHP components, styles and dynamic Gutenberg blocks.",
+  "scripts": {
+    "check": "node ../../bin/components.mjs check --strict",
+    "test:render": "cd ../.. && bun run components:smoke && bun run components:gallery"
+  }
+}

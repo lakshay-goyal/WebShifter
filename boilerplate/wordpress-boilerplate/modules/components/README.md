@@ -5,8 +5,8 @@ ports the complete Starter Shifter design-system component library into
 WordPress as **one manifest, one PHP renderer and one dynamic Gutenberg block per
 component**, with a tunable CSS-variable layer instead of hard-coded branding.
 
-- **59 components** across actions, forms, navigation, feedback, content,
-  commerce, overlays and 14 full e-commerce sections.
+- **74 components** across actions, forms, navigation, feedback, content,
+  commerce, overlays, six layout primitives and storefront patterns.
 - **Shadcn-style props**: `variant`, `size`, `tone`, `shape`, `state`,
   `align`, `loading`, `disabled`, `selected`, `density`-aware tokens and more,
   depending on the component.

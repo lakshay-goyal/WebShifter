@@ -25,7 +25,7 @@ Settings ──► tokens/presets.json ──► CSS custom properties ──►
 
 One block per component gives editors a searchable inserter entry, per-block
 styles and native block supports (alignment, anchor, spacing). The manifest
-keeps the block definitions consistent and removes 59 hand-written `index.js`
+keeps the block definitions consistent and removes 74 hand-written `index.js`
 files.
 
 ### Why not a theme?

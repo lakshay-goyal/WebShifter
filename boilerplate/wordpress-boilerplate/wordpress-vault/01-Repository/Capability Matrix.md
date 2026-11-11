@@ -1,7 +1,7 @@
 ---
 title: "Capability matrix"
 type: "repository"
-updated: "2026-11-09"
+updated: "2026-11-11"
 status: "guidance"
 summary: "Separate catalogue, composition, runtime enablement, dependencies, and verification."
 sources: []
@@ -12,7 +12,7 @@ api_versions: []
 
 # Capability matrix
 
-The baseline selects 16 modules from 28 real service modules. `_template` is excluded. A selected module can still do no work because its settings/provider/credentials/dependency are inactive. These are repository observations; external-service activation is not inferred.
+The baseline selects 19 modules from 28 real service modules. `_template` is excluded. A selected module can still do no work because its settings/provider/credentials/dependency are inactive. These are repository observations; external-service activation is not inferred.
 
 | Module | Baseline | Default enabled | Plugin prerequisite | Owning reference |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ The baseline selects 16 modules from 28 real service modules. `_template` is exc
 | `blocks` | selected | `true` | none | [[05-Services/blocks]] |
 | `cdn` | optional | `false` | none | [[05-Services/cdn]] |
 | `comments` | selected | `true` | none | [[05-Services/comments]] |
-| `commerce` | optional | `true` | woocommerce | [[05-Services/commerce]] |
+| `commerce` | selected | `true` | woocommerce | [[05-Services/commerce]] |
 | `components` | selected | `true` | none | [[05-Services/components]] |
 | `consent` | selected | `true` | none | [[05-Services/consent]] |
 | `core` | selected | `n/a` | none | [[05-Services/core]] |
@@ -40,10 +40,10 @@ The baseline selects 16 modules from 28 real service modules. `_template` is exc
 | `performance` | selected | `true` | none | [[05-Services/performance]] |
 | `privacy` | optional | `true` | none | [[05-Services/privacy]] |
 | `redirects` | selected | `true` | none | [[05-Services/redirects]] |
-| `search` | optional | `true` | none | [[05-Services/search]] |
+| `search` | selected | `true` | none | [[05-Services/search]] |
 | `security` | selected | `true` | none | [[05-Services/security]] |
 | `seo` | selected | `true` | none | [[05-Services/seo]] |
-| `woocommerce` | optional | `true` | woocommerce | [[05-Services/woocommerce]] |
+| `woocommerce` | selected | `true` | woocommerce | [[05-Services/woocommerce]] |
 
 ## Capabilities that need additional implementation or activation
 
@@ -61,3 +61,5 @@ Use [[01-Repository/Verification Record]] for actual checks performed and [[01-R
 
 - [agency.config.json](<../../agency.config.json>)
 - [modules](<../../modules>)
+
+Current storefront implementation and scoped native checkout evidence: [[01-Repository/Storefront Parity]].

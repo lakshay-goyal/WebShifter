@@ -113,6 +113,10 @@ describe('scaffold', () => {
     expect(existsSync(join(out, 'wordpress/site/web/app/mu-plugins/agency-loader.php'))).toBe(true);
     expect(existsSync(join(out, 'wordpress/themes/agency-block-theme/theme.json'))).toBe(true);
     expect(existsSync(join(out, 'CLIENT.md'))).toBe(true);
+    expect(existsSync(join(out, 'compose.yaml'))).toBe(true);
+    expect(existsSync(join(out, 'apps/wordpress/package.json'))).toBe(true);
+    expect(existsSync(join(out, 'bin/dev.mjs'))).toBe(true);
+    expect(existsSync(join(out, 'config/storefront-parity.json'))).toBe(true);
     expect(existsSync(join(out, 'wordpress/site/.env'))).toBe(false);
 
     rmSync(dir, { recursive: true, force: true });

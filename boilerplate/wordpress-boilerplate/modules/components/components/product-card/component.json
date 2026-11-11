@@ -2,7 +2,7 @@
   "id": "product-card",
   "title": "Product card",
   "category": "commerce",
-  "description": "Combine product media, honest badges, rating, price and a real action into a browseable card with seven frames.",
+  "description": "Combine product media, honest badges, rating, price and a real action into a browseable card with eight frames.",
   "icon": "products",
   "keywords": ["product", "card", "tile", "collection", "grid", "shop", "cross-sell"],
   "version": "1.0.0",
@@ -12,8 +12,8 @@
       "label": "Variant",
       "type": "string",
       "default": "marketplace",
-      "values": ["marketplace", "deal", "compact", "editorial", "overlay", "horizontal", "mini"],
-      "description": "Frame and media rhythm. marketplace is the default grid tile, deal is discount-first, mini is a cross-sell line and horizontal is a search result row."
+      "values": ["marketplace", "deal", "compact", "editorial", "overlay", "horizontal", "mini", "storefront"],
+      "description": "Frame and media rhythm. storefront uses product-first media, title and price. marketplace is the default grid tile, deal is discount-first, mini is a cross-sell line and horizontal is a search result row."
     },
     {
       "name": "state",

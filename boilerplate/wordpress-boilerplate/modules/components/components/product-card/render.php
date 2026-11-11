@@ -66,8 +66,8 @@ $isMini = $variant === 'mini';
 $isOverlay = $variant === 'overlay';
 $supportsMedia = !$isMini;
 $supportsWishlist = $showWishlist && !$isMini && !$isOverlay;
-$supportsBadge = !$isMini && in_array($variant, ['marketplace', 'deal', 'overlay'], true);
-$supportsActions = !$isMini && !$isOverlay;
+$supportsBadge = !$isMini && in_array($variant, ['marketplace', 'deal', 'overlay', 'storefront'], true);
+$supportsActions = !$isMini && !$isOverlay && $variant !== 'storefront';
 
 $wishlistAria = $wishlistLabelRaw !== ''
     ? $wishlistLabelRaw

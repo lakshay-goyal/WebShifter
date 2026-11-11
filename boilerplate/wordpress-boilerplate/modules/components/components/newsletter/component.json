@@ -1,0 +1,57 @@
+{
+  "id": "newsletter",
+  "title": "Newsletter",
+  "description": "Newsletter presentation shell; form slot must come from a configured form/provider.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Join the list",
+      "format": "text",
+      "label": "Content"
+    },
+    "description": {
+      "type": "string",
+      "default": "Get updates from the store.",
+      "format": "text",
+      "label": "Content"
+    },
+    "form": {
+      "type": "string",
+      "default": "<p>Configure a newsletter form before publishing.</p>",
+      "format": "form",
+      "label": "Content"
+    }
+  },
+  "customization": [],
+  "examples": [
+    {}
+  ]
+}

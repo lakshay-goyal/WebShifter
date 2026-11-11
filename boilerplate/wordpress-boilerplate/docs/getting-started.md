@@ -16,8 +16,7 @@ not need them on the host.
 
 ```bash
 bun install
-bun run blocks:plan
-bun run agency setup
+bun run dev
 ```
 
 `agency setup` invokes `infrastructure/scripts/setup-wordpress.sh`, which:
@@ -30,8 +29,12 @@ bun run agency setup
 6. activates `agency-block-theme`;
 7. sets site options with `wp option update`;
 8. installs WordPress.org plugins declared by enabled blocks;
-9. seeds pages, front page, navigation and sample posts;
-10. creates demo WooCommerce products when `SEED_WOO=1`.
+9. safely seeds storefront pages and assigns native WooCommerce cart/checkout;
+10. creates demo WooCommerce products only in an empty development store (opt out with `SEED_WOO=0`).
+
+`bun run dev` performs the first setup as needed, starts the full Docker stack,
+and watches module/config changes. `bun run dev --setup` reapplies setup.
+See [the current workspace guide](../README.md) for galleries and commerce checks.
 
 Open:
 

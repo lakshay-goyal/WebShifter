@@ -1,0 +1,56 @@
+{
+  "id": "faq",
+  "title": "FAQ",
+  "description": "Accessible disclosure list for product, delivery or store questions.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Frequently asked questions",
+      "format": "text",
+      "label": "Content"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "question": "Where can I track my order?",
+          "answer": "Sign in to your account to view your orders."
+        }
+      ],
+      "format": "text",
+      "label": "Content"
+    }
+  },
+  "customization": [],
+  "examples": [
+    {}
+  ]
+}

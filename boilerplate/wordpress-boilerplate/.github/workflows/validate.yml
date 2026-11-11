@@ -15,7 +15,7 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile || bun install
-      - run: bun run blocks:validate
+      - run: bun run check
       - run: bun run agency lint --all
       - run: bun test tests/cli
       - run: bun run blocks:plan
@@ -36,7 +36,7 @@ jobs:
           tools: composer
       - name: Lint block PHP
         run: |
-          find modules wordpress/themes -name '*.php' -not -path '*/node_modules/*' -print0 \
+          find modules wordpress/themes infrastructure/scripts -name '*.php' -not -path '*/node_modules/*' -print0 \
             | xargs -0 -n1 php -l
       - name: Validate Composer manifest
         working-directory: wordpress/site

@@ -1,9 +1,9 @@
 ---
 title: "Agency UI Components service"
 type: "reference"
-updated: "2026-11-10"
+updated: "2026-11-11"
 status: "repository-observation"
-summary: "Theme-agnostic component package: 59 design-system primitives and 14 full e-commerce sections exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
+summary: "Theme-agnostic component package: 74 components spanning primitives, commerce, six layouts and storefront patterns exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
 sources: []
 repo_paths: ["modules/components/module.json", "modules/components/README.md", "modules/components/components.php", "modules/components/docs/COMPONENT-CATALOG.md"]
 tags: ["wordpress", "05-services", "design-system", "components"]
@@ -171,3 +171,7 @@ documents the renderer variables, escaping rules and dead-prop check.
 - [tokens/presets.json](<../../modules/components/tokens/presets.json>)
 - [assets/base.css](<../../modules/components/assets/base.css>)
 - [bin/components.mjs](<../../bin/components.mjs>)
+
+## Storefront expansion (2026-11-11)
+
+The current registry contains 74 components (480 props, 517 slots), adding Container, Stack, Cluster, Grid, Section, Sidebar and nine content/storefront patterns. The `storefront` product-card variant follows Shopify's product-first media/title/price layout. See [[01-Repository/Storefront Parity]] and the generated component catalogue.

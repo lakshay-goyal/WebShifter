@@ -1,0 +1,67 @@
+{
+  "id": "collection-grid",
+  "title": "Collection grid",
+  "description": "Image-led category cards with real collection links.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    },
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "integer",
+      "default": 3,
+      "description": "columns presentation setting.",
+      "min": 1,
+      "max": 4
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Shop by category",
+      "format": "text",
+      "label": "Content"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "title": "Everyday essentials",
+          "url": "/collections/",
+          "image": "",
+          "count": "Explore the collection"
+        }
+      ],
+      "format": "text",
+      "label": "Content"
+    }
+  },
+  "customization": [],
+  "examples": [
+    {}
+  ]
+}

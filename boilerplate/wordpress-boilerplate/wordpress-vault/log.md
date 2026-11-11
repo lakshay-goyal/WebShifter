@@ -64,3 +64,22 @@ card grids, and a full-width front-page content wrapper. Updated the seeded
 the WordPress pattern cache. Verified the live page at 1440, 768 and 390px, plus
 the existing block/token/PHP checks. The content, templates and business logic
 remain WordPress-native; only the presentation and composition follow Shopify.
+
+## [2026-11-11] implementation | Native commerce storefront and workspace parity
+
+Replaced the default agency homepage/chrome with a real WooCommerce storefront,
+following the read-only Shopify source. Added 15 components (74 total), six
+layouts, 29 live adapters covering all 20 reference section types, native Woo
+cart/checkout/variation templates, Collections and bounded RecentlyViewed
+services, safe development catalogue/page seeding, Bun application/shared
+workspaces, root dev/watch and contract parity checks. Fixed client scaffolding
+to include Compose, app workspace and parity snapshot; required plugin failures
+now stop setup. Reconciled current capability/editor/version/gap notes while
+preserving older evidence. Verified structural/PHP checks, 74 renders, 11 tests
+with 41 assertions, root dev startup/watch, HTTP pages and an offline Store API
+checkout with a persisted $41 order (then cancelled/trashed). Desktop Brave
+homepage reviewed; mobile automation failed and is not claimed. Production
+providers, payments/refunds and shipping/tax remain per-client work. Shopify's
+git status remained clean.
+
+Repository drift reconciliation includes the earlier 2026-11-09/10 commerce and token/theme changes already recorded above, plus this implementation. The inventory now includes `apps/` and `bun.lock` so the new application workspace and lockfile are fingerprinted. A new immutable repository snapshot follows the reconciled notes.

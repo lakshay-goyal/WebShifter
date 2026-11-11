@@ -33,6 +33,8 @@ require_once __DIR__ . '/lib/Permission.php';
 require_once __DIR__ . '/lib/Settings.php';
 require_once __DIR__ . '/lib/Money.php';
 require_once __DIR__ . '/lib/ProductRepository.php';
+require_once __DIR__ . '/lib/Collections.php';
+require_once __DIR__ . '/lib/RecentlyViewed.php';
 require_once __DIR__ . '/lib/Filters.php';
 require_once __DIR__ . '/lib/Cart.php';
 require_once __DIR__ . '/lib/Coupons.php';
@@ -60,6 +62,7 @@ final class Plugin
         }
 
         add_action('init', [$this, 'init']);
+        add_action('template_redirect', [RecentlyViewed::class, 'track'], 21);
         add_action('wp_enqueue_scripts', [$this, 'enqueueAssets'], 20);
         add_action('admin_notices', [$this, 'maybeRenderMissingWooNotice']);
     }

@@ -1,7 +1,7 @@
 ---
 title: "Consistency and gap register"
 type: "repository"
-updated: "2026-11-08"
+updated: "2026-11-11"
 status: "guidance"
 summary: "Concrete observed mismatches, risks to verify, and implementation follow-ups."
 sources: []
@@ -28,7 +28,7 @@ These observations were made on 2026-11-08. “Open” means the documentation r
 | WP-10 | Analytics consent gating depends on consent module being selected; custom snippets are not universally deferred | A composition change can start normal scripts. Test fresh-browser network behavior and custom markup | Composition-sensitive behavior |
 | WP-11 | `agency_rate_limit()` increments a transient and resets its expiry after accepted requests despite a fixed-window comment | This is neither a strict fixed window nor atomic distributed limiting. Define intended semantics and test bursts/concurrency/expiry | Open comment/behavior mismatch |
 | WP-12 | Headless `canReadBlocks` uses public post visibility / `edit_post`; AI reader also reasons about public visibility; inspect password handling | Public type/status does not by itself prove a post password has been satisfied. Before enabling, test password-protected payload exposure and choose an explicit rule | Unverified access-control concern |
-| WP-13 | Plugin installer uses WordPress.org slugs, continues on install failures, and suppresses activation errors; Composer application is separate | Setup completion is not plugin activation/version evidence. Inspect actual plugin list/versions; align dependency install strategy | Open readiness/version gap |
+| WP-13 | Plugin installer uses WordPress.org slugs, continues on install failures, and suppresses activation errors; Composer application is separate | Setup completion is not plugin activation/version evidence. Inspect actual plugin list/versions; align dependency install strategy | Required install/activation failures now stop setup (2026-11-11); Composer and version reconciliation remain separate |
 | WP-14 | Theme has local theme.json settings; token generator does not automatically apply them; default apply command points at canonical output | Pass the desired client fragment explicitly and inspect computed styles/Site Editor overrides | Deliberate manual gate |
 | WP-15 | Modern Interactivity/Bindings docs describe APIs absent from current custom blocks | Treat pages as implementation guidance, not installed features | Explicitly not implemented |
 | WP-16 | PHP/module validation and health pass on baseline; Woo/MCP/headless not selected in tested runtime | Do not infer optional integration/cart/checkout/authenticated transport verification | Evidence scope |
@@ -50,3 +50,7 @@ For each future resolution, record affected compositions, source/core/plugin ver
 - [infrastructure/scripts/apply-composer.sh](<../../infrastructure/scripts/apply-composer.sh>)
 - [infrastructure/scripts/backup.sh](<../../infrastructure/scripts/backup.sh>)
 - [packages/design-tokens/bin/apply-theme.mjs](<../../packages/design-tokens/bin/apply-theme.mjs>)
+
+## 2026-11-11 scope update
+
+WP-16's marketing-only verification is historical. The current 19-module commerce baseline now has native cart/checkout/order evidence; see [[01-Repository/Storefront Parity]]. WP-05 remains open for custom Checkout Block field policy; using native checkout does not turn classic field filters into Block extensions. WP-02 remains open: scaffolding includes runtime/workspace/parity files but still omits the vault.

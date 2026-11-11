@@ -1,12 +1,13 @@
 {
-  "name": "agency-wordpress-blocks",
+  "name": "wordpress-agency-starter",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.3.14",
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/*",
+    "modules/*"
   ],
   "scripts": {
     "agency": "bun bin/agency.mjs",
@@ -27,7 +28,14 @@
     "setup": "bun bin/agency.mjs setup",
     "wp": "bun bin/agency.mjs wp",
     "test": "bun test tests/cli",
-    "check": "bun run blocks:validate && node bin/components.mjs check --strict && bun test tests/cli"
+    "check": "bun run blocks:validate && node bin/components.mjs check --strict && node bin/storefront-parity.mjs && bun test tests/cli",
+    "dev": "node bin/dev.mjs",
+    "dev:stop": "docker compose stop",
+    "dev:logs": "docker compose logs -f wordpress mailpit",
+    "build": "bun run blocks:sync && bun run components:catalog",
+    "typecheck": "bun run check",
+    "test:commerce": "bash infrastructure/tests/commerce-smoke.sh",
+    "check:design-system": "node bin/storefront-parity.mjs"
   },
   "engines": {
     "node": ">=22"
