@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.1",
   "minimum_python": "3.10",
   "supported_os": [
     "macOS",
@@ -16,6 +16,7 @@
     "schemas/evidence.schema.json",
     "schemas/product.schema.json",
     "schemas/requirements.schema.json",
-    "schemas/tasks.schema.json"
+    "schemas/tasks.schema.json",
+    "schemas/client-design.schema.json"
   ]
 }

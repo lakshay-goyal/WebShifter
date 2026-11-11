@@ -4,7 +4,7 @@
   "description": "Reusable responsive section layout, matching the shared storefront layout primitive.",
   "category": "sections",
   "icon": "layout",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "props": [
     {
       "name": "gap",
@@ -47,7 +47,28 @@
       "label": "Content"
     }
   },
-  "customization": [],
+  "customization": [
+    {
+      "variable": "--agency-ui-section-gap",
+      "default": "1.5rem",
+      "affects": "gap"
+    },
+    {
+      "variable": "--agency-ui-section-padding",
+      "default": "3rem",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-section-title-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "title font size"
+    },
+    {
+      "variable": "--agency-ui-section-title-font-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "title font weight"
+    }
+  ],
   "examples": [
     {}
   ]

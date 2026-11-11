@@ -1,10 +1,10 @@
-.agency-ui-faq { color:var(--agency-ui-color-text);padding:var(--agency-ui-section-padding,3rem) 1.25rem; }
-.agency-ui-faq[data-tone="soft"] { background:var(--agency-ui-color-surface-subtle); }
-.agency-ui-faq[data-tone="contrast"] { background:var(--agency-ui-color-text);color:var(--agency-ui-color-surface); }
+.agency-ui-faq { color:var(--agency-ui-faq-color, var(--agency-ui-color-text));padding:var(--agency-ui-faq-padding, var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)); }
+.agency-ui-faq[data-tone="soft"] { background:var(--agency-ui-faq-background, var(--agency-ui-color-surface-subtle)); }
+.agency-ui-faq[data-tone="contrast"] { background:var(--agency-ui-faq-background, var(--agency-ui-color-text));color:var(--agency-ui-faq-color, var(--agency-ui-color-surface)); }
 .agency-ui-faq[data-align="center"] { text-align:center; }
-.agency-ui-faq h2 { font-size:1.75rem;font-weight:500;line-height:1.2;margin:0 0 1rem; }
-.agency-ui-faq details {padding:1rem 0;border-bottom:1px solid var(--agency-ui-color-border);}
-.agency-ui-faq summary {cursor:pointer;min-height:2rem;}
+.agency-ui-faq h2 { font-size:var(--agency-ui-faq-title-font-size, var(--agency-ui-text-2xl));font-weight:var(--agency-ui-faq-title-font-weight, var(--agency-ui-weight-medium));line-height:var(--agency-ui-faq-title-line-height, var(--agency-ui-leading-heading));margin:0 0 1rem; }
+.agency-ui-faq details {padding:var(--agency-ui-faq-item-padding, 1rem 0);border-bottom:1px solid var(--agency-ui-color-border);}
+.agency-ui-faq summary {cursor:pointer;min-height:var(--agency-ui-faq-trigger-min-height, var(--agency-ui-space-8));}
 
 .agency-ui-faq__items { min-inline-size: 0; }
 @media (min-width: 48rem) {

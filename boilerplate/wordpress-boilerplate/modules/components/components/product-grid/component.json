@@ -4,15 +4,27 @@
   "category": "sections",
   "description": "A complete catalogue section: heading, result context, responsive product-card grid, empty state and optional footer action.",
   "icon": "grid-view",
-  "keywords": ["product grid", "catalogue", "collection", "shop", "products", "listing", "carousel"],
-  "version": "1.0.0",
+  "keywords": [
+    "product grid",
+    "catalogue",
+    "collection",
+    "shop",
+    "products",
+    "listing",
+    "carousel"
+  ],
+  "version": "1.1.0",
   "props": [
     {
       "name": "variant",
       "label": "Variant",
       "type": "string",
       "default": "grid",
-      "values": ["grid", "list", "carousel"],
+      "values": [
+        "grid",
+        "list",
+        "carousel"
+      ],
       "description": "grid is the standard responsive tile grid, list switches cards to horizontal rows and carousel becomes a scroll-snap strip."
     },
     {
@@ -29,7 +41,11 @@
       "label": "Gap",
       "type": "string",
       "default": "md",
-      "values": ["sm", "md", "lg"],
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
       "description": "Space between cards. sm suits dense catalogues, lg suits editorial collections."
     },
     {
@@ -59,6 +75,22 @@
       "type": "boolean",
       "default": true,
       "description": "Render a visually quiet result count beside the heading."
+    },
+    {
+      "name": "loading",
+      "label": "Loading",
+      "type": "boolean",
+      "default": false,
+      "description": "Show skeletons while the adapter fetches products; takes precedence over error and empty."
+    },
+    {
+      "name": "loadingCount",
+      "label": "Skeleton count",
+      "type": "integer",
+      "default": 4,
+      "min": 1,
+      "max": 12,
+      "description": "Number of placeholder cards while loading."
     }
   ],
   "slots": {
@@ -169,19 +201,67 @@
       "control": "text",
       "format": "text",
       "description": "Optional line below the grid, for example a delivery promise."
+    },
+    "loadingLabel": {
+      "type": "string",
+      "default": "Loading products",
+      "format": "text",
+      "label": "Loading announcement"
+    },
+    "errorMessage": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Request error"
     }
   },
   "customization": [
-    { "variable": "--agency-ui-product-grid-columns", "default": "4", "affects": "maximum wide-screen columns; the columns prop sets it" },
-    { "variable": "--agency-ui-product-grid-gap", "default": "var(--agency-ui-space-6)", "affects": "space between cards" },
-    { "variable": "--agency-ui-product-grid-padding-y", "default": "var(--agency-ui-space-12)", "affects": "vertical section padding" },
-    { "variable": "--agency-ui-product-grid-heading-size", "default": "var(--agency-ui-text-2xl)", "affects": "heading scale" },
-    { "variable": "--agency-ui-product-grid-subheading-color", "default": "var(--agency-ui-color-text-muted)", "affects": "result count and supporting copy" },
-    { "variable": "--agency-ui-product-grid-carousel-width", "default": "18rem", "affects": "card width in the carousel variant" }
+    {
+      "variable": "--agency-ui-product-grid-columns",
+      "default": "4",
+      "affects": "maximum wide-screen columns; the columns prop sets it"
+    },
+    {
+      "variable": "--agency-ui-product-grid-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "space between cards"
+    },
+    {
+      "variable": "--agency-ui-product-grid-padding-y",
+      "default": "var(--agency-ui-space-12)",
+      "affects": "vertical section padding"
+    },
+    {
+      "variable": "--agency-ui-product-grid-heading-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "heading scale"
+    },
+    {
+      "variable": "--agency-ui-product-grid-subheading-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "result count and supporting copy"
+    },
+    {
+      "variable": "--agency-ui-product-grid-carousel-width",
+      "default": "18rem",
+      "affects": "card width in the carousel variant"
+    }
   ],
   "examples": [
-    { "variant": "grid", "columns": 4, "heading": "New arrivals" },
-    { "variant": "list", "columns": 2, "heading": "Search results" },
-    { "variant": "carousel", "columns": 3, "heading": "Complete the look" }
+    {
+      "variant": "grid",
+      "columns": 4,
+      "heading": "New arrivals"
+    },
+    {
+      "variant": "list",
+      "columns": 2,
+      "heading": "Search results"
+    },
+    {
+      "variant": "carousel",
+      "columns": 3,
+      "heading": "Complete the look"
+    }
   ]
 }

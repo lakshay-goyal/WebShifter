@@ -3870,7 +3870,13 @@
     {
       "admin_surface": "agency-ui/cluster",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "gap",
+          "default": "1.5rem",
+          "variable": "--agency-ui-cluster-gap"
+        }
+      ],
       "description": "Reusable responsive cluster layout, matching the shared storefront layout primitive.",
       "id": "cluster",
       "props": [
@@ -3903,7 +3909,7 @@
       ],
       "renderer": "modules/components/components/cluster/render.php",
       "review_depth": "static-extraction",
-      "sha256": "9456984bf8d7d4af540080d9c6d7e555d2c52159f555f00c315db556df9d1aae",
+      "sha256": "5af3713138080f7fd18cb2ae0fd2b7bd65191257419ad41ee17c86285db1569a",
       "slots": {
         "content": {
           "default": "<p>Compose reusable content here.</p>",
@@ -3920,7 +3926,73 @@
     {
       "admin_surface": "agency-ui/collection-grid",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-collection-grid-background"
+        },
+        {
+          "affects": "color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-collection-grid-color"
+        },
+        {
+          "affects": "item aspect ratio",
+          "default": "1",
+          "variable": "--agency-ui-collection-grid-item-aspect-ratio"
+        },
+        {
+          "affects": "item background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-collection-grid-item-background"
+        },
+        {
+          "affects": "item border radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-collection-grid-item-border-radius"
+        },
+        {
+          "affects": "item color",
+          "default": "var(--agency-ui-color-on-action)",
+          "variable": "--agency-ui-collection-grid-item-color"
+        },
+        {
+          "affects": "item content padding",
+          "default": "var(--agency-ui-space-4)",
+          "variable": "--agency-ui-collection-grid-item-content-padding"
+        },
+        {
+          "affects": "items gap",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-collection-grid-items-gap"
+        },
+        {
+          "affects": "overlay background",
+          "default": "linear-gradient(0deg, var(--agency-ui-color-overlay), transparent)",
+          "variable": "--agency-ui-collection-grid-overlay-background"
+        },
+        {
+          "affects": "padding",
+          "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-collection-grid-padding"
+        },
+        {
+          "affects": "title font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-collection-grid-title-font-size"
+        },
+        {
+          "affects": "title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-collection-grid-title-font-weight"
+        },
+        {
+          "affects": "title line height",
+          "default": "var(--agency-ui-leading-heading)",
+          "variable": "--agency-ui-collection-grid-title-line-height"
+        }
+      ],
       "description": "Image-led category cards with real collection links.",
       "id": "collection-grid",
       "props": [
@@ -3959,7 +4031,7 @@
       ],
       "renderer": "modules/components/components/collection-grid/render.php",
       "review_depth": "static-extraction",
-      "sha256": "e10375ba860eefbe5bb44a4c10017892b9dedc469c7cd9bc715caa908bf30a02",
+      "sha256": "5bafa67f29108d737828cecc9da678a166f3001b7fef2ffc22287c4582448ef8",
       "slots": {
         "items": {
           "default": [
@@ -3989,7 +4061,23 @@
     {
       "admin_surface": "agency-ui/container",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "gap",
+          "default": "1.5rem",
+          "variable": "--agency-ui-container-gap"
+        },
+        {
+          "affects": "gutter",
+          "default": "1.25rem",
+          "variable": "--agency-ui-container-gutter"
+        },
+        {
+          "affects": "max width",
+          "default": "76rem",
+          "variable": "--agency-ui-container-max-width"
+        }
+      ],
       "description": "Reusable responsive container layout, matching the shared storefront layout primitive.",
       "id": "container",
       "props": [
@@ -4034,7 +4122,7 @@
       ],
       "renderer": "modules/components/components/container/render.php",
       "review_depth": "static-extraction",
-      "sha256": "ad03deaec0c68596881b12b51807bf5a0ad69dd38fbba6a715f2b32a7566dc04",
+      "sha256": "1d94646ae47d8e30e0e88108454cd900f112fe21dd478b6428023aac9c32ba48",
       "slots": {
         "content": {
           "default": "<p>Compose reusable content here.</p>",
@@ -5442,7 +5530,53 @@
     {
       "admin_surface": "agency-ui/faq",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-faq-background"
+        },
+        {
+          "affects": "color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-faq-color"
+        },
+        {
+          "affects": "gap",
+          "default": "var(--agency-ui-space-8)",
+          "variable": "--agency-ui-faq-gap"
+        },
+        {
+          "affects": "item padding",
+          "default": "1rem 0",
+          "variable": "--agency-ui-faq-item-padding"
+        },
+        {
+          "affects": "padding",
+          "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-faq-padding"
+        },
+        {
+          "affects": "title font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-faq-title-font-size"
+        },
+        {
+          "affects": "title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-faq-title-font-weight"
+        },
+        {
+          "affects": "title line height",
+          "default": "var(--agency-ui-leading-heading)",
+          "variable": "--agency-ui-faq-title-line-height"
+        },
+        {
+          "affects": "trigger min height",
+          "default": "var(--agency-ui-space-8)",
+          "variable": "--agency-ui-faq-trigger-min-height"
+        }
+      ],
       "description": "Accessible disclosure list for product, delivery or store questions.",
       "id": "faq",
       "props": [
@@ -5483,7 +5617,7 @@
       ],
       "renderer": "modules/components/components/faq/render.php",
       "review_depth": "static-extraction",
-      "sha256": "2cefd0be1af3b8cf1f008d93f43f6e5798a2180b88c49e7806024bf80f89793f",
+      "sha256": "d0f3d21d6ef85d154e38c86e8fcb23ed7e708be9057216c529ea6c5c4d814413",
       "slots": {
         "items": {
           "default": [
@@ -5511,7 +5645,68 @@
     {
       "admin_surface": "agency-ui/feature-grid",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-feature-grid-background"
+        },
+        {
+          "affects": "color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-feature-grid-color"
+        },
+        {
+          "affects": "icon height",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-feature-grid-icon-height"
+        },
+        {
+          "affects": "icon width",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-feature-grid-icon-width"
+        },
+        {
+          "affects": "item column gap",
+          "default": "var(--agency-ui-gap)",
+          "variable": "--agency-ui-feature-grid-item-column-gap"
+        },
+        {
+          "affects": "item padding",
+          "default": "var(--agency-ui-card-padding)",
+          "variable": "--agency-ui-feature-grid-item-padding"
+        },
+        {
+          "affects": "items gap",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-feature-grid-items-gap"
+        },
+        {
+          "affects": "padding",
+          "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-feature-grid-padding"
+        },
+        {
+          "affects": "radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-feature-grid-radius"
+        },
+        {
+          "affects": "title font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-feature-grid-title-font-size"
+        },
+        {
+          "affects": "title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-feature-grid-title-font-weight"
+        },
+        {
+          "affects": "title line height",
+          "default": "var(--agency-ui-leading-heading)",
+          "variable": "--agency-ui-feature-grid-title-line-height"
+        }
+      ],
       "description": "Configurable icon, heading and description list without invented store claims.",
       "id": "feature-grid",
       "props": [
@@ -5563,7 +5758,7 @@
       ],
       "renderer": "modules/components/components/feature-grid/render.php",
       "review_depth": "static-extraction",
-      "sha256": "7aa3f07157e27ab3e16190b8f46ae1dc299561fe672ff1f4bb1ab73dd529ae26",
+      "sha256": "4fe07cea29ec4f17791c2f5afbca5b5737f42957681c598373ec3d37f0241fc2",
       "slots": {
         "items": {
           "default": [
@@ -5985,7 +6180,33 @@
     {
       "admin_surface": "agency-ui/form-validation",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "background",
+          "default": "var(--agency-ui-color-surface)",
+          "variable": "--agency-ui-form-validation-background"
+        },
+        {
+          "affects": "border radius",
+          "default": "var(--agency-ui-radius-control)",
+          "variable": "--agency-ui-form-validation-border-radius"
+        },
+        {
+          "affects": "color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-form-validation-color"
+        },
+        {
+          "affects": "padding",
+          "default": "1rem 1.25rem",
+          "variable": "--agency-ui-form-validation-padding"
+        },
+        {
+          "affects": "title font size",
+          "default": "var(--agency-ui-text-md)",
+          "variable": "--agency-ui-form-validation-title-font-size"
+        }
+      ],
       "description": "Accessible error summary or form status using caller-provided validation results.",
       "id": "form-validation",
       "props": [
@@ -6004,7 +6225,7 @@
       ],
       "renderer": "modules/components/components/form-validation/render.php",
       "review_depth": "static-extraction",
-      "sha256": "696650c186728f013f803a720dc0b14ed1104266592fc1c506af40f4061f8f3b",
+      "sha256": "8a9d50006f496e8e9bdf0bccca2b5056db86634a5c75dd9e3571b835387e3857",
       "slots": {
         "errors": {
           "default": [],
@@ -6033,7 +6254,13 @@
     {
       "admin_surface": "agency-ui/grid",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "gap",
+          "default": "1.5rem",
+          "variable": "--agency-ui-grid-gap"
+        }
+      ],
       "description": "Reusable responsive grid layout, matching the shared storefront layout primitive.",
       "id": "grid",
       "props": [
@@ -6075,7 +6302,7 @@
       ],
       "renderer": "modules/components/components/grid/render.php",
       "review_depth": "static-extraction",
-      "sha256": "dce5fd9a94d3dcca549121b173a1511f620133a74976aaa36c0b000249498db4",
+      "sha256": "f7e599cb113641180bfeef0ccbaee6d043e0649173f2bf6071d42d22e7df7344",
       "slots": {
         "content": {
           "default": "<p>Compose reusable content here.</p>",
@@ -6444,29 +6671,149 @@
     {
       "admin_surface": "agency-ui/hero",
       "category": "sections",
-      "customization": [],
-      "description": "Content-led minimal, split or overlay storefront hero.",
+      "customization": [
+        {
+          "affects": "description leading",
+          "default": "var(--agency-ui-leading-body)",
+          "variable": "--agency-ui-hero-description-leading"
+        },
+        {
+          "affects": "description size",
+          "default": "var(--agency-ui-text-lg)",
+          "variable": "--agency-ui-hero-description-size"
+        },
+        {
+          "affects": "description width",
+          "default": "52ch",
+          "variable": "--agency-ui-hero-description-width"
+        },
+        {
+          "affects": "gap",
+          "default": "var(--agency-ui-space-8)",
+          "variable": "--agency-ui-hero-gap"
+        },
+        {
+          "affects": "gutter",
+          "default": "var(--agency-ui-space-5)",
+          "variable": "--agency-ui-hero-gutter"
+        },
+        {
+          "affects": "media radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-hero-media-radius"
+        },
+        {
+          "affects": "media ratio",
+          "default": "4 / 3",
+          "variable": "--agency-ui-hero-media-ratio"
+        },
+        {
+          "affects": "min height",
+          "default": "clamp(22rem, 50vw, 38rem)",
+          "variable": "--agency-ui-hero-min-height"
+        },
+        {
+          "affects": "overlay",
+          "default": "var(--agency-ui-color-overlay)",
+          "variable": "--agency-ui-hero-overlay"
+        },
+        {
+          "affects": "overlay color",
+          "default": "var(--agency-ui-color-on-action)",
+          "variable": "--agency-ui-hero-overlay-color"
+        },
+        {
+          "affects": "padding",
+          "default": "var(--agency-ui-section-padding, 3rem)",
+          "variable": "--agency-ui-hero-padding"
+        },
+        {
+          "affects": "title font",
+          "default": "var(--agency-ui-font-display)",
+          "variable": "--agency-ui-hero-title-font"
+        },
+        {
+          "affects": "title leading",
+          "default": "1.05",
+          "variable": "--agency-ui-hero-title-leading"
+        },
+        {
+          "affects": "title size",
+          "default": "var(--agency-ui-hero-title-size-minimal, clamp(1.75rem, 4vw, 3rem))",
+          "variable": "--agency-ui-hero-title-size"
+        },
+        {
+          "affects": "title size centered",
+          "default": "clamp(2.25rem, 5vw, 3.75rem)",
+          "variable": "--agency-ui-hero-title-size-centered"
+        },
+        {
+          "affects": "title size compact",
+          "default": "clamp(1.5rem, 3.5vw, 2.25rem)",
+          "variable": "--agency-ui-hero-title-size-compact"
+        },
+        {
+          "affects": "title size minimal",
+          "default": "clamp(1.75rem, 4vw, 3rem)",
+          "variable": "--agency-ui-hero-title-size-minimal"
+        },
+        {
+          "affects": "title size overlay",
+          "default": "clamp(2.25rem, 5vw, 4rem)",
+          "variable": "--agency-ui-hero-title-size-overlay"
+        },
+        {
+          "affects": "title size split",
+          "default": "clamp(2rem, 4.4vw, 3.5rem)",
+          "variable": "--agency-ui-hero-title-size-split"
+        },
+        {
+          "affects": "title tracking",
+          "default": "-0.02em",
+          "variable": "--agency-ui-hero-title-tracking"
+        },
+        {
+          "affects": "title weight",
+          "default": "var(--agency-ui-weight-strong)",
+          "variable": "--agency-ui-hero-title-weight"
+        },
+        {
+          "affects": "title width",
+          "default": "18ch",
+          "variable": "--agency-ui-hero-title-width"
+        },
+        {
+          "affects": "width",
+          "default": "76rem",
+          "variable": "--agency-ui-hero-width"
+        }
+      ],
+      "description": "Responsive split, centered, overlay, minimal or compact hero with themeable content and media.",
       "id": "hero",
       "props": [
         {
           "default": "transparent",
-          "description": "tone presentation setting.",
+          "description": "Canonical tones plus legacy soft (muted) and contrast (inverse) aliases.",
           "label": "Tone",
           "name": "tone",
           "type": "string",
           "values": [
             "transparent",
+            "surface",
+            "muted",
+            "brand",
             "soft",
             "contrast"
           ]
         },
         {
-          "default": "start",
+          "default": "auto",
           "description": "align presentation setting.",
           "label": "Align",
           "name": "align",
           "type": "string",
           "values": [
+            "auto",
             "start",
             "center"
           ]
@@ -6480,13 +6827,40 @@
           "values": [
             "minimal",
             "split",
-            "overlay"
+            "overlay",
+            "centered",
+            "compact"
+          ]
+        },
+        {
+          "default": "end",
+          "description": "Media placement on split layouts; content-first reading order on mobile.",
+          "label": "Media position",
+          "name": "mediaPosition",
+          "type": "string",
+          "values": [
+            "start",
+            "end"
+          ]
+        },
+        {
+          "default": "h2",
+          "description": "Choose the page-appropriate heading level.",
+          "label": "Heading element",
+          "name": "titleAs",
+          "type": "string",
+          "values": [
+            "h1",
+            "h2",
+            "h3",
+            "p",
+            "div"
           ]
         }
       ],
       "renderer": "modules/components/components/hero/render.php",
       "review_depth": "static-extraction",
-      "sha256": "baa6905e59bae94b3075f632a624d9627cae60b859855f95e3baabecd6696ee0",
+      "sha256": "335a709aa2db4e0c820528fdb84f480063a504b0430ec6a7fa7ca30c2c2a4764",
       "slots": {
         "actionLabel": {
           "default": "Shop now",
@@ -6506,6 +6880,12 @@
           "label": "Content",
           "type": "string"
         },
+        "eyebrow": {
+          "default": "",
+          "format": "text",
+          "label": "Eyebrow",
+          "type": "string"
+        },
         "image": {
           "default": "",
           "format": "url",
@@ -6516,6 +6896,18 @@
           "default": "",
           "format": "text",
           "label": "Content",
+          "type": "string"
+        },
+        "secondaryActionLabel": {
+          "default": "",
+          "format": "text",
+          "label": "Secondary action",
+          "type": "string"
+        },
+        "secondaryActionUrl": {
+          "default": "",
+          "format": "url",
+          "label": "Secondary URL",
           "type": "string"
         },
         "title": {
@@ -7414,7 +7806,38 @@
     {
       "admin_surface": "agency-ui/newsletter",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-newsletter-background"
+        },
+        {
+          "affects": "color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-newsletter-color"
+        },
+        {
+          "affects": "padding",
+          "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-newsletter-padding"
+        },
+        {
+          "affects": "title font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-newsletter-title-font-size"
+        },
+        {
+          "affects": "title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-newsletter-title-font-weight"
+        },
+        {
+          "affects": "title line height",
+          "default": "var(--agency-ui-leading-heading)",
+          "variable": "--agency-ui-newsletter-title-line-height"
+        }
+      ],
       "description": "Newsletter presentation shell; form slot must come from a configured form/provider.",
       "id": "newsletter",
       "props": [
@@ -7444,7 +7867,7 @@
       ],
       "renderer": "modules/components/components/newsletter/render.php",
       "review_depth": "static-extraction",
-      "sha256": "37112f294bc5a73ae702727e4fbce3197be4e58509f678653b38275ac77712ff",
+      "sha256": "3fe73d1aed7f995ac383b7a28db8a021a3bbf63cf8e117cc14335e52291b504a",
       "slots": {
         "description": {
           "default": "Get updates from the store.",
@@ -8374,7 +8797,63 @@
     {
       "admin_surface": "agency-ui/pricing-comparison",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "background",
+          "default": "var(--agency-ui-color-accent-subtle)",
+          "variable": "--agency-ui-pricing-comparison-background"
+        },
+        {
+          "affects": "color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-pricing-comparison-color"
+        },
+        {
+          "affects": "item background",
+          "default": "var(--agency-ui-color-surface)",
+          "variable": "--agency-ui-pricing-comparison-item-background"
+        },
+        {
+          "affects": "item border radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-pricing-comparison-item-border-radius"
+        },
+        {
+          "affects": "item gap",
+          "default": "var(--agency-ui-space-4)",
+          "variable": "--agency-ui-pricing-comparison-item-gap"
+        },
+        {
+          "affects": "item padding",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-pricing-comparison-item-padding"
+        },
+        {
+          "affects": "items gap",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-pricing-comparison-items-gap"
+        },
+        {
+          "affects": "padding",
+          "default": "3rem 1.25rem",
+          "variable": "--agency-ui-pricing-comparison-padding"
+        },
+        {
+          "affects": "price font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-pricing-comparison-price-font-size"
+        },
+        {
+          "affects": "price font weight",
+          "default": "var(--agency-ui-weight-strong)",
+          "variable": "--agency-ui-pricing-comparison-price-font-weight"
+        },
+        {
+          "affects": "radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-pricing-comparison-radius"
+        }
+      ],
       "description": "Client-defined price/plan cards with real links; payment and subscription behavior remains WooCommerce-owned.",
       "id": "pricing-comparison",
       "props": [
@@ -8402,7 +8881,7 @@
       ],
       "renderer": "modules/components/components/pricing-comparison/render.php",
       "review_depth": "static-extraction",
-      "sha256": "a3f05c3228db970d0fbf9cc20428fbdb70aedab3648ca42e79523ce59333d92a",
+      "sha256": "76eddc67cf75e9bf11626e6af988dfaaed56f46493121810a43f00973efa81a5",
       "slots": {
         "plans": {
           "default": [],
@@ -9720,11 +10199,27 @@
           "label": "Show result count",
           "name": "showResultCount",
           "type": "boolean"
+        },
+        {
+          "default": false,
+          "description": "Show skeletons while the adapter fetches products; takes precedence over error and empty.",
+          "label": "Loading",
+          "name": "loading",
+          "type": "boolean"
+        },
+        {
+          "default": 4,
+          "description": "Number of placeholder cards while loading.",
+          "label": "Skeleton count",
+          "max": 12,
+          "min": 1,
+          "name": "loadingCount",
+          "type": "integer"
         }
       ],
       "renderer": "modules/components/components/product-grid/render.php",
       "review_depth": "static-extraction",
-      "sha256": "a927fc36222915ed265b9ee5050df4a087d6d4543dafba6c54ae6eba4c065ed2",
+      "sha256": "2a1187b9f9ebd8f7f09b10ac579e43ffe8ddaccd51277b04dcc5cf3b0fc1ed54",
       "slots": {
         "actionLabel": {
           "control": "text",
@@ -9769,6 +10264,12 @@
           "label": "Empty title",
           "type": "string"
         },
+        "errorMessage": {
+          "default": "",
+          "format": "text",
+          "label": "Request error",
+          "type": "string"
+        },
         "footerNote": {
           "control": "text",
           "default": "",
@@ -9782,6 +10283,12 @@
           "default": "New arrivals",
           "format": "text",
           "label": "Heading",
+          "type": "string"
+        },
+        "loadingLabel": {
+          "default": "Loading products",
+          "format": "text",
+          "label": "Loading announcement",
           "type": "string"
         },
         "products": {
@@ -10028,7 +10535,38 @@
     {
       "admin_surface": "agency-ui/promo-banner",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-promo-banner-background"
+        },
+        {
+          "affects": "color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-promo-banner-color"
+        },
+        {
+          "affects": "padding",
+          "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-promo-banner-padding"
+        },
+        {
+          "affects": "title font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-promo-banner-title-font-size"
+        },
+        {
+          "affects": "title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-promo-banner-title-font-weight"
+        },
+        {
+          "affects": "title line height",
+          "default": "var(--agency-ui-leading-heading)",
+          "variable": "--agency-ui-promo-banner-title-line-height"
+        }
+      ],
       "description": "Reusable campaign copy and action.",
       "id": "promo-banner",
       "props": [
@@ -10058,7 +10596,7 @@
       ],
       "renderer": "modules/components/components/promo-banner/render.php",
       "review_depth": "static-extraction",
-      "sha256": "3e3fb130b44709824b81e548730eb7db30605cd8baa2bf533c2672ec01bcd471",
+      "sha256": "0442ceb4c19e04c995531d10c7d05951df52bc1078be96b536d3384f5d9efb64",
       "slots": {
         "actionLabel": {
           "default": "Explore",
@@ -11409,7 +11947,28 @@
     {
       "admin_surface": "agency-ui/section",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "gap",
+          "default": "1.5rem",
+          "variable": "--agency-ui-section-gap"
+        },
+        {
+          "affects": "padding",
+          "default": "3rem",
+          "variable": "--agency-ui-section-padding"
+        },
+        {
+          "affects": "title font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-section-title-font-size"
+        },
+        {
+          "affects": "title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-section-title-font-weight"
+        }
+      ],
       "description": "Reusable responsive section layout, matching the shared storefront layout primitive.",
       "id": "section",
       "props": [
@@ -11442,7 +12001,7 @@
       ],
       "renderer": "modules/components/components/section/render.php",
       "review_depth": "static-extraction",
-      "sha256": "900c9a35218d94610572433e442ad37bcf5dccd14b7e9f0e1a19524705d255a5",
+      "sha256": "f8a87b7b37c343b640c679b2a932ebd1a5250264db3cee9b6b833f3098521f12",
       "slots": {
         "content": {
           "default": "<p>Compose reusable content here.</p>",
@@ -11932,7 +12491,13 @@
     {
       "admin_surface": "agency-ui/sidebar",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "gap",
+          "default": "1.5rem",
+          "variable": "--agency-ui-sidebar-gap"
+        }
+      ],
       "description": "Reusable responsive sidebar layout, matching the shared storefront layout primitive.",
       "id": "sidebar",
       "props": [
@@ -11965,7 +12530,7 @@
       ],
       "renderer": "modules/components/components/sidebar/render.php",
       "review_depth": "static-extraction",
-      "sha256": "f0bb72a1466bef5fe015bb1e50fdde1e3b98fadb6712ffe21edd2b39eb813181",
+      "sha256": "e87a6dd5ebe1ca7aecd0650aab50d61460a2edf8be0252445eabb138f50a2448",
       "slots": {
         "aside": {
           "default": "<p>Filters or supporting content.</p>",
@@ -12505,7 +13070,13 @@
     {
       "admin_surface": "agency-ui/stack",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "gap",
+          "default": "1.5rem",
+          "variable": "--agency-ui-stack-gap"
+        }
+      ],
       "description": "Reusable responsive stack layout, matching the shared storefront layout primitive.",
       "id": "stack",
       "props": [
@@ -12538,7 +13109,7 @@
       ],
       "renderer": "modules/components/components/stack/render.php",
       "review_depth": "static-extraction",
-      "sha256": "5ab0ac222f57f844da024f5a1232a3d96a6402935f805264f1b92a3a1847ca5c",
+      "sha256": "18c68e60b47403376a18135c2878c664ddc36b605542c47b17daeed565883ab4",
       "slots": {
         "content": {
           "default": "<p>Compose reusable content here.</p>",
@@ -13502,7 +14073,48 @@
     {
       "admin_surface": "agency-ui/testimonial",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-testimonial-background"
+        },
+        {
+          "affects": "color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-testimonial-color"
+        },
+        {
+          "affects": "padding",
+          "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-testimonial-padding"
+        },
+        {
+          "affects": "quote font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-testimonial-quote-font-size"
+        },
+        {
+          "affects": "radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-testimonial-radius"
+        },
+        {
+          "affects": "title font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-testimonial-title-font-size"
+        },
+        {
+          "affects": "title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-testimonial-title-font-weight"
+        },
+        {
+          "affects": "title line height",
+          "default": "var(--agency-ui-leading-heading)",
+          "variable": "--agency-ui-testimonial-title-line-height"
+        }
+      ],
       "description": "Attributed quotation; client-provided proof only.",
       "id": "testimonial",
       "props": [
@@ -13543,7 +14155,7 @@
       ],
       "renderer": "modules/components/components/testimonial/render.php",
       "review_depth": "static-extraction",
-      "sha256": "e49aedc8aec9f835c5c2e93495c7b850e3fe33afe231a2b23acb7148a37abfda",
+      "sha256": "53a24a7f6d79b30feb355951179b7ae79b96f4788235bc46864478d7f2c28d0e",
       "slots": {
         "author": {
           "default": "Customer name",
@@ -14396,7 +15008,58 @@
     {
       "admin_surface": "agency-ui/trust-signals",
       "category": "sections",
-      "customization": [],
+      "customization": [
+        {
+          "affects": "background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-trust-signals-background"
+        },
+        {
+          "affects": "color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-trust-signals-color"
+        },
+        {
+          "affects": "icon height",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-trust-signals-icon-height"
+        },
+        {
+          "affects": "icon width",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-trust-signals-icon-width"
+        },
+        {
+          "affects": "items gap",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-trust-signals-items-gap"
+        },
+        {
+          "affects": "padding",
+          "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-trust-signals-padding"
+        },
+        {
+          "affects": "radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-trust-signals-radius"
+        },
+        {
+          "affects": "title font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-trust-signals-title-font-size"
+        },
+        {
+          "affects": "title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-trust-signals-title-font-weight"
+        },
+        {
+          "affects": "title line height",
+          "default": "var(--agency-ui-leading-heading)",
+          "variable": "--agency-ui-trust-signals-title-line-height"
+        }
+      ],
       "description": "Configurable icon, heading and description list without invented store claims.",
       "id": "trust-signals",
       "props": [
@@ -14446,7 +15109,7 @@
       ],
       "renderer": "modules/components/components/trust-signals/render.php",
       "review_depth": "static-extraction",
-      "sha256": "3ef39b293e808e9539b81ca852262724fd2736d6a5d34882eb5f4e47211bebbe",
+      "sha256": "15eb2edf2aed87d49a223c0c5c118ea5bb1b7a7c6bd0593ac366bc2224a60036",
       "slots": {
         "items": {
           "default": [
@@ -14660,5 +15323,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305"
+  "source_fingerprint": "5a1c0a1f6f1ecacce22fababe24351298ad3850d41644e6a468fbad6ad32c463"
 }

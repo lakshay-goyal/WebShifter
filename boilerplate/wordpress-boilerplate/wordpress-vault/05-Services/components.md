@@ -182,7 +182,7 @@ Current commerce integration and verification: [[01-Repository/Storefront Parity
 
 ## Component reuse audit (2026-11-11)
 
-The registry now contains **77 components, 497 props, 524 slots and 742 documented
+The registry now contains **77 components, 501 props, 529 slots and 856 documented
 CSS hooks**. Every family has multiple appearance/layout choices. Added native
 button-group composition and layout variants for feature-grid, FAQ, testimonial,
 trust-signals, pricing-comparison, media-gallery, reviews-summary and shop-toolbar.
@@ -192,6 +192,12 @@ filters. See [[01-Repository/Component Reuse Audit]] and the
 [client reuse guide](../../docs/architecture/component-reuse.md).
 
 `bun run components:variants` verifies every enum, boolean, numeric bound and
-example through PHP and serialized Gutenberg content (1,451 cases), invalid enum
+example through PHP and serialized Gutenberg content (1,472 cases), invalid enum
 fallback and nested action propagation. This is structural runtime evidence, not
 proof of every visual/interactive combination.
+
+## Parametric audit closure (2026-11-11)
+
+All 77 families document consumed customization hooks. Hero canonical options and
+ProductGrid request states have native PHP/Gutenberg and browser regressions;
+`docs/architecture/design-system-audit.md` records scope and results.

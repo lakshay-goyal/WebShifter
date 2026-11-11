@@ -235,3 +235,11 @@ curl -s http://localhost:8080/ | head
 - The theme, shared config, `bin/agency.mjs` or `wordpress/site` generated files.
 
 If the foundation needs a change, report it instead of editing it.
+
+## Required customization regression guard
+
+Every manifest must document at least one consumed customization hook. The strict
+checker rejects empty lists and CSS variables with no `var()` consumer. Add the
+hook to actual CSS and verify a computed-value change in the browser, rather than
+listing unused settings. Canonical shared intent lives in `contracts/commerce-ui.json`
+(relative to the component package root), with platform-native APIs mapped explicitly.

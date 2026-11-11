@@ -151,6 +151,7 @@
 .agency-ui-product-detail__thumbs img {
   display: block;
   inline-size: 100%;
+  max-inline-size: var(--agency-ui-product-detail-thumb-size);
   aspect-ratio: 1 / 1;
   border: var(--agency-ui-border-thin) solid transparent;
   border-radius: var(--agency-ui-radius-sm);

@@ -257,3 +257,7 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 - [[01-Repository/Storefront Parity]] — Current commerce-first workspace, UI/section coverage and checkout evidence.
 
 - [[01-Repository/Client Harness]] — version 2 slice history, current acceptance, reviewed exports and source catalogs.
+
+- [[01-Repository/Client Harness]] — v2.1 client-specific audience/design/parameter contracts and evidence gates; audit at `docs/architecture/design-system-audit.md`.
+
+- [[01-Repository/Client Harness]] — v2.1.1 component audit closure, canonical Hero mappings, token consumers and browser state regressions.

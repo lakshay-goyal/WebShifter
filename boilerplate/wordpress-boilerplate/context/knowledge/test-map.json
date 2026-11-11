@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305",
+  "source_fingerprint": "5a1c0a1f6f1ecacce22fababe24351298ad3850d41644e6a468fbad6ad32c463",
   "tests": [
     {
       "execution": "not_run",
@@ -19,7 +19,7 @@
       "id": ".agents/harness/tests/test_cli.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "2ef10abb4325f6c53842e6b0d70b51bbba9fe483a26e7156c63490c98bf7bd96",
+      "sha256": "4bb5dde9f0cb95bf290ff173629310347cd7e91f1b2e1b3f4d76c9cc249b5b6c",
       "source": ".agents/harness/tests/test_cli.py",
       "verified": false
     },
@@ -28,7 +28,7 @@
       "id": ".agents/harness/tests/test_review_regressions.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "53087a52d3e58ff62590c11a091477bc9e36f05f75d565ace09d02760cdb9d27",
+      "sha256": "6b5e439645a0e4caee4178cd6406eba8cc3cb503266fefa6f532d3caa7bc41b1",
       "source": ".agents/harness/tests/test_review_regressions.py",
       "verified": false
     },
@@ -70,6 +70,24 @@
     },
     {
       "execution": "not_run",
+      "id": "modules/components/tests/browser-check.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "066d6cde4348d2ef6ce7407f5e9978ab9469e4335cb99cc4bf354113d731775a",
+      "source": "modules/components/tests/browser-check.mjs",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/components/tests/design-preview.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "fca59b79bd49d8bd6f0670a39d90e38fd49d497d9e673298e28e2cc9b49dee0f",
+      "source": "modules/components/tests/design-preview.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
       "id": "modules/components/tests/gallery-smoke.php",
       "kind": "test-source",
       "review_depth": "static-extraction",
@@ -102,6 +120,15 @@
       "review_depth": "static-extraction",
       "sha256": "a67a8fdb28e20fe53983ca1dcd81d85979779b4517bc0e0e729662437c2ada7f",
       "source": "tests/cli/composition.test.mjs",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/cli/design-contracts.test.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "699ad216c36c0ec3a556e07928b4511a3d764808fcdc01ef8b2a31a041f43493",
+      "source": "tests/cli/design-contracts.test.mjs",
       "verified": false
     },
     {

@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "hero": {
+    "layouts": [
+      "split",
+      "centered",
+      "overlay",
+      "minimal",
+      "compact"
+    ],
+    "tones": [
+      "transparent",
+      "surface",
+      "muted",
+      "brand"
+    ],
+    "heading_elements": [
+      "h1",
+      "h2",
+      "h3",
+      "p",
+      "div"
+    ],
+    "media_positions": [
+      "start",
+      "end"
+    ],
+    "wordpress_legacy_tones": {
+      "soft": "muted",
+      "contrast": "inverse"
+    },
+    "slots": {
+      "title": {
+        "react": "title",
+        "wordpress": "title"
+      },
+      "description": {
+        "react": "description",
+        "wordpress": "description"
+      },
+      "eyebrow": {
+        "react": "eyebrow",
+        "wordpress": "eyebrow"
+      },
+      "image": {
+        "react": "media",
+        "wordpress": [
+          "image",
+          "imageAlt"
+        ]
+      },
+      "primary_action": {
+        "react": "primaryAction",
+        "wordpress": [
+          "actionLabel",
+          "actionUrl"
+        ]
+      },
+      "secondary_action": {
+        "react": "secondaryAction",
+        "wordpress": [
+          "secondaryActionLabel",
+          "secondaryActionUrl"
+        ]
+      }
+    },
+    "notes": [
+      "WordPress preserves h2/minimal defaults; React preserves h1/split. Choose the appropriate page heading and explicit variant.",
+      "WordPress URL/text action slots map to composed React actions; behavior belongs to the application.",
+      "WordPress auto alignment centers the centered layout; saved explicit start remains start.",
+      "Native ReactNode media/badges are React-only composition capabilities. WordPress uses validated content slots and native blocks."
+    ]
+  },
+  "product_grid": {
+    "state_precedence": [
+      "loading",
+      "error",
+      "empty",
+      "ready"
+    ],
+    "react": {
+      "loading": "loading",
+      "error": "error",
+      "empty": "empty",
+      "products": "items"
+    },
+    "wordpress": {
+      "loading": "loading",
+      "error": "errorMessage",
+      "empty": [
+        "emptyTitle",
+        "emptyText"
+      ],
+      "products": "products"
+    },
+    "loading_count": {
+      "min": 1,
+      "max": 12
+    },
+    "notes": [
+      "States present adapter data; no network or purchase success is simulated by production components."
+    ]
+  }
+}

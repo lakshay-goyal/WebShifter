@@ -1,10 +1,10 @@
-.agency-ui-trust-signals { color:var(--agency-ui-color-text);padding:var(--agency-ui-section-padding,3rem) 1.25rem; }
-.agency-ui-trust-signals[data-tone="soft"] { background:var(--agency-ui-color-surface-subtle); }
-.agency-ui-trust-signals[data-tone="contrast"] { background:var(--agency-ui-color-text);color:var(--agency-ui-color-surface); }
+.agency-ui-trust-signals { color:var(--agency-ui-trust-signals-color, var(--agency-ui-color-text));padding:var(--agency-ui-trust-signals-padding, var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)); }
+.agency-ui-trust-signals[data-tone="soft"] { background:var(--agency-ui-trust-signals-background, var(--agency-ui-color-surface-subtle)); }
+.agency-ui-trust-signals[data-tone="contrast"] { background:var(--agency-ui-trust-signals-background, var(--agency-ui-color-text));color:var(--agency-ui-trust-signals-color, var(--agency-ui-color-surface)); }
 .agency-ui-trust-signals[data-align="center"] { text-align:center; }
-.agency-ui-trust-signals h2 { font-size:1.75rem;font-weight:500;line-height:1.2;margin:0 0 1rem; }
-.agency-ui-trust-signals ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.5rem;list-style:none;padding:0;}
-.agency-ui-trust-signals svg {width:1.5rem;height:1.5rem;}
+.agency-ui-trust-signals h2 { font-size:var(--agency-ui-trust-signals-title-font-size, var(--agency-ui-text-2xl));font-weight:var(--agency-ui-trust-signals-title-font-weight, var(--agency-ui-weight-medium));line-height:var(--agency-ui-trust-signals-title-line-height, var(--agency-ui-leading-heading));margin:0 0 1rem; }
+.agency-ui-trust-signals ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:var(--agency-ui-trust-signals-items-gap, var(--agency-ui-space-6));list-style:none;padding:0;}
+.agency-ui-trust-signals svg {width:var(--agency-ui-trust-signals-icon-width, var(--agency-ui-space-6));height:var(--agency-ui-trust-signals-icon-height, var(--agency-ui-space-6));}
 
 .agency-ui-trust-signals[data-variant="band"] { border: var(--agency-ui-border-thin) solid var(--agency-ui-color-border); border-radius: var(--agency-ui-trust-signals-radius, var(--agency-ui-radius-card)); padding: var(--agency-ui-trust-signals-padding, var(--agency-ui-card-padding)); }
 @media (min-width: 48rem) { .agency-ui-trust-signals[data-columns="1"] > ul { grid-template-columns: repeat(1, minmax(0, 1fr)); } }

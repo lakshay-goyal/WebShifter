@@ -59,8 +59,8 @@
         "blocks:sync": "bun bin/agency.mjs sync",
         "blocks:validate": "bun bin/agency.mjs validate",
         "build": "bun run blocks:sync && bun run components:catalog",
-        "check": "bun run blocks:validate && node bin/components.mjs check --strict && node bin/storefront-parity.mjs && bun test tests/cli",
-        "check:design-system": "node bin/storefront-parity.mjs",
+        "check": "bun run blocks:validate && node bin/components.mjs check --strict && node bin/storefront-parity.mjs && node bin/component-contracts.mjs && bun test tests/cli",
+        "check:design-system": "node bin/storefront-parity.mjs && node bin/component-contracts.mjs",
         "components:catalog": "node bin/components.mjs catalog",
         "components:check": "node bin/components.mjs check",
         "components:check:strict": "node bin/components.mjs check --strict",
@@ -72,6 +72,7 @@
         "dev:stop": "docker compose stop",
         "harness": "python3 .agents/harness/cli.py",
         "harness:check": "python3 .agents/harness/validate_pack.py",
+        "harness:design": "python3 .agents/harness/cli.py validate-design",
         "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
         "harness:find": "python3 .agents/harness/inventory.py --find",
         "harness:scan": "python3 .agents/harness/cli.py scan",
@@ -83,7 +84,7 @@
         "typecheck": "bun run check",
         "wp": "bun bin/agency.mjs wp"
       },
-      "sha256": "14b71b61444bfb4845a4b7395e1222ec6339094faaf2b6f4de5b69a8232983fa",
+      "sha256": "b304b9aa8860893a203d7f9563774c0b071dc9c3bab36850c6adfd2b1033f4ba",
       "source": "package.json",
       "verified": false
     },
@@ -325,5 +326,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305"
+  "source_fingerprint": "5a1c0a1f6f1ecacce22fababe24351298ad3850d41644e6a468fbad6ad32c463"
 }

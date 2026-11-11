@@ -373,11 +373,55 @@ def schema_errors(value,name):
         return errors
     return check(value,schema,name)
 
+def validate_design_contract(root, implemented=False):
+    """Validate design accountability, not visual quality; evidence review supplies that."""
+    root=Path(root)
+    contract=read_json(root/'context/design/client-design.json')
+    errors=schema_errors(contract,'client-design')
+    if errors: raise HarnessError('; '.join(errors))
+    if contract['client_id']!=read_json(root/'context/project.json')['client_id']:
+        raise HarnessError('design client identity mismatch')
+    requirements={r['id'] for r in read_json(root/'context/requirements.json') if r.get('status')!='excluded'}
+    decisions=contract['direction']['decisions']
+    if len({d['dimension'] for d in decisions}-{'color'})<2:
+        raise HarnessError('design needs at least two non-color dimensions; a palette swap is insufficient')
+    if any(not set(d['requirement_ids'])<=requirements for d in decisions):
+        raise HarnessError('design decision references unknown/excluded requirements')
+    ids=[c['id'] for c in contract['components']]
+    if len(set(ids))!=len(ids): raise HarnessError('duplicate design component mapping')
+    for component in contract['components']:
+        if not component['parameters']: raise HarnessError('design component needs explicit parameters')
+        if (implemented or component['approach']!='custom') and not inside(root,component['source']).is_file():
+            raise HarnessError('design component source missing; implement reusable extension before approval: '+component['source'])
+        source=inside(root,component['source'])
+        if source.name=='component.json' and source.is_file():
+            manifest=read_json(source)
+            props=manifest.get('props',[])
+            specs={p['name']:p for p in props} if isinstance(props,list) else props
+            slots=manifest.get('slots',{})
+            specs={**specs,**({p['name']:p for p in slots} if isinstance(slots,list) else slots)}
+            for key,value in component['parameters'].items():
+                if key not in specs: raise HarnessError('unsupported component parameter: '+key)
+                spec=specs[key]
+                if spec.get('values') and value not in spec['values']:
+                    raise HarnessError('unsupported component parameter value: '+key)
+                types={'string':str,'boolean':bool,'integer':int,'number':(int,float),'object':dict,'array':list}
+                expected=spec.get('type')
+                if expected in types and (not isinstance(value,types[expected]) or expected in {'integer','number'} and isinstance(value,bool)):
+                    raise HarnessError('invalid component parameter type: '+key)
+    if not {'default','loading','empty','error','focus','disabled'}<=set(contract['states']):
+        raise HarnessError('design state coverage incomplete')
+    if not {'mobile','desktop'}<=set(contract['responsive']):
+        raise HarnessError('design responsive coverage incomplete')
+    if contract['figma']['status']=='requested':
+        raise HarnessError('requested Figma deliverable is still pending')
+    return contract
+
 STAGE_OUTPUTS={
  'explore':['knowledge/index.json'], 'intake':['intake-coverage.json','client-profile.json','questions.md'],
  'catalog':['catalog/validation.json','catalog/import-plan.json'], 'scope':['feature-matrix.json','composition.json'],
  'marketplace':['services/marketplace-decisions.json'], 'scaffold':['bootstrap.json'],
- 'design':['design/brief.md','design/tokens.json','design/page-map.json'],
+ 'design':['design/brief.md','design/tokens.json','design/page-map.json','design/client-design.json','design/component-map.json','design/state-matrix.md'],
  'admin-model':['design/editability.json'], 'plan':['test-plan.md'],
  'review':['review.json'], 'verify':['acceptance.json'], 'release':['release-manifest.json']}
 
@@ -385,6 +429,7 @@ def validate_stage_outputs(root,stage):
     for path in STAGE_OUTPUTS.get(stage,[]):
         target=inside(root,'context/'+path)
         if not target.is_file() or not target.stat().st_size: raise HarnessError('stage output missing: context/'+path)
+    if stage=='design': validate_design_contract(root)
     if stage=='explore' and not inventory_module().check(root)['fresh']: raise HarnessError('exploration inventory is stale; scan and reconcile source')
     if stage=='intake':
         coverage=read_json(Path(root)/'context/intake-coverage.json')
@@ -591,7 +636,8 @@ def checkpoint(root,stage,status,evidence=None):
         reconcile_checkpoint_inputs(root,state)
         if status=='passed':
             if not evidence: raise HarnessError('passing a stage requires evidence')
-            validate_evidence(root,evidence,stage)
+            required_checks = ['audience-fit','brand-differentiation','parameter-contracts','responsive-states'] if stage=='design' else ['client-design-match','responsive-states'] if stage in {'verify','release'} else None
+            validate_evidence(root,evidence,stage,required_checks=required_checks)
             earlier=STAGES[:STAGES.index(stage)]
             for prior in earlier:
                 entry=state['stages'][prior]
@@ -644,7 +690,11 @@ def checkpoint(root,stage,status,evidence=None):
                     if req.get('status')=='excluded': continue
                     task_surfaces={surface for task in tasks if task.get('status')=='passed' and req['id'] in task.get('requirement_ids',[]) for surface in task.get('surfaces',[])}
                     if not set(req.get('surfaces',[]))<=task_surfaces: raise HarnessError('requirement lacks verified task surface coverage: '+req['id'])
-        if status=='passed': validate_stage_outputs(root,stage)
+        if status=='passed':
+            validate_stage_outputs(root,stage)
+            if STAGES.index(stage)>STAGES.index('design'):
+                validate_stage_outputs(root,'design')
+                if STAGES.index(stage)>=STAGES.index('implement'): validate_design_contract(root,implemented=True)
         state['stages'][stage]={'status':status,'evidence':evidence,'evidence_sha256':digest(inside(root,evidence).read_bytes()) if evidence else None,'updated_at':now(),'outputs':{'context/'+path:digest(inside(root,'context/'+path).read_bytes()) for path in STAGE_OUTPUTS.get(stage,[]) if inside(root,'context/'+path).is_file()}}
         state.setdefault('history',[]).append({'stage':stage,**state['stages'][stage]})
         if status!='passed':
@@ -746,7 +796,7 @@ def main(argv=None):
     parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
     sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('init');p.add_argument('--client',required=True);p.add_argument('--platform',choices=['shopify','wordpress'])
-    for command in ['scan','status','resume','validate','fingerprint','validate-editability-plan']: sub.add_parser(command)
+    for command in ['scan','status','resume','validate','fingerprint','validate-editability-plan','validate-design']: sub.add_parser(command)
     p=sub.add_parser('audit-editability');p.add_argument('--strict',action='store_true')
     p=sub.add_parser('checkpoint');p.add_argument('--stage',required=True);p.add_argument('--status',required=True,choices=sorted(STATUSES));p.add_argument('--evidence')
     p=sub.add_parser('record-evidence');p.add_argument('--stage',required=True);p.add_argument('--artifact',required=True);p.add_argument('--check',required=True);p.add_argument('--task',action='append',default=[]);p.add_argument('--requirement',action='append',default=[]);p.add_argument('--out',required=True);p.add_argument('--test-mode',choices=['expected_red','regression']);p.add_argument('--command');p.add_argument('--exit-code',type=int);p.add_argument('--expected-failure')
@@ -763,6 +813,8 @@ def main(argv=None):
         elif args.command=='scan':
             path=Path(__file__).with_name('inventory.py');spec=importlib.util.spec_from_file_location('harness_inventory',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             with state_lock(root): result=module.scan(root)
+        elif args.command=='validate-design':
+            validate_stage_outputs(root,'design');result={'outcome':'passed'}
         elif args.command in {'validate','validate-editability-plan'}:
             errors=validate(root) if args.command=='validate' else validate_editability_plan(root);result={'outcome':'failed' if errors else 'passed','errors':errors};print(json.dumps(result,indent=2));return int(bool(errors))
         elif args.command=='record-evidence':

@@ -58,7 +58,18 @@ $hasHeader = ($showHeading && $heading !== '') || ($showSubheading && $subheadin
         </header>
     <?php endif; ?>
 
-    <?php if ($products === []) : ?>
+    <?php if ($args['loading']) : ?>
+        <div class="agency-ui-product-grid__loading" aria-busy="true">
+            <span class="agency-ui-visually-hidden" role="status"><?php echo $text('loadingLabel'); ?></span>
+            <ul class="agency-ui-product-grid__items" data-variant="<?php echo esc_attr($variant); ?>" data-columns="<?php echo esc_attr((string) $columns); ?>" data-gap="<?php echo esc_attr($gap); ?>">
+            <?php for ($index = 0; $index < $args['loadingCount']; $index++) : ?>
+                <li aria-hidden="true"><?php echo $component('skeleton', ['variant' => 'product', 'busy' => false]); ?></li>
+            <?php endfor; ?>
+            </ul>
+        </div>
+    <?php elseif ($has('errorMessage')) : ?>
+        <div class="agency-ui-product-grid__error"><?php echo $component('alert', ['tone' => 'danger', 'message' => $args['errorMessage'], 'title' => '', 'dismissible' => false]); ?></div>
+    <?php elseif ($products === []) : ?>
         <div class="agency-ui-product-grid__empty">
             <?php
             echo $component('empty-state', [

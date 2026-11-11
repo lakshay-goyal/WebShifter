@@ -4,7 +4,7 @@
   "description": "Image-led category cards with real collection links.",
   "category": "sections",
   "icon": "layout",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "props": [
     {
       "name": "tone",
@@ -60,7 +60,73 @@
       "label": "Content"
     }
   },
-  "customization": [],
+  "customization": [
+    {
+      "variable": "--agency-ui-collection-grid-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-aspect-ratio",
+      "default": "1",
+      "affects": "item aspect ratio"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "item background"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-border-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "item border radius"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-color",
+      "default": "var(--agency-ui-color-on-action)",
+      "affects": "item color"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-content-padding",
+      "default": "var(--agency-ui-space-4)",
+      "affects": "item content padding"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-items-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "items gap"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-overlay-background",
+      "default": "linear-gradient(0deg, var(--agency-ui-color-overlay), transparent)",
+      "affects": "overlay background"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-title-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "title font size"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-title-font-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "title font weight"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "title line height"
+    }
+  ],
   "examples": [
     {}
   ]

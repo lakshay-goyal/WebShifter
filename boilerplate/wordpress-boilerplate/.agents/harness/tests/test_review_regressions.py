@@ -24,7 +24,7 @@ class ReviewRegressions(unittest.TestCase):
   self.put('context/requirements.json',[{'id':'R1','acceptance_criteria':'yes'}]);self.put('context/tasks.json',[{'id':'T1','requirement_ids':['R1']}]);self.assertTrue(h.validate(self.root))
  def record(self,stage,name,task_ids=None):
   artifact='context/evidence/'+name+'.log';p=self.root/artifact;p.write_text('synthetic protocol fixture, no external claims')
-  record=h.record_evidence(self.root,stage,artifact,name,task_ids,['R1']);record.update({'test_result':{'mode':'regression','command':'synthetic protocol fixture','exit_code':0}} if stage=='test' else {});path='context/evidence/'+name+'.json';self.put(path,record);return path
+  record=h.record_evidence(self.root,stage,artifact,name,task_ids,['R1']);record.update({'test_result':{'mode':'regression','command':'synthetic protocol fixture','exit_code':0}} if stage=='test' else {});record['checks'] += [{**record['checks'][0],'id':check,'name':check} for check in (['audience-fit','brand-differentiation','parameter-contracts','responsive-states'] if stage=='design' else ['client-design-match','responsive-states'] if stage in {'verify','release'} else [])];path='context/evidence/'+name+'.json';self.put(path,record);return path
  def test_evidence_subject_and_history_freshness(self):
   path=self.record('implement','first',['T1']);task={'id':'T1','requirement_ids':['R1']}
   h.validate_evidence(self.root,path,task=task)
@@ -73,6 +73,11 @@ class ReviewRegressions(unittest.TestCase):
   self.put('context/design/editability.json',{'fields':[field]})
   self.put('context/review.json',{'reviewer_id':'second-reviewer','independent':True,'findings':[]})
   self.put('context/acceptance.json',{'requirement_ids':['R1'],'surfaces':['web'],'services':[]})
+  contract=h.read_json(Path(h.__file__).parent/'templates/client-design.example.json');contract['client_id']='acme';contract['components'][0]['source']='context/design/brief.md'
+  self.put('context/design/client-design.json',contract)
+  for file in ['brief.md','tokens.json','page-map.json','component-map.json','state-matrix.md']:
+   path=self.root/'context/design'/file
+   if not path.exists():path.write_text('{}')
   h.inventory_module().scan(self.root)
   for stage in h.STAGES[:h.STAGES.index('test')]:h.checkpoint(self.root,stage,'passed',self.record(stage,stage))
   for i,task in enumerate(tasks):

@@ -13,6 +13,16 @@
     },
     {
       "imports": [
+        "node:assert/strict",
+        "node:fs",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "bin/component-contracts.mjs"
+    },
+    {
+      "imports": [
         "node:fs",
         "node:path",
         "node:url"
@@ -54,6 +64,15 @@
     },
     {
       "imports": [
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "modules/components/tests/browser-check.mjs"
+    },
+    {
+      "imports": [
         "node:fs",
         "node:path",
         "node:url"
@@ -83,6 +102,17 @@
     },
     {
       "imports": [
+        "bun:test",
+        "node:child_process",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/cli/design-contracts.test.mjs"
+    },
+    {
+      "imports": [
         "../../bin/runtime.mjs",
         "bun:test",
         "node:child_process",
@@ -98,5 +128,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305"
+  "source_fingerprint": "5a1c0a1f6f1ecacce22fababe24351298ad3850d41644e6a468fbad6ad32c463"
 }

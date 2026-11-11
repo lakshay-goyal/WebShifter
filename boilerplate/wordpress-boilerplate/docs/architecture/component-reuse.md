@@ -1,7 +1,7 @@
 # Reusing WordPress components across clients
 
 Reviewed against the local Shopify component source on 2026-11-11. WordPress
-ships **77 component families** with **497 props, 524 content slots and 742
+ships **77 component families** with **501 props, 529 content slots and 856
 documented CSS hooks**. Every family exposes multiple appearance/layout options.
 The manifest is the public parameter contract; PHP, Gutenberg and server-rendered
 editor previews consume the same renderer. This is the native WordPress equivalent
@@ -135,3 +135,7 @@ checks invalid PHP enum fallback and nested button-group behavior. These are
 rendering and parameter-contract checks; they do not prove every cross-product of
 options, keyboard interaction, or every responsive visual combination. Review the
 chosen client composition in the editor and frontend before delivery.
+
+The design audit is now closed; see [the closure report](design-system-audit.md).
+All component families document consumed token hooks; canonical Hero options and
+ProductGrid states have contract and browser regressions.

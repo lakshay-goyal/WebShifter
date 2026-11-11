@@ -4,7 +4,7 @@
   "description": "Newsletter presentation shell; form slot must come from a configured form/provider.",
   "category": "sections",
   "icon": "layout",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "props": [
     {
       "name": "tone",
@@ -50,7 +50,38 @@
       "label": "Content"
     }
   },
-  "customization": [],
+  "customization": [
+    {
+      "variable": "--agency-ui-newsletter-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-newsletter-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-newsletter-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-newsletter-title-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "title font size"
+    },
+    {
+      "variable": "--agency-ui-newsletter-title-font-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "title font weight"
+    },
+    {
+      "variable": "--agency-ui-newsletter-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "title line height"
+    }
+  ],
   "examples": [
     {}
   ]

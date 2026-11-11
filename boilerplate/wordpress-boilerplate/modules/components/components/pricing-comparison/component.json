@@ -41,11 +41,67 @@
   },
   "category": "sections",
   "icon": "layout",
-  "version": "1.0.0",
-  "customization": [],
+  "version": "1.1.0",
+  "customization": [
+    {
+      "variable": "--agency-ui-pricing-comparison-background",
+      "default": "var(--agency-ui-color-accent-subtle)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-item-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "item background"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-item-border-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "item border radius"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-item-gap",
+      "default": "var(--agency-ui-space-4)",
+      "affects": "item gap"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-item-padding",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "item padding"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-items-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "items gap"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-padding",
+      "default": "3rem 1.25rem",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-price-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "price font size"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-price-font-weight",
+      "default": "var(--agency-ui-weight-strong)",
+      "affects": "price font weight"
+    },
+    {
+      "variable": "--agency-ui-pricing-comparison-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "radius"
+    }
+  ],
   "examples": [
     {
-      "title": "Example plans — presentation only",
+      "title": "Example plans \u2014 presentation only",
       "plans": [
         {
           "title": "Example A",
@@ -60,7 +116,7 @@
       ]
     },
     {
-      "title": "Example plans — presentation only",
+      "title": "Example plans \u2014 presentation only",
       "plans": [
         {
           "title": "Example A",
@@ -76,7 +132,7 @@
       "variant": "cards"
     },
     {
-      "title": "Example plans — presentation only",
+      "title": "Example plans \u2014 presentation only",
       "plans": [
         {
           "title": "Example A",
@@ -92,7 +148,7 @@
       "variant": "table"
     },
     {
-      "title": "Example plans — presentation only",
+      "title": "Example plans \u2014 presentation only",
       "plans": [
         {
           "title": "Example A",

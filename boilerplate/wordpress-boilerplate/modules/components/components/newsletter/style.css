@@ -1,5 +1,5 @@
-.agency-ui-newsletter { color:var(--agency-ui-color-text);padding:var(--agency-ui-section-padding,3rem) 1.25rem; }
-.agency-ui-newsletter[data-tone="soft"] { background:var(--agency-ui-color-surface-subtle); }
-.agency-ui-newsletter[data-tone="contrast"] { background:var(--agency-ui-color-text);color:var(--agency-ui-color-surface); }
+.agency-ui-newsletter { color:var(--agency-ui-newsletter-color, var(--agency-ui-color-text));padding:var(--agency-ui-newsletter-padding, var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)); }
+.agency-ui-newsletter[data-tone="soft"] { background:var(--agency-ui-newsletter-background, var(--agency-ui-color-surface-subtle)); }
+.agency-ui-newsletter[data-tone="contrast"] { background:var(--agency-ui-newsletter-background, var(--agency-ui-color-text));color:var(--agency-ui-newsletter-color, var(--agency-ui-color-surface)); }
 .agency-ui-newsletter[data-align="center"] { text-align:center; }
-.agency-ui-newsletter h2 { font-size:1.75rem;font-weight:500;line-height:1.2;margin:0 0 1rem; } 
+.agency-ui-newsletter h2 { font-size:var(--agency-ui-newsletter-title-font-size, var(--agency-ui-text-2xl));font-weight:var(--agency-ui-newsletter-title-font-weight, var(--agency-ui-weight-medium));line-height:var(--agency-ui-newsletter-title-line-height, var(--agency-ui-leading-heading));margin:0 0 1rem; }

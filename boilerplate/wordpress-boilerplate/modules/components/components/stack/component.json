@@ -4,7 +4,7 @@
   "description": "Reusable responsive stack layout, matching the shared storefront layout primitive.",
   "category": "sections",
   "icon": "layout",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "props": [
     {
       "name": "gap",
@@ -41,7 +41,13 @@
       "label": "Content"
     }
   },
-  "customization": [],
+  "customization": [
+    {
+      "variable": "--agency-ui-stack-gap",
+      "default": "1.5rem",
+      "affects": "gap"
+    }
+  ],
   "examples": [
     {}
   ]

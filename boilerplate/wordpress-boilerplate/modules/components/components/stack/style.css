@@ -1,7 +1,7 @@
 .agency-ui-stack { gap: var(--agency-ui-stack-gap, 1.5rem); }
 .agency-ui-stack[data-gap="none"] { gap:0; }
-.agency-ui-stack[data-gap="sm"] { gap:.75rem; }
-.agency-ui-stack[data-gap="lg"] { gap:2rem; }
+.agency-ui-stack[data-gap="sm"] { gap:var(--agency-ui-stack-gap, var(--agency-ui-space-3)); }
+.agency-ui-stack[data-gap="lg"] { gap:var(--agency-ui-stack-gap, var(--agency-ui-space-8)); }
 .agency-ui-stack[data-align="start"] { align-items:start; }
 .agency-ui-stack[data-align="center"] { align-items:center; }
 .agency-ui-stack[data-align="end"] { align-items:end; }

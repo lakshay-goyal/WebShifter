@@ -1,7 +1,7 @@
 ---
 title: "UI and design consistency"
 type: "topic"
-updated: "2026-11-08"
+updated: "2026-11-11"
 status: "guidance"
 summary: "Generate UI from the existing theme and token contract before introducing a new visual system."
 sources: ["theme-handbook", "global-settings", "theme-assets"]
@@ -39,3 +39,20 @@ Check mobile/tablet/desktop, long titles, empty content, no-JS behavior where su
 - [wordpress/themes/agency-block-theme](<../../wordpress/themes/agency-block-theme>)
 - [packages/design-tokens/README.md](<../../packages/design-tokens/README.md>)
 - [packages/design-tokens/tokens.json](<../../packages/design-tokens/tokens.json>)
+
+## Client-specific design gate (2026-11-11)
+
+Harness v2.1.1 requires `.agents/harness/DESIGN.md` and the client-bound design
+contract before approval. Audience evidence, gender relevance (separate from product
+genre), non-color brand choices, actual adapter parameters and responsive/state
+proof participate in design and delivery gates. See `docs/architecture/design-system-audit.md`
+for closure of the adapter/token-hook findings and scoped runtime/browser evidence.
+Client-specific approval and live provider acceptance remain per-project gates.
+
+## Component audit closure (2026-11-11)
+
+Resolved the audited Hero layout/tone differences through a tested shared intent
+contract and native slot mappings; exposed the fixed Hero/Button values as tokens;
+documented consumed hooks across all WordPress families; and added explicit
+ProductGrid request states. See `docs/architecture/design-system-audit.md` and the
+component package README for regression commands and browser fixture scope.

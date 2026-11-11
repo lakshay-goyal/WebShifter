@@ -127,3 +127,5 @@ genuine organisational network.
 - Track every PRD service and selected web/native/admin surface, including non-commerce scope. Research current official marketplace options before building equivalent custom functionality.
 - Client-controlled content, branding, assets and business settings require real dashboard persistence and runtime consumers. Gate delivery on source audit, admin save/readback and cross-surface propagation evidence. Existing template literals are not automatically compliant.
 - Run `bun run harness:check` and `bun run harness:test` after harness changes. Stage state and worker leases use the local CLI; only the coordinator writes shared state.
+
+- Client-specific design and parametric reuse follow `.agents/harness/DESIGN.md`; run `bun run harness:design` and retain audience, brand differentiation and responsive/state evidence.

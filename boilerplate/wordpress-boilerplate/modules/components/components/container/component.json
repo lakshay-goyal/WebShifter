@@ -4,7 +4,7 @@
   "description": "Reusable responsive container layout, matching the shared storefront layout primitive.",
   "category": "sections",
   "icon": "layout",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "props": [
     {
       "name": "gap",
@@ -53,7 +53,23 @@
       "label": "Content"
     }
   },
-  "customization": [],
+  "customization": [
+    {
+      "variable": "--agency-ui-container-gap",
+      "default": "1.5rem",
+      "affects": "gap"
+    },
+    {
+      "variable": "--agency-ui-container-gutter",
+      "default": "1.25rem",
+      "affects": "gutter"
+    },
+    {
+      "variable": "--agency-ui-container-max-width",
+      "default": "76rem",
+      "affects": "max width"
+    }
+  ],
   "examples": [
     {}
   ]

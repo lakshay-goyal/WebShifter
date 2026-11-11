@@ -17,3 +17,9 @@ Complex step: normally 2–3 supporting subfolders; apply shared folder/worker g
 
 Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
 Write machine-readable `context/review.json` with reviewer identity, independence and finding severity/status alongside the narrative review. Unresolved blocking findings prevent acceptance.
+
+Client design requirement: follow [DESIGN.md](../../harness/DESIGN.md).
+Capture audience and product genre separately from evidence-based gender relevance;
+justify brand choices beyond color and use real component parameters/tokens/slots.
+Preserve the approved direction through implementation; review actual responsive
+UI and states using the named evidence checks before delivery.

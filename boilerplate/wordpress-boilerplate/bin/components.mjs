@@ -289,9 +289,13 @@ function checkComponent(component, strict, knownTokens) {
     }
   }
 
+  if (!manifest.customization?.length) fail(`${prefix}: document at least one consumed customization hook`);
   for (const customization of manifest.customization || []) {
     if (!customization || !/^--[a-z0-9-]+$/.test(customization.variable || '')) {
       fail(`${prefix}: customization variable must be a CSS custom property`);
+    }
+    if (customization?.variable && !new RegExp('var\\(\\s*' + customization.variable + '\\s*[,)]').test(style)) {
+      fail(`${prefix}: customization hook ${customization.variable} has no CSS consumer`);
     }
     if (!customization || typeof customization.affects !== 'string' || customization.affects.trim() === '') {
       fail(`${prefix}: customization entries need affects`);

@@ -38,8 +38,34 @@
   },
   "category": "sections",
   "icon": "layout",
-  "version": "1.0.0",
-  "customization": [],
+  "version": "1.1.0",
+  "customization": [
+    {
+      "variable": "--agency-ui-form-validation-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-form-validation-border-radius",
+      "default": "var(--agency-ui-radius-control)",
+      "affects": "border radius"
+    },
+    {
+      "variable": "--agency-ui-form-validation-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-form-validation-padding",
+      "default": "1rem 1.25rem",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-form-validation-title-font-size",
+      "default": "var(--agency-ui-text-md)",
+      "affects": "title font size"
+    }
+  ],
   "examples": [
     {
       "title": "Example validation result",

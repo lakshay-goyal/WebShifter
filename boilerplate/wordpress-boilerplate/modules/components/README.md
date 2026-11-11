@@ -302,3 +302,49 @@ Live `agency-storefront/*` sections use the same component metadata for their
 editor controls, with catalogue-specific fields layered on top. See
 [commerce feature coverage](../../docs/architecture/ecommerce-features.md) for
 the Shopify-to-native component mapping and client configuration workflow.
+
+## Client design accountability
+
+Follow [the client design contract](../../.agents/harness/DESIGN.md). Shared
+components retain stable behavior; choose their supported parameters, semantic
+tokens, slots and section compositions from each client brief. Cross-platform
+behavior maps do not imply identical prop names or variant availability.
+
+## Audit closure and browser acceptance
+
+See `contracts/commerce-ui.json` for canonical Hero options and native prop/slot
+mappings. Hero supports split/centered/overlay/minimal/compact and
+transparent/surface/muted/brand tones. WordPress keeps its legacy soft/contrast
+aliases. ProductGrid composes loading/error/empty/ready in that order, with
+1–12 skeletons; the caller owns requests and recovery actions.
+
+Hero tuning uses the platform prefix `--ui-hero-*` (React) or
+`--agency-ui-hero-*` (WordPress): `title-size`, `title-size-<variant>`, `title-font`,
+`title-weight`, `title-leading`, `title-tracking`, `title-width`, `description-size`,
+`description-leading`, `description-width`, `padding`, `gap`, `media-radius`,
+`media-ratio`, `min-height`, `overlay`. Inline fallbacks keep these values themeable
+on a client or section wrapper. WordPress's generated catalog lists all supported
+hooks; all 77 manifests now document consumed hooks. React Button adds
+`--ui-button-height`, `--ui-button-padding-x/y`, per-size `--ui-button-padding-x/y-<size>`,
+`--ui-button-font-size`, `--ui-button-font-weight` and `--ui-button-gap`. Native
+WordPress Button uses its existing `--agency-ui-button-min-block-size`,
+`padding-x/y`, `font-size`, `font-weight` and `gap` hooks.
+
+Run `bun run check:design-system` at repository root for contract regressions.
+The browser runner accepts `PLAYWRIGHT_MODULE` (package name or absolute module
+path), optional `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `UI_PREVIEW_URL` and
+`UI_ARTIFACTS`. Install Playwright in a temporary tooling directory if it is not
+already available. Browser output is fixture-scoped, not live payment proof.
+
+After `bun run agency sync`, export the development-only preview from repository
+root (the script cleans up its temporary draft even when assertions fail):
+
+```sh
+mkdir -p artifacts/design-verification
+docker compose exec -T wordpress wp eval-file /workspace/modules/components/tests/design-preview.php --path=/var/www/html/web/wp --allow-root > artifacts/design-verification/wordpress-preview.html
+python3 -m http.server 4177 --bind 127.0.0.1 --directory artifacts/design-verification
+```
+
+In another terminal, run `UI_PLATFORM=wordpress node modules/components/tests/browser-check.mjs`.
+The PHP fixture checks real Gutenberg persistence and exports production PHP output;
+the browser runner then verifies layouts, token overrides and relevant UI states.

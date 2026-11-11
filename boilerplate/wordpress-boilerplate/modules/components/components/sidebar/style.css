@@ -1,7 +1,7 @@
 .agency-ui-sidebar { gap: var(--agency-ui-sidebar-gap, 1.5rem); }
 .agency-ui-sidebar[data-gap="none"] { gap:0; }
-.agency-ui-sidebar[data-gap="sm"] { gap:.75rem; }
-.agency-ui-sidebar[data-gap="lg"] { gap:2rem; }
+.agency-ui-sidebar[data-gap="sm"] { gap:var(--agency-ui-sidebar-gap, var(--agency-ui-space-3)); }
+.agency-ui-sidebar[data-gap="lg"] { gap:var(--agency-ui-sidebar-gap, var(--agency-ui-space-8)); }
 .agency-ui-sidebar[data-align="start"] { align-items:start; }
 .agency-ui-sidebar[data-align="center"] { align-items:center; }
 .agency-ui-sidebar[data-align="end"] { align-items:end; }
