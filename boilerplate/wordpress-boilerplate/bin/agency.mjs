@@ -18,10 +18,14 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  lstatSync,
   readFileSync,
   readdirSync,
   renameSync,
   rmSync,
+  rmdirSync,
   statSync,
   symlinkSync,
   writeFileSync,
@@ -29,6 +33,7 @@ import {
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MODULES_DIR = join(ROOT, 'modules');
@@ -187,11 +192,10 @@ function validateRegistry(registry) {
     for (const required of module.requires) {
       if (!registry.has(required)) problems.push(`${module.id}: requires unknown block "${required}"`);
     }
-    for (const recommended of module.recommends) {
-      if (!registry.has(recommended)) problems.push(`${module.id}: recommends unknown block "${recommended}"`);
-    }
-    for (const conflict of module.conflicts) {
-      if (!registry.has(conflict)) problems.push(`${module.id}: conflicts with unknown block "${conflict}"`);
+    // Recommendations/conflicts can name optional catalog modules omitted from
+    // a selected-only client. Required dependencies must still be present.
+    for (const id of [...module.recommends, ...module.conflicts]) {
+      if (typeof id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(id)) problems.push(`${module.id}: invalid optional module id`);
     }
     if (module.type !== 'config' && module.entry && !existsSync(join(module.dir, module.entry))) {
       problems.push(`${module.id}: entry file "${module.entry}" does not exist`);
@@ -355,7 +359,7 @@ function resolveComposition(configFile) {
         if (definition.maximum !== undefined && value > definition.maximum) fail(`Setting "${id}.${key}" must be <= ${definition.maximum}.`);
       }
     }
-    modules.push({ ...module, preset: presetName || null, settings });
+    modules.push({ ...module, preset: presetName || null, settingDefinitions: module.settings, settings });
     settingsById[id] = settings;
   }
 
@@ -452,11 +456,15 @@ if (!function_exists('agency_config')) {
         if (!array_key_exists($module, $config)) {
             return $default;
         }
+        $values = $config[$module];
+        if (class_exists('Agency\\Core\\ClientSettings')) {
+            $values = \\Agency\\Core\\ClientSettings::values($module, $values);
+        }
         if ($key === null || $key === '') {
-            return $config[$module];
+            return $values;
         }
 
-        return array_key_exists($key, $config[$module]) ? $config[$module][$key] : $default;
+        return array_key_exists($key, $values) ? $values[$key] : $default;
     }
 }
 
@@ -486,7 +494,9 @@ if (!function_exists('agency_setting')) {
      */
     function agency_setting(string $module, string $key, mixed $default = null): mixed
     {
-        return agency_env($module, $key, agency_config($module, $key, $default));
+        $value = agency_config($module, $key, $default);
+        if (class_exists('Agency\\Core\\ClientSettings') && \\Agency\\Core\\ClientSettings::hasOverride($module, $key)) return $value;
+        return agency_env($module, $key, $value);
     }
 }
 
@@ -584,6 +594,9 @@ if (defined('WP_INSTALLING') && WP_INSTALLING) {
     return;
 }
 
+// Persisted settings must be available before any module's boot-time switch.
+require_once __DIR__ . '/agency/modules/core/ClientSettings.php';
+
 foreach ($GLOBALS['agency_manifest']['modules'] as $agency_id => $agency_module) {
     // Standard plugin blocks are copied to web/app/plugins and activated by
     // WP-CLI; they must not be required twice by this loader.
@@ -618,6 +631,7 @@ function manifestPhp(composition) {
       preset: module.preset,
       tags: module.tags || [],
       requiresPlugins: module.requiresPlugins || [],
+      settings: Object.fromEntries(Object.entries(module.settingDefinitions || {}).filter(([, field]) => !field.sensitive)),
     };
   }
   return phpFile('/** Generated block manifest. Do not edit. */', {
@@ -662,7 +676,7 @@ function copyModule(module, destination, link) {
     recursive: true,
     filter: (source) => {
       const name = source.split('/').pop();
-      return !['node_modules', '.git', 'module.json', 'README.md', '.DS_Store'].includes(name);
+      return isCleanScaffoldPath(module.dir, source) && !['module.json', 'README.md'].includes(name);
     },
   });
 }
@@ -714,18 +728,18 @@ function syncProject(projectRoot, composition, options = {}) {
 
   const envLines = [];
   for (const module of composition.modules) {
-    for (const [key, definition] of Object.entries(module.settings)) {
+    for (const [key, definition] of Object.entries(module.settingDefinitions || {})) {
       if (!definition.env) continue;
       const envName = definition.env.startsWith('AGENCY_')
         ? definition.env
         : `AGENCY_${module.id.toUpperCase().replace(/-/g, '_')}_${key.toUpperCase()}`;
-      const value = composition.settings[module.id][key];
+      const value = definition.sensitive ? '' : composition.settings[module.id][key];
       envLines.push(`# ${module.id}.${key} — ${definition.label}`);
       envLines.push(`${envName}=${Array.isArray(value) || isPlainObject(value) ? JSON.stringify(value) : value}`);
     }
   }
   if (envLines.length) {
-    writeFileSync(join(siteDir, '.env.agency.example'), `${envLines.join('\n')}\n`);
+    writeFileSync(join(siteDir, 'agency-env.example'), `${envLines.join('\n')}\n`);
   }
 
   return { siteDir, agencyDir, pluginModules };
@@ -1009,21 +1023,43 @@ function cmdScaffold(flags) {
     fail('Usage: bun run agency scaffold --config config/clients/<client>.json --out ../clients/<client>');
   }
   const composition = resolveComposition(configFile);
-  const out = resolve(outFlag);
-  const force = Boolean(flags.force);
-  if (existsSync(out) && readdirSync(out).length > 0 && !force) {
-    fail(`Destination ${out} is not empty. Pass --force to overwrite.`);
+  for (const module of composition.modules) {
+    for (const [key, definition] of Object.entries(module.settingDefinitions || {})) {
+      const value = composition.settings[module.id][key];
+      if (definition.sensitive && !['""', 'null', '[]', '{}'].includes(JSON.stringify(value))) {
+        fail(`Scaffold refuses populated sensitive setting ${module.id}.${key}. Supply credentials separately in the new client's environment.`);
+      }
+    }
   }
-  if (existsSync(out) && force) rmSync(out, { recursive: true, force: true });
-  mkdirSync(out, { recursive: true });
+  const destination = canonicalDestination(resolve(outFlag));
+  if (flags.force) fail('Scaffold never replaces an existing client. Choose a new destination; --force is not supported.');
+  const outParent = dirname(destination);
+  // Validate context tooling before changing the destination. Never clone over
+  // the template itself (or an ancestor/descendant) even with --force.
+  const sourceRoot = realpathSync(ROOT);
+  const relationship = relative(sourceRoot, destination);
+  if (!relationship || relationship.split('/')[0] !== '..' || relative(destination, sourceRoot).split('/')[0] !== '..') {
+    fail('Scaffold destination must be outside the template repository and its ancestors.');
+  }
+  const harnessSource = join(ROOT, '.agents/harness/cli.py');
+  if (!existsSync(harnessSource)) fail('Missing .agents/harness/cli.py; restore the harness before scaffolding.');
+  const python = spawnSync('python3', ['-c', 'import sys; sys.exit(sys.version_info < (3, 10))'], { encoding: 'utf8' });
+  if (python.error || python.status !== 0) fail('Python 3.10+ is required to initialize client context.');
+  if (existsSync(destination) && (!statSync(destination).isDirectory() || readdirSync(destination).length > 0)) {
+    fail(`Destination ${destination} is not empty. Choose a new client path.`);
+  }
+  mkdirSync(outParent, { recursive: true });
+  const out = mkdtempSync(join(outParent, '.agency-export-'));
+  try {
 
   heading(`Scaffolding ${composition.name}`);
-  log(`${dim('Destination:')} ${out}`);
+  log(`${dim('Destination:')} ${destination}`);
 
   const basePaths = [
     'bin',
     'config/schema',
     'config/storefront-parity.json',
+    'config/design-source.json',
     'docs',
     'infrastructure',
     'packages',
@@ -1054,7 +1090,7 @@ function cmdScaffold(flags) {
       recursive: true,
       filter: (item) => {
         const rel = relative(source, item);
-        if (rel.startsWith('node_modules') || rel.startsWith('vendor') || rel.startsWith('.git')) return false;
+        if (!isCleanScaffoldPath(source, item)) return false;
         if (isSite) return isCleanSitePath(rel);
         return true;
       },
@@ -1064,7 +1100,10 @@ function cmdScaffold(flags) {
   // Copy only the selected blocks.
   mkdirSync(join(out, 'modules'), { recursive: true });
   for (const module of composition.modules) {
-    cpSync(module.dir, join(out, 'modules', module.id), { recursive: true });
+    cpSync(module.dir, join(out, 'modules', module.id), {
+      recursive: true,
+      filter: (item) => isCleanScaffoldPath(module.dir, item),
+    });
   }
 
   const standaloneConfig = {
@@ -1080,7 +1119,40 @@ function cmdScaffold(flags) {
   packageJson.name = composition.name;
   writeJson(join(out, 'package.json'), packageJson);
 
-  syncProject(out, composition, { link: false });
+  // Generate from the cleaned destination, never re-read private source modules.
+  const clientComposition = {...composition, modules: composition.modules.map(module => ({...module, dir: join(out, 'modules', module.id)}))};
+  syncProject(out, clientComposition, { link: false });
+  const lock = spawnSync('bun', ['install', '--lockfile-only', '--ignore-scripts'], {cwd: out, encoding: 'utf8'});
+  if (lock.error || lock.status !== 0) fail(`Client lockfile generation failed: ${lock.error?.message || lock.stderr}`);
+  const exportCheck = join(out, '.agents/harness/export_policy.py');
+  if (existsSync(exportCheck)) {
+    const check = spawnSync('python3', [exportCheck, '--check-tree', out], {encoding: 'utf8'});
+    if (check.status !== 0) fail(`Client export safety check failed: ${check.stdout || check.stderr}`);
+  }
+  const project = `${composition.name.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 40)}-${randomBytes(4).toString('hex')}`;
+  writeJson(join(out, 'config/runtime.json'), {schema_version: 1, project, httpPort: 0, mailPort: 0, smtpPort: 0});
+  writeFileSync(join(out, '.env'), `COMPOSE_PROJECT_NAME=${project}\nAGENCY_HTTP_PORT=0\nAGENCY_MAIL_PORT=0\nAGENCY_SMTP_PORT=0\n`);
+
+  // Never copy ROOT/context: it may contain private material from another
+  // client. Initialize clean identity and index the selected-only destination.
+  for (const args of [
+    ['init', '--client', composition.name, '--platform', 'wordpress'],
+    ['scan'],
+  ]) {
+    const result = spawnSync('python3', [join(out, '.agents/harness/cli.py'), '--root', out, ...args], {
+      cwd: out,
+      encoding: 'utf8',
+    });
+    if (result.error || result.status !== 0) {
+      fail(`Client context ${args[0]} failed: ${result.error?.message || result.stderr || result.stdout}. Destination was retained for inspection.`);
+    }
+    if (args[0] === 'init' && existsSync(exportCheck)) {
+      const provenance = spawnSync('python3', [exportCheck, '--plan', out, '--platform', 'wordpress'], {encoding: 'utf8'});
+      if (provenance.status !== 0) fail('Cannot record client source provenance.');
+      const exported = JSON.parse(provenance.stdout);
+      writeJson(join(out, 'context/template-export.json'), {schema_version: 1, platform: 'wordpress', policy_version: exported.policy_version, roots: exported.roots, files: exported.files});
+    }
+  }
 
   const moduleRows = composition.modules
     .map((module) => `| \`${module.id}\` | ${module.name} | ${module.version} | ${module.preset || 'default'} |`)
@@ -1092,21 +1164,58 @@ function cmdScaffold(flags) {
       `## Next steps\n\n1. Install workspace dependencies with \`bun install\`.\n` +
       `2. Start Docker Desktop, then run \`bun run dev\` for setup and all local services.\n` +
       `3. Tune values in \`agency.config.json\` and run \`bun run blocks:sync\`.\n` +
-      `4. Remove blocks you do not need with \`bun run agency disable <id>\`.\n`,
+      `4. Remove blocks you do not need with \`bun run agency disable <id>\`.\n` +
+      `5. Put this client's PRD/assets/products under \`context/\`, then run \`python3 .agents/harness/cli.py resume\`.\n` +
+      `6. Configure actual dashboard controls for client-owned content/design; developer JSON is not the client editing interface.\n`,
   );
 
+  if (canonicalDestination(resolve(outFlag)) !== destination) fail('Destination ancestry changed during export.');
+  if (existsSync(destination)) {
+    if (readdirSync(destination).length) fail('Destination became nonempty during export.');
+    rmdirSync(destination);
+  }
+  renameSync(out, destination);
   log(`${green('✓')} Copied ${composition.modules.length} selected blocks only`);
-  log(`${green('✓')} Standalone config: ${join(out, 'agency.config.json')}`);
-  log(`\n${dim('Next:')} cd ${out} && bun run blocks:plan`);
+  log(`${green('✓')} Standalone config: ${join(destination, 'agency.config.json')}`);
+  log(`\n${dim('Next:')} cd ${destination} && bun run blocks:plan`);
+  } catch (error) {
+    rmSync(out, {recursive: true, force: true});
+    throw error;
+  }
+}
+
+function canonicalDestination(path) {
+  const missing = [];
+  let ancestor = path;
+  while (!existsSync(ancestor)) {
+    if (lstatSafe(ancestor)?.isSymbolicLink()) fail('Destination contains a broken symlink.');
+    missing.unshift(ancestor.slice(dirname(ancestor).length + 1));
+    ancestor = dirname(ancestor);
+  }
+  if (lstatSync(ancestor).isSymbolicLink() && ancestor === path) fail('Destination must not be a symlink.');
+  return join(realpathSync(ancestor), ...missing);
+}
+function lstatSafe(path) { try { return lstatSync(path); } catch { return null; } }
+
+function isCleanScaffoldPath(source, item) {
+  // Do not follow a link into another client, local dependency or secret tree.
+  if (lstatSync(item).isSymbolicLink()) return false;
+  const parts = relative(source, item).split(/[\\/]/).filter(Boolean);
+  const ignored = new Set(['node_modules', 'vendor', '.git', '__pycache__', '.turbo', '.cache', 'context', 'artifacts', 'backups', 'backup', 'coverage', 'test-results', 'playwright-report', 'dist', 'build']);
+  if (parts.some((part) => ignored.has(part))) return false;
+  const name = parts.at(-1) || '';
+  if (name.startsWith('.env') && name !== '.env.example') return false;
+  if (name === '.DS_Store' || /\.(?:pyc|sqlite|sqlite3|sql|pem|key|p12|pfx|log)(?:\.(?:gz|zip|bz2|xz))?$|\.(?:tar\.gz|tgz)$/i.test(name)) return false;
+  return true;
 }
 
 function isCleanSitePath(rel) {
-  if (rel.startsWith('web/wp')) return false;
+  if (rel === 'web/wp' || rel.startsWith('web/wp/')) return false;
   if (rel.startsWith('vendor')) return false;
   if (rel.includes('/agency/') || rel.endsWith('/agency-loader.php')) return false;
   if (rel === '.env' || rel === '.env.local' || rel.endsWith('/.env') || rel.endsWith('/agency.generated.json')) return false;
   if (rel.endsWith('/debug.log') || rel.endsWith('/.DS_Store')) return false;
-  if (rel.startsWith('web/app/uploads/') && !rel.endsWith('.gitkeep')) return false;
+  if (rel.startsWith('web/app/uploads')) return false;
   if (rel.startsWith('web/app/plugins/') && !rel.endsWith('.gitkeep')) return false;
   if (rel.startsWith('web/app/mu-plugins/') && !rel.endsWith('.gitkeep')) return false;
   if (rel.startsWith('web/app/themes/') && !rel.endsWith('.gitkeep')) return false;

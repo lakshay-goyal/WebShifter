@@ -151,3 +151,5 @@ required; use an Application Password or a logged-in session.
 4. Use a dedicated WordPress user with the minimum role and an Application
    Password; do not reuse an administrator's browser session.
 5. Watch `agency_log` output in staging to confirm rate limits and denied reads.
+
+Direct content reads also enforce post passwords: the caller must satisfy the post password or have `edit_post` for that post, in addition to the endpoint capability. Published protected content is never treated as an unrestricted public read.

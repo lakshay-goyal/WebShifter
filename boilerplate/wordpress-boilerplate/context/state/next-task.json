@@ -1,0 +1,12 @@
+{
+  "client_id": "wordpress-template",
+  "next_stage": "explore",
+  "note": "Retrieve only inventory records and owning source for the selected task.",
+  "read": [
+    "context/session-notes.md",
+    "context/questions.md"
+  ],
+  "ready_tasks": [],
+  "revision": 6,
+  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305"
+}

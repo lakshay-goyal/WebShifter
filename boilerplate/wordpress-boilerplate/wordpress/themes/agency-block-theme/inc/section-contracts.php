@@ -28,6 +28,10 @@ function agency_storefront_contracts(): array {
     }
     $custom = [
         'home' => ['title' => $title, 'limit' => $limit],
+        'header' => [
+            'navigationId' => $field('integer', __('Navigation menu', 'agency-block-theme'), ['minimum' => 0, 'format' => 'navigation']),
+            'searchPlaceholder' => $field('string', __('Search label', 'agency-block-theme')),
+        ],
         'hero' => [
             'title' => $title, 'description' => $field('string', __('Description (empty uses collection)', 'agency-block-theme')),
             'image' => $field('string', __('Hero image URL', 'agency-block-theme'), ['format' => 'image']),

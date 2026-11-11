@@ -106,7 +106,7 @@ add_action('init', static function (): void {
         $attrs = is_array($attrs) ? $attrs : [];
         return agency_storefront_render((string) ($attrs['section'] ?? 'home'), $attrs);
     });
-    wp_register_script('agency-storefront-editor', get_theme_file_uri('/assets/storefront-editor.js'), ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render'], (string) filemtime(get_theme_file_path('/assets/storefront-editor.js')), true);
+    wp_register_script('agency-storefront-editor', get_theme_file_uri('/assets/storefront-editor.js'), ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-data', 'wp-core-data'], (string) filemtime(get_theme_file_path('/assets/storefront-editor.js')), true);
     foreach (agency_storefront_contracts() as $id => $contract) {
         register_block_type('agency-storefront/' . $id, [
             'api_version' => 3, 'title' => $contract['title'], 'category' => 'agency-commerce',
@@ -120,7 +120,7 @@ add_action('init', static function (): void {
 
 add_action('enqueue_block_editor_assets', static function (): void {
     wp_enqueue_script('agency-storefront-editor');
-    wp_add_inline_script('agency-storefront-editor', 'window.agencyStorefrontSections=' . wp_json_encode(agency_storefront_contracts()) . ';', 'before');
+    wp_add_inline_script('agency-storefront-editor', 'window.agencyStorefrontSections=' . wp_json_encode(agency_storefront_contracts()) . ';window.agencyStorefrontNavigationUrl=' . wp_json_encode(admin_url('site-editor.php?path=/navigation')) . ';', 'before');
     wp_enqueue_style('agency-block-theme', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
     wp_enqueue_style('agency-storefront-editor', get_theme_file_uri('/assets/storefront.css'), ['agency-block-theme'], (string) filemtime(get_theme_file_path('/assets/storefront.css')));
 });

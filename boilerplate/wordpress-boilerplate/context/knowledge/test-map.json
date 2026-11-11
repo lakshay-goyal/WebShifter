@@ -1,0 +1,117 @@
+{
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "wordpress",
+  "schema_version": 1,
+  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305",
+  "tests": [
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/__init__.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": ".agents/harness/tests/__init__.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/test_cli.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "2ef10abb4325f6c53842e6b0d70b51bbba9fe483a26e7156c63490c98bf7bd96",
+      "source": ".agents/harness/tests/test_cli.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/test_review_regressions.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "53087a52d3e58ff62590c11a091477bc9e36f05f75d565ace09d02760cdb9d27",
+      "source": ".agents/harness/tests/test_review_regressions.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "infrastructure/tests/client-editability-smoke.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "c437f0c5c2af59178f337e8e0ca15c68ac8358f4085945a8e9e0617bacd7354f",
+      "source": "infrastructure/tests/client-editability-smoke.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "infrastructure/tests/commerce-smoke.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "5f4a16592a38c213e57855b43e304727502de56580d53972b4e21f68b94c5725",
+      "source": "infrastructure/tests/commerce-smoke.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "infrastructure/tests/commerce-smoke.sh",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "5c45f9e5813603fe83234b819abdf0d6653ab959b502a9fa099f61d8a254361b",
+      "source": "infrastructure/tests/commerce-smoke.sh",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "infrastructure/tests/storefront-smoke.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "caddacfa440083c01ef16bcfbbda9045138b25d986c1a719bb952a8dd2afb6d8",
+      "source": "infrastructure/tests/storefront-smoke.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/components/tests/gallery-smoke.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "d9bdeb9bdb8ae322047e43835a520d876374e607ce650113b8dd90752ba45fe8",
+      "source": "modules/components/tests/gallery-smoke.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/components/tests/render-smoke.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "9587ddfe627a24df876474963e969d61cb9ceea943457121042b7fd6f8be30a2",
+      "source": "modules/components/tests/render-smoke.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/components/tests/variants-smoke.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "127c98ea746771a2d82252e5f6295ffe5c1b8f23fef384aaa6d03ddb9b6763f9",
+      "source": "modules/components/tests/variants-smoke.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/cli/composition.test.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "a67a8fdb28e20fe53983ca1dcd81d85979779b4517bc0e0e729662437c2ada7f",
+      "source": "tests/cli/composition.test.mjs",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/cli/scaffold-regressions.test.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "30a06d78e6c82b7a39381f730aa5be79f7377ab96c36c7e632135bec8d7943cb",
+      "source": "tests/cli/scaffold-regressions.test.mjs",
+      "verified": false
+    }
+  ]
+}

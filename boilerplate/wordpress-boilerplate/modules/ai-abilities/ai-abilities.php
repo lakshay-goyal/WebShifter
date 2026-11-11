@@ -804,6 +804,10 @@ final class Plugin
             return new \WP_Error('agency_ai_forbidden', 'You cannot read that post.', ['status' => 403]);
         }
 
+        if (post_password_required($post) && !current_user_can('edit_post', (int) $post->ID)) {
+            return new \WP_Error('agency_ai_password_required', 'This post requires its password.', ['status' => 403]);
+        }
+
         return $post;
     }
 

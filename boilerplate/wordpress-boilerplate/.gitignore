@@ -36,3 +36,16 @@ coverage/
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.example.json
+
+# Local harness transient state and Python caches
+__pycache__/
+*.pyc
+context/state/coordinator.lock
+context/evidence/**/*.raw.log
+
+# Per-client local runtime identity and private backup output
+/.env
+infrastructure/backup/artifacts/
+
+# Local inventory readers/writers coordinate through this transient lock.
+context/state/inventory.lock

@@ -14,6 +14,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/ClientSettings.php';
+
 final class Plugin
 {
     private static ?self $instance = null;
@@ -25,6 +27,7 @@ final class Plugin
 
     public function boot(): void
     {
+        ClientSettings::boot();
         add_action('rest_api_init', [$this, 'registerRoutes']);
         add_action('admin_menu', [$this, 'registerAdminPage']);
         add_action('init', [$this, 'loadTextdomain']);
@@ -146,7 +149,7 @@ final class Plugin
         }
 
         echo '</tbody></table>';
-        echo '<p style="margin-top:1.5em">' . esc_html__('These blocks are selected and tuned through agency.config.json. This screen is read-only.', 'agency-core') . '</p>';
+        echo '<p style="margin-top:1.5em">' . esc_html__('Service composition is developer-managed. Edit client values under Settings → Client settings, content and design in the Site Editor, and products and checkout in WooCommerce.', 'agency-core') . '</p>';
         if ($support !== '') {
             printf('<p>%s <a href="mailto:%s">%s</a></p>', esc_html__('Support:', 'agency-core'), esc_attr($support), esc_html($support));
         }

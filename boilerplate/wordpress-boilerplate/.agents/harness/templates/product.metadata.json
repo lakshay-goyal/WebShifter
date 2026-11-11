@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "example-shirt",
+  "title": "Example shirt",
+  "description": "Replace with supplied product facts.",
+  "type": "physical",
+  "currency": "INR",
+  "categories": [
+    "shirts"
+  ],
+  "options": [
+    {
+      "name": "Size",
+      "values": [
+        "M",
+        "L"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "shirt-m",
+      "sku": "SHIRT-M",
+      "options": {
+        "Size": "M"
+      },
+      "price": "1299.00",
+      "inventory": {
+        "tracked": true,
+        "quantity": 20
+      }
+    },
+    {
+      "id": "shirt-l",
+      "sku": "SHIRT-L",
+      "options": {
+        "Size": "L"
+      },
+      "price": "1299.00",
+      "inventory": {
+        "tracked": true,
+        "quantity": 10
+      }
+    }
+  ],
+  "shipping": {
+    "required": true,
+    "weight": {
+      "value": "250",
+      "unit": "g"
+    }
+  },
+  "media": [
+    {
+      "path": "images/front.jpg",
+      "role": "primary",
+      "alt": "Example shirt, front view",
+      "kind": "product-photo"
+    }
+  ],
+  "provenance": {
+    "source": "client-supplied",
+    "updated_at": null
+  }
+}

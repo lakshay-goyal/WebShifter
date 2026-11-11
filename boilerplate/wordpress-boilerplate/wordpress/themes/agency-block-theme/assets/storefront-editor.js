@@ -1,6 +1,10 @@
 (function (wp) {
   'use strict';
   var el = wp.element.createElement;
+  function NavigationControl(props) {
+    var menus = wp.data.useSelect(function (select) { return select('core').getEntityRecords('postType', 'wp_navigation', {per_page: 100}); }, []);
+    return el('div', {}, el(wp.components.SelectControl, {label: props.field.label, value: props.value || 0, options: [{label: 'Use native default navigation', value: 0}].concat((menus || []).map(function (menu) { return {label: (menu.title && menu.title.raw) || ('Menu ' + menu.id), value: menu.id}; })), onChange: function (value) { props.update(Number(value)); }}), el(wp.components.Button, {href: window.agencyStorefrontNavigationUrl, target: '_blank', variant: 'link'}, 'Edit navigation in Site Editor'));
+  }
   function JsonControl(props) {
     var state = wp.element.useState(JSON.stringify(props.value || (props.field.type === 'array' ? [] : {}), null, 2));
     var error = wp.element.useState('');
@@ -21,6 +25,7 @@
     var value = attributes[name];
     var update = function (next) { var patch = {}; patch[name] = next; setAttributes(patch); };
     var common = {key: name, label: field.label || name, help: field.help};
+    if (field.format === 'navigation') return el(NavigationControl, {key: name, field: field, value: value, update: update});
     if (field.enum) return el(wp.components.SelectControl, Object.assign(common, {
       value: value === undefined ? '' : value,
       options: [{label: 'Use section default', value: ''}].concat(field.enum.map(function (option) { return {label: String(option), value: option}; })),

@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness evidence",
+  "type": "object",
+  "required": [
+    "stage",
+    "outcome",
+    "source_fingerprint",
+    "input_fingerprint",
+    "recorded_at",
+    "environment",
+    "checks",
+    "client_id",
+    "environment_id",
+    "schema_version",
+    "project_id"
+  ],
+  "properties": {
+    "stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "const": "passed"
+    },
+    "source_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "recorded_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "outcome",
+          "artifact",
+          "sha256"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "const": "passed"
+          },
+          "artifact": {
+            "type": "string",
+            "pattern": "^context/evidence/"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "field_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification_kind": {
+      "enum": [
+        "admin_roundtrip",
+        "visual_regression"
+      ]
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "client_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "web",
+          "admin",
+          "ios",
+          "android",
+          "api",
+          "background",
+          "external"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "service_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "test_result": {
+      "type": "object",
+      "required": [
+        "mode",
+        "command",
+        "exit_code"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "expected_red",
+            "regression"
+          ]
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "expected_failure": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "mode": {
+              "const": "expected_red"
+            },
+            "exit_code": {
+              "minimum": 1
+            }
+          },
+          "required": [
+            "expected_failure"
+          ]
+        },
+        {
+          "properties": {
+            "mode": {
+              "const": "regression"
+            },
+            "exit_code": {
+              "const": 0
+            }
+          }
+        }
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "stage": {
+          "const": "test"
+        }
+      },
+      "required": [
+        "test_result"
+      ]
+    },
+    {
+      "properties": {
+        "stage": {
+          "enum": [
+            "explore",
+            "intake",
+            "catalog",
+            "scope",
+            "marketplace",
+            "scaffold",
+            "design",
+            "admin-model",
+            "plan",
+            "implement",
+            "review",
+            "verify",
+            "release"
+          ]
+        }
+      }
+    }
+  ]
+}

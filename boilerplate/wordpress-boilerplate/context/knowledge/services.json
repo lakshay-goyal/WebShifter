@@ -1,0 +1,3325 @@
+{
+  "count": 28,
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "wordpress",
+  "schema_version": 1,
+  "services": [
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Adds a skip link, visible focus styles, reduced-motion and touch-target CSS, language attributes and optional external-link indicators.",
+      "entry": "accessibility.php",
+      "id": "accessibility",
+      "implementation": "present-unreviewed",
+      "name": "Accessibility Baseline",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "enabled": {
+          "default": true,
+          "description": "Turn the accessibility baseline on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "external_link_indicator": {
+          "default": false,
+          "description": "Mark cross-origin links with a class and a screen-reader-only label using a small inline script.",
+          "label": "External link indicator",
+          "type": "boolean"
+        },
+        "fix_language_attributes": {
+          "default": true,
+          "description": "Ensure the html element receives a lang attribute when the theme omits one.",
+          "label": "Language attributes",
+          "type": "boolean"
+        },
+        "focus_styles": {
+          "default": true,
+          "description": "Add a consistent :focus-visible outline for keyboard users.",
+          "label": "Focus styles",
+          "type": "boolean"
+        },
+        "min_touch_target": {
+          "default": true,
+          "description": "Apply a 44px minimum touch target to links and buttons on coarse-pointer devices.",
+          "label": "Touch targets",
+          "type": "boolean"
+        },
+        "reduced_motion": {
+          "default": true,
+          "description": "Respect prefers-reduced-motion by shortening animations and transitions.",
+          "label": "Reduced motion",
+          "type": "boolean"
+        },
+        "skip_link": {
+          "default": true,
+          "description": "Render a skip-to-content link at wp_body_open and style it to become visible on focus.",
+          "label": "Skip link",
+          "type": "boolean"
+        }
+      },
+      "sha256": "3bd1dc9e65a614d86d88db57c1d853a8feb396ace4d13d61d0dd7f6bf51ef17c",
+      "source": "modules/accessibility/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Client-branded wp-admin polish: dashboard cleanup, login styling, footer text, menu order, update-nag suppression and admin color scheme.",
+      "entry": "admin-ux.php",
+      "id": "admin-ux",
+      "implementation": "present-unreviewed",
+      "name": "Admin UX",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        },
+        "white-label": {
+          "description": "Quieter dashboard and toolbar for client sites.",
+          "label": "White label",
+          "settings": {
+            "dashboard_widgets": [
+              "activity",
+              "right_now",
+              "quick_press",
+              "primary",
+              "secondary"
+            ],
+            "hide_update_nags": true,
+            "remove_howdy": true
+          }
+        }
+      },
+      "recommends": [
+        "accessibility"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "admin_color": {
+          "default": "fresh",
+          "description": "Force a registered scheme: fresh, light, modern, blue, coffee, ectoplasm, midnight, ocean or sunrise. Empty keeps the user's choice.",
+          "label": "Admin color scheme",
+          "type": "string"
+        },
+        "custom_menu_order": {
+          "default": [],
+          "description": "Ordered list of admin menu slugs, for example dashboard, edit.php, edit.php?post_type=page, woocommerce. Empty keeps WordPress order.",
+          "items": {
+            "type": "string"
+          },
+          "label": "Admin menu order",
+          "type": "array"
+        },
+        "dashboard_widgets": {
+          "default": [
+            "activity",
+            "right_now",
+            "quick_press"
+          ],
+          "description": "Widget slugs to remove: activity, right_now, quick_press, news, primary, secondary, incoming_links, plugins, site_health, recent_comments, recent_drafts, browser_nag, php_nag.",
+          "items": {
+            "type": "string"
+          },
+          "label": "Remove dashboard widgets",
+          "type": "array"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Apply the admin customisations below.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "footer_text": {
+          "default": "",
+          "description": "Replaces the default admin footer text. Limited HTML is allowed through wp_kses_post.",
+          "label": "Admin footer text",
+          "type": "string"
+        },
+        "hide_admin_bar_frontend": {
+          "default": false,
+          "description": "Remove the WordPress admin bar for all front-end requests. Explicitly a front-end change, never applied inside wp-admin.",
+          "label": "Hide admin bar on front end",
+          "type": "boolean"
+        },
+        "hide_update_nags": {
+          "default": false,
+          "description": "Remove core maintenance/update notices for users without manage_options. Update checks and admin update screens are unchanged.",
+          "label": "Hide update nags for non-admins",
+          "type": "boolean"
+        },
+        "login_logo_url": {
+          "default": "",
+          "description": "Absolute image URL applied to the login screen with CSS. Leave empty to keep the WordPress logo.",
+          "label": "Login logo URL",
+          "type": "string"
+        },
+        "login_message": {
+          "default": "",
+          "description": "Message shown above the login form. Limited HTML is allowed through wp_kses_post.",
+          "label": "Login message",
+          "type": "string"
+        },
+        "remove_howdy": {
+          "default": false,
+          "description": "Replace the account greeting in the admin toolbar with a neutral greeting.",
+          "label": "Replace Howdy",
+          "type": "boolean"
+        }
+      },
+      "sha256": "cb49f08a8e4845045088f57b1158fe3673321511746c879a87f5d728d5fd674e",
+      "source": "modules/admin-ux/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Typed, permissioned site/content/search abilities for the WordPress Abilities API, with a guarded REST fallback for older WordPress versions.",
+      "entry": "ai-abilities.php",
+      "id": "ai-abilities",
+      "implementation": "present-unreviewed",
+      "name": "AI Abilities",
+      "presets": {
+        "admin": {
+          "description": "All abilities, restricted to manage_options, with a higher rate limit.",
+          "label": "Admin",
+          "settings": {
+            "allow_write": true,
+            "max_results": 50,
+            "rate_limit": 120,
+            "required_capability": "manage_options"
+          }
+        },
+        "assistant": {
+          "description": "Read abilities plus guarded draft creation for editorial assistants.",
+          "label": "Assistant",
+          "settings": {
+            "allow_write": true,
+            "max_results": 20,
+            "rate_limit": 60
+          }
+        },
+        "readonly": {
+          "description": "All read abilities, no draft creation.",
+          "label": "Read only",
+          "settings": {
+            "allow_write": false,
+            "enabled": true,
+            "expose_content_summary": true,
+            "expose_post_reader": true,
+            "expose_search": true,
+            "expose_site_info": true
+          }
+        }
+      },
+      "recommends": [
+        "mcp"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "allow_write": {
+          "default": false,
+          "description": "Register one guarded agency/create-draft ability that can only create drafts, never publish.",
+          "label": "Allow draft creation",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Register the Abilities API surface and the agency/v1/ai/* REST fallback.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "expose_content_summary": {
+          "default": true,
+          "description": "Register agency/content-summary for title, excerpt, word count and status of a single post.",
+          "label": "Expose content summary",
+          "type": "boolean"
+        },
+        "expose_post_reader": {
+          "default": true,
+          "description": "Register agency/read-post with sanitized content and an explicit post-meta allowlist.",
+          "label": "Expose post reader",
+          "type": "boolean"
+        },
+        "expose_search": {
+          "default": true,
+          "description": "Register agency/search-content for published-post search results.",
+          "label": "Expose search",
+          "type": "boolean"
+        },
+        "expose_site_info": {
+          "default": true,
+          "description": "Register agency/site-info with site name, URL, locale, theme and published content counts.",
+          "label": "Expose site info",
+          "type": "boolean"
+        },
+        "max_results": {
+          "default": 10,
+          "description": "Hard cap on results returned by agency/search-content.",
+          "label": "Maximum search results",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rate_limit": {
+          "default": 30,
+          "description": "Maximum ability executions per rate window and client IP.",
+          "label": "Rate limit",
+          "maximum": 300,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rate_window": {
+          "default": 60,
+          "description": "Fixed window length for the rate limiter.",
+          "label": "Rate window (seconds)",
+          "minimum": 10,
+          "type": "integer"
+        },
+        "required_capability": {
+          "default": "edit_posts",
+          "description": "Capability every ability and fallback REST route requires. Use manage_options for a tighter surface.",
+          "label": "Required capability",
+          "type": "string"
+        }
+      },
+      "sha256": "517efb696d0a1527513ec9ea42a03ec2e3434e7dd4f81bdc490a62d74d1c6f8a",
+      "source": "modules/ai-abilities/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Consent-aware GA4, Google Tag Manager, Plausible or custom analytics injection with a small window.agencyTrack() event helper.",
+      "entry": "analytics.php",
+      "id": "analytics",
+      "implementation": "present-unreviewed",
+      "name": "Analytics",
+      "presets": {
+        "ga4": {
+          "description": "Inject a GA4 gtag.js tag. Set measurement_id in the client config.",
+          "label": "Google Analytics 4",
+          "settings": {
+            "provider": "ga4",
+            "respect_consent": true
+          }
+        },
+        "gtm": {
+          "description": "Inject the GTM container and its noscript fallback. Set container_id.",
+          "label": "Google Tag Manager",
+          "settings": {
+            "provider": "gtm",
+            "respect_consent": true
+          }
+        },
+        "none": {
+          "description": "Disable injection while keeping the block in the composition.",
+          "label": "None",
+          "settings": {
+            "provider": "none"
+          }
+        },
+        "plausible": {
+          "description": "Load the Plausible script for the configured domain.",
+          "label": "Plausible",
+          "settings": {
+            "provider": "plausible",
+            "respect_consent": true
+          }
+        }
+      },
+      "recommends": [
+        "consent"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "anonymize_ip": {
+          "default": true,
+          "description": "Add anonymize_ip to the GA4 configuration. GA4 anonymizes by default; exposed for reporting parity with older tags.",
+          "label": "Anonymize IP",
+          "type": "boolean"
+        },
+        "container_id": {
+          "default": "",
+          "description": "Google Tag Manager container ID such as GTM-ABC1234. Used only by the gtm provider.",
+          "label": "GTM container ID",
+          "type": "string"
+        },
+        "custom_body": {
+          "default": "",
+          "description": "Trusted operator markup printed in wp_footer for the custom provider. Not HTML-escaped; never store secrets here.",
+          "label": "Custom body snippet",
+          "type": "string"
+        },
+        "custom_head": {
+          "default": "",
+          "description": "Trusted operator markup printed in wp_head for the custom provider. Not HTML-escaped; never store secrets here.",
+          "label": "Custom head snippet",
+          "type": "string"
+        },
+        "domain": {
+          "default": "",
+          "description": "Hostname reported to Plausible, for example northwind.example. Used only by the plausible provider.",
+          "label": "Plausible domain",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn this block's behaviour on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "measurement_id": {
+          "default": "",
+          "description": "Google Analytics 4 measurement ID such as G-ABC123DEF4. Used only by the ga4 provider.",
+          "label": "GA4 measurement ID",
+          "type": "string"
+        },
+        "provider": {
+          "default": "none",
+          "description": "Provider to inject. Use none when another plugin owns analytics or the site has no analytics.",
+          "enum": [
+            "none",
+            "ga4",
+            "gtm",
+            "plausible",
+            "custom"
+          ],
+          "label": "Analytics provider",
+          "type": "string"
+        },
+        "respect_consent": {
+          "default": true,
+          "description": "Gate provider scripts and the tracking helper on the consent block's analytics category when that block is enabled.",
+          "label": "Respect consent",
+          "type": "boolean"
+        },
+        "script_url": {
+          "default": "",
+          "description": "Optional external script loaded by the custom provider. Leave empty to use only custom head/body snippets.",
+          "label": "Custom script URL",
+          "type": "string"
+        },
+        "track_logged_in": {
+          "default": false,
+          "description": "Inject analytics for signed-in users. Leave false to keep staff activity out of client reports.",
+          "label": "Track logged-in users",
+          "type": "boolean"
+        }
+      },
+      "sha256": "a5d1ab9848757f79952fccf1859282be3fd076ea02a7f278ec6dfe8c9bb76a9d",
+      "source": "modules/analytics/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Configuration-only backup policy consumed by infrastructure/scripts/backup.sh, the deployment runbook and external schedulers. Contains no PHP.",
+      "entry": "",
+      "id": "backups",
+      "implementation": "present-unreviewed",
+      "name": "Backups Policy",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "destination": {
+          "default": "local",
+          "description": "Where artifacts are stored after the local run: local disk, an S3-compatible bucket or a remote host.",
+          "enum": [
+            "local",
+            "s3",
+            "remote"
+          ],
+          "label": "Destination",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Whether the deployment should schedule and monitor backups. This is a declaration for infrastructure, not a PHP switch.",
+          "label": "Policy enabled",
+          "type": "boolean"
+        },
+        "include_uploads": {
+          "default": true,
+          "description": "Include the WordPress uploads directory in the archive. Disabling it requires a separate media backup.",
+          "label": "Include uploads",
+          "type": "boolean"
+        },
+        "notify_email": {
+          "default": "",
+          "description": "Address alerted when a scheduled backup fails or retention cleanup removes artifacts.",
+          "label": "Notification email",
+          "type": "string"
+        },
+        "retention_days": {
+          "default": 14,
+          "description": "How long local and remote backup artifacts are kept before deletion or lifecycle expiry.",
+          "label": "Retention (days)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "s3_bucket": {
+          "default": "",
+          "description": "Bucket used when destination is s3, for example s3://agency-backups/atelier-store/.",
+          "label": "S3 bucket",
+          "type": "string"
+        },
+        "s3_prefix": {
+          "default": "backups/",
+          "description": "Key prefix inside the bucket. Keep one prefix per client/site.",
+          "label": "S3 prefix",
+          "type": "string"
+        },
+        "schedule": {
+          "default": "daily",
+          "description": "Cadence the runbook maps to cron, systemd or a platform scheduler.",
+          "enum": [
+            "hourly",
+            "twicedaily",
+            "daily",
+            "weekly"
+          ],
+          "label": "Schedule",
+          "type": "string"
+        }
+      },
+      "sha256": "09636fadb8962b62783e487e3281f8af5f71b647af6b7e865ed509ae2256f66c",
+      "source": "modules/backups/module.json",
+      "type": "config",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Three build-free dynamic Gutenberg blocks (hero, feature grid, CTA) registered from block.json with server-side rendering and shared editor conventions.",
+      "entry": "blocks.php",
+      "id": "blocks",
+      "implementation": "present-unreviewed",
+      "name": "Agency Gutenberg Blocks",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [
+        "accessibility"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "category": {
+          "default": "agency",
+          "description": "Slug of the editor category used by all three blocks. The category is registered automatically.",
+          "label": "Block category",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Register the agency/hero, agency/feature-grid and agency/cta blocks.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "load_styles": {
+          "default": true,
+          "description": "Register each block's style.css for the front end and editor. Disable when the theme owns all block styling.",
+          "label": "Load block styles",
+          "type": "boolean"
+        }
+      },
+      "sha256": "9b32f16d4ecd6db9a09c915e6d98ab495715e212d604fd903bfd4eb427f3c5e4",
+      "source": "modules/blocks/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Edge cache integration: Cloudflare/Fastly/custom purges on content changes, extra response headers and a preview cache-bypass cookie.",
+      "entry": "cdn.php",
+      "id": "cdn",
+      "implementation": "present-unreviewed",
+      "name": "CDN & Cache Purging",
+      "presets": {
+        "cloudflare": {
+          "description": "Cloudflare purges on content and comments, full purge after updates.",
+          "label": "Cloudflare",
+          "settings": {
+            "provider": "cloudflare",
+            "purge_on_comment": true,
+            "purge_on_plugin_update": true,
+            "purge_on_post_save": true
+          }
+        },
+        "default": {
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [
+        "performance"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "api_token": {
+          "default": "",
+          "description": "Cloudflare API token or Fastly API key. Read with agency_setting() so AGENCY_CDN_API_TOKEN overrides it. Never printed or logged.",
+          "env": "AGENCY_CDN_API_TOKEN",
+          "label": "API token",
+          "sensitive": true,
+          "type": "string"
+        },
+        "cache_bypass_cookie": {
+          "default": "agency_bypass",
+          "description": "Cookie name that marks a request as uncacheable. The edge must be configured to honour it; the block also sends no-store headers.",
+          "label": "Bypass cookie",
+          "type": "string"
+        },
+        "custom_purge_url": {
+          "default": "",
+          "description": "Endpoint receiving a JSON POST for the custom provider. It should accept urls, tags and purge_everything.",
+          "label": "Custom purge URL",
+          "type": "string"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Enable purge triggers, response headers and cache-bypass handling.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "headers": {
+          "default": {},
+          "description": "Map of header name to value added to origin responses. Protected transport headers and Set-Cookie are ignored.",
+          "label": "Extra response headers",
+          "type": "object"
+        },
+        "provider": {
+          "default": "none",
+          "description": "Purge API to call. Use none when purging is handled at the edge or by another plugin.",
+          "enum": [
+            "none",
+            "cloudflare",
+            "fastly",
+            "custom"
+          ],
+          "label": "CDN provider",
+          "type": "string"
+        },
+        "purge_on_comment": {
+          "default": false,
+          "description": "Purge the commented post when a comment becomes approved.",
+          "label": "Purge on comment approval",
+          "type": "boolean"
+        },
+        "purge_on_plugin_update": {
+          "default": false,
+          "description": "Request a full cache purge after plugin, theme or core updates.",
+          "label": "Purge on plugin update",
+          "type": "boolean"
+        },
+        "purge_on_post_save": {
+          "default": true,
+          "description": "Purge the post URL, home URL and post-type archive when a published public post is saved.",
+          "label": "Purge on post save",
+          "type": "boolean"
+        },
+        "zone_id": {
+          "default": "",
+          "description": "Cloudflare zone ID, or Fastly service ID for surrogate-key and purge-all requests.",
+          "label": "Zone or service ID",
+          "type": "string"
+        }
+      },
+      "sha256": "8bef931aa1016f38c2939892dc2fe297c92b9c1f89becfee833a488cf059e856",
+      "source": "modules/cdn/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Controls comment windows, pingbacks, author website fields, existing comment visibility and the comments admin menu.",
+      "entry": "comments.php",
+      "id": "comments",
+      "implementation": "present-unreviewed",
+      "name": "Comment Policy",
+      "presets": {
+        "closed": {
+          "description": "Close comments and pings, hide existing discussion and remove the admin menu.",
+          "label": "Closed",
+          "settings": {
+            "close_after_days": 0,
+            "disable_comments": true,
+            "disable_comments_admin_menu": true,
+            "disable_pings": true,
+            "hide_existing": true,
+            "remove_author_url": true
+          }
+        },
+        "open": {
+          "description": "Standard WordPress discussion: comments and pings stay open, website fields remain.",
+          "label": "Open",
+          "settings": {
+            "close_after_days": 0,
+            "disable_comments": false,
+            "disable_comments_admin_menu": false,
+            "disable_pings": false,
+            "hide_existing": false,
+            "remove_author_url": false
+          }
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "close_after_days": {
+          "default": 30,
+          "description": "Automatically close comments on posts older than this many days. Set to 0 to keep the post's own discussion setting.",
+          "label": "Close after days",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "disable_comments": {
+          "default": false,
+          "description": "Close comments on all posts and pages while leaving existing comments in the database.",
+          "label": "Disable comments",
+          "type": "boolean"
+        },
+        "disable_comments_admin_menu": {
+          "default": false,
+          "description": "Remove the Comments item from wp-admin. Useful when comments are fully disabled.",
+          "label": "Remove comments menu",
+          "type": "boolean"
+        },
+        "disable_pings": {
+          "default": true,
+          "description": "Close pingbacks and trackbacks on all content.",
+          "label": "Disable pings",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn the comment policy block on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "hide_existing": {
+          "default": false,
+          "description": "Hide existing comments and comment counts on the front end without deleting any data.",
+          "label": "Hide existing comments",
+          "type": "boolean"
+        },
+        "remove_author_url": {
+          "default": true,
+          "description": "Remove the website field from the front-end comment form. Stored URLs are retained but no longer shown in the form.",
+          "label": "Remove author URL field",
+          "type": "boolean"
+        }
+      },
+      "sha256": "13323b139dcc268775cbf384d3bb94570b5519b1fbb9e765fbc2e89b3108e0ab",
+      "source": "modules/comments/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Reusable storefront domain layer: catalogue queries and filters, money formatting, cart mutations, coupons, wishlist, customer authentication, checkout state, orders and address book. Every behaviour is a typed setting or filter.",
+      "entry": "commerce.php",
+      "id": "commerce",
+      "implementation": "present-unreviewed",
+      "name": "Commerce Services",
+      "presets": {
+        "default": {
+          "description": "Standard WooCommerce storefront with guest checkout, drawer mini cart and reviews.",
+          "label": "Default",
+          "settings": {}
+        },
+        "marketplace": {
+          "description": "Denser catalogue with square media, a larger page size and a visible wishlist.",
+          "label": "Marketplace",
+          "settings": {
+            "catalog_page_size": 24,
+            "enable_wishlist": true,
+            "mini_cart_mode": "drawer",
+            "product_image_ratio": "1 / 1"
+          }
+        },
+        "membership": {
+          "description": "Accounts-first store: no guest checkout, terms required and a persistent wishlist.",
+          "label": "Membership",
+          "settings": {
+            "auth_require_terms": true,
+            "checkout_guest": false,
+            "enable_wishlist": true,
+            "wishlist_storage": "user_meta"
+          }
+        },
+        "minimal": {
+          "description": "Catalogue-first store with a page mini cart, no wishlist and no reviews.",
+          "label": "Minimal",
+          "settings": {
+            "catalog_page_size": 16,
+            "enable_reviews": false,
+            "enable_wishlist": false,
+            "mini_cart_mode": "page"
+          }
+        },
+        "storefront": {
+          "description": "Balanced direct-to-consumer defaults: drawer cart, guest checkout, wishlist and reviews.",
+          "label": "Storefront",
+          "settings": {
+            "catalog_page_size": 12,
+            "checkout_guest": true,
+            "enable_reviews": true,
+            "enable_wishlist": true,
+            "mini_cart_mode": "drawer"
+          }
+        }
+      },
+      "recommends": [
+        "components",
+        "email",
+        "crm-webhooks"
+      ],
+      "requires": [
+        "core",
+        "woocommerce"
+      ],
+      "requiresPlugins": [
+        "woocommerce"
+      ],
+      "review_depth": "static-extraction",
+      "settings": {
+        "account_page": {
+          "default": "my-account",
+          "description": "WooCommerce page slug used for login, registration and customer account links.",
+          "label": "Account page slug",
+          "type": "string"
+        },
+        "add_to_cart_redirect": {
+          "default": "none",
+          "description": "Where the progressive enhancement script sends the customer after a successful add. none keeps the current page and updates the mini cart.",
+          "enum": [
+            "none",
+            "cart",
+            "checkout",
+            "url"
+          ],
+          "label": "After add to cart",
+          "type": "string"
+        },
+        "add_to_cart_redirect_url": {
+          "default": "",
+          "description": "Absolute or relative URL used when add_to_cart_redirect is url. Empty falls back to the current page.",
+          "label": "Custom add-to-cart redirect",
+          "type": "string"
+        },
+        "announcement_enabled": {
+          "default": false,
+          "description": "Render the announcement section when the shortcode or template is used.",
+          "label": "Announcement bar",
+          "type": "boolean"
+        },
+        "announcement_label": {
+          "default": "Shop the collection",
+          "description": "Visible label for the announcement link. Leave empty to show the message only.",
+          "label": "Announcement link label",
+          "type": "string"
+        },
+        "announcement_text": {
+          "default": "Free delivery on orders over {threshold}",
+          "description": "Message for the announcement section. {threshold} is replaced by the formatted free-shipping threshold.",
+          "label": "Announcement message",
+          "type": "string"
+        },
+        "announcement_tone": {
+          "default": "contrast",
+          "description": "Colour treatment for the announcement bar.",
+          "enum": [
+            "contrast",
+            "action",
+            "sale",
+            "success",
+            "warning",
+            "soft",
+            "outline"
+          ],
+          "label": "Announcement tone",
+          "type": "string"
+        },
+        "announcement_url": {
+          "default": "",
+          "description": "Destination for the announcement link. Empty uses the shop page.",
+          "label": "Announcement link URL",
+          "type": "string"
+        },
+        "auth_allow_registration": {
+          "default": true,
+          "description": "Allow the registration service when WordPress registration is also open.",
+          "label": "Allow registration",
+          "type": "boolean"
+        },
+        "auth_login_redirect": {
+          "default": "",
+          "description": "Relative or absolute destination after login. Empty uses the account page.",
+          "label": "After login",
+          "type": "string"
+        },
+        "auth_logout_redirect": {
+          "default": "",
+          "description": "Relative or absolute destination after logout. Empty uses the site home page.",
+          "label": "After logout",
+          "type": "string"
+        },
+        "auth_min_password_length": {
+          "default": 8,
+          "description": "Minimum number of characters accepted by the registration and password reset services.",
+          "label": "Minimum password length",
+          "maximum": 72,
+          "minimum": 6,
+          "type": "integer"
+        },
+        "auth_rate_limit": {
+          "default": 10,
+          "description": "Maximum login, registration and password-reset attempts per IP in the rate-limit window.",
+          "label": "Auth attempts per window",
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "auth_rate_window": {
+          "default": 300,
+          "description": "Length of the fixed rate-limit window for authentication attempts.",
+          "label": "Auth rate window (seconds)",
+          "maximum": 86400,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "auth_require_terms": {
+          "default": true,
+          "description": "Require the terms checkbox on registration and expose the terms URL to the auth section.",
+          "label": "Require account terms",
+          "type": "boolean"
+        },
+        "cart_page": {
+          "default": "cart",
+          "description": "WooCommerce page slug used for cart links. Leave the default when the standard Woo pages are installed.",
+          "label": "Cart page slug",
+          "type": "string"
+        },
+        "catalog_filters": {
+          "default": [
+            "category",
+            "price",
+            "rating",
+            "stock",
+            "attribute"
+          ],
+          "description": "Filter groups exposed by the filter service and the product-filters section. Unknown values are ignored.",
+          "items": {
+            "type": "string"
+          },
+          "label": "Catalogue filters",
+          "type": "array"
+        },
+        "catalog_page_size": {
+          "default": 12,
+          "description": "Default number of products returned by catalogue queries and grids.",
+          "label": "Catalogue page size",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "checkout_guest": {
+          "default": true,
+          "description": "Allow signed-out customers to submit checkout. Turn off for membership and B2B stores.",
+          "label": "Guest checkout",
+          "type": "boolean"
+        },
+        "checkout_newsletter_opt_in": {
+          "default": false,
+          "description": "Show an optional marketing consent field in the checkout field map.",
+          "label": "Checkout newsletter opt-in",
+          "type": "boolean"
+        },
+        "checkout_page": {
+          "default": "checkout",
+          "description": "WooCommerce page slug used for checkout links.",
+          "label": "Checkout page slug",
+          "type": "string"
+        },
+        "checkout_phone_required": {
+          "default": false,
+          "description": "Make the billing phone field required in the checkout field map and validation.",
+          "label": "Require checkout phone",
+          "type": "boolean"
+        },
+        "checkout_terms_page": {
+          "default": "",
+          "description": "Optional page slug linked from the checkout terms checkbox. Empty falls back to the WooCommerce terms page setting.",
+          "label": "Terms page slug",
+          "type": "string"
+        },
+        "coupons_enabled": {
+          "default": true,
+          "description": "Allow the cart service and REST route to apply and remove coupon codes.",
+          "label": "Enable coupons",
+          "type": "boolean"
+        },
+        "delivery_note": {
+          "default": "Free delivery over {threshold}",
+          "description": "Product-level delivery line. {threshold} is replaced by the formatted free-shipping threshold. Leave empty to hide.",
+          "label": "Delivery note",
+          "type": "string"
+        },
+        "dispatch_note": {
+          "default": "Dispatches in 1\u20132 business days",
+          "description": "Dispatch expectation shown in product detail sections. Leave empty to hide.",
+          "label": "Dispatch note",
+          "type": "string"
+        },
+        "enable_reviews": {
+          "default": true,
+          "description": "Expose review summaries through the commerce templates and show review sections when the product has reviews.",
+          "label": "Enable reviews",
+          "type": "boolean"
+        },
+        "enable_shortcodes": {
+          "default": true,
+          "description": "Expose [agency_commerce_*] shortcodes so any theme or pattern can render a section without writing PHP.",
+          "label": "Register shortcodes",
+          "type": "boolean"
+        },
+        "enable_wishlist": {
+          "default": true,
+          "description": "Allow logged-in customers and guests to save products through the wishlist service and REST route.",
+          "label": "Enable wishlist",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Load the commerce domain layer, REST routes and optional shortcodes.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "enqueue_assets": {
+          "default": true,
+          "description": "Enqueue the progressive-enhancement script and utility stylesheet on storefront requests.",
+          "label": "Load front-end assets",
+          "type": "boolean"
+        },
+        "footer_legal_menu_location": {
+          "default": "legal",
+          "description": "Navigation menu location rendered as the footer legal row.",
+          "label": "Legal menu location",
+          "type": "string"
+        },
+        "footer_menu_location": {
+          "default": "footer",
+          "description": "Navigation menu location rendered as footer columns. Leave empty to rely on the component's JSON columns.",
+          "label": "Footer menu location",
+          "type": "string"
+        },
+        "free_shipping_threshold": {
+          "default": 0,
+          "description": "Subtotal at which the cart progress message says shipping is free. Set 0 to hide the progress message.",
+          "label": "Free shipping threshold",
+          "minimum": 0,
+          "type": "number"
+        },
+        "low_stock_threshold": {
+          "default": 3,
+          "description": "Quantity at or below which a product badge says how many are left. Set 0 to disable the badge.",
+          "label": "Low stock threshold",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mini_cart_mode": {
+          "default": "drawer",
+          "description": "drawer opens the cart drawer component, page links to the cart page and none hides the mini cart trigger.",
+          "enum": [
+            "drawer",
+            "page",
+            "none"
+          ],
+          "label": "Mini cart",
+          "type": "string"
+        },
+        "price_decimal_separator": {
+          "default": ".",
+          "description": "Character placed before the decimal digits, for example a comma in many European locales.",
+          "label": "Decimal separator",
+          "type": "string"
+        },
+        "price_decimals": {
+          "default": 2,
+          "description": "Number of decimal places used by the reusable money formatter.",
+          "label": "Price decimals",
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_display_mode": {
+          "default": "auto",
+          "description": "auto follows the WooCommerce tax display setting. incl and excl are explicit for catalogue summaries.",
+          "enum": [
+            "auto",
+            "incl",
+            "excl"
+          ],
+          "label": "Tax display mode",
+          "type": "string"
+        },
+        "price_thousand_separator": {
+          "default": ",",
+          "description": "Character grouping thousands. Use an empty string to disable grouping.",
+          "label": "Thousand separator",
+          "type": "string"
+        },
+        "product_image_ratio": {
+          "default": "4 / 3",
+          "description": "Default media ratio passed to product cards and product detail galleries.",
+          "enum": [
+            "4 / 3",
+            "1 / 1",
+            "4 / 5",
+            "3 / 4",
+            "16 / 9"
+          ],
+          "label": "Catalogue image ratio",
+          "type": "string"
+        },
+        "recently_viewed_enabled": {
+          "default": true,
+          "description": "Keep at most 15 product IDs in the first-party WooCommerce session cookie and render recent product sections.",
+          "label": "Recently viewed products",
+          "type": "boolean"
+        },
+        "rest_enabled": {
+          "default": true,
+          "description": "Register the agency/v1 cart, wishlist, auth, account, checkout and catalogue routes.",
+          "label": "Enable REST routes",
+          "type": "boolean"
+        },
+        "returns_note": {
+          "default": "30-day returns",
+          "description": "Trust note shown in product detail sections. Leave empty to hide.",
+          "label": "Returns note",
+          "type": "string"
+        },
+        "shop_page": {
+          "default": "shop",
+          "description": "Catalogue landing page slug used by filters, breadcrumbs and empty states.",
+          "label": "Shop page slug",
+          "type": "string"
+        },
+        "store_currency": {
+          "default": "",
+          "description": "ISO 4217 code used for formatting when it differs from the WooCommerce currency. Leave empty to follow WooCommerce.",
+          "label": "Display currency",
+          "type": "string"
+        },
+        "wishlist_max_items": {
+          "default": 50,
+          "description": "Maximum number of saved product ids per customer. Set 0 to disable new saves.",
+          "label": "Wishlist limit",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wishlist_storage": {
+          "default": "user_meta",
+          "description": "user_meta persists per customer. session uses the WooCommerce session where available and falls back to a signed guest cookie.",
+          "enum": [
+            "user_meta",
+            "session"
+          ],
+          "label": "Wishlist storage",
+          "type": "string"
+        },
+        "wishlist_ttl_days": {
+          "default": 30,
+          "description": "Days a guest wishlist survives before the cookie token and transient expire.",
+          "label": "Guest wishlist lifetime",
+          "maximum": 365,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "sha256": "eef165ed42664aced33d87f8bc935c872b02b087168802199738645c2dde887a",
+      "source": "modules/commerce/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "A theme-agnostic, token-driven component package with 74 shadcn-style components, responsive layouts and storefront patterns, tunable props and per-client presets. Every component is a PHP renderer, a dynamic Gutenberg block and a scoped stylesheet.",
+      "entry": "components.php",
+      "id": "components",
+      "implementation": "present-unreviewed",
+      "name": "Agency UI Components",
+      "presets": {
+        "compact": {
+          "description": "Dense controls and tables for dashboards, admin surfaces and B2B ordering.",
+          "label": "Compact",
+          "settings": {
+            "density": "compact",
+            "radius_scale": "sharp"
+          }
+        },
+        "dark": {
+          "description": "Dark semantic layer for night-mode storefronts and dashboards.",
+          "label": "Dark",
+          "settings": {
+            "color_mode": "dark"
+          }
+        },
+        "default": {
+          "description": "Inherit the active theme palette with comfortable density and theme corner radii.",
+          "label": "Default",
+          "settings": {}
+        },
+        "editorial": {
+          "description": "Serif display type, tighter radii and calm spacing for magazines, publishers and content-led brands.",
+          "label": "Editorial",
+          "settings": {
+            "theme_preset": "editorial"
+          }
+        },
+        "luxury": {
+          "description": "Sharp geometry, display serif headings and restrained motion for premium and boutique storefronts.",
+          "label": "Luxury",
+          "settings": {
+            "motion": "reduced",
+            "theme_preset": "luxury"
+          }
+        },
+        "playful": {
+          "description": "Rounded, high-energy controls for consumer, kids, food and lifestyle brands.",
+          "label": "Playful",
+          "settings": {
+            "theme_preset": "playful"
+          }
+        }
+      },
+      "recommends": [
+        "blocks",
+        "accessibility"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "accent_color": {
+          "default": "",
+          "description": "Optional CSS colour for --agency-ui-color-action. Empty inherits the theme primary colour.",
+          "label": "Accent colour",
+          "type": "string"
+        },
+        "accent_hover_color": {
+          "default": "",
+          "description": "Optional hover colour for --agency-ui-color-action-hover. Empty derives from accent_color or the theme.",
+          "label": "Accent hover colour",
+          "type": "string"
+        },
+        "category": {
+          "default": "agency-ui",
+          "description": "Slug of the Gutenberg category used by all component blocks. The category is registered automatically.",
+          "label": "Editor category",
+          "type": "string"
+        },
+        "color_mode": {
+          "default": "light",
+          "description": "light follows the theme palette, dark forces the dark semantic layer, auto follows prefers-color-scheme.",
+          "enum": [
+            "light",
+            "dark",
+            "auto"
+          ],
+          "label": "Colour mode",
+          "type": "string"
+        },
+        "density": {
+          "default": "comfortable",
+          "description": "Control heights, padding and gaps across every component. compact suits dashboards and dense commerce tables.",
+          "enum": [
+            "comfortable",
+            "compact",
+            "spacious"
+          ],
+          "label": "Density",
+          "type": "string"
+        },
+        "editor_preview": {
+          "default": true,
+          "description": "Render live server-side previews inside the Gutenberg editor. Disable when the REST block renderer endpoint is locked down.",
+          "label": "Editor previews",
+          "type": "boolean"
+        },
+        "enable_blocks": {
+          "default": true,
+          "description": "Register one dynamic block per component (agency-ui/button, agency-ui/card, ...). Disable when only the PHP helper is used.",
+          "label": "Register Gutenberg blocks",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Load the component registry, renderer, styles and Gutenberg blocks.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "font_family": {
+          "default": "",
+          "description": "Optional CSS font stack for --agency-ui-font-body. Empty inherits the theme body font.",
+          "label": "Body font",
+          "type": "string"
+        },
+        "heading_font_family": {
+          "default": "",
+          "description": "Optional CSS font stack for --agency-ui-font-display. Empty inherits the theme display font.",
+          "label": "Heading font",
+          "type": "string"
+        },
+        "load_mode": {
+          "default": "per-component",
+          "description": "per-component enqueues only the stylesheets used on a request. bundle concatenates every component stylesheet into one inline block for the fewest requests; it is a large payload, so prefer per-component for normal sites.",
+          "enum": [
+            "per-component",
+            "bundle"
+          ],
+          "label": "Style loading",
+          "type": "string"
+        },
+        "load_styles": {
+          "default": true,
+          "description": "Register the shared token layer and component stylesheets. Disable when the theme provides the complete component CSS.",
+          "label": "Load styles",
+          "type": "boolean"
+        },
+        "motion": {
+          "default": "full",
+          "description": "full keeps component transitions, reduced shortens them, none removes them. prefers-reduced-motion is always respected.",
+          "enum": [
+            "full",
+            "reduced",
+            "none"
+          ],
+          "label": "Motion",
+          "type": "string"
+        },
+        "radius_scale": {
+          "default": "inherit",
+          "description": "Global corner treatment. inherit uses the theme.json radius tokens. pill rounds every control and surface.",
+          "enum": [
+            "inherit",
+            "sharp",
+            "soft",
+            "rounded",
+            "pill"
+          ],
+          "label": "Radius scale",
+          "type": "string"
+        },
+        "surface_color": {
+          "default": "",
+          "description": "Optional CSS colour for --agency-ui-color-surface. Empty inherits the theme base colour.",
+          "label": "Surface colour",
+          "type": "string"
+        },
+        "text_color": {
+          "default": "",
+          "description": "Optional CSS colour for --agency-ui-color-text. Empty inherits the theme contrast colour.",
+          "label": "Text colour",
+          "type": "string"
+        },
+        "theme_preset": {
+          "default": "inherit",
+          "description": "Starting personality for the component layer. inherit keeps the theme.json palette untouched. Individual values can still be overridden with the settings below or CSS variables.",
+          "enum": [
+            "inherit",
+            "neutral",
+            "editorial",
+            "warm",
+            "luxury",
+            "playful",
+            "contrast",
+            "dark"
+          ],
+          "label": "Theme preset",
+          "type": "string"
+        }
+      },
+      "sha256": "aa18c6f29694e0342e13aaf520cc7eed7230ff91c850e1a747a737b45dc3031c",
+      "source": "modules/components/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Accessible cookie consent banner with category preferences, a cookie/localStorage store, a window.agencyConsent API and script deferral by category.",
+      "entry": "consent.php",
+      "id": "consent",
+      "implementation": "present-unreviewed",
+      "name": "Consent Banner",
+      "presets": {
+        "gdpr": {
+          "description": "Explicit category choice with a save action and no pre-selected optional categories.",
+          "label": "GDPR",
+          "settings": {
+            "categories": [
+              "necessary",
+              "analytics",
+              "marketing"
+            ],
+            "require_explicit": true
+          }
+        },
+        "simple": {
+          "description": "Accept/reject banner with optional preferences, suitable for low-risk marketing sites.",
+          "label": "Simple",
+          "settings": {
+            "categories": [
+              "necessary",
+              "analytics",
+              "marketing"
+            ],
+            "require_explicit": false
+          }
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "accept_label": {
+          "default": "Accept all",
+          "description": "Text for the button that enables every optional category.",
+          "label": "Accept button label",
+          "type": "string"
+        },
+        "categories": {
+          "default": [
+            "necessary",
+            "analytics",
+            "marketing"
+          ],
+          "description": "Categories offered in the banner. necessary is always required; analytics and marketing may be toggled.",
+          "label": "Categories",
+          "type": "array"
+        },
+        "cookie_name": {
+          "default": "agency_consent",
+          "description": "Name of the first-party cookie storing the consent record.",
+          "label": "Cookie name",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn this block's behaviour on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "expiry_days": {
+          "default": 180,
+          "description": "How long the consent cookie and localStorage mirror remain valid before the banner appears again.",
+          "label": "Expiry (days)",
+          "maximum": 730,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "message": {
+          "default": "We use cookies to run this site and, with your permission, to understand how it is used. You can change your choice at any time.",
+          "description": "Plain-text explanation of cookie use. Line breaks are preserved.",
+          "label": "Message",
+          "type": "string"
+        },
+        "policy_url": {
+          "default": "/privacy-policy/",
+          "description": "Link shown in the banner. Relative paths are allowed.",
+          "label": "Privacy policy URL",
+          "type": "string"
+        },
+        "position": {
+          "default": "bottom",
+          "description": "Where the consent dialog appears on the page.",
+          "enum": [
+            "bottom",
+            "bottom-left",
+            "bottom-right",
+            "center"
+          ],
+          "label": "Banner position",
+          "type": "string"
+        },
+        "preferences_label": {
+          "default": "Preferences",
+          "description": "Text for the button that reveals per-category controls.",
+          "label": "Preferences button label",
+          "type": "string"
+        },
+        "reject_label": {
+          "default": "Reject optional",
+          "description": "Text for the button that keeps every optional category disabled.",
+          "label": "Reject button label",
+          "type": "string"
+        },
+        "require_explicit": {
+          "default": false,
+          "description": "Show category toggles and a save button by default instead of only accept/reject actions.",
+          "label": "Require explicit choice",
+          "type": "boolean"
+        },
+        "theme": {
+          "default": "light",
+          "description": "Color scheme for the banner. Auto follows prefers-color-scheme.",
+          "enum": [
+            "light",
+            "dark",
+            "auto"
+          ],
+          "label": "Banner theme",
+          "type": "string"
+        },
+        "title": {
+          "default": "Cookies",
+          "description": "Heading announced by assistive technology and shown above the message.",
+          "label": "Title",
+          "type": "string"
+        }
+      },
+      "sha256": "e074a52e4e457c41c70eee9abc7240ebd63b042ccd86798a7baff269f6d573bd",
+      "source": "modules/consent/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Foundation block: runtime helpers, a health endpoint, a block inspector and persisted client settings in wp-admin. Every composition includes it.",
+      "entry": "core.php",
+      "id": "core",
+      "implementation": "present-unreviewed",
+      "name": "Agency Core",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        },
+        "locked-down": {
+          "description": "Health only, no module manifest, no admin inspector.",
+          "label": "Locked down",
+          "settings": {
+            "admin_panel": false,
+            "modules_endpoint": false
+          }
+        }
+      },
+      "recommends": [
+        "diagnostics"
+      ],
+      "requires": [],
+      "requiresPlugins": null,
+      "review_depth": "static-extraction",
+      "settings": {
+        "admin_panel": {
+          "default": true,
+          "description": "Add a read-only Agency Blocks screen under Tools.",
+          "label": "Admin inspector",
+          "type": "boolean"
+        },
+        "brand_name": {
+          "default": "Agency",
+          "description": "Shown in the block inspector and used as the default mail sender name.",
+          "label": "Brand name",
+          "type": "string"
+        },
+        "health_endpoint": {
+          "default": true,
+          "description": "Expose GET /wp-json/agency/v1/health with a non-sensitive liveness payload.",
+          "label": "Health endpoint",
+          "type": "boolean"
+        },
+        "modules_endpoint": {
+          "default": false,
+          "description": "Expose the enabled block manifest at GET /wp-json/agency/v1/modules. Requires manage_options.",
+          "label": "Modules endpoint",
+          "type": "boolean"
+        },
+        "support_email": {
+          "default": "",
+          "description": "Optional address shown in the block inspector.",
+          "label": "Support email",
+          "type": "string"
+        }
+      },
+      "sha256": "ab763f891342e3de91774ee7ecba5730677f861e8a61cc5b580e72f2e376decd",
+      "source": "modules/core/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Outbound JSON webhooks for orders, users, forms and published content, with HMAC signatures, background retries and a private delivery log.",
+      "entry": "crm-webhooks.php",
+      "id": "crm-webhooks",
+      "implementation": "present-unreviewed",
+      "name": "CRM Webhooks",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [
+        "woocommerce",
+        "forms"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "enabled": {
+          "default": false,
+          "description": "Dispatch outbound webhooks. Leave off until at least one endpoint and secret are configured.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "endpoints": {
+          "default": [],
+          "description": "Array of {url, secret, events, headers?} objects. Secrets are masked by the CLI and are never logged or written to delivery logs.",
+          "items": {
+            "type": "object"
+          },
+          "label": "Endpoints",
+          "sensitive": true,
+          "type": "array"
+        },
+        "events": {
+          "default": [
+            "order.created",
+            "order.status_changed",
+            "user.registered",
+            "form.submitted",
+            "post.published"
+          ],
+          "description": "Global allowlist. An event is emitted only when it is listed here and subscribed to by an endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "label": "Enabled events",
+          "type": "array"
+        },
+        "log_retention_days": {
+          "default": 14,
+          "description": "Delete webhook delivery log entries older than this many days.",
+          "label": "Log retention (days)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "retries": {
+          "default": 3,
+          "description": "Retry attempts after the initial delivery fails.",
+          "label": "Retries",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "retry_delay": {
+          "default": 300,
+          "description": "Base delay in seconds. Each retry doubles the delay: 300, 600, 1200 and so on, capped at six hours.",
+          "label": "Retry base delay",
+          "minimum": 30,
+          "type": "integer"
+        },
+        "signing_header": {
+          "default": "X-Agency-Signature",
+          "description": "Header name carrying the HMAC-SHA256 signature. Custom endpoint headers cannot override it.",
+          "label": "Signature header",
+          "type": "string"
+        },
+        "timeout": {
+          "default": 10,
+          "description": "Seconds allowed for each delivery request.",
+          "label": "Request timeout",
+          "maximum": 60,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "user_agent": {
+          "default": "AgencyWebhooks/1.0",
+          "description": "User-Agent sent with every delivery so receivers can identify the source.",
+          "label": "User agent",
+          "type": "string"
+        }
+      },
+      "sha256": "b57f02dcb10490bf11b23e7f482188d393512edcf6243a04da383ac61dbb9294",
+      "source": "modules/crm-webhooks/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Read-only Tools diagnostics, a capability-gated REST report, debug.log tailing and Site Health tests for HTTPS, debug mode, object cache and cron.",
+      "entry": "diagnostics.php",
+      "id": "diagnostics",
+      "implementation": "present-unreviewed",
+      "name": "Diagnostics",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "admin_page": {
+          "default": true,
+          "description": "Add a read-only Diagnostics screen under Tools.",
+          "label": "Admin page",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn the diagnostics block on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "health_checks": {
+          "default": true,
+          "description": "Add Site Health tests for HTTPS, debug mode, object cache and WP-Cron.",
+          "label": "Site Health tests",
+          "type": "boolean"
+        },
+        "log_lines": {
+          "default": 100,
+          "description": "Number of debug.log lines to display, from 10 to 1000.",
+          "label": "Log lines",
+          "maximum": 1000,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "log_tail": {
+          "default": true,
+          "description": "Show the end of debug.log on the admin page after a capability and nonce check.",
+          "label": "Debug log tail",
+          "type": "boolean"
+        },
+        "slow_hooks": {
+          "default": false,
+          "description": "Record approximate hook timings while the Diagnostics screen loads and show the slowest hooks.",
+          "label": "Profile slow hooks",
+          "type": "boolean"
+        },
+        "system_info": {
+          "default": true,
+          "description": "Show PHP, WordPress, database, theme, disk, cron and block manifest details.",
+          "label": "System information",
+          "type": "boolean"
+        }
+      },
+      "sha256": "f563547234c1aa867aa19157c3908c02ed2d7c44f9f87e1bbccb441990c3324e",
+      "source": "modules/diagnostics/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "SMTP configuration, sender filters, optional email suppression, return-path handling and a capped recipients/subject log with admin misconfiguration notices.",
+      "entry": "email.php",
+      "id": "email",
+      "implementation": "present-unreviewed",
+      "name": "Email Delivery",
+      "presets": {
+        "local": {
+          "description": "Send everything to the local Mailpit container and keep a metadata log.",
+          "label": "Local Mailpit",
+          "settings": {
+            "encryption": "none",
+            "host": "mailpit",
+            "log_emails": true,
+            "password": "",
+            "port": 1025,
+            "return_path": true,
+            "smtp_enabled": true,
+            "username": ""
+          }
+        },
+        "production": {
+          "description": "STARTTLS on port 587 with credentials from AGENCY_EMAIL_PASSWORD. Fill host, username and from address per client.",
+          "label": "Production SMTP",
+          "settings": {
+            "encryption": "tls",
+            "host": "",
+            "log_emails": false,
+            "password": "",
+            "port": 587,
+            "return_path": true,
+            "smtp_enabled": true,
+            "username": ""
+          }
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "disable_emails": {
+          "default": false,
+          "description": "Short-circuit every wp_mail() call. Useful on staging clones that must never contact real people.",
+          "label": "Disable all email",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn this block's behaviour on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "encryption": {
+          "default": "none",
+          "description": "SMTP encryption mode. none also disables opportunistic STARTTLS so local Mailpit works reliably.",
+          "enum": [
+            "none",
+            "tls",
+            "ssl"
+          ],
+          "env": "AGENCY_EMAIL_ENCRYPTION",
+          "label": "Encryption",
+          "type": "string"
+        },
+        "from_email": {
+          "default": "",
+          "description": "Envelope and visible From address for all site mail. Leave empty to use WordPress's default.",
+          "env": "AGENCY_EMAIL_FROM_EMAIL",
+          "label": "From address",
+          "type": "string"
+        },
+        "from_name": {
+          "default": "",
+          "description": "Visible From name for all site mail. Leave empty to use WordPress's default.",
+          "env": "AGENCY_EMAIL_FROM_NAME",
+          "label": "From name",
+          "type": "string"
+        },
+        "host": {
+          "default": "mailpit",
+          "description": "SMTP server hostname. The local stack uses the mailpit service name.",
+          "env": "AGENCY_EMAIL_HOST",
+          "label": "SMTP host",
+          "type": "string"
+        },
+        "log_emails": {
+          "default": true,
+          "description": "Keep a capped log of recipients and subjects in the agency_email_log option. Bodies are never logged.",
+          "label": "Log email metadata",
+          "type": "boolean"
+        },
+        "password": {
+          "default": "",
+          "description": "SMTP password. Prefer the AGENCY_EMAIL_PASSWORD environment variable; values in the generated config are visible to anyone who can read it.",
+          "env": "AGENCY_EMAIL_PASSWORD",
+          "label": "SMTP password",
+          "sensitive": true,
+          "type": "string"
+        },
+        "port": {
+          "default": 1025,
+          "description": "SMTP port. Local Mailpit uses 1025; production typically uses 587 (TLS) or 465 (SSL).",
+          "env": "AGENCY_EMAIL_PORT",
+          "label": "SMTP port",
+          "maximum": 65535,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "return_path": {
+          "default": true,
+          "description": "Use the configured From address as the PHPMailer Sender/Return-Path when one is set.",
+          "label": "Set return path",
+          "type": "boolean"
+        },
+        "smtp_enabled": {
+          "default": false,
+          "description": "Send mail through the configured SMTP server instead of PHP mail().",
+          "env": "AGENCY_EMAIL_SMTP_ENABLED",
+          "label": "SMTP",
+          "type": "boolean"
+        },
+        "username": {
+          "default": "",
+          "description": "SMTP username. Leave empty for anonymous relays such as local Mailpit.",
+          "env": "AGENCY_EMAIL_USERNAME",
+          "label": "SMTP username",
+          "type": "string"
+        }
+      },
+      "sha256": "7e9b3ec225f1922da8e18e8080e3815e7add14155839dacb90c75b61fb7784e4",
+      "source": "modules/email/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Accessible contact forms with REST and no-JS submission paths, nonce and signed-token protection, rate limiting, honeypot, private submission storage and retention cleanup.",
+      "entry": "forms.php",
+      "id": "forms",
+      "implementation": "present-unreviewed",
+      "name": "Forms",
+      "presets": {
+        "default": {
+          "description": "Full contact form, stored submissions and a 90-day retention window.",
+          "label": "Default",
+          "settings": {}
+        },
+        "minimal": {
+          "description": "Name, email, message and consent only, with no database storage.",
+          "label": "Minimal",
+          "settings": {
+            "allowed_fields": [
+              "name",
+              "email",
+              "message",
+              "consent"
+            ],
+            "min_message_length": 5,
+            "store_submissions": false
+          }
+        }
+      },
+      "recommends": [
+        "email"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "allowed_fields": {
+          "default": [
+            "name",
+            "email",
+            "phone",
+            "company",
+            "message",
+            "consent"
+          ],
+          "description": "Fields rendered and accepted by the form. Supported values: name, email, phone, company, message, consent.",
+          "label": "Allowed fields",
+          "type": "array"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn this block's behaviour on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "from_email": {
+          "default": "",
+          "description": "Optional From address for form notifications. The site's configured sender is used when empty.",
+          "label": "From address",
+          "type": "string"
+        },
+        "honeypot": {
+          "default": true,
+          "description": "Include a visually hidden field that must remain empty. Bots that fill it receive a fake success response.",
+          "label": "Honeypot",
+          "type": "boolean"
+        },
+        "min_message_length": {
+          "default": 10,
+          "description": "Minimum characters required in the message field. Set 0 to disable the check.",
+          "label": "Minimum message length",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rate_limit": {
+          "default": 5,
+          "description": "Maximum submissions allowed from one IP address in the rate window.",
+          "label": "Submissions per window",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rate_window": {
+          "default": 600,
+          "description": "Length of the fixed rate-limit window in seconds. Defaults to ten minutes.",
+          "label": "Rate window (seconds)",
+          "minimum": 60,
+          "type": "integer"
+        },
+        "recipients": {
+          "default": [],
+          "description": "Email addresses that receive submissions. Falls back to the WordPress admin email when empty.",
+          "label": "Recipients",
+          "type": "array"
+        },
+        "retention_days": {
+          "default": 90,
+          "description": "Days to keep stored submissions before the daily cleanup task permanently deletes them.",
+          "label": "Retention (days)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "store_submissions": {
+          "default": true,
+          "description": "Save validated submissions to the private agency_submission post type so nothing is lost if email fails.",
+          "label": "Store submissions",
+          "type": "boolean"
+        },
+        "subject_prefix": {
+          "default": "[Website]",
+          "description": "Prefix added to every notification subject, for example [Website].",
+          "label": "Subject prefix",
+          "type": "string"
+        },
+        "success_message": {
+          "default": "Thanks \u2014 we will be in touch.",
+          "description": "Message shown after a valid submission.",
+          "label": "Success message",
+          "type": "string"
+        }
+      },
+      "sha256": "12faf28922afa7afbc63982ab639ec237d966e80e9a8b2d9f920d13a11ff8558",
+      "source": "modules/forms/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "CORS, menu and block delivery, preview links, cache tags and signed revalidation for Next.js, Expo and other decoupled front ends.",
+      "entry": "headless.php",
+      "id": "headless",
+      "implementation": "present-unreviewed",
+      "name": "Headless Delivery",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        },
+        "strict": {
+          "description": "No credentialed CORS, menus only, no block endpoint, and signed revalidation kept on.",
+          "label": "Strict",
+          "settings": {
+            "allow_credentials": false,
+            "cache_tags": true,
+            "disable_frontend": false,
+            "enable_preview": true,
+            "expose_blocks": false,
+            "expose_menus": true,
+            "revalidate_on_save": true
+          }
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "allow_credentials": {
+          "default": false,
+          "description": "Send Access-Control-Allow-Credentials when the request origin exactly matches the allowlist.",
+          "label": "Allow credentials",
+          "type": "boolean"
+        },
+        "allowed_origins": {
+          "default": [
+            "http://localhost:3000"
+          ],
+          "description": "Exact browser origins allowed to read REST responses. Wildcards are ignored.",
+          "items": {
+            "type": "string"
+          },
+          "label": "Allowed origins",
+          "type": "array"
+        },
+        "cache_tags": {
+          "default": true,
+          "description": "Include post, type, slug and site cache tags in revalidation and the X-Agency-Cache-Tags header.",
+          "label": "Cache tags",
+          "type": "boolean"
+        },
+        "disable_frontend": {
+          "default": false,
+          "description": "Redirect anonymous front-end requests to preview_url, or return 404 when preview_url is empty.",
+          "label": "Disable front end",
+          "type": "boolean"
+        },
+        "enable_preview": {
+          "default": true,
+          "description": "Append id, slug, type and preview=true to preview links when preview_url is set.",
+          "label": "Rewrite preview links",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Enable headless CORS, delivery routes, preview links, cache tags and revalidation.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "expose_blocks": {
+          "default": true,
+          "description": "Register GET /wp-json/agency/v1/blocks for allowed block names and parsed block attributes.",
+          "label": "Expose blocks",
+          "type": "boolean"
+        },
+        "expose_menus": {
+          "default": true,
+          "description": "Register GET /wp-json/agency/v1/menus for classic menu locations or wp_navigation posts.",
+          "label": "Expose menus",
+          "type": "boolean"
+        },
+        "preview_url": {
+          "default": "",
+          "description": "Front-end preview route. WordPress preview links and disabled front-end redirects point here.",
+          "label": "Preview URL",
+          "type": "string"
+        },
+        "revalidate_on_save": {
+          "default": true,
+          "description": "Send signed, non-blocking revalidation requests when published posts are saved.",
+          "label": "Revalidate on save",
+          "type": "boolean"
+        },
+        "revalidate_secret": {
+          "default": "",
+          "description": "HMAC-SHA256 secret used to sign revalidation payloads. Revalidation is skipped when empty.",
+          "env": "AGENCY_HEADLESS_REVALIDATE_SECRET",
+          "label": "Revalidation secret",
+          "sensitive": true,
+          "type": "string"
+        },
+        "revalidate_url": {
+          "default": "",
+          "description": "Absolute front-end webhook that receives signed JSON when a published post changes.",
+          "label": "Revalidation URL",
+          "type": "string"
+        }
+      },
+      "sha256": "9deec5f16bf0ced1032442734d189c7f9ee5f00647ecd69f4d876136b21ac50a",
+      "source": "modules/headless/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Serves a branded maintenance response with administrator, IP allowlist, bypass-cookie and feed exemptions plus optional automatic expiry.",
+      "entry": "maintenance.php",
+      "id": "maintenance",
+      "implementation": "present-unreviewed",
+      "name": "Maintenance Mode",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "allow_admins": {
+          "default": true,
+          "description": "Let users with manage_options bypass maintenance mode.",
+          "label": "Allow administrators",
+          "type": "boolean"
+        },
+        "allow_feeds": {
+          "default": false,
+          "description": "Let feed requests through while the rest of the site is in maintenance mode.",
+          "label": "Allow feeds",
+          "type": "boolean"
+        },
+        "allowed_ips": {
+          "default": [],
+          "description": "Client IP addresses that always bypass maintenance mode, for example QA or monitoring hosts.",
+          "items": {
+            "type": "string"
+          },
+          "label": "Allowed IPs",
+          "type": "array"
+        },
+        "bypass_key": {
+          "default": "",
+          "description": "Query key that grants a temporary bypass, for example ?preview=1. Treat it as a shared secret; rotating it invalidates existing cookies.",
+          "label": "Bypass key",
+          "sensitive": false,
+          "type": "string"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Serve the maintenance response to visitors. Disabled by default.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "end_time": {
+          "default": "",
+          "description": "Optional ISO 8601 or strtotime-compatible date/time. Maintenance stops automatically at this instant.",
+          "label": "End time",
+          "type": "string"
+        },
+        "message": {
+          "default": "We are performing scheduled maintenance. Please check back soon.",
+          "description": "Body copy shown on the maintenance page. Basic HTML is allowed.",
+          "label": "Message",
+          "type": "string"
+        },
+        "status_code": {
+          "default": 503,
+          "description": "Response status for the maintenance page. 503 is recommended; 307 is available for proxy-driven temporary redirects.",
+          "enum": [
+            503,
+            307
+          ],
+          "label": "HTTP status",
+          "type": "integer"
+        },
+        "title": {
+          "default": "Temporarily offline",
+          "description": "Heading shown on the maintenance page.",
+          "label": "Title",
+          "type": "string"
+        }
+      },
+      "sha256": "7f6a84ab963569866000cc35edbeb3320ae27212dd4a235ecac62eafd36970aa",
+      "source": "modules/maintenance/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Defensive integration with the official WordPress MCP Adapter: discovery, status, allowlisting and auth guards without reimplementing MCP.",
+      "entry": "mcp.php",
+      "id": "mcp",
+      "implementation": "present-unreviewed",
+      "name": "MCP Integration",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        },
+        "readonly": {
+          "description": "Administrator-only access to the four read abilities, with no readiness announcement.",
+          "label": "Read only",
+          "settings": {
+            "allowed_roles": [
+              "administrator"
+            ],
+            "announce": false,
+            "enabled": true,
+            "expose_abilities": [
+              "agency/site-info",
+              "agency/content-summary",
+              "agency/search-content",
+              "agency/read-post"
+            ],
+            "require_auth": true
+          }
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core",
+        "ai-abilities"
+      ],
+      "requiresPlugins": [
+        "mcp-adapter"
+      ],
+      "review_depth": "static-extraction",
+      "settings": {
+        "allowed_roles": {
+          "default": [
+            "administrator",
+            "editor"
+          ],
+          "description": "WordPress roles allowed to use the MCP endpoint. Empty means manage_options only.",
+          "items": {
+            "type": "string"
+          },
+          "label": "Allowed roles",
+          "type": "array"
+        },
+        "announce": {
+          "default": true,
+          "description": "Fire agency_mcp_announce with a non-sensitive status payload once the block initialises.",
+          "label": "Announce readiness",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Enable MCP discovery, guards and admin status. The adapter plugin still has to be active.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "endpoint": {
+          "default": "/wp-json/agency/v1/mcp",
+          "description": "Public path of the MCP transport and read-only discovery route.",
+          "label": "Endpoint",
+          "type": "string"
+        },
+        "expose_abilities": {
+          "default": [],
+          "description": "Allowlist of ability names. An empty list means every registered agency ability.",
+          "items": {
+            "type": "string"
+          },
+          "label": "Exposed abilities",
+          "type": "array"
+        },
+        "require_auth": {
+          "default": true,
+          "description": "Reject unauthenticated requests to the configured MCP endpoint before the adapter handles them.",
+          "label": "Require authentication",
+          "type": "boolean"
+        },
+        "server_name": {
+          "default": "agency",
+          "description": "Public server name shown to MCP clients and on the status screen.",
+          "label": "Server name",
+          "type": "string"
+        },
+        "transport": {
+          "default": "http",
+          "description": "Documented transport preference. HTTP is used by the discovery endpoint; stdio is for local CLI agents.",
+          "enum": [
+            "http",
+            "stdio"
+          ],
+          "label": "Transport",
+          "type": "string"
+        }
+      },
+      "sha256": "1238dce72fc50d40abef3b8516a0b69d7b225c85717ffd5ec152a58dacf7a531",
+      "source": "modules/mcp/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Controls image quality, large-image scaling, generated sizes, custom image sizes, alt-text advisories and opt-in WebP output.",
+      "entry": "media.php",
+      "id": "media",
+      "implementation": "present-unreviewed",
+      "name": "Media Pipeline",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        },
+        "optimized": {
+          "description": "Lower JPEG quality, a smaller scaling threshold, WebP output where supported and no intermediate sizes.",
+          "label": "Optimized",
+          "settings": {
+            "big_image_threshold": 2048,
+            "convert_webp": true,
+            "disable_generated_sizes": true,
+            "jpeg_quality": 80
+          }
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "big_image_threshold": {
+          "default": 2560,
+          "description": "Pixel dimension above which WordPress scales an uploaded image. Set to 0 to keep the WordPress default.",
+          "label": "Big image threshold",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "convert_webp": {
+          "default": false,
+          "description": "Ask the image editor to write WebP versions where supported. Requires GD or Imagick with WebP support.",
+          "label": "Convert to WebP",
+          "type": "boolean"
+        },
+        "disable_generated_sizes": {
+          "default": false,
+          "description": "Stop WordPress from creating intermediate image sizes. Enable only when the theme and editors use original or custom sizes.",
+          "label": "Disable generated sizes",
+          "type": "boolean"
+        },
+        "disable_scaling": {
+          "default": false,
+          "description": "Disable WordPress's automatic scaling of very large uploads. Overrides the threshold when enabled.",
+          "label": "Disable big-image scaling",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn the media pipeline on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "enforce_alt_text": {
+          "default": false,
+          "description": "Show an admin notice when a post's featured image is missing alternative text. This is advisory and never blocks saving.",
+          "label": "Alt text advisory",
+          "type": "boolean"
+        },
+        "image_sizes": {
+          "default": [],
+          "description": "Additional image sizes to register, as objects with name, width, height and crop.",
+          "items": {
+            "properties": {
+              "crop": {
+                "type": "boolean"
+              },
+              "height": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "width",
+              "height"
+            ],
+            "type": "object"
+          },
+          "label": "Custom image sizes",
+          "type": "array"
+        },
+        "jpeg_quality": {
+          "default": 82,
+          "description": "Quality used when WordPress writes JPEG images. Higher values produce larger files.",
+          "label": "JPEG quality",
+          "maximum": 100,
+          "minimum": 40,
+          "type": "integer"
+        }
+      },
+      "sha256": "f4d8aab7215f7f5c301dd29a0db8ad819cdea6bb9a21a948b6397c959594d18f",
+      "source": "modules/media/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Lightweight locale routing, hreflang output, a language switcher shortcode and optional first-visit browser-language redirect. Not a translation engine.",
+      "entry": "multilingual.php",
+      "id": "multilingual",
+      "implementation": "present-unreviewed",
+      "name": "Multilingual Helpers",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [
+        "seo"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "browser_redirect": {
+          "default": false,
+          "description": "On the first visit to the front page, redirect to a configured locale matching Accept-Language and remember it in a cookie. Never redirects when the cookie is present.",
+          "label": "Browser-language redirect",
+          "type": "boolean"
+        },
+        "cookie_name": {
+          "default": "agency_lang",
+          "description": "Cookie that remembers the visitor's selected locale. Must be a valid cookie name.",
+          "label": "Locale cookie",
+          "type": "string"
+        },
+        "default_locale": {
+          "default": "en_US",
+          "description": "WordPress-style locale used for x-default and as the fallback when no cookie or query value is present.",
+          "label": "Default locale",
+          "type": "string"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Enable hreflang, the language switcher and optional locale redirects.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "hreflang": {
+          "default": true,
+          "description": "Print alternate hreflang links and an x-default link in wp_head.",
+          "label": "Output hreflang",
+          "type": "boolean"
+        },
+        "locales": {
+          "default": [],
+          "description": "Array of {locale,label,url?} objects. The URL must point at the equivalent page in that locale; it is required for hreflang output.",
+          "items": {
+            "type": "object"
+          },
+          "label": "Locales",
+          "type": "array"
+        },
+        "switcher_style": {
+          "default": "list",
+          "description": "Default rendering for [agency_language_switcher]. Can be overridden per shortcode with style=\"list|dropdown\".",
+          "enum": [
+            "list",
+            "dropdown"
+          ],
+          "label": "Switcher style",
+          "type": "string"
+        }
+      },
+      "sha256": "3d8d20cb73ce2a3b0e9236825c44f398d32f5eb40aa937d9ab2f331047b9d4e8",
+      "source": "modules/multilingual/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Trims WordPress front-end overhead: emoji and embed scripts, asset version queries, dashicons, jQuery Migrate, heartbeat and optional WooCommerce block CSS.",
+      "entry": "performance.php",
+      "id": "performance",
+      "implementation": "present-unreviewed",
+      "name": "Front-End Performance",
+      "presets": {
+        "aggressive": {
+          "description": "Also strips asset version queries, disables front-end heartbeat and removes WooCommerce block CSS.",
+          "label": "Aggressive",
+          "settings": {
+            "disable_dashicons_frontend": true,
+            "disable_heartbeat": true,
+            "disable_jquery_migrate": true,
+            "disable_woocommerce_blocks_css": true,
+            "heartbeat_interval": 120,
+            "remove_query_strings": true
+          }
+        },
+        "safe": {
+          "description": "Conservative defaults that keep query strings and the admin editor untouched.",
+          "label": "Safe",
+          "settings": {}
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "add_preconnect": {
+          "default": [],
+          "description": "Absolute URLs added as preconnect and dns-prefetch resource hints, for example https://fonts.gstatic.com.",
+          "items": {
+            "type": "string"
+          },
+          "label": "Preconnect hosts",
+          "type": "array"
+        },
+        "cache_headers": {
+          "default": true,
+          "description": "Send cache-control headers for anonymous GET HTML and no-store headers for logged-in, cart and checkout responses.",
+          "label": "Cache headers",
+          "type": "boolean"
+        },
+        "disable_dashicons_frontend": {
+          "default": true,
+          "description": "Dequeue the dashicons stylesheet on the front end for logged-out visitors. Logged-in users keep it for the admin bar.",
+          "label": "Disable dashicons for guests",
+          "type": "boolean"
+        },
+        "disable_embeds": {
+          "default": true,
+          "description": "Remove oEmbed discovery links, host JavaScript and the public oEmbed REST route.",
+          "label": "Disable embed discovery",
+          "type": "boolean"
+        },
+        "disable_emojis": {
+          "default": true,
+          "description": "Remove the WordPress emoji detection script, styles and resource hint.",
+          "label": "Disable emoji scripts",
+          "type": "boolean"
+        },
+        "disable_heartbeat": {
+          "default": false,
+          "description": "Remove the Heartbeat API on the front end. Admin and the editor keep heartbeat so autosave and post locking continue to work.",
+          "label": "Disable front-end heartbeat",
+          "type": "boolean"
+        },
+        "disable_jquery_migrate": {
+          "default": true,
+          "description": "Remove jQuery Migrate from the front-end jQuery dependency chain. Admin and the editor are untouched.",
+          "label": "Disable jQuery Migrate",
+          "type": "boolean"
+        },
+        "disable_woocommerce_blocks_css": {
+          "default": false,
+          "description": "Dequeue WooCommerce Blocks styles outside cart and checkout. Only enable when the theme supplies equivalent styling.",
+          "label": "Disable WooCommerce block CSS",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn the performance block on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "heartbeat_interval": {
+          "default": 60,
+          "description": "Heartbeat interval in seconds for admin screens and the editor. Values below 15 are raised to 15.",
+          "label": "Heartbeat interval",
+          "minimum": 15,
+          "type": "integer"
+        },
+        "remove_query_strings": {
+          "default": false,
+          "description": "Strip the ver query argument from front-end script and style URLs. Leave off if a CDN or proxy relies on it for cache busting.",
+          "label": "Remove asset version queries",
+          "type": "boolean"
+        }
+      },
+      "sha256": "99d2fc30bda0e691ffa845ca555366af19a56501b3b0f7f6975ae3b7af9edbbf",
+      "source": "modules/performance/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Gravatar opt-out, scheduled order personal-data anonymisation, form-submission retention, comment IP scrubbing and WordPress privacy exporter/eraser integration.",
+      "entry": "privacy.php",
+      "id": "privacy",
+      "implementation": "present-unreviewed",
+      "name": "Privacy & Retention",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        },
+        "gdpr": {
+          "description": "Aggressive retention: anonymise orders after a year, remove Gravatars, scrub comments and keep export tools on.",
+          "label": "GDPR",
+          "settings": {
+            "anonymize_comments": true,
+            "anonymize_orders_after_days": 365,
+            "disable_gravatar": true,
+            "export_requests": true,
+            "retention_days": 180
+          }
+        }
+      },
+      "recommends": [
+        "woocommerce",
+        "forms"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "anonymize_comments": {
+          "default": false,
+          "description": "Do not store comment IP addresses or user agents, and scrub old values daily after retention_days.",
+          "label": "Anonymise comments",
+          "type": "boolean"
+        },
+        "anonymize_orders_after_days": {
+          "default": 0,
+          "description": "Irreversibly replace personal order fields on orders older than this. 0 disables. Order totals and line items are retained for accounting.",
+          "label": "Anonymise orders after (days)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "disable_gravatar": {
+          "default": false,
+          "description": "Return no avatar URL and no avatar markup, preventing requests to gravatar.com.",
+          "label": "Disable Gravatar",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Apply the privacy and retention policy.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "export_requests": {
+          "default": true,
+          "description": "Register form-submission data exporters and erasers with WordPress's privacy tools.",
+          "label": "Privacy export/erase tools",
+          "type": "boolean"
+        },
+        "policy_page_slug": {
+          "default": "privacy-policy",
+          "description": "Published page used by get_privacy_policy_url(). Empty leaves WordPress's own setting in place.",
+          "label": "Privacy policy page slug",
+          "type": "string"
+        },
+        "retention_days": {
+          "default": 365,
+          "description": "Delete agency_submission posts older than this and scrub comment IP/user-agent data older than this.",
+          "label": "Submission retention (days)",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "sha256": "cf50f24fff63c281259ccfad99ef950b18133fd93c19a104f85eebde6c2c0836",
+      "source": "modules/privacy/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Config-driven exact, slash and opt-in regex redirects, optional 404 forwarding, a capped 404 log and a Tools screen for promoting missed paths into redirects.",
+      "entry": "redirects.php",
+      "id": "redirects",
+      "implementation": "present-unreviewed",
+      "name": "Redirects and 404 Log",
+      "presets": {
+        "default": {
+          "description": "Log 404s, preserve query strings and match paths case-insensitively.",
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "case_sensitive": {
+          "default": false,
+          "description": "Match paths case-sensitively. Leave false to treat /About and /about as the same path.",
+          "label": "Case-sensitive matching",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn this block's behaviour on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "log_404": {
+          "default": true,
+          "description": "Record recent front-end 404 paths in a capped option for review under Tools.",
+          "label": "Log 404s",
+          "type": "boolean"
+        },
+        "max_log_rows": {
+          "default": 500,
+          "description": "Maximum number of recent 404 records kept in the option. Oldest rows are discarded first.",
+          "label": "404 log cap",
+          "maximum": 5000,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "preserve_query": {
+          "default": true,
+          "description": "Append the original query string to redirect destinations that do not already include one.",
+          "label": "Preserve query string",
+          "type": "boolean"
+        },
+        "redirect_404_to": {
+          "default": "",
+          "description": "Optional site-relative path or absolute URL that receives a 302 after a 404 is logged. Leave empty to keep the 404 response.",
+          "label": "404 destination",
+          "type": "string"
+        },
+        "rules": {
+          "default": [],
+          "description": "Array of {from, to, status} objects. from is a site-relative path; prefix it with regex: to use a PCRE pattern. status is 301, 302, 307 or 308.",
+          "label": "Redirect rules",
+          "type": "array"
+        }
+      },
+      "sha256": "0f611f1eab108b0067604cbf9f4b5b443e7c0abaefe5982a061d5cdcf8c25197",
+      "source": "modules/redirects/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Weighted title, excerpt and content relevance for front-end search, post-type and exclusion limits, short-query handling and optional admin search improvements.",
+      "entry": "search.php",
+      "id": "search",
+      "implementation": "present-unreviewed",
+      "name": "Search",
+      "presets": {
+        "default": {
+          "description": "Search posts, pages and products, with title matches ranked above excerpts and content.",
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "admin_search": {
+          "default": false,
+          "description": "Apply the same weighted relevance to the main search in wp-admin.",
+          "label": "Improve admin search",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn this block's behaviour on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "exclude_ids": {
+          "default": [],
+          "description": "Post or page IDs removed from search results, useful for legal, thank-you or internal pages.",
+          "label": "Excluded IDs",
+          "type": "array"
+        },
+        "min_length": {
+          "default": 2,
+          "description": "Queries shorter than this many characters return no results. Set 0 to allow any query.",
+          "label": "Minimum query length",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "order_by_relevance": {
+          "default": true,
+          "description": "Order results by weighted relevance before date. Explicit orderby/order query arguments are respected.",
+          "label": "Order by relevance",
+          "type": "boolean"
+        },
+        "post_types": {
+          "default": [
+            "post",
+            "page",
+            "product"
+          ],
+          "description": "Post types included in front-end search. Missing types (for example product without WooCommerce) are ignored.",
+          "label": "Post types",
+          "type": "array"
+        },
+        "search_everything": {
+          "default": false,
+          "description": "Ignore the post_types list and search every post type that is publicly searchable. Admin search is never post-type limited.",
+          "label": "Search everything",
+          "type": "boolean"
+        },
+        "weight_content": {
+          "default": 1,
+          "description": "Relative relevance score for a content match.",
+          "label": "Content weight",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "weight_excerpt": {
+          "default": 2,
+          "description": "Relative relevance score for an excerpt match.",
+          "label": "Excerpt weight",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "weight_title": {
+          "default": 10,
+          "description": "Relative relevance score for a title match.",
+          "label": "Title weight",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "sha256": "ae7121135bbe1e926f1f0819c0096a3f2e03ad7f8a54ac0894b5a315161d6c84",
+      "source": "modules/search/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Hardens WordPress defaults: XML-RPC, version disclosure, user enumeration, login brute force, security headers and optional HTTPS enforcement.",
+      "entry": "security.php",
+      "id": "security",
+      "implementation": "present-unreviewed",
+      "name": "Security Hardening",
+      "presets": {
+        "balanced": {
+          "description": "Safe defaults for a typical marketing or content site.",
+          "label": "Balanced",
+          "settings": {}
+        },
+        "strict": {
+          "description": "Stricter throttling, guest REST user lockdown, long HSTS and HTTPS enforcement.",
+          "label": "Strict",
+          "settings": {
+            "force_https": true,
+            "headers": {
+              "Cross-Origin-Opener-Policy": "same-origin",
+              "Cross-Origin-Resource-Policy": "same-origin"
+            },
+            "hsts_max_age": 63072000,
+            "login_limit_attempts": 3,
+            "login_limit_window": 1800,
+            "restrict_rest_users": true
+          }
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "block_author_scan": {
+          "default": true,
+          "description": "Return a 404 for numeric ?author=N requests used to enumerate usernames.",
+          "label": "Block author scans",
+          "type": "boolean"
+        },
+        "disable_file_editor": {
+          "default": true,
+          "description": "Define DISALLOW_FILE_EDIT so administrators cannot edit theme and plugin PHP from wp-admin.",
+          "label": "Disable file editor",
+          "type": "boolean"
+        },
+        "disable_pingbacks": {
+          "default": true,
+          "description": "Close pingbacks/trackbacks and remove the X-Pingback header and XML-RPC pingback methods.",
+          "label": "Disable pingbacks",
+          "type": "boolean"
+        },
+        "disable_user_enumeration": {
+          "default": true,
+          "description": "Block REST user listings for guests, remove the users sitemap and stop author-ID scanning.",
+          "label": "Disable user enumeration",
+          "type": "boolean"
+        },
+        "disable_xmlrpc": {
+          "default": true,
+          "description": "Disable the XML-RPC endpoint and remove all XML-RPC methods, including pingbacks.",
+          "label": "Disable XML-RPC",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn the security hardening block on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "force_https": {
+          "default": false,
+          "description": "Redirect front-end and admin HTTP requests to HTTPS. Enable only when TLS termination is configured correctly.",
+          "label": "Force HTTPS",
+          "type": "boolean"
+        },
+        "headers": {
+          "default": {},
+          "description": "Additional response headers as name/value pairs. Names are validated and unsafe values are ignored.",
+          "label": "Extra headers",
+          "type": "object"
+        },
+        "hsts_max_age": {
+          "default": 31536000,
+          "description": "Seconds browsers should remember HTTPS. Set to 0 to disable HSTS. Sent only over HTTPS or when force_https is enabled.",
+          "label": "HSTS max-age",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "login_limit": {
+          "default": true,
+          "description": "Throttle repeated failed logins by client IP and username using a short-lived transient.",
+          "label": "Limit login attempts",
+          "type": "boolean"
+        },
+        "login_limit_attempts": {
+          "default": 5,
+          "description": "Failed attempts allowed per IP and username inside the window before authentication is refused.",
+          "label": "Login attempt limit",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "login_limit_window": {
+          "default": 900,
+          "description": "Seconds the failed-attempt counter survives. The lockout expires automatically; it never becomes permanent.",
+          "label": "Login attempt window",
+          "minimum": 60,
+          "type": "integer"
+        },
+        "remove_version": {
+          "default": true,
+          "description": "Remove the generator and WordPress core asset version. Preserve theme/plugin version keys so edited CSS and JavaScript invalidate browser caches.",
+          "label": "Remove version disclosures",
+          "type": "boolean"
+        },
+        "restrict_rest_users": {
+          "default": false,
+          "description": "Remove /wp/v2/users endpoints for unauthenticated requests. Requires disable_user_enumeration for sitemap and author-scan blocking.",
+          "label": "Restrict REST users",
+          "type": "boolean"
+        },
+        "security_headers": {
+          "default": true,
+          "description": "Send X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options and optional HSTS headers.",
+          "label": "Security headers",
+          "type": "boolean"
+        }
+      },
+      "sha256": "60aab86b72f3945326d5807b9d2c946396df006ff93d74a8f926b8db273b9cb5",
+      "source": "modules/security/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Search metadata, canonical URLs, robots directives, Open Graph, Twitter cards, JSON-LD and robots.txt additions with automatic deferral to an active SEO plugin.",
+      "entry": "seo.php",
+      "id": "seo",
+      "implementation": "present-unreviewed",
+      "name": "SEO Essentials",
+      "presets": {
+        "default": {
+          "description": "Metadata and JSON-LD enabled, automatically deferred when a major SEO plugin is active.",
+          "label": "Default",
+          "settings": {}
+        }
+      },
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "canonical": {
+          "default": true,
+          "description": "Replace core's rel=canonical output with canonical URLs for singular content, archives and paginated pages.",
+          "label": "Canonical URLs",
+          "type": "boolean"
+        },
+        "default_description": {
+          "default": "",
+          "description": "Fallback meta description for archives, the front page and any content without an excerpt.",
+          "label": "Default description",
+          "type": "string"
+        },
+        "default_og_image": {
+          "default": "",
+          "description": "Absolute URL of the image used when a page has no featured image.",
+          "label": "Default social image",
+          "type": "string"
+        },
+        "defer_to_plugin": {
+          "default": true,
+          "description": "When Yoast SEO, Rank Math, All in One SEO or SEOPress is active, output no SEO tags so the plugin remains the single source of truth.",
+          "label": "Defer to SEO plugin",
+          "type": "boolean"
+        },
+        "enable_jsonld": {
+          "default": true,
+          "description": "Output Organization, WebSite, BreadcrumbList and Article structured data where appropriate.",
+          "label": "JSON-LD",
+          "type": "boolean"
+        },
+        "enable_sitemap": {
+          "default": true,
+          "description": "Keep WordPress core's XML sitemap enabled. Set false to disable it without adding a replacement.",
+          "label": "Core sitemap",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn this block's behaviour on or off without removing it from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "noindex_author": {
+          "default": true,
+          "description": "Add a noindex directive to author archive pages.",
+          "label": "Noindex author archives",
+          "type": "boolean"
+        },
+        "noindex_search": {
+          "default": true,
+          "description": "Add a noindex directive to internal search result pages.",
+          "label": "Noindex search results",
+          "type": "boolean"
+        },
+        "organization_logo": {
+          "default": "",
+          "description": "Absolute URL of the logo used in Organization JSON-LD.",
+          "label": "Organization logo",
+          "type": "string"
+        },
+        "organization_name": {
+          "default": "",
+          "description": "Name used in Organization and Article JSON-LD. Falls back to the site title when empty.",
+          "label": "Organization name",
+          "type": "string"
+        },
+        "robots_txt_extra": {
+          "default": "",
+          "description": "Extra lines appended to the virtual robots.txt. Plain text only; HTML is stripped.",
+          "label": "robots.txt additions",
+          "type": "string"
+        },
+        "title_separator": {
+          "default": "\u2014",
+          "description": "Separator used between the page title and site name in the document title. Leave empty to keep the current separator.",
+          "label": "Title separator",
+          "type": "string"
+        },
+        "twitter_handle": {
+          "default": "",
+          "description": "Site handle including or excluding the leading @ (for example @northwind).",
+          "label": "Twitter/X handle",
+          "type": "string"
+        }
+      },
+      "sha256": "dce6cb7ac438fbec529b093718ce896591f29d745d016ffc879b290858add0e1",
+      "source": "modules/seo/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Store integration block: HPOS compatibility, lean checkout fields, cart-fragment control, currency/country defaults, COD and shipping-threshold policy.",
+      "entry": "woocommerce.php",
+      "id": "woocommerce",
+      "implementation": "present-unreviewed",
+      "name": "WooCommerce Storefront",
+      "presets": {
+        "default": {
+          "label": "Default",
+          "settings": {}
+        },
+        "storefront": {
+          "description": "HPOS-aware, lean front end with wc-admin analytics disabled.",
+          "label": "Storefront",
+          "settings": {
+            "checkout_company_field": "optional",
+            "checkout_phone_field": "optional",
+            "declare_hpos_compatibility": true,
+            "disable_cart_fragments": true,
+            "disable_woocommerce_analytics": true
+          }
+        }
+      },
+      "recommends": [
+        "privacy",
+        "crm-webhooks"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [
+        "woocommerce"
+      ],
+      "review_depth": "static-extraction",
+      "settings": {
+        "checkout_company_field": {
+          "default": "optional",
+          "description": "Show the billing/shipping company field as hidden, optional or required.",
+          "enum": [
+            "hidden",
+            "optional",
+            "required"
+          ],
+          "label": "Checkout company field",
+          "type": "string"
+        },
+        "checkout_phone_field": {
+          "default": "optional",
+          "description": "Show the billing phone field as hidden, optional or required.",
+          "enum": [
+            "hidden",
+            "optional",
+            "required"
+          ],
+          "label": "Checkout phone field",
+          "type": "string"
+        },
+        "cod_title": {
+          "default": "Cash on delivery",
+          "description": "Checkout label used when the COD gateway is enabled by this block.",
+          "label": "Cash on delivery title",
+          "type": "string"
+        },
+        "country": {
+          "default": "",
+          "description": "Country code, optionally with a state, for example GB or GB:ENG. Leave empty to keep WooCommerce defaults.",
+          "label": "Default checkout country",
+          "type": "string"
+        },
+        "currency": {
+          "default": "",
+          "description": "ISO 4217 currency code such as GBP. Leave empty to keep the WooCommerce store setting.",
+          "label": "Currency",
+          "type": "string"
+        },
+        "declare_hpos_compatibility": {
+          "default": true,
+          "description": "Tell WooCommerce that this site's code is compatible with High-Performance Order Storage (custom order tables).",
+          "label": "Declare HPOS compatibility",
+          "type": "boolean"
+        },
+        "disable_cart_fragments": {
+          "default": true,
+          "description": "Dequeue wc-cart-fragments outside the cart and checkout to remove the AJAX cart-refresh payload from every page.",
+          "label": "Disable cart fragments",
+          "type": "boolean"
+        },
+        "disable_woocommerce_analytics": {
+          "default": false,
+          "description": "Remove the wc-admin analytics feature flag and its Analytics submenu. Orders and reports remain available.",
+          "label": "Disable WooCommerce Analytics",
+          "type": "boolean"
+        },
+        "enable_cod": {
+          "default": false,
+          "description": "Force the WooCommerce Cash on Delivery gateway to be enabled through its settings filter.",
+          "label": "Enable cash on delivery",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "description": "Turn the store integration on or off without removing the block from the composition.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "free_shipping_threshold": {
+          "default": 0,
+          "description": "Zero every shipping rate once the cart subtotal reaches this amount, in store currency. Set 0 to disable. This changes shipping totals deliberately; it is not a silent coupon.",
+          "label": "Free shipping threshold",
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "sha256": "3efab6fc2dd171ab29d4e5ba335b76e8baf3f4e6b8882036367491e37f79e000",
+      "source": "modules/woocommerce/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    }
+  ],
+  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305"
+}

@@ -1,0 +1,18 @@
+---
+name: ecom-catalog
+description: Validate client product metadata and media before WooCommerce import.
+---
+
+# WordPress catalog
+
+Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress ownership and verification](../../harness/PLATFORM.md). All client inputs, outputs, evidence and state live under repository-root `context/`. Read `context/project.json`, `state/run.json` and `handoff.md`, then retrieve only the relevant inventory entries and source. Respect `AGENTS.md` and owning module instructions. Update state, evidence, questions and handoff after meaningful progress; workers return results to the sole state-writing coordinator.
+
+Read `context/data/products/*/metadata.json` and media. Validate stable IDs, globally unique SKUs, option combinations, decimal-string price/currency, physical/digital/subscription semantics, inventory authority, units, categories and safe relative media paths. Inspect actual assets; distinguish mockups/reference images from publishable product photography. Do not invent product claims or shipping/tax facts.
+
+Use `python3 .agents/harness/cli.py validate` for supported mechanical checks and report additional semantic checks separately. Write `context/catalog/normalized.json`, `media-manifest.json`, `validation.json` and `import-plan.json`. Plan Woo CRUD/API-based, resumable stable-ID mapping, dry-run change previews, image/variant reconciliation, field ownership and explicit deletion decisions. Woo product administration owns subsequent merchandising edits; local metadata is staging input, not a runtime hardcoded catalog. Preserve merchant changes on re-import. Implement/test an importer as a scoped task when needed.
+
+## Complexity budget
+
+Medium step: normally 1–2 supporting subfolders; apply shared folder/worker guidance in WORKFLOW.md.
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.

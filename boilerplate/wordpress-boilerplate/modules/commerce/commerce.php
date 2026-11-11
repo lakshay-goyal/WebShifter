@@ -68,10 +68,7 @@ final class Plugin
 
         add_action('init', [$this, 'init']);
         add_action('woocommerce_init', [Checkout::class, 'registerFields']);
-        add_filter('pre_option_woocommerce_enable_guest_checkout', static fn ($value) => Settings::bool('checkout_guest', true) ? $value : 'no');
-        foreach (['woocommerce_enable_myaccount_registration', 'woocommerce_enable_signup_and_login_from_checkout'] as $option) {
-            add_filter('pre_option_' . $option, static fn ($value) => Settings::bool('auth_allow_registration', true) ? $value : 'no');
-        }
+        // Native WooCommerce settings are authoritative; never override saved merchant options.
         add_action('template_redirect', [RecentlyViewed::class, 'track'], 21);
         add_action('wp_enqueue_scripts', [$this, 'enqueueAssets'], 20);
         add_action('admin_notices', [$this, 'maybeRenderMissingWooNotice']);

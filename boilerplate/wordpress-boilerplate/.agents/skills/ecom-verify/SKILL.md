@@ -1,0 +1,21 @@
+---
+name: ecom-verify
+description: Verify complete WordPress journeys, selected services and three-layer editability evidence.
+---
+
+# WordPress verify
+
+Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress ownership and verification](../../harness/PLATFORM.md). All client inputs, outputs, evidence and state live under repository-root `context/`. Read `context/project.json`, `state/run.json` and `handoff.md`, then retrieve only the relevant inventory entries and source. Respect `AGENTS.md` and owning module instructions. Update state, evidence, questions and handoff after meaningful progress; workers return results to the sole state-writing coordinator.
+
+Run applicable platform checks, then use the actual client development/staging runtime. Verify discovery/search -> variants -> cart -> shipping/tax/discount -> test checkout -> persisted order/account/notification. Cover selected negative/failure/authorization cases. For every noncommerce service, verify its actual boundary and provider outcome, including retries where required.
+
+Execute all three editability layers: static source/config review, admin save/persist/reload with denied-role tests, and runtime propagation in fresh browser/mobile views without code rebuild. Include responsive breakpoints, accessibility, SEO/indexability, consent-before-analytics, performance/cache and native device paths according to scope. Capture sanitized screenshots/logs/records under `context/evidence/`.
+
+Use `python3 .agents/harness/cli.py audit-editability --strict` as a mechanical gate, not proof that all literals were semantically classified. Produce requirement-to-evidence `context/verification.json` and report. Missing external credentials/device access is blocked, never passed. Local offline gateway orders do not establish production gateway behavior. Release requires all selected services and admin-editability evidence.
+
+## Complexity budget
+
+Complex step: normally 2–3 supporting subfolders; apply shared folder/worker guidance in WORKFLOW.md.
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
+Write `context/acceptance.json` listing every selected requirement, surface and service plus current task acceptance_evidence. Historical red logs remain at their original revision.

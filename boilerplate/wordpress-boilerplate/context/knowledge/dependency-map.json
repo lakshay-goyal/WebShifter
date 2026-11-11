@@ -1,0 +1,102 @@
+{
+  "dependencies": [
+    {
+      "imports": [
+        "node:child_process",
+        "node:crypto",
+        "node:fs",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "bin/agency.mjs"
+    },
+    {
+      "imports": [
+        "node:fs",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "bin/components.mjs"
+    },
+    {
+      "imports": [
+        "./runtime.mjs",
+        "node:child_process",
+        "node:fs",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "bin/dev.mjs"
+    },
+    {
+      "imports": [
+        "node:child_process",
+        "node:fs",
+        "node:net",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "bin/runtime.mjs"
+    },
+    {
+      "imports": [
+        "node:assert/strict",
+        "node:crypto",
+        "node:fs",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "bin/storefront-parity.mjs"
+    },
+    {
+      "imports": [
+        "node:fs",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/design-tokens/bin/apply-theme.mjs"
+    },
+    {
+      "imports": [
+        "node:fs",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/design-tokens/bin/generate.mjs"
+    },
+    {
+      "imports": [
+        "bun:test",
+        "node:child_process",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/cli/composition.test.mjs"
+    },
+    {
+      "imports": [
+        "../../bin/runtime.mjs",
+        "bun:test",
+        "node:child_process",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/cli/scaffold-regressions.test.mjs"
+    }
+  ],
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "wordpress",
+  "schema_version": 1,
+  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305"
+}

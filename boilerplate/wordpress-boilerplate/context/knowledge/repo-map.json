@@ -1,0 +1,329 @@
+{
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "packages": [
+    {
+      "dependencies": {},
+      "id": "apps/wordpress/package.json",
+      "name": "@agency/wordpress",
+      "review_depth": "static-extraction",
+      "scripts": {
+        "build": "cd ../.. && bun run blocks:sync",
+        "dev": "node ../../bin/dev.mjs",
+        "test": "cd ../.. && bun run check"
+      },
+      "sha256": "95b8a44a943780c85e88a5e6a0e51cd1c4a73fd96057f9ce5c5d11e170702c29",
+      "source": "apps/wordpress/package.json",
+      "verified": false
+    },
+    {
+      "dependencies": {},
+      "id": "modules/commerce/package.json",
+      "name": "@agency/commerce-core",
+      "review_depth": "static-extraction",
+      "scripts": {
+        "check": "cd ../.. && bun run agency lint commerce",
+        "test": "cd ../.. && bun run test:commerce"
+      },
+      "sha256": "0616891d9b454190aac911212e3eed9609c49a1cf12ef75e8d789d54794b7129",
+      "source": "modules/commerce/package.json",
+      "verified": false
+    },
+    {
+      "dependencies": {},
+      "id": "modules/components/package.json",
+      "name": "@agency/components",
+      "review_depth": "static-extraction",
+      "scripts": {
+        "check": "node ../../bin/components.mjs check --strict",
+        "test:render": "cd ../.. && bun run components:smoke && bun run components:gallery && bun run components:variants"
+      },
+      "sha256": "f508511c11260cf5b30767d70a4706f14ace4a6526a173d37d081b60287c55ba",
+      "source": "modules/components/package.json",
+      "verified": false
+    },
+    {
+      "dependencies": {},
+      "id": "package.json",
+      "name": "wordpress-agency-starter",
+      "review_depth": "static-extraction",
+      "scripts": {
+        "agency": "bun bin/agency.mjs",
+        "blocks:catalog": "bun bin/agency.mjs catalog --out docs/reference/module-catalog.md",
+        "blocks:doctor": "bun bin/agency.mjs doctor",
+        "blocks:list": "bun bin/agency.mjs list",
+        "blocks:new": "bun bin/agency.mjs new-module",
+        "blocks:plan": "bun bin/agency.mjs plan",
+        "blocks:scaffold": "bun bin/agency.mjs scaffold",
+        "blocks:show": "bun bin/agency.mjs show",
+        "blocks:sync": "bun bin/agency.mjs sync",
+        "blocks:validate": "bun bin/agency.mjs validate",
+        "build": "bun run blocks:sync && bun run components:catalog",
+        "check": "bun run blocks:validate && node bin/components.mjs check --strict && node bin/storefront-parity.mjs && bun test tests/cli",
+        "check:design-system": "node bin/storefront-parity.mjs",
+        "components:catalog": "node bin/components.mjs catalog",
+        "components:check": "node bin/components.mjs check",
+        "components:check:strict": "node bin/components.mjs check --strict",
+        "components:gallery": "docker compose exec -T wordpress wp eval-file /var/www/html/web/app/mu-plugins/agency/modules/components/tests/gallery-smoke.php --path=/var/www/html/web/wp --allow-root",
+        "components:smoke": "docker compose exec -T wordpress wp eval-file /var/www/html/web/app/mu-plugins/agency/modules/components/tests/render-smoke.php --path=/var/www/html/web/wp --allow-root",
+        "components:variants": "docker compose exec -T wordpress wp eval-file /workspace/modules/components/tests/variants-smoke.php --path=/var/www/html/web/wp --allow-root",
+        "dev": "node bin/dev.mjs",
+        "dev:logs": "docker compose logs -f wordpress mailpit",
+        "dev:stop": "docker compose stop",
+        "harness": "python3 .agents/harness/cli.py",
+        "harness:check": "python3 .agents/harness/validate_pack.py",
+        "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
+        "harness:find": "python3 .agents/harness/inventory.py --find",
+        "harness:scan": "python3 .agents/harness/cli.py scan",
+        "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
+        "setup": "bun bin/agency.mjs setup",
+        "test": "bun test tests/cli",
+        "test:commerce": "bash infrastructure/tests/commerce-smoke.sh",
+        "test:storefront": "docker compose exec -T wordpress wp eval-file /workspace/infrastructure/tests/storefront-smoke.php --allow-root",
+        "typecheck": "bun run check",
+        "wp": "bun bin/agency.mjs wp"
+      },
+      "sha256": "14b71b61444bfb4845a4b7395e1222ec6339094faaf2b6f4de5b69a8232983fa",
+      "source": "package.json",
+      "verified": false
+    },
+    {
+      "dependencies": {},
+      "id": "packages/design-tokens/package.json",
+      "name": "@agency/design-tokens",
+      "review_depth": "static-extraction",
+      "scripts": {
+        "apply": "node bin/apply-theme.mjs",
+        "generate": "node bin/generate.mjs",
+        "generate:example": "node bin/generate.mjs --client example-brand --out generated/example-brand"
+      },
+      "sha256": "3158d031825d17a184e393a282aeab6ef9b780e5fdf4933c1b5317360d15d668",
+      "source": "packages/design-tokens/package.json",
+      "verified": false
+    }
+  ],
+  "platform": "wordpress",
+  "routes": [
+    {
+      "id": "modules/ai-abilities/ai-abilities.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency/v1",
+          "/ai/site-info"
+        ],
+        [
+          "agency/v1",
+          "/ai/content-summary"
+        ],
+        [
+          "agency/v1",
+          "/ai/search"
+        ],
+        [
+          "agency/v1",
+          "/ai/post"
+        ],
+        [
+          "agency/v1",
+          "/ai/drafts"
+        ]
+      ],
+      "sha256": "f6719bf2eb07a4435204cddbd73d00bf7b09e857e753ec06716727c213de4632",
+      "source": "modules/ai-abilities/ai-abilities.php",
+      "verified": false
+    },
+    {
+      "id": "modules/commerce/lib/Rest.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency/v1",
+          "/products"
+        ],
+        [
+          "agency/v1",
+          "/products/filters"
+        ],
+        [
+          "agency/v1",
+          "/products/(?P<id>\\d+)"
+        ],
+        [
+          "agency/v1",
+          "/products/(?P<id>\\d+)/related"
+        ],
+        [
+          "agency/v1",
+          "/cart"
+        ],
+        [
+          "agency/v1",
+          "/cart/items"
+        ],
+        [
+          "agency/v1",
+          "/cart/items/(?P<key>[a-zA-Z0-9_-]+)"
+        ],
+        [
+          "agency/v1",
+          "/cart/clear"
+        ],
+        [
+          "agency/v1",
+          "/cart/coupons"
+        ],
+        [
+          "agency/v1",
+          "/cart/coupons/(?P<code>[a-zA-Z0-9_-]+)"
+        ],
+        [
+          "agency/v1",
+          "/wishlist"
+        ],
+        [
+          "agency/v1",
+          "/wishlist/(?P<id>\\d+)"
+        ],
+        [
+          "agency/v1",
+          "/auth/nonce"
+        ],
+        [
+          "agency/v1",
+          "/auth/login"
+        ],
+        [
+          "agency/v1",
+          "/auth/register"
+        ],
+        [
+          "agency/v1",
+          "/auth/logout"
+        ],
+        [
+          "agency/v1",
+          "/auth/lost-password"
+        ],
+        [
+          "agency/v1",
+          "/auth/reset-password"
+        ],
+        [
+          "agency/v1",
+          "/account"
+        ],
+        [
+          "agency/v1",
+          "/account/orders"
+        ],
+        [
+          "agency/v1",
+          "/account/orders/(?P<id>\\d+)"
+        ],
+        [
+          "agency/v1",
+          "/account/downloads"
+        ],
+        [
+          "agency/v1",
+          "/account/addresses"
+        ],
+        [
+          "agency/v1",
+          "/checkout"
+        ],
+        [
+          "agency/v1",
+          "/checkout/validate"
+        ]
+      ],
+      "sha256": "9c8cf115884afa72d0e2c77449bad73cc258235296ea5a9ecf0247ae6d102b13",
+      "source": "modules/commerce/lib/Rest.php",
+      "verified": false
+    },
+    {
+      "id": "modules/core/core.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency/v1",
+          "/health"
+        ],
+        [
+          "agency/v1",
+          "/modules"
+        ]
+      ],
+      "sha256": "1907a60d2fa6c3431f369e4ce1b7e7ae6ca5cd48447c1f5a5a105978face2054",
+      "source": "modules/core/core.php",
+      "verified": false
+    },
+    {
+      "id": "modules/crm-webhooks/crm-webhooks.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency/v1",
+          "/webhooks/test"
+        ]
+      ],
+      "sha256": "6cb09feb10b57753e1525587cb46acb4e54f23ada59cd51c53caca708b62b617",
+      "source": "modules/crm-webhooks/crm-webhooks.php",
+      "verified": false
+    },
+    {
+      "id": "modules/diagnostics/diagnostics.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency/v1",
+          "/diagnostics"
+        ]
+      ],
+      "sha256": "d8086f416cb7f37b125419862ab72029101c7f5a6cfba76baaeddf658e54c937",
+      "source": "modules/diagnostics/diagnostics.php",
+      "verified": false
+    },
+    {
+      "id": "modules/forms/forms.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency/v1",
+          "/forms/(?P<form>[a-z0-9_-]+)"
+        ]
+      ],
+      "sha256": "79fb09f29f7ee43e6b4eda5e1c40efa57f4a4ca09b1a2f246a37abaebb590a22",
+      "source": "modules/forms/forms.php",
+      "verified": false
+    },
+    {
+      "id": "modules/headless/headless.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency/v1",
+          "/menus"
+        ],
+        [
+          "agency/v1",
+          "/blocks"
+        ]
+      ],
+      "sha256": "ae014dcf924c3a9f9f1225b58f8614510e7e667660f0d639ef20a6bccd229fbf",
+      "source": "modules/headless/headless.php",
+      "verified": false
+    },
+    {
+      "id": "modules/mcp/mcp.php",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "0ee0b3c11ebbf932fac69353533af7943224174ef70d3136ff560fbf642641b2",
+      "source": "modules/mcp/mcp.php",
+      "verified": false
+    }
+  ],
+  "schema_version": 1,
+  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305"
+}

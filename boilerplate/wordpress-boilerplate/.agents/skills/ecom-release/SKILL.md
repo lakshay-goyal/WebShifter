@@ -1,0 +1,18 @@
+---
+name: ecom-release
+description: Release a verified WordPress client application and all selected services with operational handoff.
+---
+
+# WordPress release
+
+Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress ownership and verification](../../harness/PLATFORM.md). All client inputs, outputs, evidence and state live under repository-root `context/`. Read `context/project.json`, `state/run.json` and `handoff.md`, then retrieve only the relevant inventory entries and source. Respect `AGENTS.md` and owning module instructions. Update state, evidence, questions and handoff after meaningful progress; workers return results to the sole state-writing coordinator.
+
+Require integrated revision evidence, reviewed defects resolved, all selected services configured/activated and editability gates passed. Prepare `context/release-manifest.json` and runbook with source/plugin/runtime versions, domains, secrets variable names, import mapping, migrations, backup/restore, rollback triggers, monitoring and maintenance ownership. Replace demo catalog/payment/shipping behavior and inspect indexability/internal galleries.
+
+Make deployment concrete and act only within actual authorization; marketplace recommendation does not authorize billing. Execute authorized staging/production steps and verify post-deploy web/service/mobile paths. Record deployment identity and actual outcomes, keeping ready_for_release separate from released. Give clients dashboard-based instructions for content, media, products, design and service settings; demonstrate edits without code access. Document plugin license/renewal/usage costs, update cadence, recovery and native signing/store ownership. Never mark unsupported or unverified PRD services complete.
+
+## Complexity budget
+
+Complex step: normally 2–3 supporting subfolders; apply shared folder/worker guidance in WORKFLOW.md.
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.

@@ -1,0 +1,326 @@
+{
+  "count": 32,
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "wordpress",
+  "schema_version": 1,
+  "section_types": [
+    {
+      "admin_surface": "agency-storefront/home",
+      "id": "home",
+      "source": "wordpress/themes/agency-block-theme/sections/home.php",
+      "title": "Storefront home"
+    },
+    {
+      "admin_surface": "agency-storefront/header",
+      "id": "header",
+      "source": "wordpress/themes/agency-block-theme/sections/header.php",
+      "title": "Storefront header"
+    },
+    {
+      "admin_surface": "agency-storefront/footer",
+      "id": "footer",
+      "source": "wordpress/themes/agency-block-theme/sections/footer.php",
+      "title": "Storefront footer"
+    },
+    {
+      "admin_surface": "agency-storefront/hero",
+      "id": "hero",
+      "source": "wordpress/themes/agency-block-theme/sections/hero.php",
+      "title": "Hero"
+    },
+    {
+      "admin_surface": "agency-storefront/product-grid",
+      "id": "product-grid",
+      "source": "wordpress/themes/agency-block-theme/sections/product-grid.php",
+      "title": "Product grid"
+    },
+    {
+      "admin_surface": "agency-storefront/collection-grid",
+      "id": "collection-grid",
+      "source": "wordpress/themes/agency-block-theme/sections/collection-grid.php",
+      "title": "Collection grid"
+    },
+    {
+      "admin_surface": "agency-storefront/catalog",
+      "id": "catalog",
+      "source": "wordpress/themes/agency-block-theme/sections/catalog.php",
+      "title": "Collection / search results"
+    },
+    {
+      "admin_surface": "agency-storefront/product-details",
+      "id": "product-details",
+      "source": "wordpress/themes/agency-block-theme/sections/product-details.php",
+      "title": "Product details"
+    },
+    {
+      "admin_surface": "agency-storefront/product-gallery",
+      "id": "product-gallery",
+      "source": "wordpress/themes/agency-block-theme/sections/product-gallery.php",
+      "title": "Product gallery"
+    },
+    {
+      "admin_surface": "agency-storefront/product-reviews",
+      "id": "product-reviews",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Product reviews"
+    },
+    {
+      "admin_surface": "agency-storefront/breadcrumbs",
+      "id": "breadcrumbs",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Breadcrumbs"
+    },
+    {
+      "admin_surface": "agency-storefront/filters",
+      "id": "filters",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Collection filters"
+    },
+    {
+      "admin_surface": "agency-storefront/cart-summary",
+      "id": "cart-summary",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Cart summary"
+    },
+    {
+      "admin_surface": "agency-storefront/free-shipping-progress",
+      "id": "free-shipping-progress",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Free shipping progress"
+    },
+    {
+      "admin_surface": "agency-storefront/wishlist",
+      "id": "wishlist",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Wishlist"
+    },
+    {
+      "admin_surface": "agency-storefront/recently-viewed",
+      "id": "recently-viewed",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Recently viewed"
+    },
+    {
+      "admin_surface": "agency-storefront/faq",
+      "id": "faq",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "FAQ"
+    },
+    {
+      "admin_surface": "agency-storefront/feature-grid",
+      "id": "feature-grid",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Feature grid"
+    },
+    {
+      "admin_surface": "agency-storefront/trust-signals",
+      "id": "trust-signals",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Trust signals"
+    },
+    {
+      "admin_surface": "agency-storefront/testimonial",
+      "id": "testimonial",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Testimonial"
+    },
+    {
+      "admin_surface": "agency-storefront/promo-banner",
+      "id": "promo-banner",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Promo banner"
+    },
+    {
+      "admin_surface": "agency-storefront/newsletter",
+      "id": "newsletter",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Newsletter"
+    },
+    {
+      "admin_surface": "agency-storefront/product-accordion",
+      "id": "product-accordion",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Product accordion"
+    },
+    {
+      "admin_surface": "agency-storefront/free-shipping",
+      "id": "free-shipping",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Free shipping"
+    },
+    {
+      "admin_surface": "agency-storefront/value-props",
+      "id": "value-props",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Value propositions"
+    },
+    {
+      "admin_surface": "agency-storefront/testimonials",
+      "id": "testimonials",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Testimonials"
+    },
+    {
+      "admin_surface": "agency-storefront/rich-text",
+      "id": "rich-text",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Rich text"
+    },
+    {
+      "admin_surface": "agency-storefront/trust-badges",
+      "id": "trust-badges",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Trust badges"
+    },
+    {
+      "admin_surface": "agency-storefront/pricing-comparison",
+      "id": "pricing-comparison",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Pricing comparison"
+    },
+    {
+      "admin_surface": "agency-storefront/recommendations",
+      "id": "recommendations",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "title": "Recommendations"
+    },
+    {
+      "admin_surface": "agency-storefront/gallery",
+      "id": "gallery",
+      "source": "wordpress/themes/agency-block-theme/sections/gallery.php",
+      "title": "Section gallery"
+    },
+    {
+      "admin_surface": "agency-storefront/design-system",
+      "id": "design-system",
+      "source": "wordpress/themes/agency-block-theme/sections/design-system.php",
+      "title": "Component gallery"
+    }
+  ],
+  "sections": [
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/catalog.php",
+      "name": "catalog",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "f61bb8c00ed4714f6c4add2e7e454a17323b5743bb40c320746da0fb92854edf",
+      "source": "wordpress/themes/agency-block-theme/sections/catalog.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/collection-grid.php",
+      "name": "collection-grid",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "c9e5c36ce9f3bfb7262342dd12c9fc8f6921ed990b37651b9d3340df7c455ea2",
+      "source": "wordpress/themes/agency-block-theme/sections/collection-grid.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/design-system.php",
+      "name": "design-system",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "d631ecf5677526fda1b58971f608062eeb7137ee3cde97727f0da9facbd2d14e",
+      "source": "wordpress/themes/agency-block-theme/sections/design-system.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/footer.php",
+      "name": "footer",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "5bc50baa806757f1aea008e4319ce66672791220a11e9f1fa9e5525643aa31bd",
+      "source": "wordpress/themes/agency-block-theme/sections/footer.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/gallery.php",
+      "name": "gallery",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "08ffed356b905d5b2681a74914f0b1bc9167360f6a62416277c3d5ba87c229f8",
+      "source": "wordpress/themes/agency-block-theme/sections/gallery.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/header.php",
+      "name": "header",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "0f385c2a56f9e03974739be3d370e30e7e2d850f4bf40e99ef69c6add5a15218",
+      "source": "wordpress/themes/agency-block-theme/sections/header.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/hero.php",
+      "name": "hero",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "23e84f6eda6bc834675f7d2b2ee5497c37ed741af12ecdc3bc53ec67d2932b76",
+      "source": "wordpress/themes/agency-block-theme/sections/hero.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/home.php",
+      "name": "home",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "d112d9b3bbfd1002b63e0f914b3c7cf3e0d7ccd40e3e2150e421af771ce3bfda",
+      "source": "wordpress/themes/agency-block-theme/sections/home.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/product-details.php",
+      "name": "product-details",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "e4b0ab5cf91c6a81f0012a0a0586769567de0e837dd0729a1c056cbab392b26e",
+      "source": "wordpress/themes/agency-block-theme/sections/product-details.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/product-gallery.php",
+      "name": "product-gallery",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ce86edde6e80be4ea44eef1ecef64060e9368e9249dadce28ff9eeeebe5b7719",
+      "source": "wordpress/themes/agency-block-theme/sections/product-gallery.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/product-grid.php",
+      "name": "product-grid",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "1c13781f30eaf9ccfef920722b5bf61783b03390c1d094667d1e5fe3604a2eb4",
+      "source": "wordpress/themes/agency-block-theme/sections/product-grid.php",
+      "verified": false
+    }
+  ],
+  "source_file_count": 11,
+  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305"
+}

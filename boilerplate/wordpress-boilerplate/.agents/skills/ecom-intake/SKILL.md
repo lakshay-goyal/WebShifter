@@ -1,0 +1,18 @@
+---
+name: ecom-intake
+description: Read the entire client PRD and toolbook and capture all WordPress project requirements.
+---
+
+# WordPress intake
+
+Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress ownership and verification](../../harness/PLATFORM.md). All client inputs, outputs, evidence and state live under repository-root `context/`. Read `context/project.json`, `state/run.json` and `handoff.md`, then retrieve only the relevant inventory entries and source. Respect `AGENTS.md` and owning module instructions. Update state, evidence, questions and handoff after meaningful progress; workers return results to the sole state-writing coordinator.
+
+Read every document in `context/intake/` with a section-level coverage ledger; record unreadable files instead of silently ignoring them. Extract business, audience, positioning, markets, language, content, visual direction, products and ALL requested services. Include bookings, memberships, learning, events, forms, CRM, email, analytics, integrations, automation, administrative tools, custom plugins and mobile when stated; ecommerce is not the only scope.
+
+Write `context/requirements.json`, `client-profile.json`, `intake-coverage.json` and `questions.md`. Give requirements stable IDs, source references and observable acceptance criteria. Questions need ID, rationale, dependent requirement, blocking stage and preserved answer. Distinguish native mobile from responsive web; responsive is required in either case. Ask about operating costs, expected traffic/order volume, editor roles and what clients must change themselves. Continue unrelated tasks while missing answers block dependent work.
+
+## Complexity budget
+
+Medium step: normally 1–2 supporting subfolders; apply shared folder/worker guidance in WORKFLOW.md.
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.

@@ -455,3 +455,7 @@ rating, login and moderation rules. Merchant review settings still apply.
 Run `bun run test:storefront` for live data/visibility/section/policy regressions,
 and `bun run test:commerce` for the HTTP purchase path. Both use local-only,
 recoverable test fixtures. See [feature coverage](../../docs/architecture/ecommerce-features.md).
+
+## Client administration
+
+Use Settings → Client settings → Commerce for persisted non-sensitive business/presentation settings. Native WooCommerce owns guest checkout, account registration and phone requirement. `Settings` reads those saved native options rather than forcing them through `pre_option` filters. Site title uses WordPress General Settings. Products, media, menus and theme styles retain their native editors. Shipping/checkout changes require the affected purchase-path tests after saving.

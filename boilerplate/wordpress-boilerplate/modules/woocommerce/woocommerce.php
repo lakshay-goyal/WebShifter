@@ -37,11 +37,8 @@ final class Plugin
 
         add_filter('woocommerce_checkout_fields', [$this, 'filterCheckoutFields']);
         // These options also drive native Checkout Blocks and Store API schemas.
-        add_filter('pre_option_woocommerce_checkout_company_field', [$this, 'companyFieldMode']);
-        add_filter('pre_option_woocommerce_checkout_phone_field', [$this, 'phoneFieldMode']);
         add_filter('woocommerce_currency', [$this, 'filterCurrency']);
         add_filter('woocommerce_package_rates', [$this, 'applyFreeShippingThreshold'], 100, 2);
-        add_filter('option_woocommerce_cod_settings', [$this, 'filterCodSettings']);
         add_filter('woocommerce_admin_features', [$this, 'filterAnalyticsFeatures']);
 
         add_filter('default_checkout_billing_country', [$this, 'filterDefaultBillingCountry']);
@@ -99,7 +96,7 @@ final class Plugin
      */
     public function filterCheckoutFields(array $fields): array
     {
-        $company = $this->fieldMode((string) agency_config('woocommerce', 'checkout_company_field', 'optional'));
+        $company = $this->companyFieldMode();
         $phone = $this->phoneFieldMode();
 
         $targets = [
@@ -132,15 +129,12 @@ final class Plugin
 
     public function companyFieldMode(mixed $previous = false): string
     {
-        return $this->fieldMode((string) agency_config('woocommerce', 'checkout_company_field', 'optional'));
+        return $this->fieldMode((string) get_option('woocommerce_checkout_company_field', 'optional'));
     }
 
     public function phoneFieldMode(mixed $previous = false): string
     {
-        if (class_exists('Agency\\Modules\\Commerce\\Settings') && \Agency\Modules\Commerce\Settings::enabled() && \Agency\Modules\Commerce\Settings::bool('checkout_phone_required', false)) {
-            return 'required';
-        }
-        return $this->fieldMode((string) agency_config('woocommerce', 'checkout_phone_field', 'optional'));
+        return $this->fieldMode((string) get_option('woocommerce_checkout_phone_field', 'optional'));
     }
 
     public function filterCurrency(?string $currency): string

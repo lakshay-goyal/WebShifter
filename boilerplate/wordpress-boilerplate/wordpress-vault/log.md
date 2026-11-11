@@ -134,3 +134,15 @@ counts to 77 components. Static/CLI/PHP checks, 1,451 PHP/Gutenberg parameter ca
 path pass. Browser accessibility content was inspected; screenshot/responsive QA
 remains unverified due browser-tool failure. Inspected repository drift before
 capturing the new immutable baseline; no sibling Shopify source was changed.
+
+## [2026-11-11] decision | Client generation harness
+
+Added the local skill/runtime workflow and source-indexed context. See [[01-Repository/Client Harness]]. Initial client state remains pending; implementation validation is local harness/package checks, not live provider or client acceptance evidence.
+
+## [2026-11-11] implementation | Client harness version 2
+
+Hardened client/environment/task evidence subjects, immutable slice history versus current acceptance, prerequisite integrity, domain-aware resume, interrupted initialization, schema/metadata validation, source-line exception hashes, locked runtime/media inventory and reviewed exports. Added regression coverage and a versioned upgrade path. Live client/provider/device acceptance remains explicitly pending. See [[01-Repository/Client Harness]].
+
+## [2026-11-11] verification | Remediation closure
+
+Shared protocol, export/upgrade and adversarial regression checks passed, with current source/media inventory refreshed after reconciliation. Immutable repository snapshots preserve the new baseline. Platform application/container/editing/recovery checks are recorded in the workspace remediation report; linked-store/provider/device/browser and production acceptance are not claimed. See [[01-Repository/Client Harness]] and the consistency register.

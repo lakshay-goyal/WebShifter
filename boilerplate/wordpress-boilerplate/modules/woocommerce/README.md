@@ -140,3 +140,7 @@ are not rewritten on each request. Additional client fields belong in
 `woocommerce_register_additional_checkout_field()` on `woocommerce_init`;
 commerce provides an opt-in consent example. Verify gateway-specific forms on
 both checkout surfaces when selecting extensions.
+
+## Native merchant settings authority
+
+Company/phone policy is read from WooCommerce's saved options. Currency, base country and COD settings also remain merchant-owned; request-time filters no longer override saved checkout or gateway controls with composition defaults. Configure these in WooCommerce Settings. The custom free-shipping-threshold rule can be changed under Settings → Client settings → WooCommerce; it is not a replacement for native zone-based free shipping.

@@ -3,7 +3,7 @@
   "id": "core",
   "name": "Agency Core",
   "version": "1.0.0",
-  "description": "Foundation block: runtime helpers, a health endpoint and the read-only block inspector in wp-admin. Every composition includes it.",
+  "description": "Foundation block: runtime helpers, a health endpoint, a block inspector and persisted client settings in wp-admin. Every composition includes it.",
   "category": "foundation",
   "type": "mu-plugin",
   "entry": "core.php",

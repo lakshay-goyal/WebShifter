@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "requirement_ids": [],
+  "researched_at": null,
+  "usage_assumptions": {},
+  "candidates": [],
+  "selected": null,
+  "decision": null,
+  "cost_model": {
+    "currency": null,
+    "period_months": 12,
+    "include": [
+      "license",
+      "renewal",
+      "usage",
+      "transaction",
+      "hosting",
+      "support",
+      "implementation"
+    ]
+  },
+  "notes": "For every candidate record official listing/provider URLs, feature coverage, compatibility, dated plan prices and unresolved constraints. No default provider is selected."
+}

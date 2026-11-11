@@ -1,0 +1,1471 @@
+{
+  "layers": {
+    "admin_roundtrip": {
+      "errors": [
+        "no fields declared"
+      ],
+      "outcome": "blocked"
+    },
+    "contract": {
+      "errors": [
+        "editability fields must be nonempty",
+        "unreviewed literal candidates require removal or precise engineering-invariant exceptions"
+      ],
+      "findings": [
+        {
+          "line": 1,
+          "path": "infrastructure/content/pages/about.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 4,
+          "path": "infrastructure/content/pages/accessibility.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 12,
+          "path": "infrastructure/content/pages/accessibility.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 19,
+          "path": "infrastructure/content/pages/accessibility.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 22,
+          "path": "infrastructure/content/pages/accessibility.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 4,
+          "path": "infrastructure/content/pages/privacy.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 12,
+          "path": "infrastructure/content/pages/privacy.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "infrastructure/content/pages/privacy.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 19,
+          "path": "infrastructure/content/pages/privacy.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 22,
+          "path": "infrastructure/content/pages/privacy.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 26,
+          "path": "infrastructure/content/pages/privacy.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 29,
+          "path": "infrastructure/content/pages/privacy.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 33,
+          "path": "infrastructure/content/pages/privacy.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 36,
+          "path": "infrastructure/content/pages/privacy.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "infrastructure/scripts/seed-storefront.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 69,
+          "path": "infrastructure/tests/storefront-smoke.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 70,
+          "path": "infrastructure/tests/storefront-smoke.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 64,
+          "path": "modules/accessibility/accessibility.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 90,
+          "path": "modules/analytics/analytics.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 147,
+          "path": "modules/analytics/analytics.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 166,
+          "path": "modules/analytics/analytics.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 180,
+          "path": "modules/analytics/analytics.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3,
+          "path": "modules/blocks/blocks/cta/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 4,
+          "path": "modules/blocks/blocks/cta/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 55,
+          "path": "modules/blocks/blocks/cta/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 56,
+          "path": "modules/blocks/blocks/cta/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 57,
+          "path": "modules/blocks/blocks/cta/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 3,
+          "path": "modules/blocks/blocks/feature-grid/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 4,
+          "path": "modules/blocks/blocks/feature-grid/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 48,
+          "path": "modules/blocks/blocks/feature-grid/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 3,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 4,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 8,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 9,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 75,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 76,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 77,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 81,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 82,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 83,
+          "path": "modules/blocks/blocks/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 195,
+          "path": "modules/cdn/cdn.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 231,
+          "path": "modules/cdn/cdn.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 246,
+          "path": "modules/cdn/cdn.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 24,
+          "path": "modules/commerce/assets/commerce.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 26,
+          "path": "modules/commerce/assets/commerce.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "modules/commerce/assets/commerce.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 37,
+          "path": "modules/commerce/assets/commerce.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 59,
+          "path": "modules/commerce/assets/commerce.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 66,
+          "path": "modules/commerce/assets/commerce.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 79,
+          "path": "modules/commerce/assets/commerce.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 81,
+          "path": "modules/commerce/assets/commerce.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 82,
+          "path": "modules/commerce/assets/commerce.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 90,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 91,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 92,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 93,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 94,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 95,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 96,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 97,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 98,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 99,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 101,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 103,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 105,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 107,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 109,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 111,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 112,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 115,
+          "path": "modules/components/assets/base.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 7,
+          "path": "modules/components/components/collection-grid/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 9,
+          "path": "modules/components/components/collection-grid/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 11,
+          "path": "modules/components/components/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 13,
+          "path": "modules/components/components/hero/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 11,
+          "path": "modules/components/components/select/style.css",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 93,
+          "path": "modules/components/src/Icons.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 318,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 321,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 323,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 333,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 334,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 335,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 336,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 337,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 342,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 343,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 344,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 345,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 346,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 347,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 348,
+          "path": "modules/consent/consent.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 209,
+          "path": "modules/diagnostics/diagnostics.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 498,
+          "path": "modules/forms/forms.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 678,
+          "path": "modules/forms/forms.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 679,
+          "path": "modules/forms/forms.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 680,
+          "path": "modules/forms/forms.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 684,
+          "path": "modules/forms/forms.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 687,
+          "path": "modules/forms/forms.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 688,
+          "path": "modules/forms/forms.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 690,
+          "path": "modules/forms/forms.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 691,
+          "path": "modules/forms/forms.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 667,
+          "path": "modules/headless/headless.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 207,
+          "path": "modules/maintenance/maintenance.php",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 97,
+          "path": "modules/mcp/mcp.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 144,
+          "path": "modules/redirects/redirects.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 226,
+          "path": "modules/seo/seo.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 7,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 8,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 9,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 10,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 11,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 12,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 13,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 14,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 16,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 17,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 18,
+          "path": "packages/design-tokens/generated/css-vars.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 20,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 21,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 22,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 23,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 24,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 25,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 26,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 28,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 29,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 30,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 31,
+          "path": "packages/design-tokens/generated/native.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 13,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 14,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 16,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 17,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 18,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 19,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 20,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 21,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 22,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 23,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 24,
+          "path": "packages/design-tokens/generated/react.ts",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 169,
+          "path": "wordpress/site/config/application.php",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 14,
+          "path": "wordpress/themes/agency-block-theme/assets/product.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 28,
+          "path": "wordpress/themes/agency-block-theme/assets/storefront.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 39,
+          "path": "wordpress/themes/agency-block-theme/assets/storefront.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 75,
+          "path": "wordpress/themes/agency-block-theme/assets/storefront.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 128,
+          "path": "wordpress/themes/agency-block-theme/assets/storefront.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 6,
+          "path": "wordpress/themes/agency-block-theme/parts/sidebar.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 11,
+          "path": "wordpress/themes/agency-block-theme/parts/sidebar.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 17,
+          "path": "wordpress/themes/agency-block-theme/patterns/contact-split.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 20,
+          "path": "wordpress/themes/agency-block-theme/patterns/contact-split.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 26,
+          "path": "wordpress/themes/agency-block-theme/patterns/contact-split.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "wordpress/themes/agency-block-theme/patterns/cta-band.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 18,
+          "path": "wordpress/themes/agency-block-theme/patterns/cta-band.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 23,
+          "path": "wordpress/themes/agency-block-theme/patterns/cta-band.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "wordpress/themes/agency-block-theme/patterns/feature-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 18,
+          "path": "wordpress/themes/agency-block-theme/patterns/feature-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 31,
+          "path": "wordpress/themes/agency-block-theme/patterns/feature-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 34,
+          "path": "wordpress/themes/agency-block-theme/patterns/feature-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 59,
+          "path": "wordpress/themes/agency-block-theme/patterns/feature-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 62,
+          "path": "wordpress/themes/agency-block-theme/patterns/feature-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "wordpress/themes/agency-block-theme/patterns/hero-statement.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 19,
+          "path": "wordpress/themes/agency-block-theme/patterns/hero-statement.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 23,
+          "path": "wordpress/themes/agency-block-theme/patterns/hero-statement.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 29,
+          "path": "wordpress/themes/agency-block-theme/patterns/hero-statement.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 32,
+          "path": "wordpress/themes/agency-block-theme/patterns/hero-statement.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 19,
+          "path": "wordpress/themes/agency-block-theme/patterns/hero-visual.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 23,
+          "path": "wordpress/themes/agency-block-theme/patterns/hero-visual.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "wordpress/themes/agency-block-theme/patterns/hero-visual.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 33,
+          "path": "wordpress/themes/agency-block-theme/patterns/hero-visual.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 29,
+          "path": "wordpress/themes/agency-block-theme/patterns/service-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 32,
+          "path": "wordpress/themes/agency-block-theme/patterns/service-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 39,
+          "path": "wordpress/themes/agency-block-theme/patterns/service-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 20,
+          "path": "wordpress/themes/agency-block-theme/patterns/stats.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 30,
+          "path": "wordpress/themes/agency-block-theme/patterns/stats.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 40,
+          "path": "wordpress/themes/agency-block-theme/patterns/stats.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 50,
+          "path": "wordpress/themes/agency-block-theme/patterns/stats.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 12,
+          "path": "wordpress/themes/agency-block-theme/patterns/store-support.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 17,
+          "path": "wordpress/themes/agency-block-theme/patterns/testimonial.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 19,
+          "path": "wordpress/themes/agency-block-theme/patterns/testimonial.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 31,
+          "path": "wordpress/themes/agency-block-theme/patterns/work-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 34,
+          "path": "wordpress/themes/agency-block-theme/patterns/work-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 41,
+          "path": "wordpress/themes/agency-block-theme/patterns/work-grid.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "wordpress/themes/agency-block-theme/sections/catalog.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "wordpress/themes/agency-block-theme/sections/design-system.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 18,
+          "path": "wordpress/themes/agency-block-theme/sections/design-system.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 19,
+          "path": "wordpress/themes/agency-block-theme/sections/design-system.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 20,
+          "path": "wordpress/themes/agency-block-theme/sections/design-system.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 21,
+          "path": "wordpress/themes/agency-block-theme/sections/design-system.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 52,
+          "path": "wordpress/themes/agency-block-theme/sections/design-system.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 2,
+          "path": "wordpress/themes/agency-block-theme/sections/gallery.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 10,
+          "path": "wordpress/themes/agency-block-theme/sections/gallery.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 7,
+          "path": "wordpress/themes/agency-block-theme/sections/header.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 10,
+          "path": "wordpress/themes/agency-block-theme/sections/header.php",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 3,
+          "path": "wordpress/themes/agency-block-theme/style.css",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 5,
+          "path": "wordpress/themes/agency-block-theme/style.css",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 12,
+          "path": "wordpress/themes/agency-block-theme/style.css",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 134,
+          "path": "wordpress/themes/agency-block-theme/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 135,
+          "path": "wordpress/themes/agency-block-theme/style.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 6,
+          "path": "wordpress/themes/agency-block-theme/templates/404.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 9,
+          "path": "wordpress/themes/agency-block-theme/templates/404.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "wordpress/themes/agency-block-theme/templates/404.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 6,
+          "path": "wordpress/themes/agency-block-theme/templates/home.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 6,
+          "path": "wordpress/themes/agency-block-theme/templates/index.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 24,
+          "path": "wordpress/themes/agency-block-theme/templates/index.html",
+          "reasons": [
+            "literal presentation text"
+          ]
+        }
+      ],
+      "outcome": "failed"
+    },
+    "visual_regression": {
+      "errors": [
+        "no fields declared"
+      ],
+      "outcome": "blocked"
+    }
+  },
+  "limitation": "Static matching is heuristic; real admin-save/publish, reload/cache invalidation and cross-device evidence must be recorded by the executing agent.",
+  "outcome": "blocked",
+  "schema_version": 1,
+  "source_fingerprint": "67123a2cd9ebfb206230b340449ab45f91ab8f7306c3b8729e75216b599f8da4"
+}

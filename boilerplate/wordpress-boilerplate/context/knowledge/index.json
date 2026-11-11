@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "components": 77,
+    "features": 20,
+    "section_source_files": 11,
+    "section_types": 32,
+    "services": 28,
+    "source_files": 580,
+    "tests": 12
+  },
+  "files": [
+    "components.json",
+    "sections.json",
+    "features.json",
+    "services.json",
+    "repo-map.json",
+    "test-map.json",
+    "dependency-map.json",
+    "source-index.json"
+  ],
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "wordpress",
+  "read_first": "Use find <query> for a small packet; load individual records then owning source.",
+  "schema_version": 1,
+  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305"
+}

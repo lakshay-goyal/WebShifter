@@ -138,28 +138,17 @@ def search(args):
     return 0
 
 def inventory():
-    # Inspect source roots, including new untracked modules, without traversing core/vendor/runtime data.
-    roots=['apps','bin','config','docs','modules','infrastructure','packages','tests','wordpress/themes','wordpress/site/config','.agents','.github']
-    candidates=set()
-    excluded={'node_modules','vendor','.git','__pycache__','artifacts','build','dist'}
-    import os
-    for root in roots:
-        base=REPO/root
-        if not base.exists(): continue
-        for current, dirs, files in os.walk(base):
-            dirs[:]=sorted(d for d in dirs if d not in excluded)
-            for name in files:
-                if name.startswith('.env') and not name.endswith('.example'): continue
-                if name.endswith(('.log','.sql','.gz','.zip','.pyc')): continue
-                candidates.add(Path(current)/name)
-    for name in ['AGENTS.md','README.md','package.json','bun.lock','agency.config.json','compose.yaml','wordpress/site/composer.json','wordpress/site/composer.lock','.gitignore']:
-        if (REPO/name).is_file(): candidates.add(REPO/name)
+    # Share the first-party runtime/media ownership manifest; never scan vendor/private inputs.
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('vault_harness_inventory',REPO/'.agents/harness/inventory.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    files=module.source_files(REPO)
     packages=[]
-    for p in sorted(candidates):
+    for p in files:
         if p.name=='package.json':
             d=json.loads(p.read_text())
             packages.append({'path':str(p.relative_to(REPO)),'name':d.get('name'),'dependencies':d.get('dependencies',{}),'devDependencies':d.get('devDependencies',{}),'scripts':d.get('scripts',{}),'engines':d.get('engines',{})})
-    return {'packages':packages,'source_file_sha256':{p.relative_to(REPO).as_posix():digest(p.read_bytes()) for p in sorted(candidates) if p.is_file()}}
+    return {'packages':packages,'source_file_sha256':{p.relative_to(REPO).as_posix():digest(p.read_bytes()) for p in files}}
 
 
 def audit(args):

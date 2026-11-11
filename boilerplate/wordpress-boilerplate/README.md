@@ -159,3 +159,22 @@ patterns. Section inspectors expose data selection and appearance controls;
 complex FAQ/plan/quote/link lists use validated JSON. WooCommerce is installed,
 active and Composer-locked at 11.2.2. All 68 Shopify component files have a
 recorded native equivalent; see [ecommerce coverage](docs/architecture/ecommerce-features.md).
+
+## Client-generation harness
+
+Use [the executable harness guide](.agents/harness/README.md) for the complete
+PRD → marketplace/service selection → responsive/admin-editable design → TDD
+→ review → end-to-end verification → delivery workflow. Eighteen platform-specific
+skills live in `.agents/skills/`; all client inputs, generated context and evidence
+live in `context/`. Start a client in an isolated scaffold, then run:
+
+```sh
+bun run harness resume
+bun run harness:find hero
+bun run harness:check
+bun run harness:test
+```
+
+Python 3.10+ on macOS/Linux is required for local harness tools. The harness records
+and validates evidence; the coding agent executes application/provider/browser work.
+Existing template content is not certified dashboard-editable by installing the harness.

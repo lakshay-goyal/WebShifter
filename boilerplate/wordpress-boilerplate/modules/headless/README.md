@@ -307,3 +307,5 @@ If a headless storefront calls it cross-origin:
 - Test CORS with a real browser. `curl` does not enforce CORS.
 - After changing `allowed_origins`, purge edge/CDN caches so preflight responses
   are not stale.
+
+Password-protected posts require a satisfied WordPress post-password cookie or `edit_post` capability for that post. Published status alone is not sufficient. Test this separately from origin/CORS handling.

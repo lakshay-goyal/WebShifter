@@ -83,6 +83,7 @@
           "maximum": { "type": "number" },
           "items": { "type": "object" },
           "sensitive": { "type": "boolean", "default": false },
+          "clientEditable": { "type": "boolean", "default": true, "description": "Expose non-sensitive values in Settings → Client settings. Native settings retain their own editors." },
           "env": { "type": "string" }
         }
       }

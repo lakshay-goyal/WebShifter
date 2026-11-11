@@ -3,6 +3,9 @@
 use Agency\Modules\Commerce\{ProductRepository, Pagination, Recommendations, Search, Validation, Variants, Checkout};
 if (!defined('ABSPATH') || wp_get_environment_type() !== 'development') { throw new RuntimeException('Development site required.'); }
 $checks = 0; $fixtures = [];
+$nativeOptions = [];
+$missingOption = new stdClass();
+foreach (['woocommerce_checkout_company_field', 'woocommerce_checkout_phone_field', 'woocommerce_enable_guest_checkout', 'woocommerce_enable_myaccount_registration'] as $key) $nativeOptions[$key] = get_option($key, $missingOption);
 $check = static function (bool $condition, string $message) use (&$checks): void {
     if (!$condition) { throw new RuntimeException($message); }
     $checks++;
@@ -68,10 +71,14 @@ try {
     $check(str_contains($quotes, 'First') && str_contains($quotes, 'Second'), 'Testimonial list rendering.');
     $rich = agency_storefront_render('rich-text', ['content' => '<script>bad()</script><p>Safe</p>']);
     $check(!str_contains($rich, '<script>') && str_contains($rich, '<p>Safe</p>'), 'Editorial HTML must be sanitized.');
-    $check(get_option('woocommerce_checkout_company_field') === 'optional', 'Native company field policy.');
+    update_option('woocommerce_checkout_company_field', 'hidden');
+    update_option('woocommerce_checkout_phone_field', 'required');
+    update_option('woocommerce_enable_guest_checkout', 'no');
+    update_option('woocommerce_enable_myaccount_registration', 'no');
+    $check(get_option('woocommerce_checkout_company_field') === 'hidden', 'Saved native company field policy must not be overridden.');
     $check(apply_filters('style_loader_src', home_url('/theme.css?ver=123456789'), 'agency-test-theme') === home_url('/theme.css?ver=123456789'), 'Theme asset cache keys must survive security filters.');
     $check(!str_contains(apply_filters('style_loader_src', home_url('/core.css?ver=' . get_bloginfo('version')), 'agency-test-core'), 'ver='), 'Core version disclosure remains hidden.');
-    $override = static fn ($value, $key) => match ($key) { 'checkout_guest', 'auth_allow_registration' => false, 'checkout_phone_required', 'checkout_newsletter_opt_in' => true, default => $value };
+    $override = static fn ($value, $key) => $key === 'checkout_newsletter_opt_in' ? true : $value;
     add_filter('agency_commerce_setting', $override, 10, 2);
     $check(get_option('woocommerce_enable_guest_checkout') === 'no', 'Guest policy must reach native checkout.');
     $check(get_option('woocommerce_enable_myaccount_registration') === 'no', 'Registration policy must reach native account.');
@@ -82,5 +89,6 @@ try {
     remove_filter('agency_commerce_setting', $override, 10);
     WP_CLI::success($checks . ' storefront integration checks passed.');
 } finally {
+    foreach ($nativeOptions as $key => $value) { if ($value === $missingOption) delete_option($key); else update_option($key, $value); }
     foreach (array_reverse($fixtures) as $product) { $product->delete(false); }
 }

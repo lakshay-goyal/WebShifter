@@ -144,3 +144,27 @@ Provide:
   add a preset or a client override.
 - Remove deprecated client-specific blocks after confirming no content depends
   on them.
+
+## Generated-client runtime and editing
+
+Scaffolding stages a clean export, verifies it before publication, generates a selected-workspace lockfile, and refuses overwrites (including `--force`) and aliased source ancestry. Optional recommendations remain catalog hints; only `requires` must be present in a selected client. Run `bun install --frozen-lockfile`, `bun run check` and `bun run blocks:sync` in the result before startup.
+
+Each generated client has `config/runtime.json` with a distinct Compose project. `bun run agency setup` and `bun run dev` call `bin/runtime.mjs` to assign three unused loopback ports and store them in the ignored root `.env`. Startup prints the actual URLs. Existing projects retain their ports. To relocate a stopped client onto occupied ports, set that port to `0` and rerun setup; changing its website URL also requires a normal WordPress URL migration. Never share a runtime config or database volume between clients. Direct Docker commands use the generated root `.env`.
+
+Settings → Client settings is the real persisted editor for custom module settings. Site Editor owns native content/design/navigation and WooCommerce owns products, checkout and payment options. Test client permissions, invalid inputs, save/reload, frontend propagation and revert; a successful source export is not evidence of those runtime steps.
+
+Apply a client design fragment with `node packages/design-tokens/bin/apply-theme.mjs --tokens <repository-relative-fragment>`. This records `config/design-source.json`; checks then validate the selected fragment and semantic names. `node bin/storefront-parity.mjs --template-reference` remains an explicit template-only visual-token reference check.
+
+## Local backup and recovery acceptance
+
+Run only against a disposable development client:
+
+```sh
+python3 bin/recovery.py backup --out infrastructure/backup/artifacts/drill-001
+python3 bin/recovery.py check infrastructure/backup/artifacts/drill-001
+python3 bin/recovery.py restore infrastructure/backup/artifacts/drill-001 --out /tmp/new-agency-recovery
+```
+
+Backup captures the database and uploads with hashes and a non-content database readback contract. Restore rejects any existing target (even an empty directory), corrupt checksums, unsafe archive paths and links before creating a target. It starts a **new MariaDB container with no network**, a new local data directory and new credentials; it cannot point at an existing database. It verifies a restored site-value hash and every restored upload file. Credentials and SQL never appear in tool output. Local recovery directories are private; never commit or export them. Stop the returned recovery container when the drill is complete; its data remains in the new target.
+
+This is a local acceptance drill limited to 512 MiB SQL. It does not configure production scheduling, off-host retention/encryption, alerts, a hosted WordPress runtime, or disaster recovery access. Those remain selected-client infrastructure tasks with their own restore evidence.

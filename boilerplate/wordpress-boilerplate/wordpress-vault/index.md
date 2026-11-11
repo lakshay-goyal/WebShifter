@@ -255,3 +255,5 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 - [[templates/Verification Record]] — Distinguish an executed check from a planned check and bound every success claim.
 
 - [[01-Repository/Storefront Parity]] — Current commerce-first workspace, UI/section coverage and checkout evidence.
+
+- [[01-Repository/Client Harness]] — version 2 slice history, current acceptance, reviewed exports and source catalogs.

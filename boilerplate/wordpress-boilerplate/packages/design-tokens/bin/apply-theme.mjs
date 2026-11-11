@@ -174,7 +174,15 @@ function main() {
     return;
   }
 
+  const relativeTokens = path.relative(repositoryRoot, tokensPath);
+  if (themePath === DEFAULT_THEME && (relativeTokens.startsWith('..') || path.isAbsolute(relativeTokens))) {
+    throw new Error('Copy the client token fragment into this repository before applying it.');
+  }
   fs.writeFileSync(themePath, `${JSON.stringify(mergedTheme, null, 2)}\n`, 'utf8');
+  if (themePath === DEFAULT_THEME) {
+    fs.mkdirSync(path.join(repositoryRoot, 'config'), {recursive: true});
+    fs.writeFileSync(path.join(repositoryRoot, 'config/design-source.json'), JSON.stringify({schema_version: 1, tokens_fragment: relativeTokens.split(path.sep).join('/')}, null, 2) + '\n');
+  }
   console.log('Merged token settings into theme.json (all other content preserved).');
 }
 

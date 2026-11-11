@@ -64,3 +64,11 @@ arbitrary third-party checkout fields still need their own integration. The
 local pending HPOS synchronization was repaired with Woo's native CLI before
 rechecking wp-admin. Review the current [[01-Repository/Storefront Parity]] and
 verification record for the new section/class/component/purchase-path checks.
+
+## Remediation reconciliation, 2026-11-11
+
+WP-02 is an intentional export boundary: clients receive selected-source catalogs, copied docs and local manifests rather than the entire template vault. WP-12 is fixed in the headless permission method and AI inner reader: password/public/object-editing cases have positive/negative tests; no optional public endpoint activation is claimed. WP-14 now records the chosen local client token fragment and validates semantic contracts; template palette parity is an explicit reference check. WP-16 describes historical evidence only: the current default includes WooCommerce and isolated client/storefront/editing checks passed, while real gateways/providers/native remain unverified.
+
+Generated default and marketing clients now validate and boot independently. All copy passes filter secrets/backups/symlinks, stage exports atomically and retain Bedrock bootstrap files. Client settings persist through native options/module readers; native navigation and Woo/site settings retain authority. Two clients were tested concurrently with independent runtime identity. Read [[01-Repository/Client Harness]] and current runbooks for scope; source catalogs do not certify complete client editability.
+
+WP-06 now has bounded local recovery tooling (`bin/recovery.py`): checksummed DB/uploads backup, refusal of existing/unsafe targets and a fresh network-isolated recovery database. Offline safety tests and real disposable restore/readback passed. Production scheduling, encrypted off-host retention, alerting and host recovery objectives remain environment-specific acceptance. Persisted module switches are loaded before module boot; a separate-request enable/disable roundtrip was verified and reverted.

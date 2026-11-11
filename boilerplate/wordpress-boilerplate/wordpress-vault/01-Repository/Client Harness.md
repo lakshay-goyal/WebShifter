@@ -1,0 +1,35 @@
+---
+title: "Client generation harness"
+type: "repository"
+updated: "2026-11-11"
+status: "guidance"
+summary: "Local stage skills, source inventories, isolated client context and evidence-gated delivery."
+sources: []
+repo_paths: [".agents/harness/cli.py", ".agents/harness/README.md", ".agents/harness/inventory.py", "context/knowledge/index.json"]
+tags: ["harness", "client-delivery"]
+api_versions: []
+---
+
+# Client generation harness
+
+The platform now includes 18 stage/task skills under `.agents/skills/ecom-*/SKILL.md`, shared local tooling under `.agents/harness`, and one `context/` directory for PRD/toolbook, questions, moodboard, product input, inventory, decisions, state and evidence. Start at the harness README and version 2 WORKFLOW. Client repositories get their own identity and context; template client inputs are not copied.
+
+`cli.py` supports initialization, source scan, resume, validation, staged evidence checkpoints, editable-field plan/audit and bounded worker leases. `inventory.py` generates searchable component, section, feature, service, route/test and lexical dependency catalogs. It hashes untracked first-party runtime files, assets and deployment files while excluding vendor/core/generated/private data; lexical extraction is narrower than fingerprint coverage. Static presence does not prove live service activation, semantic understanding or admin editability.
+
+All PRD services are in scope for planning, including non-commerce integrations and requested native mobile. Platform marketplace research compares current qualifying options and total costs before bespoke implementation. Client-controlled content/design/assets/business settings require actual admin persistence and runtime consumers. Delivery uses three evidence layers: source/bindings, admin roundtrip and runtime propagation on selected surfaces. The existing application has not been retroactively certified free of client literals.
+
+The CLI validates artifact hashes and recorded outcomes; the executing agent performs browser/provider/device tests and authorized deployments. Initial template state is pending. No client PRD, live store or provider was supplied for harness implementation.
+
+## Reading and maintenance
+
+Use `python3 .agents/harness/inventory.py --find hero --limit 3` before opening a large catalog. Reconcile affected knowledge on source drift, then regenerate inventory. Keep durable shared engineering findings in this vault, client-private requirements in context, and evidence tied to its tested revision.
+
+[[00-Start/Home]] · [[00-Start/Task Router]] · [[01-Repository/Consistency Register]]
+
+## Version 2 reliability changes (2026-11-11)
+
+Evidence binds client and environment identities, named task/requirement subjects and check IDs. Slice test/implement/review history remains immutable at its tested revision; tasks separately require current integrated acceptance evidence. Passed prerequisite records and artifacts are integrity-checked, with current review/verification and output contracts required for release. Provider/device truth still requires observed tests. Missing metadata folders, malformed middle journals, schema-invalid traceability and changed literal exceptions fail validation.
+
+Resume uses domain-aware invalidation and produces a bounded next-task packet. Initialization repairs missing defaults after interruption without overwriting answers. Marketplace, import/profile/solution decisions and test plans are tracked contracts. Inventory publication/search is locked, checks freshness and ranks exact matches. Scaffolding uses reviewed first-party exports and output checks; runtime updates are versioned and conflict-aware. See `.agents/harness/WORKFLOW.md` and `runtime_pack.py`.
+
+The template remains an unstarted client baseline: neither generated context nor a passing protocol simulation certifies a live dashboard/provider/native release. Changes must be verified in an isolated client with its own runtime identity.

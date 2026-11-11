@@ -9,6 +9,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
+# Allocates separate loopback ports for a generated client; values are not secrets.
+runtime_env="$(node bin/runtime.mjs --allocate --shell)"
+eval "$runtime_env"
+
 ENV_FILE="wordpress/site/.env"
 SITE_URL="${WP_HOME:-http://localhost:8080}"
 SITE_TITLE="${WP_SITE_TITLE:-Atelier Store}"
@@ -92,7 +96,7 @@ docker compose up -d
 
 echo "→ waiting for the database"
 for _ in $(seq 1 60); do
-  if docker compose exec -T wordpress wp --allow-root db check >/dev/null 2>&1; then
+  if docker compose exec -T db healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1; then
     break
   fi
   sleep 2
@@ -100,7 +104,9 @@ done
 
 WP="$ROOT/infrastructure/scripts/wp"
 
+NEW_SITE=0
 if ! "$WP" core is-installed >/dev/null 2>&1; then
+  NEW_SITE=1
   echo "→ installing WordPress"
   "$WP" core install \
     --url="$SITE_URL" \
@@ -120,7 +126,8 @@ fi
 echo "→ activating theme"
 "$WP" theme activate agency-block-theme
 
-echo "→ configuring site options"
+if [[ "$NEW_SITE" == "1" ]]; then
+echo "→ initializing native site options"
 "$WP" option update blogname "$SITE_TITLE"
 "$WP" option update blogdescription ""
 "$WP" option update timezone_string "UTC"
@@ -131,6 +138,9 @@ echo "→ configuring site options"
 "$WP" option update blog_public 0
 "$WP" option update default_ping_status closed
 "$WP" option update default_comment_status closed
+else
+  echo "→ preserving existing client-edited site options"
+fi
 
 echo "→ installing plugin dependencies"
 ./infrastructure/scripts/install-plugins.sh
@@ -145,7 +155,7 @@ echo
 echo "WordPress is ready."
 echo "  Site:  $SITE_URL"
 echo "  Admin: $SITE_URL/wp/wp-admin  ($ADMIN_USER / $ADMIN_PASSWORD)"
-echo "  Mail:  http://localhost:8025"
+echo "  Mail:  http://127.0.0.1:${AGENCY_MAIL_PORT:-8025}"
 echo
 echo "Verify:"
 echo "  curl -fsS $SITE_URL/wp-json/agency/v1/health"
