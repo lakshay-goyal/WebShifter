@@ -1,0 +1,1106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:emailkit:workflow:1-0-0",
+  "title": "Canonical workflow",
+  "description": "One platform-agnostic, declarative email automation (PRD §11, §18). No platform names; conditions are structured, never free text.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "workflow_id",
+    "revision",
+    "name",
+    "scenario",
+    "objective",
+    "legal_class",
+    "audience",
+    "consent",
+    "trigger",
+    "entry",
+    "exit_conditions",
+    "start_at",
+    "steps",
+    "variables",
+    "integration",
+    "error_handling",
+    "expected_outcome"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "urn:emailkit:workflow"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1-[0-9]+-[0-9]+$"
+    },
+    "workflow_id": {
+      "type": "string",
+      "pattern": "^wf_[a-z0-9_]{3,60}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,60}$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "validated",
+        "blocked_on_integration"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legal_class": {
+      "enum": [
+        "transactional",
+        "commercial"
+      ]
+    },
+    "audience": {
+      "type": "object",
+      "required": [
+        "business_model"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "business_model": {
+          "enum": [
+            "b2c",
+            "b2b",
+            "both"
+          ]
+        },
+        "segment": {
+          "$ref": "#/$defs/condition"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "required": [
+        "by_market",
+        "unsubscribe",
+        "footer_requirements"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "by_market": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "market",
+              "basis"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "market": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              "basis": {
+                "enum": [
+                  "not_required",
+                  "opt_out_regime",
+                  "soft_opt_in",
+                  "implied_consent",
+                  "express_opt_in",
+                  "corporate_subscriber_exempt",
+                  "needs_review"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "review_required": {
+                "type": "boolean"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unsubscribe": {
+          "enum": [
+            "required",
+            "not_required"
+          ]
+        },
+        "footer_requirements": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "sender_identity",
+              "postal_address",
+              "unsubscribe_link",
+              "preferences_link",
+              "contact_link",
+              "legal_identity",
+              "reason_for_email"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "required": [
+        "event",
+        "subject",
+        "availability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+        },
+        "subject": {
+          "enum": [
+            "customer",
+            "checkout",
+            "cart",
+            "order",
+            "fulfillment",
+            "refund",
+            "payment",
+            "product",
+            "company",
+            "invoice",
+            "quote",
+            "inquiry",
+            "lead",
+            "subscription"
+          ]
+        },
+        "availability": {
+          "enum": [
+            "native",
+            "derivable",
+            "custom",
+            "unknown"
+          ]
+        },
+        "derivation": {
+          "type": "object",
+          "required": [
+            "from"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+            },
+            "absent": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+            },
+            "window": {
+              "type": "string",
+              "format": "duration"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "offset": {
+          "type": "string",
+          "pattern": "^-?P"
+        },
+        "at_local_time": {
+          "type": "string",
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "dedupe_key",
+        "reentry"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "filter": {
+          "$ref": "#/$defs/condition"
+        },
+        "dedupe_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reentry": {
+          "type": "object",
+          "required": [
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "policy": {
+              "enum": [
+                "never",
+                "always",
+                "after_interval",
+                "once_per_subject"
+              ]
+            },
+            "min_interval": {
+              "type": "string",
+              "format": "duration"
+            },
+            "scope": {
+              "enum": [
+                "customer",
+                "subject"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "guard": {
+      "$ref": "#/$defs/condition"
+    },
+    "exit_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "when",
+          "outcome"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/stepId"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "when": {
+            "$ref": "#/$defs/condition"
+          },
+          "outcome": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "suppression": {
+      "type": "object",
+      "required": [
+        "states"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "states": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "unsubscribed",
+              "bounced",
+              "complained",
+              "manually_suppressed"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "lists": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "frequency": {
+      "type": "object",
+      "required": [
+        "respect_global_cap"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "respect_global_cap": {
+          "type": "boolean"
+        },
+        "min_gap_between_marketing_emails": {
+          "type": "string",
+          "format": "duration"
+        }
+      }
+    },
+    "send_window": {
+      "type": "object",
+      "required": [
+        "timezone",
+        "fallback_timezone",
+        "allowed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "timezone": {
+          "enum": [
+            "recipient",
+            "store"
+          ]
+        },
+        "fallback_timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "days",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "days": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "mon",
+                    "tue",
+                    "wed",
+                    "thu",
+                    "fri",
+                    "sat",
+                    "sun"
+                  ]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "priority": {
+      "type": "integer"
+    },
+    "mutually_exclusive_with": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^wf_[a-z0-9_]{3,60}$"
+      }
+    },
+    "max_duration": {
+      "type": "string",
+      "format": "duration"
+    },
+    "start_at": {
+      "$ref": "#/$defs/stepId"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "discriminator": {
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/waitStep"
+          },
+          {
+            "$ref": "#/$defs/sendStep"
+          },
+          {
+            "$ref": "#/$defs/branchStep"
+          },
+          {
+            "$ref": "#/$defs/exitStep"
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "sequence_summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "step",
+          "email_id",
+          "position",
+          "of"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "step": {
+            "$ref": "#/$defs/stepId"
+          },
+          "email_id": {
+            "type": "string",
+            "pattern": "^em_[a-z0-9_]{3,60}$"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "of": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "description": "Derived by `workflow summarize`; never hand-written. Excludes durations on purpose."
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "type",
+          "required",
+          "source",
+          "pii"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+          },
+          "type": {
+            "enum": [
+              "string",
+              "number",
+              "money",
+              "date",
+              "url",
+              "boolean",
+              "array",
+              "object"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "fallback": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "event",
+              "customer_profile",
+              "store",
+              "computed"
+            ]
+          },
+          "pii": {
+            "enum": [
+              "none",
+              "personal",
+              "sensitive"
+            ]
+          },
+          "context": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "html_text",
+                "html_attr",
+                "url",
+                "subject"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "trusted_html": {
+            "type": "boolean"
+          },
+          "example": {},
+          "description": {
+            "type": "string"
+          },
+          "platform_map": {
+            "type": "object",
+            "description": "Target-specific names, filled by the handoff stage only."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+                },
+                "type": {
+                  "enum": [
+                    "string",
+                    "number",
+                    "money",
+                    "date",
+                    "url",
+                    "boolean",
+                    "array",
+                    "object"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "fallback": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": [
+                    "event",
+                    "customer_profile",
+                    "store",
+                    "computed"
+                  ]
+                },
+                "pii": {
+                  "enum": [
+                    "none",
+                    "personal",
+                    "sensitive"
+                  ]
+                },
+                "context": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "html_text",
+                      "html_attr",
+                      "url",
+                      "subject"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "trusted_html": {
+                  "type": "boolean"
+                },
+                "example": {},
+                "description": {
+                  "type": "string"
+                },
+                "platform_map": {
+                  "type": "object",
+                  "description": "Target-specific names, filled by the handoff stage only."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "required": [
+        "required_events",
+        "required_capabilities"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "required_events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+          },
+          "uniqueItems": true
+        },
+        "required_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "custom_events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "error_handling": {
+      "type": "object",
+      "required": [
+        "missing_required_variable",
+        "send_failure",
+        "idempotency_key"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "missing_required_variable": {
+          "enum": [
+            "skip_send_and_exit",
+            "skip_send",
+            "exit"
+          ]
+        },
+        "send_failure": {
+          "type": "object",
+          "required": [
+            "retry",
+            "then"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "retry": {
+              "type": "object",
+              "required": [
+                "max_attempts"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "max_attempts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "backoff": {
+                  "enum": [
+                    "exponential",
+                    "fixed"
+                  ]
+                },
+                "initial": {
+                  "type": "string",
+                  "format": "duration"
+                }
+              }
+            },
+            "then": {
+              "enum": [
+                "exit",
+                "continue"
+              ]
+            }
+          }
+        },
+        "late_wake": {
+          "type": "object",
+          "required": [
+            "max_lateness",
+            "then"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max_lateness": {
+              "type": "string",
+              "format": "duration"
+            },
+            "then": {
+              "enum": [
+                "skip_send",
+                "send",
+                "exit"
+              ]
+            }
+          }
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "expected_outcome": {
+      "type": "object",
+      "required": [
+        "primary_metric",
+        "definition"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "primary_metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "last_checked_revision": {
+          "type": "integer"
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "scenario_library_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generated_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skeleton": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stepId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,40}$"
+    },
+    "timingSource": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "vendor_recommendation",
+            "assumption",
+            "operator"
+          ]
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "waitStep": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "duration",
+        "next"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stepId"
+        },
+        "type": {
+          "const": "wait"
+        },
+        "duration": {
+          "type": "string",
+          "format": "duration"
+        },
+        "calendar": {
+          "enum": [
+            "elapsed",
+            "business_days"
+          ],
+          "default": "elapsed"
+        },
+        "next": {
+          "$ref": "#/$defs/stepId"
+        },
+        "timing_source": {
+          "$ref": "#/$defs/timingSource"
+        }
+      }
+    },
+    "sendStep": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "email_id",
+        "next"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stepId"
+        },
+        "type": {
+          "const": "send_email"
+        },
+        "email_id": {
+          "type": "string",
+          "pattern": "^em_[a-z0-9_]{3,60}$"
+        },
+        "next": {
+          "$ref": "#/$defs/stepId"
+        }
+      }
+    },
+    "branchStep": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "cases",
+        "default"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stepId"
+        },
+        "type": {
+          "const": "branch"
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "when",
+              "next"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "when": {
+                "$ref": "#/$defs/condition"
+              },
+              "next": {
+                "$ref": "#/$defs/stepId"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "default": {
+          "$ref": "#/$defs/stepId"
+        }
+      }
+    },
+    "exitStep": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stepId"
+        },
+        "type": {
+          "const": "exit"
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/condition"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/condition"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/factTest"
+        },
+        {
+          "$ref": "#/$defs/eventTest"
+        }
+      ]
+    },
+    "factTest": {
+      "type": "object",
+      "required": [
+        "fact",
+        "op"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "op": {
+          "enum": [
+            "eq",
+            "neq",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "in",
+            "not_in",
+            "contains",
+            "exists",
+            "not_exists"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "eventTest": {
+      "type": "object",
+      "required": [
+        "event_occurred"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "event_occurred": {
+          "type": "object",
+          "required": [
+            "event",
+            "since"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+            },
+            "since": {
+              "type": "string",
+              "pattern": "^(run_start|trigger_time|P.+)$"
+            },
+            "match": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

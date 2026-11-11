@@ -1,0 +1,195 @@
+{
+  "$description": "Brand tokens for Northwind Coffee (fixture).",
+  "$extensions": {
+    "dev.emailkit": {
+      "schema": "urn:emailkit:brand-tokens",
+      "schema_version": "1-0-0"
+    }
+  },
+  "color": {
+    "surface": {
+      "page": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "dev.emailkit": {
+            "source": "computed",
+            "confidence": "medium",
+            "selector": "body",
+            "page": "/"
+          }
+        }
+      }
+    },
+    "text": {
+      "body": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.122,
+            0.161,
+            0.216
+          ],
+          "hex": "#1f2937"
+        },
+        "$extensions": {
+          "dev.emailkit": {
+            "source": "computed",
+            "confidence": "medium",
+            "selector": "body",
+            "page": "/"
+          }
+        }
+      },
+      "heading": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.067,
+            0.094,
+            0.153
+          ],
+          "hex": "#111827"
+        },
+        "$extensions": {
+          "dev.emailkit": {
+            "source": "computed",
+            "confidence": "medium",
+            "selector": "h1",
+            "page": "/"
+          }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.118,
+            0.227,
+            0.541
+          ],
+          "hex": "#1e3a8a"
+        },
+        "$extensions": {
+          "dev.emailkit": {
+            "source": "computed",
+            "confidence": "high",
+            "selector": "button.product-form__submit",
+            "page": "/products/sample",
+            "corroborated_by": [
+              "--color-button"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "font": {
+    "heading": {
+      "$type": "fontFamily",
+      "$value": [
+        "Fraunces",
+        "serif"
+      ],
+      "$extensions": {
+        "dev.emailkit": {
+          "source": "computed",
+          "confidence": "high",
+          "selector": "h1",
+          "page": "/"
+        }
+      }
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "dev.emailkit": {
+          "source": "computed",
+          "confidence": "high",
+          "selector": "body",
+          "page": "/"
+        }
+      }
+    }
+  },
+  "size": {
+    "body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "source": "computed",
+          "confidence": "medium",
+          "selector": "body",
+          "page": "/"
+        }
+      }
+    },
+    "h1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "source": "computed",
+          "confidence": "medium",
+          "selector": "h1",
+          "page": "/"
+        }
+      }
+    }
+  },
+  "radius": {
+    "button": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "source": "computed",
+          "confidence": "medium",
+          "selector": "button.product-form__submit",
+          "page": "/products/sample"
+        }
+      }
+    }
+  },
+  "logo": {
+    "primary": {
+      "$type": "string",
+      "$value": "site/assets/logo.png",
+      "$extensions": {
+        "dev.emailkit": {
+          "source": "computed",
+          "confidence": "medium",
+          "selector": "header img",
+          "page": "/"
+        }
+      }
+    }
+  }
+}

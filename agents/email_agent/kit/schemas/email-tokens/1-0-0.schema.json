@@ -1,0 +1,1046 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:emailkit:email-tokens:1-0-0",
+  "title": "Email tokens",
+  "description": "Email-safe design tokens (PRD §13.5): static 6-digit hex colours, px sizes, font stacks ending in a generic family. No aliases, variables or other units. The /layout group is the only part templates are authored against; every other group reaches templates mechanically through design/theme.mjml.",
+  "type": "object",
+  "required": [
+    "$extensions",
+    "color",
+    "font",
+    "size",
+    "weight",
+    "lineHeight",
+    "radius",
+    "space",
+    "border",
+    "button",
+    "logo",
+    "layout"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$description": {
+      "type": "string"
+    },
+    "$extensions": {
+      "type": "object",
+      "required": [
+        "dev.emailkit"
+      ],
+      "properties": {
+        "dev.emailkit": {
+          "type": "object",
+          "required": [
+            "schema",
+            "schema_version"
+          ],
+          "properties": {
+            "schema": {
+              "const": "urn:emailkit:email-tokens"
+            },
+            "schema_version": {
+              "type": "string",
+              "pattern": "^1-[0-9]+-[0-9]+$"
+            }
+          }
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": [
+        "surface",
+        "text",
+        "action",
+        "accent",
+        "border",
+        "dark"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "surface": {
+          "type": "object",
+          "required": [
+            "page",
+            "content",
+            "footer"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "page": {
+              "$ref": "#/$defs/color"
+            },
+            "content": {
+              "$ref": "#/$defs/color"
+            },
+            "footer": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        "text": {
+          "type": "object",
+          "required": [
+            "body",
+            "heading",
+            "muted",
+            "footer",
+            "link"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "$ref": "#/$defs/color"
+            },
+            "heading": {
+              "$ref": "#/$defs/color"
+            },
+            "muted": {
+              "$ref": "#/$defs/color"
+            },
+            "footer": {
+              "$ref": "#/$defs/color"
+            },
+            "link": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        "action": {
+          "type": "object",
+          "required": [
+            "primary",
+            "secondary"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "primary": {
+              "type": "object",
+              "required": [
+                "fill",
+                "text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "fill": {
+                  "$ref": "#/$defs/color"
+                },
+                "text": {
+                  "$ref": "#/$defs/color"
+                }
+              }
+            },
+            "secondary": {
+              "type": "object",
+              "required": [
+                "text",
+                "border"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "$ref": "#/$defs/color"
+                },
+                "border": {
+                  "$ref": "#/$defs/color"
+                }
+              }
+            }
+          }
+        },
+        "accent": {
+          "type": "object",
+          "required": [
+            "default"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "default": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        "border": {
+          "type": "object",
+          "required": [
+            "default"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "default": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        "dark": {
+          "type": "object",
+          "required": [
+            "surface",
+            "text",
+            "action",
+            "border"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "surface": {
+              "type": "object",
+              "required": [
+                "page",
+                "content",
+                "footer"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "page": {
+                  "$ref": "#/$defs/color"
+                },
+                "content": {
+                  "$ref": "#/$defs/color"
+                },
+                "footer": {
+                  "$ref": "#/$defs/color"
+                }
+              }
+            },
+            "text": {
+              "type": "object",
+              "required": [
+                "body",
+                "heading",
+                "muted",
+                "footer",
+                "link"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "body": {
+                  "$ref": "#/$defs/color"
+                },
+                "heading": {
+                  "$ref": "#/$defs/color"
+                },
+                "muted": {
+                  "$ref": "#/$defs/color"
+                },
+                "footer": {
+                  "$ref": "#/$defs/color"
+                },
+                "link": {
+                  "$ref": "#/$defs/color"
+                }
+              }
+            },
+            "action": {
+              "type": "object",
+              "required": [
+                "primary"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "primary": {
+                  "type": "object",
+                  "required": [
+                    "fill",
+                    "text"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "fill": {
+                      "$ref": "#/$defs/color"
+                    },
+                    "text": {
+                      "$ref": "#/$defs/color"
+                    }
+                  }
+                }
+              }
+            },
+            "border": {
+              "type": "object",
+              "required": [
+                "default"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "$ref": "#/$defs/color"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "font": {
+      "type": "object",
+      "required": [
+        "heading",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/fontFamily"
+        },
+        "body": {
+          "$ref": "#/$defs/fontFamily"
+        }
+      }
+    },
+    "size": {
+      "type": "object",
+      "required": [
+        "h1",
+        "h2",
+        "h3",
+        "body",
+        "small"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "h1": {
+          "$ref": "#/$defs/px"
+        },
+        "h2": {
+          "$ref": "#/$defs/px"
+        },
+        "h3": {
+          "$ref": "#/$defs/px"
+        },
+        "body": {
+          "$ref": "#/$defs/px"
+        },
+        "small": {
+          "$ref": "#/$defs/px"
+        }
+      }
+    },
+    "weight": {
+      "type": "object",
+      "required": [
+        "heading",
+        "body",
+        "bold",
+        "button"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/weight"
+        },
+        "body": {
+          "$ref": "#/$defs/weight"
+        },
+        "bold": {
+          "$ref": "#/$defs/weight"
+        },
+        "button": {
+          "$ref": "#/$defs/weight"
+        }
+      }
+    },
+    "lineHeight": {
+      "type": "object",
+      "required": [
+        "heading",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "$ref": "#/$defs/px"
+        },
+        "body": {
+          "$ref": "#/$defs/px"
+        }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "required": [
+        "button",
+        "card",
+        "image"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "button": {
+          "$ref": "#/$defs/px"
+        },
+        "card": {
+          "$ref": "#/$defs/px"
+        },
+        "image": {
+          "$ref": "#/$defs/px"
+        }
+      }
+    },
+    "space": {
+      "type": "object",
+      "required": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "xs": {
+          "$ref": "#/$defs/px"
+        },
+        "sm": {
+          "$ref": "#/$defs/px"
+        },
+        "md": {
+          "$ref": "#/$defs/px"
+        },
+        "lg": {
+          "$ref": "#/$defs/px"
+        },
+        "xl": {
+          "$ref": "#/$defs/px"
+        }
+      }
+    },
+    "border": {
+      "type": "object",
+      "required": [
+        "width"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "$ref": "#/$defs/px"
+        }
+      }
+    },
+    "button": {
+      "type": "object",
+      "required": [
+        "paddingY",
+        "paddingX",
+        "textTransform",
+        "letterSpacing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "paddingY": {
+          "$ref": "#/$defs/px"
+        },
+        "paddingX": {
+          "$ref": "#/$defs/px"
+        },
+        "textTransform": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "string"
+            },
+            "$value": {
+              "enum": [
+                "none",
+                "uppercase"
+              ]
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        },
+        "letterSpacing": {
+          "$ref": "#/$defs/px"
+        }
+      }
+    },
+    "logo": {
+      "type": "object",
+      "required": [
+        "src",
+        "file",
+        "width",
+        "height",
+        "alt",
+        "needsHosting",
+        "darkSafe"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "string"
+            },
+            "$value": {
+              "type": "string",
+              "pattern": "^(https://[^\\s]+)?$",
+              "description": "Absolute HTTPS URL of the hosted logo, or \"\" when it still needs hosting or no logo exists (templates then show a text wordmark)."
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        },
+        "file": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "string"
+            },
+            "$value": {
+              "type": "string",
+              "description": "Store-relative path of the saved raster file (PNG, JPEG or GIF), or \"\"."
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        },
+        "width": {
+          "$ref": "#/$defs/px"
+        },
+        "height": {
+          "$ref": "#/$defs/px"
+        },
+        "alt": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "string"
+            },
+            "$value": {
+              "type": "string"
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        },
+        "needsHosting": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "boolean"
+            },
+            "$value": {
+              "type": "boolean"
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        },
+        "darkSafe": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "boolean"
+            },
+            "$value": {
+              "type": "boolean"
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "contentWidth",
+        "textAlign",
+        "headerAlign",
+        "buttonAlign",
+        "buttonWidth",
+        "heroPattern"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contentWidth": {
+          "$ref": "#/$defs/px"
+        },
+        "textAlign": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "string"
+            },
+            "$value": {
+              "enum": [
+                "left",
+                "center"
+              ]
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        },
+        "headerAlign": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "string"
+            },
+            "$value": {
+              "enum": [
+                "left",
+                "center"
+              ]
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        },
+        "buttonAlign": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "string"
+            },
+            "$value": {
+              "enum": [
+                "left",
+                "center"
+              ]
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        },
+        "buttonWidth": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "string"
+            },
+            "$value": {
+              "enum": [
+                "auto",
+                "full"
+              ]
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        },
+        "heroPattern": {
+          "type": "object",
+          "required": [
+            "$type",
+            "$value",
+            "$extensions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$type": {
+              "const": "string"
+            },
+            "$value": {
+              "enum": [
+                "none",
+                "image",
+                "color_band"
+              ]
+            },
+            "$description": {
+              "type": "string"
+            },
+            "$extensions": {
+              "type": "object",
+              "required": [
+                "dev.emailkit"
+              ],
+              "properties": {
+                "dev.emailkit": {
+                  "$ref": "#/$defs/trace"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "trace": {
+      "type": "object",
+      "required": [
+        "derived_from",
+        "transform",
+        "confidence"
+      ],
+      "properties": {
+        "derived_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Dot path of the brand token this was derived from, or null for a default."
+        },
+        "transform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "default"
+          ]
+        },
+        "original": {},
+        "ratio": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
+        },
+        "contrast": {
+          "type": "object",
+          "required": [
+            "against",
+            "ratio",
+            "required"
+          ],
+          "properties": {
+            "against": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ratio": {
+              "type": "number"
+            },
+            "required": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": [
+        "$type",
+        "$value",
+        "$extensions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$type": {
+          "const": "color"
+        },
+        "$value": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object",
+          "required": [
+            "dev.emailkit"
+          ],
+          "properties": {
+            "dev.emailkit": {
+              "$ref": "#/$defs/trace"
+            }
+          }
+        }
+      }
+    },
+    "px": {
+      "type": "object",
+      "required": [
+        "$type",
+        "$value",
+        "$extensions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$type": {
+          "const": "dimension"
+        },
+        "$value": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "const": "px"
+            }
+          }
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object",
+          "required": [
+            "dev.emailkit"
+          ],
+          "properties": {
+            "dev.emailkit": {
+              "$ref": "#/$defs/trace"
+            }
+          }
+        }
+      }
+    },
+    "fontFamily": {
+      "type": "object",
+      "required": [
+        "$type",
+        "$value",
+        "$extensions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$type": {
+          "const": "fontFamily"
+        },
+        "$value": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object",
+          "required": [
+            "dev.emailkit"
+          ],
+          "properties": {
+            "dev.emailkit": {
+              "$ref": "#/$defs/trace"
+            }
+          }
+        }
+      }
+    },
+    "weight": {
+      "type": "object",
+      "required": [
+        "$type",
+        "$value",
+        "$extensions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$type": {
+          "const": "fontWeight"
+        },
+        "$value": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object",
+          "required": [
+            "dev.emailkit"
+          ],
+          "properties": {
+            "dev.emailkit": {
+              "$ref": "#/$defs/trace"
+            }
+          }
+        }
+      }
+    }
+  }
+}

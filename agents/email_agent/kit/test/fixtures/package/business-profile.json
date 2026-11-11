@@ -1,0 +1,207 @@
+{
+  "schema": "urn:emailkit:business-profile",
+  "schema_version": "1-0-0",
+  "store_id": "northwind-coffee",
+  "website_url": "https://example-store.test/",
+  "identity": {
+    "business_name": {
+      "value": "Northwind Coffee",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "https://example-store.test/",
+        "evidence": "JSON-LD Organization.name: Northwind Coffee"
+      }
+    },
+    "description": {
+      "value": "Small-batch roaster selling beans and brewing equipment.",
+      "status": "inferred",
+      "source": {
+        "type": "website",
+        "url": "https://example-store.test/pages/about"
+      }
+    }
+  },
+  "business_model": {
+    "value": "b2c",
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "platform": {
+    "commerce": {
+      "value": "shopify",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "https://example-store.test/",
+        "evidence": "Shopify.theme object present"
+      }
+    },
+    "email": {
+      "value": "klaviyo",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    }
+  },
+  "markets": {
+    "value": [
+      "US",
+      "CA"
+    ],
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "languages": {
+    "value": [
+      "en"
+    ],
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "currency": {
+    "value": "USD",
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "consent": {
+    "model": {
+      "value": "single_opt_in",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "notes": {
+      "value": "Checkbox at checkout, unticked by default.",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    }
+  },
+  "sender": {
+    "from_name": {
+      "value": "Northwind Coffee",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "from_address": {
+      "value": "hello@example-store.test",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "reply_to": {
+      "value": "support@example-store.test",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "postal_address": {
+      "value": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    }
+  },
+  "voice": {
+    "value": {
+      "traits": [
+        "warm",
+        "plain-spoken"
+      ],
+      "avoid": [
+        "hype",
+        "exclamation marks"
+      ]
+    },
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "design_direction": {
+    "value": "match the website",
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "business_calendar": {
+    "timezone": "America/Los_Angeles",
+    "working_days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ]
+  },
+  "link_domains": [
+    "example-store.test"
+  ],
+  "facts": [
+    {
+      "id": "fact_returns_window",
+      "category": "returns_policy",
+      "value": "Returns accepted within 30 days of delivery for unopened items.",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "https://example-store.test/policies/refund-policy",
+        "evidence": "We accept returns of unopened items within 30 days of delivery.",
+        "captured_at": "2026-11-11T09:30:00Z"
+      }
+    },
+    {
+      "id": "fact_returns_policy_url",
+      "category": "policy_url",
+      "value": "Returns policy page",
+      "url": "https://example-store.test/policies/refund-policy",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "https://example-store.test/policies/refund-policy",
+        "evidence": "Refund policy",
+        "captured_at": "2026-11-11T09:30:00Z"
+      }
+    },
+    {
+      "id": "fact_support_email",
+      "category": "support_email",
+      "value": "support@example-store.test",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    {
+      "id": "fact_shipping_time",
+      "category": "shipping_time",
+      "value": null,
+      "status": "needs_confirmation",
+      "note": "Not stated on the site; not supplied in the brief."
+    }
+  ],
+  "requirements": {
+    "requested_scenarios": [],
+    "excluded_scenarios": [
+      "browse_abandonment"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:emailkit:brand-tokens:1-0-0",
+  "title": "Brand tokens",
+  "description": "What the website uses, in Design Tokens Community Group format (PRD §13.4). Every token records source and confidence under $extensions[\"dev.emailkit\"].",
+  "type": "object",
+  "required": [
+    "$extensions"
+  ],
+  "properties": {
+    "$description": {
+      "type": "string"
+    },
+    "$extensions": {
+      "type": "object",
+      "required": [
+        "dev.emailkit"
+      ],
+      "properties": {
+        "dev.emailkit": {
+          "type": "object",
+          "required": [
+            "schema",
+            "schema_version"
+          ],
+          "properties": {
+            "schema": {
+              "const": "urn:emailkit:brand-tokens"
+            },
+            "schema_version": {
+              "type": "string",
+              "pattern": "^1-[0-9]+-[0-9]+$"
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": {
+    "$ref": "#/$defs/node"
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "if": {
+        "required": [
+          "$value"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/token"
+      },
+      "else": {
+        "properties": {
+          "$type": {
+            "type": "string"
+          },
+          "$description": {
+            "type": "string"
+          },
+          "$extensions": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/node"
+        }
+      }
+    },
+    "token": {
+      "type": "object",
+      "required": [
+        "$value",
+        "$extensions"
+      ],
+      "properties": {
+        "$type": {
+          "type": "string"
+        },
+        "$description": {
+          "type": "string"
+        },
+        "$extensions": {
+          "type": "object",
+          "required": [
+            "dev.emailkit"
+          ],
+          "properties": {
+            "dev.emailkit": {
+              "type": "object",
+              "required": [
+                "source",
+                "confidence"
+              ],
+              "properties": {
+                "source": {
+                  "enum": [
+                    "supplied",
+                    "computed",
+                    "custom_property",
+                    "screenshot",
+                    "default"
+                  ]
+                },
+                "confidence": {
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low",
+                    "default"
+                  ]
+                },
+                "selector": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "string"
+                },
+                "corroborated_by": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

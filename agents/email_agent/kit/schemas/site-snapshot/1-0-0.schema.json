@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:emailkit:site-snapshot:1-0-0",
+  "title": "Site snapshot",
+  "description": "Bounded, read-only capture of a store website (PRD §13.3). Page text is stored in separate files and is data, never instruction.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "store_id",
+    "url",
+    "captured_at",
+    "capture_mode",
+    "pages",
+    "custom_properties",
+    "roles",
+    "fonts",
+    "logo_candidates",
+    "signals",
+    "capture_gaps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "urn:emailkit:site-snapshot"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1-[0-9]+-[0-9]+$"
+    },
+    "store_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capture_mode": {
+      "enum": [
+        "automated",
+        "manual",
+        "static"
+      ]
+    },
+    "toolkit_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "user_agent": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "kind"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "home",
+              "collection",
+              "product",
+              "cart",
+              "about",
+              "contact",
+              "returns",
+              "shipping",
+              "policy",
+              "other"
+            ]
+          },
+          "status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "meta_description": {
+            "type": "string"
+          },
+          "text_file": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Store-relative path of the captured visible text, e.g. site/pages/home.txt"
+          },
+          "screens": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "desktop": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mobile": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "elements": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "custom_properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^--"
+          },
+          "value": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "page",
+          "width",
+          "styles"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "page_background",
+              "body_text",
+              "h1",
+              "h2",
+              "h3",
+              "link",
+              "primary_button",
+              "secondary_button",
+              "header",
+              "footer",
+              "product_card",
+              "price",
+              "badge",
+              "input"
+            ]
+          },
+          "page": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "selector": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "styles": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Computed CSS values keyed by property name (color, background-color, font-family, font-size, font-weight, line-height, letter-spacing, text-transform, border, border-radius, padding, box-shadow)."
+          }
+        }
+      }
+    },
+    "fonts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "family"
+        ],
+        "properties": {
+          "family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "weight": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "logo_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "header_img",
+              "header_svg",
+              "jsonld",
+              "apple_touch_icon",
+              "og_image",
+              "favicon",
+              "supplied"
+            ]
+          },
+          "src": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "file": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Store-relative path of the saved file, e.g. site/assets/logo.png"
+          },
+          "width": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "format": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alt": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "structured_data": {
+      "type": "array",
+      "items": {}
+    },
+    "meta": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "lang": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "theme_color": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "description": "Raw platform signals recorded by the toolkit: generator meta, script hosts, global objects, cookies, response headers."
+    },
+    "platform": {
+      "type": "object",
+      "required": [
+        "value",
+        "signals_used"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "signals_used": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "category",
+          "value",
+          "url",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page_text_file": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Candidate facts written by the website-analyzer skill; each evidence string must appear in the captured page text."
+    },
+    "robots": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "fetched": {
+          "type": "boolean"
+        },
+        "disallowed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capture_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

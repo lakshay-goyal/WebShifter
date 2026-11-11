@@ -1,0 +1,573 @@
+{
+  "version": "1.0.0",
+  "description": "Canonical event catalogue (PRD §11.4). Availability on a platform is events[name].platforms[platform].availability, else default_availability. \"unknown\" means the PRD records no source for that platform [U]: plan against it as custom and flag it. class abandonment|reminder ⇒ rule WF-07 requires an exit condition.",
+  "availability_classes": {
+    "native": "the platform emits it and can trigger on it",
+    "derivable": "computable from native events plus a timer",
+    "custom": "the storefront must emit it",
+    "unknown": "not established for this platform; treat as custom and flag for confirmation"
+  },
+  "evidence": "Shopify and Segment rows [V][SH-6][SH-11][DT-24]; WooCommerce rows [V][WC-3] except where marked [U].",
+  "events": {
+    "order.placed": {
+      "label": "An order is placed",
+      "subject": "order",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "webhook orders/create; Flow \"Order created\"",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "native",
+          "source": "order.created webhook [U]; AutomateWoo \"Order Created\"",
+          "evidence": "[V][WC-3]"
+        },
+        "segment": {
+          "availability": "native",
+          "source": "Order Completed",
+          "evidence": "[V][DT-24]"
+        }
+      },
+      "notes": "Native everywhere."
+    },
+    "order.paid": {
+      "label": "An order is paid",
+      "subject": "order",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "webhook orders/paid",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "native",
+          "source": "AutomateWoo \"Order Paid\"",
+          "evidence": "[V][WC-3]"
+        }
+      }
+    },
+    "order.cancelled": {
+      "label": "An order is cancelled",
+      "subject": "order",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "payment.failed": {
+      "label": "A payment fails",
+      "subject": "payment",
+      "class": "reminder",
+      "requires_exit": true,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "payment.succeeded": {
+      "label": "A payment succeeds",
+      "subject": "payment",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "fulfillment.shipped": {
+      "label": "An order is shipped",
+      "subject": "fulfillment",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "webhook fulfillments/create; \"Order fulfilled\"",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "native",
+          "source": "Order status \"Completed\"",
+          "evidence": "[V][WC-3]"
+        }
+      },
+      "notes": "WooCommerce core has no carrier events."
+    },
+    "fulfillment.out_for_delivery": {
+      "label": "An order is out for delivery",
+      "subject": "fulfillment",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {},
+      "notes": "Carrier events needed."
+    },
+    "fulfillment.delivered": {
+      "label": "An order is delivered",
+      "subject": "fulfillment",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "webhook fulfillment_events/create",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "custom",
+          "source": "Not native",
+          "evidence": "[V][WC-3]"
+        }
+      },
+      "notes": "Often needs a carrier integration."
+    },
+    "refund.created": {
+      "label": "A refund is issued",
+      "subject": "refund",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "webhook refunds/create",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "native",
+          "source": "\"Order Refunded\"",
+          "evidence": "[V][WC-3]"
+        },
+        "segment": {
+          "availability": "native",
+          "source": "Order Refunded",
+          "evidence": "[V][DT-24]"
+        }
+      }
+    },
+    "checkout.started": {
+      "label": "A checkout is started",
+      "subject": "checkout",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "webhook checkouts/create",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "custom",
+          "source": "Not native",
+          "evidence": "[V][WC-3]"
+        },
+        "segment": {
+          "availability": "native",
+          "source": "Checkout Started",
+          "evidence": "[V][DT-24]"
+        }
+      }
+    },
+    "checkout.abandoned": {
+      "label": "A checkout is abandoned",
+      "subject": "checkout",
+      "class": "abandonment",
+      "requires_exit": true,
+      "default_availability": "derivable",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "Flow \"Customer abandons checkout\" (10 minutes after email capture)",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "native",
+          "source": "AutomateWoo \"Cart Abandoned\"",
+          "evidence": "[V][WC-3]"
+        },
+        "segment": {
+          "availability": "derivable",
+          "source": "Derived",
+          "evidence": "[V][DT-24]"
+        }
+      },
+      "derived": {
+        "from": "checkout.started",
+        "absent": "order.placed"
+      },
+      "notes": "Derived event: absence of order.placed within a window."
+    },
+    "cart.created": {
+      "label": "A cart is created",
+      "subject": "cart",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "cart.abandoned": {
+      "label": "A cart is abandoned",
+      "subject": "cart",
+      "class": "abandonment",
+      "requires_exit": true,
+      "default_availability": "derivable",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "Messaging \"Recover abandoned cart\"",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "native",
+          "source": "AutomateWoo \"Cart Abandoned\"",
+          "evidence": "[V][WC-3]"
+        },
+        "segment": {
+          "availability": "derivable",
+          "source": "Derived",
+          "evidence": "[V][DT-24]"
+        }
+      },
+      "derived": {
+        "from": "cart.created",
+        "absent": "order.placed"
+      },
+      "notes": "Derived."
+    },
+    "product.viewed": {
+      "label": "A product is viewed",
+      "subject": "product",
+      "class": "abandonment",
+      "requires_exit": true,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "Flow \"Customer left online store without making a purchase\"",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "custom",
+          "source": "Not native",
+          "evidence": "[V][WC-3]"
+        },
+        "segment": {
+          "availability": "native",
+          "source": "Product Viewed",
+          "evidence": "[V][DT-24]"
+        }
+      },
+      "notes": "Needs identified tracking."
+    },
+    "customer.created": {
+      "label": "A customer account is created",
+      "subject": "customer",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "webhook customers/create",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "native",
+          "source": "\"Customer Account Created\"",
+          "evidence": "[V][WC-3]"
+        }
+      }
+    },
+    "customer.subscribed": {
+      "label": "A customer subscribes to marketing email",
+      "subject": "customer",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "webhook customers_email_marketing_consent/update; Flow \"Customer subscribed to email marketing\"",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "unknown",
+          "source": "Plugin-dependent",
+          "evidence": "[V][WC-3]"
+        }
+      }
+    },
+    "customer.unsubscribed": {
+      "label": "A customer unsubscribes from marketing email",
+      "subject": "customer",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "customer.verification_requested": {
+      "label": "An email verification is requested",
+      "subject": "customer",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {},
+      "notes": "Platform must send or expose the token."
+    },
+    "customer.verified": {
+      "label": "An email address is verified",
+      "subject": "customer",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "customer.password_reset_requested": {
+      "label": "A password reset is requested",
+      "subject": "customer",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {},
+      "notes": "Platform must send or expose the token."
+    },
+    "customer.security_event": {
+      "label": "A security event occurs on the account",
+      "subject": "customer",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "customer.inactive": {
+      "label": "A customer has not ordered for a defined period",
+      "subject": "customer",
+      "class": "reminder",
+      "requires_exit": true,
+      "default_availability": "derivable",
+      "platforms": {},
+      "derived": {
+        "from": "order.placed",
+        "absent": "order.placed"
+      },
+      "notes": "Derived from order history."
+    },
+    "customer.unengaged": {
+      "label": "A subscriber has not engaged for a defined period",
+      "subject": "customer",
+      "class": "reminder",
+      "requires_exit": true,
+      "default_availability": "derivable",
+      "platforms": {},
+      "derived": {
+        "from": "customer.subscribed",
+        "absent": "customer.engaged"
+      },
+      "notes": "Derived from engagement data."
+    },
+    "customer.engaged": {
+      "label": "A subscriber opens or clicks an email",
+      "subject": "customer",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "customer.birthday": {
+      "label": "A customer birthday (date-based)",
+      "subject": "customer",
+      "class": "date",
+      "requires_exit": false,
+      "default_availability": "derivable",
+      "platforms": {},
+      "notes": "Date-based trigger; the date must have been collected with consent."
+    },
+    "review.submitted": {
+      "label": "A product review is submitted",
+      "subject": "order",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "inventory.back_in_stock": {
+      "label": "A product variant is back in stock",
+      "subject": "product",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "Flow \"Product variant back in stock\"",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "unknown",
+          "source": "Experimental in core",
+          "evidence": "[V][WC-3]"
+        }
+      }
+    },
+    "price.dropped": {
+      "label": "A product price drops",
+      "subject": "product",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {},
+      "notes": "Needs a platform trigger or price feed."
+    },
+    "loyalty.tier_changed": {
+      "label": "A loyalty tier changes",
+      "subject": "customer",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "referral.completed": {
+      "label": "A referral is completed",
+      "subject": "customer",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "invoice.due_soon": {
+      "label": "An invoice is due soon",
+      "subject": "invoice",
+      "class": "reminder",
+      "requires_exit": true,
+      "default_availability": "derivable",
+      "platforms": {},
+      "notes": "Derived from invoice due date and a timer."
+    },
+    "invoice.due": {
+      "label": "An invoice is due",
+      "subject": "invoice",
+      "class": "reminder",
+      "requires_exit": true,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "Flow \"Payment schedule is due\"",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "custom",
+          "source": "Not native",
+          "evidence": "[V][WC-3]"
+        }
+      },
+      "notes": "Shopify B2B."
+    },
+    "invoice.overdue": {
+      "label": "An invoice is overdue",
+      "subject": "invoice",
+      "class": "reminder",
+      "requires_exit": true,
+      "default_availability": "derivable",
+      "platforms": {},
+      "notes": "Derived from invoice due date and a timer."
+    },
+    "invoice.paid": {
+      "label": "An invoice is paid",
+      "subject": "invoice",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "b2b.account_requested": {
+      "label": "A company account is requested",
+      "subject": "company",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {
+        "shopify": {
+          "availability": "native",
+          "source": "Company account request",
+          "evidence": "[V][SH-6][SH-11]"
+        },
+        "woocommerce": {
+          "availability": "unknown",
+          "source": "Plugin-dependent",
+          "evidence": "[V][WC-3]"
+        }
+      }
+    },
+    "b2b.account_approved": {
+      "label": "A company account is approved",
+      "subject": "company",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "b2b.quote_sent": {
+      "label": "A quote is sent",
+      "subject": "quote",
+      "class": "reminder",
+      "requires_exit": true,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "b2b.quote_accepted": {
+      "label": "A quote is accepted",
+      "subject": "quote",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "b2b.quote_declined": {
+      "label": "A quote is declined",
+      "subject": "quote",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "b2b.quote_expired": {
+      "label": "A quote expires",
+      "subject": "quote",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "b2b.inquiry_received": {
+      "label": "A wholesale inquiry is received",
+      "subject": "inquiry",
+      "class": "transactional",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "b2b.reply_received": {
+      "label": "A reply to an inquiry is received",
+      "subject": "inquiry",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    },
+    "lead.captured": {
+      "label": "A lead is captured",
+      "subject": "lead",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "unknown",
+      "platforms": {}
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "urn:emailkit:email-content",
+  "schema_version": "1-0-0",
+  "email_id": "em_order_confirmation_1",
+  "lang": "en",
+  "dir": "ltr",
+  "subject": "Order {{ order.number }} confirmed",
+  "preview_text": "A summary of what you ordered and a link to its status.",
+  "timing_sensitive": false,
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Thanks for your order",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Hi {{ customer.first_name | default: \"there\" }}, we have received order {{ order.number }}."
+    },
+    {
+      "type": "key_value",
+      "rows": [
+        {
+          "label": "Order number",
+          "value": "{{ order.number }}"
+        },
+        {
+          "label": "Total",
+          "value": "{{ order.total_price | money }}"
+        }
+      ]
+    },
+    {
+      "type": "line_items",
+      "source": "order.line_items",
+      "limit": 5,
+      "columns": [
+        "image",
+        "title",
+        "quantity",
+        "price"
+      ]
+    },
+    {
+      "type": "button",
+      "label": "View your order",
+      "href": "{{ order.status_url | url }}",
+      "variant": "primary"
+    }
+  ],
+  "footer": {
+    "elements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link"
+    ]
+  },
+  "plain_text": "Hi {{ customer.first_name | default: \"there\" }},\n\nWe have received order {{ order.number }}.\n\nTotal: {{ order.total_price | money }}\n\n{% for item in order.line_items limit: 5 %}- {{ item.title }} x {{ item.quantity }}\n{% endfor %}\nView your order: {{ order.status_url | url }}\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}",
+  "variables_used": [
+    "customer.first_name",
+    "order.number",
+    "order.total_price",
+    "order.line_items",
+    "order.status_url",
+    "store.name",
+    "store.postal_address",
+    "unsubscribe_url"
+  ]
+}

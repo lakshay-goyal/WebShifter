@@ -1,0 +1,193 @@
+{
+  "schema": "urn:emailkit:site-snapshot",
+  "schema_version": "1-0-0",
+  "store_id": "northwind-coffee",
+  "url": "https://example-store.test/",
+  "captured_at": "2026-11-11T09:30:00Z",
+  "capture_mode": "automated",
+  "toolkit_version": "1.0.0",
+  "user_agent": "Mozilla/5.0 (compatible; email-kit snapshot)",
+  "pages": [
+    {
+      "url": "https://example-store.test/",
+      "path": "/",
+      "kind": "home",
+      "status": 200,
+      "title": "Northwind Coffee",
+      "lang": "en",
+      "text_file": null,
+      "screens": {
+        "desktop": null,
+        "mobile": null,
+        "elements": {}
+      }
+    },
+    {
+      "url": "https://example-store.test/policies/refund-policy",
+      "path": "/policies/refund-policy",
+      "kind": "returns",
+      "status": 200,
+      "title": "Refund policy",
+      "lang": "en",
+      "text_file": "site/pages/refund-policy.txt",
+      "screens": {
+        "desktop": null,
+        "mobile": null,
+        "elements": {}
+      }
+    }
+  ],
+  "custom_properties": [
+    {
+      "name": "--color-button",
+      "value": "30, 58, 138",
+      "scope": ":root",
+      "page": "/"
+    }
+  ],
+  "roles": [
+    {
+      "role": "primary_button",
+      "page": "/products/sample",
+      "width": 1280,
+      "selector": "button.product-form__submit",
+      "count": 1,
+      "styles": {
+        "color": "rgb(255, 255, 255)",
+        "background-color": "rgb(30, 58, 138)",
+        "font-family": "Inter, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "border-radius": "6px",
+        "padding": "14px 28px"
+      }
+    },
+    {
+      "role": "body_text",
+      "page": "/",
+      "width": 1280,
+      "selector": "body",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, sans-serif",
+        "font-size": "16px",
+        "line-height": "24px"
+      }
+    },
+    {
+      "role": "h1",
+      "page": "/",
+      "width": 1280,
+      "selector": "h1",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "font-family": "Fraunces, serif",
+        "font-size": "40px",
+        "font-weight": "600"
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Fraunces",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded",
+      "source": "https://fonts.gstatic.com/s/fraunces/v1/fraunces.woff2",
+      "provider": "google"
+    },
+    {
+      "family": "Inter",
+      "weight": "400",
+      "style": "normal",
+      "status": "loaded",
+      "source": "https://fonts.gstatic.com/s/inter/v1/inter.woff2",
+      "provider": "google"
+    }
+  ],
+  "logo_candidates": [
+    {
+      "kind": "header_img",
+      "src": "https://example-store.test/cdn/logo.png",
+      "file": "site/assets/logo.png",
+      "width": 240,
+      "height": 64,
+      "format": "png",
+      "alt": "Northwind Coffee"
+    }
+  ],
+  "structured_data": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Northwind Coffee",
+      "url": "https://example-store.test/",
+      "logo": "https://example-store.test/cdn/logo.png"
+    }
+  ],
+  "meta": {
+    "lang": "en",
+    "title": "Northwind Coffee",
+    "description": "Small-batch coffee, roasted to order.",
+    "theme_color": null
+  },
+  "signals": {
+    "generator": null,
+    "globals": [
+      "Shopify",
+      "Shopify.theme"
+    ],
+    "script_hosts": [
+      "cdn.shopify.com"
+    ]
+  },
+  "platform": {
+    "value": "shopify",
+    "confidence": "high",
+    "signals_used": [
+      "window.Shopify.theme present",
+      "scripts from cdn.shopify.com"
+    ]
+  },
+  "facts": [
+    {
+      "category": "returns_policy",
+      "value": "We accept returns of unopened items within 30 days of delivery.",
+      "url": "https://example-store.test/policies/refund-policy",
+      "evidence": "We accept returns of unopened items within 30 days of delivery.",
+      "page_text_file": "site/pages/refund-policy.txt"
+    }
+  ],
+  "robots": {
+    "fetched": true,
+    "disallowed": [
+      "/cart"
+    ],
+    "skipped": [
+      "https://example-store.test/cart"
+    ]
+  },
+  "capture_gaps": [
+    {
+      "url": "https://example-store.test/cart",
+      "reason": "Disallowed by robots.txt"
+    }
+  ],
+  "log": [
+    {
+      "url": "https://example-store.test/",
+      "action": "fetched"
+    },
+    {
+      "url": "https://example-store.test/policies/refund-policy",
+      "action": "fetched"
+    },
+    {
+      "url": "https://example-store.test/cart",
+      "action": "skipped_robots"
+    }
+  ]
+}

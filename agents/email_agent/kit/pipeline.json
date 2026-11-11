@@ -1,0 +1,653 @@
+{
+  "version": "1.0.0",
+  "description": "Stage order, validators, gates and artifact dependency declarations (PRD \u00a717.4). Input kinds: authoring = the model must redo the work; mechanical = the toolkit can rebuild.",
+  "stages": [
+    {
+      "id": "site",
+      "skill": "website-analyzer",
+      "validators": [
+        [
+          "validate",
+          "site"
+        ]
+      ]
+    },
+    {
+      "id": "discovery",
+      "skill": "business-discovery",
+      "validators": [
+        [
+          "validate",
+          "profile"
+        ]
+      ],
+      "gate": "profile"
+    },
+    {
+      "id": "design",
+      "skill": "design-system-extractor",
+      "validators": [
+        [
+          "validate",
+          "tokens"
+        ]
+      ]
+    },
+    {
+      "id": "plan",
+      "skill": "email-strategy-planner",
+      "requires_approval": [
+        "profile"
+      ],
+      "validators": [
+        [
+          "validate",
+          "plan"
+        ]
+      ],
+      "gate": "plan"
+    },
+    {
+      "id": "workflows",
+      "skill": "email-workflow-generator",
+      "requires_approval": [
+        "plan"
+      ],
+      "validators": [
+        [
+          "validate",
+          "workflows"
+        ]
+      ]
+    },
+    {
+      "id": "copy",
+      "skill": "email-copywriter",
+      "requires_approval": [
+        "profile",
+        "plan"
+      ],
+      "validators": [
+        [
+          "validate",
+          "content"
+        ],
+        [
+          "content",
+          "lint"
+        ]
+      ]
+    },
+    {
+      "id": "templates",
+      "skill": "email-template-builder",
+      "requires_approval": [
+        "plan"
+      ],
+      "validators": [
+        [
+          "template",
+          "lint"
+        ]
+      ]
+    },
+    {
+      "id": "audit",
+      "skill": "email-quality-auditor",
+      "validators": [
+        [
+          "validate",
+          "report"
+        ]
+      ]
+    },
+    {
+      "id": "workbook",
+      "skill": "excel-report-builder",
+      "validators": [
+        [
+          "validate",
+          "workbook"
+        ]
+      ],
+      "gate": "release"
+    },
+    {
+      "id": "handoff",
+      "skill": "integration-handoff",
+      "requires_approval": [
+        "release"
+      ],
+      "validators": [
+        [
+          "validate",
+          "handoff"
+        ]
+      ]
+    }
+  ],
+  "modes": {
+    "full": [
+      "site",
+      "discovery",
+      "design",
+      "plan",
+      "workflows",
+      "copy",
+      "templates",
+      "audit",
+      "workbook",
+      "handoff"
+    ],
+    "workflow-only": [
+      "site",
+      "discovery",
+      "plan",
+      "workflows",
+      "audit",
+      "workbook"
+    ],
+    "design-only": [
+      "site",
+      "design"
+    ],
+    "template-only": [
+      "copy",
+      "templates"
+    ],
+    "validation-only": [
+      "audit"
+    ],
+    "export-only": [
+      "workbook",
+      "handoff"
+    ],
+    "incremental": [
+      "site",
+      "discovery",
+      "design",
+      "plan",
+      "workflows",
+      "copy",
+      "templates",
+      "audit",
+      "workbook",
+      "handoff"
+    ]
+  },
+  "approvals": {
+    "profile": {
+      "after_stage": "discovery",
+      "covers": [
+        "business-profile.json"
+      ]
+    },
+    "plan": {
+      "after_stage": "plan",
+      "covers": [
+        "plan/email-plan.json"
+      ]
+    },
+    "release": {
+      "after_stage": "workbook",
+      "covers": [
+        "reports/validation-report.json"
+      ],
+      "requires_no_critical": true
+    }
+  },
+  "families": {
+    "site": [
+      {
+        "glob": "site/site-snapshot.json",
+        "schema": "site-snapshot"
+      }
+    ],
+    "profile": [
+      {
+        "glob": "business-profile.json",
+        "schema": "business-profile"
+      }
+    ],
+    "tokens": [
+      {
+        "glob": "design/brand.tokens.json",
+        "schema": "brand-tokens"
+      },
+      {
+        "glob": "design/email.tokens.json",
+        "schema": "email-tokens"
+      }
+    ],
+    "plan": [
+      {
+        "glob": "plan/email-plan.json",
+        "schema": "email-plan"
+      }
+    ],
+    "workflows": [
+      {
+        "glob": "workflows/*.workflow.json",
+        "schema": "workflow"
+      }
+    ],
+    "content": [
+      {
+        "glob": "content/*.content.json",
+        "schema": "email-content"
+      }
+    ],
+    "report": [
+      {
+        "glob": "reports/validation-report.json",
+        "schema": "validation-report"
+      }
+    ],
+    "manifest": [
+      {
+        "glob": "manifest.json",
+        "schema": "manifest"
+      }
+    ],
+    "workbook": [],
+    "handoff": []
+  },
+  "artifacts": [
+    {
+      "artifact": "site/site-snapshot.json",
+      "stage": "site",
+      "inputs": []
+    },
+    {
+      "artifact": "business-profile.json",
+      "stage": "discovery",
+      "hash_exclude": [
+        "/approval"
+      ],
+      "inputs": [
+        {
+          "path": "site/site-snapshot.json",
+          "select": "/facts",
+          "kind": "authoring",
+          "optional": true
+        },
+        {
+          "path": "site/site-snapshot.json",
+          "select": "/platform",
+          "kind": "authoring",
+          "optional": true
+        },
+        {
+          "path": "site/site-snapshot.json",
+          "select": "/meta",
+          "kind": "authoring",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "artifact": "design/brand.tokens.json",
+      "stage": "design",
+      "inputs": [
+        {
+          "path": "site/site-snapshot.json",
+          "select": "/custom_properties",
+          "kind": "authoring",
+          "optional": true
+        },
+        {
+          "path": "site/site-snapshot.json",
+          "select": "/roles",
+          "kind": "authoring",
+          "optional": true
+        },
+        {
+          "path": "site/site-snapshot.json",
+          "select": "/fonts",
+          "kind": "authoring",
+          "optional": true
+        },
+        {
+          "path": "site/site-snapshot.json",
+          "select": "/logo_candidates",
+          "kind": "authoring",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "artifact": "design/email.tokens.json",
+      "stage": "design",
+      "inputs": [
+        {
+          "path": "design/brand.tokens.json",
+          "kind": "authoring"
+        }
+      ]
+    },
+    {
+      "artifact": "design/theme.mjml",
+      "stage": "design",
+      "inputs": [
+        {
+          "path": "design/email.tokens.json",
+          "kind": "mechanical"
+        }
+      ]
+    },
+    {
+      "artifact": "design/token-preview.html",
+      "stage": "design",
+      "inputs": [
+        {
+          "path": "design/email.tokens.json",
+          "kind": "mechanical"
+        }
+      ]
+    },
+    {
+      "artifact": "plan/email-plan.json",
+      "stage": "plan",
+      "inputs": [
+        {
+          "path": "business-profile.json",
+          "select": "/business_model",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/platform",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/markets",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/languages",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/consent",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/requirements",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/integrations",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/design_direction",
+          "kind": "authoring"
+        }
+      ]
+    },
+    {
+      "artifact": "workflows/{workflow_id}.workflow.json",
+      "stage": "workflows",
+      "each": "workflow",
+      "inputs": [
+        {
+          "path": "plan/email-plan.json",
+          "select": "/workflows/{workflow_id}",
+          "kind": "authoring"
+        },
+        {
+          "path": "plan/email-plan.json",
+          "narrow": "workflow_emails",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/markets",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/business_model",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/platform",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/business_calendar",
+          "kind": "authoring"
+        }
+      ]
+    },
+    {
+      "artifact": "content/{email_id}.{lang}.content.json",
+      "stage": "copy",
+      "each": "email_lang",
+      "inputs": [
+        {
+          "path": "plan/email-plan.json",
+          "select": "/emails/{email_id}",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/voice",
+          "kind": "authoring"
+        },
+        {
+          "path": "business-profile.json",
+          "narrow": "cited_facts",
+          "kind": "authoring"
+        },
+        {
+          "path": "workflows/{workflow_id}.workflow.json",
+          "select": "/variables",
+          "kind": "authoring"
+        },
+        {
+          "path": "workflows/{workflow_id}.workflow.json",
+          "select": "/sequence_summary",
+          "kind": "authoring"
+        },
+        {
+          "path": "workflows/{workflow_id}.workflow.json",
+          "narrow": "steps_if_timing_sensitive",
+          "kind": "authoring"
+        }
+      ]
+    },
+    {
+      "artifact": "templates/{email_id}/{lang}/source.mjml",
+      "stage": "templates",
+      "each": "email_lang",
+      "inputs": [
+        {
+          "path": "content/{email_id}.{lang}.content.json",
+          "kind": "authoring"
+        },
+        {
+          "path": "plan/email-plan.json",
+          "select": "/emails/{email_id}",
+          "kind": "authoring"
+        },
+        {
+          "path": "design/email.tokens.json",
+          "select": "/layout",
+          "kind": "authoring"
+        }
+      ]
+    },
+    {
+      "artifact": "templates/{email_id}/{lang}/email.html",
+      "stage": "templates",
+      "each": "email_lang",
+      "inputs": [
+        {
+          "path": "templates/{email_id}/{lang}/source.mjml",
+          "kind": "mechanical"
+        },
+        {
+          "path": "design/theme.mjml",
+          "kind": "mechanical"
+        }
+      ]
+    },
+    {
+      "artifact": "templates/{email_id}/{lang}/email.txt",
+      "stage": "templates",
+      "each": "email_lang",
+      "inputs": [
+        {
+          "path": "content/{email_id}.{lang}.content.json",
+          "kind": "mechanical"
+        }
+      ]
+    },
+    {
+      "artifact": "previews/{email_id}/",
+      "stage": "templates",
+      "each": "email",
+      "optional": true,
+      "inputs": [
+        {
+          "path": "templates/{email_id}/*/email.html",
+          "kind": "mechanical"
+        }
+      ]
+    },
+    {
+      "artifact": "reports/validation-report.json",
+      "stage": "audit",
+      "inputs": [
+        {
+          "path": "business-profile.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "plan/email-plan.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "design/email.tokens.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "workflows/*.workflow.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "content/*.content.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "templates/*/*/source.mjml",
+          "kind": "mechanical"
+        },
+        {
+          "path": "templates/*/*/email.html",
+          "kind": "mechanical"
+        },
+        {
+          "path": "templates/*/*/email.txt",
+          "kind": "mechanical"
+        }
+      ]
+    },
+    {
+      "artifact": "reports/workbook-model.json",
+      "stage": "workbook",
+      "inputs": [
+        {
+          "path": "business-profile.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "plan/email-plan.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "design/brand.tokens.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "design/email.tokens.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "workflows/*.workflow.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "content/*.content.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "templates/*/*/email.html",
+          "kind": "mechanical"
+        },
+        {
+          "path": "reports/validation-report.json",
+          "kind": "mechanical"
+        }
+      ]
+    },
+    {
+      "artifact": "reports/{store_id}-email-automation.xlsx",
+      "stage": "workbook",
+      "inputs": [
+        {
+          "path": "reports/workbook-model.json",
+          "kind": "mechanical"
+        }
+      ]
+    },
+    {
+      "artifact": "handoff/{target}/",
+      "stage": "handoff",
+      "each": "target",
+      "inputs": [
+        {
+          "path": "business-profile.json",
+          "select": "/platform",
+          "kind": "mechanical"
+        },
+        {
+          "path": "business-profile.json",
+          "select": "/sender",
+          "kind": "mechanical"
+        },
+        {
+          "path": "workflows/*.workflow.json",
+          "kind": "mechanical"
+        },
+        {
+          "path": "templates/*/*/email.html",
+          "kind": "mechanical"
+        },
+        {
+          "path": "templates/*/*/email.txt",
+          "kind": "mechanical"
+        },
+        {
+          "path": "reports/validation-report.json",
+          "kind": "mechanical"
+        }
+      ]
+    }
+  ],
+  "handoff_targets": [
+    "klaviyo",
+    "shopify",
+    "custom-storefront",
+    "generic"
+  ]
+}
