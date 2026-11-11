@@ -106,3 +106,39 @@ Hardened client/environment/task evidence subjects, immutable slice history vers
 ## [2026-11-11] verification | Remediation closure
 
 Shared protocol, export/upgrade and adversarial regression checks passed, with current source/media inventory refreshed after reconciliation. Immutable repository snapshots preserve the new baseline. Platform application/container/editing/recovery checks are recorded in the workspace remediation report; linked-store/provider/device/browser and production acceptance are not claimed. See [[01-Repository/Client Harness]] and the consistency register.
+
+## [2026-11-11] decision | Client-specific parametric design
+
+Audited platform-native component contracts and documented adapter and token-hook
+gaps in `docs/architecture/design-system-audit.md`. Added v2.1 client design schema,
+workflow guidance and executable evidence gates with regressions. Updated
+[[01-Repository/Client Harness]] and UI consistency guidance. Live client/browser,
+provider and device verification remains pending per generated client.
+
+## [2026-11-11] verification | Parametric design harness 2.1
+
+Both 80-test harness suites pass (two Shopify-only checks skipped on WordPress);
+shared runtime parity, component static/SSR checks and strict vault lint pass.
+Reviewed drift consists of the intended harness/schema/skill/docs and new command
+changes, without component runtime changes. Reconciled notes before refreshing
+source inventory and preserving a new immutable repository fingerprint baseline.
+
+## [2026-11-11] implementation | Component audit closure
+
+Closed the documented Hero option/token gaps and all 16 WordPress hook gaps,
+with strict consumed-hook guards, a canonical platform intent contract, bounded
+ProductGrid loading/error/empty states and source-level regressions. Fixed React
+Hero line-height merging and media coverage defects found during visual review.
+Real local PHP/Gutenberg persistence, responsive/theme/state browser checks and
+local commerce regressions pass; client-specific approval/provider/device gates
+remain separate. See `docs/architecture/design-system-audit.md`.
+
+## [2026-11-11] verification | Component closure acceptance
+
+Confirmed 50 React and 61 WordPress browser assertions across mobile/tablet/desktop,
+80 harness tests per repository (two Shopify-only skips on WordPress), 71 React
+SSR families, 77 WordPress PHP/Gutenberg families and 1,472 parameter cases.
+Twenty WordPress CLI/guard regressions, local Woo purchase-path integration,
+Shopify client-readiness/database checks, full workspace typecheck and storefront
+production build pass. Refreshed source inventory and immutable baselines only
+after reconciling the reviewed component, contract, CI, test and documentation changes.

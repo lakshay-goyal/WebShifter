@@ -50,3 +50,10 @@ Use 0 workers for trivial work, 2–3 normally, up to 5 for larger independent w
 Give workers disjoint paths or worktrees, a small task packet, shared contracts and tests. Coordinator alone owns state, shared config, tokens, schemas and dependency lockfiles. Integrate and test combined changes before passing a stage. Worker leases constrain cooperating agents; they are not a sandbox. Re-plan after repeated identical failures instead of unbounded retries.
 
 A skill can have 0–1 subfolders for simple work, 1–2 for moderate work, 2–3 for complex work, with a practical maximum of 4 useful direct folders: references/, scripts/, assets/, agents/. This is a maintenance convention, not an agent-runtime limit. Do not create empty folders or duplicate whole manuals. SKILL.md stays the entry point. Workflow tasks can have any number of sequential slices; only concurrency is capped.
+
+## Client-specific parametric design
+
+Follow [the client design contract](DESIGN.md). Design approval now requires
+`client-design.json`, component/state mappings and named design review evidence.
+Run `bun run harness:design`; verification and release must prove the implementation
+matches the approved client direction and responsive/state rules.

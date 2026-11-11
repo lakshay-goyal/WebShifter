@@ -156,3 +156,10 @@ bun run harness validate
 ```
 
 CI runs pack and harness regression checks. Platform application checks remain in place. The skills require browser/provider/device evidence for selected client services; no supplied client means those checks cannot honestly be pre-certified here. This workflow does not install an actual provider, create a client database/store, import paid products or deploy a native app merely by being present. It makes those implementation tasks explicit, executable by the agent, and gated on evidence.
+
+## Client-specific parametric design
+
+Follow [the client design contract](DESIGN.md). Design approval now requires
+`client-design.json`, component/state mappings and named design review evidence.
+Run `bun run harness:design`; verification and release must prove the implementation
+matches the approved client direction and responsive/state rules.

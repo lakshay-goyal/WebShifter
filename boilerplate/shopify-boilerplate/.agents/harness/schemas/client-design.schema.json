@@ -1,0 +1,271 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "client_id",
+    "audience",
+    "direction",
+    "components",
+    "responsive",
+    "states",
+    "wireframes",
+    "figma"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "client_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "audience": {
+      "type": "object",
+      "required": [
+        "summary",
+        "sources",
+        "gender"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "gender": {
+          "type": "object",
+          "required": [
+            "relevance",
+            "target",
+            "rationale",
+            "evidence"
+          ],
+          "properties": {
+            "relevance": {
+              "enum": [
+                "relevant",
+                "not_relevant",
+                "unknown"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    },
+    "direction": {
+      "type": "object",
+      "required": [
+        "name",
+        "rationale",
+        "baseline_comparison",
+        "decisions"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "baseline_comparison": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "decisions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "dimension",
+              "choice",
+              "requirement_ids",
+              "rationale"
+            ],
+            "properties": {
+              "dimension": {
+                "enum": [
+                  "color",
+                  "typography",
+                  "composition",
+                  "imagery",
+                  "density",
+                  "motion",
+                  "content",
+                  "interaction"
+                ]
+              },
+              "choice": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "requirement_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "approach",
+          "parameters",
+          "token_bindings",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "approach": {
+            "enum": [
+              "reuse",
+              "configure",
+              "extend",
+              "custom"
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "token_bindings": {
+            "type": "object"
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "responsive": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "wireframes": {
+      "type": "object",
+      "required": [
+        "status",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "included",
+            "not_needed"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "figma": {
+      "type": "object",
+      "required": [
+        "status",
+        "reference",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "requested",
+            "not_requested",
+            "included"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Client commerce design contract"
+}

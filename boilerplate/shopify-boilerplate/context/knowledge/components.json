@@ -299,7 +299,7 @@
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "1fb07c05bc4a30d7307bd426995d9a6506e74e7197000c9bfa368cb902788371",
+      "sha256": "808bbec579fb8c94d9d3d0a6f891d8b09e8160b1b1e6ea520cae543a6c8a8af5",
       "source": "packages/components/src/actions/button.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
@@ -2005,7 +2005,7 @@
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "a3286a8daa69c088944c39d2238ae9134b35d8ddd6537b7024e535c9d7b9b602",
+      "sha256": "3ab93b0f82e5368fe0599c02cac0b643484dca1656609da6372aaca573f14a6d",
       "source": "packages/components/src/patterns/hero.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
@@ -2104,13 +2104,13 @@
       "name": "product-grid",
       "props_type_excerpts": [
         {
-          "declaration": "variant?: ProductGridVariant;\n  eyebrow?: ReactNode;\n  heading?: ReactNode;\n  description?: ReactNode;\n  /** \"View all\" destination; omit when the grid is the whole result set. */\n  action?: ReactNode;\n  /** Composed product cards. The adapter owns catalogue data and availability. */\n  items: readonly ReactNode[];\n  columns?: ProductGridColumns;\n  /** Reserves card geometry while the real result set is in flight. */\n  loading?: boolean;\n  loadingCount?: number;\n  /** Confirmed zero-result composition. Do not style it as an error. */\n  empty?: ReactNode;\n  /** Accessible label for the product list itself. */\n  listLabel?: string;",
+          "declaration": "variant?: ProductGridVariant;\n  eyebrow?: ReactNode;\n  heading?: ReactNode;\n  description?: ReactNode;\n  /** \"View all\" destination; omit when the grid is the whole result set. */\n  action?: ReactNode;\n  /** Composed product cards. The adapter owns catalogue data and availability. */\n  items: readonly ReactNode[];\n  columns?: ProductGridColumns;\n  /** Reserves card geometry while the real result set is in flight. */\n  loading?: boolean;\n  loadingCount?: number;\n  loadingLabel?: string;\n  /** Caller-supplied error/recovery UI; the adapter owns request/retry behavior. */\n  error?: ReactNode;\n  /** Confirmed zero-result composition. Do not style it as an error. */\n  empty?: ReactNode;\n  /** Accessible label for the product list itself. */\n  listLabel?: string;",
           "name": "ProductGridProps"
         }
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "802fc3a6568ec818682edabe310524dabf6ba1006c0e23f9d2c8142585a9a345",
+      "sha256": "7333e987395d7c28490103381ff652408dcd86899b43986c5b97ec631b49cfc7",
       "source": "packages/components/src/patterns/product-grid.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
@@ -2228,5 +2228,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "210f2af8aa360e3f34892fca6190f4353a0fbf3e4171ce11c84817b556427236"
+  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0"
 }

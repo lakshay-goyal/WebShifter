@@ -110,10 +110,17 @@ class HarnessTests(unittest.TestCase):
         log=self.root/f'context/evidence/{name}.log';log.write_text('verified in isolated fixture')
         rel=f'context/evidence/{name}.json'
         self.write(rel,{'outcome':'passed','stage':stage,'recorded_at':h.now(),'environment':'isolated test','source_fingerprint':h.fingerprint(self.root),'input_fingerprint':h.input_fingerprint(self.root),'checks':[{'name':'check','outcome':'passed','artifact':str(log.relative_to(self.root)),'sha256':h.digest(log.read_bytes())}]})
+        if stage in {'verify','release'}:
+            record=h.read_json(self.root/rel);record['checks'] += [{**record['checks'][0],'id':check,'name':check} for check in ['client-design-match','responsive-states']];self.write(rel,record)
         return rel
     def ready_until(self,stage):
         self.write('context/acceptance.json',{'fixture':True})
         self.write('context/review.json',{'reviewer_id':'independent-fixture','independent':True,'findings':[]})
+        contract=h.read_json(Path(h.__file__).parent/'templates/client-design.example.json');contract['client_id']='acme';contract['components'][0]['source']='context/design/brief.md'
+        self.write('context/design/client-design.json',contract)
+        for file in ['brief.md','tokens.json','page-map.json','component-map.json','state-matrix.md']:
+         path=self.root/'context/design'/file
+         if not path.exists():path.write_text('{}')
         state=h.read_state(self.root)
         state['input_domains']=h.input_domains(self.root)
         state['input_fingerprint']=h.input_fingerprint(self.root)

@@ -32,6 +32,9 @@ export interface ProductGridProps
   /** Reserves card geometry while the real result set is in flight. */
   loading?: boolean;
   loadingCount?: number;
+  loadingLabel?: string;
+  /** Caller-supplied error/recovery UI; the adapter owns request/retry behavior. */
+  error?: ReactNode;
   /** Confirmed zero-result composition. Do not style it as an error. */
   empty?: ReactNode;
   /** Accessible label for the product list itself. */
@@ -65,6 +68,8 @@ export const ProductGrid = forwardRef<HTMLElement, ProductGridProps>(
       columns = 4,
       loading = false,
       loadingCount = 4,
+      loadingLabel = "Loading products",
+      error,
       empty,
       listLabel = "Products",
       ...props
@@ -90,12 +95,14 @@ export const ProductGrid = forwardRef<HTMLElement, ProductGridProps>(
         )}
       >
         <span role="status" className="sr-only">
-          Loading products
+          {loadingLabel}
         </span>
-        {Array.from({ length: loadingCount }, (_, index) => (
+        {Array.from({ length: Number.isFinite(loadingCount) ? Math.max(1, Math.min(12, Math.floor(loadingCount))) : 4 }, (_, index) => (
           <ProductCardSkeleton key={index} />
         ))}
       </div>
+    ) : error !== undefined && error !== null ? (
+      <div data-slot="product-grid-error">{error}</div>
     ) : items.length === 0 && empty !== undefined ? (
       empty
     ) : items.length > 0 ? (
@@ -123,6 +130,7 @@ export const ProductGrid = forwardRef<HTMLElement, ProductGridProps>(
       <section
         ref={ref}
         data-slot="product-grid-section"
+        data-state={loading ? "loading" : error !== undefined && error !== null ? "error" : items.length === 0 ? "empty" : "ready"}
         data-variant={variant}
         className={cn(productGridVariants({ variant }), "grid gap-6", className)}
         {...props}

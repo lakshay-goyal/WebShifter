@@ -33,3 +33,20 @@ Evidence binds client and environment identities, named task/requirement subject
 Resume uses domain-aware invalidation and produces a bounded next-task packet. Initialization repairs missing defaults after interruption without overwriting answers. Marketplace, import/profile/solution decisions and test plans are tracked contracts. Inventory publication/search is locked, checks freshness and ranks exact matches. Scaffolding uses reviewed first-party exports and output checks; runtime updates are versioned and conflict-aware. See `.agents/harness/WORKFLOW.md` and `runtime_pack.py`.
 
 The template remains an unstarted client baseline: neither generated context nor a passing protocol simulation certifies a live dashboard/provider/native release. Changes must be verified in an isolated client with its own runtime identity.
+
+## Client-specific design gate (2026-11-11)
+
+Harness v2.1.1 requires `.agents/harness/DESIGN.md` and the client-bound design
+contract before approval. Audience evidence, gender relevance (separate from product
+genre), non-color brand choices, actual adapter parameters and responsive/state
+proof participate in design and delivery gates. See `docs/architecture/design-system-audit.md`
+for closure of the adapter/token-hook findings and scoped runtime/browser evidence.
+Client-specific approval and live provider acceptance remain per-project gates.
+
+## Component audit closure (2026-11-11)
+
+Resolved the audited Hero layout/tone differences through a tested shared intent
+contract and native slot mappings; exposed the fixed Hero/Button values as tokens;
+documented consumed hooks across all WordPress families; and added explicit
+ProductGrid request states. See `docs/architecture/design-system-audit.md` and the
+component package README for regression commands and browser fixture scope.

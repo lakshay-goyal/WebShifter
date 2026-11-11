@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import ts from "typescript";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
+import { ProductGrid, type ProductGridProps } from "../src/patterns/product-grid";
+const contract = JSON.parse(readFileSync(new URL("../contracts/commerce-ui.json", import.meta.url), "utf8"));
+const root = resolve(import.meta.dir, "..");
+const config = ts.readConfigFile(resolve(root, "tsconfig.json"), ts.sys.readFile);
+const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, root);
+const program = ts.createProgram(parsed.fileNames, parsed.options);
+const checker = program.getTypeChecker();
+const file = program.getSourceFile(resolve(root, "src/patterns/hero.tsx"))!;
+for (const [name, expected] of [["HeroVariant", contract.hero.layouts], ["HeroTone", contract.hero.tones], ["HeroHeadingTag", contract.hero.heading_elements], ["HeroMediaPosition", contract.hero.media_positions]] as const) {
+  const node = file.statements.find(n => ts.isTypeAliasDeclaration(n) && n.name.text === name)!;
+  assert(node, `Missing exported contract ${name}`);
+  const type = checker.getTypeAtLocation(node);
+  const values = (type.isUnion() ? type.types : [type]).map(t => t.isStringLiteral() ? t.value : undefined);
+  assert.deepEqual(values.sort(), [...expected].sort(), `${name} drift`);
+}
+const peer = resolve(root, "../../../wordpress/modules/components/contracts/commerce-ui.json");
+if (existsSync(peer)) assert.deepEqual(JSON.parse(readFileSync(peer, "utf8")), contract, "Cross-platform intent contract drift");
+const render = (props: ProductGridProps) => renderToStaticMarkup(createElement(ProductGrid, props));
+const loading = render({ items: [], loading: true, loadingCount: 99, loadingLabel: "Fetching fixture", error: "Must be hidden" });
+assert.equal((loading.match(/data-slot="product-grid-skeleton"/g) || []).length, 12);
+assert(loading.includes('aria-busy="true"') && loading.includes("Fetching fixture") && !loading.includes("Must be hidden"));
+const error = render({ items: [], error: "Request failed", empty: "No products" });
+assert(error.includes("Request failed") && !error.includes("No products"));
+assert(render({ items: [], empty: "No products" }).includes('data-state="empty"'));
+assert(render({ items: ["Available product"] }).includes('data-state="ready"'));
+console.log("Hero type contracts and ProductGrid state precedence/bounds passed.");

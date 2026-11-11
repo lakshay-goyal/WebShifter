@@ -292,10 +292,11 @@
       "review_depth": "static-extraction",
       "scripts": {
         "build": "turbo run build",
-        "check:design-system": "node scripts/check-design-system-parity.mjs",
+        "check:design-system": "node scripts/check-design-system-parity.mjs && bun run --cwd packages/components test:contracts",
         "dev": "turbo run dev --parallel",
         "harness": "python3 .agents/harness/cli.py",
         "harness:check": "python3 .agents/harness/validate_pack.py",
+        "harness:design": "python3 .agents/harness/cli.py validate-design",
         "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
         "harness:find": "python3 .agents/harness/inventory.py --find",
         "harness:scan": "python3 .agents/harness/cli.py scan",
@@ -304,7 +305,7 @@
         "test:client-readiness": "bun test tests/client-readiness && python3 tests/client-readiness/test_admin_database.py",
         "typecheck": "turbo run typecheck"
       },
-      "sha256": "5507b53697c5f53ee978f37a1f1ab80bf03df80aa1efad1292845174ecd67e81",
+      "sha256": "a0f26c7da3ce0736c7cd2c193da5ea7d84ab60f4d5eb969d22d07f76ff00f709",
       "source": "package.json",
       "verified": false
     },
@@ -369,11 +370,13 @@
       "name": "@agency/components",
       "review_depth": "static-extraction",
       "scripts": {
-        "test": "bun run scripts/smoke.tsx",
+        "preview": "node scripts/preview.mjs",
+        "test": "bun run scripts/smoke.tsx && bun run test:contracts",
+        "test:contracts": "bun run scripts/contracts.ts",
         "test:render": "bun run scripts/smoke.tsx",
         "typecheck": "tsc --noEmit"
       },
-      "sha256": "83626457e7eebc09b973d92b21bcd1fdf148f8f97dc80dc574a424fe66b108e9",
+      "sha256": "93a0720cb60fbe445256d4e677a0e18ef5e467a019f91655dd01f5d8ed476353",
       "source": "packages/components/package.json",
       "verified": false
     },
@@ -806,5 +809,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "210f2af8aa360e3f34892fca6190f4353a0fbf3e4171ce11c84817b556427236"
+  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0"
 }

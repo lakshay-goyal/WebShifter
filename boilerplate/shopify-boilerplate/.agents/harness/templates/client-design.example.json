@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "client_id": "example-client",
+  "audience": {
+    "summary": "Repeat buyers seeking detailed product information on mobile",
+    "sources": [
+      "context/intake/PRD.md#audience"
+    ],
+    "gender": {
+      "relevance": "unknown",
+      "target": "Not supplied",
+      "rationale": "Keep inclusive defaults; validate any gender-related preference through client research rather than guessing colors or layouts",
+      "evidence": [
+        "context/questions.md#target-audience"
+      ]
+    }
+  },
+  "direction": {
+    "name": "Information-led catalog",
+    "rationale": "Support comparison and informed purchase",
+    "baseline_comparison": "Compared with starter: prioritize specifications and compact comparisons over a promotional hero",
+    "decisions": [
+      {
+        "dimension": "composition",
+        "choice": "Information before promotional sections",
+        "requirement_ids": [
+          "R1"
+        ],
+        "rationale": "Buyers compare technical details"
+      },
+      {
+        "dimension": "typography",
+        "choice": "Readable body type with tabular product data",
+        "requirement_ids": [
+          "R1"
+        ],
+        "rationale": "Supports comparison at mobile widths"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "product-card",
+      "source": "REPLACE_WITH_PLATFORM_COMPONENT_SOURCE",
+      "approach": "configure",
+      "parameters": {
+        "variant": "horizontal"
+      },
+      "token_bindings": {},
+      "rationale": "Prioritize product information"
+    }
+  ],
+  "responsive": [
+    "mobile",
+    "desktop"
+  ],
+  "states": [
+    "default",
+    "loading",
+    "empty",
+    "error",
+    "focus",
+    "disabled"
+  ],
+  "wireframes": {
+    "status": "not_needed",
+    "rationale": "Proven shopping structure; document uncertain flows separately"
+  },
+  "figma": {
+    "status": "not_requested",
+    "reference": "context/design/brief.md",
+    "rationale": "Example only; if requested include approved desktop/mobile screens, key journey and exception states"
+  }
+}

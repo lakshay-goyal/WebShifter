@@ -16,14 +16,15 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "check:design-system": "node scripts/check-design-system-parity.mjs",
+    "check:design-system": "node scripts/check-design-system-parity.mjs && bun run --cwd packages/components test:contracts",
     "harness": "python3 .agents/harness/cli.py",
     "harness:scan": "python3 .agents/harness/cli.py scan",
     "harness:find": "python3 .agents/harness/inventory.py --find",
     "harness:check": "python3 .agents/harness/validate_pack.py",
     "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
     "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
-    "test:client-readiness": "bun test tests/client-readiness && python3 tests/client-readiness/test_admin_database.py"
+    "test:client-readiness": "bun test tests/client-readiness && python3 tests/client-readiness/test_admin_database.py",
+    "harness:design": "python3 .agents/harness/cli.py validate-design"
   },
   "devDependencies": {
     "@shopify/cli": "5.0.1",

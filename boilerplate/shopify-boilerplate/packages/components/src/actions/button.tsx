@@ -4,7 +4,7 @@ import { cn } from "../lib/cn";
 import { Check, Loader } from "../icons";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-normal rounded-[var(--ui-radius-button)] font-semibold shadow-[var(--ui-shadow-sm)] transition-colors [overflow-wrap:anywhere] ui-focus-ring disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45",
+  "inline-flex items-center justify-center gap-[var(--ui-button-gap,0.5rem)] whitespace-normal rounded-[var(--ui-radius-button)] [font-weight:var(--ui-button-font-weight,var(--ui-font-weight-semibold))] shadow-[var(--ui-shadow-sm)] transition-colors [overflow-wrap:anywhere] ui-focus-ring disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45",
   {
     variants: {
       variant: {
@@ -25,11 +25,11 @@ const buttonVariants = cva(
           "bg-[var(--ui-danger)] text-[var(--ui-danger-foreground)] hover:bg-[color-mix(in_oklab,var(--ui-danger)_88%,black)]",
       },
       size: {
-        xs: "min-h-[var(--ui-control-height-xs)] px-2.5 py-1 text-xs shadow-none",
-        sm: "min-h-[var(--ui-control-height-sm)] px-3 py-1.5 text-sm [@media(pointer:coarse)]:min-h-11",
-        md: "min-h-[var(--ui-control-height-md)] px-4 py-2.5 text-sm",
-        lg: "min-h-12 px-5 py-3 text-base",
-        xl: "min-h-14 px-6 py-4 text-lg",
+        xs: "min-h-[var(--ui-button-height,var(--ui-control-height-xs))] px-[var(--ui-button-padding-x,var(--ui-button-padding-x-xs,0.625rem))] py-[var(--ui-button-padding-y,var(--ui-button-padding-y-xs,0.25rem))] text-[length:var(--ui-button-font-size,var(--ui-font-size-xs))] shadow-none",
+        sm: "min-h-[var(--ui-button-height,var(--ui-control-height-sm))] px-[var(--ui-button-padding-x,var(--ui-button-padding-x-sm,0.75rem))] py-[var(--ui-button-padding-y,var(--ui-button-padding-y-sm,0.375rem))] text-[length:var(--ui-button-font-size,var(--ui-font-size-sm))] [@media(pointer:coarse)]:min-h-[max(2.75rem,var(--ui-button-height,var(--ui-control-height-sm)))]",
+        md: "min-h-[var(--ui-button-height,var(--ui-control-height-md))] px-[var(--ui-button-padding-x,var(--ui-button-padding-x-md,1rem))] py-[var(--ui-button-padding-y,var(--ui-button-padding-y-md,0.625rem))] text-[length:var(--ui-button-font-size,var(--ui-font-size-sm))]",
+        lg: "min-h-[var(--ui-button-height,var(--ui-control-height-lg))] px-[var(--ui-button-padding-x,var(--ui-button-padding-x-lg,1.25rem))] py-[var(--ui-button-padding-y,var(--ui-button-padding-y-lg,0.75rem))] text-[length:var(--ui-button-font-size,var(--ui-font-size-md))]",
+        xl: "min-h-[var(--ui-button-height,var(--ui-control-height-xl))] px-[var(--ui-button-padding-x,var(--ui-button-padding-x-xl,1.5rem))] py-[var(--ui-button-padding-y,var(--ui-button-padding-y-xl,1rem))] text-[length:var(--ui-button-font-size,var(--ui-font-size-lg))]",
       },
       shape: {
         default: "",
@@ -63,7 +63,7 @@ const buttonVariants = cva(
     compoundVariants: [
       {
         variant: "link",
-        class: "min-h-0 p-0 text-sm no-underline hover:underline",
+        class: "min-h-0 p-0 no-underline hover:underline",
       },
     ],
   },

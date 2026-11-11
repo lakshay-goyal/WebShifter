@@ -12,11 +12,11 @@ import { cn } from "../lib/cn";
 const heroVariants = cva("relative isolate w-full min-w-0 overflow-hidden", {
   variants: {
     variant: {
-      split: "py-[var(--ui-section-space)]",
-      centered: "py-[var(--ui-section-space)]",
+      split: "py-[var(--ui-hero-padding,var(--ui-section-space))]",
+      centered: "py-[var(--ui-hero-padding,var(--ui-section-space))]",
       overlay: "bg-[var(--ui-muted)] py-0",
-      minimal: "py-[calc(var(--ui-section-space)*0.75)]",
-      compact: "py-[calc(var(--ui-section-space)*0.5)]",
+      minimal: "py-[var(--ui-hero-padding,calc(var(--ui-section-space)*0.75))]",
+      compact: "py-[var(--ui-hero-padding,calc(var(--ui-section-space)*0.5))]",
     },
     tone: {
       transparent: "",
@@ -68,11 +68,11 @@ export interface HeroProps
 }
 
 const TITLE_SIZE: Record<HeroVariant, string> = {
-  split: "text-[clamp(2rem,4.4vw,3.5rem)]",
-  centered: "text-[clamp(2.25rem,5vw,3.75rem)]",
-  overlay: "text-[clamp(2.25rem,5vw,4rem)]",
-  minimal: "text-[clamp(1.75rem,4vw,3rem)]",
-  compact: "text-[clamp(1.5rem,3.5vw,2.25rem)]",
+  split: "text-[length:var(--ui-hero-title-size,var(--ui-hero-title-size-split,clamp(2rem,4.4vw,3.5rem)))]",
+  centered: "text-[length:var(--ui-hero-title-size,var(--ui-hero-title-size-centered,clamp(2.25rem,5vw,3.75rem)))]",
+  overlay: "text-[length:var(--ui-hero-title-size,var(--ui-hero-title-size-overlay,clamp(2.25rem,5vw,4rem)))]",
+  minimal: "text-[length:var(--ui-hero-title-size,var(--ui-hero-title-size-minimal,clamp(1.75rem,4vw,3rem)))]",
+  compact: "text-[length:var(--ui-hero-title-size,var(--ui-hero-title-size-compact,clamp(1.5rem,3.5vw,2.25rem)))]",
 };
 
 function isImageMedia(media: HeroMedia | undefined): media is HeroMediaImage {
@@ -137,7 +137,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
           {
             "data-slot": "hero-title",
             className: cn(
-              "m-0 max-w-[18ch] font-semibold leading-[1.05] tracking-[-0.02em] text-balance",
+              "m-0 max-w-[var(--ui-hero-title-width,18ch)] [font-weight:var(--ui-hero-title-weight,var(--ui-font-weight-semibold))] [line-height:var(--ui-hero-title-leading,1.05)] tracking-[var(--ui-hero-title-tracking,-0.02em)] [font-family:var(--ui-hero-title-font,var(--ui-font-heading))] text-balance",
               TITLE_SIZE[variant],
               isCentered && "mx-auto",
             ),
@@ -149,7 +149,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
           <p
             data-slot="hero-description"
             className={cn(
-              "m-0 max-w-[52ch] text-base leading-relaxed sm:text-lg",
+              "m-0 max-w-[var(--ui-hero-description-width,52ch)] text-[length:var(--ui-hero-description-size,var(--ui-font-size-md))] [line-height:var(--ui-hero-description-leading,1.625)] sm:text-[length:var(--ui-hero-description-size,var(--ui-font-size-lg))]",
               onBrand ? MUTED_ON_BRAND : "text-[var(--ui-muted-foreground)]",
               isCentered && "mx-auto",
             )}
@@ -191,7 +191,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
           data-slot="hero-media"
           data-position={mediaPosition}
           className={cn(
-            "relative min-w-0 overflow-hidden rounded-[var(--ui-radius-xl)] bg-[var(--ui-muted)]",
+            "relative min-w-0 overflow-hidden rounded-[var(--ui-hero-media-radius,var(--ui-radius-xl))] bg-[var(--ui-muted)]",
             frameClassName,
           )}
         >
@@ -208,6 +208,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
               fit="cover"
               loading="eager"
               className="h-full w-full"
+              imgClassName="absolute inset-0 size-full"
               frameClassName="h-full w-full"
             />
           ) : (
@@ -240,7 +241,8 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
                 fit="cover"
                 loading="eager"
                 className="h-full w-full"
-                frameClassName="h-full w-full"
+                imgClassName="absolute inset-0 size-full"
+              frameClassName="h-full w-full"
               />
             ) : (
               media
@@ -249,7 +251,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
           <div
             aria-hidden="true"
             data-slot="hero-scrim"
-            className="absolute inset-0 bg-[var(--ui-overlay)]"
+            className="absolute inset-0 bg-[var(--ui-hero-overlay,var(--ui-overlay))]"
           />
         </>
       ) : null;
@@ -262,7 +264,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
           {overlayLayer}
           <Container
             max="wide"
-            className="relative z-10 flex min-h-[clamp(22rem,50vw,38rem)] items-center py-[var(--ui-section-space)]"
+            className="relative z-10 flex min-h-[var(--ui-hero-min-height,clamp(22rem,50vw,38rem))] items-center py-[var(--ui-hero-padding,var(--ui-section-space))]"
           >
             <div
               className={cn(
@@ -279,7 +281,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
       layout =
         media !== undefined && media !== null ? (
           <Container max="wide">
-            <Grid columns={2} gap="lg" className="items-center">
+            <Grid columns={2} gap="lg" className="items-center gap-[var(--ui-hero-gap,var(--ui-grid-gap))]">
               <div className="min-w-0">{content}</div>
               <div
                 className={cn(
@@ -288,7 +290,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
                 )}
               >
                 {renderMedia(
-                  "aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-[4/5]",
+                  "aspect-[var(--ui-hero-media-ratio,4/3)] w-full sm:aspect-[var(--ui-hero-media-ratio,16/10)] lg:aspect-[var(--ui-hero-media-ratio,4/5)]",
                 )}
               </div>
             </Grid>
@@ -302,10 +304,10 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
       layout = (
         <Container max="wide">
           {media !== undefined && media !== null ? (
-            <Grid columns={2} gap="md" className="items-center">
+            <Grid columns={2} gap="md" className="items-center gap-[var(--ui-hero-gap,var(--ui-grid-gap))]">
               <div className="min-w-0">{content}</div>
               <div className="min-w-0">
-                {renderMedia("aspect-video w-full sm:max-w-sm sm:justify-self-end")}
+                {renderMedia("aspect-[var(--ui-hero-media-ratio,16/9)] w-full sm:max-w-sm sm:justify-self-end")}
               </div>
             </Grid>
           ) : (
@@ -323,8 +325,8 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(
           {media !== undefined && media !== null
             ? renderMedia(
                 variant === "centered"
-                  ? "mx-auto mt-10 aspect-video w-full max-w-4xl"
-                  : "mt-8 aspect-video w-full max-w-3xl",
+                  ? "mx-auto mt-10 aspect-[var(--ui-hero-media-ratio,16/9)] w-full max-w-4xl"
+                  : "mt-8 aspect-[var(--ui-hero-media-ratio,16/9)] w-full max-w-3xl",
               )
             : null}
         </Container>

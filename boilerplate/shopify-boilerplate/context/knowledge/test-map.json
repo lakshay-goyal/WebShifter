@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "210f2af8aa360e3f34892fca6190f4353a0fbf3e4171ce11c84817b556427236",
+  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0",
   "tests": [
     {
       "execution": "not_run",
@@ -19,7 +19,7 @@
       "id": ".agents/harness/tests/test_cli.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "2ef10abb4325f6c53842e6b0d70b51bbba9fe483a26e7156c63490c98bf7bd96",
+      "sha256": "4bb5dde9f0cb95bf290ff173629310347cd7e91f1b2e1b3f4d76c9cc249b5b6c",
       "source": ".agents/harness/tests/test_cli.py",
       "verified": false
     },
@@ -28,7 +28,7 @@
       "id": ".agents/harness/tests/test_review_regressions.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "53087a52d3e58ff62590c11a091477bc9e36f05f75d565ace09d02760cdb9d27",
+      "sha256": "6b5e439645a0e4caee4178cd6406eba8cc3cb503266fefa6f532d3caa7bc41b1",
       "source": ".agents/harness/tests/test_review_regressions.py",
       "verified": false
     },

@@ -1541,6 +1541,51 @@
     },
     {
       "imports": [
+        "../src/actions/button",
+        "../src/commerce/product-card",
+        "../src/feedback/alert",
+        "../src/feedback/empty-state",
+        "../src/patterns/hero",
+        "../src/patterns/product-grid",
+        "react",
+        "react-dom/client"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/preview/main.tsx"
+    },
+    {
+      "imports": [
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/scripts/browser-check.mjs"
+    },
+    {
+      "imports": [
+        "../src/patterns/product-grid",
+        "node:assert/strict",
+        "node:fs",
+        "node:path",
+        "react",
+        "react-dom/server",
+        "typescript"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/scripts/contracts.ts"
+    },
+    {
+      "imports": [
+        "../../../apps/storefront/node_modules/@tailwindcss/vite/dist/index.mjs",
+        "../../../apps/storefront/node_modules/vite/dist/node/index.js",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/scripts/preview.mjs"
+    },
+    {
+      "imports": [
         "../src/index",
         "react",
         "react-dom/server"
@@ -2504,5 +2549,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "210f2af8aa360e3f34892fca6190f4353a0fbf3e4171ce11c84817b556427236"
+  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0"
 }

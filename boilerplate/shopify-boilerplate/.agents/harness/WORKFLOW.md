@@ -64,3 +64,10 @@ Leases require a declared pending/in-progress task with owned_paths and passed d
 Each fresh client repository gets an independent project_id UUID, even if its client slug is reused. Repository clones preserve that identity; a new scaffold does not. Resume upgrades legacy identity without discarding history. Evidence from another new repository cannot pass by reusing the same slug.
 
 Resume also revalidates passed evidence record/artifact integrity and current review/verification output integrity. Evidence-only corruption or expired current acceptance marks affected stages stale even when source and inputs have not changed.
+
+## Client-specific parametric design
+
+Follow [the client design contract](DESIGN.md). Design approval now requires
+`client-design.json`, component/state mappings and named design review evidence.
+Run `bun run harness:design`; verification and release must prove the implementation
+matches the approved client direction and responsive/state rules.

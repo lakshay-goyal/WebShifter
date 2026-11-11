@@ -1,0 +1,9 @@
+@import "../../../apps/storefront/node_modules/tailwindcss/index.css";
+@import "../src/styles.css";
+@source "../src";
+@source "./main.tsx";
+body { margin: 0; font-family: system-ui; background: #f7f7f5; color: #17231d; }
+.preview-controls { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; }
+.preview-controls label { display: grid; gap: .25rem; }
+.preview-scope { margin: 1rem; padding: 1rem; background: var(--ui-background); color: var(--ui-foreground); }
+.preview-scope > section { margin-block-end: 2rem; }
