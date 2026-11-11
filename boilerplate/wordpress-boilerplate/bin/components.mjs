@@ -205,6 +205,10 @@ function checkComponent(component, strict, knownTokens) {
   const rawSlots = entriesOf(manifest.slots);
   const slots = rawSlots.map((entry, index) => checkEntry(component, 'slots', entry, index)).filter(Boolean);
 
+  if (!props.some((entry) => (entry.values?.length || 0) > 1 || entry.type === 'boolean' || (entry.min !== undefined && entry.max > entry.min))) {
+    fail(`${prefix}: expose multiple appearance/layout choices through a consumed prop`);
+  }
+
   const names = new Set();
   for (const entry of [...props, ...slots]) {
     if (names.has(entry.name)) {
@@ -382,6 +386,22 @@ function commandCatalog() {
         `| **${component.title}** | \`agency-ui/${component.id}\` | ${props} | ${slots} | ${component.customization.length} | ${component.description.replace(/\|/g, '\\|')} |`
       );
     }
+    lines.push('');
+  }
+
+  lines.push('## Variant and parameter reference', '');
+  lines.push('These values come directly from the manifests. Omitted parameters use the listed default. Layout primitives use axes such as gap, alignment and columns instead of a decorative variant.', '');
+  for (const component of components) {
+    lines.push(`### ${component.title} (\`${component.id}\`)`, '');
+    lines.push('| Parameter | Default | Allowed values / range |', '| --- | --- | --- |');
+    for (const entry of [...component.props, ...component.slots.filter((slot) => slot.values)]) {
+      const allowed = entry.values
+        ? entry.values.map((value) => `\`${String(value).replace(/\|/g, '\\|')}\``).join(', ')
+        : entry.type === 'boolean' ? '`true`, `false`'
+        : `${entry.type}${entry.min !== undefined ? ` ≥ ${entry.min}` : ''}${entry.max !== undefined ? ` ≤ ${entry.max}` : ''}`;
+      lines.push(`| \`${entry.name}\` | \`${JSON.stringify(entry.default).replace(/\|/g, '\\|')}\` | ${allowed} |`);
+    }
+    if (!component.props.length) lines.push('| — | — | Content slots and CSS variables |');
     lines.push('');
   }
 

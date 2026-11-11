@@ -4,9 +4,28 @@
   "category": "sections",
   "description": "A product review section with average score, star distribution, review list, verified badges, photos, sorting and a write-review path.",
   "icon": "star-filled",
-  "keywords": ["reviews", "rating", "product feedback", "verified", "testimonials", "distribution"],
+  "keywords": [
+    "reviews",
+    "rating",
+    "product feedback",
+    "verified",
+    "testimonials",
+    "distribution"
+  ],
   "version": "1.0.0",
   "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "standard",
+      "values": [
+        "standard",
+        "cards",
+        "compact"
+      ],
+      "description": "Divided review list, framed review cards or dense review list."
+    },
     {
       "name": "showDistribution",
       "label": "Show distribution",
@@ -64,11 +83,31 @@
       "label": "Distribution",
       "type": "array",
       "default": [
-        { "stars": 5, "count": 22, "percent": 79 },
-        { "stars": 4, "count": 3, "percent": 11 },
-        { "stars": 3, "count": 1, "percent": 4 },
-        { "stars": 2, "count": 1, "percent": 4 },
-        { "stars": 1, "count": 1, "percent": 4 }
+        {
+          "stars": 5,
+          "count": 22,
+          "percent": 79
+        },
+        {
+          "stars": 4,
+          "count": 3,
+          "percent": 11
+        },
+        {
+          "stars": 3,
+          "count": 1,
+          "percent": 4
+        },
+        {
+          "stars": 2,
+          "count": 1,
+          "percent": 4
+        },
+        {
+          "stars": 1,
+          "count": 1,
+          "percent": 4
+        }
       ],
       "control": "json",
       "description": "Histogram objects as JSON: stars, count and percent."
@@ -126,9 +165,21 @@
       "label": "Sort options",
       "type": "array",
       "default": [
-        { "value": "recent", "label": "Most recent", "selected": true },
-        { "value": "highest", "label": "Highest rating", "selected": false },
-        { "value": "lowest", "label": "Lowest rating", "selected": false }
+        {
+          "value": "recent",
+          "label": "Most recent",
+          "selected": true
+        },
+        {
+          "value": "highest",
+          "label": "Highest rating",
+          "selected": false
+        },
+        {
+          "value": "lowest",
+          "label": "Lowest rating",
+          "selected": false
+        }
       ],
       "control": "json",
       "description": "Sort option objects as JSON: value, label and selected."
@@ -156,18 +207,76 @@
     }
   },
   "customization": [
-    { "variable": "--agency-ui-reviews-summary-gap", "default": "var(--agency-ui-space-6)", "affects": "space between summary and list" },
-    { "variable": "--agency-ui-reviews-summary-average-size", "default": "var(--agency-ui-text-3xl)", "affects": "big average score scale" },
-    { "variable": "--agency-ui-reviews-summary-bar-height", "default": "0.5rem", "affects": "histogram bar height" },
-    { "variable": "--agency-ui-reviews-summary-bar-color", "default": "var(--agency-ui-color-rating)", "affects": "filled histogram bar" },
-    { "variable": "--agency-ui-reviews-summary-bar-track", "default": "var(--agency-ui-color-surface-subtle)", "affects": "empty histogram track" },
-    { "variable": "--agency-ui-reviews-summary-border", "default": "var(--agency-ui-color-border)", "affects": "review separators" },
-    { "variable": "--agency-ui-reviews-summary-muted", "default": "var(--agency-ui-color-text-muted)", "affects": "author meta and helpful line" },
-    { "variable": "--agency-ui-reviews-summary-photo-size", "default": "5rem", "affects": "review photo thumbnails" }
+    {
+      "variable": "--agency-ui-reviews-summary-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "space between summary and list"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-average-size",
+      "default": "var(--agency-ui-text-3xl)",
+      "affects": "big average score scale"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-bar-height",
+      "default": "0.5rem",
+      "affects": "histogram bar height"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-bar-color",
+      "default": "var(--agency-ui-color-rating)",
+      "affects": "filled histogram bar"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-bar-track",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "empty histogram track"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-border",
+      "default": "var(--agency-ui-color-border)",
+      "affects": "review separators"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-muted",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "author meta and helpful line"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-photo-size",
+      "default": "5rem",
+      "affects": "review photo thumbnails"
+    }
   ],
   "examples": [
-    { "showDistribution": true, "showVerified": true },
-    { "showPhotos": true, "showForm": true },
-    { "showDistribution": false, "showSort": false, "average": "0", "count": "0 reviews" }
+    {
+      "showDistribution": true,
+      "showVerified": true
+    },
+    {
+      "showPhotos": true,
+      "showForm": true
+    },
+    {
+      "showDistribution": false,
+      "showSort": false,
+      "average": "0",
+      "count": "0 reviews"
+    },
+    {
+      "showDistribution": true,
+      "showVerified": true,
+      "variant": "standard"
+    },
+    {
+      "showDistribution": true,
+      "showVerified": true,
+      "variant": "cards"
+    },
+    {
+      "showDistribution": true,
+      "showVerified": true,
+      "variant": "compact"
+    }
   ]
 }

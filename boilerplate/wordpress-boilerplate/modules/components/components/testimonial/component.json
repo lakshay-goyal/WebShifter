@@ -7,6 +7,17 @@
   "version": "1.0.0",
   "props": [
     {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "quote",
+      "values": [
+        "quote",
+        "card"
+      ],
+      "description": "Open editorial quotation or framed customer quotation."
+    },
+    {
       "name": "tone",
       "label": "Tone",
       "type": "string",
@@ -52,6 +63,12 @@
   },
   "customization": [],
   "examples": [
-    {}
+    {},
+    {
+      "variant": "quote"
+    },
+    {
+      "variant": "card"
+    }
   ]
 }

@@ -3,7 +3,7 @@ title: "Agency UI Components service"
 type: "reference"
 updated: "2026-11-11"
 status: "repository-observation"
-summary: "Theme-agnostic component package: 74 components spanning primitives, commerce, six layouts and storefront patterns exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
+summary: "Theme-agnostic component package: 77 components spanning primitives, commerce, six layouts and storefront patterns exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
 sources: []
 repo_paths: ["modules/components/module.json", "modules/components/README.md", "modules/components/components.php", "modules/components/docs/COMPONENT-CATALOG.md"]
 tags: ["wordpress", "05-services", "design-system", "components"]
@@ -79,7 +79,7 @@ The package covers the full design-system component set. The generated
 
 | Category | Components |
 |---|---|
-| Actions | `button`, `icon-button`, `link` |
+| Actions | `button`, `button-group`, `icon-button`, `link` |
 | Forms | `field`, `text-input`, `textarea`, `select`, `checkbox`, `radio`, `switch`, `file-input`, `range`, `date-input`, `search-input` |
 | Navigation | `header`, `breadcrumbs`, `pagination`, `tabs`, `disclosure-nav`, `stepper` |
 | Feedback | `alert`, `toast`, `progress`, `skeleton`, `empty-state` |
@@ -174,7 +174,24 @@ documents the renderer variables, escaping rules and dead-prop check.
 
 ## Storefront expansion (2026-11-11)
 
-The current registry contains 74 components (480 props, 517 slots), adding Container, Stack, Cluster, Grid, Section, Sidebar and nine content/storefront patterns. The `storefront` product-card variant follows Shopify's product-first media/title/price layout. See [[01-Repository/Storefront Parity]] and the generated component catalogue.
+The initial storefront expansion contained 74 components (480 props, 517 slots), adding Container, Stack, Cluster, Grid, Section, Sidebar and nine content/storefront patterns. The `storefront` product-card variant follows Shopify's product-first media/title/price layout. See [[01-Repository/Storefront Parity]] and the generated component catalogue.
 
 
 Current commerce integration and verification: [[01-Repository/Storefront Parity]]. Read the owning module README and [ecommerce coverage](../../docs/architecture/ecommerce-features.md) for the native section, class, checkout and client-reuse contracts.
+
+
+## Component reuse audit (2026-11-11)
+
+The registry now contains **77 components, 497 props, 524 slots and 742 documented
+CSS hooks**. Every family has multiple appearance/layout choices. Added native
+button-group composition and layout variants for feature-grid, FAQ, testimonial,
+trust-signals, pricing-comparison, media-gallery, reviews-summary and shop-toolbar.
+Existing defaults are preserved. The catalogue now lists each parameter's allowed
+values/default; `/design-system/` compares layouts with component/theme/density
+filters. See [[01-Repository/Component Reuse Audit]] and the
+[client reuse guide](../../docs/architecture/component-reuse.md).
+
+`bun run components:variants` verifies every enum, boolean, numeric bound and
+example through PHP and serialized Gutenberg content (1,451 cases), invalid enum
+fallback and nested action propagation. This is structural runtime evidence, not
+proof of every visual/interactive combination.

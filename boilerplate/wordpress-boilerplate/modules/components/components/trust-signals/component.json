@@ -7,6 +7,17 @@
   "version": "1.0.0",
   "props": [
     {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "plain",
+      "values": [
+        "plain",
+        "band"
+      ],
+      "description": "Open icon list or framed reassurance band."
+    },
+    {
       "name": "tone",
       "label": "Tone",
       "type": "string",
@@ -28,6 +39,15 @@
         "start",
         "center"
       ]
+    },
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "description": "Desktop columns; 0 uses automatic responsive sizing. Small screens stack."
     }
   ],
   "slots": {
@@ -52,6 +72,12 @@
   },
   "customization": [],
   "examples": [
-    {}
+    {},
+    {
+      "variant": "plain"
+    },
+    {
+      "variant": "band"
+    }
   ]
 }

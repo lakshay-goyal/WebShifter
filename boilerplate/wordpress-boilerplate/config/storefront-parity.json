@@ -305,6 +305,9 @@
     },
     "variant-picker": {
       "component": "variant-picker"
+    },
+    "button-group": {
+      "component": "button-group"
     }
   }
 }

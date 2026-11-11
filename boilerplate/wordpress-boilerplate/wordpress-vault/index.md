@@ -24,6 +24,7 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 
 ## 01-Repository
 
+- [[01-Repository/Component Reuse Audit]] — Variant gaps closed, client tuning workflow and bounded rendering verification.
 - [[01-Repository/Capability Matrix]] — Separate catalogue, composition, runtime enablement, dependencies, and verification.
 - [[01-Repository/Code Map]] — Locate authoritative configuration, behavior, presentation, infrastructure, and generated output.
 - [[01-Repository/Composition and Settings]] — Keep client selection, typed settings, runtime environment reads, and generated output consistent.
@@ -80,7 +81,7 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 - [[05-Services/cdn]] — Edge cache integration: Cloudflare/Fastly/custom purges on content changes, extra response headers and a preview cache-bypass cookie.
 - [[05-Services/comments]] — Controls comment windows, pingbacks, author website fields, existing comment visibility and the comments admin menu.
 - [[05-Services/commerce]] — Storefront domain layer: catalogue queries and filters, money formatting, cart and coupon mutation, wishlist, customer auth, checkout state, orders and address book, with REST routes and section adapters.
-- [[05-Services/components]] — Theme-agnostic component package: 59 design-system primitives and 14 full e-commerce sections as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets.
+- [[05-Services/components]] — Theme-agnostic library: 77 component families with variants, PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets.
 - [[05-Services/consent]] — Accessible cookie consent banner with category preferences, a cookie/localStorage store, a window.agencyConsent API and script deferral by category.
 - [[05-Services/core]] — Foundation block: runtime helpers, a health endpoint and the read-only block inspector in wp-admin. Every composition includes it.
 - [[05-Services/crm-webhooks]] — Outbound JSON webhooks for orders, users, forms and published content, with HMAC signatures, background retries and a private delivery log.

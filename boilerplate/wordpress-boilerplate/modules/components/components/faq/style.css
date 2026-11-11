@@ -5,3 +5,8 @@
 .agency-ui-faq h2 { font-size:1.75rem;font-weight:500;line-height:1.2;margin:0 0 1rem; }
 .agency-ui-faq details {padding:1rem 0;border-bottom:1px solid var(--agency-ui-color-border);}
 .agency-ui-faq summary {cursor:pointer;min-height:2rem;}
+
+.agency-ui-faq__items { min-inline-size: 0; }
+@media (min-width: 48rem) {
+  .agency-ui-faq[data-variant="split"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--agency-ui-faq-gap, var(--agency-ui-space-8)); align-items: start; }
+}

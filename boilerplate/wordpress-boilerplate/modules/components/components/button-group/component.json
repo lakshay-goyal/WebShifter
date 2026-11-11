@@ -1,0 +1,27 @@
+{
+  "id": "button-group",
+  "title": "Button group",
+  "category": "actions",
+  "description": "Compose shared buttons into separated or attached action groups with responsive wrapping.",
+  "icon": "button",
+  "props": [
+    {"name":"variant","label":"Variant","type":"string","default":"separated","values":["separated","attached"],"description":"Space actions apart or join their edges."},
+    {"name":"direction","label":"Direction","type":"string","default":"horizontal","values":["horizontal","vertical"],"description":"Arrange actions across a row or in a column."},
+    {"name":"align","label":"Alignment","type":"string","default":"start","values":["start","center","end"],"description":"Position the group within its available width."},
+    {"name":"size","label":"Button size","type":"string","default":"md","values":["sm","md","lg"],"description":"Shared size passed to every nested button."},
+    {"name":"disabled","label":"Disabled","type":"boolean","default":false,"description":"Disable every action while preserving each action's own disabled setting."}
+  ],
+  "slots": {
+    "label":{"type":"string","default":"Actions","label":"Accessible group label","format":"text"},
+    "buttons":{"type":"array","default":[],"label":"Buttons","description":"Button argument objects: label, url, variant, iconName, iconPosition, disabled, buttonType and other button props."}
+  },
+  "customization":[
+    {"variable":"--agency-ui-button-group-gap","default":"var(--agency-ui-gap)","affects":"Space between separated actions"},
+    {"variable":"--agency-ui-button-group-radius","default":"var(--agency-ui-radius-control)","affects":"Outer corners of attached actions"}
+  ],
+  "examples":[
+    {"buttons":[{"label":"Primary action"},{"label":"Secondary action","variant":"outline"}]},
+    {"variant":"attached","buttons":[{"label":"First action","variant":"outline"},{"label":"Second action","variant":"outline"}]},
+    {"direction":"vertical","buttons":[{"label":"Primary action"},{"label":"Secondary action","variant":"outline"}]}
+  ]
+}

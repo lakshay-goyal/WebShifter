@@ -5,7 +5,7 @@ ports the complete Starter Shifter design-system component library into
 WordPress as **one manifest, one PHP renderer and one dynamic Gutenberg block per
 component**, with a tunable CSS-variable layer instead of hard-coded branding.
 
-- **76 components** across actions, forms, navigation, feedback, content,
+- **77 components** across actions, forms, navigation, feedback, content,
   commerce, overlays, six layout primitives and storefront patterns.
 - **Shadcn-style props**: `variant`, `size`, `tone`, `shape`, `state`,
   `align`, `loading`, `disabled`, `selected`, `density`-aware tokens and more,
@@ -18,6 +18,10 @@ component**, with a tunable CSS-variable layer instead of hard-coded branding.
 - **Safe by default.** Every prop is normalised, every template escapes its
   output, icons come from a trusted set and there are no scripts or remote
   requests in render templates.
+
+See the [client reuse guide](../../docs/architecture/component-reuse.md) for niche
+recipes, the reviewed variant gaps, and preview controls. The generated catalogue
+lists every allowed parameter value and default.
 
 ## Layout
 
@@ -281,6 +285,7 @@ docker run --rm -v "$PWD":/app -w /app php:8.3-cli sh -c \
 bun run agency sync
 bun run components:smoke
 bun run components:gallery
+bun run components:variants
 ```
 
 ## Catalogue

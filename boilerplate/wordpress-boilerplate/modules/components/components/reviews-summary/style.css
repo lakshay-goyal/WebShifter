@@ -253,3 +253,7 @@
     justify-items: start;
   }
 }
+
+.agency-ui-reviews-summary[data-variant="cards"] .agency-ui-reviews-summary__review { padding: var(--agency-ui-card-padding); border: var(--agency-ui-border-thin) solid var(--agency-ui-reviews-summary-border); border-radius: var(--agency-ui-radius-card); }
+.agency-ui-reviews-summary[data-variant="compact"] { --agency-ui-reviews-summary-gap: var(--agency-ui-space-3); --agency-ui-reviews-summary-average-size: var(--agency-ui-text-2xl); }
+.agency-ui-reviews-summary[data-variant="compact"] .agency-ui-reviews-summary__review { gap: var(--agency-ui-space-1); padding-block: var(--agency-ui-space-2); }

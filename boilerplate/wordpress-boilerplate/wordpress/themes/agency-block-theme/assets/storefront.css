@@ -126,3 +126,14 @@ body.admin-bar .wp-site-blocks > .wp-block-template-part:first-child {top:32px;}
 .woocommerce-Reviews textarea,.woocommerce-Reviews input:not([type=checkbox]):not([type=submit]),.woocommerce-Reviews select {box-sizing:border-box;max-width:100%;min-height:44px;padding:.625rem;border:1px solid var(--wp--preset--color--border-strong);border-radius:8px;font:inherit;}
 .woocommerce-Reviews textarea {display:block;width:100%;}
 .woocommerce-Reviews input[type=submit] {background:var(--wp--preset--color--primary);color:#fff;border:0;border-radius:8px;min-height:44px;padding:.625rem 1rem;font:inherit;cursor:pointer;}
+
+/* Component comparison controls and isolated brand-preview surfaces. */
+.storefront-gallery-controls { display:flex; flex-wrap:wrap; gap:1rem; align-items:end; margin-block:1.5rem; }
+.storefront-gallery-controls label { display:grid; gap:.4rem; min-inline-size:0; max-inline-size:100%; }
+.storefront-gallery-controls select,.storefront-gallery-controls button { font:inherit; min-block-size:44px; max-inline-size:100%; padding:.5rem .75rem; border:1px solid var(--wp--preset--color--border); border-radius:var(--wp--custom--radius--md,8px); background:var(--wp--preset--color--base); color:var(--wp--preset--color--contrast); }
+.storefront-gallery-controls :focus-visible { outline:2px solid var(--wp--preset--color--primary); outline-offset:3px; }
+.storefront-gallery-scope { background:var(--agency-ui-color-canvas); color:var(--agency-ui-color-text); font-family:var(--agency-ui-font-body); padding-inline:1rem; min-inline-size:0; }
+.storefront-gallery-variants { display:grid; gap:2rem; }
+.storefront-gallery-variant { min-inline-size:0; }
+.storefront-gallery-variant > h3 { font-size:.875rem; font-family:monospace; margin-block:0 1rem; }
+.storefront-gallery-example > details { margin-block-start:1.5rem; overflow-wrap:anywhere; }

@@ -121,3 +121,16 @@ controls and editor/static previews. Verified PHP/JS/CLI checks, HTTP native
 purchase flow, desktop/390px layouts, Small ×2 browser add-to-cart and matching
 Mini-Cart state, test-cart removal and full-screen gallery. No merchant product
 content changed; no commit/push. Shopify remained untouched.
+
+## [2026-11-11] decision | Shared component variants across WordPress clients
+
+Compared native component manifests/renderers/styles with sibling Shopify shared
+components. Added ButtonGroup plus eight larger-pattern variant sets, preserving
+old defaults. Published every parameter value/default in the generated catalogue,
+added read-only gallery brand/layout comparisons and a client/niche reuse guide.
+Filed [[01-Repository/Component Reuse Audit]] and reconciled the service/index
+counts to 77 components. Static/CLI/PHP checks, 1,451 PHP/Gutenberg parameter cases,
+77-component smoke/gallery, 67 storefront checks and the local native purchase
+path pass. Browser accessibility content was inspected; screenshot/responsive QA
+remains unverified due browser-tool failure. Inspected repository drift before
+capturing the new immutable baseline; no sibling Shopify source was changed.

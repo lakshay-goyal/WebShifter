@@ -4,9 +4,28 @@
   "category": "sections",
   "description": "The results bar above a catalogue: result count, filter trigger, sort select, grid/list view switch and removable active-filter chips.",
   "icon": "filter",
-  "keywords": ["toolbar", "sort", "results", "filter chips", "view switch", "catalogue"],
+  "keywords": [
+    "toolbar",
+    "sort",
+    "results",
+    "filter chips",
+    "view switch",
+    "catalogue"
+  ],
   "version": "1.0.0",
   "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "compact",
+        "panel"
+      ],
+      "description": "Standard, dense or framed sort and filter toolbar; sticky remains independent."
+    },
     {
       "name": "sticky",
       "label": "Sticky",
@@ -69,10 +88,26 @@
       "label": "Sort options",
       "type": "array",
       "default": [
-        { "value": "featured", "label": "Featured", "selected": true },
-        { "value": "newest", "label": "Newest", "selected": false },
-        { "value": "price-asc", "label": "Price: low to high", "selected": false },
-        { "value": "price-desc", "label": "Price: high to low", "selected": false }
+        {
+          "value": "featured",
+          "label": "Featured",
+          "selected": true
+        },
+        {
+          "value": "newest",
+          "label": "Newest",
+          "selected": false
+        },
+        {
+          "value": "price-asc",
+          "label": "Price: low to high",
+          "selected": false
+        },
+        {
+          "value": "price-desc",
+          "label": "Price: high to low",
+          "selected": false
+        }
       ],
       "control": "json",
       "description": "Sort option objects as JSON: value, label and selected."
@@ -81,15 +116,30 @@
       "label": "Current view",
       "type": "string",
       "default": "grid",
-      "values": ["grid", "list"],
+      "values": [
+        "grid",
+        "list"
+      ],
       "description": "Active view. The matching view option is marked current."
     },
     "viewOptions": {
       "label": "View options",
       "type": "array",
       "default": [
-        { "value": "grid", "label": "Grid", "icon": "grid", "selected": true, "url": "/shop?view=grid" },
-        { "value": "list", "label": "List", "icon": "list", "selected": false, "url": "/shop?view=list" }
+        {
+          "value": "grid",
+          "label": "Grid",
+          "icon": "grid",
+          "selected": true,
+          "url": "/shop?view=grid"
+        },
+        {
+          "value": "list",
+          "label": "List",
+          "icon": "list",
+          "selected": false,
+          "url": "/shop?view=list"
+        }
       ],
       "control": "json",
       "description": "View option objects as JSON: value, label, trusted icon, selected and url."
@@ -105,7 +155,12 @@
       "label": "Active filters",
       "type": "array",
       "default": [
-        { "key": "category", "label": "Bags", "value": "bags", "removeUrl": "/shop" }
+        {
+          "key": "category",
+          "label": "Bags",
+          "value": "bags",
+          "removeUrl": "/shop"
+        }
       ],
       "control": "json",
       "description": "Active filter chips as JSON: key, label, value and removeUrl."
@@ -140,17 +195,71 @@
     }
   },
   "customization": [
-    { "variable": "--agency-ui-shop-toolbar-gap", "default": "var(--agency-ui-space-3)", "affects": "space between toolbar groups" },
-    { "variable": "--agency-ui-shop-toolbar-padding-y", "default": "var(--agency-ui-space-3)", "affects": "vertical padding" },
-    { "variable": "--agency-ui-shop-toolbar-padding-x", "default": "0", "affects": "inline padding" },
-    { "variable": "--agency-ui-shop-toolbar-border", "default": "var(--agency-ui-color-border)", "affects": "bottom rule and chip frame" },
-    { "variable": "--agency-ui-shop-toolbar-background", "default": "var(--agency-ui-color-surface)", "affects": "sticky surface fill" },
-    { "variable": "--agency-ui-shop-toolbar-chip-radius", "default": "var(--agency-ui-radius-pill)", "affects": "active filter chip radius" },
-    { "variable": "--agency-ui-shop-toolbar-label-color", "default": "var(--agency-ui-color-text-muted)", "affects": "result and sort label ink" }
+    {
+      "variable": "--agency-ui-shop-toolbar-gap",
+      "default": "var(--agency-ui-space-3)",
+      "affects": "space between toolbar groups"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-padding-y",
+      "default": "var(--agency-ui-space-3)",
+      "affects": "vertical padding"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-padding-x",
+      "default": "0",
+      "affects": "inline padding"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-border",
+      "default": "var(--agency-ui-color-border)",
+      "affects": "bottom rule and chip frame"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "sticky surface fill"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-chip-radius",
+      "default": "var(--agency-ui-radius-pill)",
+      "affects": "active filter chip radius"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-label-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "result and sort label ink"
+    }
   ],
   "examples": [
-    { "sticky": false, "resultLabel": "24 products" },
-    { "sticky": true, "showView": false, "resultLabel": "8 results" },
-    { "showFiltersButton": false, "showActive": false, "resultLabel": "All products" }
+    {
+      "sticky": false,
+      "resultLabel": "24 products"
+    },
+    {
+      "sticky": true,
+      "showView": false,
+      "resultLabel": "8 results"
+    },
+    {
+      "showFiltersButton": false,
+      "showActive": false,
+      "resultLabel": "All products"
+    },
+    {
+      "sticky": false,
+      "resultLabel": "24 products",
+      "variant": "default"
+    },
+    {
+      "sticky": false,
+      "resultLabel": "24 products",
+      "variant": "compact"
+    },
+    {
+      "sticky": false,
+      "resultLabel": "24 products",
+      "variant": "panel"
+    }
   ]
 }

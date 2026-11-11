@@ -194,3 +194,6 @@
     inline-size: 100%;
   }
 }
+
+.agency-ui-shop-toolbar[data-variant="compact"] { --agency-ui-shop-toolbar-gap: var(--agency-ui-space-2); --agency-ui-shop-toolbar-padding-y: var(--agency-ui-space-1); font-size: var(--agency-ui-text-xs); }
+.agency-ui-shop-toolbar[data-variant="panel"] { --agency-ui-shop-toolbar-padding-x: var(--agency-ui-space-4); border: var(--agency-ui-border-thin) solid var(--agency-ui-shop-toolbar-border); border-radius: var(--agency-ui-radius-card); background: var(--agency-ui-shop-toolbar-background); }

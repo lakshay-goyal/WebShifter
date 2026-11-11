@@ -7,6 +7,17 @@
   "version": "1.0.0",
   "props": [
     {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "stacked",
+      "values": [
+        "stacked",
+        "split"
+      ],
+      "description": "Stack the heading above disclosures or place it beside them on wide screens."
+    },
+    {
       "name": "tone",
       "label": "Tone",
       "type": "string",
@@ -51,6 +62,12 @@
   },
   "customization": [],
   "examples": [
-    {}
+    {},
+    {
+      "variant": "stacked"
+    },
+    {
+      "variant": "split"
+    }
   ]
 }

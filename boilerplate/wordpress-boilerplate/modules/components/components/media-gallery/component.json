@@ -7,6 +7,18 @@
   "version": "1.0.0",
   "props": [
     {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "grid",
+      "values": [
+        "grid",
+        "stacked",
+        "featured"
+      ],
+      "description": "Equal grid, single-column story or a full-width lead image followed by a grid."
+    },
+    {
       "name": "columns",
       "label": "Columns",
       "type": "integer",
@@ -24,8 +36,28 @@
       "label": "Content"
     }
   },
-  "customization": [],
+  "customization": [
+    {
+      "variable": "--agency-ui-media-gallery-gap",
+      "default": "1rem",
+      "affects": "Space between images"
+    },
+    {
+      "variable": "--agency-ui-media-gallery-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "Image corners"
+    }
+  ],
   "examples": [
-    {}
+    {},
+    {
+      "variant": "grid"
+    },
+    {
+      "variant": "stacked"
+    },
+    {
+      "variant": "featured"
+    }
   ]
 }

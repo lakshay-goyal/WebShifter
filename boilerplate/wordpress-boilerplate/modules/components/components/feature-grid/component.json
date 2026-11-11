@@ -7,6 +7,19 @@
   "version": "1.0.0",
   "props": [
     {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "minimal",
+      "values": [
+        "minimal",
+        "cards",
+        "bordered",
+        "icon-left"
+      ],
+      "description": "Minimal list, elevated cards, outlined cards or icons beside text."
+    },
+    {
       "name": "tone",
       "label": "Tone",
       "type": "string",
@@ -28,6 +41,15 @@
         "start",
         "center"
       ]
+    },
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "description": "Desktop columns; 0 uses automatic responsive sizing. Small screens stack."
     }
   ],
   "slots": {
@@ -52,6 +74,18 @@
   },
   "customization": [],
   "examples": [
-    {}
+    {},
+    {
+      "variant": "minimal"
+    },
+    {
+      "variant": "cards"
+    },
+    {
+      "variant": "bordered"
+    },
+    {
+      "variant": "icon-left"
+    }
   ]
 }

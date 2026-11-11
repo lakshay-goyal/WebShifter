@@ -4,6 +4,18 @@
   "description": "Client-defined price/plan cards with real links; payment and subscription behavior remains WooCommerce-owned.",
   "props": [
     {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "cards",
+      "values": [
+        "cards",
+        "table",
+        "compact"
+      ],
+      "description": "Plan cards, semantic comparison table or dense plan cards."
+    },
+    {
       "name": "columns",
       "type": "integer",
       "default": 3,
@@ -33,7 +45,7 @@
   "customization": [],
   "examples": [
     {
-      "title": "Example plans \u2014 presentation only",
+      "title": "Example plans — presentation only",
       "plans": [
         {
           "title": "Example A",
@@ -46,6 +58,54 @@
           "actionUrl": "/shop/"
         }
       ]
+    },
+    {
+      "title": "Example plans — presentation only",
+      "plans": [
+        {
+          "title": "Example A",
+          "price": "20 / month (example)",
+          "description": "Replace with client product data.",
+          "features": [
+            "Example feature"
+          ],
+          "actionLabel": "Browse products",
+          "actionUrl": "/shop/"
+        }
+      ],
+      "variant": "cards"
+    },
+    {
+      "title": "Example plans — presentation only",
+      "plans": [
+        {
+          "title": "Example A",
+          "price": "20 / month (example)",
+          "description": "Replace with client product data.",
+          "features": [
+            "Example feature"
+          ],
+          "actionLabel": "Browse products",
+          "actionUrl": "/shop/"
+        }
+      ],
+      "variant": "table"
+    },
+    {
+      "title": "Example plans — presentation only",
+      "plans": [
+        {
+          "title": "Example A",
+          "price": "20 / month (example)",
+          "description": "Replace with client product data.",
+          "features": [
+            "Example feature"
+          ],
+          "actionLabel": "Browse products",
+          "actionUrl": "/shop/"
+        }
+      ],
+      "variant": "compact"
     }
   ]
 }
