@@ -71,10 +71,6 @@
         [
           "validate",
           "content"
-        ],
-        [
-          "content",
-          "lint"
         ]
       ]
     },

@@ -65,7 +65,7 @@ export async function check({ store, root, files, load, pipeline, schemaInvalid 
 Families: `site, profile, tokens, plan, workflows, content, report, workbook, handoff, manifest`.
 
 `manifest record --store <id> --stage <stage> [--only <ids>]` runs the stage's validators from `pipeline.json`
-(`validate <family>`; plus `content lint` for copy and `template lint` for templates), then records every existing
+(`validate <family>` for every stage except templates, which uses `template lint`; `content lint` is the same rule set as `validate content` with an `--email` filter, so all deterministic content checks live in `kit/lib/rules/content.mjs`), then records every existing
 artifact of the stage that has no critical finding: its hash and the hashes of its declared inputs. A stage with a
 critical finding is recorded `failed`. `--failed --reason` records a failure explicitly. Stage status is computed:
 `complete` only when every expected artifact is `current`.
