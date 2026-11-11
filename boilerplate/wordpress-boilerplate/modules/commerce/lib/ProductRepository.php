@@ -29,7 +29,7 @@ final class ProductRepository
      */
     public static function query(array $args = []): array
     {
-        $perPage = max(1, min(100, (int) ($args['per_page'] ?? Settings::int('catalog_page_size', 12))));
+        $perPage = Pagination::size($args['per_page'] ?? null, Settings::int('catalog_page_size', 12));
         $page = max(1, (int) ($args['page'] ?? 1));
         [$orderby, $order] = self::mapOrderby((string) ($args['orderby'] ?? 'featured'), (string) ($args['order'] ?? ''));
 
@@ -59,7 +59,7 @@ final class ProductRepository
             'order' => $order,
         ];
 
-        $search = trim((string) ($args['search'] ?? ''));
+        $search = Search::normalize((string) ($args['search'] ?? ''));
         if ($search !== '') {
             // WC_Product_Query accepts s; search is kept for readability and
             // for third-party query filters that inspect the argument.
@@ -98,6 +98,15 @@ final class ProductRepository
         $exclude = array_values(array_filter(array_map('absint', (array) ($args['exclude'] ?? []))));
         if ($exclude !== []) {
             $query['exclude'] = $exclude;
+        }
+
+        $query['visibility'] = $search !== '' ? 'search' : 'catalog';
+        if (get_option('woocommerce_hide_out_of_stock_items') === 'yes' && $stock !== 'out_of_stock') { $query['stock_status'] = 'instock'; }
+        if (!empty($args['on_sale'])) {
+            $saleIds = array_map('absint', wc_get_product_ids_on_sale());
+            $saleIds = $include ? array_values(array_intersect($include, $saleIds)) : $saleIds;
+            if (!$saleIds) { return ['items' => [], 'total' => 0, 'pages' => 0, 'page' => $page, 'per_page' => $perPage]; }
+            $query['include'] = $saleIds;
         }
 
         $metaQuery = [];
@@ -157,7 +166,15 @@ final class ProductRepository
             $query['tax_query'] = $taxQuery;
         }
 
-        $result = wc_get_products($query);
+        // Scope the WordPress-only password constraint to this public query.
+        $publicQuery = static function (array $wpArgs, array $queryVars): array {
+            if (!empty($queryVars['agency_public_catalog'])) { $wpArgs['has_password'] = false; }
+            return $wpArgs;
+        };
+        $query['agency_public_catalog'] = true;
+        add_filter('woocommerce_product_data_store_cpt_get_products_query', $publicQuery, 10, 2);
+        try { $result = wc_get_products($query); }
+        finally { remove_filter('woocommerce_product_data_store_cpt_get_products_query', $publicQuery, 10); }
         if (!is_object($result) || !isset($result->products)) {
             return null;
         }
@@ -191,9 +208,10 @@ final class ProductRepository
             'order' => $order,
             'fields' => 'ids',
             'ignore_sticky_posts' => true,
+            'has_password' => false,
         ];
 
-        $search = trim((string) ($args['search'] ?? ''));
+        $search = Search::normalize((string) ($args['search'] ?? ''));
         if ($search !== '') {
             $queryArgs['s'] = $search;
         }
@@ -283,7 +301,7 @@ final class ProductRepository
         }
 
         $product = function_exists('wc_get_product') ? wc_get_product($id) : get_post($id);
-        if (!is_object($product)) {
+        if (!is_object($product) || get_post_type($id) !== 'product' || get_post_status($id) !== 'publish' || (string) get_post_field('post_password', $id) !== '') {
             return null;
         }
 
@@ -391,23 +409,7 @@ final class ProductRepository
             }
         }
 
-        $variations = [];
-        if (method_exists($product, 'get_children') && $product->get_type() === 'variable') {
-            foreach (array_slice((array) $product->get_children(), 0, 30) as $variationId) {
-                $variation = function_exists('wc_get_product') ? wc_get_product((int) $variationId) : null;
-                if (!is_object($variation)) {
-                    continue;
-                }
-                $variations[] = [
-                    'id' => (int) $variation->get_id(),
-                    'price' => (float) $variation->get_price(),
-                    'regular_price' => (float) $variation->get_regular_price(),
-                    'sale_price' => (float) $variation->get_sale_price(),
-                    'in_stock' => method_exists($variation, 'is_in_stock') ? (bool) $variation->is_in_stock() : true,
-                    'attributes' => method_exists($variation, 'get_variation_attributes') ? (array) $variation->get_variation_attributes() : [],
-                ];
-            }
-        }
+        $variations = Variants::forProduct($product);
 
         $ratingCounts = [];
         if (method_exists($product, 'get_rating_counts')) {
@@ -595,26 +597,7 @@ final class ProductRepository
      */
     public static function related(int $id, int $limit = 4): array
     {
-        $limit = max(1, min(24, $limit));
-
-        if (function_exists('wc_get_related_products')) {
-            $ids = array_values(array_filter(array_map('absint', (array) wc_get_related_products($id, $limit))));
-            if ($ids !== []) {
-                $result = self::query(['include' => $ids, 'per_page' => $limit, 'orderby' => 'include']);
-                return $result['items'];
-            }
-        }
-
-        $product = self::find($id);
-        $categories = array_map(static fn (array $term): string => (string) $term['slug'], (array) ($product['categories'] ?? []));
-        $result = self::query([
-            'category' => $categories,
-            'exclude' => [$id],
-            'per_page' => $limit,
-            'orderby' => 'newest',
-        ]);
-
-        return $result['items'];
+        return Recommendations::products($id, $limit);
     }
 
     /**
@@ -622,12 +605,7 @@ final class ProductRepository
      */
     public static function search(string $term, int $limit = 8): array
     {
-        $term = trim($term);
-        if ($term === '') {
-            return [];
-        }
-
-        return self::query(['search' => $term, 'per_page' => $limit])['items'];
+        return Search::products($term, $limit);
     }
 
     /**

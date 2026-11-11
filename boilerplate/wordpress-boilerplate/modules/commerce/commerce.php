@@ -32,6 +32,11 @@ unset($agency_commerce_url);
 require_once __DIR__ . '/lib/Permission.php';
 require_once __DIR__ . '/lib/Settings.php';
 require_once __DIR__ . '/lib/Money.php';
+require_once __DIR__ . '/lib/Pagination.php';
+require_once __DIR__ . '/lib/Search.php';
+require_once __DIR__ . '/lib/Recommendations.php';
+require_once __DIR__ . '/lib/Variants.php';
+require_once __DIR__ . '/lib/Validation.php';
 require_once __DIR__ . '/lib/ProductRepository.php';
 require_once __DIR__ . '/lib/Collections.php';
 require_once __DIR__ . '/lib/RecentlyViewed.php';
@@ -62,6 +67,11 @@ final class Plugin
         }
 
         add_action('init', [$this, 'init']);
+        add_action('woocommerce_init', [Checkout::class, 'registerFields']);
+        add_filter('pre_option_woocommerce_enable_guest_checkout', static fn ($value) => Settings::bool('checkout_guest', true) ? $value : 'no');
+        foreach (['woocommerce_enable_myaccount_registration', 'woocommerce_enable_signup_and_login_from_checkout'] as $option) {
+            add_filter('pre_option_' . $option, static fn ($value) => Settings::bool('auth_allow_registration', true) ? $value : 'no');
+        }
         add_action('template_redirect', [RecentlyViewed::class, 'track'], 21);
         add_action('wp_enqueue_scripts', [$this, 'enqueueAssets'], 20);
         add_action('admin_notices', [$this, 'maybeRenderMissingWooNotice']);

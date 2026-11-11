@@ -8,7 +8,12 @@
     "apps/storefront/app/components/Footer.tsx": "9d411d2d042565cf8187334baebeaffbf938cd89dad0a3fd26fb684e673a3ceb",
     "apps/storefront/app/components/sections/index.ts": "0755e331e7d96f10035c77d7d01194270675148b99d8b1eb643abd25cecba70b",
     "packages/components/src/layouts/index.ts": "7431ef1e140f8f6c5045ca2b004a80edb3d73aa864163805fc123a49f9dc27d7",
-    "packages/components/src/patterns/index.ts": "727e6d996d5e5086b33fdaeb31dcb660f79949bb3ea9e41d67b3a01582927d85"
+    "packages/components/src/patterns/index.ts": "727e6d996d5e5086b33fdaeb31dcb660f79949bb3ea9e41d67b3a01582927d85",
+    "packages/components/src/patterns/hero.tsx": "a3286a8daa69c088944c39d2238ae9134b35d8ddd6537b7024e535c9d7b9b602",
+    "packages/components/src/styles.css": "46379f72eb420e74308dd1a6cbb5d8cc0adeb145367b9faa4d8f3db69f4a0755",
+    "apps/storefront/app/components/sections/section-intro.tsx": "0db7ccc8b33f0264a61510338d0eaec42e9607bda2b10beb2b0be251106c319a",
+    "apps/storefront/app/components/sections/hero-section.tsx": "ebf394d75b6a5e3eb16e9aeba75879357dd8bcea15123616877a3b7e949f15e5",
+    "apps/storefront/app/components/sections/product-grid-section.tsx": "18e0867b30684a81079026b9a1d0c69297caa61011809d958eeae9bf48b34470"
   },
   "colors": {
     "base": "#ffffff",
@@ -50,7 +55,8 @@
     "value-props",
     "testimonials",
     "rich-text",
-    "product-reviews"
+    "product-reviews",
+    "trust-badges"
   ],
   "layouts": [
     "container",
@@ -75,6 +81,230 @@
     "Rest",
     "Settings",
     "Templates",
-    "Wishlist"
-  ]
+    "Wishlist",
+    "Pagination",
+    "Recommendations",
+    "Search",
+    "Validation",
+    "Variants"
+  ],
+  "templates": [
+    "front-page",
+    "archive-product",
+    "single-product",
+    "taxonomy-product_cat",
+    "taxonomy-product_tag",
+    "taxonomy-product_attribute",
+    "product-search-results",
+    "page-cart",
+    "page-checkout",
+    "page-my-account",
+    "order-confirmation"
+  ],
+  "componentEquivalents": {
+    "accordion": {
+      "component": "accordion"
+    },
+    "alert": {
+      "component": "alert"
+    },
+    "auth-form": {
+      "component": "auth-form"
+    },
+    "avatar": {
+      "component": "avatar"
+    },
+    "badge": {
+      "component": "badge"
+    },
+    "breadcrumbs": {
+      "component": "breadcrumbs"
+    },
+    "button": {
+      "component": "button"
+    },
+    "card": {
+      "component": "card"
+    },
+    "cart-item": {
+      "component": "cart-item"
+    },
+    "cart-summary": {
+      "component": "order-summary"
+    },
+    "checkbox": {
+      "component": "checkbox"
+    },
+    "cluster": {
+      "component": "cluster"
+    },
+    "collection-filters": {
+      "component": "product-filters"
+    },
+    "consent-banner": {
+      "module": "consent"
+    },
+    "container": {
+      "component": "container"
+    },
+    "dashboard-toolbar": {
+      "component": "shop-toolbar"
+    },
+    "date-input": {
+      "component": "date-input"
+    },
+    "delivery-promise": {
+      "component": "delivery-promise"
+    },
+    "dialog": {
+      "component": "dialog"
+    },
+    "disclosure-nav": {
+      "component": "disclosure-nav"
+    },
+    "divider": {
+      "component": "divider"
+    },
+    "drawer": {
+      "component": "drawer"
+    },
+    "empty-state": {
+      "component": "empty-state"
+    },
+    "faq": {
+      "component": "faq"
+    },
+    "feature-grid": {
+      "component": "feature-grid"
+    },
+    "field": {
+      "component": "field"
+    },
+    "file-input": {
+      "component": "file-input"
+    },
+    "form-validation": {
+      "component": "form-validation"
+    },
+    "grid": {
+      "component": "grid"
+    },
+    "header": {
+      "component": "header"
+    },
+    "hero": {
+      "component": "hero"
+    },
+    "icon": {
+      "component": "icon"
+    },
+    "icon-button": {
+      "component": "icon-button"
+    },
+    "image": {
+      "component": "image"
+    },
+    "link": {
+      "component": "link"
+    },
+    "list": {
+      "component": "list"
+    },
+    "media-gallery": {
+      "component": "media-gallery"
+    },
+    "order-status": {
+      "component": "order-list"
+    },
+    "pagination": {
+      "component": "pagination"
+    },
+    "price": {
+      "component": "price"
+    },
+    "pricing-comparison": {
+      "component": "pricing-comparison"
+    },
+    "product-card": {
+      "component": "product-card"
+    },
+    "product-grid": {
+      "component": "product-grid"
+    },
+    "progress": {
+      "component": "progress"
+    },
+    "purchase-panel": {
+      "component": "product-detail"
+    },
+    "quantity-selector": {
+      "component": "quantity-selector"
+    },
+    "radio": {
+      "component": "radio"
+    },
+    "range": {
+      "component": "range"
+    },
+    "rating": {
+      "component": "rating"
+    },
+    "search-input": {
+      "component": "search-input"
+    },
+    "section": {
+      "component": "section"
+    },
+    "select": {
+      "component": "select"
+    },
+    "sidebar": {
+      "component": "sidebar"
+    },
+    "site-footer": {
+      "component": "site-footer"
+    },
+    "skeleton": {
+      "component": "skeleton"
+    },
+    "stack": {
+      "component": "stack"
+    },
+    "stat": {
+      "component": "stat"
+    },
+    "stepper": {
+      "component": "stepper"
+    },
+    "switch": {
+      "component": "switch"
+    },
+    "table": {
+      "component": "table"
+    },
+    "tabs": {
+      "component": "tabs"
+    },
+    "testimonial": {
+      "component": "testimonial"
+    },
+    "text-input": {
+      "component": "text-input"
+    },
+    "textarea": {
+      "component": "textarea"
+    },
+    "toast": {
+      "component": "toast"
+    },
+    "tooltip": {
+      "component": "tooltip"
+    },
+    "trust-signals": {
+      "component": "trust-signals"
+    },
+    "variant-picker": {
+      "component": "variant-picker"
+    }
+  }
 }

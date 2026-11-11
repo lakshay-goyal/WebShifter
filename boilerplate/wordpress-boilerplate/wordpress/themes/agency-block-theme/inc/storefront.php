@@ -2,6 +2,7 @@
 /** Presentation adapters. Woo domain logic stays in modules/commerce. */
 declare(strict_types=1);
 if (!defined('ABSPATH')) { exit; }
+require_once __DIR__ . '/section-contracts.php';
 
 function agency_storefront_ready(): bool {
     return class_exists('\Agency\Modules\Commerce\ProductRepository') && function_exists('agency_component') && function_exists('wc_get_product');
@@ -20,6 +21,8 @@ function agency_storefront_sections(): array {
         'testimonial' => 'Testimonial', 'promo-banner' => 'Promo banner', 'newsletter' => 'Newsletter',
         'product-accordion' => 'Product accordion', 'free-shipping' => 'Free shipping',
         'value-props' => 'Value propositions', 'testimonials' => 'Testimonials', 'rich-text' => 'Rich text',
+        'trust-badges' => 'Trust badges',
+        'pricing-comparison' => 'Pricing comparison', 'recommendations' => 'Recommendations',
         'gallery' => 'Section gallery', 'design-system' => 'Component gallery',
     ];
 }
@@ -32,7 +35,6 @@ function agency_storefront_render(string $section, array $args = []): string {
         return '<p>' . esc_html__('Enable the commerce and components services for the storefront.', 'agency-block-theme') . '</p>';
     }
     if (!isset(agency_storefront_sections()[$section])) { return ''; }
-    $args = array_filter($args, static fn ($value): bool => $value !== '' && $value !== 0);
     ob_start();
     // Section names come from the fixed registry, never a request-supplied path.
     $file = get_theme_file_path('/sections/' . $section . '.php');
@@ -48,38 +50,35 @@ function agency_storefront_shared_section(string $section, array $args): string 
         return $section === 'product-details' ? get_the_password_form(get_post($id)) : '';
     }
     switch ($section) {
-        case 'product-details':
-            // Woo's native add-to-cart form resolves variation IDs, stock and nonces.
-            $product = wc_get_product($id);
-            if (!$product || !$product->is_visible()) { return ''; }
-            $GLOBALS['product'] = $product;
+        case 'product-reviews':
+            if (!\Agency\Modules\Commerce\Settings::bool('enable_reviews', true) || !\Agency\Modules\Commerce\ProductRepository::find($id)) { return ''; }
+            if (!is_singular('product') || get_queried_object_id() !== $id) { return $templates::reviews($id, $args + ['showForm' => false, 'showSort' => false]); }
+            $previousProduct = $GLOBALS['product'] ?? null;
+            $GLOBALS['product'] = wc_get_product($id);
             ob_start();
-            do_action('woocommerce_before_single_product');
-            echo '<div class="storefront-pdp">';
-            echo agency_storefront_render('product-gallery', ['productId' => $id]);
-            echo '<div class="storefront-purchase"><h1>' . esc_html($product->get_name()) . '</h1>';
-            echo '<div class="storefront-price">' . wp_kses_post($product->get_price_html()) . '</div>';
-            echo wp_kses_post(wpautop($product->get_short_description()));
-            woocommerce_template_single_add_to_cart();
-            echo '<details><summary>' . esc_html__('Product details', 'agency-block-theme') . '</summary>' . wp_kses_post(wpautop($product->get_description())) . '</details>';
-            echo '</div></div>';
-            $related = \Agency\Modules\Commerce\ProductRepository::related($id, 4);
-            if ($related) { echo agency_storefront_render('product-grid', ['title' => __('You may also like', 'agency-block-theme'), 'include' => array_column($related, 'id'), 'limit' => 4]); }
-            do_action('woocommerce_after_single_product');
-            return (string) ob_get_clean();
-        case 'product-gallery':
-            $product = \Agency\Modules\Commerce\ProductRepository::find($id);
-            if (!$product) { return ''; }
-            $images = array_values(array_filter(array_merge([$product['image'] ?? null], $product['gallery'] ?? [])));
-            return agency_component('media-gallery', ['columns' => 1, 'images' => $images]);
-        case 'product-reviews': return $templates::reviews($id, $args);
+            try { comments_template(); return (string) ob_get_clean(); }
+            finally { $GLOBALS['product'] = $previousProduct; }
         case 'product-accordion':
             $product = wc_get_product($id);
             if (!$product || !$product->is_visible()) { return ''; }
             return agency_component('faq', ['title' => __('Product details', 'agency-block-theme'), 'items' => [['question' => __('Description', 'agency-block-theme'), 'answer' => wp_strip_all_tags($product->get_description())]]]);
-        case 'value-props': return agency_component('feature-grid', $args);
-        case 'testimonials': return agency_component('testimonial', $args);
-        case 'rich-text': return '<section class="storefront-container storefront-section">' . wp_kses_post((string) ($args['content'] ?? '<p>Add your store content in the block editor.</p>')) . '</section>';
+        case 'recommendations':
+            $limit = max(1, min(24, (int) ($args['limit'] ?? 4)));
+            $strategy = (string) ($args['strategy'] ?? 'related');
+            $items = $strategy === 'cart' ? \Agency\Modules\Commerce\Recommendations::forCart($limit) : \Agency\Modules\Commerce\Recommendations::products($id, $limit, $strategy);
+            return $items ? agency_storefront_render('product-grid', $args + ['title' => __('You may also like', 'agency-block-theme'), 'include' => array_column($items, 'id'), 'limit' => $limit, 'orderby' => 'include']) : '';
+        case 'value-props': return agency_component('feature-grid', $args + ['items' => []]);
+        case 'trust-badges': return agency_component('trust-signals', $args + ['items' => []]);
+        case 'testimonials':
+            if (empty($args['items'])) { return ''; }
+            $html = '<section class="storefront-container storefront-section">';
+            if (!empty($args['title'])) { $html .= '<h2>' . esc_html($args['title']) . '</h2>'; }
+            $html .= '<div class="storefront-testimonials" style="--storefront-columns:' . max(1, min(4, (int) ($args['columns'] ?? 3))) . '">';
+            foreach (array_slice((array) $args['items'], 0, 24) as $item) {
+                if (is_array($item) && !empty($item['quote'])) { $html .= agency_component('testimonial', $item + ['author' => '', 'role' => '']); }
+            }
+            return $html . '</div></section>';
+        case 'rich-text': return '<section class="storefront-container storefront-section">' . (!empty($args['title']) ? '<h2>' . esc_html($args['title']) . '</h2>' : '') . wp_kses_post((string) ($args['content'] ?? '')) . '</section>';
         case 'filters': return $templates::filters($args);
         case 'cart-summary': return $templates::orderSummary($args);
         case 'wishlist': return $templates::wishlist($args);
@@ -92,7 +91,7 @@ function agency_storefront_shared_section(string $section, array $args): string 
             return agency_component('progress', ['value' => (int) ($shipping['progress'] ?? 0), 'label' => (string) ($shipping['message'] ?? '')]);
         case 'recently-viewed':
             $ids = \Agency\Modules\Commerce\RecentlyViewed::ids($id);
-            return $ids ? agency_storefront_render('product-grid', ['title' => __('Recently viewed', 'agency-block-theme'), 'include' => array_slice($ids, 0, 4)]) : '';
+            return $ids ? agency_storefront_render('product-grid', $args + ['title' => __('Recently viewed', 'agency-block-theme'), 'include' => array_slice($ids, 0, max(1, min(24, (int) ($args['limit'] ?? 4)))), 'orderby' => 'include']) : '';
         case 'newsletter':
             $form = apply_filters('agency_storefront_newsletter_form', '');
             // No fake subscription endpoint or success message.
@@ -107,14 +106,11 @@ add_action('init', static function (): void {
         $attrs = is_array($attrs) ? $attrs : [];
         return agency_storefront_render((string) ($attrs['section'] ?? 'home'), $attrs);
     });
-    foreach (agency_storefront_sections() as $id => $title) {
+    wp_register_script('agency-storefront-editor', get_theme_file_uri('/assets/storefront-editor.js'), ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render'], (string) filemtime(get_theme_file_path('/assets/storefront-editor.js')), true);
+    foreach (agency_storefront_contracts() as $id => $contract) {
         register_block_type('agency-storefront/' . $id, [
-            'api_version' => 3, 'title' => $title, 'category' => 'agency-commerce',
-            'attributes' => [
-                'title' => ['type' => 'string', 'default' => ''],
-                'limit' => ['type' => 'integer', 'default' => 8],
-                'productId' => ['type' => 'integer', 'default' => 0],
-            ],
+            'api_version' => 3, 'title' => $contract['title'], 'category' => 'agency-commerce',
+            'attributes' => agency_storefront_attributes($contract),
             'supports' => ['html' => false, 'align' => ['wide', 'full']],
             'editor_script' => 'agency-storefront-editor',
             'render_callback' => static fn (array $attrs): string => agency_storefront_render($id, $attrs),
@@ -123,8 +119,10 @@ add_action('init', static function (): void {
 });
 
 add_action('enqueue_block_editor_assets', static function (): void {
-    wp_enqueue_script('agency-storefront-editor', get_theme_file_uri('/assets/storefront-editor.js'), ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render'], '1.0.0', true);
-    wp_add_inline_script('agency-storefront-editor', 'window.agencyStorefrontSections=' . wp_json_encode(agency_storefront_sections()) . ';', 'before');
+    wp_enqueue_script('agency-storefront-editor');
+    wp_add_inline_script('agency-storefront-editor', 'window.agencyStorefrontSections=' . wp_json_encode(agency_storefront_contracts()) . ';', 'before');
+    wp_enqueue_style('agency-block-theme', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
+    wp_enqueue_style('agency-storefront-editor', get_theme_file_uri('/assets/storefront.css'), ['agency-block-theme'], (string) filemtime(get_theme_file_path('/assets/storefront.css')));
 });
 
 add_filter('block_categories_all', static function (array $categories): array {
@@ -134,7 +132,19 @@ add_filter('block_categories_all', static function (array $categories): array {
 
 add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_style('agency-storefront', get_theme_file_uri('/assets/storefront.css'), ['agency-block-theme'], (string) filemtime(get_theme_file_path('/assets/storefront.css')));
-    if (function_exists('is_product') && is_product()) { wp_enqueue_script('wc-add-to-cart-variation'); }
+    if (function_exists('is_product') && is_product()) {
+        wp_enqueue_style('agency-product', get_theme_file_uri('/assets/product.css'), ['agency-storefront'], (string) filemtime(get_theme_file_path('/assets/product.css')));
+        // The legacy Woo gallery is explicitly hosted by our native block theme.
+        wp_enqueue_script('wc-flexslider');
+        wp_enqueue_script('wc-zoom');
+        wp_enqueue_script('wc-photoswipe-ui-default');
+        wp_enqueue_style('photoswipe-default-skin');
+        wp_enqueue_script('wc-single-product');
+        wp_enqueue_script('wc-add-to-cart-variation');
+        wp_enqueue_script('agency-product', get_theme_file_uri('/assets/product.js'), ['wc-single-product', 'wc-add-to-cart-variation'], (string) filemtime(get_theme_file_path('/assets/product.js')), true);
+        wp_localize_script('agency-product', 'agencyProduct', ['decrease' => __('Decrease quantity', 'agency-block-theme'), 'increase' => __('Increase quantity', 'agency-block-theme'), 'quantity' => __('Quantity', 'agency-block-theme'), 'selection' => __('Choose an option', 'agency-block-theme')]);
+        add_action('wp_footer', 'woocommerce_photoswipe');
+    }
     if (is_page(['sections', 'design-system'])) { wp_enqueue_style('agency-ui-base'); }
 });
 

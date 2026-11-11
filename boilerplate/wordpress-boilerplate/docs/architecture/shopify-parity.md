@@ -2,7 +2,7 @@
 
 Reviewed against the sibling Shopify source on 2026-11-11. Shopify was read only.
 `config/storefront-parity.json` preserves the reviewed source hashes and the
-20 section types. Refresh the snapshot deliberately when the reference changes.
+21 section types. Refresh the snapshot deliberately when the reference changes.
 
 | Shopify ownership | WordPress counterpart |
 |---|---|
@@ -19,12 +19,12 @@ Reviewed against the sibling Shopify source on 2026-11-11. Shopify was read only
 | Shopify Functions/extensions | Native Woo hooks, service modules and WordPress plugins, with provider-specific activation |
 
 Presentation follows the reviewed Shopify source: Inter/system fonts, evergreen
-`#126747`, warm `#f8f7f3` canvas, white surfaces, 1216px container, 20px gutters,
+`#126747`, warm `#f8f7f3` canvas, white surfaces, 1216px header/20px header gutters, 1280px section containers/16px section gutters,
 64px header, 44px controls, 8px controls/12px media, 4:5 product cards. Home has
 hero -> new arrivals -> category grid. Search/account/cart share that chrome.
 Catalogue content and product photography come from the selected Woo store.
 
-The native component library has 74 components; six layouts and nine content
+The native component library has 76 components; six layouts and nine content
 patterns were added to the prior 59-component library. The existing commerce
 sections and all service modules remain independently reusable. Shopify's
 section catalogue maps directly to `agency-storefront/<type>` for:
@@ -32,7 +32,7 @@ section catalogue maps directly to `agency-storefront/<type>` for:
 `hero`, `product-grid`, `collection-grid`, `product-details`, `product-gallery`,
 `product-accordion`, `filters`, `breadcrumbs`, `faq`, `newsletter`, `footer`,
 `promo-banner`, `recently-viewed`, `wishlist`, `free-shipping`, `cart-summary`,
-`value-props`, `testimonials`, `rich-text`, `product-reviews`.
+`value-props`, `testimonials`, `rich-text`, `product-reviews`, `trust-badges`.
 
 Live adapters use the commerce domain classes. `agency-ui/*` components offer
 richer appearance/content configuration; core Gutenberg blocks compose arbitrary
@@ -43,9 +43,7 @@ The default theme uses Woo's official Mini-Cart, Cart and Checkout Blocks and
 native product variation forms. This preserves gateway scripts, Store API
 nonces, cart sessions, stock validation, address fields and order storage. The
 legacy custom commerce renderers remain available, but are not substituted for
-the native checkout. Classic checkout field filters in `modules/woocommerce`
-remain classic-only; Block Checkout field extensions need Woo's supported
-additional-field API.
+the native checkout. Company/phone policy now uses native Woo option filters for both checkout surfaces. Optional order consent uses Woo's supported additional-field API.
 
 A newsletter form requires the `agency_storefront_newsletter_form` filter;
 without one the live section is omitted. Customer testimonials and commercial
@@ -60,3 +58,14 @@ Official references reviewed:
 - [Woo template hierarchy](https://developer.woocommerce.com/docs/theming/block-theme-development/template-hierarchy/)
 - [Woo product page theming](https://developer.woocommerce.com/docs/theming/block-theme-development/product-page-theming/)
 - [Dynamic WordPress blocks](https://developer.wordpress.org/block-editor/getting-started/fundamentals/static-dynamic-rendering/)
+
+
+The current section contract is `inc/section-contracts.php`, shared by PHP and
+Gutenberg. The home seed is three independently editable blocks (migration 2).
+All 68 reference component files have native counterparts in the parity map;
+see [full ecommerce coverage and client recipes](ecommerce-features.md). The
+library now includes pricing comparison and accessible form validation, and
+20 commerce service classes. Additional native templates cover category, tag,
+attribute, product search, account and gated order confirmation. The hero and
+section spacing follow the currently used `HeroSection`/shared patterns; the
+older unused Shopify `HomeHero` file is not the typography reference.

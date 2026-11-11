@@ -1,0 +1,51 @@
+{
+  "id": "pricing-comparison",
+  "title": "Pricing comparison",
+  "description": "Client-defined price/plan cards with real links; payment and subscription behavior remains WooCommerce-owned.",
+  "props": [
+    {
+      "name": "columns",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 4,
+      "label": "Columns",
+      "description": "Desktop card columns."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Heading"
+    },
+    "plans": {
+      "type": "array",
+      "default": [],
+      "format": "text",
+      "label": "Plans (title, price, description, features, actionLabel, actionUrl, highlighted)"
+    }
+  },
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "customization": [],
+  "examples": [
+    {
+      "title": "Example plans \u2014 presentation only",
+      "plans": [
+        {
+          "title": "Example A",
+          "price": "20 / month (example)",
+          "description": "Replace with client product data.",
+          "features": [
+            "Example feature"
+          ],
+          "actionLabel": "Browse products",
+          "actionUrl": "/shop/"
+        }
+      ]
+    }
+  ]
+}

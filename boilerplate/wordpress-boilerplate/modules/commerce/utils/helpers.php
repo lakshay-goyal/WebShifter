@@ -358,3 +358,28 @@ if (!function_exists('agency_commerce_is_woo_active')) {
         return class_exists('\WooCommerce') || defined('WC_VERSION');
     }
 }
+
+if (!function_exists('agency_commerce_recommendations')) {
+    function agency_commerce_recommendations(int $productId, int $limit = 4, string $strategy = 'related'): array
+    {
+        return \Agency\Modules\Commerce\Recommendations::products($productId, $limit, $strategy);
+    }
+}
+if (!function_exists('agency_commerce_cross_sells')) {
+    function agency_commerce_cross_sells(int $limit = 4): array
+    {
+        return \Agency\Modules\Commerce\Recommendations::forCart($limit);
+    }
+}
+if (!function_exists('agency_commerce_variant')) {
+    function agency_commerce_variant(int $productId, array $selection): ?array
+    {
+        return \Agency\Modules\Commerce\Variants::match($productId, $selection);
+    }
+}
+if (!function_exists('agency_commerce_validate_form')) {
+    function agency_commerce_validate_form(array $values, array $schema): array
+    {
+        return \Agency\Modules\Commerce\Validation::form($values, $schema);
+    }
+}

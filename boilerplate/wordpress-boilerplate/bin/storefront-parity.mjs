@@ -17,6 +17,11 @@ assert.deepEqual(theme.settings.color.palette, generated.settings.color.palette,
 const sectionRegistry = readFileSync(join(root, 'wordpress/themes/agency-block-theme/inc/storefront.php'), 'utf8');
 for (const section of reference.sections) assert(sectionRegistry.includes(`'${section}' =>`), `Missing storefront section: ${section}`);
 for (const id of reference.layouts) assert(existsSync(join(root, 'modules/components/components', id, 'component.json')), `Missing layout: ${id}`);
+for (const id of reference.templates || []) assert(existsSync(join(root, 'wordpress/themes/agency-block-theme/templates', id + '.html')), `Missing commerce template: ${id}`);
+for (const [name, equivalent] of Object.entries(reference.componentEquivalents || {})) {
+  const path = equivalent.component ? `modules/components/components/${equivalent.component}/component.json` : `modules/${equivalent.module}/module.json`;
+  assert(existsSync(join(root, path)), `Missing Shopify component counterpart: ${name}`);
+}
 const commerceSelected = read('agency.config.json').modules?.includes('commerce');
 if (commerceSelected || existsSync(join(root, 'modules/commerce'))) {
   for (const cls of reference.commerceClasses) assert(existsSync(join(root, 'modules/commerce/lib', cls + '.php')), `Missing commerce class: ${cls}`);

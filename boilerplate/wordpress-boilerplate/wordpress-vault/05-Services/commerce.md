@@ -1,7 +1,7 @@
 ---
 title: "Commerce Services service"
 type: "reference"
-updated: "2026-11-09"
+updated: "2026-11-11"
 status: "repository-observation"
 summary: "Reusable WooCommerce domain layer: catalogue queries and filters, money formatting, cart and coupon mutation, wishlist, customer auth, checkout state, orders and address book, with REST routes and section adapters."
 sources: ["woo-hpos"]
@@ -151,3 +151,6 @@ sign-off.
 - [modules/commerce/commerce.php](<../../modules/commerce/commerce.php>)
 - [modules/commerce/lib](<../../modules/commerce/lib>)
 - [modules/commerce/utils](<../../modules/commerce/utils>)
+
+
+Current commerce integration and verification: [[01-Repository/Storefront Parity]]. Read the owning module README and [ecommerce coverage](../../docs/architecture/ecommerce-features.md) for the native section, class, checkout and client-reuse contracts.

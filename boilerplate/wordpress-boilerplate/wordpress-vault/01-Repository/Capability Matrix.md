@@ -51,7 +51,7 @@ The baseline selects 19 modules from 28 real service modules. `_template` is exc
 - Backup schedule/retention/off-host/encryption/alerts/restore: platform operations, not implemented by policy declarations alone.
 - Translation engine: choose/configure an integration; multilingual helpers only route/tag/switch.
 - Decoupled frontend and authenticated preview/revalidation receiver: separate app work.
-- Checkout Block field parity: separate supported Woo field API; classic filters are insufficient.
+- Native Checkout company/phone policy and optional order consent are implemented; arbitrary client fields still use the supported Woo additional-fields API.
 - MCP authenticated transport/client session: verify actual adapter/runtime integration.
 - Custom Interactivity stores, Binding sources, Typebot, ERP-specific connectors: not implemented by this vault.
 

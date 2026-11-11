@@ -31,6 +31,9 @@ $privacy = agency_seed_page('privacy-policy', 'Privacy Policy', file_get_content
 update_option('wp_page_for_privacy_policy', $privacy);
 agency_seed_page('accessibility', 'Accessibility', file_get_contents($contentDir . '/accessibility.html'), $legacy);
 if ($commerce) {
+    // A development preview must remain browsable after Woo's first admin init.
+    // Production launch/visibility remains a merchant-controlled Woo setting.
+    if (wp_get_environment_type() === 'development') { update_option('woocommerce_coming_soon', 'no'); }
     agency_seed_page('about', 'About', file_get_contents($contentDir . '/about.html'), $legacy);
     agency_seed_page('contact', 'Contact', file_get_contents($contentDir . '/contact.html'), $legacy);
     WC_Install::create_pages(); // Official Cart/Checkout blocks and account endpoint setup.
@@ -100,6 +103,6 @@ if ($commerce) {
         }
     }
 }
-update_option('agency_storefront_seed_version', '1');
+update_option('agency_storefront_seed_version', '2');
 flush_rewrite_rules();
 WP_CLI::success('Starter content ready. Existing client edits and catalogues preserved.');

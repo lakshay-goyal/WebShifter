@@ -1,7 +1,7 @@
 ---
 title: "Security Hardening service"
 type: "reference"
-updated: "2026-11-08"
+updated: "2026-11-11"
 status: "repository-observation"
 summary: "Hardens WordPress defaults: XML-RPC, version disclosure, user enumeration, login brute force, security headers and optional HTTPS enforcement."
 sources: ["hardening"]
@@ -28,7 +28,7 @@ These are **manifest defaults**, not resolved client/environment values. Inspect
 |---|---|---|---|---|
 | `enabled` | boolean | `true` |  | Turn the security hardening block on or off without removing it from the composition. |
 | `disable_xmlrpc` | boolean | `true` |  | Disable the XML-RPC endpoint and remove all XML-RPC methods, including pingbacks. |
-| `remove_version` | boolean | `true` |  | Remove the WordPress generator tag and version query arguments from front-end assets. |
+| `remove_version` | boolean | `true` |  | Remove generator/core version disclosure while preserving theme/plugin asset cache keys. |
 | `disable_file_editor` | boolean | `true` |  | Define DISALLOW_FILE_EDIT so administrators cannot edit theme and plugin PHP from wp-admin. |
 | `disable_user_enumeration` | boolean | `true` |  | Block REST user listings for guests, remove the users sitemap and stop author-ID scanning. |
 | `security_headers` | boolean | `true` |  | Send X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options and optional HSTS headers. |
@@ -125,3 +125,6 @@ Extracted from the PHP entry; constants/dynamic names and nested files need dire
 - [modules/security/module.json](<../../modules/security/module.json>)
 - [modules/security/README.md](<../../modules/security/README.md>)
 - [modules/security/security.php](<../../modules/security/security.php>)
+
+
+Current commerce integration and verification: [[01-Repository/Storefront Parity]]. Read the owning module README and [ecommerce coverage](../../docs/architecture/ecommerce-features.md) for the native section, class, checkout and client-reuse contracts.

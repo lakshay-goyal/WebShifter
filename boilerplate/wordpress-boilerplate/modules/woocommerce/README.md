@@ -12,8 +12,8 @@ it is missing and otherwise leaves the store untouched.
 | `enabled` | boolean | `true` | Master switch |
 | `declare_hpos_compatibility` | boolean | `true` | Declare `custom_order_tables` compatibility on `before_woocommerce_init` |
 | `disable_cart_fragments` | boolean | `true` | Dequeue `wc-cart-fragments` outside cart/checkout |
-| `checkout_company_field` | enum `hidden`, `optional`, `required` | `optional` | Billing and shipping company field |
-| `checkout_phone_field` | enum `hidden`, `optional`, `required` | `optional` | Billing phone field |
+| `checkout_company_field` | enum `hidden`, `optional`, `required` | `optional` | Billing and shipping company field in classic and Block Checkout |
+| `checkout_phone_field` | enum `hidden`, `optional`, `required` | `optional` | Billing phone field in classic and Block Checkout |
 | `currency` | string | `""` | ISO 4217 override; empty keeps the store setting |
 | `country` | string | `""` | Default checkout country, optionally `GB:ENG` |
 | `free_shipping_threshold` | number | `0` | Zero shipping rates at or above this displayed subtotal; `0` disables |
@@ -128,3 +128,15 @@ agency's analytics block or a consent-gated provider.
 - The block performs no writes at load time. It is safe to load on every request.
 - If WooCommerce is deactivated, all Woo hooks are inert and an admin notice is
   shown to users who can activate plugins.
+
+## Checkout Blocks policy
+
+Company/phone modes are exposed through Woo's native
+`woocommerce_checkout_company_field` and `woocommerce_checkout_phone_field`
+option filters as well as classic checkout fields. Store API address validation
+therefore receives the same policy. Commerce's `checkout_phone_required=true`
+takes precedence over an optional/hidden phone mode. Stored merchant options
+are not rewritten on each request. Additional client fields belong in
+`woocommerce_register_additional_checkout_field()` on `woocommerce_init`;
+commerce provides an opt-in consent example. Verify gateway-specific forms on
+both checkout surfaces when selecting extensions.

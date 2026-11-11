@@ -83,3 +83,41 @@ providers, payments/refunds and shipping/tax remain per-client work. Shopify's
 git status remained clean.
 
 Repository drift reconciliation includes the earlier 2026-11-09/10 commerce and token/theme changes already recorded above, plus this implementation. The inventory now includes `apps/` and `bun.lock` so the new application workspace and lockfile are fingerprinted. A new immutable repository snapshot follows the reconciled notes.
+
+
+## [2026-11-11] implementation | Reusable commerce section and feature parity
+
+Compared the current Shopify section/component source without modifying it.
+Added per-section Gutenberg contracts, independent home blocks/safe migration 2,
+trust-badge and recommendation adapters, native category/tag/attribute/search/
+account/confirmation templates, three commerce patterns, pricing comparison and
+form validation (76 components). Recorded all 68 component equivalents and 21
+reference sections. Added Pagination, Search, Recommendations, Variants and
+Validation (20 commerce classes); catalogue visibility/password/sale rules now
+have regression coverage. Native checkout policies, optional order consent,
+reviews and Woo product structured data preserve framework ownership. Locked
+WooCommerce 11.2.2 via Composer without changing other packages. Fixed theme/
+plugin cache-version stripping. First admin initialization revealed pending
+local order sync; used native HPOS sync, then verified editor controls. Dev seed
+keeps local commerce preview browsable; ordinary dev starts reuse cached images.
+
+Verification includes 11 CLI tests, strict 76-component validation and combined
+render, PHP lint, 67 storefront integration checks, HTTP purchase-path and
+valid/invalid-key order confirmation checks, desktop/390px mobile rendering,
+keyboard mobile menu/Mini-Cart, and Gutenberg product-grid inspector. Later
+verification record is authoritative for any rerun after HPOS initialization.
+No production provider, real charged payment/refund or full accessibility audit
+is claimed. Changes remain uncommitted; Shopify remains unchanged.
+
+## [2026-11-11] implementation | Product-page UI refinement
+
+Moved product presentation into focused theme sections with scoped CSS/JS.
+Replaced enlarged catalogue thumbnails with Woo's responsive native gallery;
+enabled/enqueued zoom, slider and PhotoSwipe support. Added clearer product
+hierarchy, stock badge, accessible size controls, quantity stepper, stronger CTA,
+details disclosures, responsive reviews and independent recommendations.
+Preserved native form submission, variations, gallery image changes, no-JS
+controls and editor/static previews. Verified PHP/JS/CLI checks, HTTP native
+purchase flow, desktop/390px layouts, Small ×2 browser add-to-cart and matching
+Mini-Cart state, test-cart removal and full-screen gallery. No merchant product
+content changed; no commit/push. Shopify remained untouched.

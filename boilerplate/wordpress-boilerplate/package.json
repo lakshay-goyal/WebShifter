@@ -35,7 +35,8 @@
     "build": "bun run blocks:sync && bun run components:catalog",
     "typecheck": "bun run check",
     "test:commerce": "bash infrastructure/tests/commerce-smoke.sh",
-    "check:design-system": "node bin/storefront-parity.mjs"
+    "check:design-system": "node bin/storefront-parity.mjs",
+    "test:storefront": "docker compose exec -T wordpress wp eval-file /workspace/infrastructure/tests/storefront-smoke.php --allow-root"
   },
   "engines": {
     "node": ">=22"

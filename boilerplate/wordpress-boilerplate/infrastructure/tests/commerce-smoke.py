@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 
@@ -80,8 +81,17 @@ try:
     assert order > 0 and checkout['status'] in ['processing', 'on-hold', 'completed']
     persisted = json.loads(wp('$o=wc_get_order(%d);echo wp_json_encode(["total"=>$o->get_total(),"method"=>$o->get_payment_method(),"items"=>count($o->get_items())]);' % order))
     assert persisted == {'total': '41.00', 'method': 'cod', 'items': 1}, persisted
+    received_url = wp('$o=wc_get_order(%d);echo $o->get_checkout_order_received_url();' % order)
+    received = client.open(received_url, timeout=30).read().decode()
+    assert 'Commerce smoke fixture' in received and 'storefront-page' in received, 'Native order confirmation must render the authorized order.'
+    invalid_url = urllib.parse.urlsplit(received_url)
+    invalid_query = urllib.parse.parse_qs(invalid_url.query)
+    invalid_query['key'] = ['invalid-test-key']
+    denied_url = urllib.parse.urlunsplit(invalid_url._replace(query=urllib.parse.urlencode(invalid_query, doseq=True)))
+    denied_confirmation = client.open(denied_url, timeout=30).read().decode()
+    assert 'Commerce smoke fixture' not in denied_confirmation, 'Invalid order keys must not reveal order items.'
     assert not request('/wp-json/wc/store/v1/cart')['items']
-    print('PASS: nonce/auth denial, catalogue, cart add/update/remove, stock limit, variation, coupon, shipping, native checkout, persisted Woo order, emptied cart.')
+    print('PASS: nonce/auth denial, catalogue, cart add/update/remove, stock limit, variation, coupon, shipping, native checkout, persisted Woo order, authorized/invalid-key confirmation, emptied cart.')
 finally:
     if order:
         wp('$o=wc_get_order(%d);if($o){$o->update_status("cancelled","Local smoke cleanup");$o->delete(false);}' % order)

@@ -5,7 +5,7 @@ ports the complete Starter Shifter design-system component library into
 WordPress as **one manifest, one PHP renderer and one dynamic Gutenberg block per
 component**, with a tunable CSS-variable layer instead of hard-coded branding.
 
-- **74 components** across actions, forms, navigation, feedback, content,
+- **76 components** across actions, forms, navigation, feedback, content,
   commerce, overlays, six layout primitives and storefront patterns.
 - **Shadcn-style props**: `variant`, `size`, `tone`, `shape`, `state`,
   `align`, `loading`, `disabled`, `selected`, `density`-aware tokens and more,
@@ -287,3 +287,13 @@ bun run components:gallery
 
 See [docs/COMPONENT-CATALOG.md](docs/COMPONENT-CATALOG.md) for the generated
 list of components, blocks, props, slots and summaries.
+
+### Storefront reuse
+
+The native library includes `pricing-comparison` (caller-supplied plan cards)
+and `form-validation` (accessible error summary/status). Their defaults contain
+no plans or success claims; examples are isolated to the component gallery.
+Live `agency-storefront/*` sections use the same component metadata for their
+editor controls, with catalogue-specific fields layered on top. See
+[commerce feature coverage](../../docs/architecture/ecommerce-features.md) for
+the Shopify-to-native component mapping and client configuration workflow.

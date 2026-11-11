@@ -18,6 +18,11 @@ modules/commerce/
 ├── commerce.php             # bootstrap, assets, shortcodes
 ├── lib/
 │   ├── Settings.php         # typed settings, URLs, brand, interpolation
+│   ├── Pagination.php    # bounded numbered-page state
+│   ├── Search.php        # normalised public product suggestions/URLs
+│   ├── Recommendations.php # Woo related, upsells and cart cross-sells
+│   ├── Variants.php      # Woo variation matching and bounded DTOs
+│   ├── Validation.php    # reusable form field validation
 │   ├── Money.php            # currency formatting, discounts, parsing
 │   ├── Permission.php       # nonce, capability and rate-limit boundaries
 │   ├── ProductRepository.php# catalogue query + normalised product DTO
@@ -42,7 +47,7 @@ modules/commerce/
 
 The default composition now includes this service and WooCommerce. The theme
 renders live adapters from `wordpress/themes/agency-block-theme/sections`, with
-74 reusable components under `modules/components`. Root `bun run dev` starts
+76 reusable components under `modules/components`. Root `bun run dev` starts
 all native services; `/sections/` and `/design-system/` expose the two galleries.
 The storefront uses WooCommerce's native Mini-Cart, Cart/Checkout Blocks and
 product variation forms. The older `agency_commerce_*` render helpers remain
@@ -409,3 +414,44 @@ and verify the order appears in the account order list.
 4. Add a component adapter method in `lib/Templates.php`.
 5. Document the setting in `module.json` and this README.
 6. Run the verification commands above.
+
+## Native storefront integration
+
+The live theme exposes section-specific Gutenberg controls from
+`inc/section-contracts.php`. Tune catalogue categories/tags, sale/featured
+selection, ordered product IDs, card columns, hero media/content/actions,
+FAQ/value-prop items, testimonial lists and footer groups. The homepage is three
+independent editor blocks; safe seed migration 2 preserves merchant edits.
+Pricing comparison and form-validation components add the remaining shared
+presentation patterns. Prices/plans are caller-provided display data; a pricing
+card does not create a subscription product.
+
+Additional public helpers:
+
+| Helper | Contract |
+| --- | --- |
+| `agency_commerce_recommendations($id, $limit, $strategy)` | `related`, `upsell`, or `cross-sell`; Woo product DTOs |
+| `agency_commerce_cross_sells($limit)` | Current Woo cart cross-sells, excluding products already in cart |
+| `agency_commerce_variant($id, $selection)` | Native variation match or `null`; keys are attribute names or `attribute_*` |
+| `agency_commerce_validate_form($values, $schema)` | Field => error messages for `required`, `email`, `minLength`, `maxLength` |
+
+`Pagination::state()` reports empty/out-of-range pages without fictitious item
+ranges. Product/search listings honor published status, catalogue/search
+visibility and password protection; product-by-ID API reads reject drafts and
+password-protected products. Direct hidden-product URLs follow Woo's native
+published-product behavior. Sale sections use Woo's real sale product IDs.
+`Variants::forProduct()` bounds API DTOs to 100 children; native Woo variation
+forms/AJAX own authoritative selection for larger catalogues.
+
+Native checkout honors `checkout_guest=false`,
+`auth_allow_registration=false`, and `checkout_phone_required=true` in addition
+to the custom adapters. Registration=true still requires Woo's account setting;
+it does not automatically open registration. `checkout_newsletter_opt_in=true`
+registers the optional `agency/marketing-consent` order checkbox through Woo's
+additional-fields API. Woo stores consent; connect a real email provider before
+subscribing anyone. Native product review forms preserve Woo's verified-buyer,
+rating, login and moderation rules. Merchant review settings still apply.
+
+Run `bun run test:storefront` for live data/visibility/section/policy regressions,
+and `bun run test:commerce` for the HTTP purchase path. Both use local-only,
+recoverable test fixtures. See [feature coverage](../../docs/architecture/ecommerce-features.md).

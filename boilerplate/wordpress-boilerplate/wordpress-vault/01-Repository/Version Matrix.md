@@ -21,7 +21,7 @@ api_versions: []
 | Bedrock helpers | autoloader/disallow-indexing/wp-config via Composer | exact versions below |
 | Theme configuration | `theme.json` version 3 | schema URL is moving `trunk`, not a version pin |
 | Agency Gutenberg blocks | `apiVersion: 3`, block version `1.0.0` | check block.json plus installed core |
-| WooCommerce | module declares `wpackagist-plugin/woocommerce:^11.2` and slug dependency | local WooCommerce 11.2.2 active; native Store API purchase-path check passed on 2026-11-11 |
+| WooCommerce | module declares `wpackagist-plugin/woocommerce:^11.2` and slug dependency | Composer-locked and local WooCommerce 11.2.2 active; native Store API purchase-path check passed on 2026-11-11 |
 | MCP Adapter | module declares plugin dependency | absent from tested marketing runtime; transport not verified |
 | MariaDB | Docker `mariadb:10.11` | image tag, not a lock/digest guarantee |
 | Mailpit | Docker `axllent/mailpit:latest` | moving local tool image |
@@ -45,6 +45,7 @@ api_versions: []
 | `symfony/polyfill-php80` | `v1.43.0` |
 | `vlucas/phpdotenv` | `v5.8.0` |
 | `wp-theme/twentytwentyfive` | `1.5` |
+| `wpackagist-plugin/woocommerce` | `11.2.2` |
 
 ## Upgrade rules
 

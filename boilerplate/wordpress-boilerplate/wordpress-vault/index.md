@@ -1,7 +1,7 @@
 ---
 title: "WordPress vault index"
 type: "hub"
-updated: "2026-11-09"
+updated: "2026-11-11"
 status: "guidance"
 summary: "Complete content catalog for the compiled knowledge vault."
 sources: []

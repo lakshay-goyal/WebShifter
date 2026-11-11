@@ -1328,5 +1328,47 @@
     "review_depth": "section-reviewed",
     "review_scope": "Prepared values/LIKE guidance only; not every method",
     "extracted_words": 23392
+  },
+  {
+    "id": "woo-store-api",
+    "url": "https://developer.woocommerce.com/docs/apis/store-api/",
+    "resolved_url": "https://developer.woocommerce.com/docs/apis/store-api/",
+    "captured_on": "2026-11-11",
+    "retrieved_at": "2026-11-11T06:52:36.156516+00:00",
+    "path": "raw/web/woo-store-api/a3237c317dff3ee93870ebe3b606286b6e13fd7241a40ce55ce2300506eab61b.json",
+    "sha256": "171f93919d857fb212ab0c1a2faf0f4d559213c7dc29732f05eee12533cb31e5",
+    "upstream_sha256": "a3237c317dff3ee93870ebe3b606286b6e13fd7241a40ce55ce2300506eab61b",
+    "status": "captured",
+    "review_depth": "captured-only",
+    "review_scope": "Metadata capture; inspect relevant sections before promoting review depth.",
+    "extracted_words": 1198
+  },
+  {
+    "id": "woo-checkout-fields",
+    "url": "https://developer.woocommerce.com/docs/block-development/tutorials/how-to-additional-checkout-fields-guide/",
+    "resolved_url": "https://developer.woocommerce.com/docs/block-development/tutorials/how-to-additional-checkout-fields-guide/",
+    "captured_on": "2026-11-11",
+    "retrieved_at": "2026-11-11T06:52:36.156919+00:00",
+    "path": "raw/web/woo-checkout-fields/2dddc9e470a31e039119d8f620f63b02def454eab3c5097c788bb97f4114cb8c.json",
+    "sha256": "fe4e7dbdcc3ed1f2a146e019dbc45a849af1167dbca92971668a349fcfa73d43",
+    "upstream_sha256": "2dddc9e470a31e039119d8f620f63b02def454eab3c5097c788bb97f4114cb8c",
+    "status": "captured",
+    "review_depth": "captured-only",
+    "review_scope": "Metadata capture; inspect relevant sections before promoting review depth.",
+    "extracted_words": 1184
+  },
+  {
+    "id": "woo-hpos",
+    "url": "https://developer.woocommerce.com/docs/features/high-performance-order-storage/",
+    "resolved_url": "https://developer.woocommerce.com/docs/features/orders/high-performance-order-storage/",
+    "captured_on": "2026-11-11",
+    "retrieved_at": "2026-11-11T06:52:36.156997+00:00",
+    "path": "raw/web/woo-hpos/e62453cfdd2088650ffaf31eeddc6570d1516c9e6ebd47d556cf81c32e7b9d5d.json",
+    "sha256": "9e06c553e04f84ef626dc545cf52b0b8a19155e02d8dbccc81892ef3a8075e9b",
+    "upstream_sha256": "e62453cfdd2088650ffaf31eeddc6570d1516c9e6ebd47d556cf81c32e7b9d5d",
+    "status": "captured",
+    "review_depth": "captured-only",
+    "review_scope": "Metadata capture; inspect relevant sections before promoting review depth.",
+    "extracted_words": 1863
   }
 ]

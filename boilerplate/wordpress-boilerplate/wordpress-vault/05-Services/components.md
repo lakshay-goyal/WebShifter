@@ -175,3 +175,6 @@ documents the renderer variables, escaping rules and dead-prop check.
 ## Storefront expansion (2026-11-11)
 
 The current registry contains 74 components (480 props, 517 slots), adding Container, Stack, Cluster, Grid, Section, Sidebar and nine content/storefront patterns. The `storefront` product-card variant follows Shopify's product-first media/title/price layout. See [[01-Repository/Storefront Parity]] and the generated component catalogue.
+
+
+Current commerce integration and verification: [[01-Repository/Storefront Parity]]. Read the owning module README and [ecommerce coverage](../../docs/architecture/ecommerce-features.md) for the native section, class, checkout and client-reuse contracts.

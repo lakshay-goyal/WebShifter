@@ -1,12 +1,14 @@
 <!-- wp:template-part {"slug":"header","tagName":"div"} /-->
-<!-- wp:group {"tagName":"main","className":"storefront-main ","layout":{"type":"default"}} -->
-<main id="main-content" class="wp-block-group storefront-main ">
-<!-- wp:group {"className":"storefront-container storefront-section"} --><div class="wp-block-group storefront-container storefront-section">
+<!-- wp:group {"tagName":"main","className":"storefront-main storefront-product-page","layout":{"type":"default"}} -->
+<main id="main-content" class="wp-block-group storefront-main storefront-product-page">
+<!-- wp:group {"className":"storefront-container storefront-product-shell"} --><div class="wp-block-group storefront-container storefront-product-shell">
 <!-- wp:agency-storefront/breadcrumbs /-->
 <!-- wp:agency-storefront/product-details /-->
+<!-- wp:group {"className":"storefront-product-reviews"} --><div class="wp-block-group storefront-product-reviews">
 <!-- wp:agency-storefront/product-reviews /-->
+</div><!-- /wp:group -->
+<!-- wp:agency-storefront/recommendations {"title":"You may also like","limit":4} /-->
 <!-- wp:agency-storefront/recently-viewed /-->
 </div><!-- /wp:group -->
-</main>
-<!-- /wp:group -->
+</main><!-- /wp:group -->
 <!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

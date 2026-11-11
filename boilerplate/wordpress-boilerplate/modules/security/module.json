@@ -7,12 +7,19 @@
   "category": "security",
   "type": "mu-plugin",
   "entry": "security.php",
-  "requires": ["core"],
+  "requires": [
+    "core"
+  ],
   "recommends": [],
   "conflicts": [],
   "requiresPlugins": [],
   "composer": [],
-  "tags": ["headers", "login", "xmlrpc", "hardening"],
+  "tags": [
+    "headers",
+    "login",
+    "xmlrpc",
+    "hardening"
+  ],
   "docs": "README.md",
   "settings": {
     "enabled": {
@@ -31,7 +38,7 @@
       "type": "boolean",
       "default": true,
       "label": "Remove version disclosures",
-      "description": "Remove the WordPress generator tag and version query arguments from front-end assets."
+      "description": "Remove the generator and WordPress core asset version. Preserve theme/plugin version keys so edited CSS and JavaScript invalidate browser caches."
     },
     "disable_file_editor": {
       "type": "boolean",

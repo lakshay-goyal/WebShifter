@@ -21,12 +21,13 @@ if (!installed || process.argv.includes('--setup')) {
   run('bun', ['bin/agency.mjs', 'setup']);
 } else {
   run('bun', ['bin/agency.mjs', 'sync']);
-  run('docker', ['compose', 'up', '-d', '--build']);
+  // Reuse the local image on ordinary starts; --setup/--build deliberately rebuild.
+  run('docker', ['compose', 'up', '-d', ...(process.argv.includes('--build') ? ['--build'] : [])]);
   const ready = spawnSync('docker', ['compose', 'exec', '-T', 'wordpress', 'wp', 'core', 'is-installed', '--allow-root'], { cwd: root, stdio: 'ignore' });
   if (ready.status !== 0) run('bun', ['bin/agency.mjs', 'setup']);
   run('bash', ['infrastructure/scripts/install-plugins.sh']);
   const seeded = spawnSync('docker', ['compose', 'exec', '-T', 'wordpress', 'wp', 'option', 'get', 'agency_storefront_seed_version', '--allow-root'], { cwd: root, encoding: 'utf8' });
-  if (seeded.stdout.trim() !== '1') run('bash', ['infrastructure/scripts/seed-content.sh']);
+  if (seeded.stdout.trim() !== '2') run('bash', ['infrastructure/scripts/seed-content.sh']);
   run('docker', ['compose', 'up', '-d', '--wait']);
 }
 console.log('\nStorefront: http://localhost:8080\nAdmin:      http://localhost:8080/wp/wp-admin/\nREST:       http://localhost:8080/wp-json/agency/v1/health\nMailpit:    http://localhost:8025\n\nSource files are mounted live. Stop with bun run dev:stop.\nUse bun run dev --setup to install newly selected plugins and seed pages.');

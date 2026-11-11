@@ -1,5 +1,7 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
-$items = \Agency\Modules\Commerce\Collections::all((int) ($args['limit'] ?? 0));
-if (!$items) { echo '<section class="storefront-section storefront-container"><h2>Shop by category</h2>' . agency_component('empty-state', ['title' => 'No collections found', 'description' => 'New collections will appear here when they are published.']) . '</section>'; return; }
-echo '<div class="storefront-container">' . agency_component('collection-grid', ['title' => !empty($args['title']) ? $args['title'] : __('Shop by category', 'agency-block-theme'), 'columns' => 3, 'items' => $items, 'variables' => ['--agency-ui-section-padding' => '3rem']]) . '</div>';
+$slugs = array_values(array_filter(array_map('sanitize_title', explode(',', (string) ($args['slugs'] ?? '')))));
+$items = \Agency\Modules\Commerce\Collections::all((int) ($args['limit'] ?? 0), $slugs);
+$title = !empty($args['title']) ? $args['title'] : __('Shop by category', 'agency-block-theme');
+if (!$items) { echo '<section class="storefront-section storefront-container"><h2>' . esc_html($title) . '</h2>' . agency_component('empty-state', ['title' => __('No collections found', 'agency-block-theme'), 'description' => __('New collections will appear here when they are published.', 'agency-block-theme')]) . '</section>'; return; }
+echo '<div class="storefront-container">' . agency_component('collection-grid', ['title' => $title, 'columns' => max(1, min(4, (int) ($args['columns'] ?? 3))), 'items' => $items, 'variables' => ['--agency-ui-section-padding' => '4rem']]) . '</div>';

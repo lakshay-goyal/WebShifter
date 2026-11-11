@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "085c8fbdc960425dc742e446716ed14f",
+    "content-hash": "42889162049ebb9b61679fd475069967",
     "packages": [
         {
             "name": "composer/installers",
@@ -1081,6 +1081,24 @@
             },
             "time": "2026-09-29T13:03:58+00:00",
             "published-time": "2026-09-29T13:03:58+00:00"
+        },
+        {
+            "name": "wpackagist-plugin/woocommerce",
+            "version": "11.2.2",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/woocommerce/",
+                "reference": "tags/11.2.2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/woocommerce.11.2.2.zip"
+            },
+            "require": {
+                "composer/installers": "^1.0 || ^2.0"
+            },
+            "type": "wordpress-plugin",
+            "homepage": "https://wordpress.org/plugins/woocommerce/"
         }
     ],
     "packages-dev": [

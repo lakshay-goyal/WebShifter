@@ -18,6 +18,17 @@ if (!defined('ABSPATH')) {
 
 final class Checkout
 {
+    /** Woo stores consent on the order; subscription requires a real provider. */
+    public static function registerFields(): void
+    {
+        if (!Settings::bool('checkout_newsletter_opt_in', false) || !function_exists('woocommerce_register_additional_checkout_field')) { return; }
+        woocommerce_register_additional_checkout_field([
+            'id' => 'agency/marketing-consent',
+            'label' => __('Email me product news and offers (optional)', 'agency-commerce'),
+            'location' => 'order', 'type' => 'checkbox', 'required' => false,
+        ]);
+    }
+
     private static ?object $fallbackCheckout = null;
     public static function available(): bool
     {
@@ -256,8 +267,8 @@ final class Checkout
     public static function validate(array $data): array
     {
         $errors = [];
-        $email = sanitize_email((string) ($data['billing_email'] ?? ''));
-        if ($email === '' || !is_email($email)) {
+        $email = (string) ($data['billing_email'] ?? '');
+        if (!Validation::email($email)) {
             $errors['billing_email'] = __('Enter a valid email address.', 'agency-commerce');
         }
 

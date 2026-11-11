@@ -1,7 +1,7 @@
 ---
 title: "Runtime hook inventory"
 type: "reference"
-updated: "2026-11-09"
+updated: "2026-11-11"
 status: "guidance"
 summary: "Literal action/filter registrations across all module entry files, with source locations."
 sources: ["hooks"]
@@ -55,10 +55,14 @@ This is a static inventory of **literal** `add_action`/`add_filter` calls in mod
 | [[05-Services/comments]] | `add_filter` | `comments_array` | `modules/comments/comments.php:38` |
 | [[05-Services/comments]] | `add_filter` | `get_comments_number` | `modules/comments/comments.php:39` |
 | [[05-Services/comments]] | `add_action` | `admin_menu` | `modules/comments/comments.php:43` |
-| [[05-Services/commerce]] | `add_action` | `init` | `modules/commerce/commerce.php:62` |
-| [[05-Services/commerce]] | `add_action` | `wp_enqueue_scripts` | `modules/commerce/commerce.php:63` |
-| [[05-Services/commerce]] | `add_action` | `admin_notices` | `modules/commerce/commerce.php:64` |
-| [[05-Services/commerce]] | `add_action` | `rest_api_init` | `modules/commerce/commerce.php:70` |
+| [[05-Services/commerce]] | `add_action` | `init` | `modules/commerce/commerce.php:69` |
+| [[05-Services/commerce]] | `add_action` | `woocommerce_init` | `modules/commerce/commerce.php:70` |
+| [[05-Services/commerce]] | `add_filter` | `pre_option_woocommerce_enable_guest_checkout` | `modules/commerce/commerce.php:71` |
+| [[05-Services/commerce]] | `add_filter` | `pre_option_` | `modules/commerce/commerce.php:73` |
+| [[05-Services/commerce]] | `add_action` | `template_redirect` | `modules/commerce/commerce.php:75` |
+| [[05-Services/commerce]] | `add_action` | `wp_enqueue_scripts` | `modules/commerce/commerce.php:76` |
+| [[05-Services/commerce]] | `add_action` | `admin_notices` | `modules/commerce/commerce.php:77` |
+| [[05-Services/commerce]] | `add_action` | `rest_api_init` | `modules/commerce/commerce.php:83` |
 | [[05-Services/consent]] | `add_action` | `init` | `modules/consent/consent.php:37` |
 | [[05-Services/consent]] | `add_action` | `wp_footer` | `modules/consent/consent.php:38` |
 | [[05-Services/core]] | `add_action` | `rest_api_init` | `modules/core/core.php:28` |
@@ -179,21 +183,15 @@ This is a static inventory of **literal** `add_action`/`add_filter` calls in mod
 | [[05-Services/woocommerce]] | `add_action` | `admin_notices` | `modules/woocommerce/woocommerce.php:35` |
 | [[05-Services/woocommerce]] | `add_action` | `admin_menu` | `modules/woocommerce/woocommerce.php:36` |
 | [[05-Services/woocommerce]] | `add_filter` | `woocommerce_checkout_fields` | `modules/woocommerce/woocommerce.php:38` |
-| [[05-Services/woocommerce]] | `add_filter` | `woocommerce_currency` | `modules/woocommerce/woocommerce.php:39` |
-| [[05-Services/woocommerce]] | `add_filter` | `woocommerce_package_rates` | `modules/woocommerce/woocommerce.php:40` |
-| [[05-Services/woocommerce]] | `add_filter` | `option_woocommerce_cod_settings` | `modules/woocommerce/woocommerce.php:41` |
-| [[05-Services/woocommerce]] | `add_filter` | `woocommerce_admin_features` | `modules/woocommerce/woocommerce.php:42` |
-| [[05-Services/woocommerce]] | `add_filter` | `default_checkout_billing_country` | `modules/woocommerce/woocommerce.php:44` |
-| [[05-Services/woocommerce]] | `add_filter` | `default_checkout_shipping_country` | `modules/woocommerce/woocommerce.php:45` |
-| [[05-Services/woocommerce]] | `add_filter` | `default_checkout_billing_state` | `modules/woocommerce/woocommerce.php:46` |
-| [[05-Services/woocommerce]] | `add_filter` | `default_checkout_shipping_state` | `modules/woocommerce/woocommerce.php:47` |
+| [[05-Services/woocommerce]] | `add_filter` | `pre_option_woocommerce_checkout_company_field` | `modules/woocommerce/woocommerce.php:40` |
+| [[05-Services/woocommerce]] | `add_filter` | `pre_option_woocommerce_checkout_phone_field` | `modules/woocommerce/woocommerce.php:41` |
+| [[05-Services/woocommerce]] | `add_filter` | `woocommerce_currency` | `modules/woocommerce/woocommerce.php:42` |
+| [[05-Services/woocommerce]] | `add_filter` | `woocommerce_package_rates` | `modules/woocommerce/woocommerce.php:43` |
+| [[05-Services/woocommerce]] | `add_filter` | `option_woocommerce_cod_settings` | `modules/woocommerce/woocommerce.php:44` |
+| [[05-Services/woocommerce]] | `add_filter` | `woocommerce_admin_features` | `modules/woocommerce/woocommerce.php:45` |
+| [[05-Services/woocommerce]] | `add_filter` | `default_checkout_billing_country` | `modules/woocommerce/woocommerce.php:47` |
+| [[05-Services/woocommerce]] | `add_filter` | `default_checkout_shipping_country` | `modules/woocommerce/woocommerce.php:48` |
+| [[05-Services/woocommerce]] | `add_filter` | `default_checkout_billing_state` | `modules/woocommerce/woocommerce.php:49` |
+| [[05-Services/woocommerce]] | `add_filter` | `default_checkout_shipping_state` | `modules/woocommerce/woocommerce.php:50` |
 
-See [[02-Architecture/Runtime and Hooks]] for lifecycle rules and [[02-Architecture/Service Map]] for shared ownership.
-
-## Official sources
-
-- [hooks](https://developer.wordpress.org/plugins/hooks/) · [[90-Sources/hooks]]
-
-## Repository evidence
-
-- [modules](<../../modules>)
+Dynamic native registration option filters in commerce are generated from a fixed option list; inspect the entry file. Theme/section hooks live outside this entry-file inventory.

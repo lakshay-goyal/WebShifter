@@ -1,7 +1,7 @@
 ---
 title: "WooCommerce Storefront service"
 type: "reference"
-updated: "2026-11-08"
+updated: "2026-11-11"
 status: "repository-observation"
 summary: "Store integration block: HPOS compatibility, lean checkout fields, cart-fragment control, currency/country defaults, COD and shipping-threshold policy."
 sources: ["woo-hpos"]
@@ -16,7 +16,7 @@ api_versions: []
 
 Store integration block: HPOS compatibility, lean checkout fields, cart-fragment control, currency/country defaults, COD and shipping-threshold policy.
 
-Type: `mu-plugin`; version: `1.0.0`. Baseline selection: **not selected**. Runtime manifest default `enabled`: `true`. Selection, resolved enabled value, installed plugin, external credentials, and runtime verification are separate gates.
+Type: `mu-plugin`; version: `1.0.0`. Baseline selection: **selected**. Runtime manifest default `enabled`: `true`. Selection, resolved enabled value, installed plugin, external credentials, and runtime verification are separate gates.
 
 Hard module dependencies: `core`. WordPress plugin dependencies: `woocommerce`. Composer declarations: `wpackagist-plugin/woocommerce:^11.2`.
 
@@ -194,3 +194,6 @@ Extracted from the PHP entry; constants/dynamic names and nested files need dire
 - [modules/woocommerce/module.json](<../../modules/woocommerce/module.json>)
 - [modules/woocommerce/README.md](<../../modules/woocommerce/README.md>)
 - [modules/woocommerce/woocommerce.php](<../../modules/woocommerce/woocommerce.php>)
+
+
+Current commerce integration and verification: [[01-Repository/Storefront Parity]]. Read the owning module README and [ecommerce coverage](../../docs/architecture/ecommerce-features.md) for the native section, class, checkout and client-reuse contracts.

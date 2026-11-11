@@ -117,7 +117,15 @@ final class Plugin
             return $src;
         }
 
-        return (string) remove_query_arg('ver', $src);
+        // Hide the core version without discarding the theme/plugin version
+        // keys that invalidate old storefront CSS and JavaScript after edits.
+        global $wp_version;
+        $query = wp_parse_url($src, PHP_URL_QUERY);
+        if (!is_string($query)) { return $src; }
+        parse_str($query, $args);
+        return isset($args['ver']) && is_string($args['ver']) && $args['ver'] === $wp_version
+            ? (string) remove_query_arg('ver', $src)
+            : $src;
     }
 
     public function sendSecurityHeaders(): void

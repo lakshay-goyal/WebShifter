@@ -5,6 +5,8 @@ use Agency\Modules\Commerce\ProductRepository;
 $filters = Filters::fromRequest();
 $term = get_queried_object();
 if ($term instanceof WP_Term && $term->taxonomy === 'product_cat') { $filters['category'] = [$term->slug]; }
+if ($term instanceof WP_Term && $term->taxonomy === 'product_tag') { $filters['tag'] = [$term->slug]; }
+if ($term instanceof WP_Term && str_starts_with($term->taxonomy, 'pa_')) { $filters['attribute'][$term->taxonomy] = [$term->slug]; }
 $filters['page'] = max(1, (int) get_query_var('paged'), $filters['page']);
 $result = ProductRepository::query(Filters::queryArgs($filters));
 $title = is_search() ? sprintf(__('Search results for “%s”', 'agency-block-theme'), get_search_query()) : ($term instanceof WP_Term ? $term->name : __('Shop all', 'agency-block-theme'));

@@ -12,7 +12,7 @@ and requires `core` for `agency_config()` and the logging helpers.
 | --- | --- | --- | --- |
 | `enabled` | boolean | `true` | Master switch for the block |
 | `disable_xmlrpc` | boolean | `true` | Disable the XML-RPC endpoint and remove every XML-RPC method |
-| `remove_version` | boolean | `true` | Remove the generator tag and front-end asset `ver` arguments |
+| `remove_version` | boolean | `true` | Remove generator/core version disclosure; preserve theme/plugin asset versions for cache invalidation |
 | `disable_file_editor` | boolean | `true` | Define `DISALLOW_FILE_EDIT` before wp-admin loads |
 | `disable_user_enumeration` | boolean | `true` | Remove guest REST user routes, users sitemap and numeric author scans |
 | `security_headers` | boolean | `true` | Send the baseline security headers |

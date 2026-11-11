@@ -18,9 +18,9 @@ These observations were made on 2026-11-08. “Open” means the documentation r
 |---|---|---|---|
 | WP-01 | No Typebot files/dependencies found; user identified sibling Shopify vault as inspiration | Match wiki conventions; do not invent a Typebot runtime | Clarified for this task |
 | WP-02 | `cmdScaffold`'s `basePaths` omits `wordpress-vault` | Client agents do not inherit it automatically. Choose a future selected-service vault export/reconcile step; root instructions include a fallback | Open delivery gap |
-| WP-03 | `security.remove_version` defaults true and strips asset `ver`; `performance.remove_query_strings` defaults false | Performance setting alone does not preserve versions. Coordinate one cache-busting policy and test stale assets after deploy | Open overlap |
+| WP-03 | `security.remove_version` defaults true and strips asset `ver`; `performance.remove_query_strings` defaults false | Performance setting alone does not preserve versions. Coordinate one cache-busting policy and test stale assets after deploy | Resolved 2026-11-11: security now strips only core version values, preserving theme/plugin cache keys; storefront regression check added |
 | WP-04 | `agency_config()` reads generated config; only `agency_setting()`/`agency_env()` read env | Do not promise universal env overrides. Inspect actual readers, especially non-string settings; helper only coerces boolean-like strings | Documented limitation |
-| WP-05 | Woo policy uses `woocommerce_checkout_fields` | Classic checkout behavior is not Checkout Block parity. Implement/test the actual surface's supported field API when required | Open capability gap |
+| WP-05 | Woo policy uses `woocommerce_checkout_fields` | Classic checkout behavior is not Checkout Block parity. Implement/test the actual surface's supported field API when required | Resolved 2026-11-11 for built-in company/phone modes and optional order consent through native Woo options/additional-fields API; custom client fields remain extension work |
 | WP-06 | Backup manifest declares policy; script only exports DB and uploads locally | Schedule/retention/off-host/encryption/alerts/restore need an external implementation. Do not mark active solely from selection | External operations required |
 | WP-07 | CDN uses `post-type-*` tags; headless uses `type-*`, plus different surrounding tags | Provider/frontend cache invalidation requires explicit mapping; do not assume interoperable tags | Open integration contract |
 | WP-08 | Headless revalidation uses `blocking: false` HTTP; no delivery queue/retry is established by that path | A saved post can leave a stale frontend. Implement receiver observability and recovery/durable retries if required | Known reliability limit |
@@ -53,4 +53,14 @@ For each future resolution, record affected compositions, source/core/plugin ver
 
 ## 2026-11-11 scope update
 
-WP-16's marketing-only verification is historical. The current 19-module commerce baseline now has native cart/checkout/order evidence; see [[01-Repository/Storefront Parity]]. WP-05 remains open for custom Checkout Block field policy; using native checkout does not turn classic field filters into Block extensions. WP-02 remains open: scaffolding includes runtime/workspace/parity files but still omits the vault.
+WP-16's marketing-only verification is historical. The current 19-module commerce baseline now has native cart/checkout/order evidence; see [[01-Repository/Storefront Parity]]. Historical note: the initial storefront pass left WP-05 open for custom Checkout Block field policy; using native checkout alone did not turn classic field filters into Block extensions. WP-02 remains open: scaffolding includes runtime/workspace/parity files but still omits the vault.
+
+
+## Reusable commerce follow-up (2026-11-11)
+
+WP-03 now preserves theme/plugin cache keys; core generator/version suppression
+remains. WP-05 now has native company/phone policy plus optional order consent;
+arbitrary third-party checkout fields still need their own integration. The
+local pending HPOS synchronization was repaired with Woo's native CLI before
+rechecking wp-admin. Review the current [[01-Repository/Storefront Parity]] and
+verification record for the new section/class/component/purchase-path checks.

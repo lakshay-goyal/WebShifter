@@ -1089,8 +1089,8 @@ function cmdScaffold(flags) {
     join(out, 'CLIENT.md'),
     `# ${composition.name}\n\nGenerated from the agency WordPress block boilerplate.\n\n` +
       `## Included blocks\n\n| Block | Name | Version | Preset |\n| --- | --- | --- | --- |\n${moduleRows}\n\n` +
-      `## Next steps\n\n1. \`cp wordpress/site/.env.example wordpress/site/.env\` and fill in local values.\n` +
-      `2. \`docker compose up -d\` and run the installer in docs/getting-started.md.\n` +
+      `## Next steps\n\n1. Install workspace dependencies with \`bun install\`.\n` +
+      `2. Start Docker Desktop, then run \`bun run dev\` for setup and all local services.\n` +
       `3. Tune values in \`agency.config.json\` and run \`bun run blocks:sync\`.\n` +
       `4. Remove blocks you do not need with \`bun run agency disable <id>\`.\n`,
   );

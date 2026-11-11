@@ -1,7 +1,7 @@
 ---
 title: "Store API, cart sessions, and checkout fields"
 type: "topic"
-updated: "2026-11-08"
+updated: "2026-11-11"
 status: "guidance"
 summary: "Keep public buyer APIs separate from privileged store administration and verify the chosen checkout surface."
 sources: ["woo-store-api", "woo-checkout-fields", "woo-crud"]
@@ -16,7 +16,7 @@ The Store API serves customer-facing products/cart/checkout, while WooCommerce's
 
 ## This starter
 
-Native WooCommerce checkout is the default commerce architecture. The policy module adjusts classic checkout fields; a Checkout Block uses a separate field/extension model. If the client requests required phone/company/custom fields, first identify which checkout actually renders, then use its supported extension API and server validation. A classic filter's unit test cannot establish block-checkout behavior.
+Native WooCommerce checkout is the default commerce architecture. The policy module exposes company/phone modes through both classic field filters and Woo native checkout option filters. Optional order consent is registered on woocommerce_init through the supported additional-fields API. If the client requests required phone/company/custom fields, first identify which checkout actually renders, then use its supported extension API and server validation. A classic filter's unit test cannot establish block-checkout behavior.
 
 ## Buyer and cache boundaries
 
@@ -38,3 +38,8 @@ Exact gateway, Store API token, and field APIs remain version-sensitive; re-open
 
 - [modules/woocommerce/woocommerce.php](<../../modules/woocommerce/woocommerce.php>)
 - [modules/headless/README.md](<../../modules/headless/README.md>)
+
+
+Current native policy, order-key confirmation and purchase-flow evidence:
+[[01-Repository/Storefront Parity]]. The reused confirmation template retains
+Woo's access checks. No /wc/v3 secrets enter browser code.

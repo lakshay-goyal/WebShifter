@@ -1,0 +1,55 @@
+{
+  "id": "form-validation",
+  "title": "Form validation",
+  "description": "Accessible error summary or form status using caller-provided validation results.",
+  "props": [
+    {
+      "name": "status",
+      "type": "string",
+      "default": "error",
+      "values": [
+        "error",
+        "success",
+        "info"
+      ],
+      "label": "Status",
+      "description": "Message tone and announcement priority."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Heading"
+    },
+    "message": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Message"
+    },
+    "errors": {
+      "type": "array",
+      "default": [],
+      "format": "text",
+      "label": "Errors (fieldId, message)"
+    }
+  },
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "customization": [],
+  "examples": [
+    {
+      "title": "Example validation result",
+      "message": "Use actual validation errors from the form service.",
+      "errors": [
+        {
+          "fieldId": "example-email",
+          "message": "Enter a valid email address."
+        }
+      ]
+    }
+  ]
+}

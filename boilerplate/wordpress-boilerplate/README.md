@@ -29,7 +29,7 @@ modules/config trigger a composition sync. Refresh the browser after editing.
 |---|---|
 | Storefront | http://localhost:8080/ |
 | WordPress / WooCommerce admin | http://localhost:8080/wp/wp-admin/ |
-| Component gallery (74 components) | http://localhost:8080/design-system/ |
+| Component gallery (76 components) | http://localhost:8080/design-system/ |
 | Live storefront sections | http://localhost:8080/sections/ |
 | REST health | http://localhost:8080/wp-json/agency/v1/health |
 | Mailpit | http://localhost:8025/ |
@@ -40,11 +40,13 @@ The galleries are `noindex`. Default local admin is `agencyadmin` /
 the source watcher; containers remain running.
 
 ```bash
-bun run dev --setup      # reapply plugin dependencies and safe seed
+bun run dev --setup      # rebuild, reapply plugin dependencies and safe seed
+bun run dev --build      # explicitly rebuild the PHP image
 SEED_WOO=0 bun run dev   # skip demo products on a new store
 bun run dev:logs
 bun run build           # generate loader and component catalogue; PHP has no JS build
 bun run check           # composition, manifests, parity contract, CLI tests
+bun run test:storefront # local section, visibility and checkout policy checks
 bun run test:commerce   # local HTTP cart -> checkout -> persisted order test
 ```
 
@@ -67,8 +69,8 @@ wordpress/themes/agency-block-theme/
   sections/                       live Woo -> storefront presentation adapters
   inc/storefront.php              section registry and dynamic Gutenberg blocks
   assets/                         storefront CSS and section editor
-modules/components/               @agency/components: 74 PHP/CSS components
-modules/commerce/                 @agency/commerce-core: 15 PHP domain/adaptor classes
+modules/components/               @agency/components: 76 PHP/CSS components
+modules/commerce/                 @agency/commerce-core: 20 PHP domain/adaptor classes
 modules/woocommerce/              store policy and plugin dependency
 modules/<service>/                28 selectable services in total
 packages/design-tokens/           @agency/design-tokens: canonical tokens + outputs
@@ -100,7 +102,7 @@ echo agency_storefront_render('collection-grid', ['limit' => 3]);
 ```
 
 Use `agency-storefront/*` in the editor for live catalogue sections, or
-`agency-ui/*` for directly configurable visual components. All 20 section types
+`agency-ui/*` for directly configurable visual components. All 21 section types
 in Shopify's section catalogue have WordPress counterparts. The default theme
 uses native WooCommerce Mini-Cart/Cart/Checkout Blocks and variation forms, so
 shipping, gateways, validation and inventory use the supported Woo framework.
@@ -108,7 +110,7 @@ Cart/Checkout remain in their assigned page content for plugin compatibility.
 
 Commerce classes cover Settings, Money, Permission, ProductRepository,
 Collections, RecentlyViewed, Filters, Cart, Coupons, Wishlist, Auth, Orders,
-Checkout, Templates and Rest. They remain in must-use modules rather than the
+Checkout, Templates, Rest, Pagination, Search, Recommendations, Variants and Validation. They remain in must-use modules rather than the
 theme. See [commerce](modules/commerce/README.md) and
 [components](modules/components/README.md) for contracts and settings.
 
@@ -150,3 +152,10 @@ contracts. It does not assert pixel equality between different catalogues or
 between hosted Shopify checkout and native Woo checkout. Current verification
 and remaining launch checks are recorded in
 [the verification record](docs/verification/storefront-parity.md).
+
+The homepage now uses three editable sections rather than one opaque home
+block. The Site Editor includes Store home, Store campaign and Store support
+patterns. Section inspectors expose data selection and appearance controls;
+complex FAQ/plan/quote/link lists use validated JSON. WooCommerce is installed,
+active and Composer-locked at 11.2.2. All 68 Shopify component files have a
+recorded native equivalent; see [ecommerce coverage](docs/architecture/ecommerce-features.md).

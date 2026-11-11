@@ -27,7 +27,7 @@ individual contracts rather than guessing attributes from a screenshot.
 ## Component blocks (`modules/components`)
 
 The `components` service registers **one dynamic block per component manifest**
-under the `agency-ui/*` namespace. There are 74 blocks (45 primitives, 14 commerce sections, six layouts and nine additional storefront patterns), generated at runtime by `Blocks::register()`
+under the `agency-ui/*` namespace. There are 76 blocks (45 primitives, 14 commerce sections, six layouts and eleven additional storefront patterns), generated at runtime by `Blocks::register()`
 from `components/*/component.json`. Examples:
 
 - `agency-ui/button`, `agency-ui/card`, `agency-ui/badge`
@@ -71,4 +71,13 @@ requires an explicit theme/consumer styling plan.
 
 ## Live storefront adapters (2026-11-11)
 
-The theme also registers 29 `agency-storefront/*` blocks with server previews, including all 20 Shopify section catalogue types. These query native Woo data through the commerce service. See [[01-Repository/Storefront Parity]].
+The theme also registers 32 `agency-storefront/*` blocks with server previews, including all 21 Shopify section catalogue types. These query native Woo data through the commerce service. See [[01-Repository/Storefront Parity]].
+
+
+`inc/section-contracts.php` now supplies section-specific attributes and editor
+controls instead of repeating title/limit/productId for every block. Home uses
+three independent blocks. Complex lists use validated JSON; hero media uses the
+media picker. Live Product grid exposes catalogue/category/tag/sale/featured/
+ordered-ID/column/rating/wishlist/action controls. Pricing comparison and form
+validation component manifests are in the generated catalogue. Store home,
+Store campaign and Store support are native patterns. See [[01-Repository/Storefront Parity]].
