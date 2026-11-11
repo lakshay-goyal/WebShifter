@@ -1,0 +1,39 @@
+<!--
+  T1 skeleton: functional (order status, account and security messages).
+  Single column. Small logo or text wordmark. One primary button. Images: logo and optional line-item thumbnails only.
+  No promotional blocks, no motion. Neutral surface; brand colour only on the button and links (the theme does this).
+  Replace every UPPER_CASE marker with text from the content file, map the remaining content blocks with
+  assets/snippets/, and delete what the content does not have. Write no colour, font or size value.
+-->
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>SUBJECT</mj-title>
+    <mj-preview>PREVIEW_TEXT</mj-preview>
+    <mj-include path="../../../design/theme.mjml" />
+  </mj-head>
+  <mj-body>
+    <!-- Header: logo, or snippets/header-wordmark.mjml when the tokens have no hosted logo -->
+    <mj-section mj-class="section-header">
+      <mj-column>
+        <mj-image mj-class="logo" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Content, in the order of the content file's blocks -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-text mj-class="h1"><h1>HEADING_TEXT</h1></mj-text>
+        <mj-text mj-class="text"><p>PARAGRAPH_TEXT</p></mj-text>
+        <mj-button mj-class="btn-primary" href="BUTTON_HREF">BUTTON_LABEL</mj-button>
+        <mj-spacer mj-class="spacer" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer: transactional (snippets/footer-commercial.mjml if the email is commercial) -->
+    <mj-section mj-class="section-footer">
+      <mj-column>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

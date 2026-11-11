@@ -1,0 +1,58 @@
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>Order {{ order.number }} confirmed</mj-title>
+    <mj-preview>A summary of what you ordered and a link to its status.</mj-preview>
+    <mj-include path="../../../design/theme.mjml" />
+  </mj-head>
+  <mj-body>
+    <!-- Header -->
+    <mj-section mj-class="section-header">
+      <mj-column>
+        <mj-image mj-class="logo" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Heading, greeting, order summary -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-text mj-class="h1"><h1>Thanks for your order</h1></mj-text>
+        <mj-text mj-class="text"><p>Hi {{ customer.first_name | default: "there" }}, we have received order {{ order.number }}.</p></mj-text>
+        <mj-table role="presentation">
+          <tr><td class="ek-cell-label">Order number</td><td class="ek-cell-value">{{ order.number }}</td></tr>
+          <tr><td class="ek-cell-label">Total</td><td class="ek-cell-value">{{ order.total_price | money }}</td></tr>
+        </mj-table>
+      </mj-column>
+    </mj-section>
+
+    <!-- Line items: image, title, quantity, price -->
+    <mj-raw>{% for item in order.line_items limit: 5 %}</mj-raw>
+    <mj-section mj-class="section-tight">
+      <mj-column>
+        <mj-table role="presentation">
+          <tr>
+            <td class="ek-cell-thumb"><img class="ek-thumb-img" src="{{ item.image_url | url }}" alt="" width="64" /></td>
+            <td>{{ item.title }}<br /><span class="ek-note">&times; {{ item.quantity }}</span></td>
+            <td class="ek-cell-value">{{ item.price | money }}</td>
+          </tr>
+        </mj-table>
+      </mj-column>
+    </mj-section>
+    <mj-raw>{% endfor %}</mj-raw>
+
+    <!-- Call to action -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-button mj-class="btn-primary" href="{{ order.status_url | url }}">View your order</mj-button>
+        <mj-spacer mj-class="spacer" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer: sender identity, postal address, unsubscribe link (as listed in the content file) -->
+    <mj-section mj-class="section-footer">
+      <mj-column>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+        <mj-text mj-class="footer-text"><p><a class="ek-footer-link" href="{{ unsubscribe_url | url }}">Unsubscribe</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

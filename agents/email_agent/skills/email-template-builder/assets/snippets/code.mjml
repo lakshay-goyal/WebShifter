@@ -1,0 +1,5 @@
+<!-- snippet: one-time code | level: column | content block: code | tier: T1 only
+     CODE_VALUE is the block's value (a placeholder such as {{ verification.code }}). No link may appear above the code.
+     State an expiry only if the content file does. Delete the label line when the block has no label. -->
+<mj-text mj-class="label"><p>CODE_LABEL</p></mj-text>
+<mj-text mj-class="code"><p>CODE_VALUE</p></mj-text>

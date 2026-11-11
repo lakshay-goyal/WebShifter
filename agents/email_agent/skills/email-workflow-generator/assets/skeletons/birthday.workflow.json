@@ -1,0 +1,198 @@
+{
+  "schema": "urn:emailkit:workflow",
+  "schema_version": "1-0-0",
+  "workflow_id": "wf_birthday",
+  "revision": 1,
+  "name": "Birthday",
+  "scenario": "birthday",
+  "status": "draft",
+  "objective": "Send a greeting on the customer's birthday.",
+  "legal_class": "commercial",
+  "audience": {
+    "business_model": "b2c"
+  },
+  "consent": {
+    "by_market": [],
+    "unsubscribe": "required",
+    "footer_requirements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link",
+      "preferences_link"
+    ]
+  },
+  "trigger": {
+    "event": "customer.birthday",
+    "subject": "customer",
+    "availability": "unknown",
+    "offset": "-P0D"
+  },
+  "entry": {
+    "dedupe_key": "customer.id",
+    "reentry": {
+      "policy": "always",
+      "scope": "subject"
+    }
+  },
+  "guard": {
+    "all": [
+      {
+        "fact": "consent.marketing_email",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "fact": "recipient.suppressed",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "exit_conditions": [],
+  "suppression": {
+    "states": [
+      "unsubscribed",
+      "bounced",
+      "complained"
+    ]
+  },
+  "frequency": {
+    "respect_global_cap": true
+  },
+  "start_at": "send_1",
+  "steps": [
+    {
+      "id": "send_1",
+      "type": "send_email",
+      "email_id": "em_birthday_1",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "exit",
+      "outcome": "completed"
+    }
+  ],
+  "sequence_summary": [
+    {
+      "step": "send_1",
+      "email_id": "em_birthday_1",
+      "position": 1,
+      "of": 1
+    }
+  ],
+  "variables": [
+    {
+      "path": "customer.first_name",
+      "type": "string",
+      "required": false,
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "fallback": "there",
+      "example": "Sam"
+    },
+    {
+      "path": "customer.id",
+      "type": "string",
+      "required": true,
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [],
+      "example": "cus_1001"
+    },
+    {
+      "path": "store.url",
+      "type": "url",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/"
+    },
+    {
+      "path": "store.name",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "Example Store"
+    },
+    {
+      "path": "store.postal_address",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text"
+      ],
+      "example": "Example Store, 1 Example Street, Example City"
+    },
+    {
+      "path": "unsubscribe_url",
+      "type": "url",
+      "required": true,
+      "source": "computed",
+      "pii": "personal",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/unsubscribe?t=abc"
+    },
+    {
+      "path": "preferences_url",
+      "type": "url",
+      "required": true,
+      "source": "computed",
+      "pii": "personal",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/preferences?t=abc"
+    }
+  ],
+  "integration": {
+    "required_events": [
+      "customer.birthday"
+    ],
+    "required_capabilities": [
+      "date_based_trigger",
+      "marketing_consent_state"
+    ],
+    "notes": "The date must have been collected with consent."
+  },
+  "error_handling": {
+    "missing_required_variable": "skip_send_and_exit",
+    "send_failure": {
+      "retry": {
+        "max_attempts": 3,
+        "backoff": "exponential",
+        "initial": "PT1M"
+      },
+      "then": "exit"
+    },
+    "late_wake": {
+      "max_lateness": "PT6H",
+      "then": "skip_send"
+    },
+    "idempotency_key": "{workflow_id}:{step_id}:{customer.id}"
+  },
+  "expected_outcome": {
+    "primary_metric": "orders_after_email",
+    "definition": "Orders placed by the customer after the greeting."
+  },
+  "provenance": {
+    "scenario_library_version": "1.0.0",
+    "skeleton": "birthday"
+  }
+}

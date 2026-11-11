@@ -1,0 +1,389 @@
+{
+  "schema": "urn:emailkit:site-snapshot",
+  "schema_version": "1-0-0",
+  "store_id": "fixture-b7",
+  "url": "http://localhost:4173/",
+  "captured_at": "2026-11-11T18:01:29Z",
+  "capture_mode": "automated",
+  "toolkit_version": "1.0.0",
+  "user_agent": "Mozilla/5.0 (compatible; email-kit-snapshot/1.0)",
+  "pages": [
+    {
+      "url": "http://localhost:4173/",
+      "path": "/",
+      "kind": "home",
+      "status": 200,
+      "text_file": "site/pages/home.txt",
+      "screens": {
+        "desktop": null,
+        "mobile": null,
+        "elements": {}
+      },
+      "title": "Northwind Coffee",
+      "lang": "en"
+    }
+  ],
+  "custom_properties": [
+    {
+      "name": "--buttons-border-width",
+      "value": "1px",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--buttons-radius",
+      "value": "6px",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--card-corner-radius",
+      "value": "8px",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-background",
+      "value": "255, 255, 255",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-badge-background",
+      "value": "oklch(0.55 0.15 40)",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-base-accent-1",
+      "value": "30, 58, 138",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-base-background-1",
+      "value": "255, 255, 255",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-base-solid-button-labels",
+      "value": "255, 255, 255",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-base-text",
+      "value": "31, 41, 55",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-button",
+      "value": "30, 58, 138",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-button-text",
+      "value": "255, 255, 255",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-foreground",
+      "value": "31, 41, 55",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-link",
+      "value": "30, 58, 138",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-body-family",
+      "value": "\"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-body-scale",
+      "value": "1",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-body-weight",
+      "value": "400",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-heading-family",
+      "value": "\"Fraunces\", Georgia, serif",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-heading-weight",
+      "value": "600",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--inputs-radius",
+      "value": "4px",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--page-width",
+      "value": "72rem",
+      "scope": ":root",
+      "page": "/"
+    }
+  ],
+  "roles": [
+    {
+      "role": "page_background",
+      "page": "/",
+      "width": 1280,
+      "selector": "body → body.template-index",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "body_text",
+      "page": "/",
+      "width": 1280,
+      "selector": "main p → p",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "18px",
+        "font-weight": "400",
+        "line-height": "27px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(243, 244, 246)"
+      }
+    },
+    {
+      "role": "h1",
+      "page": "/",
+      "width": 1280,
+      "selector": "main h1 → h1",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "40px",
+        "font-weight": "600",
+        "line-height": "48px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(243, 244, 246)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/",
+      "width": 390,
+      "selector": "body → body.template-index",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "body_text",
+      "page": "/",
+      "width": 390,
+      "selector": "main p → p",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "18px",
+        "font-weight": "400",
+        "line-height": "27px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(243, 244, 246)"
+      }
+    },
+    {
+      "role": "h1",
+      "page": "/",
+      "width": 390,
+      "selector": "main h1 → h1",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "32px",
+        "font-weight": "600",
+        "line-height": "38.4px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(243, 244, 246)"
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": "400 700",
+      "style": "normal",
+      "status": "loaded",
+      "source": "local(\"Inter\"), local(\"Helvetica Neue\"), local(\"Arial\"), local(\"Liberation Sans\"), local(\"DejaVu Sans\")",
+      "provider": "local"
+    },
+    {
+      "family": "Fraunces",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded",
+      "source": "local(\"Fraunces\"), local(\"Georgia\"), local(\"Times New Roman\"), local(\"Liberation Serif\"), local(\"DejaVu Serif\")",
+      "provider": "local"
+    }
+  ],
+  "logo_candidates": [],
+  "structured_data": [],
+  "meta": {
+    "lang": "en",
+    "title": "Northwind Coffee",
+    "description": null,
+    "theme_color": null
+  },
+  "signals": {
+    "generator": null,
+    "globals": [],
+    "shopify_theme": null,
+    "script_hosts": [],
+    "stylesheet_hosts": [
+      "localhost:4173"
+    ],
+    "html_classes": [],
+    "body_classes": [
+      "template-index"
+    ],
+    "shopify_section_count": 0,
+    "cart_add_form": false,
+    "wp_api_link": false,
+    "wp_content_assets": 0,
+    "footer_credit": null,
+    "custom_property_families": {
+      "shopify_color": 8,
+      "shopify_font": 5,
+      "wordpress_preset": 0
+    },
+    "response_headers": {},
+    "cookie_names": [],
+    "font_request_hosts": []
+  },
+  "robots": {
+    "fetched": false,
+    "status": 404,
+    "disallowed": [],
+    "allowed": [],
+    "skipped": []
+  },
+  "capture_gaps": [
+    {
+      "reason": "No logo candidate could be saved"
+    },
+    {
+      "reason": "Recorded fixture: screenshots removed to keep the fixture small"
+    }
+  ],
+  "log": [
+    {
+      "url": "http://localhost:4173/",
+      "action": "fetched",
+      "width": 1280,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/",
+      "action": "fetched",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "action": "not_found: no collection page linked from the pages read"
+    },
+    {
+      "action": "not_found: no product page linked from the pages read"
+    },
+    {
+      "action": "not_found: no cart page linked from the pages read"
+    },
+    {
+      "action": "not_found: no about page linked from the pages read"
+    },
+    {
+      "action": "not_found: no contact page linked from the pages read"
+    },
+    {
+      "action": "not_found: no returns page linked from the pages read"
+    },
+    {
+      "action": "not_found: no shipping page linked from the pages read"
+    }
+  ],
+  "platform": {
+    "value": "unknown",
+    "signals_used": []
+  },
+  "facts": []
+}

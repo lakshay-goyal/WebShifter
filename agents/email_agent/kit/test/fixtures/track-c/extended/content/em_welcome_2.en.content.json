@@ -1,0 +1,56 @@
+{
+  "schema": "urn:emailkit:email-content",
+  "schema_version": "1-0-0",
+  "email_id": "em_welcome_2",
+  "lang": "en",
+  "dir": "ltr",
+  "subject": "A note from the roastery",
+  "preview_text": "A quick hello, and where to find our brew guides.",
+  "timing_sensitive": false,
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Hi {{ customer.first_name | default: \"there\" }},",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "I wanted to write to you myself now that you have had a little time to look around."
+    },
+    {
+      "type": "paragraph",
+      "text": "If you are not sure where to start, our brew guides walk through each method step by step."
+    },
+    {
+      "type": "text_link",
+      "label": "Read the brew guides",
+      "href": "https://example-store.test/pages/brew-guides"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you have a question, just reply to this email."
+    },
+    {
+      "type": "signature",
+      "text": "Thanks,",
+      "name": "Maya",
+      "role": "Founder, Northwind Coffee"
+    }
+  ],
+  "footer": {
+    "elements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link",
+      "preferences_link"
+    ]
+  },
+  "plain_text": "Hi {{ customer.first_name | default: \"there\" }},\n\nI wanted to write to you myself now that you have had a little time to look around.\n\nIf you are not sure where to start, our brew guides walk through each method step by step.\n\nRead the brew guides: https://example-store.test/pages/brew-guides\n\nIf you have a question, just reply to this email.\n\nThanks,\nMaya\nFounder, Northwind Coffee\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}",
+  "variables_used": [
+    "customer.first_name",
+    "store.name",
+    "store.postal_address",
+    "unsubscribe_url",
+    "preferences_url"
+  ]
+}

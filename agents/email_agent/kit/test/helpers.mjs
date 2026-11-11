@@ -5,6 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { hashFile, hashJson, hashPath } from '../lib/hash.mjs';
+import { globStore } from '../lib/paths.mjs';
 
 export const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FIXTURES = path.join(KIT, 'test', 'fixtures');
@@ -50,4 +52,57 @@ export function approveFixture(s, stages = ['site', 'discovery', 'plan', 'workfl
     if (stage === 'discovery') s.cli('manifest', 'approve', '--store', s.store, '--gate', 'profile', '--by', 'test');
     if (stage === 'plan') s.cli('manifest', 'approve', '--store', s.store, '--gate', 'plan', '--by', 'test');
   }
+}
+
+/**
+ * The fixture package taken through every Wave 1 stage with the real commands: shared fixture templates added, theme and
+ * token preview generated, templates built, stages site → templates recorded, profile and plan gates approved.
+ * @param {{report?:boolean, release?:boolean}} [opts]
+ *   report: also write a clean, schema-valid validation report (everything ready, no findings) without running the audit;
+ *   release: also mark the release gate approved for that report (test shortcut — the real gate needs the workbook stage).
+ */
+export function makeFullStore({ report = false, release = false } = {}) {
+  const s = makeStore();
+  const must = (...args) => { const r = s.cli(...args); if (r.code !== 0) throw new Error(`${args.join(' ')} failed (${r.code}):\n${r.stdout}${r.stderr}`); return r; };
+  fs.cpSync(path.join(FIXTURES, 'track-c', 'templates'), path.join(s.root, 'templates'), { recursive: true });
+  approveFixture(s, ['site', 'discovery']);
+  must('tokens', 'theme', '--store', s.store);
+  must('manifest', 'record', '--store', s.store, '--stage', 'design');
+  approveFixture(s, ['plan', 'workflows']);
+  must('manifest', 'record', '--store', s.store, '--stage', 'copy');
+  must('template', 'build', '--store', s.store, '--all');
+  must('manifest', 'record', '--store', s.store, '--stage', 'templates');
+  if (report || release) {
+    s.writeJson('reports/validation-report.json', cleanReport(s));
+    if (release) {
+      const m = s.readJson('manifest.json');
+      const covers = ['reports/validation-report.json'];
+      m.approvals.release = { status: 'approved', by: 'test', at: '2026-11-11T12:00:00.000Z', covers, covers_sha256: hashJson(covers.map((p) => [p, hashPath(path.join(s.root, p))])) };
+      s.writeJson('manifest.json', m);
+    }
+  }
+  return s;
+}
+
+/** Store-relative path → hash of every file the validation report must cover: the declared inputs of the report in pipeline.json. */
+export function reportCovers(root) {
+  const pipeline = JSON.parse(fs.readFileSync(path.join(KIT, 'pipeline.json'), 'utf8'));
+  const inputs = pipeline.artifacts.find((a) => a.artifact === 'reports/validation-report.json').inputs;
+  const covers = {};
+  for (const input of inputs) for (const rel of globStore(root, input.path)) covers[rel] = hashFile(path.join(root, rel));
+  return Object.fromEntries(Object.entries(covers).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+/** A schema-valid report that says everything is ready. For tests of stages downstream of the audit. */
+export function cleanReport(s) {
+  const plan = s.readJson('plan/email-plan.json');
+  const ready = (ids) => Object.fromEntries(ids.sort().map((id) => [id, 'ready']));
+  const workflows = Object.keys(plan.workflows), emails = Object.keys(plan.emails);
+  return {
+    schema: 'urn:emailkit:validation-report', schema_version: '1-0-0', store_id: s.store,
+    package_revision: s.readJson('manifest.json').package_revision, check_catalogue_version: '1.0.0', toolkit_version: '1.0.0',
+    summary: { critical: 0, warning: 0, info: 0, deployment_ready: true, ready_artifacts: workflows.length + emails.length, blocked_artifacts: 0 },
+    findings: [], checks: [{ check: 'fixture', status: 'run' }], review: { status: 'not_run' },
+    readiness: { workflows: ready(workflows), emails: ready(emails) }, covers: reportCovers(s.root),
+  };
 }

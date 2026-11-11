@@ -1,0 +1,7 @@
+<!-- snippet: header with text wordmark | level: section | all tiers (the only header a T4 letter may have)
+     The fallback when no hosted logo exists. {{ store.name }} must be declared in the workflow's variable registry. -->
+<mj-section mj-class="section-header">
+  <mj-column>
+    <mj-text mj-class="h3"><span class="ek-wordmark">{{ store.name }}</span></mj-text>
+  </mj-column>
+</mj-section>

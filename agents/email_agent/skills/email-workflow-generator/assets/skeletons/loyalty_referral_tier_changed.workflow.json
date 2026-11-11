@@ -1,0 +1,207 @@
+{
+  "schema": "urn:emailkit:workflow",
+  "schema_version": "1-0-0",
+  "workflow_id": "wf_loyalty_referral_tier_changed",
+  "revision": 1,
+  "name": "Loyalty tier changed",
+  "scenario": "loyalty_referral",
+  "status": "draft",
+  "objective": "Tell a member that their loyalty tier has changed.",
+  "legal_class": "commercial",
+  "audience": {
+    "business_model": "b2c"
+  },
+  "consent": {
+    "by_market": [],
+    "unsubscribe": "required",
+    "footer_requirements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link",
+      "preferences_link"
+    ]
+  },
+  "trigger": {
+    "event": "loyalty.tier_changed",
+    "subject": "customer",
+    "availability": "unknown"
+  },
+  "entry": {
+    "dedupe_key": "customer.id",
+    "reentry": {
+      "policy": "always",
+      "scope": "subject"
+    }
+  },
+  "guard": {
+    "all": [
+      {
+        "fact": "consent.marketing_email",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "fact": "recipient.suppressed",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "exit_conditions": [],
+  "suppression": {
+    "states": [
+      "unsubscribed",
+      "bounced",
+      "complained"
+    ]
+  },
+  "frequency": {
+    "respect_global_cap": true
+  },
+  "start_at": "send_1",
+  "steps": [
+    {
+      "id": "send_1",
+      "type": "send_email",
+      "email_id": "em_loyalty_referral_1",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "exit",
+      "outcome": "completed"
+    }
+  ],
+  "sequence_summary": [
+    {
+      "step": "send_1",
+      "email_id": "em_loyalty_referral_1",
+      "position": 1,
+      "of": 1
+    }
+  ],
+  "variables": [
+    {
+      "path": "customer.first_name",
+      "type": "string",
+      "required": false,
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "fallback": "there",
+      "example": "Sam"
+    },
+    {
+      "path": "customer.id",
+      "type": "string",
+      "required": true,
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [],
+      "example": "cus_1001"
+    },
+    {
+      "path": "customer.loyalty_tier",
+      "type": "string",
+      "required": true,
+      "source": "event",
+      "pii": "personal",
+      "context": [
+        "html_text"
+      ],
+      "example": "Example tier"
+    },
+    {
+      "path": "store.account_url",
+      "type": "url",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/account"
+    },
+    {
+      "path": "store.name",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "Example Store"
+    },
+    {
+      "path": "store.postal_address",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text"
+      ],
+      "example": "Example Store, 1 Example Street, Example City"
+    },
+    {
+      "path": "unsubscribe_url",
+      "type": "url",
+      "required": true,
+      "source": "computed",
+      "pii": "personal",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/unsubscribe?t=abc"
+    },
+    {
+      "path": "preferences_url",
+      "type": "url",
+      "required": true,
+      "source": "computed",
+      "pii": "personal",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/preferences?t=abc"
+    }
+  ],
+  "integration": {
+    "required_events": [
+      "loyalty.tier_changed"
+    ],
+    "required_capabilities": [
+      "marketing_consent_state"
+    ],
+    "notes": "Programme rules must be supplied by the operator before copy may state them."
+  },
+  "error_handling": {
+    "missing_required_variable": "skip_send_and_exit",
+    "send_failure": {
+      "retry": {
+        "max_attempts": 3,
+        "backoff": "exponential",
+        "initial": "PT1M"
+      },
+      "then": "exit"
+    },
+    "late_wake": {
+      "max_lateness": "PT6H",
+      "then": "skip_send"
+    },
+    "idempotency_key": "{workflow_id}:{step_id}:{customer.id}"
+  },
+  "expected_outcome": {
+    "primary_metric": "member_orders",
+    "definition": "Orders placed by members after the tier change email."
+  },
+  "provenance": {
+    "scenario_library_version": "1.0.0",
+    "skeleton": "loyalty_referral_tier_changed"
+  }
+}

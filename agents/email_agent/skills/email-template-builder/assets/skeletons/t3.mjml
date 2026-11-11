@@ -1,0 +1,66 @@
+<!--
+  T3 skeleton: rich (welcome, product discovery, editorial messages).
+  Single column with multi-column modules that stack below 480 px. Logo and hero. Up to 8 images.
+  One primary button and up to three secondary. Motion only if the plan says so (references/motion-policy.md).
+  Replace every UPPER_CASE marker with text from the content file, map the remaining content blocks with
+  assets/snippets/, and delete what the content does not have. Write no colour, font or size value.
+-->
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>SUBJECT</mj-title>
+    <mj-preview>PREVIEW_TEXT</mj-preview>
+    <mj-include path="../../../design/theme.mjml" />
+  </mj-head>
+  <mj-body>
+    <!-- Header: logo, or snippets/header-wordmark.mjml when the tokens have no hosted logo -->
+    <mj-section mj-class="section-header">
+      <mj-column>
+        <mj-image mj-class="logo" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Hero: image, heading and text from the content file's hero block -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-image mj-class="hero-img" src="HERO_SRC" alt="HERO_ALT" />
+        <mj-text mj-class="h1"><h1>HERO_HEADING</h1></mj-text>
+        <mj-text mj-class="lead"><p>HERO_TEXT</p></mj-text>
+        <mj-button mj-class="btn-primary" href="BUTTON_HREF">BUTTON_LABEL</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <!-- Module: heading plus a product row that stacks on phones (snippets/product-row.mjml) -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-divider mj-class="divider" />
+        <mj-text mj-class="h2"><h2>MODULE_HEADING</h2></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section mj-class="section-cards">
+      <mj-raw>{% for product in ARRAY limit: 2 %}</mj-raw>
+      <mj-column mj-class="card" width="50%">
+        <mj-image mj-class="card-img" src="{{ product.image_url | url }}" alt="{{ product.title }}" href="{{ product.url | url }}" />
+        <mj-text mj-class="value"><p>{{ product.title }}</p></mj-text>
+        <mj-text mj-class="text"><p>{{ product.price | money }}</p></mj-text>
+        <mj-button mj-class="btn-secondary" href="{{ product.url | url }}">CTA_LABEL</mj-button>
+      </mj-column>
+      <mj-raw>{% endfor %}</mj-raw>
+    </mj-section>
+
+    <!-- Closing text -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-text mj-class="text"><p>PARAGRAPH_TEXT</p></mj-text>
+        <mj-spacer mj-class="spacer" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer: commercial. Use snippets/footer-transactional.mjml if the email is transactional -->
+    <mj-section mj-class="section-footer">
+      <mj-column>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+        <mj-text mj-class="footer-text"><p><a class="ek-footer-link" href="{{ unsubscribe_url | url }}">UNSUBSCRIBE_LABEL</a> &nbsp;&middot;&nbsp; <a class="ek-footer-link" href="{{ preferences_url | url }}">PREFERENCES_LABEL</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

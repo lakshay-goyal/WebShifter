@@ -1,0 +1,5 @@
+interface:
+  display_name: "Email Strategy Planner"
+  short_description: "Choose email scenarios and classify each planned email"
+policy:
+  allow_implicit_invocation: false

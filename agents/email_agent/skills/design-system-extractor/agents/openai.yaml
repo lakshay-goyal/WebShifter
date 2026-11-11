@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design System Extractor"
+  short_description: "Derive brand and email-safe design tokens"
+  default_prompt: "Extract the brand and email design tokens for <store_id>."
+policy:
+  allow_implicit_invocation: false

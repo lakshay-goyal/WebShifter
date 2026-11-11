@@ -1,0 +1,5 @@
+interface:
+  display_name: "Email Copywriter"
+  short_description: "Write evidenced, structured email copy as content files"
+policy:
+  allow_implicit_invocation: false

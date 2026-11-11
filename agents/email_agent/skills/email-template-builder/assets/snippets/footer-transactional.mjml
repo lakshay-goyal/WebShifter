@@ -1,0 +1,8 @@
+<!-- snippet: transactional footer | level: section | legal class: transactional
+     Sender identity and postal address. Add an unsubscribe or contact line ONLY if the content file's footer.elements
+     lists it, using the commercial footer's link form. Never add promotional content here. -->
+<mj-section mj-class="section-footer">
+  <mj-column>
+    <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+  </mj-column>
+</mj-section>

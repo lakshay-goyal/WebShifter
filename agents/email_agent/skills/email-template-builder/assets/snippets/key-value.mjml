@@ -1,0 +1,6 @@
+<!-- snippet: key/value rows | level: column | content block: key_value
+     One <tr> per row of the block, label left and value right. -->
+<mj-table role="presentation">
+  <tr><td class="ek-cell-label">ROW_LABEL</td><td class="ek-cell-value">ROW_VALUE</td></tr>
+  <tr><td class="ek-cell-label">ROW_LABEL</td><td class="ek-cell-value">ROW_VALUE</td></tr>
+</mj-table>

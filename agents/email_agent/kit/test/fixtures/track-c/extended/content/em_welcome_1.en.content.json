@@ -1,0 +1,65 @@
+{
+  "schema": "urn:emailkit:email-content",
+  "schema_version": "1-0-0",
+  "email_id": "em_welcome_1",
+  "lang": "en",
+  "dir": "ltr",
+  "subject": "Welcome to the roastery",
+  "preview_text": "Thanks for joining us — here is a place to start.",
+  "timing_sensitive": false,
+  "blocks": [
+    {
+      "type": "hero",
+      "image": {
+        "src": "https://example-store.test/cdn/welcome-hero.jpg",
+        "alt": "Coffee beans being poured into a grinder",
+        "width": 552,
+        "height": 276
+      },
+      "heading": "Welcome, {{ customer.first_name | default: \"friend\" }}",
+      "text": "Thanks for joining us. Here is a place to start."
+    },
+    {
+      "type": "button",
+      "label": "Browse the shop",
+      "href": "https://example-store.test/collections/all",
+      "variant": "primary"
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "text": "Two coffees to try first",
+      "level": 2
+    },
+    {
+      "type": "product_row",
+      "source": "featured_products",
+      "limit": 2,
+      "cta_label": "View product"
+    },
+    {
+      "type": "paragraph",
+      "text": "You can change what we send you at any time using the links below.",
+      "style": "muted"
+    }
+  ],
+  "footer": {
+    "elements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link",
+      "preferences_link"
+    ]
+  },
+  "plain_text": "Welcome, {{ customer.first_name | default: \"friend\" }}\n\nThanks for joining us. Here is a place to start.\n\nBrowse the shop: https://example-store.test/collections/all\n\nTwo coffees to try first\n\n{% for product in featured_products limit: 2 %}- {{ product.title }}, {{ product.price | money }}\n  View product: {{ product.url | url }}\n{% endfor %}\nYou can change what we send you at any time using the links below.\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}",
+  "variables_used": [
+    "customer.first_name",
+    "featured_products",
+    "store.name",
+    "store.postal_address",
+    "unsubscribe_url",
+    "preferences_url"
+  ]
+}

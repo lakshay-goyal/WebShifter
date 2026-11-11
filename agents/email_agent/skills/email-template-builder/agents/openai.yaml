@@ -1,0 +1,5 @@
+interface:
+  display_name: "Email Template Builder"
+  short_description: "Build MJML and HTML email templates from content and tokens"
+policy:
+  allow_implicit_invocation: false

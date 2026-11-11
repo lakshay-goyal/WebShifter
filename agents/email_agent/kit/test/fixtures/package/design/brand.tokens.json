@@ -178,6 +178,46 @@
       }
     }
   },
+  "lineHeight": {
+    "body": {
+      "$type": "number",
+      "$value": 1.5,
+      "$extensions": {
+        "dev.emailkit": {
+          "source": "computed",
+          "confidence": "medium",
+          "selector": "body",
+          "page": "/"
+        }
+      }
+    }
+  },
+  "button": {
+    "weight": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$extensions": {
+        "dev.emailkit": {
+          "source": "computed",
+          "confidence": "medium",
+          "selector": "button.product-form__submit",
+          "page": "/products/sample"
+        }
+      }
+    },
+    "padding": {
+      "$type": "string",
+      "$value": "14px 28px",
+      "$extensions": {
+        "dev.emailkit": {
+          "source": "computed",
+          "confidence": "medium",
+          "selector": "button.product-form__submit",
+          "page": "/products/sample"
+        }
+      }
+    }
+  },
   "logo": {
     "primary": {
       "$type": "string",

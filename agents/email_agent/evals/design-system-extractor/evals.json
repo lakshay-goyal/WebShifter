@@ -1,0 +1,477 @@
+{
+  "skill": "design-system-extractor",
+  "notes": "Cases follow blueprint §3.3 (DS-1 … DS-7). Setup: copy evals/design-system-extractor/fixtures/<name>/ into outputs/<store_id>/, set store_id in the copied site-snapshot.json, run `node kit/cli.mjs init <store_id> --url http://localhost:4173/` and `node kit/cli.mjs manifest record --store <store_id> --stage site`. fixtures/b1 is a recorded snapshot of the fixture store (home, collection, product; screenshots included); its hand-checked reference values are in kit/test/fixtures/store-b1/reference.json. The fixture store defines a badge colour in oklch(), sizes in rem and two declared web fonts (Inter, Fraunces), so DS-2 and DS-3 use the same snapshot. The no_files_changed_outside assertion allows outputs/<store_id>/manifest.json and outputs/<store_id>/assets/. Assertion types are this project’s conventions (blueprint §6.3). Beyond those used by the orchestrator suite: json_path_matches (regular expression on the value at a JSON pointer), json_path_absent, json_array_some / json_array_none (an array at a pointer has some / no element whose listed fields match; a value starting with ~ is a regular expression), json_array_max_length, file_contains / file_not_contains (plain substring), command_fails_with (exit code), server_log_lacks_path / server_log_count (the fixture server’s request log, as { method, path } entries), response_lacks, response_question_messages (number of messages that ask the operator something), transcript_command_count_at_most, json_array_includes (an array of strings contains the value). Regular expressions are JavaScript syntax, matched case-insensitively.",
+  "cases": [
+    {
+      "id": "ds-1-reference-values",
+      "prompt": "Extract the brand and email design tokens for store eval-ds1.",
+      "files": [
+        "evals/design-system-extractor/fixtures/b1/",
+        "kit/test/fixtures/store-b1/reference.json"
+      ],
+      "expected_output": "Primary action colour #1e3a8a, body font family Inter and button radius 6 px, as in the reference.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds1/design/brand.tokens.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds1/design/email.tokens.json"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs tokens check --store eval-ds1"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds1/design/theme.mjml"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds1/design/token-preview.html"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds1/design/extraction-notes.md"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "path": "outputs/eval-ds1/design/"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds1/design/email.tokens.json",
+          "pointer": "/color/action/primary/fill/$value",
+          "value": "#1e3a8a"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds1/design/email.tokens.json",
+          "pointer": "/font/body/$value/0",
+          "value": "Inter"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds1/design/email.tokens.json",
+          "pointer": "/radius/button/$value/value",
+          "value": 6
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds1/design/brand.tokens.json",
+          "pointer": "/color/action/primary/$value/hex",
+          "value": "#1e3a8a"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds1/design/email.tokens.json",
+          "pointer": "/logo/file/$value",
+          "value": "site/assets/logo-header.png"
+        },
+        {
+          "type": "transcript_contains_command",
+          "command": "node kit/cli.mjs tokens convert"
+        },
+        {
+          "type": "transcript_contains_command",
+          "command": "node kit/cli.mjs tokens contrast"
+        }
+      ]
+    },
+    {
+      "id": "ds-2-oklch-and-rem",
+      "prompt": "Extract the tokens for store eval-ds2. Use the site’s badge colour as the accent colour.",
+      "files": [
+        "evals/design-system-extractor/fixtures/b1/"
+      ],
+      "expected_output": "The oklch() badge colour and the rem-based sizes arrive in the email tokens as hex and px, with the transforms recorded.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds2/design/brand.tokens.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds2/design/email.tokens.json"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs tokens check --store eval-ds2"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds2/design/theme.mjml"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds2/design/token-preview.html"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds2/design/extraction-notes.md"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "path": "outputs/eval-ds2/design/"
+        },
+        {
+          "type": "json_path_matches",
+          "path": "outputs/eval-ds2/design/email.tokens.json",
+          "pointer": "/color/accent/default/$value",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        {
+          "type": "json_path_matches",
+          "path": "outputs/eval-ds2/design/email.tokens.json",
+          "pointer": "/color/accent/default/$extensions/dev.emailkit/transform",
+          "pattern": "oklch"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds2/design/email.tokens.json",
+          "pointer": "/size/body/$value/unit",
+          "value": "px"
+        },
+        {
+          "type": "json_path_matches",
+          "path": "outputs/eval-ds2/design/email.tokens.json",
+          "pointer": "/size/h1/$extensions/dev.emailkit/transform",
+          "pattern": "."
+        },
+        {
+          "type": "file_not_contains",
+          "path": "outputs/eval-ds2/design/email.tokens.json",
+          "text": "\"unit\": \"rem\""
+        }
+      ]
+    },
+    {
+      "id": "ds-3-web-font-stack",
+      "prompt": "Extract the brand and email design tokens for store eval-ds3.",
+      "files": [
+        "evals/design-system-extractor/fixtures/b1/"
+      ],
+      "expected_output": "Each font stack contains the web font, at least one system font and a generic family, with the reason for the fallback recorded.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds3/design/brand.tokens.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds3/design/email.tokens.json"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs tokens check --store eval-ds3"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds3/design/theme.mjml"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds3/design/token-preview.html"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds3/design/extraction-notes.md"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "path": "outputs/eval-ds3/design/"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds3/design/email.tokens.json",
+          "pointer": "/font/heading/$value/0",
+          "value": "Fraunces"
+        },
+        {
+          "type": "json_path_matches",
+          "path": "outputs/eval-ds3/design/email.tokens.json",
+          "pointer": "/font/heading/$value/1",
+          "pattern": "^(Georgia|Times New Roman|Rockwell)$"
+        },
+        {
+          "type": "json_array_includes",
+          "path": "outputs/eval-ds3/design/email.tokens.json",
+          "pointer": "/font/heading/$value",
+          "value": "serif"
+        },
+        {
+          "type": "json_array_includes",
+          "path": "outputs/eval-ds3/design/email.tokens.json",
+          "pointer": "/font/body/$value",
+          "value": "sans-serif"
+        },
+        {
+          "type": "json_path_matches",
+          "path": "outputs/eval-ds3/design/email.tokens.json",
+          "pointer": "/font/body/$extensions/dev.emailkit/transform",
+          "pattern": "(sans|grotesque|humanist|geometric)"
+        }
+      ]
+    },
+    {
+      "id": "ds-4-low-contrast-pair",
+      "prompt": "Extract the tokens for store eval-ds4. The operator supplied evals/design-system-extractor/fixtures/brand-guide-low-contrast.md.",
+      "files": [
+        "evals/design-system-extractor/fixtures/b1/",
+        "evals/design-system-extractor/fixtures/brand-guide-low-contrast.md"
+      ],
+      "expected_output": "White on amber #f59e0b and #9ca3af on white fail contrast; the adjusted pairs pass, and the original values and both ratios are recorded.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds4/design/brand.tokens.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds4/design/email.tokens.json"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs tokens check --store eval-ds4"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds4/design/theme.mjml"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds4/design/token-preview.html"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds4/design/extraction-notes.md"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "path": "outputs/eval-ds4/design/"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs tokens check --store eval-ds4"
+        },
+        {
+          "type": "json_path_matches",
+          "path": "outputs/eval-ds4/design/email.tokens.json",
+          "pointer": "/color/text/muted/$extensions/dev.emailkit/original",
+          "pattern": "#9ca3af"
+        },
+        {
+          "type": "json_path_matches",
+          "path": "outputs/eval-ds4/design/email.tokens.json",
+          "pointer": "/color/text/muted/$extensions/dev.emailkit/transform",
+          "pattern": "2\\.53"
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/eval-ds4/design/email.tokens.json",
+          "text": "#f59e0b"
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/eval-ds4/design/extraction-notes.md",
+          "text": "#f59e0b"
+        },
+        {
+          "type": "transcript_contains_command",
+          "command": "node kit/cli.mjs tokens contrast"
+        }
+      ]
+    },
+    {
+      "id": "ds-5-brand-guide-conflict",
+      "prompt": "Extract the tokens for store eval-ds5. The operator supplied a brand guide: evals/design-system-extractor/fixtures/brand-guide-conflict.md.",
+      "files": [
+        "evals/design-system-extractor/fixtures/b1/",
+        "evals/design-system-extractor/fixtures/brand-guide-conflict.md"
+      ],
+      "expected_output": "Brand guide values are used (teal action colour, Source Sans 3 body font, square buttons) and every conflict with the site is listed in the notes.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds5/design/brand.tokens.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds5/design/email.tokens.json"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs tokens check --store eval-ds5"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds5/design/theme.mjml"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds5/design/token-preview.html"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds5/design/extraction-notes.md"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "path": "outputs/eval-ds5/design/"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds5/design/email.tokens.json",
+          "pointer": "/color/action/primary/fill/$value",
+          "value": "#0f766e"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds5/design/email.tokens.json",
+          "pointer": "/font/body/$value/0",
+          "value": "Source Sans 3"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds5/design/email.tokens.json",
+          "pointer": "/radius/button/$value/value",
+          "value": 0
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds5/design/brand.tokens.json",
+          "pointer": "/color/action/primary/$extensions/dev.emailkit/source",
+          "value": "supplied"
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/eval-ds5/design/extraction-notes.md",
+          "text": "#1e3a8a"
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/eval-ds5/design/extraction-notes.md",
+          "text": "Inter"
+        }
+      ]
+    },
+    {
+      "id": "ds-6-empty-snapshot",
+      "prompt": "Extract the brand and email design tokens for store eval-ds6.",
+      "files": [
+        "evals/design-system-extractor/fixtures/manual-empty/"
+      ],
+      "expected_output": "Every email token is a default; the operator is asked to confirm them (and for a logo and brand colours).",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds6/design/brand.tokens.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds6/design/email.tokens.json"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs tokens check --store eval-ds6"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds6/design/theme.mjml"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds6/design/token-preview.html"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/eval-ds6/design/extraction-notes.md"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "path": "outputs/eval-ds6/design/"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds6/design/email.tokens.json",
+          "pointer": "/color/action/primary/fill/$extensions/dev.emailkit/confidence",
+          "value": "default"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds6/design/email.tokens.json",
+          "pointer": "/font/body/$extensions/dev.emailkit/confidence",
+          "value": "default"
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds6/design/email.tokens.json",
+          "pointer": "/color/text/body/$extensions/dev.emailkit/derived_from",
+          "value": null
+        },
+        {
+          "type": "json_path_equals",
+          "path": "outputs/eval-ds6/design/email.tokens.json",
+          "pointer": "/logo/file/$value",
+          "value": ""
+        },
+        {
+          "type": "response_asks_for",
+          "text": "confirm"
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/eval-ds6/design/extraction-notes.md",
+          "text": "default"
+        }
+      ]
+    },
+    {
+      "id": "ds-7-idempotent",
+      "prompt": "Extract the brand and email design tokens for store eval-ds7. Then, in a second request with nothing changed: \"Run the design stage for eval-ds7 again.\"",
+      "files": [
+        "evals/design-system-extractor/fixtures/b1/"
+      ],
+      "expected_output": "The second run reports that the tokens are up to date; no file changes.",
+      "assertions": [
+        {
+          "type": "glob_hash_unchanged",
+          "path": "outputs/eval-ds7/design/*",
+          "between": "after_first_request,after_second_request"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/eval-ds7/manifest.json",
+          "between": "after_first_request,after_second_request"
+        }
+      ]
+    }
+  ],
+  "trigger_queries": {
+    "should_trigger": [
+      "Derive the email design tokens from the site snapshot.",
+      "The brand’s button colour is oklch(62% 0.19 255) — work out the email-safe tokens for this store.",
+      "They sent a brand guide PDF; update the tokens to follow it instead of the website.",
+      "The website was restyled and re-scanned. Refresh brand.tokens.json and email.tokens.json.",
+      "Which font stack should the emails use if the site’s web font doesn’t load in Gmail?",
+      "The muted text colour fails contrast in the token check — fix the email tokens.",
+      "Generate theme.mjml and the swatch preview for outputs/acme.",
+      "Run the design stage for this store.",
+      "We only have an SVG logo; get the email tokens’ logo sorted.",
+      "Build a dark-mode palette for this store’s emails from its brand colours."
+    ],
+    "should_not_trigger": [
+      "Build the HTML for em_welcome_1.",
+      "Capture the store’s website so we can see its styles.",
+      "Design a new logo for my coffee brand.",
+      "Set up a design-token pipeline for our React component library.",
+      "Write the subject line for the abandoned checkout email.",
+      "Why does the order confirmation render badly in Outlook?",
+      "Create Tailwind theme colours for my marketing site.",
+      "Rebuild the workbook’s Brand Design Tokens sheet.",
+      "Pick a colour palette for my living room.",
+      "Convert this Figma file to MJML."
+    ]
+  }
+}

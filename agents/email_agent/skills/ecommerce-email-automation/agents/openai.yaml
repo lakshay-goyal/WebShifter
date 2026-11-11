@@ -1,0 +1,6 @@
+interface:
+  display_name: "E-commerce Email Automation"
+  short_description: "Generate, update, audit or export a store's email automation package"
+  default_prompt: "Generate the email automation package for <store URL>."
+policy:
+  allow_implicit_invocation: true

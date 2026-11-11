@@ -1,0 +1,18 @@
+<!-- snippet: conditional block | level: section (direct child of mj-body) | content block: conditional
+     CONDITION is the block's "if": a variable (present or true), or one comparison to a literal.
+     The tags sit in mj-raw BETWEEN sections; put the block's content in whole sections. Delete the else part when
+     the block has no "else". For a condition inside a sentence, write the tags directly in the text instead:
+       <mj-text mj-class="text"><p>{% if CONDITION %}TEXT{% else %}TEXT{% endif %}</p></mj-text> -->
+<mj-raw>{% if CONDITION %}</mj-raw>
+<mj-section mj-class="section">
+  <mj-column>
+    <mj-text mj-class="text"><p>TEXT_WHEN_TRUE</p></mj-text>
+  </mj-column>
+</mj-section>
+<mj-raw>{% else %}</mj-raw>
+<mj-section mj-class="section">
+  <mj-column>
+    <mj-text mj-class="text"><p>TEXT_WHEN_FALSE</p></mj-text>
+  </mj-column>
+</mj-section>
+<mj-raw>{% endif %}</mj-raw>

@@ -1,0 +1,148 @@
+{
+  "schema": "urn:emailkit:workflow",
+  "schema_version": "1-0-0",
+  "workflow_id": "wf_account_created",
+  "revision": 1,
+  "name": "Account created",
+  "scenario": "account_created",
+  "status": "draft",
+  "objective": "Confirm that a customer account was created.",
+  "legal_class": "transactional",
+  "audience": {
+    "business_model": "b2c"
+  },
+  "consent": {
+    "by_market": [],
+    "unsubscribe": "not_required",
+    "footer_requirements": []
+  },
+  "trigger": {
+    "event": "customer.created",
+    "subject": "customer",
+    "availability": "unknown"
+  },
+  "entry": {
+    "dedupe_key": "customer.id",
+    "reentry": {
+      "policy": "always",
+      "scope": "subject"
+    }
+  },
+  "guard": {
+    "all": [
+      {
+        "fact": "recipient.suppressed",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "exit_conditions": [],
+  "suppression": {
+    "states": [
+      "bounced"
+    ],
+    "note": "Transactional: marketing unsubscribes do not suppress this email."
+  },
+  "start_at": "send_1",
+  "steps": [
+    {
+      "id": "send_1",
+      "type": "send_email",
+      "email_id": "em_account_created_1",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "exit",
+      "outcome": "completed"
+    }
+  ],
+  "sequence_summary": [
+    {
+      "step": "send_1",
+      "email_id": "em_account_created_1",
+      "position": 1,
+      "of": 1
+    }
+  ],
+  "variables": [
+    {
+      "path": "customer.first_name",
+      "type": "string",
+      "required": false,
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "fallback": "there",
+      "example": "Sam"
+    },
+    {
+      "path": "customer.id",
+      "type": "string",
+      "required": true,
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [],
+      "example": "cus_1001"
+    },
+    {
+      "path": "store.account_url",
+      "type": "url",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/account"
+    },
+    {
+      "path": "store.name",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "Example Store"
+    }
+  ],
+  "integration": {
+    "required_events": [
+      "customer.created"
+    ],
+    "required_capabilities": [
+      "transactional_send"
+    ]
+  },
+  "error_handling": {
+    "missing_required_variable": "skip_send_and_exit",
+    "send_failure": {
+      "retry": {
+        "max_attempts": 3,
+        "backoff": "exponential",
+        "initial": "PT1M"
+      },
+      "then": "exit"
+    },
+    "late_wake": {
+      "max_lateness": "PT6H",
+      "then": "skip_send"
+    },
+    "idempotency_key": "{workflow_id}:{step_id}:{customer.id}"
+  },
+  "expected_outcome": {
+    "primary_metric": "delivered_confirmations",
+    "definition": "Share of created accounts for which the confirmation was delivered."
+  },
+  "provenance": {
+    "scenario_library_version": "1.0.0",
+    "skeleton": "account_created"
+  }
+}

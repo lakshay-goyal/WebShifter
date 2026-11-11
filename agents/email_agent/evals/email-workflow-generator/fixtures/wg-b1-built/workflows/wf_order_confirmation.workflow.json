@@ -1,0 +1,241 @@
+{
+  "schema": "urn:emailkit:workflow",
+  "schema_version": "1-0-0",
+  "workflow_id": "wf_order_confirmation",
+  "revision": 1,
+  "name": "Order confirmation",
+  "scenario": "order_confirmation",
+  "status": "draft",
+  "objective": "Confirm that the order was received and show what was bought.",
+  "legal_class": "transactional",
+  "audience": {
+    "business_model": "b2c"
+  },
+  "consent": {
+    "by_market": [
+      {
+        "market": "US",
+        "basis": "not_required",
+        "evidence": "LG-1"
+      },
+      {
+        "market": "CA",
+        "basis": "not_required",
+        "evidence": "LG-5, LG-6",
+        "note": "Identification and unsubscribe still required."
+      }
+    ],
+    "unsubscribe": "required",
+    "footer_requirements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link"
+    ]
+  },
+  "trigger": {
+    "event": "order.placed",
+    "subject": "order",
+    "availability": "native"
+  },
+  "entry": {
+    "dedupe_key": "order.id",
+    "reentry": {
+      "policy": "always",
+      "scope": "subject"
+    }
+  },
+  "guard": {
+    "all": [
+      {
+        "fact": "recipient.suppressed",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "exit_conditions": [],
+  "suppression": {
+    "states": [
+      "bounced"
+    ],
+    "note": "Transactional: marketing unsubscribes do not suppress this email."
+  },
+  "start_at": "send_1",
+  "steps": [
+    {
+      "id": "send_1",
+      "type": "send_email",
+      "email_id": "em_order_confirmation_1",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "exit",
+      "outcome": "completed"
+    }
+  ],
+  "sequence_summary": [
+    {
+      "step": "send_1",
+      "email_id": "em_order_confirmation_1",
+      "position": 1,
+      "of": 1
+    }
+  ],
+  "variables": [
+    {
+      "path": "customer.first_name",
+      "type": "string",
+      "required": false,
+      "fallback": "there",
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "Sam"
+    },
+    {
+      "path": "order.id",
+      "type": "string",
+      "required": true,
+      "source": "event",
+      "pii": "none",
+      "context": [],
+      "example": "ord_5001"
+    },
+    {
+      "path": "order.number",
+      "type": "string",
+      "required": true,
+      "source": "event",
+      "pii": "none",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "#1042"
+    },
+    {
+      "path": "order.status_url",
+      "type": "url",
+      "required": true,
+      "source": "event",
+      "pii": "personal",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/orders/abc/status"
+    },
+    {
+      "path": "order.line_items",
+      "type": "array",
+      "required": true,
+      "source": "event",
+      "pii": "none",
+      "context": [
+        "html_text"
+      ],
+      "items": [
+        {
+          "path": "title",
+          "type": "string",
+          "example": "House Blend 340 g"
+        },
+        {
+          "path": "image_url",
+          "type": "url",
+          "example": "https://example-store.test/cdn/blend.png"
+        },
+        {
+          "path": "price",
+          "type": "money",
+          "example": 14.5
+        },
+        {
+          "path": "quantity",
+          "type": "number",
+          "example": 1
+        }
+      ]
+    },
+    {
+      "path": "order.total_price",
+      "type": "money",
+      "required": true,
+      "source": "event",
+      "pii": "none",
+      "context": [
+        "html_text"
+      ],
+      "example": 29
+    },
+    {
+      "path": "store.name",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "Northwind Coffee"
+    },
+    {
+      "path": "store.postal_address",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text"
+      ],
+      "example": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA"
+    },
+    {
+      "path": "unsubscribe_url",
+      "type": "url",
+      "required": true,
+      "source": "computed",
+      "pii": "personal",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/unsubscribe?t=abc"
+    }
+  ],
+  "integration": {
+    "required_events": [
+      "order.placed"
+    ],
+    "required_capabilities": [
+      "transactional_send"
+    ]
+  },
+  "error_handling": {
+    "missing_required_variable": "skip_send_and_exit",
+    "send_failure": {
+      "retry": {
+        "max_attempts": 3,
+        "backoff": "exponential",
+        "initial": "PT1M"
+      },
+      "then": "exit"
+    },
+    "late_wake": {
+      "max_lateness": "PT6H",
+      "then": "skip_send"
+    },
+    "idempotency_key": "{workflow_id}:{step_id}:{order.id}"
+  },
+  "expected_outcome": {
+    "primary_metric": "delivered_confirmations",
+    "definition": "Share of placed orders for which the confirmation was delivered."
+  },
+  "provenance": {
+    "scenario_library_version": "1.0.0",
+    "generated_by": "email-workflow-generator@1.0.0"
+  }
+}

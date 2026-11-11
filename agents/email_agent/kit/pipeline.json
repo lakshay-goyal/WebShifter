@@ -479,6 +479,11 @@
           "path": "design/email.tokens.json",
           "select": "/layout",
           "kind": "authoring"
+        },
+        {
+          "path": "design/email.tokens.json",
+          "select": "/logo/src",
+          "kind": "authoring"
         }
       ]
     },

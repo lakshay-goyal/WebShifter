@@ -1,0 +1,29 @@
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>A note from the roastery</mj-title>
+    <mj-preview>A quick hello, and where to find our brew guides.</mj-preview>
+    <mj-include path="../../../design/theme.mjml" />
+  </mj-head>
+  <mj-body>
+    <!-- Letter -->
+    <mj-section mj-class="section-letter">
+      <mj-column>
+        <mj-text mj-class="text"><h1>Hi {{ customer.first_name | default: "there" }},</h1></mj-text>
+        <mj-text mj-class="text"><p>I wanted to write to you myself now that you have had a little time to look around.</p></mj-text>
+        <mj-text mj-class="text"><p>If you are not sure where to start, our brew guides walk through each method step by step.</p></mj-text>
+        <mj-text mj-class="text"><p><a class="ek-link" href="https://example-store.test/pages/brew-guides">Read the brew guides</a></p></mj-text>
+        <mj-text mj-class="text"><p>If you have a question, just reply to this email.</p></mj-text>
+        <mj-text mj-class="text"><p>Thanks,<br />Maya<br /><span class="ek-note">Founder, Northwind Coffee</span></p></mj-text>
+        <mj-spacer mj-class="spacer" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer: commercial -->
+    <mj-section mj-class="section-footer">
+      <mj-column>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+        <mj-text mj-class="footer-text"><p><a class="ek-footer-link" href="{{ unsubscribe_url | url }}">Unsubscribe</a> &nbsp;&middot;&nbsp; <a class="ek-footer-link" href="{{ preferences_url | url }}">Email preferences</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

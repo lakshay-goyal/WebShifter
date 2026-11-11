@@ -1,0 +1,6 @@
+<!-- snippet: title and preview text | level: head (inside mj-head, before the theme include)
+     SUBJECT is the content file's subject; PREVIEW_TEXT its preview_text, both exact.
+     In these two elements write & as &amp;, < as &lt; and a literal " as &quot;, and use single quotes inside
+     placeholder filters: {{ customer.first_name | default: 'there' }}. This is the only hidden text an email may have. -->
+<mj-title>SUBJECT</mj-title>
+<mj-preview>PREVIEW_TEXT</mj-preview>

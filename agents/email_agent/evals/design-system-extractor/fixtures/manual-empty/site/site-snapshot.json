@@ -1,0 +1,48 @@
+{
+  "schema": "urn:emailkit:site-snapshot",
+  "schema_version": "1-0-0",
+  "store_id": "fixture-manual",
+  "url": "https://blocked-store.test/",
+  "captured_at": "2026-11-11T09:30:00Z",
+  "capture_mode": "manual",
+  "pages": [
+    {
+      "url": "https://blocked-store.test/",
+      "path": "/",
+      "kind": "home",
+      "status": 403,
+      "text_file": null,
+      "screens": {
+        "desktop": null,
+        "mobile": null,
+        "elements": {}
+      }
+    }
+  ],
+  "custom_properties": [],
+  "roles": [],
+  "fonts": [],
+  "logo_candidates": [],
+  "structured_data": [],
+  "meta": {
+    "lang": null,
+    "title": null,
+    "description": null,
+    "theme_color": null
+  },
+  "signals": {},
+  "platform": {
+    "value": "unknown",
+    "signals_used": []
+  },
+  "facts": [],
+  "capture_gaps": [
+    {
+      "url": "https://blocked-store.test/",
+      "reason": "The site refused automated access (HTTP 403). Not bypassed. The operator supplied no screenshots or brand assets."
+    },
+    {
+      "reason": "No logo candidate could be saved"
+    }
+  ]
+}

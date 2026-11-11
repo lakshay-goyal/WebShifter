@@ -8,7 +8,6 @@ import { wcagContrast } from 'culori';
 import { renderTheme } from '../lib/theme.mjs';
 
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'test', 'fixtures', 'package');
-fs.rmSync(OUT, { recursive: true, force: true });
 const put = (rel, data) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof data === 'string' || Buffer.isBuffer(data) ? data : JSON.stringify(data, null, 2) + '\n'); };
 const SITE = 'https://example-store.test';
 const brief = { type: 'brief' };
@@ -64,7 +63,7 @@ put('site/site-snapshot.json', {
   platform: { value: 'shopify', confidence: 'high', signals_used: ['window.Shopify.theme present', 'scripts from cdn.shopify.com'] },
   facts: [{ category: 'returns_policy', value: 'We accept returns of unopened items within 30 days of delivery.', url: `${SITE}/policies/refund-policy`, evidence: 'We accept returns of unopened items within 30 days of delivery.', page_text_file: 'site/pages/refund-policy.txt' }],
   robots: { fetched: true, disallowed: ['/cart'], skipped: [`${SITE}/cart`] },
-  capture_gaps: [{ url: `${SITE}/cart`, reason: 'Disallowed by robots.txt' }],
+  capture_gaps: [{ url: `${SITE}/cart`, reason: 'Disallowed by robots.txt' }, { url: `${SITE}/`, reason: 'Fixture: home page recorded at 1280 px only; no 390 px styles or screenshots' }],
   log: [{ url: `${SITE}/`, action: 'fetched' }, { url: `${SITE}/policies/refund-policy`, action: 'fetched' }, { url: `${SITE}/cart`, action: 'skipped_robots' }],
 });
 
@@ -97,6 +96,11 @@ put('design/brand.tokens.json', {
   },
   size: { body: bdim(1, 'rem', 'computed', 'medium', { selector: 'body', page: '/' }), h1: bdim(2.5, 'rem', 'computed', 'medium', { selector: 'h1', page: '/' }) },
   radius: { button: bdim(6, 'px', 'computed', 'medium', { selector: 'button.product-form__submit', page: '/products/sample' }) },
+  lineHeight: { body: { $type: 'number', $value: 1.5, ...bext('computed', 'medium', { selector: 'body', page: '/' }) } },
+  button: {
+    weight: { $type: 'fontWeight', $value: 600, ...bext('computed', 'medium', { selector: 'button.product-form__submit', page: '/products/sample' }) },
+    padding: { $type: 'string', $value: '14px 28px', ...bext('computed', 'medium', { selector: 'button.product-form__submit', page: '/products/sample' }) },
+  },
   logo: { primary: { $type: 'string', $value: 'site/assets/logo.png', ...bext('computed', 'medium', { selector: 'header img', page: '/' }) } },
 });
 
@@ -322,7 +326,7 @@ content('em_abandoned_checkout_1', {
     { type: 'paragraph', text: 'Unopened items can be returned within 30 days of delivery.', claims: [{ fact_id: 'fact_returns_window' }] },
   ],
   footer: { elements: ['sender_identity', 'postal_address', 'unsubscribe_link', 'preferences_link'] },
-  plain_text: `${greet},\n\nThe items in your basket are saved for you.\n\nReturn to checkout: {{ checkout.recovery_url | url }}\n\nUnopened items can be returned within 30 days of delivery.\n\n${footerTxt}\nEmail preferences: {{ preferences_url | url }}`,
+  plain_text: `${greet},\n\nThe items in your basket are saved for you.\n\n{% for item in checkout.line_items limit: 5 %}- {{ item.title }} x {{ item.quantity }}\n{% endfor %}\nReturn to checkout: {{ checkout.recovery_url | url }}\n\nUnopened items can be returned within 30 days of delivery.\n\n${footerTxt}\nEmail preferences: {{ preferences_url | url }}`,
   variables_used: ['customer.first_name', 'checkout.line_items', 'checkout.recovery_url', 'store.name', 'store.postal_address', 'unsubscribe_url', 'preferences_url'],
 });
 content('em_abandoned_checkout_2', {

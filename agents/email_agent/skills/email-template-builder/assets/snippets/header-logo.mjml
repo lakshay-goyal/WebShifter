@@ -1,0 +1,8 @@
+<!-- snippet: header with logo | level: section | tiers: T1, T2, T3
+     The logo class carries the image URL, alt text and size from the email tokens. Use this when the tokens have a
+     hosted logo (design/email.tokens.json: logo.src is not empty); otherwise use header-wordmark.mjml. -->
+<mj-section mj-class="section-header">
+  <mj-column>
+    <mj-image mj-class="logo" />
+  </mj-column>
+</mj-section>

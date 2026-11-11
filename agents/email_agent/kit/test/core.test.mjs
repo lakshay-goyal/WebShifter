@@ -175,3 +175,14 @@ test('toolkit has no model-provider dependency', () => {
   const deps = Object.keys(JSON.parse(fs.readFileSync(path.join(KIT, 'package.json'), 'utf8')).dependencies);
   assert.equal(deps.filter((d) => /anthropic|openai|langchain|google-genai|generative-ai|cohere|mistral|ollama|llamaindex/i.test(d)).length, 0);
 });
+
+test('full fixture store: every Wave 1 stage completes through the real commands', async () => {
+  const { makeFullStore, cleanReport } = await import('./helpers.mjs');
+  const s = makeFullStore({ report: true, release: true });
+  const plan = s.cli('manifest', 'plan', '--store', s.store, '--mode', 'full', '--json');
+  assert.deepEqual(plan.json.stages.filter((x) => x.status === 'complete').map((x) => x.id), ['site', 'discovery', 'design', 'plan', 'workflows', 'copy', 'templates']);
+  assert.equal(plan.json.gates.release, 'approved');
+  assert.deepEqual(validateFile(path.join(s.root, 'reports/validation-report.json')).errors, []);
+  assert.equal(Object.keys(cleanReport(s).covers).length, 17); // profile, plan, tokens, 2 workflows, 3 content, 3 × (source, html, txt)
+  s.cleanup();
+});

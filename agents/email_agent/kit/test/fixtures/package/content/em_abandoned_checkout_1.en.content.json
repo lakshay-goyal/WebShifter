@@ -45,7 +45,7 @@
       "preferences_link"
     ]
   },
-  "plain_text": "Hi {{ customer.first_name | default: \"there\" }},\n\nThe items in your basket are saved for you.\n\nReturn to checkout: {{ checkout.recovery_url | url }}\n\nUnopened items can be returned within 30 days of delivery.\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}",
+  "plain_text": "Hi {{ customer.first_name | default: \"there\" }},\n\nThe items in your basket are saved for you.\n\n{% for item in checkout.line_items limit: 5 %}- {{ item.title }} x {{ item.quantity }}\n{% endfor %}\nReturn to checkout: {{ checkout.recovery_url | url }}\n\nUnopened items can be returned within 30 days of delivery.\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}",
   "variables_used": [
     "customer.first_name",
     "checkout.line_items",

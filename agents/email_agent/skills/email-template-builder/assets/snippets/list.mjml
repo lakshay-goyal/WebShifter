@@ -1,0 +1,8 @@
+<!-- snippet: list | level: column | content block: list
+     Use <ol> when the block is ordered. One <li> per item. -->
+<mj-text mj-class="text">
+  <ul>
+    <li>LIST_ITEM</li>
+    <li>LIST_ITEM</li>
+  </ul>
+</mj-text>

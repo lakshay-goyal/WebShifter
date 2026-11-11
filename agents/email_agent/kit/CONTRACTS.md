@@ -42,7 +42,7 @@ recommended_fix, owner_skill })`, return with `findingsResult(findings, { label,
 - `kit/lib/env.mjs`: `launchChromium()` (throws `EnvError`), `chromiumInstalled()`, `requirePython()` / `findPython()`.
 - `kit/lib/hash.mjs`: `sha256`, `hashJson` (RFC 8785), `hashFile`, `hashDir`, `pointerGet`.
 - `kit/lib/schema.mjs`: `validateDoc(doc, name)`, `validateFile(file, name)`.
-- `kit/lib/mjml.mjs`: `compileMjml(source, { filePath, designDir })`, `THEME_INCLUDE`, `MJML_VERSION`.
+- `kit/lib/mjml.mjs`: `compileMjml(source, { filePath, designDir })`, `THEME_INCLUDE`, `MJML_VERSION`. `filePath` must be a file that exists on disk (MJML rejects a missing path even when the source has no include).
 - `kit/lib/theme.mjs`: `renderTheme(emailTokens)` → contents of `design/theme.mjml`.
 - `kit/lib/placeholders.mjs`: `parsePlaceholders`, `resolvePlaceholders`, `lookupVariable`, `variablesUsed`, `contentStrings`, `ALLOWED_FILTERS`.
 - `kit/lib/reserved.mjs`: `FOOTER_VARIABLES`, `BUILTIN_FACTS`, `TIER_BUDGET_BYTES`, `HTML_HARD_LIMIT_BYTES`, `STYLE_BLOCK_LIMIT_BYTES`, `COPY_ALLOWED_STATUSES`.
@@ -96,12 +96,16 @@ Sources reference these `mj-class` names and write no literal colour, font or si
 
 | Use | `mj-class` |
 |---|---|
-| Sections | `section`, `section-header`, `section-tight`, `section-band`, `section-footer` |
+| Sections | `section`, `section-header`, `section-tight`, `section-band`, `section-footer`, `section-letter`, `section-cards` |
 | Text (`mj-text`) | `h1`, `h2`, `h3`, `text`, `lead`, `small`, `muted`, `label`, `value`, `price`, `code`, `footer-text` |
 | Buttons (`mj-button`) | `btn-primary`, `btn-secondary` |
-| Images (`mj-image`) | `logo`, `img`, `hero-img`, `thumb` |
-| Other | `divider` (`mj-divider`), `spacer` (`mj-spacer`) |
-| Raw HTML classes | `ek-link`, `ek-footer-link`, `ek-wordmark`, `ek-table` |
+| Images (`mj-image`) | `logo` (carries `src`, `alt` and height: write `<mj-image mj-class="logo" />`), `img`, `hero-img`, `thumb`, `card-img` |
+| Other | `divider` (`mj-divider`), `spacer` (`mj-spacer`), `card` (`mj-column`), `motion-fade` |
+| Raw HTML classes | `ek-link`, `ek-footer-link`, `ek-wordmark`, `ek-table`, `ek-cell-label`, `ek-cell-value`, `ek-cell-thumb`, `ek-thumb-img`, `ek-note`, `ek-vml-btn`, `ek-vml-btn-cell` |
+
+Where a class cannot reach (VML attributes inside `mj-raw`), a source writes `ek-theme(<key>)`; the theme publishes the
+values in an `ek-theme-values` comment and the build substitutes them. Therefore anything that compiles a source calls
+`compileSource()` in `kit/lib/template.mjs`, never `compileMjml()` directly.
 
 Each class also sets the CSS hook `ek-<name>` that the theme's dark-mode rules target. Every source includes the theme with
 exactly `<mj-include path="../../../design/theme.mjml" />` inside `mj-head` (`THEME_INCLUDE`).
@@ -117,6 +121,16 @@ exactly `<mj-include path="../../../design/theme.mjml" />` inside `mj-head` (`TH
 | D — audit and workbook | `kit/commands/{audit,workbook,links}.mjs`, `kit/lib/{audit,workbook,links}*.mjs`, `kit/lib/rules/{report,workbook}.mjs`, `kit/workbook/**`, `kit/schemas/{workbook-model,review-log}/**` (new schemas only), `kit/test/{audit,workbook,links}*.test.mjs`, `kit/test/fixtures/track-d/**`, `skills/{email-quality-auditor,excel-report-builder}/**`, `evals/{email-quality-auditor,excel-report-builder}/**` |
 | E — handoff | `kit/commands/handoff.mjs`, `kit/lib/handoff*.mjs`, `kit/lib/transpile*.mjs`, `kit/adapters/**`, `kit/lib/rules/handoff.mjs`, `kit/test/{handoff,transpile,adapter}*.test.mjs`, `kit/test/fixtures/track-e/**`, `skills/integration-handoff/**`, `evals/integration-handoff/**` |
 
+### Shared test stores (`kit/test/helpers.mjs`)
+
+- `makeStore()` — the base fixture (profile, snapshot, tokens, theme, plan, two workflows, three content files), nothing recorded.
+- `makeFullStore()` — the same, taken through site → templates with the real commands: templates built, stages recorded,
+  profile and plan gates approved. `{ report: true }` adds a clean validation report; `{ release: true }` also marks the
+  release gate approved.
+- `reportCovers(root)` — the definition of the validation report's `covers`: every file matched by the declared inputs of
+  `reports/validation-report.json` in `pipeline.json`, hashed with `hashFile`.
+- `templateStore({ extended: true })` in `kit/test/fixtures/track-c/store.mjs` — adds a welcome workflow with a T3 and a T4 email.
+
 ## 7. Decisions recorded in Wave 0
 
 1. MJML includes are enabled with `ignoreIncludes: false` plus `includePath` (verified on mjml 5.4.1); the PRD's `allowIncludes` does not exist.
@@ -128,3 +142,6 @@ exactly `<mj-include path="../../../design/theme.mjml" />` inside `mj-head` (`TH
 7. XlsxWriter lives in `kit/.venv` (created by `setup`); `findPython()` locates it.
 8. Stage order printed by `manifest plan` puts `site` before `discovery`, because the profile uses snapshot facts.
 9. Event availability not recorded in the PRD for a platform is `unknown` in the catalogue, never guessed.
+10. `templates/…/source.mjml` also depends (authoring) on `/logo/src` of the email tokens: a newly hosted logo switches the header from wordmark to image.
+11. The 3:1 button-boundary contrast is a warning (TOK-07), not critical: on the fixture's dark palette a fill that passes it fails the 4.5:1 text contrast.
+12. `date: "<format id>"` accepts `short`, `medium`, `long`, `full`, `time`, `datetime`. Array `items` need not declare `context` or `required`.

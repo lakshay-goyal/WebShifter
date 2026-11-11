@@ -1,0 +1,5 @@
+interface:
+  display_name: "Email Workflow Generator"
+  short_description: "Generate validated workflow JSON files from the email plan"
+policy:
+  allow_implicit_invocation: false

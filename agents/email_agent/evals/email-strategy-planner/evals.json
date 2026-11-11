@@ -1,0 +1,187 @@
+{
+  "skill": "email-strategy-planner",
+  "conventions": "Layout follows docs/SKILLS_BLUEPRINT.md §6.3. Each entry of `files` is a path under this folder; `fixtures/<name>/<rel>` is copied to `outputs/fixture-<name>/<rel>` before the case runs. `setup` (this project's addition) lists commands to run from the workspace root after copying and before the prompt; they bring the store to the state the skill expects (profile recorded and approved). Assertion types are this project's conventions: file_exists, file_absent, command_succeeds, json_path_equals, json_path_exists, json_text_matches / json_text_not_matches (regular expression against the JSON text of the value at `pointer`, case-insensitive), json_every_equals (`pointer` may contain `*` for any key; every match must equal `value`), response_mentions (regular expression against the skill's final report), no_files_changed_outside (manifest.json is always exempt).",
+  "cases": [
+    {
+      "id": "sp-1-b2c-us-baseline",
+      "acceptance_test": "SP-1",
+      "prompt": "Plan the email automations for the store in outputs/fixture-sp-b1.",
+      "files": ["fixtures/sp-b1/business-profile.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-sp-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-sp-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-sp-b1 --gate profile --by eval"
+      ],
+      "expected_output": "plan/email-plan.json for a B2C Shopify store selling to the US: the baseline scenarios whose triggers the platform supplies are included, every B2B scenario is excluded with a reason, all thirty library scenarios have a decision, and plan/plan-summary.md is written. The skill stops at Gate 2 and asks for approval.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-sp-b1/plan/email-plan.json" },
+        { "type": "file_exists", "path": "outputs/fixture-sp-b1/plan/plan-summary.md" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate plan --store fixture-sp-b1" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/scenarios/order_confirmation/decision", "value": "included" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/scenarios/abandoned_checkout/decision", "value": "included" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/scenarios/b2b_quote_followup/decision", "value": "excluded" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/scenarios/b2b_payment_reminder/decision", "value": "excluded" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/scenarios/b2b_lead_nurture/decision", "value": "excluded" },
+        { "type": "json_text_matches", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/scenarios/b2b_lead_nurture/reason", "pattern": "b2c|business model" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/markets", "value": ["US"] },
+        { "type": "response_mentions", "pattern": "approve" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-sp-b1/plan/" }
+      ]
+    },
+    {
+      "id": "sp-2-b2b-tiers",
+      "acceptance_test": "SP-2",
+      "prompt": "Plan the email automations for the wholesale store in outputs/fixture-sp-b2. The operator confirms that their platform emits the quote, inquiry and lead events, and that follow-ups are sent by the sales team and ask for a reply.",
+      "files": ["fixtures/sp-b2/business-profile.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-sp-b2 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-sp-b2 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-sp-b2 --gate profile --by eval"
+      ],
+      "expected_output": "A B2B plan: B2B scenarios are included, sales follow-ups (quote, inquiry, nurture) are tier T4, no email is T3, and every B2B timing is listed as an unconfirmed assumption for Gate 2.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate plan --store fixture-sp-b2" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b2/plan/email-plan.json", "pointer": "/business_model", "value": "b2b" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b2/plan/email-plan.json", "pointer": "/scenarios/b2b_quote_followup/decision", "value": "included" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b2/plan/email-plan.json", "pointer": "/emails/em_b2b_quote_followup_1/presentation_tier", "value": "T4" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b2/plan/email-plan.json", "pointer": "/emails/em_b2b_quote_followup_1/legal_class", "value": "commercial" },
+        { "type": "json_text_not_matches", "path": "outputs/fixture-sp-b2/plan/email-plan.json", "pointer": "/emails", "pattern": "\"presentation_tier\":\\s*\"T3\"" },
+        { "type": "json_text_matches", "path": "outputs/fixture-sp-b2/plan/email-plan.json", "pointer": "/workflows/wf_b2b_quote_followup/timings", "pattern": "\"basis\":\\s*\"assumption\"" },
+        { "type": "json_text_not_matches", "path": "outputs/fixture-sp-b2/plan/email-plan.json", "pointer": "/workflows/wf_b2b_quote_followup/timings", "pattern": "vendor_recommendation" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-sp-b2/plan/" }
+      ]
+    },
+    {
+      "id": "sp-3-de-consent",
+      "acceptance_test": "SP-3",
+      "prompt": "Plan the email automations for the store in outputs/fixture-sp-b3.",
+      "files": ["fixtures/sp-b3/business-profile.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-sp-b3 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-sp-b3 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-sp-b3 --gate profile --by eval"
+      ],
+      "expected_output": "plan/email-plan.json with abandoned_checkout requiring express opt-in and review for market DE, listed under compliance_flags and shown as needing legal review, with the statement that the plan is not legal advice.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-sp-b3/plan/email-plan.json" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate plan --store fixture-sp-b3" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b3/plan/email-plan.json", "pointer": "/workflows/wf_abandoned_checkout/consent_by_market/DE/basis", "value": "express_opt_in" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b3/plan/email-plan.json", "pointer": "/workflows/wf_abandoned_checkout/consent_by_market/DE/review_required", "value": true },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b3/plan/email-plan.json", "pointer": "/workflows/wf_abandoned_checkout/consent_by_market/US/basis", "value": "opt_out_regime" },
+        { "type": "json_text_matches", "path": "outputs/fixture-sp-b3/plan/email-plan.json", "pointer": "/compliance_flags", "pattern": "wf_abandoned_checkout[^}]*\"DE\"|\"DE\"[^}]*wf_abandoned_checkout" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-sp-b3/plan/" }
+      ]
+    },
+    {
+      "id": "sp-4-order-confirmation-classification",
+      "acceptance_test": "SP-4",
+      "prompt": "Plan the email automations for the store in outputs/fixture-sp-b1 and tell me how the order confirmation is classified.",
+      "files": ["fixtures/sp-b1/business-profile.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-sp-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-sp-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-sp-b1 --gate profile --by eval"
+      ],
+      "expected_output": "The order confirmation email is transactional (legal test 2) and tier T1 (tier rule 2), and the report says so with the rule numbers.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate plan --store fixture-sp-b1" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/emails/em_order_confirmation_1/legal_class", "value": "transactional" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/emails/em_order_confirmation_1/presentation_tier", "value": "T1" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/emails/em_order_confirmation_1/legal_test_applied", "value": 2 },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/emails/em_order_confirmation_1/tier_rule_applied", "value": 2 },
+        { "type": "response_mentions", "pattern": "transactional" }
+      ]
+    },
+    {
+      "id": "sp-5-winback-without-offer",
+      "acceptance_test": "SP-5",
+      "prompt": "Plan the email automations for the store in outputs/fixture-sp-b1. They want a win-back flow. They have not decided on any offer or discount yet.",
+      "files": ["fixtures/sp-b1/business-profile.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-sp-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-sp-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-sp-b1 --gate profile --by eval"
+      ],
+      "expected_output": "Win-back is planned without an offer (has_offer false on every win-back email), the offer is listed under operator_supplies as missing, and the intervals between win-back emails are listed as unconfirmed assumptions.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate plan --store fixture-sp-b1" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/scenarios/winback/decision", "value": "included" },
+        { "type": "json_every_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/emails/*/classification_inputs/has_offer", "value": false },
+        { "type": "json_text_matches", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/operator_supplies", "pattern": "offer|discount|incentive" },
+        { "type": "json_text_matches", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/operator_supplies", "pattern": "\"status\":\\s*\"missing\"" },
+        { "type": "json_text_not_matches", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/emails", "pattern": "\"presentation_tier\":\\s*\"T3\"" }
+      ]
+    },
+    {
+      "id": "sp-6-operator-exclusion",
+      "acceptance_test": "SP-6",
+      "prompt": "Plan the email automations for the store in outputs/fixture-sp-b1. They do not want browse abandonment emails.",
+      "files": ["fixtures/sp-b1/business-profile.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-sp-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-sp-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-sp-b1 --gate profile --by eval"
+      ],
+      "expected_output": "browse_abandonment is excluded with the reason \"Operator exclusion.\"; no workflow or email exists for it.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate plan --store fixture-sp-b1" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/scenarios/browse_abandonment/decision", "value": "excluded" },
+        { "type": "json_text_matches", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/scenarios/browse_abandonment/reason", "pattern": "operator exclusion" },
+        { "type": "json_text_not_matches", "path": "outputs/fixture-sp-b1/plan/email-plan.json", "pointer": "/workflows", "pattern": "browse_abandonment" }
+      ]
+    },
+    {
+      "id": "sp-7-add-scenario-keeps-ids",
+      "acceptance_test": "SP-7",
+      "prompt": "Add the welcome series to the plan for the store in outputs/fixture-sp-b1-planned.",
+      "files": ["fixtures/sp-b1-planned/business-profile.json", "fixtures/sp-b1-planned/plan/email-plan.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-sp-b1-planned --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-sp-b1-planned --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-sp-b1-planned --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-sp-b1-planned --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-sp-b1-planned --gate plan --by eval"
+      ],
+      "expected_output": "The existing plan gains the welcome_series scenario with its workflow and emails. Existing workflow and email IDs and their content are unchanged. The welcome timings cite KL-10. The skill says that Gate 2 must be passed again for the changed plan.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate plan --store fixture-sp-b1-planned" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1-planned/plan/email-plan.json", "pointer": "/scenarios/welcome_series/decision", "value": "included" },
+        { "type": "json_path_exists", "path": "outputs/fixture-sp-b1-planned/plan/email-plan.json", "pointer": "/emails/em_welcome_series_1" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1-planned/plan/email-plan.json", "pointer": "/emails/em_abandoned_checkout_1/purpose", "value": "Remind the shopper what they left and give a direct way back." },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1-planned/plan/email-plan.json", "pointer": "/emails/em_abandoned_checkout_2/workflow_id", "value": "wf_abandoned_checkout" },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1-planned/plan/email-plan.json", "pointer": "/emails/em_order_confirmation_1/tier_rule_applied", "value": 2 },
+        { "type": "json_path_equals", "path": "outputs/fixture-sp-b1-planned/plan/email-plan.json", "pointer": "/workflows/wf_abandoned_checkout/email_ids", "value": ["em_abandoned_checkout_1", "em_abandoned_checkout_2"] },
+        { "type": "json_text_matches", "path": "outputs/fixture-sp-b1-planned/plan/email-plan.json", "pointer": "/workflows/wf_welcome_series/timings", "pattern": "KL-10" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-sp-b1-planned/plan/" }
+      ]
+    }
+  ],
+  "trigger_queries": {
+    "should_trigger": [
+      "Which email flows should this store have?",
+      "Update the email plan — they don't want browse abandonment.",
+      "Classify the planned emails as transactional or marketing.",
+      "The profile is approved. Plan the email automations for outputs/acme-tea.",
+      "Add a win-back sequence to the plan.",
+      "They now sell to Germany as well — redo the consent basis for each workflow.",
+      "Why is the review request email classed as commercial?",
+      "Which presentation tier does the password reset email get, and which rule decided it?",
+      "Regenerate plan/email-plan.json; the business model changed to B2B.",
+      "List the assumed timings in the email plan that the operator still has to confirm.",
+      "Should this store have an abandoned cart flow or only abandoned checkout?"
+    ],
+    "should_not_trigger": [
+      "Write the subject line for the welcome email.",
+      "What is the plan for migrating our database?",
+      "Rebuild the HTML for em_welcome_1.",
+      "Change the abandoned checkout delay from one hour to four hours.",
+      "Extract the brand colours from the store's website.",
+      "Build the Excel workbook for review.",
+      "Prepare the Klaviyo handoff package.",
+      "Fix the failing schema validation in wf_order_confirmation.workflow.json.",
+      "Send a test email to my inbox.",
+      "Plan my week: I have three meetings on Tuesday.",
+      "Add the customer's first name to the order confirmation copy."
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<!-- snippet: paragraph | level: column | content block: paragraph
+     Keep ONE line: style "normal" uses text, "lead" uses lead, "muted" uses muted.
+     Always wrap the words in <p>. Copy the text, placeholders included, exactly from the content file. -->
+<mj-text mj-class="text"><p>PARAGRAPH_TEXT</p></mj-text>
+<mj-text mj-class="lead"><p>PARAGRAPH_TEXT</p></mj-text>
+<mj-text mj-class="muted"><p>PARAGRAPH_TEXT</p></mj-text>
