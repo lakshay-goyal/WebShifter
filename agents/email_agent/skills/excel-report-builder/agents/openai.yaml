@@ -1,0 +1,5 @@
+interface:
+  display_name: "Excel Report Builder"
+  short_description: "Build the Excel review workbook from canonical data"
+policy:
+  allow_implicit_invocation: false

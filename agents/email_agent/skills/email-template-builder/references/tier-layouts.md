@@ -94,7 +94,7 @@ already applies `textAlign`, `headerAlign`, `buttonAlign`, `buttonWidth` and
 
 | Token | What it changes for you |
 |---|---|
-| `layout.heroPattern` | Whether the brand uses a hero at all (`none` → build a hero only if the content file has a hero block) |
+| `layout.heroPattern` | How the brand treats a hero. In every case a hero is built only if the content file has a `hero` block: `none` → an image hero only when the block carries an image; `image` → `hero-img`; `color_band` → the hero block's heading and text in a `section-band` section, no image. With no `hero` block, the value changes nothing. |
 | `layout.contentWidth` | The maximum width of any image you give a width to |
 | `logo.src` (the one value read outside `layout`) | Empty → use `header-wordmark.mjml` instead of `header-logo.mjml` |
 

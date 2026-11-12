@@ -29,10 +29,12 @@
       </mj-column>
     </mj-section>
 
-    <!-- Footer: transactional (snippets/footer-commercial.mjml if the email is commercial) -->
+    <!-- Footer: transactional (snippets/footer-commercial.mjml if the email is commercial).
+         Sender identity only. Add a line per further element ONLY if the content file's footer.elements lists it,
+         e.g. <br />{{ store.postal_address }} for postal_address (see snippets/footer-transactional.mjml). -->
     <mj-section mj-class="section-footer">
       <mj-column>
-        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}</p></mj-text>
       </mj-column>
     </mj-section>
   </mj-body>

@@ -45,7 +45,9 @@ test('tier skeletons compile strictly against the fixture theme and reference th
     assert.deepEqual(designFindings(lint(s, `em_skeleton_t${n}`)), []);
     const html = s.read(`templates/em_skeleton_t${n}/en/email.html`);
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `t${n}: exactly one h1`);
-    assert.ok(html.includes('{{ store.postal_address }}'), `t${n}: footer`);
+    // T1 carries the transactional footer (sender identity only; further lines are added per footer.elements);
+    // T2–T4 carry the commercial footer with the postal address.
+    assert.ok(html.includes(n === 1 ? '{{ store.name }}' : '{{ store.postal_address }}'), `t${n}: footer`);
   }
   // Tier shape: T1 has one image (the logo); T4 has none and no button; T2, T3 and T4 carry the commercial footer.
   const html = (n) => s.read(`templates/em_skeleton_t${n}/en/email.html`);

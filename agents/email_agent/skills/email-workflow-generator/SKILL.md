@@ -131,6 +131,12 @@ plausibly supply. A `computed` variable needs a `description` of how it is compu
 Anything else the emails would like to show goes into `integration.notes` as a need,
 not into `variables`. Never use real customer data as an example.
 
+Skeleton examples are generic. Replace the examples of `store.*` variables with the
+store's own values from the profile (`store.name` ← business name, `store.postal_address`
+← the sender's postal address when it is `user_provided` or `verified`, `store.url` ←
+the website URL): previews render these, and a preview that says "Example Store" misleads
+the reviewer. Customer and order examples stay synthetic.
+
 ### 8. Run-time policy
 
 - `entry.dedupe_key`: the path of a declared variable that identifies the trigger subject (for example `checkout.id`).

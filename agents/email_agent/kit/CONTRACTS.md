@@ -145,3 +145,8 @@ exactly `<mj-include path="../../../design/theme.mjml" />` inside `mj-head` (`TH
 10. `templates/…/source.mjml` also depends (authoring) on `/logo/src` of the email tokens: a newly hosted logo switches the header from wordmark to image.
 11. The 3:1 button-boundary contrast is a warning (TOK-07), not critical: on the fixture's dark palette a fill that passes it fails the 4.5:1 text contrast.
 12. `date: "<format id>"` accepts `short`, `medium`, `long`, `full`, `time`, `datetime`. Array `items` need not declare `context` or `required`.
+13. Wave 2 check-ID families: `AUD-*` (audit), `RPT-*` (report), `WB-*` (workbook), `HO-*` (handoff), `REV-*` (model review pass). The full catalogue is `skills/email-quality-auditor/references/check-catalogue.md`.
+14. The validation report's `covers` is defined by `reportCovers()` in `kit/lib/audit.mjs`. An email without a current review record carries an `AUD-04` warning, so nothing is plain `ready` until the review pass is recorded with `audit review`.
+15. The workbook model also reads `previews/` and `handoff/*/variable-mapping.json` (declared as mechanical inputs), so the workbook is rebuilt after handoff.
+16. Handoff: adapters are pure file producers (`kit/adapters/`); there is no push command. Guide files completed by the skill survive a rebuild. `capability-gaps.json` is an extra machine-readable file beside the PRD §21.4 list. Klaviyo payloads are drafts in the toolkit's own envelope because the PRD records the endpoints but not the request bodies.
+17. The transactional footer shows only the elements in the content file's `footer.elements`; the T1 skeleton carries sender identity alone.

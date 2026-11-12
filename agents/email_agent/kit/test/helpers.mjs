@@ -6,7 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { hashFile, hashJson, hashPath } from '../lib/hash.mjs';
-import { globStore } from '../lib/paths.mjs';
+import { reportCovers as auditReportCovers } from '../lib/audit.mjs';
 
 export const KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const FIXTURES = path.join(KIT, 'test', 'fixtures');
@@ -86,11 +86,7 @@ export function makeFullStore({ report = false, release = false } = {}) {
 
 /** Store-relative path → hash of every file the validation report must cover: the declared inputs of the report in pipeline.json. */
 export function reportCovers(root) {
-  const pipeline = JSON.parse(fs.readFileSync(path.join(KIT, 'pipeline.json'), 'utf8'));
-  const inputs = pipeline.artifacts.find((a) => a.artifact === 'reports/validation-report.json').inputs;
-  const covers = {};
-  for (const input of inputs) for (const rel of globStore(root, input.path)) covers[rel] = hashFile(path.join(root, rel));
-  return Object.fromEntries(Object.entries(covers).sort(([a], [b]) => a.localeCompare(b)));
+  return auditReportCovers(root);
 }
 
 /** A schema-valid report that says everything is ready. For tests of stages downstream of the audit. */

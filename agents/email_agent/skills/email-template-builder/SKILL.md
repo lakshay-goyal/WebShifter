@@ -91,6 +91,12 @@ Copy `skills/email-template-builder/assets/skeletons/t<N>.mjml` to
 the head, the theme include, a header, a content section and a footer. Open
 `references/tier-layouts.md` for what the tier permits and in what order.
 
+The skeleton's comments are instructions to you: delete them from `source.mjml` once
+you have acted on them. Consecutive blocks may share one content section; a second
+section is needed only where block logic in `mj-raw` must sit between sections or the
+section class changes. The footer shows exactly the elements in the content file's
+`footer.elements` — no more, even if a snippet offers a line for another element.
+
 ### 5. Map content blocks to MJML
 
 Go through `blocks` in order. For each block copy the snippet from

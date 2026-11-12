@@ -598,6 +598,14 @@
         {
           "path": "reports/validation-report.json",
           "kind": "mechanical"
+        },
+        {
+          "path": "previews/*/*.png",
+          "kind": "mechanical"
+        },
+        {
+          "path": "handoff/*/variable-mapping.json",
+          "kind": "mechanical"
         }
       ]
     },
