@@ -1,0 +1,79 @@
+{
+  "target": "shopify",
+  "adapter": "shopify",
+  "fallback": false,
+  "verified_on": "2026-11-11",
+  "capabilities": {
+    "adapter": "shopify",
+    "label": "Shopify native (notifications, Messaging, Flow)",
+    "fallback": false,
+    "step_types": {
+      "wait": "yes",
+      "send_email": "yes",
+      "branch": "yes",
+      "exit": "unknown"
+    },
+    "max_delay": "P90D",
+    "max_delay_evidence": "[V][SH-8]",
+    "events_catalogue_column": "shopify",
+    "template_syntax": "shopify-liquid",
+    "template_extension": "liquid",
+    "workflow_api": null,
+    "escapes_by_default": false,
+    "escaping_note": "The templates escape for themselves: the transpiler adds the `escape` filter to every HTML output (PRD §14.4). `sending_code_must_escape` lists only outputs declared as trusted HTML, which carry no filter.",
+    "schema_models": [
+      1
+    ],
+    "verified_on": "2026-11-11",
+    "sources": [
+      "SH-3",
+      "SH-5",
+      "SH-6",
+      "SH-8",
+      "SH-9",
+      "SH-10",
+      "SH-11",
+      "PRD §11.5",
+      "PRD §11.6",
+      "PRD §14.4",
+      "PRD §18.4",
+      "PRD §21.2"
+    ]
+  },
+  "gaps": [
+    {
+      "id": "wf_abandoned_checkout:01",
+      "workflow_id": "wf_abandoned_checkout",
+      "feature": "exit_condition",
+      "detail": "Exit condition order_placed ({\"event_occurred\":{\"event\":\"order.placed\",\"since\":\"trigger_time\",\"match\":{\"customer.email\":\"$checkout.email\"}}} → converted) must be expressed on the target; the adapter does not configure it.",
+      "workaround": "PRD §11.6 records stop on purchase as built into the recovery automations and conditions as available in Flow; how this exit condition is set is not recorded [U] — integrator to confirm.",
+      "status": "workaround"
+    },
+    {
+      "id": "wf_abandoned_checkout:02",
+      "workflow_id": "wf_abandoned_checkout",
+      "feature": "exit_condition",
+      "detail": "Exit condition items_unavailable ({\"fact\":\"checkout.all_items_unavailable\",\"op\":\"eq\",\"value\":true} → cancelled) must be expressed on the target; the adapter does not configure it.",
+      "workaround": "PRD §11.6 records stop on purchase as built into the recovery automations and conditions as available in Flow; how this exit condition is set is not recorded [U] — integrator to confirm.",
+      "status": "workaround"
+    },
+    {
+      "id": "wf_welcome_series:01",
+      "workflow_id": "wf_welcome_series",
+      "feature": "exit_condition",
+      "detail": "Exit condition unsubscribed ({\"event_occurred\":{\"event\":\"customer.unsubscribed\",\"since\":\"run_start\",\"match\":{\"customer.id\":\"$customer.id\"}}} → unsubscribed) must be expressed on the target; the adapter does not configure it.",
+      "workaround": "PRD §11.6 records stop on purchase as built into the recovery automations and conditions as available in Flow; how this exit condition is set is not recorded [U] — integrator to confirm.",
+      "status": "workaround"
+    },
+    {
+      "id": "wf_welcome_series:02",
+      "workflow_id": "wf_welcome_series",
+      "feature": "event_availability",
+      "detail": "Event customer.unsubscribed (exit:unsubscribed, required): the event catalogue records it as unknown on shopify.",
+      "workaround": "No native Shopify source is recorded for this event in kit/catalogue/events.json. Confirm a native source against the Shopify reference, or treat the event as custom (PRD §11.4); it is for the integrator to supply.",
+      "status": "workaround"
+    }
+  ],
+  "excluded": [],
+  "rejected_templates": []
+}

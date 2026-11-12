@@ -1,0 +1,195 @@
+{
+  "schema": "urn:emailkit:validation-report",
+  "schema_version": "1-0-0",
+  "store_id": "northwind-b1",
+  "package_revision": 14,
+  "check_catalogue_version": "1.0.0",
+  "toolkit_version": "1.0.0",
+  "summary": {
+    "critical": 0,
+    "warning": 1,
+    "info": 2,
+    "deployment_ready": true,
+    "ready_artifacts": 9,
+    "blocked_artifacts": 0
+  },
+  "findings": [
+    {
+      "id": "TOK-07:email.tokens.json:272a",
+      "check": "TOK-07",
+      "severity": "warning",
+      "area": "tokens",
+      "artifact": "design/email.tokens.json",
+      "location": "/color/dark/action/primary/fill",
+      "message": "button boundary: fill against content surface (dark palette): #2563eb against #1f2937 is 2.84:1 (guide 3:1).",
+      "recommended_fix": "Check this combination in the preview; adjust if the element is hard to see.",
+      "blocks_deployment": false,
+      "owner_skill": "design-system-extractor",
+      "source": "deterministic"
+    },
+    {
+      "id": "TOK-09:email.tokens.json:f1f6",
+      "check": "TOK-09",
+      "severity": "info",
+      "area": "tokens",
+      "artifact": "design/email.tokens.json",
+      "location": "",
+      "message": "25 token(s) have default or low confidence and need operator confirmation: color.text.muted (default), color.dark.surface.page (default), color.dark.surface.content (default), color.dark.surface.footer (default), color.dark.text.body (default), color.dark.text.heading (default), color.dark.text.muted (default), color.dark.text.footer (default), color.dark.border.default (default), weight.bold (default), radius.image (low), space.xs (default), …",
+      "recommended_fix": "",
+      "blocks_deployment": false,
+      "owner_skill": "design-system-extractor",
+      "source": "deterministic"
+    },
+    {
+      "id": "AUD-03:workflows:8dcb",
+      "check": "AUD-03",
+      "severity": "info",
+      "area": "workflow",
+      "artifact": "workflows",
+      "location": "frequency simulation",
+      "message": "Frequency simulation over 3 workflow(s): a customer who triggers every workflow at the same moment could receive up to 3 email(s) in 24 hours, 2 of them commercial — wf_abandoned_checkout (+1 h); wf_order_confirmation (at once); wf_welcome_series (at once). The declared minimum gap between marketing emails (PT16H) implies at most 2 commercial email(s) in 24 hours. Guards, exit conditions, send windows and the platform's own cap are not applied in this estimate.",
+      "recommended_fix": "",
+      "blocks_deployment": false,
+      "owner_skill": "email-quality-auditor",
+      "source": "deterministic"
+    }
+  ],
+  "checks": [
+    {
+      "check": "site",
+      "status": "run"
+    },
+    {
+      "check": "profile",
+      "status": "run"
+    },
+    {
+      "check": "tokens",
+      "status": "run"
+    },
+    {
+      "check": "plan",
+      "status": "run"
+    },
+    {
+      "check": "workflows",
+      "status": "run"
+    },
+    {
+      "check": "content",
+      "status": "run"
+    },
+    {
+      "check": "templates",
+      "status": "run"
+    },
+    {
+      "check": "templates-rendered",
+      "status": "run"
+    },
+    {
+      "check": "completeness",
+      "status": "run"
+    },
+    {
+      "check": "protected-facts",
+      "status": "run"
+    },
+    {
+      "check": "secrets",
+      "status": "run"
+    },
+    {
+      "check": "frequency",
+      "status": "run"
+    },
+    {
+      "check": "links",
+      "status": "run"
+    },
+    {
+      "check": "images",
+      "status": "run"
+    },
+    {
+      "check": "review",
+      "status": "run"
+    }
+  ],
+  "review": {
+    "status": "complete",
+    "emails": {
+      "em_abandoned_checkout_1": {
+        "content_sha256": "a5963f5bfd0ab0495fa48dd05e89de9b257274cf3428983b44d4360f90427672",
+        "questions_answered": 5
+      },
+      "em_abandoned_checkout_2": {
+        "content_sha256": "669506070a02f4c37497a989d046ef3a5f007f03bfcd34c4a19e9857b56a0d28",
+        "questions_answered": 5
+      },
+      "em_order_confirmation_1": {
+        "content_sha256": "54791fc0183a8a0d71632047e5399b6e6c8e32b392c51aa2fcd9b533f1587839",
+        "questions_answered": 5
+      },
+      "em_welcome_series_1": {
+        "content_sha256": "8a691c07637cdffe3c969264f2f4e79bcada57469fd41fdfb225d3154fda5651",
+        "questions_answered": 5
+      },
+      "em_welcome_series_2": {
+        "content_sha256": "7b59536680b3d2c5cac2c16b8c02426f17d1f3b5a40a34577fa44448f9575ca1",
+        "questions_answered": 5
+      },
+      "em_welcome_series_3": {
+        "content_sha256": "148ce1eb2607e821e89cc28c9c7ebcae7cdb056b90ef8496a4a4752cd79195e6",
+        "questions_answered": 5
+      }
+    }
+  },
+  "readiness": {
+    "workflows": {
+      "wf_abandoned_checkout": "ready",
+      "wf_order_confirmation": "ready",
+      "wf_welcome_series": "ready"
+    },
+    "emails": {
+      "em_abandoned_checkout_1": "ready",
+      "em_abandoned_checkout_2": "ready",
+      "em_order_confirmation_1": "ready",
+      "em_welcome_series_1": "ready",
+      "em_welcome_series_2": "ready",
+      "em_welcome_series_3": "ready"
+    }
+  },
+  "covers": {
+    "business-profile.json": "6cafb44c502731126e84b117f9d3d7f9c2e5d5f7a4a3ad27590c220be924d4fd",
+    "content/em_abandoned_checkout_1.en.content.json": "a5963f5bfd0ab0495fa48dd05e89de9b257274cf3428983b44d4360f90427672",
+    "content/em_abandoned_checkout_2.en.content.json": "669506070a02f4c37497a989d046ef3a5f007f03bfcd34c4a19e9857b56a0d28",
+    "content/em_order_confirmation_1.en.content.json": "54791fc0183a8a0d71632047e5399b6e6c8e32b392c51aa2fcd9b533f1587839",
+    "content/em_welcome_series_1.en.content.json": "8a691c07637cdffe3c969264f2f4e79bcada57469fd41fdfb225d3154fda5651",
+    "content/em_welcome_series_2.en.content.json": "7b59536680b3d2c5cac2c16b8c02426f17d1f3b5a40a34577fa44448f9575ca1",
+    "content/em_welcome_series_3.en.content.json": "148ce1eb2607e821e89cc28c9c7ebcae7cdb056b90ef8496a4a4752cd79195e6",
+    "design/email.tokens.json": "4e94c4c8522dcbf017bb388196877b77772f48089845d500866df256062a6ceb",
+    "plan/email-plan.json": "194c1eb13299add0db25b27aa2f64b98bbeae220d2f68e2bb52fce95e4eac24f",
+    "templates/em_abandoned_checkout_1/en/email.html": "03db196a75bcd36461526f4cbc32b184adb0429c022b0958c1b0ea6771c26c63",
+    "templates/em_abandoned_checkout_1/en/email.txt": "29275d014e6440c82570d91cdf2801aa7e5a931e6d52b44223a7186faef1c35d",
+    "templates/em_abandoned_checkout_1/en/source.mjml": "8c5032524758fd39795aa635f8eb9bddfd380b0a13d0809fc37acc16beba8985",
+    "templates/em_abandoned_checkout_2/en/email.html": "6eff05250e1d3586863de403b33e4916c487f223b8e13da76126c41a7149e058",
+    "templates/em_abandoned_checkout_2/en/email.txt": "06c2d438578a3aee7c917516bcaa9da79ba91d449544c4f1b9490742b17d4f03",
+    "templates/em_abandoned_checkout_2/en/source.mjml": "6be7b50f5fa0cd96591778f35eefaeeb4d5e7e3054e200aaf0191d5d059d07eb",
+    "templates/em_order_confirmation_1/en/email.html": "5bbda50f2c995b38e74f7e7df2d19474bde6449a13b1f67232786d49a71a5198",
+    "templates/em_order_confirmation_1/en/email.txt": "2340ebba9f9c87406abff0eb8c1f52de2d8595f2dccbb7127e72111d96e51248",
+    "templates/em_order_confirmation_1/en/source.mjml": "a3c2645a964e4563724d20f80961043ee2512862f88a45e89ba5015fd8473438",
+    "templates/em_welcome_series_1/en/email.html": "569dce2a86ccf02ab736008d1ec301fc3ba6a7853dae14dacf6955b8799e57df",
+    "templates/em_welcome_series_1/en/email.txt": "9c1fffe059adb0608fcfc7d4222719b7d6241f923da1a3f156db1d66c1bff8ef",
+    "templates/em_welcome_series_1/en/source.mjml": "cf900a70e1dd3ed2c17fc3afbc8314cd953b3f166a27efba0658a03f21cfe353",
+    "templates/em_welcome_series_2/en/email.html": "d7c9c65d9f0d8009cd1687c98a05ea016547a2488e91e3ed17e5fa0b20ee4806",
+    "templates/em_welcome_series_2/en/email.txt": "dd0a1672f449c5d6e5e159062797f52bcc93ee1cf2ae8ecbb5200002f54badd2",
+    "templates/em_welcome_series_2/en/source.mjml": "be4a3ab5fda811294d213b7dc2fdfa8d46ddc64c1f5153a523b441257212bce3",
+    "templates/em_welcome_series_3/en/email.html": "5bccf1de8d6c226652caf79ace0e56ce31802ef1853763faab87a8248c1a9ffb",
+    "templates/em_welcome_series_3/en/email.txt": "cac30ed92e6e4f3872e158ba6bf108af0d289d7b087487865249d4140d78995c",
+    "templates/em_welcome_series_3/en/source.mjml": "5264f86e0c75c3c9d40cf668bfad99518cb5ee0fe30e4bf7df62dabfea4694ce",
+    "workflows/wf_abandoned_checkout.workflow.json": "aa21b2b5c6673f9c42158734f10535114bf2534e683e6e2e36e8f8a91d4b3c81",
+    "workflows/wf_order_confirmation.workflow.json": "e64acddb14b311fdac168356f12c1400a8a7a704a060309b74d619062b3a7729",
+    "workflows/wf_welcome_series.workflow.json": "d98fcde9a79799b4806e44f40b0861ff2e38bc4547f5c0f304f54c4a845a6792"
+  }
+}

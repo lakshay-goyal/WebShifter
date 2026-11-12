@@ -1,0 +1,401 @@
+{
+  "target": "shopify",
+  "adapter": "shopify",
+  "fallback": false,
+  "verified_on": "2026-11-11",
+  "template_syntax": "shopify-liquid",
+  "template_extension": "liquid",
+  "escapes_by_default": false,
+  "escaping_note": "The templates escape for themselves: the transpiler adds the `escape` filter to every HTML output (PRD §14.4). `sending_code_must_escape` lists only outputs declared as trusted HTML, which carry no filter.",
+  "unmapped_marker": "unmapped — integrator to supply",
+  "sending_code_must_escape": [],
+  "whole_url_values": [
+    {
+      "variable": "checkout.line_items[].image_url",
+      "emails": [
+        "em_abandoned_checkout_1/en"
+      ]
+    },
+    {
+      "variable": "checkout.recovery_url",
+      "emails": [
+        "em_abandoned_checkout_1/en",
+        "em_abandoned_checkout_2/en"
+      ]
+    },
+    {
+      "variable": "order.line_items[].image_url",
+      "emails": [
+        "em_order_confirmation_1/en"
+      ]
+    },
+    {
+      "variable": "order.status_url",
+      "emails": [
+        "em_order_confirmation_1/en"
+      ]
+    },
+    {
+      "variable": "preferences_url",
+      "emails": [
+        "em_abandoned_checkout_1/en",
+        "em_abandoned_checkout_2/en",
+        "em_welcome_series_1/en",
+        "em_welcome_series_2/en",
+        "em_welcome_series_3/en"
+      ]
+    },
+    {
+      "variable": "store.url",
+      "emails": [
+        "em_welcome_series_1/en",
+        "em_welcome_series_2/en",
+        "em_welcome_series_3/en"
+      ]
+    },
+    {
+      "variable": "unsubscribe_url",
+      "emails": [
+        "em_abandoned_checkout_1/en",
+        "em_abandoned_checkout_2/en",
+        "em_welcome_series_1/en",
+        "em_welcome_series_2/en",
+        "em_welcome_series_3/en"
+      ]
+    }
+  ],
+  "workflows": {
+    "wf_abandoned_checkout": [
+      {
+        "canonical": "customer.first_name",
+        "type": "string",
+        "source": "customer_profile",
+        "required": false,
+        "target_name": "customer.first_name",
+        "status": "PRD §14.4"
+      },
+      {
+        "canonical": "checkout.id",
+        "type": "string",
+        "source": "event",
+        "required": true,
+        "target_name": "checkout.id",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.email",
+        "type": "string",
+        "source": "event",
+        "required": true,
+        "target_name": "checkout.email",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.recovery_url",
+        "type": "url",
+        "source": "event",
+        "required": true,
+        "target_name": "checkout.recovery_url",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.line_items",
+        "type": "array",
+        "source": "event",
+        "required": true,
+        "target_name": "checkout.line_items",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.line_items[].title",
+        "type": "string",
+        "target_name": "title",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.line_items[].image_url",
+        "type": "url",
+        "target_name": "image_url",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.line_items[].price",
+        "type": "money",
+        "target_name": "price",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.line_items[].quantity",
+        "type": "number",
+        "target_name": "quantity",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.line_items_count",
+        "type": "number",
+        "source": "event",
+        "required": true,
+        "target_name": "checkout.line_items_count",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.total_price",
+        "type": "money",
+        "source": "event",
+        "required": true,
+        "target_name": "checkout.total_price",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "checkout.all_items_unavailable",
+        "type": "boolean",
+        "source": "computed",
+        "required": false,
+        "target_name": "checkout.all_items_unavailable",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "customer.email",
+        "type": "string",
+        "source": "customer_profile",
+        "required": true,
+        "target_name": "customer.email",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "store.name",
+        "type": "string",
+        "source": "store",
+        "required": true,
+        "target_name": "store.name",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "store.postal_address",
+        "type": "string",
+        "source": "store",
+        "required": true,
+        "target_name": "store.postal_address",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "unsubscribe_url",
+        "type": "url",
+        "source": "computed",
+        "required": true,
+        "target_name": "unsubscribe_url",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "preferences_url",
+        "type": "url",
+        "source": "computed",
+        "required": true,
+        "target_name": "preferences_url",
+        "status": "unmapped — integrator to supply"
+      }
+    ],
+    "wf_order_confirmation": [
+      {
+        "canonical": "customer.first_name",
+        "type": "string",
+        "source": "customer_profile",
+        "required": false,
+        "target_name": "customer.first_name",
+        "status": "PRD §14.4"
+      },
+      {
+        "canonical": "order.id",
+        "type": "string",
+        "source": "event",
+        "required": true,
+        "target_name": "order.id",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "order.number",
+        "type": "string",
+        "source": "event",
+        "required": true,
+        "target_name": "order.number",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "order.status_url",
+        "type": "url",
+        "source": "event",
+        "required": true,
+        "target_name": "order.status_url",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "order.line_items",
+        "type": "array",
+        "source": "event",
+        "required": true,
+        "target_name": "order.line_items",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "order.line_items[].title",
+        "type": "string",
+        "target_name": "title",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "order.line_items[].image_url",
+        "type": "url",
+        "target_name": "image_url",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "order.line_items[].price",
+        "type": "money",
+        "target_name": "price",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "order.line_items[].quantity",
+        "type": "number",
+        "target_name": "quantity",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "order.total_price",
+        "type": "money",
+        "source": "event",
+        "required": true,
+        "target_name": "order.total_price",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "store.name",
+        "type": "string",
+        "source": "store",
+        "required": true,
+        "target_name": "store.name",
+        "status": "unmapped — integrator to supply"
+      }
+    ],
+    "wf_welcome_series": [
+      {
+        "canonical": "customer.first_name",
+        "type": "string",
+        "source": "customer_profile",
+        "required": false,
+        "target_name": "customer.first_name",
+        "status": "PRD §14.4"
+      },
+      {
+        "canonical": "customer.id",
+        "type": "string",
+        "source": "customer_profile",
+        "required": true,
+        "target_name": "customer.id",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "store.url",
+        "type": "url",
+        "source": "store",
+        "required": true,
+        "target_name": "store.url",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "store.name",
+        "type": "string",
+        "source": "store",
+        "required": true,
+        "target_name": "store.name",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "store.postal_address",
+        "type": "string",
+        "source": "store",
+        "required": true,
+        "target_name": "store.postal_address",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "unsubscribe_url",
+        "type": "url",
+        "source": "computed",
+        "required": true,
+        "target_name": "unsubscribe_url",
+        "status": "unmapped — integrator to supply"
+      },
+      {
+        "canonical": "preferences_url",
+        "type": "url",
+        "source": "computed",
+        "required": true,
+        "target_name": "preferences_url",
+        "status": "unmapped — integrator to supply"
+      }
+    ]
+  },
+  "emails": {
+    "em_abandoned_checkout_1": {
+      "en": {
+        "workflow_id": "wf_abandoned_checkout",
+        "template": "templates/em_abandoned_checkout_1/en/email.liquid",
+        "text": "templates/em_abandoned_checkout_1/en/email.txt",
+        "subject": "Your coffee is still in the basket",
+        "preview_text": "Pick up where you left off. Your items are saved.",
+        "data_contracts": []
+      }
+    },
+    "em_abandoned_checkout_2": {
+      "en": {
+        "workflow_id": "wf_abandoned_checkout",
+        "template": "templates/em_abandoned_checkout_2/en/email.liquid",
+        "text": "templates/em_abandoned_checkout_2/en/email.txt",
+        "subject": "Your basket is waiting",
+        "preview_text": "Your items are still saved, with our returns policy below.",
+        "data_contracts": []
+      }
+    },
+    "em_order_confirmation_1": {
+      "en": {
+        "workflow_id": "wf_order_confirmation",
+        "template": "templates/em_order_confirmation_1/en/email.liquid",
+        "text": "templates/em_order_confirmation_1/en/email.txt",
+        "subject": "Order {{ order.number }} confirmed",
+        "preview_text": "A summary of what you ordered and a link to its status.",
+        "data_contracts": []
+      }
+    },
+    "em_welcome_series_1": {
+      "en": {
+        "workflow_id": "wf_welcome_series",
+        "template": "templates/em_welcome_series_1/en/email.liquid",
+        "text": "templates/em_welcome_series_1/en/email.txt",
+        "subject": "Welcome to {{ store.name }}",
+        "preview_text": "Thanks for signing up. Here is what to expect from our emails.",
+        "data_contracts": []
+      }
+    },
+    "em_welcome_series_2": {
+      "en": {
+        "workflow_id": "wf_welcome_series",
+        "template": "templates/em_welcome_series_2/en/email.liquid",
+        "text": "templates/em_welcome_series_2/en/email.txt",
+        "subject": "How your order reaches you",
+        "preview_text": "When we roast, when we ship, and how long delivery takes.",
+        "data_contracts": []
+      }
+    },
+    "em_welcome_series_3": {
+      "en": {
+        "workflow_id": "wf_welcome_series",
+        "template": "templates/em_welcome_series_3/en/email.liquid",
+        "text": "templates/em_welcome_series_3/en/email.txt",
+        "subject": "If something is not right",
+        "preview_text": "Our returns policy in plain words, and how to reach us.",
+        "data_contracts": []
+      }
+    }
+  }
+}

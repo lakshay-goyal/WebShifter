@@ -1,0 +1,32 @@
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>If something is not right</mj-title>
+    <mj-preview>Our returns policy in plain words, and how to reach us.</mj-preview>
+    <mj-include path="../../../design/theme.mjml" />
+  </mj-head>
+  <mj-body>
+    <mj-section mj-class="section-header">
+      <mj-column>
+        <mj-text mj-class="h3"><span class="ek-wordmark">{{ store.name }}</span></mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-text mj-class="h1"><h1>If something is not right</h1></mj-text>
+        <mj-text mj-class="text"><p>Hi {{ customer.first_name | default: "there" }}, a last note before we leave you to it.</p></mj-text>
+        <mj-text mj-class="text"><p>We accept returns of unopened items within 30 days of delivery. Opened coffee cannot be returned.</p></mj-text>
+        <mj-text mj-class="text"><p>To reach us, email support@northwind-coffee.test.</p></mj-text>
+        <mj-button mj-class="btn-primary" href="{{ store.url | url }}">Visit the store</mj-button>
+        <mj-spacer mj-class="spacer" />
+      </mj-column>
+    </mj-section>
+
+    <mj-section mj-class="section-footer">
+      <mj-column>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+        <mj-text mj-class="footer-text"><p><a class="ek-footer-link" href="{{ unsubscribe_url | url }}">Unsubscribe</a> &nbsp;&middot;&nbsp; <a class="ek-footer-link" href="{{ preferences_url | url }}">Email preferences</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -1,0 +1,12 @@
+Hi {{ first_name|default:'there' }},
+
+The items below are saved for you.
+
+{% for item in checkout.line_items|slice:':5' %}- {{ item.title }} x {{ item.quantity }}
+{% endfor %}
+Return to checkout: {{ checkout.recovery_url }}
+
+{{ store.name }}
+{{ store.postal_address }}
+Unsubscribe: {{ unsubscribe_url }}
+Email preferences: {{ preferences_url }}

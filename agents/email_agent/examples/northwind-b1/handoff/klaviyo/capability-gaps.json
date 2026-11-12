@@ -1,0 +1,79 @@
+{
+  "target": "klaviyo",
+  "adapter": "klaviyo",
+  "fallback": false,
+  "verified_on": "2026-11-11",
+  "capabilities": {
+    "adapter": "klaviyo",
+    "label": "Klaviyo (ESP flow engine)",
+    "fallback": false,
+    "step_types": {
+      "wait": "yes",
+      "send_email": "yes",
+      "branch": "yes",
+      "exit": "yes"
+    },
+    "max_delay": null,
+    "max_delay_evidence": "not recorded in the PRD [U]",
+    "events_catalogue_column": null,
+    "template_syntax": "klaviyo-django",
+    "template_extension": "html",
+    "workflow_api": {
+      "flows": {
+        "method": "POST",
+        "path": "/api/flows",
+        "evidence": "[V][KL-5]",
+        "note": "creates a draft flow; 100 per day"
+      },
+      "templates": {
+        "method": "POST",
+        "path": "/api/templates",
+        "evidence": "[V][KL-7]",
+        "note": "HTML template"
+      }
+    },
+    "escapes_by_default": true,
+    "escaping_note": "Django-style engines escape output by default [V][SEC-2]; whether Klaviyo keeps that default is undocumented [U] — the go-live checklist carries an adversarial-data test send.",
+    "schema_models": [
+      1
+    ],
+    "verified_on": "2026-11-11",
+    "sources": [
+      "KL-5",
+      "KL-7",
+      "KL-9",
+      "SEC-2",
+      "PRD §11.5",
+      "PRD §14.4",
+      "PRD §21.2"
+    ]
+  },
+  "gaps": [
+    {
+      "id": "wf_abandoned_checkout:01",
+      "workflow_id": "wf_abandoned_checkout",
+      "feature": "exit_condition",
+      "detail": "Exit condition order_placed ({\"event_occurred\":{\"event\":\"order.placed\",\"since\":\"trigger_time\",\"match\":{\"customer.email\":\"$checkout.email\"}}} → converted) must be expressed on the target; the adapter does not configure it.",
+      "workaround": "Express it as a flow filter or exit condition (kit/catalogue/capabilities.json, klaviyo: \"filter or exit condition\"); the exact setting is not recorded [U].",
+      "status": "workaround"
+    },
+    {
+      "id": "wf_abandoned_checkout:02",
+      "workflow_id": "wf_abandoned_checkout",
+      "feature": "exit_condition",
+      "detail": "Exit condition items_unavailable ({\"fact\":\"checkout.all_items_unavailable\",\"op\":\"eq\",\"value\":true} → cancelled) must be expressed on the target; the adapter does not configure it.",
+      "workaround": "Express it as a flow filter or exit condition (kit/catalogue/capabilities.json, klaviyo: \"filter or exit condition\"); the exact setting is not recorded [U].",
+      "status": "workaround"
+    },
+    {
+      "id": "wf_welcome_series:01",
+      "workflow_id": "wf_welcome_series",
+      "feature": "exit_condition",
+      "detail": "Exit condition unsubscribed ({\"event_occurred\":{\"event\":\"customer.unsubscribed\",\"since\":\"run_start\",\"match\":{\"customer.id\":\"$customer.id\"}}} → unsubscribed) must be expressed on the target; the adapter does not configure it.",
+      "workaround": "Express it as a flow filter or exit condition (kit/catalogue/capabilities.json, klaviyo: \"filter or exit condition\"); the exact setting is not recorded [U].",
+      "status": "workaround"
+    }
+  ],
+  "excluded": [],
+  "rejected_templates": []
+}

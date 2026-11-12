@@ -133,6 +133,9 @@ Ordering notes:
   facts from the snapshot. Gate 1 follows `discovery`.
 - When a stage is listed only because its files are `unrecorded` or `modified`, follow
   the stage skill's validation and record steps; do not regenerate valid files.
+- After `handoff`, the toolkit lists the workbook as `stale_mechanical`: its
+  "Target platform name" column is filled from the handoff mapping. Rebuild and record
+  it (`skills/excel-report-builder/SKILL.md`); the release approval is not affected.
 - `design` and `plan` are independent of each other.
 - When only `stale_mechanical` artifacts are listed for `templates`, the template
   builder's mechanical rebuild is enough; no copy or source changes are needed.

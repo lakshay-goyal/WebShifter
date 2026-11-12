@@ -1,0 +1,701 @@
+{
+  "schema": "urn:emailkit:manifest",
+  "schema_version": "1-0-0",
+  "store_id": "northwind-b1",
+  "website_url": "http://localhost:4173/",
+  "toolkit_version": "1.0.0",
+  "created_at": "2026-11-11T18:29:40.302Z",
+  "package_revision": 14,
+  "handoff_targets": [
+    "klaviyo",
+    "shopify"
+  ],
+  "stages": {
+    "site": {
+      "status": "complete",
+      "recorded_at": "2026-11-11T18:30:26.543Z",
+      "validators": [
+        {
+          "command": "validate site",
+          "code": 0
+        }
+      ]
+    },
+    "discovery": {
+      "status": "complete",
+      "recorded_at": "2026-11-11T18:33:38.820Z",
+      "validators": [
+        {
+          "command": "validate profile",
+          "code": 0
+        }
+      ]
+    },
+    "design": {
+      "status": "complete",
+      "recorded_at": "2026-11-11T18:32:38.036Z",
+      "validators": [
+        {
+          "command": "validate tokens",
+          "code": 0
+        }
+      ]
+    },
+    "plan": {
+      "status": "complete",
+      "recorded_at": "2026-11-11T18:33:56.394Z",
+      "validators": [
+        {
+          "command": "validate plan",
+          "code": 0
+        }
+      ]
+    },
+    "workflows": {
+      "status": "complete",
+      "recorded_at": "2026-11-12T03:51:34.382Z",
+      "validators": [
+        {
+          "command": "validate workflows",
+          "code": 0
+        }
+      ]
+    },
+    "copy": {
+      "status": "complete",
+      "recorded_at": "2026-11-12T04:16:23.318Z",
+      "validators": [
+        {
+          "command": "validate content",
+          "code": 0
+        }
+      ]
+    },
+    "templates": {
+      "status": "complete",
+      "recorded_at": "2026-11-12T04:16:26.468Z",
+      "validators": [
+        {
+          "command": "template lint",
+          "code": 0
+        }
+      ]
+    },
+    "audit": {
+      "status": "complete",
+      "recorded_at": "2026-11-12T04:27:05.793Z",
+      "validators": [
+        {
+          "command": "validate report",
+          "code": 0
+        }
+      ]
+    },
+    "workbook": {
+      "status": "complete",
+      "recorded_at": "2026-11-12T04:38:36.766Z",
+      "validators": [
+        {
+          "command": "validate workbook",
+          "code": 0
+        }
+      ]
+    },
+    "handoff": {
+      "status": "complete",
+      "recorded_at": "2026-11-12T04:38:26.458Z",
+      "validators": [
+        {
+          "command": "validate handoff",
+          "code": 0
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "site/site-snapshot.json": {
+      "stage": "site",
+      "sha256": "8922af2e815f21582cfe32001f48063bba9fd6eddb5b27b29751e4c2021249d0",
+      "inputs": {},
+      "recorded_at": "2026-11-11T18:30:26.543Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "business-profile.json": {
+      "stage": "discovery",
+      "sha256": "6cafb44c502731126e84b117f9d3d7f9c2e5d5f7a4a3ad27590c220be924d4fd",
+      "inputs": {
+        "site/site-snapshot.json#/facts": "74d3cc78a96af5680e2a1e60c48dcba204343114eea3b05b374b6d423726555c",
+        "site/site-snapshot.json#/platform": "a5ce34b25789a00d982476753b8fb1a82f8b38dda04e9cf20746340050a190b0",
+        "site/site-snapshot.json#/meta": "770d590e6cee80dca4ac56494c89231f995f79e680e03c013ac1c670ad6c5c5e"
+      },
+      "recorded_at": "2026-11-11T18:33:38.820Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "design/brand.tokens.json": {
+      "stage": "design",
+      "sha256": "d06738b6beb313ee135f7203f561d060748cfc4a10ea726c54869aa4e045d504",
+      "inputs": {
+        "site/site-snapshot.json#/custom_properties": "d405e18e344c5c2c1126ef4b29070a00dc5a73a3328cdec7e2d2bd33d54bb33a",
+        "site/site-snapshot.json#/roles": "52cf50a52ab2a9d5d989c1e5156376b035c79f73ae72aa67458f344c201ae5cc",
+        "site/site-snapshot.json#/fonts": "9695b3bdc849a3d38b046d1fa075ce4533b689fa97154ecd3d6f5b7bfbacd40d",
+        "site/site-snapshot.json#/logo_candidates": "67295f2eaa2c68eb9fa40dbacb174f1cd4d69c92710bac557cf4909dcc7f1cea"
+      },
+      "recorded_at": "2026-11-11T18:32:38.036Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "design/email.tokens.json": {
+      "stage": "design",
+      "sha256": "4e94c4c8522dcbf017bb388196877b77772f48089845d500866df256062a6ceb",
+      "inputs": {
+        "design/brand.tokens.json": "d06738b6beb313ee135f7203f561d060748cfc4a10ea726c54869aa4e045d504"
+      },
+      "recorded_at": "2026-11-11T18:32:38.036Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "design/theme.mjml": {
+      "stage": "design",
+      "sha256": "9276048b67213323ee2a4323bccee2641f0bbc508bf84059bbbfb75f24d416df",
+      "inputs": {
+        "design/email.tokens.json": "4e94c4c8522dcbf017bb388196877b77772f48089845d500866df256062a6ceb"
+      },
+      "recorded_at": "2026-11-11T18:32:38.036Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "design/token-preview.html": {
+      "stage": "design",
+      "sha256": "0f0ee14d3eb8cb53bbd50f33abc21700da50ace65868fb6d367b481a4e3ce2af",
+      "inputs": {
+        "design/email.tokens.json": "4e94c4c8522dcbf017bb388196877b77772f48089845d500866df256062a6ceb"
+      },
+      "recorded_at": "2026-11-11T18:32:38.036Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "plan/email-plan.json": {
+      "stage": "plan",
+      "sha256": "194c1eb13299add0db25b27aa2f64b98bbeae220d2f68e2bb52fce95e4eac24f",
+      "inputs": {
+        "business-profile.json#/business_model": "aa2f7f6300dc197ca3f643357baa5f22dd9c078398f7a42cdcbc299c842c1009",
+        "business-profile.json#/platform": "d9908cac730337c6e5a7d0ba42c6c9d896005d2c92bfbe422cbde6e8a95ab2b0",
+        "business-profile.json#/markets": "90ae7600f47728fe48f70534ce757766b0cb3b9ba403db73cbecd86840f3d4d8",
+        "business-profile.json#/languages": "0ec316b21af923563201ceb929f6c659ff4dd4081030797f6592853b99c05d22",
+        "business-profile.json#/consent": "2ad583a2f514b47700a3ab81ce64a7287073e3a1990418b1137d75b6251031a7",
+        "business-profile.json#/requirements": "05dc761333ca0fb553813a8be17a13e9ff759e24d498e64e2bc7add973d0d9ba",
+        "business-profile.json#/integrations": "a312bbb5a0614957ee0effb854b716fceaf3259966708382aca5ffec8a97a227",
+        "business-profile.json#/design_direction": "753ef41be9055b7263914d3f556d06439d938a7f16a569bfc34129b368c62ef8"
+      },
+      "recorded_at": "2026-11-11T18:33:56.394Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "workflows/wf_abandoned_checkout.workflow.json": {
+      "stage": "workflows",
+      "sha256": "aa21b2b5c6673f9c42158734f10535114bf2534e683e6e2e36e8f8a91d4b3c81",
+      "inputs": {
+        "plan/email-plan.json#/workflows/wf_abandoned_checkout": "395f6b539bca07f67a983883c820aab5e8c5dacb9ebf3c35e59d4855ce3814c3",
+        "plan/email-plan.json~workflow_emails": "ef98c7f21acf783157bd000fe8d366761187dc4b5a8862e2eb3244f4d27fda60",
+        "business-profile.json#/markets": "90ae7600f47728fe48f70534ce757766b0cb3b9ba403db73cbecd86840f3d4d8",
+        "business-profile.json#/business_model": "aa2f7f6300dc197ca3f643357baa5f22dd9c078398f7a42cdcbc299c842c1009",
+        "business-profile.json#/platform": "d9908cac730337c6e5a7d0ba42c6c9d896005d2c92bfbe422cbde6e8a95ab2b0",
+        "business-profile.json#/business_calendar": "68251711bd44311b1042f564245c44c1cfb600d0b281be93a5fa5d0318da48ac"
+      },
+      "recorded_at": "2026-11-12T03:51:34.382Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "workflows/wf_order_confirmation.workflow.json": {
+      "stage": "workflows",
+      "sha256": "e64acddb14b311fdac168356f12c1400a8a7a704a060309b74d619062b3a7729",
+      "inputs": {
+        "plan/email-plan.json#/workflows/wf_order_confirmation": "797110b7ae21f69a7b0e19e4cab417794edcff49f5bcababff3aca7ef069fc6b",
+        "plan/email-plan.json~workflow_emails": "87f1d47a87d9c96c84fdd907c450ff6fa03cc4c566b244a27543c8cd1388e19d",
+        "business-profile.json#/markets": "90ae7600f47728fe48f70534ce757766b0cb3b9ba403db73cbecd86840f3d4d8",
+        "business-profile.json#/business_model": "aa2f7f6300dc197ca3f643357baa5f22dd9c078398f7a42cdcbc299c842c1009",
+        "business-profile.json#/platform": "d9908cac730337c6e5a7d0ba42c6c9d896005d2c92bfbe422cbde6e8a95ab2b0",
+        "business-profile.json#/business_calendar": "68251711bd44311b1042f564245c44c1cfb600d0b281be93a5fa5d0318da48ac"
+      },
+      "recorded_at": "2026-11-12T03:51:34.382Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "workflows/wf_welcome_series.workflow.json": {
+      "stage": "workflows",
+      "sha256": "d98fcde9a79799b4806e44f40b0861ff2e38bc4547f5c0f304f54c4a845a6792",
+      "inputs": {
+        "plan/email-plan.json#/workflows/wf_welcome_series": "770f99ce738f697327af3d92fe7144f49f24bac0283eb2f4405e01b2aad72ac2",
+        "plan/email-plan.json~workflow_emails": "576cff10895853e0074163b3ca8eb734a3c8da810230be017f6ee025412874bb",
+        "business-profile.json#/markets": "90ae7600f47728fe48f70534ce757766b0cb3b9ba403db73cbecd86840f3d4d8",
+        "business-profile.json#/business_model": "aa2f7f6300dc197ca3f643357baa5f22dd9c078398f7a42cdcbc299c842c1009",
+        "business-profile.json#/platform": "d9908cac730337c6e5a7d0ba42c6c9d896005d2c92bfbe422cbde6e8a95ab2b0",
+        "business-profile.json#/business_calendar": "68251711bd44311b1042f564245c44c1cfb600d0b281be93a5fa5d0318da48ac"
+      },
+      "recorded_at": "2026-11-12T03:51:34.382Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "content/em_abandoned_checkout_1.en.content.json": {
+      "stage": "copy",
+      "sha256": "a5963f5bfd0ab0495fa48dd05e89de9b257274cf3428983b44d4360f90427672",
+      "inputs": {
+        "plan/email-plan.json#/emails/em_abandoned_checkout_1": "4711a470c18572b24294d7d387767083f5295eb7ac41369ad08b1935e2255141",
+        "business-profile.json#/voice": "2930daa58b72c4cb31fffd296e76a82000be23933280eb4febab7255b305a3ab",
+        "business-profile.json~cited_facts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "workflows/wf_abandoned_checkout.workflow.json#/variables": "b22bce8cff1719a7053ffa4a111479cd68d6c4422bc77807a7fd209e7fda9028",
+        "workflows/wf_abandoned_checkout.workflow.json#/sequence_summary": "73b68e3d72da30c095c21dfa03f5b32792313a3ad956dbf4c29f2fbee880ed4c",
+        "workflows/wf_abandoned_checkout.workflow.json~steps_if_timing_sensitive": "058b0497b10ab5691f62d6074dd9ce8607ce28b37f5b49f575be03b917b1c635"
+      },
+      "recorded_at": "2026-11-12T03:51:40.215Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "content/em_abandoned_checkout_2.en.content.json": {
+      "stage": "copy",
+      "sha256": "669506070a02f4c37497a989d046ef3a5f007f03bfcd34c4a19e9857b56a0d28",
+      "inputs": {
+        "plan/email-plan.json#/emails/em_abandoned_checkout_2": "c8e124188a65c8d60d6523ffb1e198267b286f142216744d594ed2e9d9e90979",
+        "business-profile.json#/voice": "2930daa58b72c4cb31fffd296e76a82000be23933280eb4febab7255b305a3ab",
+        "business-profile.json~cited_facts": "a38607073c0a197811434f57a8735feaa0aeee75f18f5c959b0ebed981b69f6e",
+        "workflows/wf_abandoned_checkout.workflow.json#/variables": "b22bce8cff1719a7053ffa4a111479cd68d6c4422bc77807a7fd209e7fda9028",
+        "workflows/wf_abandoned_checkout.workflow.json#/sequence_summary": "73b68e3d72da30c095c21dfa03f5b32792313a3ad956dbf4c29f2fbee880ed4c",
+        "workflows/wf_abandoned_checkout.workflow.json~steps_if_timing_sensitive": "058b0497b10ab5691f62d6074dd9ce8607ce28b37f5b49f575be03b917b1c635"
+      },
+      "recorded_at": "2026-11-11T18:35:09.954Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "content/em_order_confirmation_1.en.content.json": {
+      "stage": "copy",
+      "sha256": "54791fc0183a8a0d71632047e5399b6e6c8e32b392c51aa2fcd9b533f1587839",
+      "inputs": {
+        "plan/email-plan.json#/emails/em_order_confirmation_1": "60407dc0d35e523e93310918912f18cb5067439e4597c816797479e36003b660",
+        "business-profile.json#/voice": "2930daa58b72c4cb31fffd296e76a82000be23933280eb4febab7255b305a3ab",
+        "business-profile.json~cited_facts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "workflows/wf_order_confirmation.workflow.json#/variables": "189b2da1d9b8d4e1eb424a9b04aba3b8f0378b4253fc27f4088149ff034e9b53",
+        "workflows/wf_order_confirmation.workflow.json#/sequence_summary": "a02f91440bee32913bc599277672aaa6a567a0238a5bb8d68f139e8308a82b97",
+        "workflows/wf_order_confirmation.workflow.json~steps_if_timing_sensitive": "058b0497b10ab5691f62d6074dd9ce8607ce28b37f5b49f575be03b917b1c635"
+      },
+      "recorded_at": "2026-11-11T18:35:09.954Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "content/em_welcome_series_1.en.content.json": {
+      "stage": "copy",
+      "sha256": "8a691c07637cdffe3c969264f2f4e79bcada57469fd41fdfb225d3154fda5651",
+      "inputs": {
+        "plan/email-plan.json#/emails/em_welcome_series_1": "ece15d546d2de5651894e2f5d07563496c7b0c2824242b7a7272a718c2c0d9a1",
+        "business-profile.json#/voice": "2930daa58b72c4cb31fffd296e76a82000be23933280eb4febab7255b305a3ab",
+        "business-profile.json~cited_facts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "workflows/wf_welcome_series.workflow.json#/variables": "e29982921b057af38f917cf3f9dbb667b2f114df5c236ff9295d68450d175bdf",
+        "workflows/wf_welcome_series.workflow.json#/sequence_summary": "a3372fc60ddd21aa23463f5653c5844c64b7a4ce0842c1537d90a8f511fd03b0",
+        "workflows/wf_welcome_series.workflow.json~steps_if_timing_sensitive": "058b0497b10ab5691f62d6074dd9ce8607ce28b37f5b49f575be03b917b1c635"
+      },
+      "recorded_at": "2026-11-12T04:16:23.318Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "content/em_welcome_series_2.en.content.json": {
+      "stage": "copy",
+      "sha256": "7b59536680b3d2c5cac2c16b8c02426f17d1f3b5a40a34577fa44448f9575ca1",
+      "inputs": {
+        "plan/email-plan.json#/emails/em_welcome_series_2": "e87c7526c077d482185f694839418a3fbafc344002f228c26be8cef05538c6d9",
+        "business-profile.json#/voice": "2930daa58b72c4cb31fffd296e76a82000be23933280eb4febab7255b305a3ab",
+        "business-profile.json~cited_facts": "7867b9ba190ad22d425d7882f967dc196d25bde4aaab41419e25f6e2282c5e95",
+        "workflows/wf_welcome_series.workflow.json#/variables": "e29982921b057af38f917cf3f9dbb667b2f114df5c236ff9295d68450d175bdf",
+        "workflows/wf_welcome_series.workflow.json#/sequence_summary": "a3372fc60ddd21aa23463f5653c5844c64b7a4ce0842c1537d90a8f511fd03b0",
+        "workflows/wf_welcome_series.workflow.json~steps_if_timing_sensitive": "058b0497b10ab5691f62d6074dd9ce8607ce28b37f5b49f575be03b917b1c635"
+      },
+      "recorded_at": "2026-11-11T18:35:09.954Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "content/em_welcome_series_3.en.content.json": {
+      "stage": "copy",
+      "sha256": "148ce1eb2607e821e89cc28c9c7ebcae7cdb056b90ef8496a4a4752cd79195e6",
+      "inputs": {
+        "plan/email-plan.json#/emails/em_welcome_series_3": "c4f0565e2fff0fde93ec6fe92d42b26a17bce6c78d2c9a5da428b3bf35e69be5",
+        "business-profile.json#/voice": "2930daa58b72c4cb31fffd296e76a82000be23933280eb4febab7255b305a3ab",
+        "business-profile.json~cited_facts": "5b277c41ed5b0416c27f508866d3343dc4bac8b6606f1795688b35c37751e7aa",
+        "workflows/wf_welcome_series.workflow.json#/variables": "e29982921b057af38f917cf3f9dbb667b2f114df5c236ff9295d68450d175bdf",
+        "workflows/wf_welcome_series.workflow.json#/sequence_summary": "a3372fc60ddd21aa23463f5653c5844c64b7a4ce0842c1537d90a8f511fd03b0",
+        "workflows/wf_welcome_series.workflow.json~steps_if_timing_sensitive": "058b0497b10ab5691f62d6074dd9ce8607ce28b37f5b49f575be03b917b1c635"
+      },
+      "recorded_at": "2026-11-11T18:35:09.954Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_welcome_series_1/en/source.mjml": {
+      "stage": "templates",
+      "sha256": "cf900a70e1dd3ed2c17fc3afbc8314cd953b3f166a27efba0658a03f21cfe353",
+      "inputs": {
+        "content/em_welcome_series_1.en.content.json": "8a691c07637cdffe3c969264f2f4e79bcada57469fd41fdfb225d3154fda5651",
+        "plan/email-plan.json#/emails/em_welcome_series_1": "ece15d546d2de5651894e2f5d07563496c7b0c2824242b7a7272a718c2c0d9a1",
+        "design/email.tokens.json#/layout": "1ad17d074184b8c6670c22c618d9d3006948b579beea66a372cec304fc8b112b",
+        "design/email.tokens.json#/logo/src": "0a2cf087e68bf5d2bd971755fd2067b45b345f18b8d25c5ba24832a57c8a2d7c"
+      },
+      "recorded_at": "2026-11-12T04:16:26.468Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_welcome_series_2/en/source.mjml": {
+      "stage": "templates",
+      "sha256": "be4a3ab5fda811294d213b7dc2fdfa8d46ddc64c1f5153a523b441257212bce3",
+      "inputs": {
+        "content/em_welcome_series_2.en.content.json": "7b59536680b3d2c5cac2c16b8c02426f17d1f3b5a40a34577fa44448f9575ca1",
+        "plan/email-plan.json#/emails/em_welcome_series_2": "e87c7526c077d482185f694839418a3fbafc344002f228c26be8cef05538c6d9",
+        "design/email.tokens.json#/layout": "1ad17d074184b8c6670c22c618d9d3006948b579beea66a372cec304fc8b112b",
+        "design/email.tokens.json#/logo/src": "0a2cf087e68bf5d2bd971755fd2067b45b345f18b8d25c5ba24832a57c8a2d7c"
+      },
+      "recorded_at": "2026-11-12T03:48:26.045Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_welcome_series_3/en/source.mjml": {
+      "stage": "templates",
+      "sha256": "5264f86e0c75c3c9d40cf668bfad99518cb5ee0fe30e4bf7df62dabfea4694ce",
+      "inputs": {
+        "content/em_welcome_series_3.en.content.json": "148ce1eb2607e821e89cc28c9c7ebcae7cdb056b90ef8496a4a4752cd79195e6",
+        "plan/email-plan.json#/emails/em_welcome_series_3": "c4f0565e2fff0fde93ec6fe92d42b26a17bce6c78d2c9a5da428b3bf35e69be5",
+        "design/email.tokens.json#/layout": "1ad17d074184b8c6670c22c618d9d3006948b579beea66a372cec304fc8b112b",
+        "design/email.tokens.json#/logo/src": "0a2cf087e68bf5d2bd971755fd2067b45b345f18b8d25c5ba24832a57c8a2d7c"
+      },
+      "recorded_at": "2026-11-12T03:48:26.045Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_welcome_series_1/en/email.html": {
+      "stage": "templates",
+      "sha256": "569dce2a86ccf02ab736008d1ec301fc3ba6a7853dae14dacf6955b8799e57df",
+      "inputs": {
+        "templates/em_welcome_series_1/en/source.mjml": "cf900a70e1dd3ed2c17fc3afbc8314cd953b3f166a27efba0658a03f21cfe353",
+        "design/theme.mjml": "9276048b67213323ee2a4323bccee2641f0bbc508bf84059bbbfb75f24d416df"
+      },
+      "recorded_at": "2026-11-12T04:16:26.468Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_welcome_series_2/en/email.html": {
+      "stage": "templates",
+      "sha256": "d7c9c65d9f0d8009cd1687c98a05ea016547a2488e91e3ed17e5fa0b20ee4806",
+      "inputs": {
+        "templates/em_welcome_series_2/en/source.mjml": "be4a3ab5fda811294d213b7dc2fdfa8d46ddc64c1f5153a523b441257212bce3",
+        "design/theme.mjml": "9276048b67213323ee2a4323bccee2641f0bbc508bf84059bbbfb75f24d416df"
+      },
+      "recorded_at": "2026-11-12T03:48:26.045Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_welcome_series_3/en/email.html": {
+      "stage": "templates",
+      "sha256": "5bccf1de8d6c226652caf79ace0e56ce31802ef1853763faab87a8248c1a9ffb",
+      "inputs": {
+        "templates/em_welcome_series_3/en/source.mjml": "5264f86e0c75c3c9d40cf668bfad99518cb5ee0fe30e4bf7df62dabfea4694ce",
+        "design/theme.mjml": "9276048b67213323ee2a4323bccee2641f0bbc508bf84059bbbfb75f24d416df"
+      },
+      "recorded_at": "2026-11-12T03:48:26.045Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_welcome_series_1/en/email.txt": {
+      "stage": "templates",
+      "sha256": "9c1fffe059adb0608fcfc7d4222719b7d6241f923da1a3f156db1d66c1bff8ef",
+      "inputs": {
+        "content/em_welcome_series_1.en.content.json": "8a691c07637cdffe3c969264f2f4e79bcada57469fd41fdfb225d3154fda5651"
+      },
+      "recorded_at": "2026-11-12T04:16:26.468Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_welcome_series_2/en/email.txt": {
+      "stage": "templates",
+      "sha256": "dd0a1672f449c5d6e5e159062797f52bcc93ee1cf2ae8ecbb5200002f54badd2",
+      "inputs": {
+        "content/em_welcome_series_2.en.content.json": "7b59536680b3d2c5cac2c16b8c02426f17d1f3b5a40a34577fa44448f9575ca1"
+      },
+      "recorded_at": "2026-11-12T03:48:26.045Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_welcome_series_3/en/email.txt": {
+      "stage": "templates",
+      "sha256": "cac30ed92e6e4f3872e158ba6bf108af0d289d7b087487865249d4140d78995c",
+      "inputs": {
+        "content/em_welcome_series_3.en.content.json": "148ce1eb2607e821e89cc28c9c7ebcae7cdb056b90ef8496a4a4752cd79195e6"
+      },
+      "recorded_at": "2026-11-12T03:48:26.045Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "previews/em_welcome_series_1/": {
+      "stage": "templates",
+      "sha256": "bf27dd124b093948a0a749b5de185f6b2098df81559ff2a42c8b7bf0da5252e8",
+      "inputs": {
+        "templates/em_welcome_series_1/*/email.html": "ca1b26cd19658aa1b37ebcc2e65a7332163935b6c12ad6eaf588f94f616c7773"
+      },
+      "recorded_at": "2026-11-12T04:16:26.468Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "previews/em_welcome_series_2/": {
+      "stage": "templates",
+      "sha256": "a6608258f9aa6670f9b254fabe878f02db99e155f8a667cd422e21a50e386133",
+      "inputs": {
+        "templates/em_welcome_series_2/*/email.html": "1746a8f5dfb4897c113264114590d20eb9824d41573aab9531ae4e52d57bd325"
+      },
+      "recorded_at": "2026-11-12T03:51:50.107Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "previews/em_welcome_series_3/": {
+      "stage": "templates",
+      "sha256": "1a020799a8dca5f00c9f89c640a0fca5ba02b170ac58b8f04ccc6591b9f4d146",
+      "inputs": {
+        "templates/em_welcome_series_3/*/email.html": "dd57bf4551f5032b6968c058b50b18db827aa8c8545671db023cba23413784b6"
+      },
+      "recorded_at": "2026-11-12T03:51:50.107Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_abandoned_checkout_1/en/source.mjml": {
+      "stage": "templates",
+      "sha256": "8c5032524758fd39795aa635f8eb9bddfd380b0a13d0809fc37acc16beba8985",
+      "inputs": {
+        "content/em_abandoned_checkout_1.en.content.json": "a5963f5bfd0ab0495fa48dd05e89de9b257274cf3428983b44d4360f90427672",
+        "plan/email-plan.json#/emails/em_abandoned_checkout_1": "4711a470c18572b24294d7d387767083f5295eb7ac41369ad08b1935e2255141",
+        "design/email.tokens.json#/layout": "1ad17d074184b8c6670c22c618d9d3006948b579beea66a372cec304fc8b112b",
+        "design/email.tokens.json#/logo/src": "0a2cf087e68bf5d2bd971755fd2067b45b345f18b8d25c5ba24832a57c8a2d7c"
+      },
+      "recorded_at": "2026-11-12T03:51:01.354Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_abandoned_checkout_2/en/source.mjml": {
+      "stage": "templates",
+      "sha256": "6be7b50f5fa0cd96591778f35eefaeeb4d5e7e3054e200aaf0191d5d059d07eb",
+      "inputs": {
+        "content/em_abandoned_checkout_2.en.content.json": "669506070a02f4c37497a989d046ef3a5f007f03bfcd34c4a19e9857b56a0d28",
+        "plan/email-plan.json#/emails/em_abandoned_checkout_2": "c8e124188a65c8d60d6523ffb1e198267b286f142216744d594ed2e9d9e90979",
+        "design/email.tokens.json#/layout": "1ad17d074184b8c6670c22c618d9d3006948b579beea66a372cec304fc8b112b",
+        "design/email.tokens.json#/logo/src": "0a2cf087e68bf5d2bd971755fd2067b45b345f18b8d25c5ba24832a57c8a2d7c"
+      },
+      "recorded_at": "2026-11-12T03:51:01.354Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_order_confirmation_1/en/source.mjml": {
+      "stage": "templates",
+      "sha256": "a3c2645a964e4563724d20f80961043ee2512862f88a45e89ba5015fd8473438",
+      "inputs": {
+        "content/em_order_confirmation_1.en.content.json": "54791fc0183a8a0d71632047e5399b6e6c8e32b392c51aa2fcd9b533f1587839",
+        "plan/email-plan.json#/emails/em_order_confirmation_1": "60407dc0d35e523e93310918912f18cb5067439e4597c816797479e36003b660",
+        "design/email.tokens.json#/layout": "1ad17d074184b8c6670c22c618d9d3006948b579beea66a372cec304fc8b112b",
+        "design/email.tokens.json#/logo/src": "0a2cf087e68bf5d2bd971755fd2067b45b345f18b8d25c5ba24832a57c8a2d7c"
+      },
+      "recorded_at": "2026-11-12T03:51:01.354Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_abandoned_checkout_1/en/email.html": {
+      "stage": "templates",
+      "sha256": "03db196a75bcd36461526f4cbc32b184adb0429c022b0958c1b0ea6771c26c63",
+      "inputs": {
+        "templates/em_abandoned_checkout_1/en/source.mjml": "8c5032524758fd39795aa635f8eb9bddfd380b0a13d0809fc37acc16beba8985",
+        "design/theme.mjml": "9276048b67213323ee2a4323bccee2641f0bbc508bf84059bbbfb75f24d416df"
+      },
+      "recorded_at": "2026-11-12T03:51:01.354Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_abandoned_checkout_2/en/email.html": {
+      "stage": "templates",
+      "sha256": "6eff05250e1d3586863de403b33e4916c487f223b8e13da76126c41a7149e058",
+      "inputs": {
+        "templates/em_abandoned_checkout_2/en/source.mjml": "6be7b50f5fa0cd96591778f35eefaeeb4d5e7e3054e200aaf0191d5d059d07eb",
+        "design/theme.mjml": "9276048b67213323ee2a4323bccee2641f0bbc508bf84059bbbfb75f24d416df"
+      },
+      "recorded_at": "2026-11-12T03:51:01.354Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_order_confirmation_1/en/email.html": {
+      "stage": "templates",
+      "sha256": "5bbda50f2c995b38e74f7e7df2d19474bde6449a13b1f67232786d49a71a5198",
+      "inputs": {
+        "templates/em_order_confirmation_1/en/source.mjml": "a3c2645a964e4563724d20f80961043ee2512862f88a45e89ba5015fd8473438",
+        "design/theme.mjml": "9276048b67213323ee2a4323bccee2641f0bbc508bf84059bbbfb75f24d416df"
+      },
+      "recorded_at": "2026-11-12T03:51:01.354Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_abandoned_checkout_1/en/email.txt": {
+      "stage": "templates",
+      "sha256": "29275d014e6440c82570d91cdf2801aa7e5a931e6d52b44223a7186faef1c35d",
+      "inputs": {
+        "content/em_abandoned_checkout_1.en.content.json": "a5963f5bfd0ab0495fa48dd05e89de9b257274cf3428983b44d4360f90427672"
+      },
+      "recorded_at": "2026-11-12T03:51:50.107Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_abandoned_checkout_2/en/email.txt": {
+      "stage": "templates",
+      "sha256": "06c2d438578a3aee7c917516bcaa9da79ba91d449544c4f1b9490742b17d4f03",
+      "inputs": {
+        "content/em_abandoned_checkout_2.en.content.json": "669506070a02f4c37497a989d046ef3a5f007f03bfcd34c4a19e9857b56a0d28"
+      },
+      "recorded_at": "2026-11-12T03:51:01.354Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "templates/em_order_confirmation_1/en/email.txt": {
+      "stage": "templates",
+      "sha256": "2340ebba9f9c87406abff0eb8c1f52de2d8595f2dccbb7127e72111d96e51248",
+      "inputs": {
+        "content/em_order_confirmation_1.en.content.json": "54791fc0183a8a0d71632047e5399b6e6c8e32b392c51aa2fcd9b533f1587839"
+      },
+      "recorded_at": "2026-11-12T03:51:01.354Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "previews/em_abandoned_checkout_1/": {
+      "stage": "templates",
+      "sha256": "2d56b228f350d4762d0b1038caa24f7c9e3e60406bb198331fdaef57573ab367",
+      "inputs": {
+        "templates/em_abandoned_checkout_1/*/email.html": "670cf4d4baff59ee2330ac7ab7de13b1d51a2bcb47dc93860eaf08d698c661b7"
+      },
+      "recorded_at": "2026-11-12T03:51:50.107Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "previews/em_abandoned_checkout_2/": {
+      "stage": "templates",
+      "sha256": "85dc3978686f804e3f6900f1016279d3b32045b8548e3383c3f8606ef7ae5e9f",
+      "inputs": {
+        "templates/em_abandoned_checkout_2/*/email.html": "9fb772dd3a44a13835c9144937a583a5db115bb9e325cd98823bb15dc4fe70ff"
+      },
+      "recorded_at": "2026-11-12T03:51:50.107Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "previews/em_order_confirmation_1/": {
+      "stage": "templates",
+      "sha256": "f08678da8085162331e557a02c87599b6bf61698465dc0ca7ee578163a32303c",
+      "inputs": {
+        "templates/em_order_confirmation_1/*/email.html": "d8bccaa12dbf48bc4723a3f93036c472979c0b5d85f9fcdd8f4e63d438bbb1a9"
+      },
+      "recorded_at": "2026-11-12T03:51:50.107Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "reports/validation-report.json": {
+      "stage": "audit",
+      "sha256": "505794d9331d4e98efda55e7ce5d27d596d65b2b321f6a046837ee72910d91bb",
+      "inputs": {
+        "business-profile.json": "6cafb44c502731126e84b117f9d3d7f9c2e5d5f7a4a3ad27590c220be924d4fd",
+        "plan/email-plan.json": "194c1eb13299add0db25b27aa2f64b98bbeae220d2f68e2bb52fce95e4eac24f",
+        "design/email.tokens.json": "4e94c4c8522dcbf017bb388196877b77772f48089845d500866df256062a6ceb",
+        "workflows/*.workflow.json": "099d0dd1f35d2226c43fcd7b4f31a364c205ad859b3cec33a3d0e34a3649a438",
+        "content/*.content.json": "50f38a7944baf7bf7000ecd9ca01172cd92e9d8d5c498a87b9e4220073c2dde6",
+        "templates/*/*/source.mjml": "9cd5ce516d5210ffe38737eae7d7624f71db0ca0053b6a37ceeddaa806266687",
+        "templates/*/*/email.html": "c2bd82d2387fc6977cbcbc4bd0ad15a28d8be473bcbd16884f3b30d79cc75fd9",
+        "templates/*/*/email.txt": "4e3a595e51af7f43f351f7a544d359a57f8a59c5087c4cdfcbff717f991cb3a2"
+      },
+      "recorded_at": "2026-11-12T04:27:05.793Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": null
+    },
+    "reports/workbook-model.json": {
+      "stage": "workbook",
+      "sha256": "98daff3bd313a7c8697483096e93a0072e054da5bc48d0ddbac15b77feb6c6c4",
+      "inputs": {
+        "business-profile.json": "6cafb44c502731126e84b117f9d3d7f9c2e5d5f7a4a3ad27590c220be924d4fd",
+        "plan/email-plan.json": "194c1eb13299add0db25b27aa2f64b98bbeae220d2f68e2bb52fce95e4eac24f",
+        "design/brand.tokens.json": "d06738b6beb313ee135f7203f561d060748cfc4a10ea726c54869aa4e045d504",
+        "design/email.tokens.json": "4e94c4c8522dcbf017bb388196877b77772f48089845d500866df256062a6ceb",
+        "workflows/*.workflow.json": "099d0dd1f35d2226c43fcd7b4f31a364c205ad859b3cec33a3d0e34a3649a438",
+        "content/*.content.json": "50f38a7944baf7bf7000ecd9ca01172cd92e9d8d5c498a87b9e4220073c2dde6",
+        "templates/*/*/email.html": "c2bd82d2387fc6977cbcbc4bd0ad15a28d8be473bcbd16884f3b30d79cc75fd9",
+        "reports/validation-report.json": "505794d9331d4e98efda55e7ce5d27d596d65b2b321f6a046837ee72910d91bb",
+        "previews/*/*.png": "9b949a0660aa69cd72f469e4713c8398ed670bb201c9e389500b72e367ac07f2",
+        "handoff/*/variable-mapping.json": "c8c40c2cefdf51d5b969da67f5099c2af5791c320f6bd8cb15d8b014e2a8b5e5"
+      },
+      "recorded_at": "2026-11-12T04:27:06.932Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "reports/northwind-b1-email-automation.xlsx": {
+      "stage": "workbook",
+      "sha256": "2954a1ef96f9beb2b82722b2676ba2e1c17fc27c605e26769a677aaef2ae3181",
+      "inputs": {
+        "reports/workbook-model.json": "98daff3bd313a7c8697483096e93a0072e054da5bc48d0ddbac15b77feb6c6c4"
+      },
+      "recorded_at": "2026-11-12T04:27:06.932Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "handoff/klaviyo/": {
+      "stage": "handoff",
+      "sha256": "a650d913c8067348c22a2ed6cd479dc1485d8c0275b6b26f091da135d1b3ce98",
+      "inputs": {
+        "business-profile.json#/platform": "d9908cac730337c6e5a7d0ba42c6c9d896005d2c92bfbe422cbde6e8a95ab2b0",
+        "business-profile.json#/sender": "2a57666873ff36bde5a035aacbde1b53eb9aa99ed7c6c4e08fdaf4a872608025",
+        "workflows/*.workflow.json": "099d0dd1f35d2226c43fcd7b4f31a364c205ad859b3cec33a3d0e34a3649a438",
+        "templates/*/*/email.html": "c2bd82d2387fc6977cbcbc4bd0ad15a28d8be473bcbd16884f3b30d79cc75fd9",
+        "templates/*/*/email.txt": "4e3a595e51af7f43f351f7a544d359a57f8a59c5087c4cdfcbff717f991cb3a2",
+        "reports/validation-report.json": "505794d9331d4e98efda55e7ce5d27d596d65b2b321f6a046837ee72910d91bb"
+      },
+      "recorded_at": "2026-11-12T04:35:19.968Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    },
+    "handoff/shopify/": {
+      "stage": "handoff",
+      "sha256": "a837ee41c6ae11a12a3f53e5831768bcef51db9a72628de8664db8389460db49",
+      "inputs": {
+        "business-profile.json#/platform": "d9908cac730337c6e5a7d0ba42c6c9d896005d2c92bfbe422cbde6e8a95ab2b0",
+        "business-profile.json#/sender": "2a57666873ff36bde5a035aacbde1b53eb9aa99ed7c6c4e08fdaf4a872608025",
+        "workflows/*.workflow.json": "099d0dd1f35d2226c43fcd7b4f31a364c205ad859b3cec33a3d0e34a3649a438",
+        "templates/*/*/email.html": "c2bd82d2387fc6977cbcbc4bd0ad15a28d8be473bcbd16884f3b30d79cc75fd9",
+        "templates/*/*/email.txt": "4e3a595e51af7f43f351f7a544d359a57f8a59c5087c4cdfcbff717f991cb3a2",
+        "reports/validation-report.json": "505794d9331d4e98efda55e7ce5d27d596d65b2b321f6a046837ee72910d91bb"
+      },
+      "recorded_at": "2026-11-12T04:38:26.458Z",
+      "toolkit_version": "1.0.0",
+      "skill_version": "1.0.0"
+    }
+  },
+  "approvals": {
+    "profile": {
+      "status": "approved",
+      "by": "lead (stand-in operator, fixture verification run)",
+      "at": "2026-11-11T18:33:39.027Z",
+      "covers_sha256": "8b3b040a466aeee01f2d92b6d087471ff06b27b5dd620d5728ba4824d75d8636",
+      "covers": [
+        "business-profile.json"
+      ]
+    },
+    "plan": {
+      "status": "approved",
+      "by": "lead (stand-in operator, fixture verification run)",
+      "at": "2026-11-11T18:33:56.592Z",
+      "covers_sha256": "a0e8bdcaa03ba2c27f3d4d062222bd5f015822a8b2dbabc520bceea52c8c5676",
+      "covers": [
+        "plan/email-plan.json"
+      ]
+    },
+    "release": {
+      "status": "approved",
+      "by": "lead (stand-in reviewer, fixture verification run)",
+      "at": "2026-11-12T04:27:37.900Z",
+      "covers_sha256": "c6c740da8931d5d9765c9b9b34cd735c0bfbebaa1fce7ae2ec72c25387ec077e",
+      "covers": [
+        "reports/validation-report.json"
+      ]
+    }
+  }
+}

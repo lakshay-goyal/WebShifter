@@ -1,0 +1,15 @@
+Hi {{ first_name|default:'there' }},
+
+A last note before we leave you to it.
+
+We accept returns of unopened items within 30 days of delivery. Opened coffee
+cannot be returned.
+
+To reach us, email support@northwind-coffee.test.
+
+Visit the store: {{ store.url }}
+
+{{ store.name }}
+{{ store.postal_address }}
+Unsubscribe: {{ unsubscribe_url }}
+Email preferences: {{ preferences_url }}

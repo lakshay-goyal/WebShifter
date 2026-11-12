@@ -1,0 +1,160 @@
+{
+  "payload_shape": "emailkit/klaviyo-flow-draft/1 — request body shape unverified [U]. The PRD records only the endpoint, not its request body. `body` is canonical data in this toolkit's own layout and is NOT a verified Klaviyo request: map it to the current API reference before any call. Nothing in this toolkit sends it.",
+  "status": "draft [U]",
+  "endpoint": {
+    "method": "POST",
+    "path": "/api/flows",
+    "evidence": "[V][KL-5]",
+    "note": "creates a draft flow; 100 per day"
+  },
+  "unresolved": [
+    "Request body shape of the endpoint: not recorded in the PRD [U]; verify against the API reference.",
+    "Klaviyo metric name for event checkout.abandoned: unmapped — integrator to supply.",
+    "Klaviyo metric name for event checkout.started: unmapped — integrator to supply.",
+    "Klaviyo metric name for event order.placed: unmapped — integrator to supply.",
+    "Klaviyo variable names (unmapped — integrator to supply): checkout.id, checkout.email, checkout.recovery_url, checkout.line_items, checkout.line_items[].title, checkout.line_items[].image_url, checkout.line_items[].price, checkout.line_items[].quantity, checkout.line_items_count, checkout.total_price, checkout.all_items_unavailable, customer.email, store.name, store.postal_address, unsubscribe_url, preferences_url."
+  ],
+  "not_expressed": [
+    "audience: canonical value is in build-guide.md, not in body",
+    "suppression: canonical value is in build-guide.md, not in body",
+    "frequency: canonical value is in build-guide.md, not in body",
+    "send_window: canonical value is in build-guide.md, not in body",
+    "error_handling: canonical value is in build-guide.md, not in body",
+    "exit_condition: Exit condition order_placed ({\"event_occurred\":{\"event\":\"order.placed\",\"since\":\"trigger_time\",\"match\":{\"customer.email\":\"$checkout.email\"}}} → converted) must be expressed on the target; the adapter does not configure it.",
+    "exit_condition: Exit condition items_unavailable ({\"fact\":\"checkout.all_items_unavailable\",\"op\":\"eq\",\"value\":true} → cancelled) must be expressed on the target; the adapter does not configure it."
+  ],
+  "body": {
+    "workflow_id": "wf_abandoned_checkout",
+    "name": "Abandoned checkout recovery",
+    "status": "draft",
+    "legal_class": "commercial",
+    "trigger": {
+      "event": "checkout.abandoned",
+      "metric_name": "unmapped — integrator to supply",
+      "derivation": {
+        "from": "checkout.started",
+        "absent": "order.placed"
+      }
+    },
+    "entry": {
+      "filter": {
+        "all": [
+          {
+            "fact": "checkout.line_items_count",
+            "op": "gt",
+            "value": 0
+          }
+        ]
+      },
+      "dedupe_key": "checkout.id",
+      "reentry": {
+        "policy": "once_per_subject",
+        "scope": "subject"
+      }
+    },
+    "guard": {
+      "all": [
+        {
+          "fact": "consent.marketing_email",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "fact": "recipient.suppressed",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "exit_conditions": [
+      {
+        "id": "order_placed",
+        "description": "The shopper completed an order.",
+        "when": {
+          "event_occurred": {
+            "event": "order.placed",
+            "since": "trigger_time",
+            "match": {
+              "customer.email": "$checkout.email"
+            }
+          }
+        },
+        "outcome": "converted"
+      },
+      {
+        "id": "items_unavailable",
+        "description": "All items in the checkout are out of stock.",
+        "when": {
+          "fact": "checkout.all_items_unavailable",
+          "op": "eq",
+          "value": true
+        },
+        "outcome": "cancelled"
+      }
+    ],
+    "consent": {
+      "by_market": [
+        {
+          "market": "US",
+          "basis": "opt_out_regime",
+          "evidence": "LG-1"
+        }
+      ],
+      "unsubscribe": "required",
+      "footer_requirements": [
+        "sender_identity",
+        "postal_address",
+        "unsubscribe_link",
+        "preferences_link"
+      ]
+    },
+    "start_at": "wait_1",
+    "steps": [
+      {
+        "id": "wait_1",
+        "type": "wait",
+        "duration": "PT1H",
+        "next": "send_1",
+        "timing_source": {
+          "kind": "vendor_recommendation",
+          "evidence": "KL-2",
+          "confirmed": true
+        }
+      },
+      {
+        "id": "send_1",
+        "type": "send_email",
+        "email_id": "em_abandoned_checkout_1",
+        "next": "wait_2",
+        "templates": [
+          "payloads/templates/em_abandoned_checkout_1.en.json"
+        ]
+      },
+      {
+        "id": "wait_2",
+        "type": "wait",
+        "duration": "P1D",
+        "next": "send_2",
+        "timing_source": {
+          "kind": "vendor_recommendation",
+          "evidence": "KL-2",
+          "confirmed": true
+        }
+      },
+      {
+        "id": "send_2",
+        "type": "send_email",
+        "email_id": "em_abandoned_checkout_2",
+        "next": "end",
+        "templates": [
+          "payloads/templates/em_abandoned_checkout_2.en.json"
+        ]
+      },
+      {
+        "id": "end",
+        "type": "exit",
+        "outcome": "completed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "target": "klaviyo",
+  "adapter": "klaviyo",
+  "fallback": false,
+  "verified_on": "2026-11-11",
+  "catalogue_version": "1.0.0",
+  "unmapped_marker": "unmapped — integrator to supply",
+  "workflows": {
+    "wf_abandoned_checkout": {
+      "trigger": {
+        "event": "checkout.abandoned",
+        "declared_availability": "native",
+        "derivation": {
+          "from": "checkout.started",
+          "absent": "order.placed"
+        }
+      },
+      "events": [
+        {
+          "canonical": "checkout.abandoned",
+          "label": "A checkout is abandoned",
+          "roles": [
+            "trigger",
+            "required"
+          ],
+          "availability": "native",
+          "platform_name": "unmapped — integrator to supply",
+          "evidence": null,
+          "origin": "shopify integration",
+          "origin_evidence": "[V][KL-9]",
+          "commerce_source": {
+            "platform": "shopify",
+            "availability": "native",
+            "source": "Flow \"Customer abandons checkout\" (10 minutes after email capture)",
+            "evidence": "[V][SH-6][SH-11]"
+          }
+        },
+        {
+          "canonical": "checkout.started",
+          "label": "A checkout is started",
+          "roles": [
+            "derivation_from",
+            "required"
+          ],
+          "availability": "native",
+          "platform_name": "unmapped — integrator to supply",
+          "evidence": null,
+          "origin": "shopify integration",
+          "origin_evidence": "[V][KL-9]",
+          "commerce_source": {
+            "platform": "shopify",
+            "availability": "native",
+            "source": "webhook checkouts/create",
+            "evidence": "[V][SH-6][SH-11]"
+          }
+        },
+        {
+          "canonical": "order.placed",
+          "label": "An order is placed",
+          "roles": [
+            "derivation_absent",
+            "exit:order_placed",
+            "required"
+          ],
+          "availability": "native",
+          "platform_name": "unmapped — integrator to supply",
+          "evidence": null,
+          "origin": "shopify integration",
+          "origin_evidence": "[V][KL-9]",
+          "commerce_source": {
+            "platform": "shopify",
+            "availability": "native",
+            "source": "webhook orders/create; Flow \"Order created\"",
+            "evidence": "[V][SH-6][SH-11]"
+          }
+        }
+      ]
+    },
+    "wf_order_confirmation": {
+      "trigger": {
+        "event": "order.placed",
+        "declared_availability": "native"
+      },
+      "events": [
+        {
+          "canonical": "order.placed",
+          "label": "An order is placed",
+          "roles": [
+            "trigger",
+            "required"
+          ],
+          "availability": "native",
+          "platform_name": "unmapped — integrator to supply",
+          "evidence": null,
+          "origin": "shopify integration",
+          "origin_evidence": "[V][KL-9]",
+          "commerce_source": {
+            "platform": "shopify",
+            "availability": "native",
+            "source": "webhook orders/create; Flow \"Order created\"",
+            "evidence": "[V][SH-6][SH-11]"
+          }
+        }
+      ]
+    },
+    "wf_welcome_series": {
+      "trigger": {
+        "event": "customer.subscribed",
+        "declared_availability": "native"
+      },
+      "events": [
+        {
+          "canonical": "customer.subscribed",
+          "label": "A customer subscribes to marketing email",
+          "roles": [
+            "trigger",
+            "required"
+          ],
+          "availability": "native",
+          "platform_name": "unmapped — integrator to supply",
+          "evidence": null,
+          "origin": "shopify integration",
+          "origin_evidence": "[V][KL-9]",
+          "commerce_source": {
+            "platform": "shopify",
+            "availability": "native",
+            "source": "webhook customers_email_marketing_consent/update; Flow \"Customer subscribed to email marketing\"",
+            "evidence": "[V][SH-6][SH-11]"
+          }
+        },
+        {
+          "canonical": "customer.unsubscribed",
+          "label": "A customer unsubscribes from marketing email",
+          "roles": [
+            "exit:unsubscribed",
+            "required"
+          ],
+          "availability": "unknown",
+          "platform_name": "unmapped — integrator to supply",
+          "evidence": null,
+          "origin": "shopify integration",
+          "origin_evidence": "[V][KL-9]"
+        }
+      ]
+    }
+  }
+}

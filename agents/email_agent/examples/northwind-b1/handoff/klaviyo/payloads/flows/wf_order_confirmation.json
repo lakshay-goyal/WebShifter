@@ -1,0 +1,76 @@
+{
+  "payload_shape": "emailkit/klaviyo-flow-draft/1 — request body shape unverified [U]. The PRD records only the endpoint, not its request body. `body` is canonical data in this toolkit's own layout and is NOT a verified Klaviyo request: map it to the current API reference before any call. Nothing in this toolkit sends it.",
+  "status": "draft [U]",
+  "endpoint": {
+    "method": "POST",
+    "path": "/api/flows",
+    "evidence": "[V][KL-5]",
+    "note": "creates a draft flow; 100 per day"
+  },
+  "unresolved": [
+    "Request body shape of the endpoint: not recorded in the PRD [U]; verify against the API reference.",
+    "Klaviyo metric name for event order.placed: unmapped — integrator to supply.",
+    "Klaviyo variable names (unmapped — integrator to supply): order.id, order.number, order.status_url, order.line_items, order.line_items[].title, order.line_items[].image_url, order.line_items[].price, order.line_items[].quantity, order.total_price, store.name."
+  ],
+  "not_expressed": [
+    "audience: canonical value is in build-guide.md, not in body",
+    "suppression: canonical value is in build-guide.md, not in body",
+    "priority: canonical value is in build-guide.md, not in body",
+    "error_handling: canonical value is in build-guide.md, not in body"
+  ],
+  "body": {
+    "workflow_id": "wf_order_confirmation",
+    "name": "Order confirmation",
+    "status": "draft",
+    "legal_class": "transactional",
+    "trigger": {
+      "event": "order.placed",
+      "metric_name": "unmapped — integrator to supply"
+    },
+    "entry": {
+      "dedupe_key": "order.id",
+      "reentry": {
+        "policy": "always",
+        "scope": "subject"
+      }
+    },
+    "guard": {
+      "all": [
+        {
+          "fact": "recipient.suppressed",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "exit_conditions": [],
+    "consent": {
+      "by_market": [
+        {
+          "market": "US",
+          "basis": "not_required",
+          "evidence": "LG-1"
+        }
+      ],
+      "unsubscribe": "not_required",
+      "footer_requirements": []
+    },
+    "start_at": "send_1",
+    "steps": [
+      {
+        "id": "send_1",
+        "type": "send_email",
+        "email_id": "em_order_confirmation_1",
+        "next": "end",
+        "templates": [
+          "payloads/templates/em_order_confirmation_1.en.json"
+        ]
+      },
+      {
+        "id": "end",
+        "type": "exit",
+        "outcome": "completed"
+      }
+    ]
+  }
+}

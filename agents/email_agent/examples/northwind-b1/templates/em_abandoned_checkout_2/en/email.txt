@@ -1,0 +1,12 @@
+Hi {{ customer.first_name | default: "there" }},
+
+Your items are still saved. You can finish your order whenever you are ready.
+
+We accept returns of unopened items within 30 days of delivery.
+
+Return to checkout: {{ checkout.recovery_url | url }}
+
+{{ store.name }}
+{{ store.postal_address }}
+Unsubscribe: {{ unsubscribe_url | url }}
+Email preferences: {{ preferences_url | url }}

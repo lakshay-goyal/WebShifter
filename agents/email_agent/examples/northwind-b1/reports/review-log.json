@@ -1,0 +1,82 @@
+{
+  "schema": "urn:emailkit:review-log",
+  "schema_version": "1-0-0",
+  "store_id": "northwind-b1",
+  "package_revision": 14,
+  "current_package_revision": 14,
+  "model_hash_matches": true,
+  "items": [
+    {
+      "id": "wf_abandoned_checkout",
+      "kind": "workflow",
+      "sheet": "Automation Overview",
+      "review_status": "Approved",
+      "notes": ""
+    },
+    {
+      "id": "wf_order_confirmation",
+      "kind": "workflow",
+      "sheet": "Automation Overview",
+      "review_status": "Approved",
+      "notes": ""
+    },
+    {
+      "id": "wf_welcome_series",
+      "kind": "workflow",
+      "sheet": "Automation Overview",
+      "review_status": "Approved",
+      "notes": ""
+    },
+    {
+      "id": "em_abandoned_checkout_1",
+      "kind": "email",
+      "sheet": "Email Inventory",
+      "review_status": "Approved",
+      "notes": ""
+    },
+    {
+      "id": "em_abandoned_checkout_2",
+      "kind": "email",
+      "sheet": "Email Inventory",
+      "review_status": "Approved",
+      "notes": ""
+    },
+    {
+      "id": "em_order_confirmation_1",
+      "kind": "email",
+      "sheet": "Email Inventory",
+      "review_status": "Approved",
+      "notes": ""
+    },
+    {
+      "id": "em_welcome_series_1",
+      "kind": "email",
+      "sheet": "Email Inventory",
+      "review_status": "Approved",
+      "notes": ""
+    },
+    {
+      "id": "em_welcome_series_2",
+      "kind": "email",
+      "sheet": "Email Inventory",
+      "review_status": "Approved",
+      "notes": ""
+    },
+    {
+      "id": "em_welcome_series_3",
+      "kind": "email",
+      "sheet": "Email Inventory",
+      "review_status": "Approved",
+      "notes": ""
+    },
+    {
+      "id": "TOK-07:email.tokens.json:272a",
+      "kind": "finding",
+      "sheet": "Validation Results",
+      "review_status": "Accepted risk",
+      "notes": ""
+    }
+  ],
+  "ignored_edits": [],
+  "warnings": []
+}
