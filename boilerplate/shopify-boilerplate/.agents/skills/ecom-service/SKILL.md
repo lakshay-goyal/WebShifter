@@ -17,3 +17,14 @@ Complexity: **complex**. Suggested supporting subfolders: **2–3 (up to 4 only 
 
 
 Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
+
+## Commit suggestion
+
+End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.
+Derive the message from files actually changed in this step:
+
+```sh
+git commit -m "ecom-service: <short imperative summary>"
+```
+
+Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
