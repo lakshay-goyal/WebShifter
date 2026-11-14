@@ -1175,6 +1175,7 @@ function cmdScaffold(flags) {
     rmdirSync(destination);
   }
   renameSync(out, destination);
+  initClientGit(destination, composition.name);
   log(`${green('✓')} Copied ${composition.modules.length} selected blocks only`);
   log(`${green('✓')} Standalone config: ${join(destination, 'agency.config.json')}`);
   log(`\n${dim('Next:')} cd ${destination} && bun run blocks:plan`);
@@ -1196,6 +1197,16 @@ function canonicalDestination(path) {
   return join(realpathSync(ancestor), ...missing);
 }
 function lstatSafe(path) { try { return lstatSync(path); } catch { return null; } }
+
+function initClientGit(destination, name) {
+  const git = (args) => spawnSync('git', args, { cwd: destination, encoding: 'utf8' });
+  const init = git(['init']);
+  if (init.error || init.status !== 0) fail(`Client exported but git init failed: ${init.error?.message || init.stderr}`);
+  const add = git(['add', '-A']);
+  if (add.error || add.status !== 0) fail('Client exported but git add failed.');
+  const commit = git(['-c', 'user.name=agency', '-c', 'user.email=agency@localhost', 'commit', '-m', `Initial client scaffold: ${name}`]);
+  if (commit.error || commit.status !== 0) fail(`Client exported but git commit failed: ${commit.error?.message || commit.stderr}`);
+}
 
 function isCleanScaffoldPath(source, item) {
   // Do not follow a link into another client, local dependency or secret tree.

@@ -3,9 +3,11 @@
 import argparse
 from pathlib import Path
 
-def install(root, runner, check=False):
+RUNNERS = ('claude', 'opencode')
+
+def install_one(root, runner, check=False):
     root=Path(root).resolve()
-    if runner not in {'claude', 'opencode'}: raise ValueError('Unknown runner')
+    if runner not in set(RUNNERS): raise ValueError('Unknown runner')
     base=root/('.claude' if runner=='claude' else '.opencode')
     for path in [root/'.agents', root/'.agents/skills', root/'.agents/harness', base, base/'skills']:
         if path.is_symlink(): raise ValueError('Refusing symlink ancestor: '+str(path))
@@ -22,10 +24,15 @@ def install(root, runner, check=False):
             link.symlink_to(os.path.relpath(target,link.parent),target_is_directory=True)
     return len(pairs)-1
 
+def install(root, runner, check=False):
+    if runner == 'all':
+        return sum(install_one(root, r, check) for r in RUNNERS)
+    return install_one(root, runner, check)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
-    p.add_argument('--runner',choices=['claude','opencode'],required=True)
+    p.add_argument('--runner',choices=['claude','opencode','all'],required=True)
     p.add_argument('--check',action='store_true')
     a=p.parse_args()
     try: print(str(install(a.root,a.runner,a.check))+' skills '+('available to link' if a.check else 'linked'))
