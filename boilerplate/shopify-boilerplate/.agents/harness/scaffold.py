@@ -27,6 +27,18 @@ def destination_path(out):
     return requested.resolve()
 
 
+def git_init_commit(path, client):
+    try:
+        subprocess.run(['git', 'init'], cwd=str(path), check=True, capture_output=True, text=True)
+        subprocess.run(['git', 'add', '-A'], cwd=str(path), check=True, capture_output=True, text=True)
+        subprocess.run(
+            ['git', '-c', 'user.name=agency', '-c', 'user.email=agency@localhost',
+             'commit', '-m', f'Initial client scaffold: {client}'],
+            cwd=str(path), check=True, capture_output=True, text=True)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ValueError('Client exported but git init/commit failed: ' + str(exc))
+
+
 def scaffold(source, out, client):
     source = Path(source).resolve(); out = destination_path(out)
     if out.exists(): raise ValueError('Destination exists; refusing to overwrite client work')
@@ -61,6 +73,7 @@ def scaffold(source, out, client):
         subprocess.run([sys.executable, str(cli), '--root', str(temp), 'scan'], check=True, capture_output=True, text=True)
         if out.exists() or out.is_symlink(): raise ValueError('Destination appeared during export; refusing to overwrite')
         temp.rename(out)
+        git_init_commit(out, client)
     except BaseException:
         shutil.rmtree(temp, ignore_errors=True); raise
     return out
