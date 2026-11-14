@@ -22,3 +22,14 @@ Capture audience and product genre separately from evidence-based gender relevan
 justify brand choices beyond color and use real component parameters/tokens/slots.
 Preserve the approved direction through implementation; review actual responsive
 UI and states using the named evidence checks before delivery.
+
+## Commit suggestion
+
+End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.
+Derive the message from files actually changed in this step:
+
+```sh
+git commit -m "ecom-plan: <short imperative summary>"
+```
+
+Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.

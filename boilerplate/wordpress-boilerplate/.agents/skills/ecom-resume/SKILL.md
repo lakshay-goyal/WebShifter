@@ -17,3 +17,14 @@ Simple step: normally 0–1 supporting subfolders; apply shared folder/worker gu
 
 Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
 Read `context/state/next-task.json` after resume; choose a ready task and retrieve only its relevant inventory records.
+
+## Commit suggestion
+
+End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.
+Derive the message from files actually changed in this step:
+
+```sh
+git commit -m "ecom-resume: <short imperative summary>"
+```
+
+Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.

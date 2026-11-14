@@ -16,3 +16,14 @@ Use `python3 .agents/harness/cli.py validate` for supported mechanical checks an
 Medium step: normally 1–2 supporting subfolders; apply shared folder/worker guidance in WORKFLOW.md.
 
 Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
+
+## Commit suggestion
+
+End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.
+Derive the message from files actually changed in this step:
+
+```sh
+git commit -m "ecom-catalog: <short imperative summary>"
+```
+
+Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
