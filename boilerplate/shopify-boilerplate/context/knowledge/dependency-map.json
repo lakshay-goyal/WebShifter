@@ -791,6 +791,33 @@
     },
     {
       "imports": [
+        "./home-sections",
+        "@agency/commerce-core",
+        "bun:test",
+        "react-dom/server",
+        "react-router",
+        "~/components/CollectionCard",
+        "~/components/ProductCard"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/components/sections/home-sections.test.tsx"
+    },
+    {
+      "imports": [
+        "./hero-section",
+        "./section-intro",
+        "@agency/commerce-core",
+        "@agency/components",
+        "react",
+        "~/components/CollectionCard",
+        "~/components/ProductCard",
+        "~/lib/home-hero"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/components/sections/home-sections.tsx"
+    },
+    {
+      "imports": [
         "./breadcrumbs-section",
         "./cart-summary-section",
         "./collection-grid-section",
@@ -800,6 +827,7 @@
         "./footer-section",
         "./free-shipping-progress",
         "./hero-section",
+        "./home-sections",
         "./newsletter-section",
         "./product-details-section",
         "./product-gallery-section",
@@ -1335,9 +1363,7 @@
         "react-router",
         "~/components/CollectionCard",
         "~/components/ProductCard",
-        "~/components/sections/collection-grid-section",
-        "~/components/sections/hero-section",
-        "~/components/sections/product-grid-section",
+        "~/components/sections/home-sections",
         "~/lib/home-hero",
         "~/lib/storefront",
         "~/lib/storefront-shop",
@@ -1470,6 +1496,15 @@
     },
     {
       "imports": [
+        "./home-layout",
+        "./settings",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/commerce-core/src/home-layout.test.ts"
+    },
+    {
+      "imports": [
         "./index",
         "bun:test"
       ],
@@ -1483,6 +1518,7 @@
         "./checkout",
         "./filters",
         "./graphql",
+        "./home-layout",
         "./money",
         "./pagination",
         "./recommendations",
@@ -1527,6 +1563,7 @@
     },
     {
       "imports": [
+        "./home-layout",
         "./market-codes"
       ],
       "resolution": "lexical-not-transitive",
@@ -1541,12 +1578,20 @@
     },
     {
       "imports": [
+        "../src"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/preview/expansion.tsx"
+    },
+    {
+      "imports": [
         "../src/actions/button",
         "../src/commerce/product-card",
         "../src/feedback/alert",
         "../src/feedback/empty-state",
         "../src/patterns/hero",
         "../src/patterns/product-grid",
+        "./expansion",
         "react",
         "react-dom/client"
       ],
@@ -2299,6 +2344,17 @@
     },
     {
       "imports": [
+        "../content",
+        "../layouts",
+        "../lib/cn",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/collection-grid.tsx"
+    },
+    {
+      "imports": [
         "../actions",
         "../lib/cn",
         "../lib/use-controllable-state",
@@ -2316,6 +2372,17 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "packages/components/src/patterns/dashboard-toolbar.tsx"
+    },
+    {
+      "imports": [
+        "../content",
+        "../layouts",
+        "../lib/cn",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/editorial-story.tsx"
     },
     {
       "imports": [
@@ -2366,23 +2433,54 @@
         "./auth-form",
         "./cart-summary",
         "./collection-filters",
+        "./collection-grid",
         "./consent-banner",
         "./dashboard-toolbar",
+        "./editorial-story",
         "./faq",
         "./feature-grid",
         "./form-validation",
         "./hero",
+        "./logo-cloud",
+        "./marquee",
         "./media-gallery",
+        "./newsletter",
         "./order-status",
         "./pricing-comparison",
+        "./product-comparison",
+        "./product-detail",
         "./product-grid",
+        "./product-spotlight",
+        "./promo-showcase",
+        "./purchase-options",
         "./purchase-panel",
+        "./reviews-section",
         "./site-footer",
         "./testimonial",
         "./trust-signals"
       ],
       "resolution": "lexical-not-transitive",
       "source": "packages/components/src/patterns/index.ts"
+    },
+    {
+      "imports": [
+        "../layouts",
+        "../lib/cn",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/logo-cloud.tsx"
+    },
+    {
+      "imports": [
+        "../lib/cn",
+        "../lib/use-controllable-state",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/marquee.tsx"
     },
     {
       "imports": [
@@ -2396,6 +2494,17 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "packages/components/src/patterns/media-gallery.tsx"
+    },
+    {
+      "imports": [
+        "../content",
+        "../layouts",
+        "../lib/cn",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/newsletter.tsx"
     },
     {
       "imports": [
@@ -2426,6 +2535,25 @@
     },
     {
       "imports": [
+        "../content",
+        "../lib/cn",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/product-comparison.tsx"
+    },
+    {
+      "imports": [
+        "../lib/cn",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/product-detail.tsx"
+    },
+    {
+      "imports": [
         "../feedback",
         "../lib/cn",
         "class-variance-authority",
@@ -2433,6 +2561,36 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "packages/components/src/patterns/product-grid.tsx"
+    },
+    {
+      "imports": [
+        "../lib/cn",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/product-spotlight.tsx"
+    },
+    {
+      "imports": [
+        "../content",
+        "../layouts",
+        "../lib/cn",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/promo-showcase.tsx"
+    },
+    {
+      "imports": [
+        "../lib/cn",
+        "../lib/use-controllable-state",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/purchase-options.tsx"
     },
     {
       "imports": [
@@ -2446,6 +2604,18 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "packages/components/src/patterns/purchase-panel.tsx"
+    },
+    {
+      "imports": [
+        "../commerce",
+        "../content",
+        "../feedback",
+        "../lib/cn",
+        "class-variance-authority",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/patterns/reviews-section.tsx"
     },
     {
       "imports": [
@@ -2549,5 +2719,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0"
+  "source_fingerprint": "dd45acdc9e00415cf466b7be10fa9eb1d0adc29ee0802d50c8d1ddcda9075a3a"
 }

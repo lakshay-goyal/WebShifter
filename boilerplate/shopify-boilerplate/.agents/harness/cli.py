@@ -19,6 +19,7 @@ STAGES = ['explore','intake','catalog','scope','marketplace','scaffold','design'
 STATUSES = {'pending','in_progress','passed','failed','blocked','stale'}
 EXCLUDED = {'.git','node_modules','vendor','.turbo','.shopify','.expo','build','dist','coverage','__pycache__','context','shopify-vault','wordpress-vault','uploads','artifacts'}
 SOURCE_EXTENSIONS = {'.ts','.tsx','.js','.jsx','.mjs','.cjs','.php','.css','.json','.toml','.yaml','.yml','.html','.md','.py','.sh','.graphql','.gql'}
+MOODBOARD_IMAGE_EXTENSIONS = {'.avif','.gif','.jpeg','.jpg','.png','.svg','.webp'}
 
 class HarnessError(ValueError): pass
 
@@ -373,9 +374,40 @@ def schema_errors(value,name):
         return errors
     return check(value,schema,name)
 
+def validate_reference_observations(root):
+    """Cover exactly the inspectable moodboard files; review still judges observations."""
+    root=Path(root).resolve();moodboard=root/'context/assets/moodboard'
+    images=sorted(p for p in moodboard.rglob('*') if p.is_file() and not p.is_symlink() and p.suffix.lower() in MOODBOARD_IMAGE_EXTENSIONS)
+    actual={p.relative_to(root).as_posix() for p in images}
+    manifest_path=root/'context/design/reference-observations.json'
+    if not actual and not manifest_path.exists(): return {'schema_version':1,'images':[]}
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise HarnessError('reference observations manifest required for every moodboard image')
+    manifest=read_json(manifest_path)
+    errors=schema_errors(manifest,'reference-observations')
+    if errors: raise HarnessError('; '.join(errors))
+    entries=manifest['images'];paths=[item['path'] for item in entries]
+    if len(set(paths))!=len(paths): raise HarnessError('duplicate reference observation path')
+    for relative in paths:
+        target=inside(root,relative)
+        if not target.is_relative_to(moodboard): raise HarnessError('reference observation path escapes moodboard: '+relative)
+        if relative!=target.relative_to(root).as_posix():
+            raise HarnessError('reference observation path must be an exact repository-relative path: '+relative)
+    declared=set(paths)
+    if declared!=actual:
+        missing=', '.join(sorted(actual-declared)) or 'none';extra=', '.join(sorted(declared-actual)) or 'none'
+        raise HarnessError('reference observation coverage mismatch; missing: '+missing+'; extra/stale: '+extra)
+    by_path={p.relative_to(root).as_posix():p for p in images}
+    for item in entries:
+        if item['sha256']!=digest(by_path[item['path']].read_bytes()):
+            raise HarnessError('reference observation hash mismatch: '+item['path'])
+    return manifest
+
+
 def validate_design_contract(root, implemented=False):
     """Validate design accountability, not visual quality; evidence review supplies that."""
     root=Path(root)
+    validate_reference_observations(root)
     contract=read_json(root/'context/design/client-design.json')
     errors=schema_errors(contract,'client-design')
     if errors: raise HarnessError('; '.join(errors))

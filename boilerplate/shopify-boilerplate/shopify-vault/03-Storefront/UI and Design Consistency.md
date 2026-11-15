@@ -1,7 +1,7 @@
 ---
 title: "UI and design consistency"
 type: "topic"
-updated: "2026-11-11"
+updated: "2026-11-15"
 status: "guidance"
 summary: "Use the shared @agency/components package and synchronized semantic tokens to keep UI and commerce contracts consistent."
 sources: ["hydrogen-products", "hydrogen-cart", "polaris"]
@@ -18,7 +18,7 @@ The storefront imports Tailwind then `tokens.css` from `app.css`. Web styling de
 
 `packages/design-tokens/tokens.json` mirrors the same semantic roles (canvas, surface, text, muted, border, border-strong, action, sale, rating/rating-star) for native and other non-DOM consumers. The Expo app imports it through `@agency/design-tokens`, so native surfaces (canvas, card border, action button, muted/error text, control radius) now read the same values as the storefront instead of hardcoding a near-match. It is a data mirror, not an automatic generator. CSS consumers read `--color-*` in the storefront and `--ui-*` in `@agency/components`; all three now resolve to the same contract, so a brand change still starts from the `--color-primary` knob and the token file.
 
-`packages/components` (`@agency/components`) is the shared React UI layer. Its `styles.css` defines `--ui-*` tokens that chain to the storefront semantic tokens and can be overridden globally or per subtree. It ships 45 component families, six layouts and seventeen patterns, plus opt-in genre presets and a compact density. The storefront gallery at `/design-system` renders the package through the real Tailwind pipeline. See [[01-Repository/Shared Component Package]].
+`packages/components` (`@agency/components`) is the shared React UI layer. Its `styles.css` defines `--ui-*` tokens that chain to the storefront semantic tokens and can be overridden globally or per subtree. It ships 45 component families, six layouts and twenty-eight patterns, plus opt-in genre presets and a compact density. The storefront gallery at `/design-system` renders the package through the real Tailwind pipeline. See [[01-Repository/Shared Component Package]].
 
 ## Component generation rules
 
@@ -68,6 +68,20 @@ genre), non-color brand choices, actual adapter parameters and responsive/state
 proof participate in design and delivery gates. See `docs/architecture/design-system-audit.md`
 for closure of the adapter/token-hook findings and scoped runtime/browser evidence.
 Client-specific approval and live provider acceptance remain per-project gates.
+
+## Expressive library and structured home (2026-11-15)
+
+Added editorial/campaign/product-decision families and four art-direction recipes
+rather than expanding only paint variants. The home accepts validated version-1
+JSON with stable unique section IDs and repeated families while retaining legacy
+CSV. `HomeSections` maps real product/collection loader data and caller content to
+shared patterns. Variant mappings are executable contracts in both component
+libraries; limits, unsafe URLs and fake provider forms are rejected. The Admin
+continues using owner-scoped draft/published/previous settings. Version 2.2 of the
+harness additionally requires exact moodboard path/hash observations, one primary
+direction and human approval of rendered desktop/mobile Hero + product/collection
+grid before remaining page generation. See `docs/architecture/expressive-commerce.md`
+and [[01-Repository/Shared Component Package]].
 
 ## Component audit closure (2026-11-11)
 

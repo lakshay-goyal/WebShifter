@@ -141,3 +141,15 @@ export type {
   TrustSignalsProps,
   TrustSignalsVariant,
 } from "./trust-signals";
+
+export * from "./collection-grid";
+export * from "./editorial-story";
+export * from "./logo-cloud";
+export * from "./marquee";
+export * from "./newsletter";
+export * from "./product-comparison";
+export * from "./product-detail";
+export * from "./product-spotlight";
+export * from "./promo-showcase";
+export * from "./purchase-options";
+export * from "./reviews-section";

@@ -1,9 +1,9 @@
 ---
 title: "Shared component package"
 type: "repository"
-updated: "2026-11-08"
+updated: "2026-11-15"
 status: "verified with evidence"
-summary: "The workspace now has a reusable shadcn-style React UI package that implements the agency design system for storefront and other web surfaces."
+summary: "The reusable React library now has 28 patterns, shared art-direction recipes and a validated repeatable landing composition contract."
 sources: []
 repo_paths: ["packages/components/package.json", "packages/components/src/index.ts", "packages/components/src/styles.css", "packages/components/SPEC.md", "packages/components/SPEC-PATTERNS.md", "packages/components/scripts/smoke.tsx", "packages/design-tokens/tokens.json", "apps/storefront/app/tokens.css", "apps/storefront/app/app.css", "apps/storefront/app/routes/design-system.tsx"]
 tags: ["shopify", "storefront", "ui", "repository"]
@@ -23,7 +23,7 @@ controlled/uncontrolled state, and caller-owned commerce behavior.
 |---|---|---|
 | Actions, content, feedback, forms, navigation, overlays, commerce | 45 component families | `Button`, `Field`, `Alert`, `Tabs`, `Dialog`, `ProductCard` |
 | Layout primitives | 6 | `Container`, `Stack`, `Cluster`, `Grid`, `Sidebar`, `Section` |
-| Pattern compositions | 17 | `Hero`, `PricingComparison`, `PurchasePanel`, `ProductGrid`, `Faq`, `TrustSignals`, `CollectionFilters`, `CartSummary`, `OrderStatus`, `AuthForm`, `ConsentBanner` |
+| Pattern compositions | 28 | `Hero`, `CollectionGrid`, `EditorialStory`, `PromoShowcase`, `LogoCloud`, `Marquee`, `ProductSpotlight`, `ProductComparison`, `ProductDetail`, `PurchaseOptions`, `ReviewsSection`, commerce/discovery/account patterns |
 
 All public components are exported from `src/index.ts`. Each group also has a
 barrel for narrower imports. `SPEC.md` and `SPEC-PATTERNS.md` are the build
@@ -105,15 +105,48 @@ SSR rendering, not visual correctness on every browser. Manual review of
 `/design-system` across themes, densities, 320px widths, keyboard navigation and
 reduced motion remains required before client delivery.
 
-## Gaps
+## Expressive composition and contracts (2026-11-15)
 
-- No visual regression or screenshot suite; the route is a manual gallery.
-- No component is consumed by the admin or mobile app yet.
-- No Storybook or isolated docs site; `SPEC*.md` and the gallery are the current
-  documentation.
+Eleven reusable families bridge editorial, campaign and product-decision work:
+CollectionGrid, EditorialStory, PromoShowcase, LogoCloud, Marquee, Newsletter,
+ProductSpotlight, ProductComparison, ProductDetail, PurchaseOptions and
+ReviewsSection. They accept caller-owned data/slots and preserve loading/error/
+empty, native radios, logical mobile order and reduced-motion controls. No selling
+plan, review, provider form or commerce mutation is fabricated.
+
+`contracts/commerce-ui.json` version 2 maps native variants and explicit movement
+semantics to the sibling WordPress library; `contracts/composition-recipes.json`
+adds restrained editorial, playful campaign, dense marketplace and fashion story
+sequences. These recipes are generation handoff, not final client brands. Read
+`docs/architecture/expressive-commerce.md` for asset rights and art-direction rules.
+
+`apps/storefront/app/components/sections/home-sections.tsx` replaces the home-only
+three-key map with a registry consuming `parseHomeLayout()` from commerce-core.
+The published setting accepts either legacy CSV or a bounded version-1 JSON object
+with stable unique IDs, independent variants/content, repeated families and
+visibility. URL/media/type/item validation and a 24-section/24-item bound run before
+publish and render. Existing settings keys and persistence remain compatible; no
+runtime definition migration was introduced by this change. Products/collections
+remain bounded loader data, not component-fetched data.
+
+The isolated preview now renders restrained and expressive full compositions in
+addition to the original Hero/ProductGrid fixtures. On 2026-11-15, Playwright
+Chromium completed 64 fixture assertions at 320/768/1440 widths including all new
+families, controllable Marquee motion, computed tokens, overflow, focus and reduced
+motion. This is fixture evidence, not an aesthetic approval or live-store test.
+
+## Remaining limits
+
+- The structured admin setting is validated JSON, not a complete visual section
+  builder or secure public draft-preview service. Real owner/readback remains a
+  client acceptance gate.
+- Native mobile has its own composition; web section order is not a native app.
 - `apps/storefront/app/components/*` still contains earlier storefront-specific
-  components. They were intentionally not rewritten, so the package can be
-  adopted incrementally without destabilizing cart/product routes.
+  components intentionally migrated incrementally. No global PDP/cart rewrite is
+  implied by the new presentational patterns.
+- Recipes and contracts cannot judge art direction, supply original assets or
+  certify a store/provider. Client-specific browser and purchase evidence remains
+  required.
 
 ## Related notes
 

@@ -563,7 +563,7 @@
       "id": "apps/admin/app/routes/app.settings.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "0344f351bea1ca9df07dd8d55e13d7d667036208902230d7ccb57cddb2acdbef",
+      "sha256": "a32649ccd81a81423d5ce8e394f0bef6e6cba38e5e21d43cd521035b7a184861",
       "source": "apps/admin/app/routes/app.settings.tsx",
       "verified": false
     },
@@ -779,7 +779,7 @@
       "id": "apps/storefront/app/routes/home.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "bc5a17624f4bb8663177d4d1a934f3ff78f591c88cf2417442b020bad04c84f8",
+      "sha256": "ea1c9e3788ac80553a01eb580b60ef0f796726f4fa6eb69058cd80dc4934894c",
       "source": "apps/storefront/app/routes/home.tsx",
       "verified": false
     },
@@ -809,5 +809,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0"
+  "source_fingerprint": "dd45acdc9e00415cf466b7be10fa9eb1d0adc29ee0802d50c8d1ddcda9075a3a"
 }

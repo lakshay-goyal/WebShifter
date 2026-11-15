@@ -1,5 +1,5 @@
 {
-  "count": 20,
+  "count": 26,
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
@@ -7,7 +7,7 @@
   "section_types": [
     {
       "component": "HeroSection",
-      "description": "Split, overlay, centered or minimal hero with image and actions.",
+      "description": "Split, overlay, centered, compact or minimal hero with image and actions.",
       "id": "hero",
       "source": "apps/storefront/app/components/sections/hero-section.tsx"
     },
@@ -124,6 +124,42 @@
       "description": "Average rating, distribution bars and review cards from real review data.",
       "id": "product-reviews",
       "source": "apps/storefront/app/components/sections/product-reviews-section.tsx"
+    },
+    {
+      "component": "HomeSections",
+      "description": "Versioned repeatable landing sections with validated content, variants and stable IDs.",
+      "id": "home-layout",
+      "source": "apps/storefront/app/components/sections/home-sections.tsx"
+    },
+    {
+      "component": "PromoShowcase",
+      "description": "Split, overlay or banner campaign with verified offer copy, media and actions.",
+      "id": "campaign",
+      "source": "apps/storefront/app/components/sections/index.ts"
+    },
+    {
+      "component": "EditorialStory",
+      "description": "Alternating, stacked or editorial media and story blocks.",
+      "id": "editorial-story",
+      "source": "apps/storefront/app/components/sections/index.ts"
+    },
+    {
+      "component": "ProductSpotlight",
+      "description": "Split, stacked or editorial product feature with facts and caller-owned actions.",
+      "id": "product-spotlight",
+      "source": "apps/storefront/app/components/sections/index.ts"
+    },
+    {
+      "component": "ProductComparison",
+      "description": "Accessible table/cards for two to four products with explicit unknown facts.",
+      "id": "product-comparison",
+      "source": "apps/storefront/app/components/sections/index.ts"
+    },
+    {
+      "component": "PurchaseOptions",
+      "description": "Caller-backed purchase choices with native radios and no implied billing behavior.",
+      "id": "purchase-options",
+      "source": "apps/storefront/app/components/sections/index.ts"
     }
   ],
   "sections": [
@@ -301,6 +337,36 @@
       "review_depth": "static-extraction",
       "sha256": "ebf394d75b6a5e3eb16e9aeba75879357dd8bcea15123616877a3b7e949f15e5",
       "source": "apps/storefront/app/components/sections/hero-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "apps/storefront/app/components/sections/home-sections.test.tsx",
+      "name": "home-sections.test",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "b79436e9d8a968cfffab08a9588e15fffb2ebf98676f3986c6a8d0a2f8cdf897",
+      "source": "apps/storefront/app/components/sections/home-sections.test.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "HomeSections",
+        "HomeSectionsProps"
+      ],
+      "id": "apps/storefront/app/components/sections/home-sections.tsx",
+      "name": "home-sections",
+      "props_type_excerpts": [
+        {
+          "declaration": "settings: StoreSettings;\n  products: readonly ProductCardData[];\n  collections: readonly CollectionCardData[];\n  fallbackHero: ReturnType<typeof selectHomeHero>;",
+          "name": "HomeSectionsProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "285cf19663659b6eb0f5bd29043b380dde7007420882ce6483b5db2d95c87f6d",
+      "source": "apps/storefront/app/components/sections/home-sections.tsx",
       "verified": false
     },
     {
@@ -513,6 +579,6 @@
       "verified": false
     }
   ],
-  "source_file_count": 19,
-  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0"
+  "source_file_count": 21,
+  "source_fingerprint": "dd45acdc9e00415cf466b7be10fa9eb1d0adc29ee0802d50c8d1ddcda9075a3a"
 }

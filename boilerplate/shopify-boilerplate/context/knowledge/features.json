@@ -1,5 +1,5 @@
 {
-  "count": 15,
+  "count": 16,
   "features": [
     {
       "exports": [
@@ -127,6 +127,26 @@
       "review_depth": "static-extraction",
       "sha256": "cfd0ac1e2c28e7411c248b51eb1eb3b4d9de4ab504dbb054340b0cd38cf4346a",
       "source": "packages/commerce-core/src/graphql.ts",
+      "verified": false
+    },
+    {
+      "exports": [
+        "HOME_LAYOUT_VERSION",
+        "HOME_SECTION_TYPES",
+        "HOME_SECTION_VARIANTS",
+        "HomeLayout",
+        "HomeLayoutItem",
+        "HomeLayoutSection",
+        "HomeSectionType",
+        "parseHomeLayout"
+      ],
+      "id": "packages/commerce-core/src/home-layout.ts",
+      "name": "home-layout",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "4972f9047a78e74ee990ea39972df41c47f3034f216d2f072440cbe4ef5f1ccd",
+      "source": "packages/commerce-core/src/home-layout.ts",
       "verified": false
     },
     {
@@ -272,7 +292,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "aa39a1c56b5500270e6c0372fe8049cac52c9c78bd2065a9a97dfb4f165e77a7",
+      "sha256": "0fbb775457dba3bc8d9414389063f74f1b23d012fa1c32f5e0a7698f9678485e",
       "source": "packages/commerce-core/src/settings.ts",
       "verified": false
     },
@@ -358,5 +378,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0"
+  "source_fingerprint": "dd45acdc9e00415cf466b7be10fa9eb1d0adc29ee0802d50c8d1ddcda9075a3a"
 }

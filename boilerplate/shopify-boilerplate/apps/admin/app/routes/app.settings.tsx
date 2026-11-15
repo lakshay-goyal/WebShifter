@@ -117,11 +117,12 @@ export default function Settings() {
                       <option key={value}>{value}</option>
                     ))}
                   </select>
-                ) : key === "hero_description" ? (
+                ) : key === "hero_description" || key === "sections" ? (
                   <textarea
                     name={key}
                     defaultValue={settings[key]}
-                    maxLength={4000}
+                    maxLength={key === "sections" ? 50000 : 4000}
+                    rows={key === "sections" ? 12 : 5}
                   />
                 ) : (
                   <input
@@ -134,10 +135,12 @@ export default function Settings() {
             </p>
           ))}
           <p>
-            Hero image: HTTPS URL copied from Shopify Files. Sections:
-            comma-separated hero, products, collections in display order; omit a
-            section to hide it. Free shipping threshold: decimal amount in the
-            selected market currency, or blank to hide.
+            Hero image: HTTPS URL copied from Shopify Files. Sections accepts
+            the legacy comma-separated hero, products, collections list or the
+            validated version-1 JSON layout documented in the storefront section
+            README. Structured layouts support repeated families, stable unique
+            IDs, variants, content and visibility. Free shipping threshold:
+            decimal amount in the selected market currency, or blank to hide.
           </p>
           <button
             name="intent"

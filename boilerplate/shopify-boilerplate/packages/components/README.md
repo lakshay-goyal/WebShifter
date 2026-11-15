@@ -103,7 +103,38 @@ Host applications remain in charge of when dark mode applies.
 | Overlays | Dialog, Drawer, Tooltip |
 | Commerce | Price, Rating, QuantitySelector, VariantPicker, ProductCard, CartItem, DeliveryPromise |
 | Layouts | Container, Stack, Cluster, Grid, Sidebar, Section |
-| Patterns | Hero, FeatureGrid, PricingComparison, SiteFooter, Testimonial, PurchasePanel, ProductGrid, CollectionFilters, CartSummary, MediaGallery, OrderStatus, FormValidation, AuthForm, DashboardToolbar, ConsentBanner, Faq, TrustSignals |
+| Patterns | Hero, FeatureGrid, PricingComparison, SiteFooter, Testimonial, PurchasePanel, ProductGrid, CollectionFilters, CartSummary, MediaGallery, OrderStatus, FormValidation, AuthForm, DashboardToolbar, ConsentBanner, Faq, TrustSignals, CollectionGrid, EditorialStory, PromoShowcase, LogoCloud, Marquee, Newsletter, ProductSpotlight, ProductComparison, ProductDetail, PurchaseOptions, ReviewsSection |
+
+## Art-direction families and recipes
+
+The expanded patterns cover both expressive landing pages and different PDP
+structures without moving platform behavior into presentation components:
+
+| Family | Composition choices | Adapter-owned content and behavior |
+| --- | --- | --- |
+| CollectionGrid | grid, mosaic, rail, minimal | Collection summaries, valid links, counts and original media |
+| EditorialStory | alternating, stacked, editorial | Story blocks, media, calls to action and logical reading order |
+| PromoShowcase | split, overlay, banner | Verified campaign/offer copy, media, actions and legal terms |
+| LogoCloud | grid, rail, inline | Licensed retailer/press logos and accessible names |
+| Marquee | static, scroll, opt-in motion | Benefit messages; motion has pause/resume and reduced-motion handling |
+| Newsletter | inline, split, card | Provider-owned form, consent/privacy copy and result behavior |
+| ProductSpotlight | split, stacked, editorial | Live product media, facts, specifications and purchase/actions |
+| ProductComparison | table, cards | Two to four products and keyed fact values; unknown is explicit |
+| ProductDetail | split, stacked, editorial | Breadcrumbs, media, info/purchase, details and recommendations |
+| PurchaseOptions | radio-cards, compact | Real option IDs/plans, prices, selection and disabled state only |
+| ReviewsSection | summary, cards, editorial | Genuine aggregates/distributions/reviews and all request states |
+
+`contracts/commerce-ui.json` is the version-2 shared intent contract used by the
+React and WordPress contract checks. `contracts/composition-recipes.json` gives
+four deliberately different starting sequences: restrained editorial, playful
+campaign, dense marketplace and fashion story. They are not brands or themes and
+contain no copy. Pick one direction from the client brief, replace every fixture,
+supply genuine media/data/providers, and compose a small client-specific signature
+section rather than averaging every recipe.
+
+The isolated preview renders restrained and expressive compositions from the same
+production sources, including narrow-screen fallbacks and controllable motion.
+UI changes must still be approved against the client's actual assets and content.
 
 ## Conventions
 
@@ -119,7 +150,7 @@ Host applications remain in charge of when dark mode applies.
 
 ```bash
 bun run typecheck
-bun run test          # SSR-renders 71 primitive, layout and pattern families
+bun run test          # SSR-renders 82 primitive, layout and pattern families
 bun run test:render   # same check, explicit name for local use
 ```
 

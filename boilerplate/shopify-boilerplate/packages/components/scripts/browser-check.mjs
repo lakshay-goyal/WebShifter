@@ -57,6 +57,16 @@ try {
     await page.getByRole('button', {name:'Add sample',exact:true}).click();
     check(await page.getByText('Sample selection recorded locally', {exact:true}).isVisible(), 'Fixture selection feedback missing');
     check(await page.getByRole('button',{name:'Disabled example',exact:true}).isDisabled(), 'Disabled button remains enabled');
+    for (const slot of ['collection-grid', 'editorial-story', 'logo-cloud', 'marquee', 'newsletter', 'product-comparison', 'product-detail', 'product-spotlight', 'promo-showcase', 'purchase-options', 'reviews-section']) {
+      check(await page.locator(`[data-slot="${slot}"]`).count() >= 1, `Missing expanded pattern: ${slot}`);
+    }
+    const marquee = page.locator('[data-slot="marquee"]').first();
+    const marqueeToggle = marquee.locator('[data-slot="marquee-toggle"]');
+    check(await marqueeToggle.getAttribute('aria-label') === 'Resume animation', 'Motion fixture must begin paused');
+    await marqueeToggle.click();
+    check(await marquee.getAttribute('data-state') === 'running', 'Marquee did not resume');
+    await marqueeToggle.click();
+    check(await marquee.getAttribute('data-state') === 'paused', 'Marquee did not pause');
   } else {
     check(await page.locator('#loading-grid [aria-busy="true"]').count() >= 1, 'Native loading state missing');
     check(await page.locator('#loading-grid .agency-ui-skeleton').count() === 3, 'Native skeleton count incorrect');

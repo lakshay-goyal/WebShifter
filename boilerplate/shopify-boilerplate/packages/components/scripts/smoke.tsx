@@ -74,6 +74,17 @@ const nodes: Array<[string, ReactElement]> = [
   ["ProductGrid", <UI.ProductGrid heading="Products" items={[<UI.Badge key="one">One</UI.Badge>]} />],
   ["Faq", <UI.Faq heading="Questions" items={[{ question: "What?", answer: "This." }]} />],
   ["TrustSignals", <UI.TrustSignals heading="Service" signals={[{ title: "Delivery", description: "Real facts only." }]} />],
+  ["CollectionGrid", <UI.CollectionGrid collections={[{ title: "Collection", href: "/collections/example" }]} />],
+  ["EditorialStory", <UI.EditorialStory blocks={[{ title: "Story", body: "Supplied copy" }]} />],
+  ["LogoCloud", <UI.LogoCloud items={[{ name: "Supplied brand" }]} />],
+  ["Marquee", <UI.Marquee items={[{ content: "Supplied highlight" }]} />],
+  ["Newsletter", <UI.Newsletter title="Updates" form={<form aria-label="Example signup" />} />],
+  ["ProductComparison", <UI.ProductComparison products={[{ id: "a", name: "Product A" }, { id: "b", name: "Product B" }]} features={[{ id: "feature", label: "Feature", values: { a: true } }]} />],
+  ["ProductDetail", <UI.ProductDetail media={<div>Media</div>} info={<h2>Product</h2>} purchase={<div>Purchase</div>} />],
+  ["ProductSpotlight", <UI.ProductSpotlight title="Product" media={<img src="/x.jpg" alt="" />} />],
+  ["PromoShowcase", <UI.PromoShowcase title="Campaign" />],
+  ["PurchaseOptions", <UI.PurchaseOptions label="Purchase option" options={[{ id: "one-time", kind: "one-time", label: "One-time" }]} />],
+  ["ReviewsSection", <UI.ReviewsSection reviews={[{ id: "review", author: "Author", body: "Supplied review" }]} />],
 ];
 
 let failed = 0;

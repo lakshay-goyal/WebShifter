@@ -1,7 +1,7 @@
 ---
 title: "Content, menus, and custom merchandising"
 type: "topic"
-updated: "2026-11-06"
+updated: "2026-11-15"
 status: "guidance"
 summary: "Use Shopify content models and existing shop normalization instead of hardcoded client identity."
 sources: ["storefront-menu", "storefront-pages", "metafields", "metaobjects", "custom-data"]
@@ -32,6 +32,22 @@ The current template does not commit metafield/metaobject definition scripts or 
 Render structured content with consistent semantic tokens and accessibility. If rendering HTML such as product `descriptionHtml`, keep the provenance/sanitization boundary explicit; do not render arbitrary model/tool/user HTML in the same path. Validate link protocols and external destinations. Avoid secrets, internal IDs, or private customer facts in public custom data.
 
 Handle absent logos, empty menus, missing translations, unpublished content, broken references, unavailable payment settings, and long text. A payment icon derived from returned settings should not imply a gateway has been activated for every market.
+
+## Structured landing content (2026-11-15)
+
+The existing owner-scoped storefront-settings metaobject persists landing content
+in its current `sections` field. It supports a backward-compatible CSV projection
+and a versioned JSON layout with stable unique instance IDs, independent variants,
+repeatable sections and visibility. `packages/commerce-core/src/home-layout.ts`
+bounds items, rejects unknown properties/types/variants and validates local/HTTPS
+URLs and family-specific content. `HomeSections` consumes only that parsed registry;
+no admin-provided component name is evaluated or imported dynamically.
+
+This is validated merchant data, not a rich visual editor or a replacement for all
+Shopify content models. Curated per-section product queries require extending the
+bounded route adapter, not an N+1 query in each component. Keep global menus,
+brand/logo and large editorial workflows in their existing authorities. Real owner
+save/readback and preview/publish behavior remain client acceptance requirements.
 
 ## Agent workflow
 

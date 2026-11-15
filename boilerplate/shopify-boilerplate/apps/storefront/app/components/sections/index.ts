@@ -27,6 +27,7 @@ export {
 } from "./collection-grid-section";
 
 export { HeroSection, type HeroSectionProps, type HeroImage } from "./hero-section";
+export { HomeSections, type HomeSectionsProps } from "./home-sections";
 
 export {
   FilterSection,
@@ -123,7 +124,7 @@ export const SECTION_CATALOG = [
   {
     type: "hero",
     component: "HeroSection",
-    description: "Split, overlay, centered or minimal hero with image and actions.",
+    description: "Split, overlay, centered, compact or minimal hero with image and actions.",
   },
   {
     type: "product-grid",
@@ -219,5 +220,35 @@ export const SECTION_CATALOG = [
     type: "product-reviews",
     component: "ProductReviewsSection",
     description: "Average rating, distribution bars and review cards from real review data.",
+  },
+  {
+    type: "home-layout",
+    component: "HomeSections",
+    description: "Versioned repeatable landing sections with validated content, variants and stable IDs.",
+  },
+  {
+    type: "campaign",
+    component: "PromoShowcase",
+    description: "Split, overlay or banner campaign with verified offer copy, media and actions.",
+  },
+  {
+    type: "editorial-story",
+    component: "EditorialStory",
+    description: "Alternating, stacked or editorial media and story blocks.",
+  },
+  {
+    type: "product-spotlight",
+    component: "ProductSpotlight",
+    description: "Split, stacked or editorial product feature with facts and caller-owned actions.",
+  },
+  {
+    type: "product-comparison",
+    component: "ProductComparison",
+    description: "Accessible table/cards for two to four products with explicit unknown facts.",
+  },
+  {
+    type: "purchase-options",
+    component: "PurchaseOptions",
+    description: "Caller-backed purchase choices with native radios and no implied billing behavior.",
   },
 ] as const;

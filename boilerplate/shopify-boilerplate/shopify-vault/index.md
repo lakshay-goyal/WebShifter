@@ -26,7 +26,7 @@ Read [[00-Start/Home]] for onboarding and [[00-Start/Task Router]] for task-size
 
 - [[01-Repository/Template Identity|Template identity]] — The actual workspace is a Shopify agency starter; Typebot is not present in the inspected code.
 - [[01-Repository/Code Map|Repository code map]] — Entry points, ownership, and shared package boundaries for targeted agent navigation.
-- [[01-Repository/Shared Component Package|Shared component package]] — Reusable shadcn-style React UI, theme tokens, layout/pattern inventory, and adoption boundaries.
+- [[01-Repository/Shared Component Package|Shared component package]] — Reusable shadcn-style React UI, 28 patterns, art-direction recipes, repeatable landing sections and adoption boundaries.
 - [[01-Repository/Commerce Core and Storefront Sections|Commerce core and storefront sections]] — Framework-free commerce rules plus parameter-driven page sections, adapters, integration points, and boundaries.
 - [[01-Repository/Capability Matrix|Capability and activation matrix]] — Concrete capability inventory separates implemented behavior from scaffolds and merchant activation.
 - [[01-Repository/Version Matrix|Version and compatibility matrix]] — Pinned workspace facts and independently versioned Shopify surfaces.
@@ -305,4 +305,4 @@ Read [[00-Start/Home]] for onboarding and [[00-Start/Task Router]] for task-size
 
 - [[01-Repository/Client Harness]] — v2.1 client-specific audience/design/parameter contracts and evidence gates; audit at `docs/architecture/design-system-audit.md`.
 
-- [[01-Repository/Client Harness]] — v2.1.1 component audit closure, canonical Hero mappings, token consumers and browser state regressions.
+- [[01-Repository/Client Harness]] — v2.2 moodboard path/hash coverage, expressive-library recipes and early human visual approval gates.

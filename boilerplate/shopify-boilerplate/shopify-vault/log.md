@@ -142,3 +142,14 @@ Twenty WordPress CLI/guard regressions, local Woo purchase-path integration,
 Shopify client-readiness/database checks, full workspace typecheck and storefront
 production build pass. Refreshed source inventory and immutable baselines only
 after reconciling the reviewed component, contract, CI, test and documentation changes.
+
+## [2026-11-15] implement | Expressive commerce library and generation handoff
+
+Added 11 React section/commerce patterns and a backward-compatible versioned home
+layout with stable IDs, repeated sections, validated content/URLs and independent
+variants. Added shared v2 contracts, four art-direction recipes, full preview
+compositions and exact moodboard-observation gates (harness 2.2). Verified 82 SSR
+families, 46 core tests, 4 home-renderer tests, 85 harness tests, full workspace
+typecheck/test/build, readiness/database checks and 64 Chromium fixture assertions
+at three widths. Reconciled affected repository notes. No live store/provider or
+aesthetic approval is claimed.

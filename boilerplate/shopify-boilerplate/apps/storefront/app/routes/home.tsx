@@ -10,9 +10,7 @@ import {
   PRODUCT_CARD_FRAGMENT,
   type ProductCardData,
 } from "~/components/ProductCard";
-import { CollectionGridSection } from "~/components/sections/collection-grid-section";
-import { HeroSection } from "~/components/sections/hero-section";
-import { ProductGridSection } from "~/components/sections/product-grid-section";
+import { HomeSections } from "~/components/sections/home-sections";
 import { selectHomeHero } from "~/lib/home-hero";
 import { storefrontClientContext } from "~/lib/storefront";
 import {
@@ -96,55 +94,14 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   );
 
   const settings = rootData?.settings ?? parseStoreSettings({});
-  const sections = {
-    hero: (
-      <HeroSection
-        key="hero"
-        title={settings.hero_title || hero.heading}
-        description={settings.hero_description || hero.description || undefined}
-        image={
-          settings.hero_image
-            ? { url: settings.hero_image, altText: settings.hero_image_alt }
-            : hero.image
-        }
-        actions={[
-          {
-            label: settings.hero_button,
-            to: settings.hero_link,
-            variant: "primary",
-          },
-        ]}
-        variant={
-          settings.hero_image || hero.image
-            ? (settings.hero_variant as "overlay" | "split" | "minimal")
-            : "minimal"
-        }
-        align="start"
-      />
-    ),
-    products: (
-      <ProductGridSection
-        key="products"
-        id="new-arrivals"
-        heading={settings.products_heading}
-        products={loaderData.featuredProducts}
-      />
-    ),
-    collections: (
-      <CollectionGridSection
-        key="collections"
-        id="shop-by-category"
-        heading={settings.collections_heading}
-        collections={loaderData.featuredCollections}
-        columns={Number(settings.collection_columns) as 2 | 3 | 4}
-      />
-    ),
-  };
   return (
     <main className="flex-1" id="main-content" tabIndex={-1}>
-      {settings.sections
-        .split(",")
-        .map((section) => sections[section as keyof typeof sections])}
+      <HomeSections
+        settings={settings}
+        products={loaderData.featuredProducts}
+        collections={loaderData.featuredCollections}
+        fallbackHero={hero}
+      />
     </main>
   );
 }

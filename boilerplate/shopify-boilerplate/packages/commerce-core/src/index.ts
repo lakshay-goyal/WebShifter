@@ -22,3 +22,4 @@ export * from "./validation";
 
 export * from "./graphql";
 export * from "./settings";
+export * from "./home-layout";

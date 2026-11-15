@@ -6,6 +6,7 @@ import { ProductGrid } from "../src/patterns/product-grid";
 import { ProductCard } from "../src/commerce/product-card";
 import { EmptyState } from "../src/feedback/empty-state";
 import { Alert } from "../src/feedback/alert";
+import { ExpansionPreview } from "./expansion";
 import "./styles.css";
 
 const image = { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480'%3E%3Crect fill='%23d9ddd7' width='640' height='480'/%3E%3Ccircle fill='%238b9c87' cx='320' cy='240' r='100'/%3E%3C/svg%3E", alt: "Abstract sample product" };
@@ -41,6 +42,7 @@ function Preview() {
       {added ? <p role="status">Sample selection recorded locally</p> : null}
       <Button disabled>Disabled example</Button><Button loading loadingLabel="Updating sample">Loading example</Button>
     </main>
+    <ExpansionPreview />
   </>;
 }
 createRoot(document.getElementById("root")!).render(<Preview />);

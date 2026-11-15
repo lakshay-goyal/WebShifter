@@ -20,6 +20,11 @@ class DesignTests(unittest.TestCase):
         source=self.root/'components/card.txt';source.parent.mkdir();source.write_text('synthetic component contract')
     def tearDown(self): self.tmp.cleanup()
     def save(self): h.atomic_json(self.root/'context/design/client-design.json',self.contract)
+    def image(self,relative):
+        path=self.root/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(('synthetic image fixture: '+relative).encode())
+        return {'path':relative,'sha256':h.digest(path.read_bytes()),'observations':'Actual composition, type, imagery, spacing and motion notes recorded after inspection','intended_use':'Inform an original layout parameter choice without copying artwork','rights_status':'reference_only','provenance':'Synthetic fixture provenance; replace with actual source and permission facts'}
+    def save_references(self,images):
+        h.atomic_json(self.root/'context/design/reference-observations.json',{'schema_version':1,'images':images})
     def test_valid_contract_and_inclusive_unknown_gender(self):
         self.save();h.validate_design_contract(self.root)
         for relevance in ['relevant','not_relevant','unknown']:
@@ -30,9 +35,11 @@ class DesignTests(unittest.TestCase):
         self.contract['client_id']='other';self.save()
         with self.assertRaisesRegex(h.HarnessError,'identity'):h.validate_design_contract(self.root)
     def test_palette_swap_or_unknown_requirement_rejected(self):
-        self.contract['direction']['decisions'][0]['dimension']='color';self.save()
+        original=copy.deepcopy(self.contract)
+        for decision in self.contract['direction']['decisions']:decision['dimension']='color'
+        self.save()
         with self.assertRaisesRegex(h.HarnessError,'non-color'):h.validate_design_contract(self.root)
-        self.contract['direction']['decisions'][0]['dimension']='composition'
+        self.contract=original
         self.contract['direction']['decisions'][0]['requirement_ids']=['missing'];self.save()
         with self.assertRaisesRegex(h.HarnessError,'requirements'):h.validate_design_contract(self.root)
     def test_missing_gender_reason_states_parameters_or_pending_figma_rejected(self):
@@ -60,6 +67,30 @@ class DesignTests(unittest.TestCase):
         for parameters in [{'nonexistent':True},{'variant':'invented'},{'variant':True}]:
             self.contract['components'][0]['parameters']=parameters;self.save()
             with self.assertRaises(h.HarnessError):h.validate_design_contract(self.root)
+    def test_reference_manifest_full_coverage_and_missing_entries(self):
+        first=self.image('context/assets/moodboard/hero.PNG');second=self.image('context/assets/moodboard/nested/grid.webp')
+        (self.root/'context/assets/moodboard/notes.txt').write_text('not an inspected image')
+        self.save_references([first,second]);self.save();h.validate_design_contract(self.root)
+        self.save_references([first])
+        with self.assertRaisesRegex(h.HarnessError,'coverage mismatch.*grid.webp'):h.validate_reference_observations(self.root)
+        (self.root/'context/design/reference-observations.json').unlink()
+        with self.assertRaisesRegex(h.HarnessError,'manifest required'):h.validate_design_contract(self.root)
+    def test_reference_manifest_hash_mismatch_rejected(self):
+        item=self.image('context/assets/moodboard/hero.png');item['sha256']='0'*64;self.save_references([item])
+        with self.assertRaisesRegex(h.HarnessError,'hash mismatch'):h.validate_reference_observations(self.root)
+    def test_reference_manifest_stale_entries_rejected(self):
+        item=self.image('context/assets/moodboard/current.png');stale={**item,'path':'context/assets/moodboard/removed.png'}
+        self.save_references([item,stale])
+        with self.assertRaisesRegex(h.HarnessError,'extra/stale.*removed.png'):h.validate_reference_observations(self.root)
+    def test_empty_moodboard_allows_absent_or_explicit_empty_manifest(self):
+        self.assertEqual(h.validate_reference_observations(self.root)['images'],[])
+        self.save();h.validate_design_contract(self.root)
+        self.save_references([]);h.validate_design_contract(self.root)
+    def test_reference_manifest_malformed_and_escaping_paths_rejected(self):
+        item=self.image('context/assets/moodboard/current.png');item.pop('observations');self.save_references([item])
+        with self.assertRaisesRegex(h.HarnessError,'missing observations'):h.validate_reference_observations(self.root)
+        item=self.image('context/assets/moodboard/current.png');item['path']='context/assets/moodboard/../../outside.png';self.save_references([item])
+        with self.assertRaisesRegex(h.HarnessError,'escapes moodboard'):h.validate_reference_observations(self.root)
     def test_design_change_invalidates_approval(self):
         self.save();state=h.read_state(self.root)
         state['input_domains']=h.input_domains(self.root)

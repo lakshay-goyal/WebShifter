@@ -19,7 +19,34 @@ for (const [name, expected] of [["HeroVariant", contract.hero.layouts], ["HeroTo
   const values = (type.isUnion() ? type.types : [type]).map(t => t.isStringLiteral() ? t.value : undefined);
   assert.deepEqual(values.sort(), [...expected].sort(), `${name} drift`);
 }
+for (const [family, definition] of Object.entries(contract.families) as [string, { react_source: string; react_type: string; variants: string[] }][]) {
+  const source = program.getSourceFile(resolve(root, "src/patterns", definition.react_source));
+  assert(source, `Missing ${family} source`);
+  const node = source.statements.find(n => ts.isTypeAliasDeclaration(n) && n.name.text === definition.react_type);
+  assert(node, `Missing ${family} contract ${definition.react_type}`);
+  const type = checker.getTypeAtLocation(node);
+  const values = (type.isUnion() ? type.types : [type]).map(t => t.isStringLiteral() ? t.value : undefined);
+  assert.deepEqual(values.sort(), [...definition.variants].sort(), `${family} variant drift`);
+}
+const recipes = JSON.parse(readFileSync(new URL("../contracts/composition-recipes.json", import.meta.url), "utf8"));
+for (const recipe of recipes.recipes) {
+  assert(recipe.non_color_decisions.length >= 2, `${recipe.id} needs non-color art direction`);
+  const ids = new Set<string>();
+  for (const section of recipe.sections) {
+    assert(!ids.has(section.id), `${recipe.id} repeats section ID ${section.id}`);
+    ids.add(section.id);
+    const variants = section.family === "hero"
+      ? contract.hero.layouts
+      : section.family === "product_grid"
+        ? ["grid", "rail"]
+        : contract.families[section.family]?.variants;
+    assert(variants?.includes(section.variant), `${recipe.id}/${section.id} has unsupported ${section.family}/${section.variant}`);
+    assert(section.content.length > 0, `${recipe.id}/${section.id} needs a content/data contract`);
+  }
+}
 const peer = resolve(root, "../../../wordpress/modules/components/contracts/commerce-ui.json");
+const peerRecipes = resolve(root, "../../../wordpress/modules/components/contracts/composition-recipes.json");
+if (existsSync(peerRecipes)) assert.deepEqual(JSON.parse(readFileSync(peerRecipes, "utf8")), recipes, "Cross-platform composition recipe drift");
 if (existsSync(peer)) assert.deepEqual(JSON.parse(readFileSync(peer, "utf8")), contract, "Cross-platform intent contract drift");
 const render = (props: ProductGridProps) => renderToStaticMarkup(createElement(ProductGrid, props));
 const loading = render({ items: [], loading: true, loadingCount: 99, loadingLabel: "Fetching fixture", error: "Must be hidden" });

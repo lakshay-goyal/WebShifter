@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "description": "Composable starting points, not client themes or copy. Choose one direction from the brief, replace all fixture content, tune semantic tokens, and omit unsupported sections rather than averaging every recipe.",
+  "recipes": [
+    {
+      "id": "restrained-editorial",
+      "name": "Restrained editorial commerce",
+      "intent": "Considered purchases supported by material stories, product education and generous reading space.",
+      "non_color_decisions": [
+        "Use a restrained display-font role and longer reading measure.",
+        "Lead with story and product education before dense merchandising.",
+        "Use generous section spacing and square-to-subtle media geometry."
+      ],
+      "sections": [
+        { "id": "hero", "family": "hero", "variant": "centered", "content": ["eyebrow", "title", "description", "image", "action"] },
+        { "id": "story", "family": "editorial_story", "variant": "alternating", "content": ["story title", "story body", "story media"] },
+        { "id": "spotlight", "family": "product_spotlight", "variant": "split", "content": ["live product", "product media", "features"] },
+        { "id": "products", "family": "product_grid", "variant": "grid", "content": ["live product summaries"] },
+        { "id": "reviews", "family": "reviews_section", "variant": "summary", "content": ["genuine review data or omit"] },
+        { "id": "engagement", "family": "newsletter", "variant": "split", "content": ["provider-owned form or omit"] }
+      ]
+    },
+    {
+      "id": "playful-campaign",
+      "name": "Playful campaign commerce",
+      "intent": "Expressive consumer launches with original cutouts, scene media, high-contrast scenes and concise paths to products.",
+      "non_color_decisions": [
+        "Use a distinctive approved display-font role and compact uppercase supporting type.",
+        "Alternate layered campaign scenes with mosaic discovery and product rails.",
+        "Use rounded media and spaced section rhythms; keep ribbons static unless motion is explicitly approved."
+      ],
+      "sections": [
+        { "id": "hero", "family": "hero", "variant": "split", "content": ["title", "description", "original campaign image", "action"] },
+        { "id": "benefits", "family": "marquee", "variant": "static", "content": ["verified benefit messages"] },
+        { "id": "collections", "family": "collection_grid", "variant": "mosaic", "content": ["collection summaries and original media"] },
+        { "id": "products", "family": "product_grid", "variant": "rail", "content": ["live product summaries"] },
+        { "id": "campaign", "family": "campaign", "variant": "overlay", "content": ["verified offer copy", "campaign media", "action", "terms"] },
+        { "id": "stockists", "family": "logo_cloud", "variant": "inline", "content": ["licensed retailer marks or omit"] },
+        { "id": "engagement", "family": "newsletter", "variant": "card", "content": ["provider-owned form or omit"] }
+      ]
+    },
+    {
+      "id": "dense-marketplace",
+      "name": "Dense marketplace discovery",
+      "intent": "Fast catalogue scanning, comparison and repeat purchase across broad inventories without sacrificing readable hierarchy.",
+      "non_color_decisions": [
+        "Use neutral workhorse typography and tabular numeric content.",
+        "Use compact section spacing, multiple merchandising rows and restrained card radii.",
+        "Prioritize category and product discovery before editorial content."
+      ],
+      "sections": [
+        { "id": "hero", "family": "hero", "variant": "compact", "content": ["title", "description", "image", "action"] },
+        { "id": "categories", "family": "collection_grid", "variant": "grid", "content": ["broad collection summaries"] },
+        { "id": "new-products", "family": "product_grid", "variant": "rail", "content": ["live new-product summaries"] },
+        { "id": "campaign", "family": "campaign", "variant": "banner", "content": ["verified campaign copy and action"] },
+        { "id": "best-sellers", "family": "product_grid", "variant": "grid", "content": ["live best-selling product summaries"] },
+        { "id": "compare", "family": "product_comparison", "variant": "table", "content": ["two to four products and factual feature values or omit"] },
+        { "id": "engagement", "family": "newsletter", "variant": "inline", "content": ["provider-owned form or omit"] }
+      ]
+    },
+    {
+      "id": "fashion-story",
+      "name": "Fashion and beauty editorial",
+      "intent": "Image-led collections with bold display hierarchy, launch stories and selective commerce entry points.",
+      "non_color_decisions": [
+        "Use approved oversized display type and dramatic but readable image crops.",
+        "Prioritize the launch story and editorial product feature over catalogue density.",
+        "Use asymmetric editorial sections and peek rails, with a separate simplified mobile composition."
+      ],
+      "sections": [
+        { "id": "hero", "family": "hero", "variant": "overlay", "content": ["title", "original campaign media", "action"] },
+        { "id": "story", "family": "editorial_story", "variant": "editorial", "content": ["lookbook copy and original imagery"] },
+        { "id": "spotlight", "family": "product_spotlight", "variant": "editorial", "content": ["featured product media", "specifications", "action"] },
+        { "id": "arrivals", "family": "product_grid", "variant": "rail", "content": ["live new-arrival product summaries"] },
+        { "id": "reviews", "family": "reviews_section", "variant": "cards", "content": ["genuine reviews or omit"] }
+      ]
+    }
+  ]
+}

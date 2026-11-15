@@ -1,4 +1,5 @@
 import { SHOPIFY_COUNTRIES, SHOPIFY_LANGUAGES } from "./market-codes";
+import { parseHomeLayout } from "./home-layout";
 /** Public, merchant-owned projection. Never store credentials or private data here. */
 export const SETTINGS_TYPE = "agency_storefront_settings";
 export const SETTINGS_HANDLE = "published";
@@ -37,7 +38,7 @@ export const SETTINGS_FIELDS = Object.keys(
 export const SETTINGS_CHOICES: Partial<
   Record<keyof StoreSettings, readonly string[]>
 > = {
-  hero_variant: ["overlay", "split", "minimal"],
+  hero_variant: ["overlay", "split", "centered", "minimal", "compact"],
   collection_columns: ["2", "3", "4"],
   font: ["sans-serif", "serif", "monospace"],
   density: ["compact", "comfortable"],
@@ -55,7 +56,7 @@ export function parseStoreSettings(
     const value = input[key] ?? result[key];
     if (
       typeof value !== "string" ||
-      value.length > (key === "hero_description" ? 4000 : 500)
+      value.length > (key === "hero_description" ? 4000 : key === "sections" ? 50000 : 500)
     )
       throw new Error(`Invalid ${key}`);
     result[key] = value.trim();
@@ -86,17 +87,7 @@ export function parseStoreSettings(
     !/^\d{1,9}(\.\d{1,2})?$/.test(result.free_shipping_threshold)
   )
     throw new Error("Invalid free shipping threshold");
-  const sections = result.sections.split(",");
-  if (
-    !sections.length ||
-    new Set(sections).size !== sections.length ||
-    sections.some(
-      (section) => !["hero", "products", "collections"].includes(section),
-    )
-  )
-    throw new Error(
-      "Sections must be a unique ordered list of hero, products, collections",
-    );
+  parseHomeLayout(result.sections);
   return result;
 }
 export function settingsCss(settings: StoreSettings): Record<string, string> {

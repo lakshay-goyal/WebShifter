@@ -1853,6 +1853,34 @@
     {
       "category": "patterns",
       "exports": [
+        "CollectionGrid",
+        "CollectionGridHeadingTag",
+        "CollectionGridImage",
+        "CollectionGridItem",
+        "CollectionGridMedia",
+        "CollectionGridProps",
+        "CollectionGridRatio",
+        "CollectionGridVariant"
+      ],
+      "id": "packages/components/src/patterns/collection-grid.tsx",
+      "import_package": "@agency/components",
+      "name": "collection-grid",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: CollectionGridVariant;\n  collections: readonly CollectionGridItem[];\n  heading?: ReactNode;\n  headingAs?: CollectionGridHeadingTag;\n  description?: ReactNode;\n  /** A real caller-rendered link or button. */\n  action?: ReactNode;\n  /** Rendered instead of the neutral empty message when there are no collections. */\n  empty?: ReactNode;\n  ratio?: CollectionGridRatio;\n  /** Accessible name when the section has no visible heading. */\n  label?: string;",
+          "name": "CollectionGridProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "2f642daa2073316adb28d72acadab2a6fe8e252887336d6681e587b8d142e843",
+      "source": "packages/components/src/patterns/collection-grid.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
         "ConsentBanner",
         "ConsentBannerProps",
         "ConsentBannerVariant"
@@ -1893,6 +1921,37 @@
       "review_depth": "static-extraction",
       "sha256": "4c6051d2a5c9ce207e89c1222ead38860b8424c41d803a6226f8cd1800f5df8b",
       "source": "packages/components/src/patterns/dashboard-toolbar.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "EditorialStory",
+        "EditorialStoryAlign",
+        "EditorialStoryBlock",
+        "EditorialStoryHeadingTag",
+        "EditorialStoryMedia",
+        "EditorialStoryMediaImage",
+        "EditorialStoryMediaPosition",
+        "EditorialStoryProps",
+        "EditorialStorySpacing",
+        "EditorialStoryTone",
+        "EditorialStoryVariant"
+      ],
+      "id": "packages/components/src/patterns/editorial-story.tsx",
+      "import_package": "@agency/components",
+      "name": "editorial-story",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: EditorialStoryVariant;\n  blocks: readonly EditorialStoryBlock[];\n  heading?: ReactNode;\n  headingAs?: EditorialStoryHeadingTag;\n  description?: ReactNode;\n  /** Block titles default one level below the section heading, otherwise h2. */\n  blockTitleAs?: EditorialStoryHeadingTag;\n  tone?: EditorialStoryTone;\n  spacing?: EditorialStorySpacing;\n  align?: EditorialStoryAlign;",
+          "name": "EditorialStoryProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "9bfd0ca49db3af61db1b9824daf08007bb3ebeb94c428d62a7f9064482fac315",
+      "source": "packages/components/src/patterns/editorial-story.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
     },
@@ -2013,6 +2072,61 @@
     {
       "category": "patterns",
       "exports": [
+        "LogoCloud",
+        "LogoCloudHeadingTag",
+        "LogoCloudImage",
+        "LogoCloudItem",
+        "LogoCloudProps",
+        "LogoCloudVariant"
+      ],
+      "id": "packages/components/src/patterns/logo-cloud.tsx",
+      "import_package": "@agency/components",
+      "name": "logo-cloud",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: LogoCloudVariant;\n  items: readonly LogoCloudItem[];\n  heading?: ReactNode;\n  headingAs?: LogoCloudHeadingTag;\n  /** Accessible name when no visible heading is present. */\n  label?: string;",
+          "name": "LogoCloudProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "86449e34a6e883004558f1b1db738bf7d8fc9ca6e380021c21c00a53d032edf4",
+      "source": "packages/components/src/patterns/logo-cloud.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "Marquee",
+        "MarqueeItem",
+        "MarqueeMode",
+        "MarqueeProps",
+        "MarqueeTone"
+      ],
+      "id": "packages/components/src/patterns/marquee.tsx",
+      "import_package": "@agency/components",
+      "name": "marquee",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Static by default; automatic movement only occurs when explicitly set to motion. */\n  mode?: MarqueeMode;\n  items: readonly MarqueeItem[];\n  tone?: MarqueeTone;\n  /** Accessible group name; repeated visual copies are hidden from assistive technology. */\n  label?: string;\n  /** Approximate loop duration in seconds for motion mode. */\n  duration?: number;\n  paused?: boolean;\n  defaultPaused?: boolean;\n  onPausedChange?: (paused: boolean) => void;\n  pauseLabel?: string;\n  resumeLabel?: string;",
+          "name": "MarqueeProps"
+        },
+        {
+          "declaration": "items: readonly MarqueeItem[];\n  className?: string;\n  hiddenCopy?: boolean;",
+          "name": "MarqueeListProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "8075bf8b9a6535302019c055af04f5bbe9504741d2bd5f8fa8bfd7ba36a3a3c4",
+      "source": "packages/components/src/patterns/marquee.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
         "MediaGallery",
         "MediaGalleryCaptionTrack",
         "MediaGalleryImage",
@@ -2035,6 +2149,33 @@
       "review_depth": "static-extraction",
       "sha256": "181969a1fc75ef7115a0328d6b1ae2ad5715135f89c3c878e40e4993a4e9d9db",
       "source": "packages/components/src/patterns/media-gallery.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "Newsletter",
+        "NewsletterHeadingTag",
+        "NewsletterMedia",
+        "NewsletterMediaImage",
+        "NewsletterProps",
+        "NewsletterTone",
+        "NewsletterVariant"
+      ],
+      "id": "packages/components/src/patterns/newsletter.tsx",
+      "import_package": "@agency/components",
+      "name": "newsletter",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: NewsletterVariant;\n  tone?: NewsletterTone;\n  title: ReactNode;\n  titleAs?: NewsletterHeadingTag;\n  description?: ReactNode;\n  media?: NewsletterMedia;\n  /** Caller-owned form, including its fields, labels, endpoint and status UI. */\n  form: ReactNode;\n  /** Caller-reviewed privacy copy or links. */\n  privacy?: ReactNode;",
+          "name": "NewsletterProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "79a5334f35b4f3a8f18e24f05aba6359a9c81264731b3cf488f0c597e1deea3f",
+      "source": "packages/components/src/patterns/newsletter.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
     },
@@ -2094,6 +2235,58 @@
     {
       "category": "patterns",
       "exports": [
+        "ProductComparison",
+        "ProductComparisonEmptyValue",
+        "ProductComparisonFeature",
+        "ProductComparisonProduct",
+        "ProductComparisonProducts",
+        "ProductComparisonProps",
+        "ProductComparisonValue",
+        "ProductComparisonVariant"
+      ],
+      "id": "packages/components/src/patterns/product-comparison.tsx",
+      "import_package": "@agency/components",
+      "name": "product-comparison",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: ProductComparisonVariant;\n  heading?: ReactNode;\n  description?: ReactNode;\n  products: ProductComparisonProducts;\n  features: readonly ProductComparisonFeature[];\n  featureColumnLabel?: ReactNode;\n  tableCaption?: ReactNode;\n  tableLabel?: string;\n  unknownLabel?: ReactNode;\n  notApplicableLabel?: ReactNode;\n  yesLabel?: ReactNode;\n  noLabel?: ReactNode;\n  footnote?: ReactNode;",
+          "name": "ProductComparisonProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "dd7a6d190027a4ad4b8deec5b883914a3c7d562049ae105adf00c009d6d16e1a",
+      "source": "packages/components/src/patterns/product-comparison.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "ProductDetail",
+        "ProductDetailMediaPosition",
+        "ProductDetailProps",
+        "ProductDetailVariant"
+      ],
+      "id": "packages/components/src/patterns/product-detail.tsx",
+      "import_package": "@agency/components",
+      "name": "product-detail",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: ProductDetailVariant;\n  /** Visual desktop position only; source order never puts a second media copy in the DOM. */\n  mediaPosition?: ProductDetailMediaPosition;\n  /** Applies from the large breakpoint and does not change mobile reading order. */\n  mediaSticky?: boolean;\n  /** Applies to the purchase slot only, not the entire information column. */\n  purchaseSticky?: boolean;\n  /** Composed Breadcrumbs or any caller-owned navigation trail. */\n  breadcrumbs?: ReactNode;\n  /** Product imagery or a composed MediaGallery. */\n  media: ReactNode;\n  /** Product identity, title, rating and merchandising copy; no pricing is inferred here. */\n  info: ReactNode;\n  /** A composed PurchasePanel or other caller-owned purchase UI. */\n  purchase?: ReactNode;\n  /** Structured description, specifications, accordions or other product information. */\n  details?: ReactNode;\n  /** Related-product content supplied by the caller, not generated recommendations. */\n  recommendations?: ReactNode;\n  mediaLabel?: string;\n  purchaseLabel?: string;\n  detailsLabel?: string;\n  recommendationsLabel?: string;",
+          "name": "ProductDetailProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "d8a6af7cfc9256765684378f185b577f61a877ddd14b31468bdd4a12385f63ad",
+      "source": "packages/components/src/patterns/product-detail.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
         "ProductGrid",
         "ProductGridColumns",
         "ProductGridProps",
@@ -2112,6 +2305,87 @@
       "review_depth": "static-extraction",
       "sha256": "7333e987395d7c28490103381ff652408dcd86899b43986c5b97ec631b49cfc7",
       "source": "packages/components/src/patterns/product-grid.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "ProductSpotlight",
+        "ProductSpotlightFeature",
+        "ProductSpotlightHeadingTag",
+        "ProductSpotlightMediaPosition",
+        "ProductSpotlightProps",
+        "ProductSpotlightSpec",
+        "ProductSpotlightVariant"
+      ],
+      "id": "packages/components/src/patterns/product-spotlight.tsx",
+      "import_package": "@agency/components",
+      "name": "product-spotlight",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: ProductSpotlightVariant;\n  /** Changes visual order on wide screens without duplicating media in the DOM. */\n  mediaPosition?: ProductSpotlightMediaPosition;\n  eyebrow?: ReactNode;\n  title: ReactNode;\n  titleAs?: ProductSpotlightHeadingTag;\n  summary?: ReactNode;\n  /** Composed image, video or MediaGallery supplied by the caller. */\n  media: ReactNode;\n  /** A composed PurchasePanel or concise caller-owned purchase slot. */\n  purchase?: ReactNode;\n  features?: readonly ProductSpotlightFeature[];\n  featuresHeading?: ReactNode;\n  specs?: readonly ProductSpotlightSpec[];\n  specsHeading?: ReactNode;\n  /** Real links or buttons; no action is synthesized by the pattern. */\n  actions?: ReactNode;",
+          "name": "ProductSpotlightProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "09017cbab063965df201a74c05b16753b4e44395512a2321a71dd44bcef74649",
+      "source": "packages/components/src/patterns/product-spotlight.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "PromoShowcase",
+        "PromoShowcaseAlign",
+        "PromoShowcaseHeadingTag",
+        "PromoShowcaseMedia",
+        "PromoShowcaseMediaImage",
+        "PromoShowcaseMediaPosition",
+        "PromoShowcaseProps",
+        "PromoShowcaseTone",
+        "PromoShowcaseVariant"
+      ],
+      "id": "packages/components/src/patterns/promo-showcase.tsx",
+      "import_package": "@agency/components",
+      "name": "promo-showcase",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: PromoShowcaseVariant;\n  tone?: PromoShowcaseTone;\n  align?: PromoShowcaseAlign;\n  media?: PromoShowcaseMedia;\n  /** Visual side for split media only; copy remains first in DOM order. */\n  mediaPosition?: PromoShowcaseMediaPosition;\n  eyebrow?: ReactNode;\n  title: ReactNode;\n  titleAs?: PromoShowcaseHeadingTag;\n  description?: ReactNode;\n  /** Caller-supplied, already verified offer wording; no discount is inferred. */\n  offer?: ReactNode;\n  badge?: ReactNode;\n  primaryAction?: ReactNode;\n  secondaryAction?: ReactNode;\n  legalText?: ReactNode;",
+          "name": "PromoShowcaseProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "f2ccc12ff6b433a25e510d31ac400d691d6e3cb79aaf744a1a0ef2aaaf6ba290",
+      "source": "packages/components/src/patterns/promo-showcase.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "PurchaseOption",
+        "PurchaseOptionKind",
+        "PurchaseOptions",
+        "PurchaseOptionsProps",
+        "PurchaseOptionsVariant"
+      ],
+      "id": "packages/components/src/patterns/purchase-options.tsx",
+      "import_package": "@agency/components",
+      "name": "purchase-options",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: PurchaseOptionsVariant;\n  label: ReactNode;\n  description?: ReactNode;\n  options: readonly PurchaseOption[];\n  name?: string;\n  selectedId?: string;\n  defaultSelectedId?: string;\n  onSelectedIdChange?: (id: string) => void;\n  /** Supplemental group-level callback; selection remains caller-owned. */\n  onChange?: (id: string, option: PurchaseOption) => void;",
+          "name": "PurchaseOptionsProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "5c0bf1d3dbc33f9e02a4227c5ed916fb5dee00384261cb55b52a4a35cab7ed4d",
+      "source": "packages/components/src/patterns/purchase-options.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
     },
@@ -2139,6 +2413,38 @@
       "review_depth": "static-extraction",
       "sha256": "03ad427ed3f552608e96dd1ec69bc6569cccc1638e60b02fa69a0630c67340e6",
       "source": "packages/components/src/patterns/purchase-panel.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "patterns",
+      "exports": [
+        "ReviewDate",
+        "ReviewDistributionItem",
+        "ReviewImageMedia",
+        "ReviewItem",
+        "ReviewMedia",
+        "ReviewMediaCaption",
+        "ReviewRating",
+        "ReviewVideoMedia",
+        "ReviewsRatingSummary",
+        "ReviewsSection",
+        "ReviewsSectionProps",
+        "ReviewsSectionVariant"
+      ],
+      "id": "packages/components/src/patterns/reviews-section.tsx",
+      "import_package": "@agency/components",
+      "name": "reviews-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "variant?: ReviewsSectionVariant;\n  heading?: ReactNode;\n  headingAs?: \"h2\" | \"h3\";\n  description?: ReactNode;\n  /** Omit only when the platform has no trustworthy aggregate to display. */\n  summary?: ReviewsRatingSummary | null;\n  distribution?: readonly ReviewDistributionItem[];\n  reviews: readonly ReviewItem[];\n  locale?: string | string[];\n  /** Header actions such as a real review-form link or button. */\n  actions?: ReactNode;\n  /** Caller-owned Pagination or load-more controls; no page state is inferred. */\n  pagination?: ReactNode;\n  loading?: boolean;\n  loadingCount?: number;\n  loadingLabel?: string;\n  /** Render caller-owned error and recovery UI. Loading takes precedence. */\n  error?: ReactNode;\n  /** Confirmed zero-review UI, not a network/request state. */\n  empty?: ReactNode;\n  summaryLabel?: string;\n  distributionLabel?: ReactNode;\n  listLabel?: string;\n  mediaLabel?: string;\n  verifiedLabel?: ReactNode;",
+          "name": "ReviewsSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "c8e529742f24bb266ea7de72368fc3e3f60d989fdd87cc25beb534a128ebb70e",
+      "source": "packages/components/src/patterns/reviews-section.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
     },
@@ -2223,10 +2529,10 @@
       "verified": false
     }
   ],
-  "count": 82,
+  "count": 93,
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0"
+  "source_fingerprint": "dd45acdc9e00415cf466b7be10fa9eb1d0adc29ee0802d50c8d1ddcda9075a3a"
 }

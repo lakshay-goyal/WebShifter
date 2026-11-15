@@ -1,7 +1,7 @@
 ---
 title: "Client generation harness"
 type: "repository"
-updated: "2026-11-11"
+updated: "2026-11-15"
 status: "guidance"
 summary: "Local stage skills, source inventories, isolated client context and evidence-gated delivery."
 sources: []
@@ -42,6 +42,20 @@ genre), non-color brand choices, actual adapter parameters and responsive/state
 proof participate in design and delivery gates. See `docs/architecture/design-system-audit.md`
 for closure of the adapter/token-hook findings and scoped runtime/browser evidence.
 Client-specific approval and live provider acceptance remain per-project gates.
+
+## Moodboard coverage and expressive-library handoff (2026-11-15)
+
+Harness version 2.2 requires every supported moodboard image to have an exact
+repository-relative observation record, current SHA-256, actual observations,
+intended use, rights status and provenance. Missing/stale/duplicate/path-escape or
+hash-mismatched entries fail design and design-dependent checkpoints; empty boards
+may omit the manifest or explicitly contain no images. The design skill requires a
+primary direction and human-approved desktop/mobile Hero + product/collection grid
+before remaining page generation. The design handoff links the expanded contracts
+and four recipes without presenting them as aesthetic approval.
+
+Both packs pass 85 local regressions (two Shopify-specific assertions skip in the
+WordPress pack). Client runtime/design/provider approval remains unclaimed.
 
 ## Component audit closure (2026-11-11)
 

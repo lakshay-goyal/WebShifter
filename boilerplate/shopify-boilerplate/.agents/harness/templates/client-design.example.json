@@ -35,6 +35,30 @@
           "R1"
         ],
         "rationale": "Supports comparison at mobile widths"
+      },
+      {
+        "dimension": "imagery",
+        "choice": "Licensed detail crops paired with annotated specification callouts rather than reference artwork",
+        "requirement_ids": [
+          "R1"
+        ],
+        "rationale": "Makes construction and fit details inspectable"
+      },
+      {
+        "dimension": "density",
+        "choice": "Compact product specifications with progressive disclosure for secondary content",
+        "requirement_ids": [
+          "R1"
+        ],
+        "rationale": "Keeps comparisons scannable without hiding essential facts"
+      },
+      {
+        "dimension": "motion",
+        "choice": "No ambient hero motion; short state transitions with reduced-motion equivalence",
+        "requirement_ids": [
+          "R1"
+        ],
+        "rationale": "Keeps attention on product evidence and preserves accessibility"
       }
     ]
   },

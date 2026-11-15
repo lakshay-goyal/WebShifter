@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "980ba95a597eb52daf4af30bb069dd62af69f4b214250cfdd5d72fa628f24ac0",
+  "source_fingerprint": "dd45acdc9e00415cf466b7be10fa9eb1d0adc29ee0802d50c8d1ddcda9075a3a",
   "tests": [
     {
       "execution": "not_run",
@@ -178,11 +178,29 @@
     },
     {
       "execution": "not_run",
+      "id": "apps/storefront/app/components/sections/home-sections.test.tsx",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "b79436e9d8a968cfffab08a9588e15fffb2ebf98676f3986c6a8d0a2f8cdf897",
+      "source": "apps/storefront/app/components/sections/home-sections.test.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
       "id": "packages/commerce/client.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
       "sha256": "7d6ccfde038bd8fa4ef3969230fb40d77c9aff4f08011ee74589a5e347330de1",
       "source": "packages/commerce/client.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "packages/commerce-core/src/home-layout.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "964afa035bb1de5c0c858ddc63cd2078680376d8ba15379f2c35bf32eeaf4bf1",
+      "source": "packages/commerce-core/src/home-layout.test.ts",
       "verified": false
     },
     {
@@ -208,7 +226,7 @@
       "id": "packages/components/scripts/smoke.tsx",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "5f198ff41b8b997454e0ba0e17866351610378a7d6604e22e4ab5bd1dd6db499",
+      "sha256": "9b858dc80f7808f0ca98995e16cd9e0081dc608f1ddaf5b94911b3da03380db2",
       "source": "packages/components/scripts/smoke.tsx",
       "verified": false
     },
