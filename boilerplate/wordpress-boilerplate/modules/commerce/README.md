@@ -47,7 +47,7 @@ modules/commerce/
 
 The default composition now includes this service and WooCommerce. The theme
 renders live adapters from `wordpress/themes/agency-block-theme/sections`, with
-76 reusable components under `modules/components`. Root `bun run dev` starts
+84 reusable components under `modules/components`. Root `bun run dev` starts
 all native services; `/sections/` and `/design-system/` expose the two galleries.
 The storefront uses WooCommerce's native Mini-Cart, Cart/Checkout Blocks and
 product variation forms. The older `agency_commerce_*` render helpers remain
@@ -424,7 +424,12 @@ FAQ/value-prop items, testimonial lists and footer groups. The homepage is three
 independent editor blocks; safe seed migration 2 preserves merchant edits.
 Pricing comparison and form-validation components add the remaining shared
 presentation patterns. Prices/plans are caller-provided display data; a pricing
-card does not create a subscription product.
+card does not create a subscription product. Product grids support
+`grid`/`list`/`rail` (native carousel), Hero forwards all five layouts, and
+`product-spotlight` uses `Templates::productSpotlight()` with `productId` to map
+real product media, attributes and formatted prices. Editorial/comparison/review/
+purchase-option components remain presentation-only until genuine data/providers
+are supplied.
 
 Additional public helpers:
 

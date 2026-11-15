@@ -27,7 +27,7 @@ final class Collections
                 $first = ProductRepository::query(['category' => [$term->slug], 'per_page' => 1]);
                 $image = $first['items'][0]['image']['src'] ?? '';
             }
-            $items[] = ['id' => $term->term_id, 'title' => $term->name, 'slug' => $term->slug, 'description' => wp_strip_all_tags($term->description), 'url' => $url, 'image' => $image ?: '', 'count' => sprintf(_n('%s product', '%s products', $term->count, 'agency-commerce'), number_format_i18n($term->count))];
+            $items[] = ['id' => $term->term_id, 'title' => $term->name, 'slug' => $term->slug, 'description' => wp_strip_all_tags($term->description), 'url' => $url, 'image' => $image ?: '', 'alt' => $term->name, 'count' => sprintf(_n('%s product', '%s products', $term->count, 'agency-commerce'), number_format_i18n($term->count))];
         }
         return $items;
     }

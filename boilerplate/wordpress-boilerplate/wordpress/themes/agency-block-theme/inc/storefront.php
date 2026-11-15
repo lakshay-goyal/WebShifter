@@ -23,6 +23,9 @@ function agency_storefront_sections(): array {
         'value-props' => 'Value propositions', 'testimonials' => 'Testimonials', 'rich-text' => 'Rich text',
         'trust-badges' => 'Trust badges',
         'pricing-comparison' => 'Pricing comparison', 'recommendations' => 'Recommendations',
+        'editorial-story' => 'Editorial story', 'logo-cloud' => 'Logo cloud', 'marquee' => 'Marquee ribbon',
+        'product-spotlight' => 'Product spotlight', 'product-comparison' => 'Product comparison',
+        'reviews-section' => 'Reviews section', 'purchase-options' => 'Purchase options',
         'gallery' => 'Section gallery', 'design-system' => 'Component gallery',
     ];
 }
@@ -46,8 +49,8 @@ function agency_storefront_render(string $section, array $args = []): string {
 function agency_storefront_shared_section(string $section, array $args): string {
     $templates = '\Agency\Modules\Commerce\Templates';
     $id = !empty($args['productId']) ? absint($args['productId']) : get_queried_object_id();
-    if ($id && in_array($section, ['product-details', 'product-gallery', 'product-accordion', 'product-reviews'], true) && post_password_required($id)) {
-        return $section === 'product-details' ? get_the_password_form(get_post($id)) : '';
+    if ($id && in_array($section, ['product-details', 'product-gallery', 'product-accordion', 'product-reviews', 'product-spotlight'], true) && post_password_required($id)) {
+        return in_array($section, ['product-details', 'product-spotlight'], true) ? get_the_password_form(get_post($id)) : '';
     }
     switch ($section) {
         case 'product-reviews':
@@ -62,6 +65,8 @@ function agency_storefront_shared_section(string $section, array $args): string 
             $product = wc_get_product($id);
             if (!$product || !$product->is_visible()) { return ''; }
             return agency_component('faq', ['title' => __('Product details', 'agency-block-theme'), 'items' => [['question' => __('Description', 'agency-block-theme'), 'answer' => wp_strip_all_tags($product->get_description())]]]);
+        case 'product-spotlight':
+            return $templates::productSpotlight($id, $args);
         case 'recommendations':
             $limit = max(1, min(24, (int) ($args['limit'] ?? 4)));
             $strategy = (string) ($args['strategy'] ?? 'related');

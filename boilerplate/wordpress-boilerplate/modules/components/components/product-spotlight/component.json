@@ -1,0 +1,236 @@
+{
+  "id": "product-spotlight",
+  "title": "Product spotlight",
+  "category": "sections",
+  "description": "An editorial single-product feature with caller-supplied media, selling points, formatted prices and an optional link, form or safe custom action.",
+  "icon": "products",
+  "keywords": ["product", "spotlight", "feature", "editorial", "gallery", "price"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "split",
+      "values": ["split", "stacked", "editorial"],
+      "description": "Two-column feature, vertically stacked story or wider editorial layout."
+    },
+    {
+      "name": "mediaPosition",
+      "label": "Media position",
+      "type": "string",
+      "default": "start",
+      "values": ["start", "end"],
+      "description": "Visually place split media before or after the copy without changing source order."
+    },
+    {
+      "name": "imageRatio",
+      "label": "Image ratio",
+      "type": "string",
+      "default": "portrait",
+      "values": ["portrait", "square", "landscape"],
+      "description": "Aspect ratio for the lead image and its empty-media placeholder."
+    },
+    {
+      "name": "showGallery",
+      "label": "Show gallery",
+      "type": "boolean",
+      "default": true,
+      "description": "Render secondary gallery images when the caller supplies more than one image."
+    },
+    {
+      "name": "showFeatures",
+      "label": "Show features",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the caller-supplied product feature list."
+    },
+    {
+      "name": "showPrice",
+      "label": "Show price",
+      "type": "boolean",
+      "default": true,
+      "description": "Render formatted price strings and optional pricing context when supplied."
+    },
+    {
+      "name": "actionMode",
+      "label": "Action mode",
+      "type": "string",
+      "default": "link",
+      "values": ["link", "form", "content"],
+      "description": "Use an action URL, a caller-targeted POST form, or sanitized caller-provided action markup. This component never submits or activates anything itself."
+    },
+    {
+      "name": "priceCurrentValue",
+      "label": "Current price value",
+      "type": "string",
+      "default": "",
+      "description": "Optional machine-readable numeric amount associated with the formatted current price."
+    },
+    {
+      "name": "priceCompareValue",
+      "label": "Compare price value",
+      "type": "string",
+      "default": "",
+      "description": "Optional machine-readable numeric amount associated with the formatted comparison price."
+    }
+  ],
+  "slots": {
+    "eyebrow": {
+      "label": "Eyebrow",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional short editorial kicker above the product title."
+    },
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Product spotlight",
+      "control": "text",
+      "format": "text",
+      "description": "Product or campaign heading supplied by the caller."
+    },
+    "description": {
+      "label": "Description",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "html",
+      "description": "Optional safe rich-text product story."
+    },
+    "gallery": {
+      "label": "Gallery",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Ordered image objects: src, alt and optional width and height. The first valid image is the lead media; remaining images form a static gallery."
+    },
+    "badges": {
+      "label": "Badges",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Optional badge objects: label, tone, variant and iconName. Labels must describe caller-supplied product facts."
+    },
+    "features": {
+      "label": "Features",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Feature objects: title, optional safe HTML description and optional shared icon name."
+    },
+    "priceCurrent": {
+      "label": "Current price",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Payable price display string exactly as formatted by WooCommerce or the caller; no currency arithmetic is performed."
+    },
+    "priceCompare": {
+      "label": "Comparison price",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional genuine reference-price display string. Supply this only when the platform provides a valid comparison price."
+    },
+    "priceOff": {
+      "label": "Discount label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional caller-calculated discount label."
+    },
+    "priceNote": {
+      "label": "Price note",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional tax, unit-price or other pricing context supplied by the caller."
+    },
+    "actionLabel": {
+      "label": "Action label",
+      "type": "string",
+      "default": "View product",
+      "control": "text",
+      "format": "text",
+      "description": "Visible label for link and form actions. No action renders without its required URL or custom content."
+    },
+    "actionUrl": {
+      "label": "Action URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Caller-supplied product, cart or other destination used in link mode."
+    },
+    "formAction": {
+      "label": "Form action URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Caller-supplied POST endpoint used in form mode. The caller remains responsible for handling the request and commerce state."
+    },
+    "formFields": {
+      "label": "Additional form fields",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "form",
+      "description": "Optional sanitized form-control markup, such as caller-provided product fields or nonces, rendered before the submit button."
+    },
+    "actionContent": {
+      "label": "Custom action content",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "form",
+      "description": "Sanitized action or complete form markup used in content mode. It is presentation only and may include safe form controls."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-product-spotlight-gap", "default": "var(--agency-ui-space-8)", "affects": "space between media and editorial copy" },
+    { "variable": "--agency-ui-product-spotlight-padding-y", "default": "var(--agency-ui-space-8)", "affects": "vertical section padding" },
+    { "variable": "--agency-ui-product-spotlight-media-radius", "default": "var(--agency-ui-radius-card)", "affects": "lead media corner radius" },
+    { "variable": "--agency-ui-product-spotlight-media-ratio", "default": "4 / 5", "affects": "lead media aspect ratio" },
+    { "variable": "--agency-ui-product-spotlight-gallery-columns", "default": "4", "affects": "secondary gallery column count" },
+    { "variable": "--agency-ui-product-spotlight-title-size", "default": "var(--agency-ui-text-3xl)", "affects": "product title scale" },
+    { "variable": "--agency-ui-product-spotlight-copy-color", "default": "var(--agency-ui-color-text-muted)", "affects": "description and feature copy color" },
+    { "variable": "--agency-ui-product-spotlight-price-size", "default": "var(--agency-ui-text-xl)", "affects": "nested price component scale" },
+    { "variable": "--agency-ui-product-spotlight-feature-border", "default": "var(--agency-ui-color-border)", "affects": "feature list separator" },
+    { "variable": "--agency-ui-product-spotlight-content-width", "default": "42rem", "affects": "maximum stacked layout content width" }
+  ],
+  "examples": [
+    {
+      "variant": "split",
+      "eyebrow": "Featured product",
+      "title": "Everyday tote",
+      "description": "<p>A caller-supplied product story for the spotlight.</p>",
+      "features": [
+        { "title": "Material", "description": "Example feature supplied by the product adapter.", "icon": "check" }
+      ],
+      "priceCurrent": "USD 32.00",
+      "priceCurrentValue": "32.00",
+      "actionLabel": "View product",
+      "actionUrl": "/shop/example-product/"
+    },
+    {
+      "variant": "stacked",
+      "title": "Stacked product story",
+      "showGallery": false
+    },
+    {
+      "variant": "editorial",
+      "mediaPosition": "end",
+      "title": "Editorial product story",
+      "actionMode": "content",
+      "actionContent": "<a href=\"/shop/\">Browse the collection</a>"
+    }
+  ]
+}

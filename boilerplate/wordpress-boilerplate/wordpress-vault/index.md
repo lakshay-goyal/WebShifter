@@ -81,7 +81,7 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 - [[05-Services/cdn]] — Edge cache integration: Cloudflare/Fastly/custom purges on content changes, extra response headers and a preview cache-bypass cookie.
 - [[05-Services/comments]] — Controls comment windows, pingbacks, author website fields, existing comment visibility and the comments admin menu.
 - [[05-Services/commerce]] — Storefront domain layer: catalogue queries and filters, money formatting, cart and coupon mutation, wishlist, customer auth, checkout state, orders and address book, with REST routes and section adapters.
-- [[05-Services/components]] — Theme-agnostic library: 77 component families with variants, PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets.
+- [[05-Services/components]] — Theme-agnostic library: 84 component families with variants, PHP renderers, dynamic Gutenberg blocks, composition recipes and scoped CSS-variable stylesheets.
 - [[05-Services/consent]] — Accessible cookie consent banner with category preferences, a cookie/localStorage store, a window.agencyConsent API and script deferral by category.
 - [[05-Services/core]] — Foundation block: runtime helpers, a health endpoint and the read-only block inspector in wp-admin. Every composition includes it.
 - [[05-Services/crm-webhooks]] — Outbound JSON webhooks for orders, users, forms and published content, with HMAC signatures, background retries and a private delivery log.
@@ -260,4 +260,4 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 
 - [[01-Repository/Client Harness]] — v2.1 client-specific audience/design/parameter contracts and evidence gates; audit at `docs/architecture/design-system-audit.md`.
 
-- [[01-Repository/Client Harness]] — v2.1.1 component audit closure, canonical Hero mappings, token consumers and browser state regressions.
+- [[01-Repository/Client Harness]] — v2.2 moodboard path/hash coverage, expressive-library recipes and early human visual approval gates.

@@ -6,10 +6,21 @@ $image = !empty($args['image']) ? $args['image'] : ($collection['image'] ?? '');
 $description = !empty($args['description']) ? $args['description'] : ($collection['description'] ?? '');
 $variant = $args['variant'] ?? 'auto';
 if ($variant === 'auto') { $variant = $image ? 'overlay' : 'minimal'; }
-$variant = in_array($variant, ['minimal', 'overlay', 'split'], true) ? $variant : 'minimal';
+$variant = in_array($variant, ['minimal', 'overlay', 'split', 'centered', 'compact'], true) ? $variant : 'minimal';
 $align = ($args['align'] ?? 'start') === 'center' ? 'center' : 'start';
-?>
-<section class="storefront-hero storefront-hero--<?php echo esc_attr($variant); ?> storefront-hero--<?php echo esc_attr($align); ?>">
-<?php if ($image && $variant !== 'minimal') : ?><img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($args['imageAlt'] ?? ''); ?>" fetchpriority="high" loading="eager"><?php endif; ?>
-<div class="storefront-container"><h1><?php echo esc_html($title); ?></h1><?php if ($description !== '') : ?><p><?php echo esc_html($description); ?></p><?php endif; ?>
-<?php echo agency_component('button', ['label' => !empty($args['actionLabel']) ? $args['actionLabel'] : __('Shop now', 'agency-block-theme'), 'url' => !empty($args['actionUrl']) ? $args['actionUrl'] : ($collection['url'] ?? home_url('/collections/')), 'size' => 'md']); ?></div></section>
+echo agency_component('hero', [
+    'variant' => $variant,
+    'title' => $title,
+    'titleAs' => 'h1',
+    'description' => $description,
+    'image' => $image,
+    'imageAlt' => (string) ($args['imageAlt'] ?? ''),
+    'actionLabel' => !empty($args['actionLabel']) ? $args['actionLabel'] : __('Shop now', 'agency-block-theme'),
+    'actionUrl' => !empty($args['actionUrl']) ? $args['actionUrl'] : ($collection['url'] ?? home_url('/collections/')),
+    'secondaryActionLabel' => (string) ($args['secondaryActionLabel'] ?? ''),
+    'secondaryActionUrl' => (string) ($args['secondaryActionUrl'] ?? ''),
+    'eyebrow' => (string) ($args['eyebrow'] ?? ''),
+    'tone' => (string) ($args['tone'] ?? 'transparent'),
+    'align' => $align,
+    'mediaPosition' => (string) ($args['mediaPosition'] ?? 'end'),
+]);

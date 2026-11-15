@@ -361,6 +361,67 @@ final class Templates
         ], $overrides));
     }
 
+    public static function productSpotlight(int $productId, array $overrides = []): string
+    {
+        $product = ProductRepository::find($productId);
+        if ($product === null) {
+            return '';
+        }
+
+        $gallery = [];
+        foreach (array_merge([$product['image'] ?? null], (array) ($product['gallery'] ?? [])) as $image) {
+            if (!is_array($image) || ($image['src'] ?? '') === '') {
+                continue;
+            }
+            $gallery[] = [
+                'src' => (string) $image['src'],
+                'alt' => (string) ($image['alt'] ?? ''),
+                'width' => (int) ($image['width'] ?? 0) ?: null,
+                'height' => (int) ($image['height'] ?? 0) ?: null,
+            ];
+        }
+        $features = [];
+        foreach ((array) ($product['attributes'] ?? []) as $attribute) {
+            if (!is_array($attribute) || empty($attribute['options'])) {
+                continue;
+            }
+            $features[] = [
+                'title' => (string) ($attribute['label'] ?? ''),
+                'description' => esc_html(implode(', ', array_map('strval', (array) $attribute['options']))),
+            ];
+        }
+        $badges = [];
+        if (is_array($product['badge'] ?? null) && ($product['badge']['label'] ?? '') !== '') {
+            $badges[] = [
+                'label' => (string) $product['badge']['label'],
+                'tone' => (string) ($product['badge']['tone'] ?? 'sale'),
+                'variant' => 'solid',
+            ];
+        }
+
+        return self::component('product-spotlight', array_replace([
+            'variant' => 'split',
+            'mediaPosition' => 'start',
+            'eyebrow' => (string) ($product['categories'][0]['name'] ?? ''),
+            'title' => (string) $product['name'],
+            'description' => wp_kses_post((string) ($product['short_description'] ?? '')),
+            'gallery' => $gallery,
+            'features' => $features,
+            'badges' => $badges,
+            'priceCurrent' => (string) ($product['price_formatted'] ?? ''),
+            'priceCurrentValue' => Money::raw((float) ($product['display_price'] ?? 0)),
+            'priceCompare' => !empty($product['on_sale']) ? (string) ($product['regular_formatted'] ?? '') : '',
+            'priceCompareValue' => !empty($product['on_sale']) ? Money::raw((float) ($product['regular_price'] ?? 0)) : '',
+            'priceOff' => (string) ($product['discount_label'] ?? ''),
+            'priceNote' => Money::includesTax()
+                ? __('Including tax', 'agency-commerce')
+                : __('Excluding tax', 'agency-commerce'),
+            'actionMode' => 'link',
+            'actionLabel' => __('View product', 'agency-commerce'),
+            'actionUrl' => (string) $product['url'],
+        ], $overrides));
+    }
+
     public static function productGrid(array $query = [], array $overrides = []): string
     {
         if (isset($overrides['products']) && is_array($overrides['products'])) {

@@ -1,9 +1,9 @@
 ---
 title: "Storefront parity"
 type: "repository"
-updated: "2026-11-11"
+updated: "2026-11-15"
 status: "repository-observation"
-summary: "Commerce-first native WordPress workspace, 76 components, 21 Shopify section counterparts and scoped purchase-path evidence."
+summary: "Commerce-first native WordPress workspace, 84 components, 39 live adapters and shared expressive composition contracts."
 sources: []
 repo_paths: ["apps/wordpress", "bin/dev.mjs", "bin/storefront-parity.mjs", "config/storefront-parity.json", "modules/commerce", "modules/components", "wordpress/themes/agency-block-theme", "docs/architecture/shopify-parity.md", "docs/verification/storefront-parity.md"]
 tags: ["wordpress", "01-repository", "commerce", "design-system"]
@@ -103,3 +103,14 @@ Recommendations are an independent block in the single-product template.
 Browser checks covered real variation/quantity submission and Mini-Cart state,
 cleanup of the test cart, image lightbox and 390px responsive presentation. See
 [verification](../../docs/verification/storefront-parity.md) for evidence/scope.
+
+## Expressive component/adapter follow-up (2026-11-15)
+
+The registry is now 84 components and the live registry 39 section/page adapters,
+including all 21 original reference types plus editorial-story, logo-cloud,
+marquee, product-spotlight, product-comparison, reviews-section and
+purchase-options. Live Hero and product grids consume shared renderers; collection
+variants and Woo spotlight mapping are also forwarded. Version-2 family and four
+recipe contracts are synchronized with Shopify rather than asserting identical
+interaction behavior. Strict parity/contract checks pass. This follow-up ran no
+new browser or commerce acceptance flow, so the evidence above stays historical.

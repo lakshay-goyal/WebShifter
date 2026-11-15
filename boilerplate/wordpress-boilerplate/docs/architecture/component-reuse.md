@@ -1,7 +1,7 @@
 # Reusing WordPress components across clients
 
-Reviewed against the local Shopify component source on 2026-11-11. WordPress
-ships **77 component families** with **501 props, 529 content slots and 856
+Reviewed against the local Shopify component source on 2026-11-15. WordPress
+ships **84 component families** with **547 props, 594 content slots and 958
 documented CSS hooks**. Every family exposes multiple appearance/layout options.
 The manifest is the public parameter contract; PHP, Gutenberg and server-rendered
 editor previews consume the same renderer. This is the native WordPress equivalent
@@ -139,3 +139,22 @@ chosen client composition in the editor and frontend before delivery.
 The design audit is now closed; see [the closure report](design-system-audit.md).
 All component families document consumed token hooks; canonical Hero options and
 ProductGrid states have contract and browser regressions.
+
+## Expressive commerce expansion
+
+The shared version-2 contract and four composition recipes live in
+`modules/components/contracts/`. Use them with the recipe names in the design
+brief; do not imply that recipe selection alone generates appropriate assets or
+brand identity. New editorial, campaign, logo, ribbon, product spotlight,
+comparison, purchase-option and reviews families are standard dynamic blocks.
+Existing collection, promo and newsletter components are default-compatible and
+now expose richer layouts.
+
+Live theme sections use the same shared renderers rather than bespoke happy-path
+markup. Product grids accept `grid`, `list` and `rail` (mapped to the native
+`carousel` renderer); collection grids support `grid`, `mosaic`, `rail` and
+`minimal`; Hero supports all five shared layouts. Product spotlight accepts
+`productId` and resolves catalog media, attributes and price strings through
+`Templates::productSpotlight()`. Empty review/provider data must stay empty until
+a genuine source is configured. Native Woo purchase, variation and checkout
+behavior remains authoritative.

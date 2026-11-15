@@ -5,7 +5,7 @@ ports the complete Starter Shifter design-system component library into
 WordPress as **one manifest, one PHP renderer and one dynamic Gutenberg block per
 component**, with a tunable CSS-variable layer instead of hard-coded branding.
 
-- **77 components** across actions, forms, navigation, feedback, content,
+- **84 components** across actions, forms, navigation, feedback, content,
   commerce, overlays, six layout primitives and storefront patterns.
 - **Shadcn-style props**: `variant`, `size`, `tone`, `shape`, `state`,
   `align`, `loading`, `disabled`, `selected`, `density`-aware tokens and more,
@@ -205,9 +205,26 @@ The presets live in `tokens/presets.json`. Add a client personality by adding an
 entry there; the settings enum in `module.json` should be extended at the same
 time.
 
+## Art direction and page recipes
+
+`contracts/commerce-ui.json` is the version-2 shared intent contract with the
+sibling React package. `contracts/composition-recipes.json` provides four distinct
+starting sequences: restrained editorial, playful campaign, dense marketplace and
+fashion story. They describe structure, content/data requirements and non-color
+choices—not a universal brand preset. Select one primary direction from the brief,
+replace fixture content and supply licensed media and genuine commerce/provider
+data. Do not average all four into one default theme.
+
+The theme also registers catalog-first, playful-campaign, editorial-story and
+dense-marketplace block patterns. Live `agency-storefront/*` adapters preserve
+WooCommerce ownership while now forwarding Hero layouts, product rails/list/grid,
+collection mosaics/rails and product-spotlight data. Standalone `agency-ui/*`
+components remain available for caller-authored content; never mistake sample
+attributes for live catalogue data or a configured subscription/form provider.
+
 ## E-commerce sections
 
-The package also ships 14 full sections. They are still one manifest, one PHP
+The package also ships 37 section families. They are still one manifest, one PHP
 template and one stylesheet, but they compose primitives (product-card, price,
 rating, cart-item, quantity-selector, variant-picker, empty-state) into complete
 storefront regions:
@@ -228,6 +245,16 @@ storefront regions:
 | `checkout-form` | grouped fields, gateways, terms, order review |
 | `auth-form` | login, registration, lost password |
 | `account-nav` | avatar, stats, account menu, sign out |
+| `collection-grid` | grid/mosaic/rail/minimal collection cards, descriptions and actions |
+| `editorial-story` | alternating/stacked/editorial media and copy stories |
+| `promo-banner` | banner/split/overlay campaigns, media, offers and legal copy |
+| `logo-cloud` | grid/rail/inline text or image logos with accessible links |
+| `marquee` | static/manual-scroll/user-smoothed benefit ribbon; no autoplay |
+| `newsletter` | inline/split/card provider-owned form shell with optional media |
+| `product-spotlight` | split/stacked/editorial single-product feature |
+| `product-comparison` | two-to-four product accessible table or stacked comparison |
+| `reviews-section` | summary/cards/editorial reviews with loading/error/empty/ready states |
+| `purchase-options` | native-radio one-time/plan/bundle choices backed by real caller data |
 
 The `commerce` service block maps live WooCommerce data onto these sections
 through `agency_commerce_render('product-detail', ['id' => 42])`. You can also
@@ -324,7 +351,7 @@ Hero tuning uses the platform prefix `--ui-hero-*` (React) or
 `description-leading`, `description-width`, `padding`, `gap`, `media-radius`,
 `media-ratio`, `min-height`, `overlay`. Inline fallbacks keep these values themeable
 on a client or section wrapper. WordPress's generated catalog lists all supported
-hooks; all 77 manifests now document consumed hooks. React Button adds
+hooks; all 84 manifests now document consumed hooks. React Button adds
 `--ui-button-height`, `--ui-button-padding-x/y`, per-size `--ui-button-padding-x/y-<size>`,
 `--ui-button-font-size`, `--ui-button-font-weight` and `--ui-button-gap`. Native
 WordPress Button uses its existing `--agency-ui-button-min-block-size`,

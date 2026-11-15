@@ -1,9 +1,9 @@
 ---
 title: "Component reuse and variant audit"
 type: "repository"
-updated: "2026-11-11"
+updated: "2026-11-15"
 status: "repository-observation"
-summary: "Variant gaps closed, client tuning workflow and bounded rendering verification."
+summary: "Eighty-four component families, expressive section variants, client recipes and bounded contract verification."
 sources: []
 repo_paths: ["modules/components", "bin/components.mjs", "config/storefront-parity.json", "docs/architecture/component-reuse.md", "wordpress/themes/agency-block-theme/sections/design-system.php"]
 tags: ["wordpress", "01-repository", "components", "verification"]
@@ -74,3 +74,14 @@ this task's component, gallery, catalogue, script and guide changes. A new immut
 snapshot records the reconciled source; previous evidence remains unchanged.
 
 Related: [[05-Services/components]], [[01-Repository/Storefront Parity]].
+
+## Expressive-library follow-up (2026-11-15)
+
+A follow-up expanded the registry to 84 families/547 props/594 slots/958 hooks,
+added 11 sibling React patterns and synchronized version-2 contracts and four
+composition recipes. Runtime adapters now consume the expanded Hero/product/
+collection renderers and Woo product spotlight. Strict checks, CLI contracts,
+all-module lint and PHP syntax pass. The formal manifest schema now includes the
+already-used `sections` category. Generated catalogue and module sync completed.
+These local checks do not replace the earlier historical evidence or claim a new
+live editor, browser, provider or checkout certification.

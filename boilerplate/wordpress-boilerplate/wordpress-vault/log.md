@@ -182,3 +182,14 @@ Twenty WordPress CLI/guard regressions, local Woo purchase-path integration,
 Shopify client-readiness/database checks, full workspace typecheck and storefront
 production build pass. Refreshed source inventory and immutable baselines only
 after reconciling the reviewed component, contract, CI, test and documentation changes.
+
+## [2026-11-15] implement | Expressive native component library and harness
+
+Expanded native components to 84 with editorial, campaign, logo, ribbon, product
+spotlight/comparison/review/purchase-choice families and richer existing sections.
+Forwarded live Hero/product/collection options, added Woo spotlight mapping and
+three composition patterns, shared v2 contracts/four recipes, and harness 2.2
+moodboard coverage. Reconciled the `sections` schema category. Strict checks,
+20 CLI tests, all-module lint, PHP syntax, generated catalogue/sync and 85 harness
+regressions pass (two Shopify-only skips). No new live editor/browser/provider
+acceptance run is claimed.

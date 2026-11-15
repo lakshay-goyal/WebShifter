@@ -1,9 +1,9 @@
 ---
 title: "Agency UI Components service"
 type: "reference"
-updated: "2026-11-11"
+updated: "2026-11-15"
 status: "repository-observation"
-summary: "Theme-agnostic component package: 77 components spanning primitives, commerce, six layouts and storefront patterns exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
+summary: "Theme-agnostic component package: 84 families plus shared composition recipes exposed as PHP renderers, dynamic Gutenberg blocks and scoped CSS-variable stylesheets."
 sources: []
 repo_paths: ["modules/components/module.json", "modules/components/README.md", "modules/components/components.php", "modules/components/docs/COMPONENT-CATALOG.md"]
 tags: ["wordpress", "05-services", "design-system", "components"]
@@ -201,3 +201,20 @@ proof of every visual/interactive combination.
 All 77 families document consumed customization hooks. Hero canonical options and
 ProductGrid request states have native PHP/Gutenberg and browser regressions;
 `docs/architecture/design-system-audit.md` records scope and results.
+
+## Expressive commerce expansion (2026-11-15)
+
+The registry now contains **84 components, 547 props, 594 slots and 958 documented
+CSS variables** with 37 section families. Added editorial-story, logo-cloud,
+marquee, product-spotlight, product-comparison, reviews-section and
+purchase-options; expanded collection-grid, promo-banner and newsletter. The
+version-2 shared contract and four composition recipes are synced with Shopify.
+Native motion semantics differ deliberately and are documented in the contract.
+
+Live sections now forward the expanded Hero/product/collection options instead of
+using separate grid/hero markup. Product spotlight resolves Woo data through
+`Templates::productSpotlight()`. Playful/editorial/dense patterns offer distinct
+starting sequences, while standalone and live block attributes remain separate.
+Strict manifest checks, the 20 CLI tests and all-module lint pass; affected PHP
+files lint clean. A connected editor/browser/Woo provider acceptance run was not
+executed during this expansion.

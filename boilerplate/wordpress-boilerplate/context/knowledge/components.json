@@ -3938,7 +3938,22 @@
           "variable": "--agency-ui-collection-grid-color"
         },
         {
-          "affects": "item aspect ratio",
+          "affects": "section and minimal item description color",
+          "default": "var(--agency-ui-color-text-muted)",
+          "variable": "--agency-ui-collection-grid-description-color"
+        },
+        {
+          "affects": "section description font size",
+          "default": "var(--agency-ui-text-md)",
+          "variable": "--agency-ui-collection-grid-description-size"
+        },
+        {
+          "affects": "heading and section action gap",
+          "default": "var(--agency-ui-space-5)",
+          "variable": "--agency-ui-collection-grid-header-gap"
+        },
+        {
+          "affects": "item media aspect ratio",
           "default": "1",
           "variable": "--agency-ui-collection-grid-item-aspect-ratio"
         },
@@ -3953,7 +3968,7 @@
           "variable": "--agency-ui-collection-grid-item-border-radius"
         },
         {
-          "affects": "item color",
+          "affects": "overlay item color",
           "default": "var(--agency-ui-color-on-action)",
           "variable": "--agency-ui-collection-grid-item-color"
         },
@@ -3963,7 +3978,7 @@
           "variable": "--agency-ui-collection-grid-item-content-padding"
         },
         {
-          "affects": "items gap",
+          "affects": "items gap and header spacing",
           "default": "var(--agency-ui-space-6)",
           "variable": "--agency-ui-collection-grid-items-gap"
         },
@@ -3976,6 +3991,11 @@
           "affects": "padding",
           "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
           "variable": "--agency-ui-collection-grid-padding"
+        },
+        {
+          "affects": "rail item width",
+          "default": "20rem",
+          "variable": "--agency-ui-collection-grid-rail-item-width"
         },
         {
           "affects": "title font size",
@@ -3993,12 +4013,25 @@
           "variable": "--agency-ui-collection-grid-title-line-height"
         }
       ],
-      "description": "Image-led category cards with real collection links.",
+      "description": "Responsive collection links in grid, mosaic, manually scrollable rail or minimal layouts with optional supporting content.",
       "id": "collection-grid",
       "props": [
         {
+          "default": "grid",
+          "description": "Grid preserves the original overlay cards; mosaic features the first item, rail is user-scrollable and minimal places copy below media.",
+          "label": "Layout",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "grid",
+            "mosaic",
+            "rail",
+            "minimal"
+          ]
+        },
+        {
           "default": "transparent",
-          "description": "tone presentation setting.",
+          "description": "Transparent, muted or inverse section presentation.",
           "label": "Tone",
           "name": "tone",
           "type": "string",
@@ -4010,7 +4043,7 @@
         },
         {
           "default": "start",
-          "description": "align presentation setting.",
+          "description": "Align the section heading, description and optional action.",
           "label": "Align",
           "name": "align",
           "type": "string",
@@ -4021,7 +4054,7 @@
         },
         {
           "default": 3,
-          "description": "columns presentation setting.",
+          "description": "Desktop columns for grid, mosaic and minimal layouts. Rail controls its own item width.",
           "label": "Columns",
           "max": 4,
           "min": 1,
@@ -4031,25 +4064,54 @@
       ],
       "renderer": "modules/components/components/collection-grid/render.php",
       "review_depth": "static-extraction",
-      "sha256": "5bafa67f29108d737828cecc9da678a166f3001b7fef2ffc22287c4582448ef8",
+      "sha256": "db108ef2890fa6ec72af95934002a82dea45afe09dbabbc96449524944d4d7b5",
       "slots": {
+        "actionLabel": {
+          "default": "",
+          "format": "text",
+          "label": "Section action label",
+          "type": "string"
+        },
+        "actionUrl": {
+          "control": "url",
+          "default": "",
+          "format": "url",
+          "label": "Section action URL",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "Optional introduction displayed below the title.",
+          "format": "text",
+          "label": "Section description",
+          "type": "string"
+        },
+        "emptyText": {
+          "default": "No collections are available.",
+          "format": "text",
+          "label": "Empty message",
+          "type": "string"
+        },
         "items": {
           "default": [
             {
+              "alt": "",
               "count": "Explore the collection",
+              "description": "",
               "image": "",
               "title": "Everyday essentials",
               "url": "/collections/"
             }
           ],
+          "description": "Each item supports title, url, image, alt, count and description. Existing count content remains supported.",
           "format": "text",
-          "label": "Content",
+          "label": "Collection items",
           "type": "array"
         },
         "title": {
           "default": "Shop by category",
           "format": "text",
-          "label": "Content",
+          "label": "Section title",
           "type": "string"
         }
       },
@@ -5316,6 +5378,170 @@
       "source": "modules/components/components/drawer/component.json",
       "title": "Drawer",
       "usage": "agency_component('drawer', $props)",
+      "verified": false
+    },
+    {
+      "admin_surface": "agency-ui/editorial-story",
+      "category": "sections",
+      "customization": [
+        {
+          "affects": "soft and contrast background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-editorial-story-background"
+        },
+        {
+          "affects": "story body color",
+          "default": "var(--agency-ui-color-text-muted)",
+          "variable": "--agency-ui-editorial-story-body-color"
+        },
+        {
+          "affects": "section and story heading color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-editorial-story-color"
+        },
+        {
+          "affects": "section description color",
+          "default": "var(--agency-ui-color-text-muted)",
+          "variable": "--agency-ui-editorial-story-description-color"
+        },
+        {
+          "affects": "editorial row divider color",
+          "default": "var(--agency-ui-color-border)",
+          "variable": "--agency-ui-editorial-story-divider-color"
+        },
+        {
+          "affects": "story eyebrow color",
+          "default": "currentColor",
+          "variable": "--agency-ui-editorial-story-eyebrow-color"
+        },
+        {
+          "affects": "story eyebrow font size",
+          "default": "var(--agency-ui-text-xs)",
+          "variable": "--agency-ui-editorial-story-eyebrow-size"
+        },
+        {
+          "affects": "story content and media gap",
+          "default": "var(--agency-ui-space-8)",
+          "variable": "--agency-ui-editorial-story-gap"
+        },
+        {
+          "affects": "story spacing and header spacing",
+          "default": "var(--agency-ui-space-16)",
+          "variable": "--agency-ui-editorial-story-items-gap"
+        },
+        {
+          "affects": "story media radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-editorial-story-media-radius"
+        },
+        {
+          "affects": "story media aspect ratio",
+          "default": "4 / 3",
+          "variable": "--agency-ui-editorial-story-media-ratio"
+        },
+        {
+          "affects": "section padding",
+          "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-editorial-story-padding"
+        },
+        {
+          "affects": "section title font size",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-editorial-story-title-size"
+        },
+        {
+          "affects": "section title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-editorial-story-title-weight"
+        },
+        {
+          "affects": "section title line height",
+          "default": "var(--agency-ui-leading-heading)",
+          "variable": "--agency-ui-editorial-story-title-line-height"
+        }
+      ],
+      "description": "Repeatable editorial stories with eyebrow, title, body, media and actions in alternating, stacked or editorial layouts.",
+      "id": "editorial-story",
+      "props": [
+        {
+          "default": "alternating",
+          "description": "Alternating balances text and media, stacked uses a central reading column and editorial creates compact magazine rows.",
+          "label": "Layout",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "alternating",
+            "stacked",
+            "editorial"
+          ]
+        },
+        {
+          "default": "transparent",
+          "description": "Transparent, muted or inverse section presentation.",
+          "label": "Tone",
+          "name": "tone",
+          "type": "string",
+          "values": [
+            "transparent",
+            "soft",
+            "contrast"
+          ]
+        },
+        {
+          "default": "start",
+          "description": "Align section and story copy without changing the content-first mobile reading order.",
+          "label": "Align",
+          "name": "align",
+          "type": "string",
+          "values": [
+            "start",
+            "center"
+          ]
+        }
+      ],
+      "renderer": "modules/components/components/editorial-story/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "21479da5f3edc78b29f2bdf8c9d4c6a0efc64c8792ee303639d71a62dd922be2",
+      "slots": {
+        "description": {
+          "default": "",
+          "format": "text",
+          "label": "Section description",
+          "type": "string"
+        },
+        "emptyText": {
+          "default": "No stories are available.",
+          "format": "text",
+          "label": "Empty message",
+          "type": "string"
+        },
+        "items": {
+          "default": [
+            {
+              "actionLabel": "",
+              "actionUrl": "",
+              "alt": "",
+              "body": "Add an editorial update, behind-the-scenes note or lookbook story.",
+              "eyebrow": "Journal",
+              "image": "",
+              "title": "Tell your brand story"
+            }
+          ],
+          "description": "Each story supports eyebrow, title, body, image, alt, actionLabel and actionUrl. Actions render only with both a label and valid URL.",
+          "format": "text",
+          "label": "Story items",
+          "type": "array"
+        },
+        "title": {
+          "default": "Editorial stories",
+          "format": "text",
+          "label": "Section title",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/editorial-story/component.json",
+      "title": "Editorial story",
+      "usage": "agency_component('editorial-story', $props)",
       "verified": false
     },
     {
@@ -7748,6 +7974,280 @@
       "verified": false
     },
     {
+      "admin_surface": "agency-ui/logo-cloud",
+      "category": "sections",
+      "customization": [
+        {
+          "affects": "soft and contrast background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-logo-cloud-background"
+        },
+        {
+          "affects": "title and text logo color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-logo-cloud-color"
+        },
+        {
+          "affects": "logo and heading spacing",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-logo-cloud-gap"
+        },
+        {
+          "affects": "logo item background",
+          "default": "var(--agency-ui-color-surface)",
+          "variable": "--agency-ui-logo-cloud-item-background"
+        },
+        {
+          "affects": "logo item border color",
+          "default": "var(--agency-ui-color-border)",
+          "variable": "--agency-ui-logo-cloud-item-border-color"
+        },
+        {
+          "affects": "logo item radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-logo-cloud-item-radius"
+        },
+        {
+          "affects": "maximum image logo height",
+          "default": "3rem",
+          "variable": "--agency-ui-logo-cloud-logo-height"
+        },
+        {
+          "affects": "maximum image logo width",
+          "default": "10rem",
+          "variable": "--agency-ui-logo-cloud-logo-width"
+        },
+        {
+          "affects": "section padding",
+          "default": "var(--agency-ui-section-padding, var(--agency-ui-space-10)) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-logo-cloud-padding"
+        },
+        {
+          "affects": "rail item width",
+          "default": "15rem",
+          "variable": "--agency-ui-logo-cloud-rail-item-width"
+        },
+        {
+          "affects": "text logo size",
+          "default": "var(--agency-ui-text-lg)",
+          "variable": "--agency-ui-logo-cloud-text-size"
+        },
+        {
+          "affects": "text logo weight",
+          "default": "var(--agency-ui-weight-strong)",
+          "variable": "--agency-ui-logo-cloud-text-weight"
+        },
+        {
+          "affects": "section title font size",
+          "default": "var(--agency-ui-text-xl)",
+          "variable": "--agency-ui-logo-cloud-title-size"
+        },
+        {
+          "affects": "section title font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-logo-cloud-title-weight"
+        },
+        {
+          "affects": "section title line height",
+          "default": "var(--agency-ui-leading-heading)",
+          "variable": "--agency-ui-logo-cloud-title-line-height"
+        }
+      ],
+      "description": "Accessible text or image logos with optional links in grid, inline or manually scrollable rail layouts; never autoplays.",
+      "id": "logo-cloud",
+      "props": [
+        {
+          "default": "grid",
+          "description": "Grid uses fixed desktop columns, inline wraps naturally and rail is a user-controlled horizontal scroller.",
+          "label": "Layout",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "grid",
+            "rail",
+            "inline"
+          ]
+        },
+        {
+          "default": 4,
+          "description": "Desktop columns for the grid variant; small screens use two columns.",
+          "label": "Grid columns",
+          "max": 6,
+          "min": 2,
+          "name": "columns",
+          "type": "integer"
+        },
+        {
+          "default": "transparent",
+          "description": "Transparent, muted or inverse section presentation.",
+          "label": "Tone",
+          "name": "tone",
+          "type": "string",
+          "values": [
+            "transparent",
+            "soft",
+            "contrast"
+          ]
+        },
+        {
+          "default": "center",
+          "description": "Align the title, inline logos and logo content.",
+          "label": "Align",
+          "name": "align",
+          "type": "string",
+          "values": [
+            "start",
+            "center"
+          ]
+        }
+      ],
+      "renderer": "modules/components/components/logo-cloud/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "d29d12dad841b7e8cc1ff1164d656393cd42374286c342d2d5a10a4ea518ea34",
+      "slots": {
+        "emptyText": {
+          "default": "No logos are available.",
+          "format": "text",
+          "label": "Empty message",
+          "type": "string"
+        },
+        "items": {
+          "default": [
+            {
+              "alt": "",
+              "image": "",
+              "linkLabel": "",
+              "name": "Brand name",
+              "url": ""
+            }
+          ],
+          "description": "Each item supports name, image, alt, url and linkLabel. Image alt falls back to name; linkLabel optionally overrides the accessible link name.",
+          "format": "text",
+          "label": "Logo items",
+          "type": "array"
+        },
+        "title": {
+          "default": "Brands",
+          "description": "Use a factual client-authored heading; the component does not imply endorsements.",
+          "format": "text",
+          "label": "Section title",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/logo-cloud/component.json",
+      "title": "Logo cloud",
+      "usage": "agency_component('logo-cloud', $props)",
+      "verified": false
+    },
+    {
+      "admin_surface": "agency-ui/marquee",
+      "category": "sections",
+      "customization": [
+        {
+          "affects": "soft and contrast background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-marquee-background"
+        },
+        {
+          "affects": "ribbon text and link color",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-marquee-color"
+        },
+        {
+          "affects": "visual item divider color",
+          "default": "var(--agency-ui-color-border-strong)",
+          "variable": "--agency-ui-marquee-divider-color"
+        },
+        {
+          "affects": "item spacing",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-marquee-gap"
+        },
+        {
+          "affects": "item font size",
+          "default": "var(--agency-ui-text-sm)",
+          "variable": "--agency-ui-marquee-item-size"
+        },
+        {
+          "affects": "item font weight",
+          "default": "var(--agency-ui-weight-medium)",
+          "variable": "--agency-ui-marquee-item-weight"
+        },
+        {
+          "affects": "ribbon padding",
+          "default": "var(--agency-ui-space-3) var(--agency-ui-space-5)",
+          "variable": "--agency-ui-marquee-padding"
+        }
+      ],
+      "description": "Benefit or brand ribbon with static, manual-scroll and user-controlled smooth-motion variants; no autoplay, duplicated content or pause control is needed.",
+      "id": "marquee",
+      "props": [
+        {
+          "default": "static",
+          "description": "Static wraps content, scroll allows manual horizontal scrolling and motion only smooths user-initiated scrolling. No variant autoplays.",
+          "label": "Behavior",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "static",
+            "scroll",
+            "motion"
+          ]
+        },
+        {
+          "default": "soft",
+          "description": "Transparent, muted or inverse ribbon presentation.",
+          "label": "Tone",
+          "name": "tone",
+          "type": "string",
+          "values": [
+            "transparent",
+            "soft",
+            "contrast"
+          ]
+        },
+        {
+          "default": "center",
+          "description": "Align static items and item copy; overflowing scroll content remains reachable from its logical start.",
+          "label": "Align",
+          "name": "align",
+          "type": "string",
+          "values": [
+            "start",
+            "center"
+          ]
+        }
+      ],
+      "renderer": "modules/components/components/marquee/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "c06675279911b020308157b5f8a2cfbbfe07839391d1b9a9b8f3ebef09d698c4",
+      "slots": {
+        "items": {
+          "default": [
+            {
+              "label": "Add a benefit or brand message",
+              "url": ""
+            }
+          ],
+          "description": "Each item supports a label and optional URL. Plain strings are also accepted as labels. Content is rendered once for all users.",
+          "format": "text",
+          "label": "Ribbon items",
+          "type": "array"
+        },
+        "label": {
+          "default": "Highlights",
+          "description": "Names the ribbon for assistive technology without adding visible marketing copy.",
+          "format": "text",
+          "label": "Accessible region label",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/marquee/component.json",
+      "title": "Marquee",
+      "usage": "agency_component('marquee', $props)",
+      "verified": false
+    },
+    {
       "admin_surface": "agency-ui/media-gallery",
       "category": "sections",
       "customization": [
@@ -7808,14 +8308,54 @@
       "category": "sections",
       "customization": [
         {
-          "affects": "background",
+          "affects": "soft tone background",
           "default": "var(--agency-ui-color-surface-subtle)",
           "variable": "--agency-ui-newsletter-background"
+        },
+        {
+          "affects": "card background",
+          "default": "var(--agency-ui-color-surface)",
+          "variable": "--agency-ui-newsletter-card-background"
+        },
+        {
+          "affects": "card border color",
+          "default": "var(--agency-ui-color-border)",
+          "variable": "--agency-ui-newsletter-card-border-color"
+        },
+        {
+          "affects": "card radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-newsletter-card-radius"
         },
         {
           "affects": "color",
           "default": "var(--agency-ui-color-text)",
           "variable": "--agency-ui-newsletter-color"
+        },
+        {
+          "affects": "description color",
+          "default": "currentColor",
+          "variable": "--agency-ui-newsletter-description-color"
+        },
+        {
+          "affects": "provider form control spacing",
+          "default": "var(--agency-ui-space-3)",
+          "variable": "--agency-ui-newsletter-form-gap"
+        },
+        {
+          "affects": "content, form and media spacing",
+          "default": "var(--agency-ui-space-8)",
+          "variable": "--agency-ui-newsletter-gap"
+        },
+        {
+          "affects": "media radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-newsletter-media-radius"
+        },
+        {
+          "affects": "split media aspect ratio",
+          "default": "4 / 3",
+          "variable": "--agency-ui-newsletter-media-ratio"
         },
         {
           "affects": "padding",
@@ -7838,12 +8378,24 @@
           "variable": "--agency-ui-newsletter-title-line-height"
         }
       ],
-      "description": "Newsletter presentation shell; form slot must come from a configured form/provider.",
+      "description": "Inline, split or card newsletter shell with optional media and a provider-owned form slot; it never creates subscriptions or success states.",
       "id": "newsletter",
       "props": [
         {
+          "default": "inline",
+          "description": "Inline aligns copy and provider form, split adds a media column and card frames the complete signup region.",
+          "label": "Presentation",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "inline",
+            "split",
+            "card"
+          ]
+        },
+        {
           "default": "transparent",
-          "description": "tone presentation setting.",
+          "description": "Transparent, muted or inverse section presentation.",
           "label": "Tone",
           "name": "tone",
           "type": "string",
@@ -7855,7 +8407,7 @@
         },
         {
           "default": "start",
-          "description": "align presentation setting.",
+          "description": "Align newsletter copy and the form region.",
           "label": "Align",
           "name": "align",
           "type": "string",
@@ -7867,24 +8419,40 @@
       ],
       "renderer": "modules/components/components/newsletter/render.php",
       "review_depth": "static-extraction",
-      "sha256": "3fe73d1aed7f995ac383b7a28db8a021a3bbf63cf8e117cc14335e52291b504a",
+      "sha256": "f6379fb01339076f78e9383d1d8b0b23f274be67cbab72d33e4657718849abfb",
       "slots": {
         "description": {
           "default": "Get updates from the store.",
           "format": "text",
-          "label": "Content",
+          "label": "Description",
           "type": "string"
         },
         "form": {
+          "control": "textarea",
           "default": "<p>Configure a newsletter form before publishing.</p>",
+          "description": "Supply form markup from the configured newsletter provider. The component does not submit, store or confirm subscriptions.",
           "format": "form",
-          "label": "Content",
+          "label": "Provider-owned form",
+          "type": "string"
+        },
+        "image": {
+          "control": "url",
+          "default": "",
+          "format": "url",
+          "label": "Optional image URL",
+          "type": "string"
+        },
+        "imageAlt": {
+          "default": "",
+          "description": "Describe meaningful imagery; leave empty for decorative imagery.",
+          "format": "text",
+          "label": "Image alt text",
           "type": "string"
         },
         "title": {
           "default": "Join the list",
           "format": "text",
-          "label": "Content",
+          "label": "Title",
           "type": "string"
         }
       },
@@ -9241,6 +9809,169 @@
       "verified": false
     },
     {
+      "admin_surface": "agency-ui/product-comparison",
+      "category": "sections",
+      "customization": [
+        {
+          "affects": "space between section regions and stacked cards",
+          "default": "var(--agency-ui-space-5)",
+          "variable": "--agency-ui-product-comparison-gap"
+        },
+        {
+          "affects": "table cell padding",
+          "default": "var(--agency-ui-space-4)",
+          "variable": "--agency-ui-product-comparison-cell-padding"
+        },
+        {
+          "affects": "table and stacked card borders",
+          "default": "var(--agency-ui-color-border)",
+          "variable": "--agency-ui-product-comparison-border"
+        },
+        {
+          "affects": "product table header background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-product-comparison-header-background"
+        },
+        {
+          "affects": "stacked card radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-product-comparison-card-radius"
+        },
+        {
+          "affects": "product thumbnail square size",
+          "default": "var(--agency-ui-space-16)",
+          "variable": "--agency-ui-product-comparison-image-size"
+        },
+        {
+          "affects": "product thumbnail corner radius",
+          "default": "var(--agency-ui-radius-md)",
+          "variable": "--agency-ui-product-comparison-image-radius"
+        },
+        {
+          "affects": "scrollable narrow-screen table width",
+          "default": "42rem",
+          "variable": "--agency-ui-product-comparison-table-min-width"
+        },
+        {
+          "affects": "intro, feature values and supporting metadata",
+          "default": "var(--agency-ui-color-text-muted)",
+          "variable": "--agency-ui-product-comparison-muted"
+        },
+        {
+          "affects": "section title scale",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-product-comparison-title-size"
+        }
+      ],
+      "description": "Compare two to four caller-supplied products in an accessible table or stacked cards, including explicit unknown feature values and real destination links.",
+      "id": "product-comparison",
+      "props": [
+        {
+          "default": "table",
+          "description": "Semantic feature table or one stacked feature list per product.",
+          "label": "Variant",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "table",
+            "stacked"
+          ]
+        },
+        {
+          "default": true,
+          "description": "Render product images when a caller supplies valid image URLs.",
+          "label": "Show images",
+          "name": "showImages",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render the exact formatted price strings supplied with each product.",
+          "label": "Show prices",
+          "name": "showPrices",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render a product action only when both its label and URL are supplied.",
+          "label": "Show actions",
+          "name": "showActions",
+          "type": "boolean"
+        }
+      ],
+      "renderer": "modules/components/components/product-comparison/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "546ea42199834df4e1bab342fdb39ceb0da3a916c9be9a831fda77a77857afa4",
+      "slots": {
+        "caption": {
+          "control": "text",
+          "default": "Product feature comparison",
+          "description": "Visible caption that identifies the table in the table variant.",
+          "format": "text",
+          "label": "Table caption",
+          "type": "string"
+        },
+        "featureLabel": {
+          "control": "text",
+          "default": "Feature",
+          "description": "Accessible heading for the first table column.",
+          "format": "text",
+          "label": "Feature column label",
+          "type": "string"
+        },
+        "features": {
+          "control": "json",
+          "default": [],
+          "description": "Feature rows: label and values, with values aligned to product order. Strings and numbers display verbatim, booleans become Yes or No, and missing, null, blank or structured values display the unknown label.",
+          "label": "Features",
+          "type": "array"
+        },
+        "insufficientLabel": {
+          "control": "text",
+          "default": "Add between two and four products to compare.",
+          "description": "Neutral message shown instead of pretending that zero products or one product is a comparison.",
+          "format": "text",
+          "label": "Insufficient products message",
+          "type": "string"
+        },
+        "intro": {
+          "control": "textarea",
+          "default": "",
+          "description": "Optional safe rich-text introduction.",
+          "format": "html",
+          "label": "Introduction",
+          "type": "string"
+        },
+        "products": {
+          "control": "json",
+          "default": [],
+          "description": "Two to four ordered objects: name, url, image, imageAlt, price, priceValue, actionLabel and actionUrl. Only the first four valid products render.",
+          "label": "Products",
+          "type": "array"
+        },
+        "title": {
+          "control": "text",
+          "default": "Compare products",
+          "description": "Section heading.",
+          "format": "text",
+          "label": "Heading",
+          "type": "string"
+        },
+        "unknownLabel": {
+          "control": "text",
+          "default": "Not provided",
+          "description": "Honest fallback for absent or non-scalar feature data; never substitutes a fabricated value.",
+          "format": "text",
+          "label": "Unknown value label",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/product-comparison/component.json",
+      "title": "Product comparison",
+      "usage": "agency_component('product-comparison', $props)",
+      "verified": false
+    },
+    {
       "admin_surface": "agency-ui/product-detail",
       "category": "sections",
       "customization": [
@@ -10348,6 +11079,274 @@
       "verified": false
     },
     {
+      "admin_surface": "agency-ui/product-spotlight",
+      "category": "sections",
+      "customization": [
+        {
+          "affects": "space between media and editorial copy",
+          "default": "var(--agency-ui-space-8)",
+          "variable": "--agency-ui-product-spotlight-gap"
+        },
+        {
+          "affects": "vertical section padding",
+          "default": "var(--agency-ui-space-8)",
+          "variable": "--agency-ui-product-spotlight-padding-y"
+        },
+        {
+          "affects": "lead media corner radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-product-spotlight-media-radius"
+        },
+        {
+          "affects": "lead media aspect ratio",
+          "default": "4 / 5",
+          "variable": "--agency-ui-product-spotlight-media-ratio"
+        },
+        {
+          "affects": "secondary gallery column count",
+          "default": "4",
+          "variable": "--agency-ui-product-spotlight-gallery-columns"
+        },
+        {
+          "affects": "product title scale",
+          "default": "var(--agency-ui-text-3xl)",
+          "variable": "--agency-ui-product-spotlight-title-size"
+        },
+        {
+          "affects": "description and feature copy color",
+          "default": "var(--agency-ui-color-text-muted)",
+          "variable": "--agency-ui-product-spotlight-copy-color"
+        },
+        {
+          "affects": "nested price component scale",
+          "default": "var(--agency-ui-text-xl)",
+          "variable": "--agency-ui-product-spotlight-price-size"
+        },
+        {
+          "affects": "feature list separator",
+          "default": "var(--agency-ui-color-border)",
+          "variable": "--agency-ui-product-spotlight-feature-border"
+        },
+        {
+          "affects": "maximum stacked layout content width",
+          "default": "42rem",
+          "variable": "--agency-ui-product-spotlight-content-width"
+        }
+      ],
+      "description": "An editorial single-product feature with caller-supplied media, selling points, formatted prices and an optional link, form or safe custom action.",
+      "id": "product-spotlight",
+      "props": [
+        {
+          "default": "split",
+          "description": "Two-column feature, vertically stacked story or wider editorial layout.",
+          "label": "Variant",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "split",
+            "stacked",
+            "editorial"
+          ]
+        },
+        {
+          "default": "start",
+          "description": "Visually place split media before or after the copy without changing source order.",
+          "label": "Media position",
+          "name": "mediaPosition",
+          "type": "string",
+          "values": [
+            "start",
+            "end"
+          ]
+        },
+        {
+          "default": "portrait",
+          "description": "Aspect ratio for the lead image and its empty-media placeholder.",
+          "label": "Image ratio",
+          "name": "imageRatio",
+          "type": "string",
+          "values": [
+            "portrait",
+            "square",
+            "landscape"
+          ]
+        },
+        {
+          "default": true,
+          "description": "Render secondary gallery images when the caller supplies more than one image.",
+          "label": "Show gallery",
+          "name": "showGallery",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render the caller-supplied product feature list.",
+          "label": "Show features",
+          "name": "showFeatures",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render formatted price strings and optional pricing context when supplied.",
+          "label": "Show price",
+          "name": "showPrice",
+          "type": "boolean"
+        },
+        {
+          "default": "link",
+          "description": "Use an action URL, a caller-targeted POST form, or sanitized caller-provided action markup. This component never submits or activates anything itself.",
+          "label": "Action mode",
+          "name": "actionMode",
+          "type": "string",
+          "values": [
+            "link",
+            "form",
+            "content"
+          ]
+        },
+        {
+          "default": "",
+          "description": "Optional machine-readable numeric amount associated with the formatted current price.",
+          "label": "Current price value",
+          "name": "priceCurrentValue",
+          "type": "string"
+        },
+        {
+          "default": "",
+          "description": "Optional machine-readable numeric amount associated with the formatted comparison price.",
+          "label": "Compare price value",
+          "name": "priceCompareValue",
+          "type": "string"
+        }
+      ],
+      "renderer": "modules/components/components/product-spotlight/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "d5ea4632105427cc78935a1b812a463dd4eb5ab2667266ceeda7a3b58a7f59e5",
+      "slots": {
+        "actionContent": {
+          "control": "textarea",
+          "default": "",
+          "description": "Sanitized action or complete form markup used in content mode. It is presentation only and may include safe form controls.",
+          "format": "form",
+          "label": "Custom action content",
+          "type": "string"
+        },
+        "actionLabel": {
+          "control": "text",
+          "default": "View product",
+          "description": "Visible label for link and form actions. No action renders without its required URL or custom content.",
+          "format": "text",
+          "label": "Action label",
+          "type": "string"
+        },
+        "actionUrl": {
+          "control": "url",
+          "default": "",
+          "description": "Caller-supplied product, cart or other destination used in link mode.",
+          "format": "url",
+          "label": "Action URL",
+          "type": "string"
+        },
+        "badges": {
+          "control": "json",
+          "default": [],
+          "description": "Optional badge objects: label, tone, variant and iconName. Labels must describe caller-supplied product facts.",
+          "label": "Badges",
+          "type": "array"
+        },
+        "description": {
+          "control": "textarea",
+          "default": "",
+          "description": "Optional safe rich-text product story.",
+          "format": "html",
+          "label": "Description",
+          "type": "string"
+        },
+        "eyebrow": {
+          "control": "text",
+          "default": "",
+          "description": "Optional short editorial kicker above the product title.",
+          "format": "text",
+          "label": "Eyebrow",
+          "type": "string"
+        },
+        "features": {
+          "control": "json",
+          "default": [],
+          "description": "Feature objects: title, optional safe HTML description and optional shared icon name.",
+          "label": "Features",
+          "type": "array"
+        },
+        "formAction": {
+          "control": "url",
+          "default": "",
+          "description": "Caller-supplied POST endpoint used in form mode. The caller remains responsible for handling the request and commerce state.",
+          "format": "url",
+          "label": "Form action URL",
+          "type": "string"
+        },
+        "formFields": {
+          "control": "textarea",
+          "default": "",
+          "description": "Optional sanitized form-control markup, such as caller-provided product fields or nonces, rendered before the submit button.",
+          "format": "form",
+          "label": "Additional form fields",
+          "type": "string"
+        },
+        "gallery": {
+          "control": "json",
+          "default": [],
+          "description": "Ordered image objects: src, alt and optional width and height. The first valid image is the lead media; remaining images form a static gallery.",
+          "label": "Gallery",
+          "type": "array"
+        },
+        "priceCompare": {
+          "control": "text",
+          "default": "",
+          "description": "Optional genuine reference-price display string. Supply this only when the platform provides a valid comparison price.",
+          "format": "text",
+          "label": "Comparison price",
+          "type": "string"
+        },
+        "priceCurrent": {
+          "control": "text",
+          "default": "",
+          "description": "Payable price display string exactly as formatted by WooCommerce or the caller; no currency arithmetic is performed.",
+          "format": "text",
+          "label": "Current price",
+          "type": "string"
+        },
+        "priceNote": {
+          "control": "text",
+          "default": "",
+          "description": "Optional tax, unit-price or other pricing context supplied by the caller.",
+          "format": "text",
+          "label": "Price note",
+          "type": "string"
+        },
+        "priceOff": {
+          "control": "text",
+          "default": "",
+          "description": "Optional caller-calculated discount label.",
+          "format": "text",
+          "label": "Discount label",
+          "type": "string"
+        },
+        "title": {
+          "control": "text",
+          "default": "Product spotlight",
+          "description": "Product or campaign heading supplied by the caller.",
+          "format": "text",
+          "label": "Title",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/product-spotlight/component.json",
+      "title": "Product spotlight",
+      "usage": "agency_component('product-spotlight', $props)",
+      "verified": false
+    },
+    {
       "admin_surface": "agency-ui/progress",
       "category": "feedback",
       "customization": [
@@ -10547,6 +11546,61 @@
           "variable": "--agency-ui-promo-banner-color"
         },
         {
+          "affects": "campaign content width",
+          "default": "64rem",
+          "variable": "--agency-ui-promo-banner-content-width"
+        },
+        {
+          "affects": "description color",
+          "default": "currentColor",
+          "variable": "--agency-ui-promo-banner-description-color"
+        },
+        {
+          "affects": "content and media gap",
+          "default": "var(--agency-ui-space-8)",
+          "variable": "--agency-ui-promo-banner-gap"
+        },
+        {
+          "affects": "legal text size",
+          "default": "var(--agency-ui-text-xs)",
+          "variable": "--agency-ui-promo-banner-legal-size"
+        },
+        {
+          "affects": "media radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-promo-banner-media-radius"
+        },
+        {
+          "affects": "media aspect ratio",
+          "default": "4 / 3",
+          "variable": "--agency-ui-promo-banner-media-ratio"
+        },
+        {
+          "affects": "overlay minimum height",
+          "default": "clamp(20rem, 45vw, 34rem)",
+          "variable": "--agency-ui-promo-banner-min-height"
+        },
+        {
+          "affects": "offer color",
+          "default": "currentColor",
+          "variable": "--agency-ui-promo-banner-offer-color"
+        },
+        {
+          "affects": "offer text size",
+          "default": "var(--agency-ui-text-xl)",
+          "variable": "--agency-ui-promo-banner-offer-size"
+        },
+        {
+          "affects": "overlay background",
+          "default": "var(--agency-ui-color-overlay)",
+          "variable": "--agency-ui-promo-banner-overlay"
+        },
+        {
+          "affects": "overlay text color",
+          "default": "var(--agency-ui-color-on-action)",
+          "variable": "--agency-ui-promo-banner-overlay-color"
+        },
+        {
           "affects": "padding",
           "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
           "variable": "--agency-ui-promo-banner-padding"
@@ -10567,12 +11621,24 @@
           "variable": "--agency-ui-promo-banner-title-line-height"
         }
       ],
-      "description": "Reusable campaign copy and action.",
+      "description": "Campaign showcase with banner, split and image-overlay layouts, configurable offers, two actions and legal copy.",
       "id": "promo-banner",
       "props": [
         {
+          "default": "banner",
+          "description": "Banner preserves the original content-led presentation; split adds adjacent media and overlay places copy over media.",
+          "label": "Layout",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "banner",
+            "split",
+            "overlay"
+          ]
+        },
+        {
           "default": "transparent",
-          "description": "tone presentation setting.",
+          "description": "Transparent, muted or inverse campaign presentation.",
           "label": "Tone",
           "name": "tone",
           "type": "string",
@@ -10584,7 +11650,7 @@
         },
         {
           "default": "start",
-          "description": "align presentation setting.",
+          "description": "Align campaign copy and actions.",
           "label": "Align",
           "name": "align",
           "type": "string",
@@ -10596,36 +11662,252 @@
       ],
       "renderer": "modules/components/components/promo-banner/render.php",
       "review_depth": "static-extraction",
-      "sha256": "0442ceb4c19e04c995531d10c7d05951df52bc1078be96b536d3384f5d9efb64",
+      "sha256": "5c5df8880570c111e7661a3b18bb3dce20b966b8d56e24ec9c8e3ba6eaf23d19",
       "slots": {
         "actionLabel": {
           "default": "Explore",
           "format": "text",
-          "label": "Content",
+          "label": "Primary action label",
           "type": "string"
         },
         "actionUrl": {
+          "control": "url",
           "default": "/collections/",
           "format": "url",
-          "label": "Content",
+          "label": "Primary action URL",
           "type": "string"
         },
         "description": {
           "default": "Discover what is new.",
           "format": "text",
-          "label": "Content",
+          "label": "Description",
+          "type": "string"
+        },
+        "eyebrow": {
+          "default": "",
+          "format": "text",
+          "label": "Eyebrow",
+          "type": "string"
+        },
+        "image": {
+          "control": "url",
+          "default": "",
+          "format": "url",
+          "label": "Campaign image URL",
+          "type": "string"
+        },
+        "imageAlt": {
+          "default": "",
+          "description": "Describe meaningful campaign imagery; leave empty for decorative imagery.",
+          "format": "text",
+          "label": "Campaign image alt text",
+          "type": "string"
+        },
+        "legal": {
+          "control": "textarea",
+          "default": "",
+          "description": "Optional safe rich text for offer terms, eligibility and expiry details.",
+          "format": "html",
+          "label": "Legal content",
+          "type": "string"
+        },
+        "offer": {
+          "default": "",
+          "description": "Optional client-authored offer text; no discount is inferred or calculated.",
+          "format": "text",
+          "label": "Offer",
+          "type": "string"
+        },
+        "secondaryActionLabel": {
+          "default": "",
+          "format": "text",
+          "label": "Secondary action label",
+          "type": "string"
+        },
+        "secondaryActionUrl": {
+          "control": "url",
+          "default": "",
+          "format": "url",
+          "label": "Secondary action URL",
           "type": "string"
         },
         "title": {
           "default": "Explore the latest collection",
           "format": "text",
-          "label": "Content",
+          "label": "Title",
           "type": "string"
         }
       },
       "source": "modules/components/components/promo-banner/component.json",
       "title": "Promo banner",
       "usage": "agency_component('promo-banner', $props)",
+      "verified": false
+    },
+    {
+      "admin_surface": "agency-ui/purchase-options",
+      "category": "commerce",
+      "customization": [
+        {
+          "affects": "space between choices and group-level content",
+          "default": "var(--agency-ui-space-3)",
+          "variable": "--agency-ui-purchase-options-gap"
+        },
+        {
+          "affects": "radio card padding",
+          "default": "var(--agency-ui-space-4)",
+          "variable": "--agency-ui-purchase-options-option-padding"
+        },
+        {
+          "affects": "radio card corner radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-purchase-options-option-radius"
+        },
+        {
+          "affects": "resting option border",
+          "default": "var(--agency-ui-color-border)",
+          "variable": "--agency-ui-purchase-options-border"
+        },
+        {
+          "affects": "checked option border and native radio accent",
+          "default": "var(--agency-ui-color-action)",
+          "variable": "--agency-ui-purchase-options-selected-border"
+        },
+        {
+          "affects": "checked option background",
+          "default": "var(--agency-ui-color-accent-subtle)",
+          "variable": "--agency-ui-purchase-options-selected-background"
+        },
+        {
+          "affects": "description, metadata and group note color",
+          "default": "var(--agency-ui-color-text-muted)",
+          "variable": "--agency-ui-purchase-options-description-color"
+        },
+        {
+          "affects": "nested option price scale",
+          "default": "var(--agency-ui-text-lg)",
+          "variable": "--agency-ui-purchase-options-price-size"
+        },
+        {
+          "affects": "native radio dimensions",
+          "default": "var(--agency-ui-space-4)",
+          "variable": "--agency-ui-purchase-options-radio-size"
+        },
+        {
+          "affects": "disabled option opacity",
+          "default": "0.62",
+          "variable": "--agency-ui-purchase-options-disabled-opacity"
+        }
+      ],
+      "description": "Present caller-defined one-time, subscription or bundle choices as native radios without selecting a subscription, starting billing or changing commerce state.",
+      "id": "purchase-options",
+      "props": [
+        {
+          "default": "radio-cards",
+          "description": "Detailed selectable cards or dense native-radio rows. Both variants retain identical form semantics.",
+          "label": "Variant",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "radio-cards",
+            "compact"
+          ]
+        },
+        {
+          "default": "purchase_option",
+          "description": "Caller-supplied radio group name. Use a unique name for each product or form context.",
+          "label": "Field name",
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "default": [],
+          "description": "Option objects: value, label, type, plain-text description, price, priceValue, comparePrice, comparePriceValue, priceNote, meta, badge, badgeTone and disabled. type may be one-time, subscription, bundle or custom; all text and prices are supplied by the caller.",
+          "label": "Options",
+          "name": "options",
+          "type": "array"
+        },
+        {
+          "default": "",
+          "description": "Explicit value to check. Empty checks nothing; the component never assumes a first option or activates a subscription.",
+          "label": "Selected value",
+          "name": "selected",
+          "type": "string"
+        },
+        {
+          "default": false,
+          "description": "Disable the complete native fieldset and every radio.",
+          "label": "Disabled",
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "description": "Mark each radio as required so the surrounding caller-owned form can enforce a choice.",
+          "label": "Required",
+          "name": "required",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render optional plain-text option descriptions.",
+          "label": "Show descriptions",
+          "name": "showDescription",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render exact caller-formatted prices and pricing notes without calculating recurring charges.",
+          "label": "Show prices",
+          "name": "showPrice",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render optional caller-provided option metadata.",
+          "label": "Show metadata",
+          "name": "showMeta",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render optional caller-provided badges; no best-value or availability badge is inferred.",
+          "label": "Show badges",
+          "name": "showBadge",
+          "type": "boolean"
+        }
+      ],
+      "renderer": "modules/components/components/purchase-options/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "0d27a78010dd21ae3b926ac179789bcabe003ef25e427ea3edaf793346be6bf8",
+      "slots": {
+        "emptyLabel": {
+          "control": "text",
+          "default": "No purchase options available.",
+          "description": "Neutral status shown when no valid options are supplied.",
+          "format": "text",
+          "label": "Empty label",
+          "type": "string"
+        },
+        "legend": {
+          "control": "text",
+          "default": "Purchase options",
+          "description": "Accessible fieldset legend.",
+          "format": "text",
+          "label": "Legend",
+          "type": "string"
+        },
+        "note": {
+          "control": "textarea",
+          "default": "",
+          "description": "Optional safe rich-text context. Any availability, billing or renewal language must come from the live adapter.",
+          "format": "html",
+          "label": "Group note",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/purchase-options/component.json",
+      "title": "Purchase options",
+      "usage": "agency_component('purchase-options', $props)",
       "verified": false
     },
     {
@@ -11480,6 +12762,303 @@
       "source": "modules/components/components/rating/component.json",
       "title": "Rating summary",
       "usage": "agency_component('rating', $props)",
+      "verified": false
+    },
+    {
+      "admin_surface": "agency-ui/reviews-section",
+      "category": "sections",
+      "customization": [
+        {
+          "affects": "space between summary, reviews and pagination",
+          "default": "var(--agency-ui-space-6)",
+          "variable": "--agency-ui-reviews-section-gap"
+        },
+        {
+          "affects": "summary panel background",
+          "default": "var(--agency-ui-color-surface-subtle)",
+          "variable": "--agency-ui-reviews-section-summary-background"
+        },
+        {
+          "affects": "summary panel and review card radius",
+          "default": "var(--agency-ui-radius-card)",
+          "variable": "--agency-ui-reviews-section-summary-radius"
+        },
+        {
+          "affects": "visible average score scale",
+          "default": "var(--agency-ui-text-3xl)",
+          "variable": "--agency-ui-reviews-section-average-size"
+        },
+        {
+          "affects": "distribution bar height",
+          "default": "var(--agency-ui-space-2)",
+          "variable": "--agency-ui-reviews-section-bar-height"
+        },
+        {
+          "affects": "filled distribution bars",
+          "default": "var(--agency-ui-color-rating)",
+          "variable": "--agency-ui-reviews-section-bar-color"
+        },
+        {
+          "affects": "distribution bar tracks",
+          "default": "var(--agency-ui-color-surface)",
+          "variable": "--agency-ui-reviews-section-bar-track"
+        },
+        {
+          "affects": "review and card separators",
+          "default": "var(--agency-ui-color-border)",
+          "variable": "--agency-ui-reviews-section-border"
+        },
+        {
+          "affects": "review metadata and state copy",
+          "default": "var(--agency-ui-color-text-muted)",
+          "variable": "--agency-ui-reviews-section-muted"
+        },
+        {
+          "affects": "review media thumbnail square size",
+          "default": "var(--agency-ui-space-16)",
+          "variable": "--agency-ui-reviews-section-media-size"
+        },
+        {
+          "affects": "summary and review card padding",
+          "default": "var(--agency-ui-card-padding)",
+          "variable": "--agency-ui-reviews-section-card-padding"
+        },
+        {
+          "affects": "section title scale",
+          "default": "var(--agency-ui-text-2xl)",
+          "variable": "--agency-ui-reviews-section-title-size"
+        }
+      ],
+      "description": "A caller-fed review region with rating summaries, distributions, verified and source metadata, media, explicit request states and URL-only actions or pagination.",
+      "id": "reviews-section",
+      "props": [
+        {
+          "default": "summary",
+          "description": "Summary-led review list, framed review cards or a story-led editorial grid.",
+          "label": "Layout",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "summary",
+            "cards",
+            "editorial"
+          ]
+        },
+        {
+          "default": "ready",
+          "description": "Caller-controlled state. Precedence is loading, error, empty, then ready; ready with no valid reviews also resolves to empty.",
+          "label": "Request state",
+          "name": "state",
+          "type": "string",
+          "values": [
+            "ready",
+            "loading",
+            "error",
+            "empty"
+          ]
+        },
+        {
+          "default": 0,
+          "description": "Numeric score used only when a visible average score is also supplied; defaults never fabricate a rated product.",
+          "label": "Average rating value",
+          "max": 5,
+          "min": 0,
+          "name": "average",
+          "step": 0.1,
+          "type": "number"
+        },
+        {
+          "default": true,
+          "description": "Render the score and distribution panel in ready state when summary data exists.",
+          "label": "Show summary",
+          "name": "showSummary",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render caller-supplied rating distribution rows inside the summary.",
+          "label": "Show distribution",
+          "name": "showDistribution",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Show a verified badge only for reviews explicitly marked verified by the caller.",
+          "label": "Show verified metadata",
+          "name": "showVerified",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render supplied review dates and optional machine-readable datetime values.",
+          "label": "Show dates",
+          "name": "showDates",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render caller-supplied source labels and optional source URLs.",
+          "label": "Show sources",
+          "name": "showSources",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Render review image lists supplied by the caller.",
+          "label": "Show review media",
+          "name": "showMedia",
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "description": "Show the review action link in ready and empty states when both its label and URL are supplied.",
+          "label": "Show review action",
+          "name": "showAction",
+          "type": "boolean"
+        }
+      ],
+      "renderer": "modules/components/components/reviews-section/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "c0c959821dd224f73087e36b63fa3b928aa544be45c4eb409f09948f95b1fb9e",
+      "slots": {
+        "actionLabel": {
+          "control": "text",
+          "default": "Write a review",
+          "description": "Label for an optional URL-only action.",
+          "format": "text",
+          "label": "Review action label",
+          "type": "string"
+        },
+        "actionUrl": {
+          "control": "url",
+          "default": "",
+          "description": "Destination for the review action. No form, submission or authentication behavior is created.",
+          "format": "url",
+          "label": "Review action URL",
+          "type": "string"
+        },
+        "averageScore": {
+          "control": "text",
+          "default": "",
+          "description": "Locale-formatted average score. Empty suppresses the score and stars rather than displaying an invented zero rating.",
+          "format": "text",
+          "label": "Visible average score",
+          "type": "string"
+        },
+        "distribution": {
+          "control": "json",
+          "default": [],
+          "description": "Ordered rows: stars from 1 to 5, non-negative count and optional percent. Missing percentages are derived from supplied counts; totals of zero produce empty bars.",
+          "label": "Rating distribution",
+          "type": "array"
+        },
+        "emptyLabel": {
+          "control": "text",
+          "default": "No reviews yet.",
+          "description": "Neutral message in empty state.",
+          "format": "text",
+          "label": "Empty message",
+          "type": "string"
+        },
+        "errorMessage": {
+          "control": "text",
+          "default": "Reviews could not be loaded.",
+          "description": "Caller-controlled error explanation shown instead of summary or review content.",
+          "format": "text",
+          "label": "Error message",
+          "type": "string"
+        },
+        "intro": {
+          "control": "textarea",
+          "default": "",
+          "description": "Optional safe rich-text introduction.",
+          "format": "html",
+          "label": "Introduction",
+          "type": "string"
+        },
+        "loadingLabel": {
+          "control": "text",
+          "default": "Loading reviews\u2026",
+          "description": "Polite status announcement in loading state. The caller owns the request.",
+          "format": "text",
+          "label": "Loading message",
+          "type": "string"
+        },
+        "nextLabel": {
+          "control": "text",
+          "default": "More reviews",
+          "description": "Accessible label for the optional next-page URL.",
+          "format": "text",
+          "label": "Next page label",
+          "type": "string"
+        },
+        "nextUrl": {
+          "control": "url",
+          "default": "",
+          "description": "Next review page destination supplied by the caller.",
+          "format": "url",
+          "label": "Next page URL",
+          "type": "string"
+        },
+        "previousLabel": {
+          "control": "text",
+          "default": "Previous reviews",
+          "description": "Accessible label for the optional previous-page URL.",
+          "format": "text",
+          "label": "Previous page label",
+          "type": "string"
+        },
+        "previousUrl": {
+          "control": "url",
+          "default": "",
+          "description": "Previous review page destination supplied by the caller.",
+          "format": "url",
+          "label": "Previous page URL",
+          "type": "string"
+        },
+        "retryLabel": {
+          "control": "text",
+          "default": "Try again",
+          "description": "Label for an optional error-state destination.",
+          "format": "text",
+          "label": "Retry label",
+          "type": "string"
+        },
+        "retryUrl": {
+          "control": "url",
+          "default": "",
+          "description": "Caller-provided error recovery URL; no automatic request or retry is performed.",
+          "format": "url",
+          "label": "Retry URL",
+          "type": "string"
+        },
+        "reviewCount": {
+          "control": "text",
+          "default": "",
+          "description": "Visible caller-formatted review count associated with the average.",
+          "format": "text",
+          "label": "Review count",
+          "type": "string"
+        },
+        "reviews": {
+          "control": "json",
+          "default": [],
+          "description": "Review objects: author, rating, title, safe HTML body, date, optional datetime, verified, optional verifiedLabel, source, optional sourceUrl, and media objects with src, alt, width and height. No testimonials are provided by default.",
+          "label": "Reviews",
+          "type": "array"
+        },
+        "title": {
+          "control": "text",
+          "default": "Customer reviews",
+          "description": "Section heading; defaults contain no testimonial content.",
+          "format": "text",
+          "label": "Heading",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/reviews-section/component.json",
+      "title": "Reviews section",
+      "usage": "agency_component('reviews-section', $props)",
       "verified": false
     },
     {
@@ -15318,10 +16897,10 @@
       "verified": false
     }
   ],
-  "count": 77,
+  "count": 84,
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "5a1c0a1f6f1ecacce22fababe24351298ad3850d41644e6a468fbad6ad32c463"
+  "source_fingerprint": "0359d2415705b462cbfb3315075d10c4fcc351d72355ef80d1eab1891ba2405f"
 }

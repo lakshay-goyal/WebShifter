@@ -1,17 +1,21 @@
 ---
 name: ecom-design
-description: Create responsive WordPress page compositions and editable brand tokens from client assets.
+description: Create responsive WordPress art direction and parametric page compositions from client facts, moodboard and reusable block components.
 ---
 
 # WordPress design
 
 Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress ownership and verification](../../harness/PLATFORM.md). All client inputs, outputs, evidence and state live under repository-root `context/`. Read `context/project.json`, `state/run.json` and `handoff.md`, then retrieve only the relevant inventory entries and source. Respect `AGENTS.md` and owning module instructions. Update state, evidence, questions and handoff after meaningful progress; workers return results to the sole state-writing coordinator.
 
-Visually inspect all images in `context/assets/moodboard/` in bounded batches, recording file hashes, source/rights if supplied, observations and intended influence. Use PRD audience/genre and actual product assets; reference artwork is not automatically licensed to publish. Produce `context/design/brief.md`, `tokens.json`, `page-map.json`, `component-map.json` and `state-matrix.md`.
+Visually inspect all supported images in `context/assets/moodboard/` in bounded batches before choosing a direction. Write `context/design/reference-observations.json` using the harness schema/template: cover each image by exact repository-relative path and current SHA-256, with actual visual observations, intended inspiration/use, rights status and provenance. Empty moodboards may omit it or contain an explicit empty `images` array. Reference artwork is study material, not automatically licensed to publish; do not copy, trace or embed its artwork, logo, photography, illustration or trade dress.
 
-Retrieve matching component and section entries from the generated registry before inspecting owning code. Compose `agency-ui/*` and live `agency-storefront/*` blocks; preserve native Woo cart/checkout. Define mobile/tablet/desktop layouts, fluid text/image behavior, keyboard/touch interactions and loading/empty/error/validation/out-of-stock states. Identify editable copy, media, layout, typography, spacing and palette controls through Site Editor or custom inspector/settings UI.
+Select one primary art direction from PRD audience/genre, actual product assets and requirements; never average the references into a generic reskin. Name the primary reference/rationale and use secondary references only for documented compatible gaps. Choose distinct composition, typography, imagery, density and motion decisions—not merely new colors—with concrete responsive and reduced-motion behavior. Produce `context/design/brief.md`, `tokens.json`, `page-map.json`, `component-map.json` and `state-matrix.md`.
 
-Generate client token fragments with packages/design-tokens, pass the client fragment explicitly via --tokens to apply-theme.mjs, and inspect actual Site Editor overrides. Static tokens are defaults; client-editable changes must persist and propagate at runtime. A redesign cannot require a code deployment for routine content or brand edits. Validate in a concrete preview; use Figma when requested, with review status recorded.
+Retrieve matching component and section entries from the generated registry before inspecting owning code. Compose `agency-ui/*` and live `agency-storefront/*` blocks; preserve native Woo cart/checkout. Map compositions to actual block variations, attributes, PHP/template slots, block supports and semantic tokens; do not invent controls or copy React prop names into WordPress adapters. Define mobile/tablet/desktop layouts, fluid text/image behavior, keyboard/touch interactions and loading/empty/error/validation/out-of-stock states. Identify editable copy, media, layout, typography, spacing and palette controls through Site Editor or custom inspector/settings UI. If existing parameters cannot carry the primary direction, specify a bounded parametric module/theme extension instead of reverting to a generic starter composition.
+
+Generate client token fragments with packages/design-tokens, pass the client fragment explicitly via --tokens to apply-theme.mjs, and inspect actual Site Editor overrides. Static tokens are defaults; client-editable changes must persist and propagate at runtime. A redesign cannot require a code deployment for routine content or brand edits.
+
+Before generating the full page set, produce concrete desktop and mobile hero previews plus representative product and collection grid previews using the selected real variations, attributes, slots, tokens and client imagery. Obtain dated human approval of those key compositions and the primary direction before generating every remaining page; record exceptions and reapproval after direction changes. Do not self-certify approval. Use Figma when requested, with review status recorded.
 
 ## Complexity budget
 

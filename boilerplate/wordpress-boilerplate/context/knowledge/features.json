@@ -193,7 +193,7 @@
         }
       ],
       "review_depth": "static-extraction",
-      "sha256": "54c7ffaee181d9566de4be554c213097ab1317f96ffe43af012f384c89aaf5e2",
+      "sha256": "9385cca334a1c2a614ebccca52135170225ff87f1b4ea8bf19d78db4c6b68326",
       "source": "modules/commerce/lib/Collections.php",
       "verified": false
     },
@@ -820,6 +820,10 @@
           "parameters": "int $productId, array $overrides = []"
         },
         {
+          "name": "productSpotlight",
+          "parameters": "int $productId, array $overrides = []"
+        },
+        {
           "name": "productGrid",
           "parameters": "array $query = [], array $overrides = []"
         },
@@ -877,7 +881,7 @@
         }
       ],
       "review_depth": "static-extraction",
-      "sha256": "3aade760351dcbf93af323946c45350841e1c1461cc0306fcc9f0ae72973ce48",
+      "sha256": "23b640f2cc805b6c935dfa6000d7492745e6e4b548fe0c3ce9a74597cab6e02d",
       "source": "modules/commerce/lib/Templates.php",
       "verified": false
     },
@@ -982,5 +986,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "5a1c0a1f6f1ecacce22fababe24351298ad3850d41644e6a468fbad6ad32c463"
+  "source_fingerprint": "0359d2415705b462cbfb3315075d10c4fcc351d72355ef80d1eab1891ba2405f"
 }

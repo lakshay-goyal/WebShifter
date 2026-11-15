@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "hero": {
     "layouts": [
       "split",
@@ -98,7 +98,90 @@
       "max": 12
     },
     "notes": [
-      "States present adapter data; no network or purchase success is simulated by production components."
-    ]
+      "States present adapter data; no network or purchase success is simulated by production components.",
+      "WordPress carousel is the native equivalent of React rail; list remains a native extension."
+    ],
+    "wordpress_aliases": {
+      "rail": "carousel"
+    }
+  },
+  "families": {
+    "collection_grid": {
+      "react_source": "collection-grid.tsx",
+      "react_type": "CollectionGridVariant",
+      "wordpress_component": "collection-grid",
+      "variants": ["grid", "mosaic", "rail", "minimal"]
+    },
+    "editorial_story": {
+      "react_source": "editorial-story.tsx",
+      "react_type": "EditorialStoryVariant",
+      "wordpress_component": "editorial-story",
+      "variants": ["alternating", "stacked", "editorial"]
+    },
+    "campaign": {
+      "react_source": "promo-showcase.tsx",
+      "react_type": "PromoShowcaseVariant",
+      "wordpress_component": "promo-banner",
+      "variants": ["split", "overlay", "banner"]
+    },
+    "logo_cloud": {
+      "react_source": "logo-cloud.tsx",
+      "react_type": "LogoCloudVariant",
+      "wordpress_component": "logo-cloud",
+      "variants": ["grid", "rail", "inline"]
+    },
+    "marquee": {
+      "react_source": "marquee.tsx",
+      "react_type": "MarqueeMode",
+      "wordpress_component": "marquee",
+      "variants": ["static", "scroll", "motion"],
+      "notes": [
+        "Static is the default on both platforms. React motion is opt-in autoplay with pause/resume and reduced-motion handling.",
+        "WordPress motion only smooths intentional user scrolling; it does not implement autoplay. Do not treat the shared variant name as proof of identical motion behavior."
+      ]
+    },
+    "newsletter": {
+      "react_source": "newsletter.tsx",
+      "react_type": "NewsletterVariant",
+      "wordpress_component": "newsletter",
+      "variants": ["inline", "split", "card"]
+    },
+    "product_comparison": {
+      "react_source": "product-comparison.tsx",
+      "react_type": "ProductComparisonVariant",
+      "wordpress_component": "product-comparison",
+      "variants": ["table", "cards"],
+      "wordpress_aliases": {
+        "cards": "stacked"
+      }
+    },
+    "product_detail": {
+      "react_source": "product-detail.tsx",
+      "react_type": "ProductDetailVariant",
+      "wordpress_component": "product-detail",
+      "variants": ["split", "stacked", "editorial"]
+    },
+    "product_spotlight": {
+      "react_source": "product-spotlight.tsx",
+      "react_type": "ProductSpotlightVariant",
+      "wordpress_component": "product-spotlight",
+      "variants": ["split", "stacked", "editorial"]
+    },
+    "purchase_options": {
+      "react_source": "purchase-options.tsx",
+      "react_type": "PurchaseOptionsVariant",
+      "wordpress_component": "purchase-options",
+      "variants": ["radio-cards", "compact"],
+      "notes": [
+        "Presentation and native radio semantics only. Actual selling plans, bundles, eligibility, forms and billing belong to platform integrations."
+      ]
+    },
+    "reviews_section": {
+      "react_source": "reviews-section.tsx",
+      "react_type": "ReviewsSectionVariant",
+      "wordpress_component": "reviews-section",
+      "variants": ["summary", "cards", "editorial"],
+      "state_precedence": ["loading", "error", "empty", "ready"]
+    }
   }
 }

@@ -1,33 +1,35 @@
 {
   "id": "promo-banner",
   "title": "Promo banner",
-  "description": "Reusable campaign copy and action.",
+  "description": "Campaign showcase with banner, split and image-overlay layouts, configurable offers, two actions and legal copy.",
   "category": "sections",
   "icon": "layout",
-  "version": "1.1.0",
+  "keywords": ["campaign", "promotion", "offer", "banner", "sale"],
+  "version": "1.2.0",
   "props": [
+    {
+      "name": "variant",
+      "label": "Layout",
+      "type": "string",
+      "default": "banner",
+      "values": ["banner", "split", "overlay"],
+      "description": "Banner preserves the original content-led presentation; split adds adjacent media and overlay places copy over media."
+    },
     {
       "name": "tone",
       "label": "Tone",
       "type": "string",
       "default": "transparent",
-      "description": "tone presentation setting.",
-      "values": [
-        "transparent",
-        "soft",
-        "contrast"
-      ]
+      "values": ["transparent", "soft", "contrast"],
+      "description": "Transparent, muted or inverse campaign presentation."
     },
     {
       "name": "align",
       "label": "Align",
       "type": "string",
       "default": "start",
-      "description": "align presentation setting.",
-      "values": [
-        "start",
-        "center"
-      ]
+      "values": ["start", "center"],
+      "description": "Align campaign copy and actions."
     }
   ],
   "slots": {
@@ -35,25 +37,74 @@
       "type": "string",
       "default": "Explore the latest collection",
       "format": "text",
-      "label": "Content"
+      "label": "Title"
     },
     "description": {
       "type": "string",
       "default": "Discover what is new.",
       "format": "text",
-      "label": "Content"
+      "label": "Description"
     },
     "actionLabel": {
       "type": "string",
       "default": "Explore",
       "format": "text",
-      "label": "Content"
+      "label": "Primary action label"
     },
     "actionUrl": {
       "type": "string",
       "default": "/collections/",
       "format": "url",
-      "label": "Content"
+      "control": "url",
+      "label": "Primary action URL"
+    },
+    "image": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "control": "url",
+      "label": "Campaign image URL"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Campaign image alt text",
+      "description": "Describe meaningful campaign imagery; leave empty for decorative imagery."
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Eyebrow"
+    },
+    "offer": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Offer",
+      "description": "Optional client-authored offer text; no discount is inferred or calculated."
+    },
+    "secondaryActionLabel": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Secondary action label"
+    },
+    "secondaryActionUrl": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "control": "url",
+      "label": "Secondary action URL"
+    },
+    "legal": {
+      "type": "string",
+      "default": "",
+      "format": "html",
+      "control": "textarea",
+      "label": "Legal content",
+      "description": "Optional safe rich text for offer terms, eligibility and expiry details."
     }
   },
   "customization": [
@@ -66,6 +117,61 @@
       "variable": "--agency-ui-promo-banner-color",
       "default": "var(--agency-ui-color-text)",
       "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-content-width",
+      "default": "64rem",
+      "affects": "campaign content width"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-description-color",
+      "default": "currentColor",
+      "affects": "description color"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-gap",
+      "default": "var(--agency-ui-space-8)",
+      "affects": "content and media gap"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-legal-size",
+      "default": "var(--agency-ui-text-xs)",
+      "affects": "legal text size"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-media-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "media radius"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-media-ratio",
+      "default": "4 / 3",
+      "affects": "media aspect ratio"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-min-height",
+      "default": "clamp(20rem, 45vw, 34rem)",
+      "affects": "overlay minimum height"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-offer-color",
+      "default": "currentColor",
+      "affects": "offer color"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-offer-size",
+      "default": "var(--agency-ui-text-xl)",
+      "affects": "offer text size"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-overlay",
+      "default": "var(--agency-ui-color-overlay)",
+      "affects": "overlay background"
+    },
+    {
+      "variable": "--agency-ui-promo-banner-overlay-color",
+      "default": "var(--agency-ui-color-on-action)",
+      "affects": "overlay text color"
     },
     {
       "variable": "--agency-ui-promo-banner-padding",
@@ -89,6 +195,17 @@
     }
   ],
   "examples": [
-    {}
+    {},
+    {
+      "variant": "split",
+      "eyebrow": "Seasonal edit",
+      "offer": "Add your current offer",
+      "secondaryActionLabel": "Read the details",
+      "secondaryActionUrl": "/collections/"
+    },
+    {
+      "variant": "overlay",
+      "legal": "<p>Add applicable terms and conditions.</p>"
+    }
   ]
 }

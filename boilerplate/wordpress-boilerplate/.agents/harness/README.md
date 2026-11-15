@@ -40,6 +40,7 @@ context/
   services/                      marketplace comparison and integration contracts
   catalog/                       normalized/import plans and ID ledger
   design/editability.json         admin editor -> persistence -> runtime bindings
+  design/reference-observations.json  required when supported moodboard images exist
   decisions/                     rationale and supersession
   state/run.json                 recoverable snapshot
   state/events.jsonl             authoritative append-only progress events
@@ -160,7 +161,13 @@ CI runs pack and harness regression checks. Platform application checks remain i
 
 ## Client-specific parametric design
 
-Follow [the client design contract](DESIGN.md). Design approval now requires
+Follow [the client design contract](DESIGN.md). Design approval requires
 `client-design.json`, component/state mappings and named design review evidence.
-Run `bun run harness:design`; verification and release must prove the implementation
+When the moodboard contains supported images, `reference-observations.json` must cover
+every image by exact path/hash, observations, intended use and rights/provenance;
+an empty moodboard may omit it or use an empty manifest. Use the schema and worked
+example under `schemas/` and `templates/`. Select one primary direction and obtain
+human approval of desktop/mobile hero and product/collection grid previews before
+generating the remaining pages. Run `bun run harness:design`; later design checkpoints
+repeat reference validation, and verification/release must prove the implementation
 matches the approved client direction and responsive/state rules.

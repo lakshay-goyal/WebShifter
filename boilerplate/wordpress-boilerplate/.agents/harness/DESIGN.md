@@ -16,24 +16,51 @@ record an open question and inclusive provisional direction. Do not infer gender
 from names/photos or map women/men to preset colors, typography or usability.
 Do not collect individual shoppers' sensitive data to choose a design.
 
-Compare the proposal with the starter/default (and agency-owned public references
-where useful). Document at least two non-color design decisions tied to real
-requirements: typography, composition, imagery, density, content, interaction or
-motion. Reuse a suitable pattern when justified; do not force novelty, add gratuitous
-animations, or copy another client's private designs. Human review judges whether
-the direction fits; a JSON validator cannot judge originality or audience fit.
+Inspect every supported moodboard image before choosing a direction. Record
+`context/design/reference-observations.json` from
+`.agents/harness/templates/reference-observations.example.json`, with one entry per
+image containing its exact repository-relative path, current SHA-256, observed visual
+facts, intended inspiration/use, rights status and provenance. Supported extensions
+are `.avif`, `.gif`, `.jpeg`, `.jpg`, `.png`, `.svg` and `.webp` (case-insensitive,
+including nested folders). The CLI rejects omitted images, extra/stale or duplicate
+paths, path escapes, malformed entries and changed hashes. An empty moodboard needs
+no manifest for backward compatibility; an explicit `{"schema_version":1,"images":[]}`
+is also valid. Unsupported documents still need intake treatment, not fake image
+entries. The validator checks coverage and record integrity; a reviewer checks that
+observations are real and provenance claims are supported.
+
+Translate references into abstract design principles, not copied artwork, logos,
+layouts, photography, illustrations or trade dress. Never embed or trace reference
+artwork. Rights to inspect a reference are not rights to publish it; approved brand
+and catalog assets remain separate. Select **one primary art direction** grounded in
+the audience, catalog and requirements. Do not average all references into a generic
+reskin: name the primary reference/rationale in brief.md and use secondary references
+only for explicitly documented, compatible gaps.
+
+Compare the primary proposal with the starter/default and other genuinely different
+options where useful. Explicitly choose distinct, requirement-linked composition,
+typography, imagery, density and motion decisions, rather than varying only color;
+interaction/content decisions may supplement these. Include concrete breakpoints,
+image crops/aspect ratios, type roles/scale, spacing rhythm and reduced-motion
+behavior. Reuse a suitable pattern when justified; do not force novelty or gratuitous
+animation. Human review judges originality, direction coherence and audience fit;
+JSON validation and reference counts do not.
 
 Write `context/design/client-design.json` using the worked example in
 `.agents/harness/templates/client-design.example.json`. Replace every example
 value with client facts. It is not automatically copied into client context.
 Also write brief.md, tokens.json, page-map.json, component-map.json and
-state-matrix.md. Map every selected page/section/component, requirement and
-platform source, actual supported props/slots, token bindings, live data reader,
-admin persistence and responsive/state behavior. Search inventory first and read
-the source; use reuse -> configure -> extend -> custom, with reasons for gaps.
-The machine-readable contract records the selected reusable component families;
-component-map.json records the full compositions and adapter differences.
-New custom component sources may be planned at design time; they must exist by implementation.
+state-matrix.md, plus the conditional reference-observations.json above. Map every
+selected page/section/component, requirement and platform source to **actual supported
+variants, props/slots and semantic token bindings**, plus live data reader, admin
+persistence and responsive/state behavior. Search inventory first and read the source;
+record exact variant/slot/token names and composition values rather than aspirational
+prop names. Use reuse -> configure -> extend -> custom, with reasons for gaps; if the
+library cannot express the primary direction, plan a bounded parametric extension or
+client-specific composition instead of silently flattening the design into a default.
+The machine-readable contract records selected reusable component families;
+component-map.json records full compositions and adapter differences. New custom
+component sources may be planned at design time; they must exist by implementation.
 
 ## Parametric component rules
 
@@ -56,6 +83,15 @@ New custom component sources may be planned at design time; they must exist by i
 
 ## Client presentation and implementation handoff
 
+Before generating the full page set, produce a concrete desktop **and** mobile hero
+plus representative product and collection grids using the chosen real component
+variants, slots, tokens, imagery and content limits. Show the relevant breakpoints,
+not merely a resized desktop screenshot. Obtain and record dated human approval of
+that primary direction and these key compositions before generating every remaining
+page; record reviewers, artifacts, unresolved exceptions and any required reapproval.
+An agent checklist or passing validator is not human approval. A changed primary
+direction or approved key composition invalidates dependent approval and previews.
+
 Use low fidelity for uncertain hierarchy/flows, with rationale when skipped.
 Provide high-fidelity desktop/mobile key pages and a browse -> product -> cart ->
 purchase prototype when Figma is requested. Include a curated brand/component
@@ -70,8 +106,10 @@ without a real deliverable. Designs must respect the chosen platform's capabilit
 ## Enforced gates and evidence
 
 `bun run harness:design` validates required design artifacts, client identity,
-audience/gender decision, requirement links, non-color decisions, selected component
-sources/parameters, mobile/desktop and core states. `design` checkpoint evidence
+conditional moodboard reference coverage/hashes/paths, audience/gender decision,
+requirement links, non-color decisions, selected component sources/parameters,
+mobile/desktop and core states; later design-dependent checkpoints use the same
+reference validator. `design` checkpoint evidence
 must include check IDs `audience-fit`, `brand-differentiation`,
 `parameter-contracts`, `responsive-states`. Attach the concrete preview,
 reference comparison and review record under context/evidence with real hashes.
@@ -86,7 +124,26 @@ results. Existing editability gates still require admin save/readback and runtim
 propagation. A build, SSR render or token-parity check does not replace visual proof.
 Input changes already invalidate design and downstream stages through the design
 fingerprint. Version 2.1 requires older clients to supply these records and rerun
-approval/verification; it does not silently certify old approvals.
+approval/verification; it does not silently certify old approvals. Version 2.2
+adds exact moodboard path/hash observations and structured library recipes; older
+clients with reference images must add coverage and revalidate design.
+
+## Expanded storefront library handoff
+
+Read `docs/architecture/expressive-commerce.md` before selecting sections. The
+version-2 component contract and four non-client-specific sequence recipes are in
+`packages/components/contracts/` (Shopify) or `modules/components/contracts/`
+(WordPress). Use them as structured candidates in page-map/component-map rather
+than inventing unsupported variants. A recipe is not a final client design or a
+substitute for original assets/content.
+
+Shopify's structured home composition is validated by
+`packages/commerce-core/src/home-layout.ts` and rendered by
+`apps/storefront/app/components/sections/home-sections.tsx`. Preserve stable IDs,
+repeatable families, server validation and loader-owned data. Legacy CSV settings
+remain supported. WordPress uses native blocks/patterns and Woo adapters; map
+`agency-storefront/*` limits separately from standalone `agency-ui/*` content.
+Never fake a provider to complete a recipe.
 
 ## Component contract regression checks
 
