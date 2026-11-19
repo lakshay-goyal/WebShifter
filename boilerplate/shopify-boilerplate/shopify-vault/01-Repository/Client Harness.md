@@ -1,7 +1,7 @@
 ---
 title: "Client generation harness"
 type: "repository"
-updated: "2026-11-15"
+updated: "2026-11-20"
 status: "guidance"
 summary: "Local stage skills, source inventories, isolated client context and evidence-gated delivery."
 sources: []
@@ -64,3 +64,31 @@ contract and native slot mappings; exposed the fixed Hero/Button values as token
 documented consumed hooks across all WordPress families; and added explicit
 ProductGrid request states. See `docs/architecture/design-system-audit.md` and the
 component package README for regression commands and browser fixture scope.
+
+## Three-input builds and asset readiness (2026-11-20)
+
+Harness v2.3 adds [.agents/harness/THREE-INPUTS.md](../../.agents/harness/THREE-INPUTS.md)
+and a reusable [guidelines.md template](../../.agents/harness/templates/guidelines.md).
+The three human-authored groups are business intake, references/wireframes and
+guidelines. The agent compiles the asset production plan, questions, requirements,
+client design and `context/design/build-readiness.json`; these are generated outputs.
+
+The new `validate-readiness` command checks exact input/source hashes, client and
+architecture identity, declared asset rights/approval records, assumptions and
+commercial/access/integration dependencies. Planning can continue with missing
+assets. `--launch` rejects prototype targets and unresolved declared essentials;
+passed verify/release checkpoints invoke it. Design requires the readiness and
+asset-plan artifacts. Existing clients must supply them and revalidate; no old
+approval or live provider behavior is inferred.
+
+The reusable Hero primitive and saved section adapter expose different capabilities.
+Layered campaign artwork or unusual typography may require a scoped section plus
+schema, editor/persistence and runtime changes. Follow the approved direction rather
+than silently replacing it with a default. Reference screenshots do not supply
+publishable product photography, legal policies, payment setup or manufacturing rules.
+Native WordPress remains PHP/Gutenberg/WooCommerce; a headless TypeScript consumer
+is separate work. Shopify remains Hydrogen/TypeScript with Shopify-owned commerce.
+
+The CLI validates record integrity and declared blockers; scope completeness, visual
+quality, genuine approval and real provider success still need review and observed
+evidence. A protocol test suite does not prove reference-level UI generation.

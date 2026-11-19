@@ -1,5 +1,8 @@
 # Delivery workflow, version 2
 
+Version 2.3: follow [the three-input build contract](THREE-INPUTS.md) for the reusable
+`guidelines.md`, generated asset/readiness plan, architecture choice and prototype/launch gates.
+
 Use Python 3.10+ on macOS/Linux. Canonical skills remain in `.agents/skills`; all client artifacts live in `context`. The CLI is cooperative local tooling. Do not record provider, browser or device success without observing it.
 
 ## Six milestones

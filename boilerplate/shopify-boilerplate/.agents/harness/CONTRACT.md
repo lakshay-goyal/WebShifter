@@ -1,5 +1,8 @@
 # Harness execution contract
 
+Version 2.3: follow [the three-input build contract](THREE-INPUTS.md) for the reusable
+`guidelines.md`, generated asset/readiness plan, architecture choice and prototype/launch gates.
+
 Version 2: [WORKFLOW.md](WORKFLOW.md) defines current milestones, required outputs, evidence subjects, per-slice history and release acceptance; it supersedes older evidence examples below.
 
 All client context lives in `context/` at the repository root. Skills and deterministic tools live in `.agents/`. Read the root and nearest AGENTS.md, this contract, PLATFORM.md, `context/project.json`, `context/state/run.json`, `context/handoff.md` and the relevant requirement/task before editing. Use `python3 .agents/harness/cli.py resume` to inspect current state; use the inventory query before re-exploring source.

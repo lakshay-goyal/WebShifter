@@ -24,7 +24,8 @@
     "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
     "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
     "test:client-readiness": "bun test tests/client-readiness && python3 tests/client-readiness/test_admin_database.py",
-    "harness:design": "python3 .agents/harness/cli.py validate-design"
+    "harness:design": "python3 .agents/harness/cli.py validate-design",
+    "harness:readiness": "python3 .agents/harness/cli.py validate-readiness"
   },
   "devDependencies": {
     "@shopify/cli": "5.0.1",

@@ -1,5 +1,6 @@
 import importlib.util, json, tempfile, unittest
 from pathlib import Path
+from tests.readiness_fixture import seed_readiness
 from unittest.mock import patch
 spec=importlib.util.spec_from_file_location('review_cli',Path(__file__).resolve().parents[1]/'cli.py');h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
 class ReviewRegressions(unittest.TestCase):
@@ -62,6 +63,7 @@ class ReviewRegressions(unittest.TestCase):
   self.put('context/requirements.json',req);self.put('context/tasks.json',tasks)
   source=self.root/'context/intake/PRD.md';source.write_text('1. Client can edit brand and hero')
   self.put('context/intake-coverage.json',{'sources':[{'path':'context/intake/PRD.md','sha256':h.digest(source.read_bytes()),'sections':['1'],'status':'read'}]})
+  seed_readiness(self.root,business='context/intake/PRD.md')
   for name in ['client-profile.json','catalog/import-plan.json','composition.json','bootstrap.json','design/tokens.json','design/page-map.json','knowledge/index.json']:self.put('context/'+name,{'fixture':True})
   self.put('context/composition.json',{'services':[]})
   self.put('context/catalog/validation.json',{'outcome':'passed','scope':'product'})

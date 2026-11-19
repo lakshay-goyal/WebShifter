@@ -299,13 +299,14 @@
         "harness:design": "python3 .agents/harness/cli.py validate-design",
         "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
         "harness:find": "python3 .agents/harness/inventory.py --find",
+        "harness:readiness": "python3 .agents/harness/cli.py validate-readiness",
         "harness:scan": "python3 .agents/harness/cli.py scan",
         "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
         "test": "turbo run test",
         "test:client-readiness": "bun test tests/client-readiness && python3 tests/client-readiness/test_admin_database.py",
         "typecheck": "turbo run typecheck"
       },
-      "sha256": "a0f26c7da3ce0736c7cd2c193da5ea7d84ab60f4d5eb969d22d07f76ff00f709",
+      "sha256": "3fbf1fb871ddb3e29e5ecb1ecd0f6142a8e81ee53b2f5c8c35b3017f693e5add",
       "source": "package.json",
       "verified": false
     },
@@ -809,5 +810,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "dd45acdc9e00415cf466b7be10fa9eb1d0adc29ee0802d50c8d1ddcda9075a3a"
+  "source_fingerprint": "8fd56fd9608a1cb0f31934f56c934f565d5197c23401e8d0f9b6af49b5bedd0c"
 }

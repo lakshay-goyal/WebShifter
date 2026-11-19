@@ -1,5 +1,8 @@
 # Local client delivery harness
 
+Version 2.3: follow [the three-input build contract](THREE-INPUTS.md) for the reusable
+`guidelines.md`, generated asset/readiness plan, architecture choice and prototype/launch gates.
+
 Read [the version 2 workflow](WORKFLOW.md) for six milestones, immutable slice history, current acceptance records and required output contracts.
 
 This repository includes 18 executable-agent skill workflows and a dependency-free Python CLI for context, inventory, validation, evidence gates and worker accounting. The agent executes the skills; the CLI does not spawn language models, automatically choose providers, run a browser or deploy a client on its own. No client-specific application or provider is installed until its PRD and target environment are supplied.

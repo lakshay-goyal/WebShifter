@@ -5,8 +5,8 @@
     "section_source_files": 21,
     "section_types": 26,
     "services": 18,
-    "source_files": 739,
-    "tests": 30
+    "source_files": 746,
+    "tests": 31
   },
   "files": [
     "components.json",
@@ -23,5 +23,5 @@
   "platform": "shopify",
   "read_first": "Use find <query> for a small packet; load individual records then owning source.",
   "schema_version": 1,
-  "source_fingerprint": "dd45acdc9e00415cf466b7be10fa9eb1d0adc29ee0802d50c8d1ddcda9075a3a"
+  "source_fingerprint": "8fd56fd9608a1cb0f31934f56c934f565d5197c23401e8d0f9b6af49b5bedd0c"
 }

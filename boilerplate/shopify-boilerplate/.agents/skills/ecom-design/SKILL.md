@@ -28,6 +28,21 @@ justify brand choices beyond color and use real component parameters/tokens/slot
 Preserve the approved direction through implementation; review actual responsive
 UI and states using the named evidence checks before delivery.
 
+## Assets and client-specific composition
+
+Follow [THREE-INPUTS.md](../../harness/THREE-INPUTS.md) and compile
+`context/design/build-readiness.json` plus `asset-plan.md` from the three inputs.
+Run `bun run harness:readiness` and report its launch blockers. Missing media permits
+labeled structural previews; it does not establish final art direction fidelity.
+Specify original scene layers, mobile crops, font licenses, product truth, generation
+permission and a production owner per asset. Generate authorized decorative assets
+only with available tools; record unavailable dependencies. Use the guidelines'
+customer task to choose hierarchy, type, rhythm and imagery; recipes are candidates,
+not niche presets. Map unsupported signature work to bounded custom compositions
+and real admin fields. Include a representative PDP/purchase state and signature
+scene alongside the required hero/grid previews; identify provisional media and
+required final-media review. Never invent photos, product details or client approval.
+
 ## Commit suggestion
 
 End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.

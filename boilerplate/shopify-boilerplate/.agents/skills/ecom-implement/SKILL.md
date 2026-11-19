@@ -26,6 +26,17 @@ justify brand choices beyond color and use real component parameters/tokens/slot
 Preserve the approved direction through implementation; review actual responsive
 UI and states using the named evidence checks before delivery.
 
+## Preserve art direction through the real adapter
+
+Read [the three-input contract](../../harness/THREE-INPUTS.md) and the approved
+asset/component plan. A primitive's flexible media slot does not imply the saved
+page-composition schema exposes that slot. If the direction needs multiple layers,
+oversized type or a new section, extend its typed schema, server validation, admin
+editor/persistence and runtime consumer together, or implement a bounded client
+composition with the same editable fields. Do not silently reduce it to the starter
+hero. On WordPress, native PHP/Gutenberg remains the default; a requested headless
+TypeScript consumer is explicit additional implementation scope.
+
 ## Commit suggestion
 
 End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.

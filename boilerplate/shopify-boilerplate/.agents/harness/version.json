@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "minimum_python": "3.10",
   "supported_os": [
     "macOS",
@@ -18,6 +18,10 @@
     "schemas/requirements.schema.json",
     "schemas/tasks.schema.json",
     "schemas/client-design.schema.json",
-    "schemas/reference-observations.schema.json"
+    "schemas/reference-observations.schema.json",
+    "readiness.py",
+    "schemas/build-readiness.schema.json",
+    "templates/guidelines.md",
+    "THREE-INPUTS.md"
   ]
 }
