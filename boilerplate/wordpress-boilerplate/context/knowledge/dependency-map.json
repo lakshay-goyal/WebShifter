@@ -128,5 +128,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "0359d2415705b462cbfb3315075d10c4fcc351d72355ef80d1eab1891ba2405f"
+  "source_fingerprint": "6ffcb4456ab97534ee617a3129b42372a8371c879e1616002015920a4496cb60"
 }

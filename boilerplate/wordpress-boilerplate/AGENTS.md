@@ -129,3 +129,5 @@ genuine organisational network.
 - Run `bun run harness:check` and `bun run harness:test` after harness changes. Stage state and worker leases use the local CLI; only the coordinator writes shared state.
 
 - Client-specific design and parametric reuse follow `.agents/harness/DESIGN.md`; run `bun run harness:design` and retain audience, brand differentiation and responsive/state evidence.
+
+- Three-input client builds follow `.agents/harness/THREE-INPUTS.md`. Use its `templates/guidelines.md`; derive asset-plan/build-readiness records rather than asking clients to author harness JSON. `harness:design` requires these outputs; verify/release reject prototype readiness and unresolved declared launch dependencies.

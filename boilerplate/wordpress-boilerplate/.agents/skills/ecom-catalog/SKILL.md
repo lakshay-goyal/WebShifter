@@ -17,6 +17,14 @@ Medium step: normally 1–2 supporting subfolders; apply shared folder/worker gu
 
 Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
 
+## Product truth and design dependencies
+
+Use [the three-input contract](../../harness/THREE-INPUTS.md) to connect product media
+and category-specific facts to the asset/readiness plan. Keep synthetic prototype
+fixtures visibly separate from the live catalog. An estimated product count and
+"a colleague will provide it" are dependencies, not importable catalog data.
+Preserve authentic variant appearance, materials, dimensions, prices and stock.
+
 ## Commit suggestion
 
 End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.

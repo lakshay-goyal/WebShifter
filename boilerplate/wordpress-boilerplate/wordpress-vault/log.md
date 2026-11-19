@@ -193,3 +193,24 @@ moodboard coverage. Reconciled the `sections` schema category. Strict checks,
 20 CLI tests, all-module lint, PHP syntax, generated catalogue/sync and 85 harness
 regressions pass (two Shopify-only skips). No new live editor/browser/provider
 acceptance run is claimed.
+
+## [2026-11-20] decision | Three-input client generation and launch readiness
+
+Reviewed the local harness, component/section adapter boundary and agency-supplied
+reference collection. Added the v2.3 three-input workflow, guidelines template,
+generated asset/readiness plan, exact input/media hash checks and prototype/launch
+separation. Updated intake/design/catalog/implementation/verification skills and
+Client Harness note/index. No client application, store, provider or deployment was
+created; no private client questionnaire was copied into this template vault.
+Validation results and review limits are recorded in the sibling boilerplate audit
+`harness-evaluation-2026-11-20.md`.
+
+## [2026-11-20] lint | Three-input harness upgrade verified
+
+Installed pack/link/JSON checks and all 91 harness regressions passed (WordPress
+retains two platform-specific skips). Design-system contracts and strict vault lint
+passed with zero errors/warnings; shared runtime parity is exact at v2.3.0.
+Refreshed source catalogs. Reviewed repo-audit drift against the intentional harness,
+skill, root-rule and package-script changes, reconciled Client Harness/index/log,
+and captured a new immutable repository baseline. No client UI or live provider
+acceptance was performed.

@@ -75,6 +75,7 @@
         "harness:design": "python3 .agents/harness/cli.py validate-design",
         "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
         "harness:find": "python3 .agents/harness/inventory.py --find",
+        "harness:readiness": "python3 .agents/harness/cli.py validate-readiness",
         "harness:scan": "python3 .agents/harness/cli.py scan",
         "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
         "setup": "bun bin/agency.mjs setup",
@@ -84,7 +85,7 @@
         "typecheck": "bun run check",
         "wp": "bun bin/agency.mjs wp"
       },
-      "sha256": "b304b9aa8860893a203d7f9563774c0b071dc9c3bab36850c6adfd2b1033f4ba",
+      "sha256": "cd1021cd556e68726d5b85aa3db1cae5118bb6230387f24b610e39652c17f7f8",
       "source": "package.json",
       "verified": false
     },
@@ -326,5 +327,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "0359d2415705b462cbfb3315075d10c4fcc351d72355ef80d1eab1891ba2405f"
+  "source_fingerprint": "6ffcb4456ab97534ee617a3129b42372a8371c879e1616002015920a4496cb60"
 }

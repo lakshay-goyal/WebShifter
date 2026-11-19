@@ -2,6 +2,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from tests.readiness_fixture import seed_readiness
 from unittest.mock import patch
 from pathlib import Path
 
@@ -114,6 +115,7 @@ class HarnessTests(unittest.TestCase):
             record=h.read_json(self.root/rel);record['checks'] += [{**record['checks'][0],'id':check,'name':check} for check in ['client-design-match','responsive-states']];self.write(rel,record)
         return rel
     def ready_until(self,stage):
+        seed_readiness(self.root)
         self.write('context/acceptance.json',{'fixture':True})
         self.write('context/review.json',{'reviewer_id':'independent-fixture','independent':True,'findings':[]})
         contract=h.read_json(Path(h.__file__).parent/'templates/client-design.example.json');contract['client_id']='acme';contract['components'][0]['source']='context/design/brief.md'

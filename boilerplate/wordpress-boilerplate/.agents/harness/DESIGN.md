@@ -1,5 +1,8 @@
 # Client design and component reuse contract
 
+Version 2.3: follow [the three-input build contract](THREE-INPUTS.md) for the reusable
+`guidelines.md`, generated asset/readiness plan, architecture choice and prototype/launch gates.
+
 Use one shared commerce language with platform-native adapters. Reuse behavior,
 semantic tokens, composition contracts and accessibility rules; make brand,
 content, imagery, hierarchy and selected layouts specific to the client.

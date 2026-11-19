@@ -404,10 +404,20 @@ def validate_reference_observations(root):
     return manifest
 
 
+def validate_build_readiness(root, launch=False):
+    spec=importlib.util.spec_from_file_location('harness_readiness',Path(__file__).with_name('readiness.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    try:
+        return module.validate(root, schema_errors, inside, read_json, launch=launch)
+    except (ValueError, OSError) as exc:
+        raise HarnessError(str(exc)) from exc
+
+
 def validate_design_contract(root, implemented=False):
     """Validate design accountability, not visual quality; evidence review supplies that."""
     root=Path(root)
     validate_reference_observations(root)
+    validate_build_readiness(root)
     contract=read_json(root/'context/design/client-design.json')
     errors=schema_errors(contract,'client-design')
     if errors: raise HarnessError('; '.join(errors))
@@ -453,7 +463,7 @@ STAGE_OUTPUTS={
  'explore':['knowledge/index.json'], 'intake':['intake-coverage.json','client-profile.json','questions.md'],
  'catalog':['catalog/validation.json','catalog/import-plan.json'], 'scope':['feature-matrix.json','composition.json'],
  'marketplace':['services/marketplace-decisions.json'], 'scaffold':['bootstrap.json'],
- 'design':['design/brief.md','design/tokens.json','design/page-map.json','design/client-design.json','design/component-map.json','design/state-matrix.md'],
+ 'design':['design/brief.md','design/tokens.json','design/page-map.json','design/client-design.json','design/component-map.json','design/state-matrix.md','design/build-readiness.json','design/asset-plan.md'],
  'admin-model':['design/editability.json'], 'plan':['test-plan.md'],
  'review':['review.json'], 'verify':['acceptance.json'], 'release':['release-manifest.json']}
 
@@ -727,6 +737,7 @@ def checkpoint(root,stage,status,evidence=None):
             if STAGES.index(stage)>STAGES.index('design'):
                 validate_stage_outputs(root,'design')
                 if STAGES.index(stage)>=STAGES.index('implement'): validate_design_contract(root,implemented=True)
+            if stage in {'verify','release'}: validate_build_readiness(root,launch=True)
         state['stages'][stage]={'status':status,'evidence':evidence,'evidence_sha256':digest(inside(root,evidence).read_bytes()) if evidence else None,'updated_at':now(),'outputs':{'context/'+path:digest(inside(root,'context/'+path).read_bytes()) for path in STAGE_OUTPUTS.get(stage,[]) if inside(root,'context/'+path).is_file()}}
         state.setdefault('history',[]).append({'stage':stage,**state['stages'][stage]})
         if status!='passed':
@@ -829,6 +840,8 @@ def main(argv=None):
     sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('init');p.add_argument('--client',required=True);p.add_argument('--platform',choices=['shopify','wordpress'])
     for command in ['scan','status','resume','validate','fingerprint','validate-editability-plan','validate-design']: sub.add_parser(command)
+    readiness=sub.add_parser('validate-readiness')
+    readiness.add_argument('--launch',action='store_true',help='Reject prototype targets and unresolved launch inputs')
     p=sub.add_parser('audit-editability');p.add_argument('--strict',action='store_true')
     p=sub.add_parser('checkpoint');p.add_argument('--stage',required=True);p.add_argument('--status',required=True,choices=sorted(STATUSES));p.add_argument('--evidence')
     p=sub.add_parser('record-evidence');p.add_argument('--stage',required=True);p.add_argument('--artifact',required=True);p.add_argument('--check',required=True);p.add_argument('--task',action='append',default=[]);p.add_argument('--requirement',action='append',default=[]);p.add_argument('--out',required=True);p.add_argument('--test-mode',choices=['expected_red','regression']);p.add_argument('--command');p.add_argument('--exit-code',type=int);p.add_argument('--expected-failure')
@@ -845,6 +858,7 @@ def main(argv=None):
         elif args.command=='scan':
             path=Path(__file__).with_name('inventory.py');spec=importlib.util.spec_from_file_location('harness_inventory',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             with state_lock(root): result=module.scan(root)
+        elif args.command=='validate-readiness': result=validate_build_readiness(root,launch=args.launch)
         elif args.command=='validate-design':
             validate_stage_outputs(root,'design');result={'outcome':'passed'}
         elif args.command in {'validate','validate-editability-plan'}:

@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "0359d2415705b462cbfb3315075d10c4fcc351d72355ef80d1eab1891ba2405f",
+  "source_fingerprint": "6ffcb4456ab97534ee617a3129b42372a8371c879e1616002015920a4496cb60",
   "tests": [
     {
       "execution": "not_run",
@@ -16,10 +16,19 @@
     },
     {
       "execution": "not_run",
+      "id": ".agents/harness/tests/readiness_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e95e0a6650b7cb1363fc2f1e8f3be23ad3c605b3afdb24118eb973477701d837",
+      "source": ".agents/harness/tests/readiness_fixture.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
       "id": ".agents/harness/tests/test_cli.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "4bb5dde9f0cb95bf290ff173629310347cd7e91f1b2e1b3f4d76c9cc249b5b6c",
+      "sha256": "6d8093c96bbe5593ccae71fe32ad3db176817b1a9dcccac0faadf44285c303af",
       "source": ".agents/harness/tests/test_cli.py",
       "verified": false
     },
@@ -28,7 +37,7 @@
       "id": ".agents/harness/tests/test_review_regressions.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "6b5e439645a0e4caee4178cd6406eba8cc3cb503266fefa6f532d3caa7bc41b1",
+      "sha256": "8d0956ad328f59a45811c81cf1b807471740d6dfa19ce83c26b1b0994ebfc833",
       "source": ".agents/harness/tests/test_review_regressions.py",
       "verified": false
     },

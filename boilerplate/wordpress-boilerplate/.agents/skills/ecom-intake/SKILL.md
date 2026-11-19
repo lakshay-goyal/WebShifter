@@ -23,6 +23,16 @@ justify brand choices beyond color and use real component parameters/tokens/slot
 Preserve the approved direction through implementation; review actual responsive
 UI and states using the named evidence checks before delivery.
 
+## Three-input compilation
+
+Follow [THREE-INPUTS.md](../../harness/THREE-INPUTS.md). Read the original business
+intake and `context/intake/guidelines.md`, then reconcile references without turning
+visual motifs into functional requirements. Separate confirmed facts, proposed
+defaults and unresolved launch rules. Derive the build-readiness record with design;
+the client supplies three input groups, not the harness JSON. Preserve all requested
+services while distinguishing agreed launch scope from exploratory checkboxes.
+Record the actual native/headless architecture and explicit TypeScript expectations.
+
 ## Commit suggestion
 
 End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.

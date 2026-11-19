@@ -261,3 +261,5 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 - [[01-Repository/Client Harness]] — v2.1 client-specific audience/design/parameter contracts and evidence gates; audit at `docs/architecture/design-system-audit.md`.
 
 - [[01-Repository/Client Harness]] — v2.2 moodboard path/hash coverage, expressive-library recipes and early human visual approval gates.
+
+- [[01-Repository/Client Harness]] — v2.3 three-input compilation, reusable guidelines, asset dependencies and prototype/launch readiness gates.

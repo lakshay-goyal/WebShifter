@@ -26,6 +26,16 @@ justify brand choices beyond color and use real component parameters/tokens/slot
 Preserve the approved direction through implementation; review actual responsive
 UI and states using the named evidence checks before delivery.
 
+## Launch input and final-media acceptance
+
+Run `bun run harness:readiness --launch` as well as the existing evidence gates;
+prototype targets and unresolved declared essentials cannot pass final acceptance.
+Review completeness against all selected requirements: `blocks_launch: false` is
+not a way to waive an essential. Recheck rendered crops, type, layouts and loading
+behavior after replacing provisional media. The record validator establishes source
+integrity and declared readiness only; inspect actual assets, approvals and provider
+results before accepting their claims.
+
 ## Commit suggestion
 
 End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.

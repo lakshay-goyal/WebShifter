@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from tests.readiness_fixture import seed_readiness
 
 HERE=Path(__file__).parent
 spec=importlib.util.spec_from_file_location('design_cli',HERE/'cli.py')
@@ -12,7 +13,8 @@ h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
 class DesignTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
-        h.initialize(self.root,'pilot','wordpress')
+        h.initialize(self.root,'pilot','shopify')
+        seed_readiness(self.root)
         h.atomic_json(self.root/'context/requirements.json',[{'id':'R1'}])
         self.contract=h.read_json(HERE/'templates/client-design.example.json')
         self.contract['client_id']='pilot'
