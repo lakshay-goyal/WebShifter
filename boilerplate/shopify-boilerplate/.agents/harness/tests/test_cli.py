@@ -30,6 +30,35 @@ class HarnessTests(unittest.TestCase):
             for field in value.get('fields',[]): field.setdefault('surfaces',['web'])
         p=self.root/name; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text(json.dumps(value)); return p
+    def test_record_evidence_dispatch_preserves_test_command(self):
+        from contextlib import redirect_stdout, redirect_stderr
+        from io import StringIO
+        artifact=self.root/'context/evidence/dispatch.log'
+        artifact.write_text('test command exited successfully')
+        output='context/evidence/dispatch.json'
+        args=['--root',str(self.root),'record-evidence','--stage','test',
+              '--artifact','context/evidence/dispatch.log','--check','cli-dispatch',
+              '--out',output,'--test-mode','regression','--command','bun test',
+              '--exit-code','0']
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            self.assertEqual(h.main(args),0)
+        record=h.read_json(self.root/output)
+        self.assertEqual(record['test_result']['command'],'bun test')
+        self.assertEqual(record['test_result']['mode'],'regression')
+        h.validate_evidence(self.root, output, 'test')
+        explore='context/evidence/dispatch-explore.json'
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            self.assertEqual(h.main(['--root',str(self.root),'record-evidence',
+                '--stage','explore','--artifact','context/evidence/dispatch.log',
+                '--check','cli-dispatch','--out',explore]),0)
+        h.validate_evidence(self.root, explore, 'explore')
+        missing='context/evidence/missing-expected-red.json'
+        args[args.index('regression')]='expected_red'
+        args[args.index(output)]=missing
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            self.assertEqual(h.main(args),1)
+        self.assertFalse((self.root/missing).exists())
+
     def test_init_preserves_answers(self):
         p=self.root/'context/questions.md'; p.write_text('Answer: blue')
         h.initialize(self.root,'acme','shopify')

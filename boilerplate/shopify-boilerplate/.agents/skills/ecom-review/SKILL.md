@@ -45,3 +45,10 @@ Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
 contracts, evidence formats, platform-neutral rubric and current limitations.
 
 Independently compare rendered pages with source data, actual references and the client preflight. Audit every withheld/excluded disposition for justification. Score applicable categories using QUALITY.md and bind the review to current plan/source/input/observation hashes. A generator checklist or invented reviewer identity is not independent acceptance. Explicitly inspect useful content, generic filler, full-body articles, product details/media, typography, spacing, facets, mobile context and fixture/live parity. Leave genuine reviewer or browser evidence pending when unavailable.
+
+For corrective passes, compare every claimed fix with the original benchmark and
+current browser evidence. Check first useful content position, filter and sort
+visibility, product information order, image/frame geometry, cart continuity and
+checkout truth where those tasks apply. Flag unexplained CSS override growth and
+prototype/live divergence. Mark unsupported claims pending rather than passing a
+visual revision from screenshots of only one route.

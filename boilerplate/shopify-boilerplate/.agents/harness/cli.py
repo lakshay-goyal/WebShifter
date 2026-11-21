@@ -887,7 +887,7 @@ def main(argv=None):
     content.add_argument('--refresh',action='store_true',help='Preserve unchanged dispositions, archive prior ledger and reset changed inputs to pending')
     p=sub.add_parser('audit-editability');p.add_argument('--strict',action='store_true')
     p=sub.add_parser('checkpoint');p.add_argument('--stage',required=True);p.add_argument('--status',required=True,choices=sorted(STATUSES));p.add_argument('--evidence')
-    p=sub.add_parser('record-evidence');p.add_argument('--stage',required=True);p.add_argument('--artifact',required=True);p.add_argument('--check',required=True);p.add_argument('--task',action='append',default=[]);p.add_argument('--requirement',action='append',default=[]);p.add_argument('--out',required=True);p.add_argument('--test-mode',choices=['expected_red','regression']);p.add_argument('--command');p.add_argument('--exit-code',type=int);p.add_argument('--expected-failure')
+    p=sub.add_parser('record-evidence');p.add_argument('--stage',required=True);p.add_argument('--artifact',required=True);p.add_argument('--check',required=True);p.add_argument('--task',action='append',default=[]);p.add_argument('--requirement',action='append',default=[]);p.add_argument('--out',required=True);p.add_argument('--test-mode',choices=['expected_red','regression']);p.add_argument('--command',dest='test_command');p.add_argument('--exit-code',type=int);p.add_argument('--expected-failure')
     p=sub.add_parser('slice');p.add_argument('--task',required=True);p.add_argument('--phase',choices=['test','implement','review'],required=True);p.add_argument('--evidence',required=True)
     p=sub.add_parser('workers'); w=p.add_subparsers(dest='operation',required=True)
     q=w.add_parser('acquire');q.add_argument('--id',required=True);q.add_argument('--task',required=True);q.add_argument('--slots',type=int,required=True,help='Total runtime agent slots INCLUDING coordinator');q.add_argument('--complexity',choices=['low','medium','high'],default='medium')
@@ -920,15 +920,18 @@ def main(argv=None):
             if not target.is_relative_to((root/'context/evidence').resolve()) or target.exists(): raise HarnessError('new evidence path required under context/evidence; history is immutable')
             result=record_evidence(root,args.stage,args.artifact,args.check,args.task,args.requirement)
             if args.stage in {'test','ecom-test'}:
-                result['test_result']={'mode':args.test_mode,'command':args.command,'exit_code':args.exit_code,'expected_failure':args.expected_failure}
-                if not args.test_mode or not args.command or args.exit_code is None: raise HarnessError('test proof requires --test-mode --command --exit-code')
+                if not args.test_mode or not args.test_command or args.exit_code is None: raise HarnessError('test proof requires --test-mode --command --exit-code')
+                if args.test_mode=='expected_red' and not args.expected_failure: raise HarnessError('expected red proof requires --expected-failure')
+                result['test_result']={'mode':args.test_mode,'command':args.test_command,'exit_code':args.exit_code}
+                if args.expected_failure: result['test_result']['expected_failure']=args.expected_failure
             atomic_json(target,result)
         elif args.command=='slice': result=slice_checkpoint(root,args.task,args.phase,args.evidence)
         elif args.command=='checkpoint': result=checkpoint(root,args.stage,args.status,args.evidence)
         elif args.command=='audit-editability':
             result=audit_editability(root);atomic_json(root/'context/evidence/editability-report.json',result);print(json.dumps(result,indent=2));return int(args.strict and result['outcome']!='passed')
-        elif args.operation=='acquire': result=acquire_worker(root,args.id,args.task,args.slots,args.complexity)
-        else: result=release_worker(root,args.id)
+        elif args.command=='workers' and args.operation=='acquire': result=acquire_worker(root,args.id,args.task,args.slots,args.complexity)
+        elif args.command=='workers' and args.operation=='release': result=release_worker(root,args.id)
+        else: raise HarnessError('Unknown harness command')
         print(json.dumps(result,indent=2));return 0
     except (HarnessError,OSError,ValueError,KeyError,TypeError,AttributeError) as exc:
         print(json.dumps({'outcome':'failed','error':str(exc)}),file=sys.stderr);return 1

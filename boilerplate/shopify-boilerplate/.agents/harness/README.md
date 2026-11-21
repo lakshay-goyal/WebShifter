@@ -197,3 +197,11 @@ Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
 certify the design. Keep prototype progress, genuine design approval, observed UI
 quality and real commercial launch as separate claims. Existing clients must
 reconcile these new contracts; do not copy template/client-private evidence.
+
+### Corrective self-review
+
+When a user or benchmark reports layout or shopping-flow defects, follow the
+corrective-iteration protocol in [QUALITY.md](QUALITY.md). Bind each finding to a
+route, viewport, state and measured before/after observation before calling the
+revision complete. Keep a running prototype or passing build explicitly provisional
+until the existing design, implementation and independent review gates pass.

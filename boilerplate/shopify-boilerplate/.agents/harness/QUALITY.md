@@ -233,3 +233,23 @@ and upgraded harness under the same model/tool/time/token budget in fresh output
 repeat at least three times, obtain blind independent visual scores and report
 median/range, hard-gate failures, cost and rework. Use holdout industries. Do not
 claim the upgrade has a generation win rate until those actual runs occur.
+
+## Corrective iteration after a benchmark or user correction
+
+Treat a correction as a new acceptance input. Read the actual benchmark and the
+current rendered screen before editing. Record an issue-to-screen table in
+`context/design/` with the source finding, affected route/state/viewport, baseline
+observation, intended change, measurable acceptance assertion and verification
+evidence. Use task measures such as first useful product position, visible filter
+controls, result/count behavior, media frame bounds, product-detail reading order
+and cart/checkout navigation. Choose targets from the client task and references;
+do not impose a universal section count or aesthetic score.
+
+Fix the cause at the view model, composition, interaction or media role before
+changing theme tokens. Inspect computed styles and selector specificity when a
+layout change appears ineffective. Consolidate superseded CSS rules instead of
+adding another override layer. Recheck the full route/state/viewport matrix,
+including empty/error states, long titles and keyboard focus. Preserve a before/
+after observation for each claimed fix. A build or unit pass alone is not visual
+proof. Report which flows were actually observed and which still require merchant
+input, live service access, independent review or human approval.
