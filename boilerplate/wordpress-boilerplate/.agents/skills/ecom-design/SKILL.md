@@ -73,3 +73,9 @@ Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
 contracts, evidence formats, platform-neutral rubric and current limitations.
 
 Create context/design/quality-plan.json before full-page generation: industry/audience-driven semantic colors, font roles/license/language/fallback plan, spacing/control sizes, image roles/crops, source-backed reference principles, exact route anatomy/content/state assertions and valid parameter contracts. Render actual mobile/desktop composition sheets using real content and media. Run `bun run harness:quality:plan`. A passed design checkpoint requires real dated human approval of the exact plan/previews; authorized reversible prototype work can continue with approval visibly pending.
+
+For a redesign prompted by an existing benchmark or user correction, first map each
+reported defect to a route, viewport and observable acceptance check. Measure the
+current screen, then decide whether the cause is data, composition, interaction,
+media framing or styling. Preserve the client's requested scope; a palette change
+alone does not close alignment, density, filtering or purchase-flow findings.

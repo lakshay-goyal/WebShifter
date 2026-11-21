@@ -90,3 +90,12 @@ Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
 certify the design. Keep prototype progress, genuine design approval, observed UI
 quality and real commercial launch as separate claims. Existing clients must
 reconcile these new contracts; do not copy template/client-private evidence.
+
+### Revising an existing generated storefront
+
+Start with the user's reported defect and prior benchmark evidence. Record a
+source-linked issue-to-screen acceptance table, then fix the responsible adapter,
+layout, interaction or media treatment. Validate the affected route/state/viewport
+set in a real browser and update current evidence; do not replace a layout request
+with a theme-only change or treat passing tests as visual acceptance. See
+[QUALITY.md](QUALITY.md) for the corrective-iteration contract.
