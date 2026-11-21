@@ -6,12 +6,15 @@ the client does not have to write those internal JSON files.
 
 1. Put the original business questionnaire/PRD in `context/intake/`. Preserve
    unanswered answers and distinguish preferences, requests and agreed scope.
-2. Put this client's reference images and wireframes in
-   `context/assets/moodboard/`. Do not automatically import the template author's
-   agency-wide inspiration library into every client project. Label the role,
-   liked/disliked traits and source of each reference in the guidelines. A moodboard
-   expresses atmosphere; a wireframe expresses hierarchy; a screenshot does not
-   specify interaction, unseen pages, mobile behavior or backend functionality.
+2. Supply this client's website and research citation URLs in
+   `context/assets/moodboard/references/urls.json` using the
+   [example](templates/reference-urls.example.json). Follow
+   [REFERENCE-RESEARCH.md](REFERENCE-RESEARCH.md) to visit every source at agent
+   runtime and derive dated HTML/CSS/screenshot evidence and an HTML design-system
+   study. Screenshots are generated evidence, not required client inputs. Optional
+   wireframes/images may live under `context/assets/moodboard/`; label their role
+   and liked/disliked traits. A reference is inspiration, not approval or proof of
+   unseen backend functionality. Keep references specific to this client.
 3. Copy [templates/guidelines.md](templates/guidelines.md) to
    `context/intake/guidelines.md` and fill the known decisions. `Agent proposes`
    and `Unknown` are valid answers. Do not present proposed business rules as facts.
@@ -29,10 +32,11 @@ tasks. A selected checkbox is a request; it does not supply the rules for a
 marketplace, manufacturing workflow, CRM or chatbot. Scope all selected work, and
 keep unrelated work moving when one external dependency is missing.
 
-Use `ecom-design` to inspect every image and choose a coherent direction based on
+Use `ecom-design` to research every supplied URL, inspect optional images and choose a coherent direction based on
 the actual audience and buying task. Derive:
 
-- Existing design artifacts and exact reference observations from DESIGN.md.
+- Live URL research and HTML design-system sheet from REFERENCE-RESEARCH.md,
+  existing design artifacts and optional image observations from DESIGN.md.
 - `context/design/asset-plan.md`: one row per needed media/font asset, its section,
   desktop/mobile dimensions, aspect ratios, crop/focal point, background/alpha,
   subject, product accuracy constraints, owner, source/license, approval, status,
@@ -98,6 +102,11 @@ Do not silently replace native WordPress or Hydrogen with another framework.
 
 `bun run harness:readiness` validates the compiled input/asset/dependency record and
 reports remaining launch blockers; a prototype may pass this planning check.
+A catalog with schema-valid products but provisional prices may pass the catalog
+checkpoint only as an explicit `outcome: "prototype"` record with blockers and
+`prototype_only: true`. Design readiness must also target `prototype`. Public
+verify/release still require `outcome: "passed"` plus launch readiness.
+
 `bun run harness:readiness --launch` additionally rejects prototype targets and
 unresolved entries marked as launch dependencies. `harness:design` requires the
 readiness record. Passed `verify`/`release` checkpoints run launch validation too.
@@ -121,3 +130,17 @@ Version 2.3 migration: existing clients need the generated readiness record and
 `asset-plan.md` before passing a new design checkpoint. Revalidate the sources,
 review changed compositions and refresh downstream evidence. Do not manufacture
 missing historic approvals or silently upgrade a client's business facts.
+
+
+## Output quality acceptance (2.5)
+
+Follow [QUALITY.md](QUALITY.md) for source-to-screen catalog/media coverage,
+industry/audience color and typography preflight, route-specific anatomy and states,
+closed parameter contracts, current browser geometry/contrast/content evidence and
+independent scored review. Run `inventory-content` before deriving the catalog
+adapter, `validate-quality --phase design` before full page generation and
+`validate-quality --phase implementation` / `--phase review` before acceptance.
+Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
+certify the design. Keep prototype progress, genuine design approval, observed UI
+quality and real commercial launch as separate claims. Existing clients must
+reconcile these new contracts; do not copy template/client-private evidence.

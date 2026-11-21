@@ -1,0 +1,404 @@
+"""Source-to-screen and design acceptance. Validates evidence; never invents approval or runs a browser."""
+from pathlib import Path
+import copy
+import datetime as dt
+import hashlib
+import json
+import math
+import re
+from urllib.parse import urlparse
+
+PLAN = 'context/design/quality-plan.json'
+COVERAGE = 'context/catalog/coverage.json'
+OBSERVATIONS = 'context/evidence/quality/observations.json'
+REVIEW = 'context/evidence/quality/review.json'
+WEIGHTS = {'references':15,'brand':10,'home':10,'discovery':10,'product':20,'media':10,'content':10,'responsive':5,'behavior':5,'editability':5}
+CRITICAL = {'references','product','media','content'}
+ROLES = {'home':{'hero','discovery','next_action'}, 'listing':{'results','filters','sort','empty'},
+         'product':{'media','summary','details','next_action'}, 'article':{'introduction','sections','next_action'},
+         'form':{'introduction','form','feedback'}, 'cart':{'lines','summary','empty'},
+         'custom':{'introduction','next_action'}}
+STATES = {'home':{'default','focus'}, 'listing':{'default','empty','focus'},
+          'product':{'default','unavailable','focus'}, 'article':{'default','long_content','focus'},
+          'form':{'default','error','focus'}, 'cart':{'default','empty','error','focus'}, 'custom':{'default','focus'}}
+
+
+def digest(data): return hashlib.sha256(data).hexdigest()
+def value_hash(value): return digest(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode())
+def read(path):
+    def unique(pairs):
+        d={}
+        for k,v in pairs:
+            if k in d: raise ValueError('duplicate JSON key: '+k)
+            d[k]=v
+        return d
+    return json.loads(Path(path).read_text(),object_pairs_hook=unique,parse_constant=lambda v: (_ for _ in ()).throw(ValueError('non-finite JSON value')))
+def need(ok, message):
+    if not ok: raise ValueError(message)
+def text(value): return isinstance(value,str) and bool(value.strip())
+def number(v):return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)
+def inside(root, relative, prefix=None):
+    need(isinstance(relative,str) and relative and not Path(relative).is_absolute() and '..' not in Path(relative).parts,'quality path must be repository relative')
+    root=Path(root).resolve();p=root/relative
+    need(p.resolve().is_relative_to(root),'quality path escapes repository')
+    for part in [p,*p.parents]:
+        if part==root:break
+        need(not part.is_symlink(),'quality path cannot traverse a symlink')
+    if prefix:need(relative.startswith(prefix),'quality artifact outside '+prefix)
+    return p
+
+def artifact(root, ref, prefix='context/', suffixes=None):
+    need(isinstance(ref,dict),'quality artifact needs path/sha256')
+    p=inside(root,ref.get('path'),prefix)
+    need(p.is_file() and p.stat().st_size>0,'quality artifact missing or empty: '+ref['path'])
+    need(digest(p.read_bytes())==ref.get('sha256'),'quality artifact hash mismatch: '+ref['path'])
+    if suffixes:need(p.suffix.lower() in suffixes,'quality artifact has wrong type: '+ref['path'])
+    return p
+
+def stamp(record):
+    need(text(record.get('recorded_at')),'quality evidence needs recorded_at')
+    try:t=dt.datetime.fromisoformat(record['recorded_at'].replace('Z','+00:00'))
+    except ValueError:raise ValueError('invalid quality timestamp')
+    need(t.tzinfo is not None and t<=dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=5),'quality timestamp must have timezone and cannot be in the future')
+
+def identity(root,record):
+    need(record.get('schema_version')==1 and not isinstance(record.get('schema_version'),bool),'quality schema_version must be 1')
+    need(record.get('client_id')==read(Path(root)/'context/project.json')['client_id'],'quality client identity mismatch')
+
+def pointer(value, path):
+    need(isinstance(path,str) and (path=='' or path.startswith('/')),'invalid JSON pointer')
+    for k in path.split('/')[1:]:
+        k=k.replace('~1','/').replace('~0','~')
+        try:value=value[int(k)] if isinstance(value,list) else value[k]
+        except (ValueError,KeyError,TypeError,IndexError):raise ValueError('missing projection/source pointer: '+path)
+    return value
+
+def escape(s):return str(s).replace('~','~0').replace('/','~1')
+def facts(record, prefix=''):
+    """Inventory every supplied nonempty leaf, including custom attributes. No industry allowlist."""
+    if isinstance(record,dict):
+        for k,v in sorted(record.items()):yield from facts(v,prefix+'/'+escape(k))
+    elif isinstance(record,list):
+        for i,v in enumerate(record):yield from facts(v,prefix+'/'+str(i))
+    elif record is not None and record!='':yield prefix,record
+
+def catalog_inventory(root):
+    root=Path(root).resolve();products=[]
+    for p in sorted((root/'context/data/products').glob('*/metadata.json')):
+        need(not p.is_symlink() and not p.parent.is_symlink(),'catalog metadata cannot be a symlink')
+        d=read(p);need(d.get('id')==p.parent.name,'catalog ID/folder mismatch')
+        # Media is tracked by file AND by all supplied metadata leaves; no role is silently skipped.
+        fields=[{'pointer':k,'sha256':value_hash(v),'status':'pending'} for k,v in facts(d)]
+        media=[]
+        for m in d.get('media',[]):
+            source=inside(root,(p.parent/m['path']).relative_to(root).as_posix(),'context/data/products/')
+            need(source.is_file(),'supplied media file missing: '+str(source.relative_to(root)))
+            media.append({'path':source.relative_to(root).as_posix(),'sha256':digest(source.read_bytes()),'role':m.get('role','unspecified'),'status':'pending'})
+        products.append({'id':d['id'],'source':{'path':p.relative_to(root).as_posix(),'sha256':digest(p.read_bytes())},'fields':fields,'media':media})
+    return {'schema_version':1,'client_id':read(root/'context/project.json')['client_id'],'products':products}
+
+def validate_coverage(root, implemented=False):
+    path=Path(root)/COVERAGE;need(path.is_file(),'catalog coverage required; run inventory-content and resolve dispositions')
+    record=read(path);identity(root,record);expected=catalog_inventory(root)
+    got=record.get('products');need(isinstance(got,list),'coverage products must be an array')
+    need(len(got)==len(expected['products']) and {x.get('id') for x in got}=={x['id'] for x in expected['products']},'catalog coverage product mismatch (missing, duplicate or stale)')
+    cache={}
+    def load(ref):
+        key=(ref.get('path'),ref.get('sha256'))
+        if key not in cache:cache[key]=read(artifact(root,ref,prefix='context/evidence/',suffixes={'.json'}))
+        return cache[key]
+    result={'products':len(got),'fields':0,'media':0,'pending':0,'mapped':0,'review_only':0,'withheld':0,'excluded':0}
+    for exp in expected['products']:
+        row=next(x for x in got if x['id']==exp['id']);need(row.get('source')==exp['source'],'catalog coverage source changed: '+exp['id'])
+        source_record=read(Path(root)/exp['source']['path'])
+        for kind,key in [('fields','pointer'),('media','path')]:
+            entries=row.get(kind);need(isinstance(entries,list),'coverage '+kind+' missing')
+            wanted={x[key]:x for x in exp[kind]};actual={x.get(key):x for x in entries}
+            need(len(actual)==len(entries) and set(actual)==set(wanted),'catalog '+kind+' coverage mismatch: '+exp['id'])
+            for name,item in actual.items():
+                original=wanted[name];need(item.get('sha256')==original['sha256'],'catalog value/media changed: '+exp['id']+' '+name)
+                if kind=='media':need(item.get('role')==original['role'],'media role changed without refreshing input: '+name)
+                state=item.get('status');need(state in {'pending','mapped','review_only','withheld','excluded'},'invalid catalog disposition')
+                result[kind]+=1;result[state]+=1
+                if state=='pending':need(not implemented,'pending catalog disposition: '+exp['id']+' '+name);continue
+                if state in {'withheld','excluded'}:
+                    need(text(item.get('reason')) and text(item.get('owner')),'withheld/excluded input needs a specific reason and owner: '+name)
+                    # Values remain hashed/accounted for even when no customer-facing destination is appropriate.
+                    continue
+                need(text(item.get('destination')),'mapped/review-only input needs a named screen or review destination: '+name)
+                need(item.get('verification') in {'unverified','estimated','approved','technical'},'input needs verification status: '+name)
+                need(item.get('visibility') in {'private','public','internal'},'input needs visibility: '+name)
+                if state=='review_only':need(item['visibility']=='private','review-only input cannot be public')
+                if item['visibility']=='public':
+                    need(item['verification']=='approved','unapproved/estimated input cannot be published: '+name)
+                    approval(root,item.get('approval'),[exp['source']['sha256'],original['sha256']])
+                if not implemented:continue
+                target=item.get('projection');need(isinstance(target,dict),'mapped input needs runtime projection evidence: '+name)
+                projection=load(target)
+                value=pointer(projection,target.get('pointer',''))
+                expected_value=pointer(source_record,name) if kind=='fields' else original['sha256']
+                if kind=='media':need(value==expected_value,'media runtime identity/hash mismatch: '+name)
+                else:need(value_hash(value)==value_hash(expected_value),'source value lost or altered in runtime projection: '+name)
+                if item['visibility']!='internal':
+                    observed=load(item.get('rendered'))
+                    need(observed.get('source_fingerprint')==item.get('source_fingerprint') and text(item.get('source_fingerprint')),'rendered catalog evidence needs current source binding')
+                    if kind=='fields':
+                        for _,leaf in facts(expected_value):need(normalize(str(leaf)) in normalize(observed.get('text','')),'supplied value missing from rendered screen: '+name)
+                    else:need(original['sha256'] in observed.get('media_source_hashes',[]),'supplied media missing from rendered gallery/review: '+name)
+    return result
+
+def approval(root,ref,subjects):
+    record=read(artifact(root,ref,prefix='context/evidence/',suffixes={'.json'}));identity(root,record);stamp(record)
+    need(record.get('status')=='approved' and record.get('actor_kind')=='human' and text(record.get('reviewer')),'actual dated human approval record required')
+    need(set(subjects)<=set(record.get('subject_hashes',[])),'approval does not cover current design/value/asset')
+    return record
+
+def normalize(v):return ' '.join(str(v).split()).casefold()
+def schema_check(value,schema,path='parameters'):
+    """Small explicit parameter-contract subset, not a complete JSON Schema implementation."""
+    need(isinstance(schema,dict) and 'type' in schema,'parameter contract needs explicit type: '+path)
+    types={'object':dict,'array':list,'string':str,'boolean':bool,'integer':int,'number':(int,float),'null':type(None)}
+    typ=schema['type'];need(typ in types,'unsupported parameter contract type: '+str(typ))
+    need(isinstance(value,types[typ]) and not (typ in {'integer','number'} and not number(value)),'invalid parameter type: '+path)
+    need('enum' not in schema or value in schema['enum'],'unsupported parameter value: '+path)
+    if typ=='object':
+        need(schema.get('additionalProperties') is False,'parameter object must reject unknown properties: '+path)
+        props=schema.get('properties',{});need(set(value)<=set(props),'unsupported parameter: '+','.join(sorted(set(value)-set(props))))
+        need(set(schema.get('required',[]))<=set(value),'missing required parameter: '+path)
+        for k,v in value.items():schema_check(v,props[k],path+'.'+k)
+    if typ=='array':
+        need('items' in schema,'array parameter needs item contract')
+        for i,v in enumerate(value):schema_check(v,schema['items'],path+'/'+str(i))
+    if typ in {'number','integer'}:
+        need('minimum' not in schema or value>=schema['minimum'],'parameter below minimum: '+path)
+        need('maximum' not in schema or value<=schema['maximum'],'parameter above maximum: '+path)
+    if typ=='string':need(len(value)>=schema.get('minLength',0),'parameter string too short: '+path)
+
+def validate_plan(root,implemented=False,approved=False):
+    need((Path(root)/PLAN).is_file(),'quality-plan.json required before design acceptance; see QUALITY.md')
+    plan=read(Path(root)/PLAN);identity(root,plan)
+    pre=plan.get('preflight',{})
+    for k in ['industry','positioning','locale','primary_direction','font_rationale','color_rationale']:
+        need(text(pre.get(k)),'design preflight missing '+k)
+    need(isinstance(pre.get('audience_jobs'),list) and pre['audience_jobs'] and all(text(x) for x in pre['audience_jobs']),'preflight needs audience jobs')
+    need(isinstance(pre.get('sources'),list) and pre['sources'],'preflight needs actual intake/reference sources')
+    for ref in pre['sources']:artifact(root,ref)
+    colors=pre.get('colors',{})
+    for k in ['canvas','surface','ink','muted','action','action_hover','focus','danger','disabled']:
+        need(isinstance(colors.get(k),str) and re.fullmatch(r'#[0-9a-fA-F]{6}',colors[k]),'preflight needs semantic hex color '+k)
+    for role in ['display','body','label','code']:
+        font=pre.get('typography',{}).get(role,{})
+        for k in ['family','fallback','license_or_system_basis']:need(text(font.get(k)),'typography '+role+' missing '+k)
+        need(number(font.get('weight')) and 100<=font['weight']<=1000,'invalid typography weight')
+        need(number(font.get('line_height')) and font['line_height']>=1,'invalid typography line height')
+        for size in ['mobile','desktop']:need(number(font.get(size)) and font[size]>0,'missing typography size: '+role+' '+size)
+    spacing=pre.get('spacing',[]);need(isinstance(spacing,list) and len(spacing)>=3 and all(number(x) and x>0 for x in spacing) and spacing==sorted(set(spacing)),'preflight needs ordered positive spacing scale')
+    views=plan.get('viewports',[]);need(isinstance(views,list) and len(views)>=2 and len(views)==len({v.get('width') for v in views}),'unique quality viewports required')
+    need(all(isinstance(v,dict) and type(v.get('width')) is int and type(v.get('height')) is int and 240<=v['width']<=4000 and 240<=v['height']<=4000 for v in views),'invalid quality viewport')
+    need(any(v['width']<=400 for v in views) and any(v['width']>=1280 for v in views),'quality plan needs narrow mobile and desktop views')
+    for k in ['control_height','control_tolerance','normal_text_contrast','large_text_contrast']:
+        need(number(pre.get(k)) and pre[k]>0,'preflight needs '+k)
+    need(pre['control_height']>=24,'control size policy cannot be below 24 CSS px; document exceptional targets in independent accessibility review')
+    need(pre['normal_text_contrast']>=4.5 and pre['large_text_contrast']>=3,'preflight cannot weaken text contrast baseline')
+    map_path=Path(root)/'context/design/page-map.json';page_map=read(map_path)
+    need(isinstance(page_map,dict) and isinstance(page_map.get('pages'),list) and page_map['pages'],'selected page map required')
+    mapped={p['path'] for p in page_map['pages']};pages=plan.get('pages',[])
+    need(len(mapped)==len(page_map['pages']) and len(pages)==len(mapped) and {p.get('path') for p in pages}==mapped,'quality pages must cover exact selected page map')
+    requirements={x['id'] for x in read(Path(root)/'context/requirements.json') if x.get('status')!='excluded'}
+    components=plan.get('components',[]);need(isinstance(components,list) and components,'quality component contracts required')
+    comps={c.get('id'):c for c in components};need(len(comps)==len(components) and all(text(x) for x in comps),'quality component IDs must be unique')
+    for c in components:
+        source=inside(root,c.get('source'));need(source.suffix in {'.tsx','.jsx','.ts','.js','.php','.html','.json'},'quality component needs an executable/native component source')
+        need(source.is_file() or not implemented,'quality component source missing')
+        contract=read(artifact(root,c.get('parameter_contract'),suffixes={'.json'}));schema_check(c.get('parameters'),contract)
+        if implemented:
+            proof=read(artifact(root,c.get('contract_check'),prefix='context/evidence/',suffixes={'.json'}));stamp(proof)
+            need(proof.get('exit_code')==0 and not isinstance(proof.get('exit_code'),bool) and text(proof.get('command')),'component needs successful typed/native contract check')
+            need(proof.get('source_sha256')==digest(source.read_bytes()) and proof.get('parameter_contract_sha256')==c['parameter_contract']['sha256'],'typed/native contract proof is stale')
+            need(proof.get('kind') in {'typecheck','native_contract'},'component contract check kind required')
+            artifact(root,proof.get('log'),prefix='context/evidence/')
+    case_ids=[]
+    for page in pages:
+        kind=page.get('kind');need(kind in ROLES,'unsupported quality page kind')
+        need(text(page.get('goal')) and page.get('requirement_ids') and set(page['requirement_ids'])<=requirements,'page goal/requirement trace missing: '+page['path'])
+        states=page.get('states',[]);need(isinstance(states,list) and len(states)==len(set(states)) and STATES[kind]<=set(states),'page-specific state coverage missing: '+page['path'])
+        sections=page.get('sections',[]);need(isinstance(sections,list) and ROLES[kind]<={x.get('role') for x in sections},'page anatomy incomplete: '+page['path'])
+        need(len({s.get('id') for s in sections})==len(sections),'duplicate section ID')
+        for s in sections:
+            need(text(s.get('id')) and s.get('component_id') in comps and text(s.get('purpose')),'section needs purpose and real component: '+page['path'])
+            need(isinstance(s.get('content_requirements'),list) and s['content_requirements'] and all(text(x) for x in s['content_requirements']),'section needs task-specific content requirements')
+        if kind=='article':need(page.get('content_mode')=='full_body','article must use full body/structured blocks, not a summary')
+        if kind=='product':need(page.get('adapter_modes')==['fixture','live'] or page.get('adapter_modes')==['live','fixture'],'product presentation needs fixture/live parity')
+        assertions=page.get('assertions',[]);need(isinstance(assertions,list) and assertions,'page needs observable assertions')
+        for a in assertions:
+            need(text(a.get('id')) and a.get('kind') in {'text','heading','media_role','region'} and text(a.get('expected')),'invalid page content assertion')
+            case_ids.append(a['id'])
+        need(isinstance(page.get('control_groups'),list),'page must declare control groups (may be empty)')
+    need(len(case_ids)==len(set(case_ids)),'quality assertion IDs must be unique')
+    references=Path(root)/'context/assets/moodboard/references/urls.json'
+    principles=plan.get('reference_principles',[])
+    if references.exists():
+        refs=read(references)['references'];ids={r['id'] for r in refs};primary={r['id'] for r in refs if r.get('priority')=='primary'}
+        need(isinstance(principles,list) and principles,'reference principles required for URL input')
+        used=set()
+        for principle in principles:
+            need(principle.get('reference_id') in ids,'unknown reference principle source')
+            for k in ['observation','adapt','avoid']:need(text(principle.get(k)),'reference principle missing '+k)
+            need(principle.get('assertion_ids') and set(principle['assertion_ids'])<=set(case_ids),'reference principle lacks runtime assertions')
+            used.add(principle['reference_id'])
+        need(primary<=used,'primary reference is not translated into client assertions')
+    categories=plan.get('categories',{})
+    need(set(categories)==set(WEIGHTS),'quality categories must explicitly include every rubric category')
+    for k,v in categories.items():
+        need(type(v.get('applicable')) is bool,'category applicability must be boolean')
+        if not v['applicable']:need(text(v.get('reason')),'non-applicable category needs rationale')
+    if any(p['kind']=='product' for p in pages):need(all(categories[k]['applicable'] for k in ['product','media']),'selected product pages cannot waive product/media quality')
+    if references.exists():need(categories['references']['applicable'],'reference inputs cannot waive reference quality')
+    if any(p['kind']=='article' for p in pages):need(categories['content']['applicable'],'selected articles cannot waive content quality')
+    need(all(categories[k]['applicable'] for k in ['brand','content','responsive','behavior']),'web quality cannot waive brand/content/responsive/behavior')
+    for kind,category in [('home','home'),('listing','discovery')]:
+        if any(p['kind']==kind for p in pages):need(categories[category]['applicable'],'selected page category cannot be waived: '+category)
+    editability=Path(root)/'context/design/editability.json'
+    if editability.is_file() and read(editability).get('fields'):need(categories['editability']['applicable'],'editable fields cannot waive editability quality')
+    previews=plan.get('previews',[])
+    need(len(previews)==len(views) and {v.get('width') for v in previews}=={v['width'] for v in views},'concrete design previews required for every planned viewport')
+    for preview in previews:screenshot(root,preview.get('screenshot'),preview['width'])
+    if approved:
+        approval_path=Path(root)/'context/evidence/quality/design-approval.json'
+        need(approval_path.is_file(),'human design approval required for a passed design checkpoint')
+        approval(root,{'path':'context/evidence/quality/design-approval.json','sha256':digest(approval_path.read_bytes())},[digest((Path(root)/PLAN).read_bytes())])
+    return plan
+
+
+def screenshot(root,ref,width):
+    p=artifact(root,ref,prefix='context/evidence/',suffixes={'.png','.jpg','.jpeg','.webp'});data=p.read_bytes()
+    need(data.startswith(b'\x89PNG\r\n\x1a\n') or data.startswith(b'\xff\xd8\xff') or data[:4]==b'RIFF' and data[8:12]==b'WEBP','screenshot is not an image: '+ref['path'])
+    if data.startswith(b'\x89PNG'):need(len(data)>=24 and int.from_bytes(data[16:20],'big')==width,'screenshot viewport width mismatch')
+
+def route_matches(template,url):
+    # Route templates are explicit inputs, not regex; support /products/:handle and terminal *.
+    parts=[]
+    for part in template.split('/'):
+        parts.append('[^/]+' if part.startswith(':') else '.*' if part=='*' else re.escape(part))
+    return re.fullmatch('/'.join(parts),urlparse(url).path) is not None
+
+def rgb(hex_value):return tuple(int(hex_value[i:i+2],16)/255 for i in (1,3,5))
+def contrast(a,b):
+    def lum(color):
+        c=[x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in rgb(color)]
+        return .2126*c[0]+.7152*c[1]+.0722*c[2]
+    x,y=sorted([lum(a),lum(b)]);return (y+.05)/(x+.05)
+
+def validate_observations(root,plan,source_fingerprint,input_fingerprint):
+    path=Path(root)/OBSERVATIONS;need(path.is_file(),'quality browser observations required')
+    record=read(path);identity(root,record);stamp(record)
+    need(record.get('plan_sha256')==digest((Path(root)/PLAN).read_bytes()),'browser quality plan hash is stale')
+    need(record.get('source_fingerprint')==source_fingerprint and record.get('input_fingerprint')==input_fingerprint,'browser quality source/input fingerprint is stale')
+    entries=record.get('entries',[]);keys=[(e.get('page'),e.get('width'),e.get('state')) for e in entries]
+    needed={(p['path'],v['width'],state) for p in plan['pages'] for v in plan['viewports'] for state in p['states']}
+    need(len(keys)==len(set(keys)) and set(keys)==needed,'quality browser page/viewport/state coverage mismatch')
+    for row in entries:
+        page=next(p for p in plan['pages'] if p['path']==row['page']);viewport=next(v for v in plan['viewports'] if v['width']==row['width'])
+        observation=read(artifact(root,row.get('dom'),prefix='context/evidence/',suffixes={'.json'}))
+        need(route_matches(page['path'],observation.get('url','')),'browser observation URL does not match planned page')
+        need(observation.get('viewport')==viewport,'browser viewport dimensions mismatch')
+        need(number(observation.get('document_width')) and observation['document_width']<=viewport['width']+1,'horizontal page overflow')
+        screenshot(root,row.get('screenshot'),row['width'])
+        need(observation.get('source_fingerprint')==source_fingerprint,'DOM observation source is stale')
+        need(not observation.get('broken_images') and not observation.get('overflowing_images'),'broken or overflowing image in observed page')
+        if row['state']=='default':
+            for a in page['assertions']:
+                if a['kind']=='text':found=normalize(a['expected']) in normalize(observation.get('text',''))
+                elif a['kind']=='heading':found=any(normalize(a['expected'])==normalize(h['text']) for h in observation.get('headings',[]))
+                elif a['kind']=='media_role':found=a['expected'] in observation.get('media_roles',[])
+                else:found=a['expected'] in observation.get('regions',{})
+                need(found,'required rendered content missing: '+a['id'])
+        groups=observation.get('control_groups',{})
+        for name in page['control_groups']:
+            heights=groups.get(name);need(isinstance(heights,list) and heights and all(number(x) and x>0 for x in heights),'missing control geometry: '+name)
+            need(max(heights)-min(heights)<=plan['preflight']['control_tolerance'],'misaligned controls: '+name)
+            need(min(heights)>=plan['preflight']['control_height'],'control below agreed size: '+name)
+        need(not observation.get('unresolved_colors'),'resolve transparent/blended text contrast before acceptance')
+        need(observation.get('color_pairs'),'computed text contrast evidence required')
+        for pair in observation['color_pairs']:
+            need(pair.get('kind') in {'normal','large'},'text contrast kind required')
+            for c in ['foreground','background']:need(re.fullmatch(r'#[0-9a-fA-F]{6}',str(pair.get(c,''))) is not None,'contrast must use resolved opaque computed colors')
+            if pair['kind']=='large':
+                size=pair.get('font_size');weight=pair.get('font_weight')
+                need(number(size) and number(weight) and (size>=24 or size>=18.6667 and weight>=700),'large-text contrast exception requires measured size and weight')
+            required=plan['preflight']['large_text_contrast' if pair['kind']=='large' else 'normal_text_contrast']
+            need(contrast(pair['foreground'],pair['background'])>=required,'insufficient observed text contrast')
+        need(isinstance(observation.get('fonts'),dict) and {'display','body','label'}<=set(observation['fonts']),'computed display/body/label typography evidence required')
+        for role,font in observation['fonts'].items():
+            need(role in plan['preflight']['typography'],'unknown typography role')
+            expected=plan['preflight']['typography'][role]
+            need(normalize(expected['family']) in {normalize(x.strip().strip(chr(34)+chr(39))) for x in font.split(',')},'computed font differs from preflight: '+role)
+        state=read(artifact(root,row.get('interaction'),prefix='context/evidence/',suffixes={'.json'}));stamp(state)
+        need(state.get('state')==row['state'] and state.get('outcome')=='passed' and text(state.get('action')) and text(state.get('observed')),'state requires observed interaction evidence')
+    return record
+
+def validate_review(root,plan,source_fingerprint,input_fingerprint):
+    record=read(Path(root)/REVIEW);identity(root,record);stamp(record)
+    need(record.get('source_fingerprint')==source_fingerprint and record.get('input_fingerprint')==input_fingerprint,'quality review source/input fingerprint is stale')
+    need(record.get('plan_sha256')==digest((Path(root)/PLAN).read_bytes()),'quality review plan is stale')
+    need(record.get('observations_sha256')==digest((Path(root)/OBSERVATIONS).read_bytes()),'quality review observations are stale')
+    need(record.get('independent') is True and text(record.get('reviewer')),'independent quality reviewer required')
+    need(record.get('outcome')=='passed' and record.get('open_blockers')==[],'quality review has unresolved blockers')
+    categories={k for k,v in plan['categories'].items() if v['applicable']};scores=record.get('scores',[])
+    need(len(scores)==len(categories) and {s.get('category') for s in scores}==categories,'quality review category coverage mismatch')
+    points=0;denominator=sum(WEIGHTS[k] for k in categories)
+    for s in scores:
+        score=s.get('score');need(number(score) and 0<=score<=4 and float(score*2).is_integer(),'quality score must be 0..4 in half points')
+        need(text(s.get('rationale')) and s.get('evidence'),'quality score needs rationale and real evidence')
+        for ref in s['evidence']:artifact(root,ref,prefix='context/evidence/')
+        minimum=3 if s['category'] in CRITICAL else 2.5;need(score>=minimum,'quality category below acceptance floor: '+s['category'])
+        points+=WEIGHTS[s['category']]*score/4
+    score=points/denominator*100;need(score>=80,'quality score below 80/100')
+    for check in ['reference_match','content_completeness','keyboard_focus_zoom','media_accuracy','adapter_parity','admin_propagation']:
+        row=record.get('checks',{}).get(check,{})
+        need(row.get('outcome') in {'passed','not_applicable'},'missing or failed quality hard check: '+check)
+        if row['outcome']=='not_applicable':
+            need(text(row.get('reason')),'quality exclusion needs rationale: '+check)
+            if check=='adapter_parity':need(not any(p['kind']=='product' for p in plan['pages']),'product adapter parity cannot be waived')
+            if check=='content_completeness':need(False,'content completeness cannot be waived')
+            if check=='reference_match':need(not (Path(root)/'context/assets/moodboard/references/urls.json').exists(),'reference match cannot be waived')
+            if check=='keyboard_focus_zoom':need(False,'web keyboard/focus/zoom acceptance cannot be waived')
+            if check=='admin_propagation':
+                editing=Path(root)/'context/design/editability.json'
+                need(not editing.is_file() or not read(editing).get('fields'),'selected editable fields cannot waive propagation')
+            if check=='media_accuracy':need(not any(p.get('media') for p in read(Path(root)/COVERAGE)['products']),'supplied product media cannot waive accuracy review')
+        else:
+            need(row.get('evidence'),'hard check needs evidence: '+check)
+            for ref in row['evidence']:artifact(root,ref,prefix='context/evidence/')
+    return {'outcome':'passed','score':round(score,3),'applicable_categories':sorted(categories),'limitation':'Integrity and declared observations are validated. Genuine browser execution, visual judgment and human identity still require independent review.'}
+
+def validate(root,phase,source_fingerprint=None,input_fingerprint=None,approved=False):
+    need(phase in {'catalog','design','implementation','review'},'invalid quality phase')
+    coverage=validate_coverage(root,implemented=phase in {'implementation','review'})
+    if phase=='catalog':return {'outcome':'passed','phase':phase,'coverage':coverage,'note':'Pending dispositions are permitted only while planning.'}
+    need(coverage['pending']==0,'resolve every supplied field/media disposition before completing design')
+    plan=validate_plan(root,implemented=phase in {'implementation','review'},approved=approved)
+    if phase=='design':return {'outcome':'passed','phase':phase,'coverage':coverage,'note':'Design plan validation is not rendered UI acceptance.'}
+    need(text(source_fingerprint) and text(input_fingerprint),'implementation quality requires current fingerprints')
+    # Per-input render proof must match this revision, not merely any copied fingerprint.
+    for product in read(Path(root)/COVERAGE)['products']:
+        for item in product['fields']+product['media']:
+            if item['status'] in {'mapped','review_only'} and item.get('visibility')!='internal':need(item.get('source_fingerprint')==source_fingerprint,'catalog render proof is stale')
+    observations=validate_observations(root,plan,source_fingerprint,input_fingerprint)
+    if phase=='review':return {**validate_review(root,plan,source_fingerprint,input_fingerprint),'phase':phase,'coverage':coverage}
+    return {'outcome':'passed','phase':phase,'coverage':coverage,'observations':len(observations['entries'])}
+
+
+def refresh_inventory(root):
+    fresh=catalog_inventory(root);path=Path(root)/COVERAGE
+    if not path.exists():return fresh
+    old=read(path);identity(root,old)
+    products={p['id']:p for p in old.get('products',[])}
+    for p in fresh['products']:
+        prior=products.get(p['id'],{})
+        for kind,key in [('fields','pointer'),('media','path')]:
+            previous={x[key]:x for x in prior.get(kind,[])}
+            for i,row in enumerate(p[kind]):
+                before=previous.get(row[key],{})
+                if before.get('sha256')==row['sha256'] and (kind!='media' or before.get('role')==row['role']):p[kind][i]=copy.deepcopy(before)
+    return fresh

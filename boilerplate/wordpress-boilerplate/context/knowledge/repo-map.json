@@ -72,9 +72,12 @@
         "dev:stop": "docker compose stop",
         "harness": "python3 .agents/harness/cli.py",
         "harness:check": "python3 .agents/harness/validate_pack.py",
+        "harness:content": "python3 .agents/harness/cli.py inventory-content",
         "harness:design": "python3 .agents/harness/cli.py validate-design",
         "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
         "harness:find": "python3 .agents/harness/inventory.py --find",
+        "harness:quality": "python3 .agents/harness/cli.py validate-quality",
+        "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design",
         "harness:readiness": "python3 .agents/harness/cli.py validate-readiness",
         "harness:scan": "python3 .agents/harness/cli.py scan",
         "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
@@ -85,7 +88,7 @@
         "typecheck": "bun run check",
         "wp": "bun bin/agency.mjs wp"
       },
-      "sha256": "cd1021cd556e68726d5b85aa3db1cae5118bb6230387f24b610e39652c17f7f8",
+      "sha256": "e38849fed53cb66255b2988f361b73f46a5fbdb0874a02bed661b2a84b8d1302",
       "source": "package.json",
       "verified": false
     },
@@ -327,5 +330,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "6ffcb4456ab97534ee617a3129b42372a8371c879e1616002015920a4496cb60"
+  "source_fingerprint": "d9ee99026c5d91e2fae721a7ef5e624ad8159b3332dd592ae757f4978e3e80bd"
 }

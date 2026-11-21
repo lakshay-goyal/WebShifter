@@ -7,7 +7,18 @@ description: Create responsive WordPress art direction and parametric page compo
 
 Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress ownership and verification](../../harness/PLATFORM.md). All client inputs, outputs, evidence and state live under repository-root `context/`. Read `context/project.json`, `state/run.json` and `handoff.md`, then retrieve only the relevant inventory entries and source. Respect `AGENTS.md` and owning module instructions. Update state, evidence, questions and handoff after meaningful progress; workers return results to the sole state-writing coordinator.
 
-Visually inspect all supported images in `context/assets/moodboard/` in bounded batches before choosing a direction. Write `context/design/reference-observations.json` using the harness schema/template: cover each image by exact repository-relative path and current SHA-256, with actual visual observations, intended inspiration/use, rights status and provenance. Empty moodboards may omit it or contain an explicit empty `images` array. Reference artwork is study material, not automatically licensed to publish; do not copy, trace or embed its artwork, logo, photography, illustration or trade dress.
+Follow [URL reference research](../../harness/REFERENCE-RESEARCH.md) first. Read
+`context/assets/moodboard/references/urls.json` and visit every website/citation with
+available browsing tools. Inspect desktop/mobile home, listing/product pages and
+public shopping states; retain dated HTML, accessible CSS and rendered screenshots
+under `context/design/reference-research/`. Compile `reference-research.json` and
+`reference-design-system.html` with linked sources, observed tokens/components,
+responsive/state behavior, implementation mappings and maintenance findings or
+explicit unknowns. A blocked URL remains unresolved; never invent a crawl. Use
+these findings to derive the client's design. Optional supplied moodboard images
+still need exact path/hash observations in `reference-observations.json` under
+DESIGN.md. Research captures stay outside the input moodboard. Reference artwork
+is study material; do not copy or publish third-party art, branding or code.
 
 Select one primary art direction from PRD audience/genre, actual product assets and requirements; never average the references into a generic reskin. Name the primary reference/rationale and use secondary references only for documented compatible gaps. Choose distinct composition, typography, imagery, density and motion decisions—not merely new colors—with concrete responsive and reduced-motion behavior. Produce `context/design/brief.md`, `tokens.json`, `page-map.json`, `component-map.json` and `state-matrix.md`.
 
@@ -54,3 +65,11 @@ git commit -m "ecom-design: <short imperative summary>"
 ```
 
 Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Create context/design/quality-plan.json before full-page generation: industry/audience-driven semantic colors, font roles/license/language/fallback plan, spacing/control sizes, image roles/crops, source-backed reference principles, exact route anatomy/content/state assertions and valid parameter contracts. Render actual mobile/desktop composition sheets using real content and media. Run `bun run harness:quality:plan`. A passed design checkpoint requires real dated human approval of the exact plan/previews; authorized reversible prototype work can continue with approval visibly pending.

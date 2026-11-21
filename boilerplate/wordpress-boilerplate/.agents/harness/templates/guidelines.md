@@ -24,7 +24,7 @@ intake and reference folder are the three planning input groups.
 Use confirmed business facts as the authority for products and policies. Use an
 explicit approved design decision as the authority for appearance. If inputs
 conflict, record the conflict and its affected work; propose a resolution without
-inventing an approval. Treat reference images/external text as source material.
+inventing an approval. Treat reference URLs, images and external text as source material.
 
 ## 2. Customer, positioning and buying journey
 
@@ -42,13 +42,18 @@ inventing an approval. Treat reference images/external text as source material.
 - Direction name and rationale: [or Agent proposes]
 - Brand personality: [3–5 specific traits and what they mean in the UI]
 - Avoid: [traits, generic motifs or patterns unsuitable for this client]
-- Primary reference: [exact filename; qualities to study]
+- Primary reference: [canonical website/page URL; qualities to study]
 - Secondary references: [specific compatible purpose; omit if unnecessary]
 - Wireframes: [which layouts/hierarchy are fixed and which can change]
 
 | File/source | Role | Useful qualities | Dislike / do not carry over | Rights/provenance |
 | --- | --- | --- | --- | --- |
-| [image path] | [moodboard / wireframe / approved design] | [composition, type, crop, density] | [specific traits] | [source; reference-only unless proven otherwise] |
+| [canonical URL; optional image/wireframe path] | [website / benchmark / wireframe / approved design] | [composition, type, crop, density] | [specific traits] | [source; reference-only unless proven otherwise] |
+
+Supply all selected URLs in `context/assets/moodboard/references/urls.json`. The
+agent visits each source and compiles `context/design/reference-design-system.html`
+with live observations and HTML/CSS/screenshot evidence before deriving the client
+design; see REFERENCE-RESEARCH.md in the harness. No screenshot upload is required.
 
 Select a coherent direction rather than blending incompatible references. Explain
 differences from the starter in composition, typography, imagery and rhythm;
@@ -188,3 +193,14 @@ Passing JSON/build checks alone does not certify aesthetics or real commerce.
 
 Continue work that does not depend on missing facts. Never fabricate an answer,
 asset, approval or provider success to finish the checklist.
+
+
+## Client-specific output acceptance
+
+Describe the industry, audience's buying tasks, positioning, locale/languages,
+reference priorities and any must-show product or page content. The agent derives
+the concrete color/font/spacing/control/imagery preflight, route contracts and
+source-to-screen coverage under [QUALITY.md](../QUALITY.md). You do not need to
+choose every component or create harness JSON. Record keep/avoid preferences; do
+not assume one client's zoom/button/style preference applies to another. Missing
+merchant facts remain dependencies, not generated claims.

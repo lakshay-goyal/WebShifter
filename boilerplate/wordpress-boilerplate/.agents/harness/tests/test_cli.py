@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from tests.readiness_fixture import seed_readiness
+from tests.quality_fixture import seed_quality
 from unittest.mock import patch
 from pathlib import Path
 
@@ -67,6 +68,35 @@ class HarnessTests(unittest.TestCase):
         errors=h.validate_products(self.root)
         self.assertTrue(any('duplicate SKU' in x for x in errors))
         self.assertTrue(any('decimal string' in x for x in errors))
+    def test_prototype_catalog_can_plan_but_cannot_release(self):
+        readiness = seed_readiness(self.root)
+        readiness['target'] = 'prototype'
+        self.write('context/design/build-readiness.json', readiness)
+        self.write('context/data/products/shoe/metadata.json', {
+            'schema_version': 1, 'id': 'shoe', 'title': 'Shoe', 'type': 'physical',
+            'currency': 'INR', 'options': [], 'variants': [
+                {'id': 'shoe-default', 'sku': 'shoe', 'options': {}, 'price': '0',
+                 'inventory': {'tracked': True, 'quantity': 5}}], 'media': []})
+        self.write('context/catalog/import-plan.json', {'execution': 'not_run'})
+        report = {'outcome': 'prototype', 'scope': 'product', 'prototype_only': True,
+                  'harness_product_schema_outcome': 'passed',
+                  'blocking_reasons': ['Zero price is temporary']}
+        self.write('context/catalog/validation.json', report)
+        h.atomic_json(self.root/'context/catalog/coverage.json',h.quality_module().catalog_inventory(self.root))
+        h.validate_stage_outputs(self.root, 'catalog')
+        with self.assertRaisesRegex(h.HarnessError, 'public verification'):
+            h.validate_catalog_gate(self.root, launch=True)
+        readiness['target'] = 'production'
+        self.write('context/design/build-readiness.json', readiness)
+        with self.assertRaisesRegex(h.HarnessError, 'prototype build readiness'):
+            h.validate_stage_outputs(self.root, 'catalog')
+        readiness['target'] = 'prototype'
+        self.write('context/design/build-readiness.json', readiness)
+        report.pop('blocking_reasons')
+        self.write('context/catalog/validation.json', report)
+        with self.assertRaisesRegex(h.HarnessError, 'explicit product prototype'):
+            h.validate_stage_outputs(self.root, 'catalog')
+
     def test_duplicate_json_keys(self):
         p=self.root/'context/data/products/shoe/metadata.json';p.parent.mkdir(parents=True);p.write_text('{"id":"a","id":"b"}')
         self.assertTrue(any('duplicate JSON key' in x for x in h.validate_products(self.root)))
@@ -123,7 +153,9 @@ class HarnessTests(unittest.TestCase):
         for file in ['brief.md','tokens.json','page-map.json','component-map.json','state-matrix.md']:
          path=self.root/'context/design'/file
          if not path.exists():path.write_text('{}')
+        seed_quality(self.root,h)
         state=h.read_state(self.root)
+        state['source_fingerprint']=h.fingerprint(self.root)
         state['input_domains']=h.input_domains(self.root)
         state['input_fingerprint']=h.input_fingerprint(self.root)
         for prior in h.STAGES[:h.STAGES.index(stage)]: state['stages'][prior]['status']='passed'
@@ -191,7 +223,7 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(state['stages']['scope']['status'],'stale')
     def test_source_change_invalidates_readiness_on_checkpoint(self):
         self.ready_until('release')
-        (self.root/'apps').mkdir();(self.root/'apps/change.ts').write_text('export const changed = true')
+        (self.root/'apps').mkdir(exist_ok=True);(self.root/'apps/change.ts').write_text('export const changed = true')
         h.checkpoint(self.root,'implement','in_progress')
         state=h.read_state(self.root)
         self.assertEqual(state['stages']['intake']['status'],'passed')

@@ -33,7 +33,7 @@ context/
   project.json                   identity, platform, worker policy
   intake/                        complete PRD/toolbook inputs
   questions.md                   preserved answers and unresolved questions
-  assets/moodboard/               visual inspiration to inspect
+  assets/moodboard/               URL references; optional images/wireframes
   assets/brand/                   approved logos/fonts/imagery
   data/products/<id>/metadata.json
   data/products/<id>/images/      product media, mockups in separate subfolder
@@ -43,7 +43,9 @@ context/
   services/                      marketplace comparison and integration contracts
   catalog/                       normalized/import plans and ID ledger
   design/editability.json         admin editor -> persistence -> runtime bindings
-  design/reference-observations.json  required when supported moodboard images exist
+  design/reference-observations.json  only for optional supplied images
+  design/reference-research.json   required for supplied reference URLs
+  design/reference-design-system.html  compiled live reference study
   decisions/                     rationale and supersession
   state/run.json                 recoverable snapshot
   state/events.jsonl             authoritative append-only progress events
@@ -174,3 +176,25 @@ human approval of desktop/mobile hero and product/collection grid previews befor
 generating the remaining pages. Run `bun run harness:design`; later design checkpoints
 repeat reference validation, and verification/release must prove the implementation
 matches the approved client direction and responsive/state rules.
+
+## Live reference URLs
+
+Follow [REFERENCE-RESEARCH.md](REFERENCE-RESEARCH.md). Supply website/citation URLs
+in `context/assets/moodboard/references/urls.json`; the agent visits every entry,
+collects dated page/HTML/CSS/rendered evidence and compiles an HTML design-system
+study. `harness:design` also validates URL research, exact coverage and artifact
+hashes. The CLI does not browse automatically. Optional image input remains valid.
+
+
+## Output quality acceptance (2.5)
+
+Follow [QUALITY.md](QUALITY.md) for source-to-screen catalog/media coverage,
+industry/audience color and typography preflight, route-specific anatomy and states,
+closed parameter contracts, current browser geometry/contrast/content evidence and
+independent scored review. Run `inventory-content` before deriving the catalog
+adapter, `validate-quality --phase design` before full page generation and
+`validate-quality --phase implementation` / `--phase review` before acceptance.
+Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
+certify the design. Keep prototype progress, genuine design approval, observed UI
+quality and real commercial launch as separate claims. Existing clients must
+reconcile these new contracts; do not copy template/client-private evidence.

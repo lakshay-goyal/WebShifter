@@ -24,6 +24,12 @@ and category-specific facts to the asset/readiness plan. Keep synthetic prototyp
 fixtures visibly separate from the live catalog. An estimated product count and
 "a colleague will provide it" are dependencies, not importable catalog data.
 Preserve authentic variant appearance, materials, dimensions, prices and stock.
+For a private prototype with schema-valid records and client-supplied temporary values,
+record `outcome: "prototype"`, `scope: "product"`, `prototype_only: true`,
+`harness_product_schema_outcome: "passed"` and specific `blocking_reasons` in
+`context/catalog/validation.json`. Keep the import plan unexecuted and live checkout
+disabled. A production catalog needs real merchant prices, verified product truth
+and an `outcome: "passed"` record before public verify/release.
 
 ## Commit suggestion
 
@@ -35,3 +41,11 @@ git commit -m "ecom-catalog: <short imperative summary>"
 ```
 
 Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Run `bun run harness:content` to inventory every supplied JSON leaf and media file, including custom category attributes and nonstandard view ordering. Resolve every entry to a runtime/private-review destination or a specific withholding/exclusion reason and owner. Preserve values/units/verification status through normalized data and the real adapter. Supply actual projection and rendered evidence by implementation; estimated/generated specs may be reviewed privately, never silently dropped or publicly asserted as verified.

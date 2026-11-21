@@ -43,11 +43,11 @@ All paths below are relative to `context`. Empty placeholder files do not establ
 |---|---|
 | explore | knowledge/index.json (fresh scan) |
 | intake | client-profile.json, questions.md, intake-coverage.json with sources [{path,sha256,status:"read",sections:[...]}] covering every actual intake document |
-| catalog | catalog/validation.json {outcome:"passed",scope:"product" or "non-product",rationale when non-product}; catalog/import-plan.json |
+| catalog | catalog/validation.json with scope `product` or `non-product`; `outcome:"passed"` for production, or `outcome:"prototype"`, `prototype_only:true`, `harness_product_schema_outcome:"passed"` and explicit `blocking_reasons` for a product prototype; catalog/import-plan.json. Non-product needs rationale. Prototype catalog cannot pass verify/release. |
 | scope | feature-matrix.json {requirements:[{requirement_id,approach,acceptance}]}; composition.json {services:[{id,requirement_ids,acceptance_checks}]}; service checks include activate, positive, negative; classify every requirement |
 | marketplace | services/marketplace-decisions.json {decisions:[{requirement_ids,selected,rationale,checked_at}]}; third-party selections also need official_sources, mandatory_coverage, cost_model, compatibility; cover every selected requirement, including native-only rationale; preserve explicit requirement.provider_id |
 | scaffold | bootstrap.json: isolated runtime, dependency and startup checks |
-| design | design/brief.md, tokens.json, page-map.json; design/reference-observations.json covering exactly every supported moodboard image when present (optional or explicit empty for no images); one primary direction, real variant/slot/token mappings, desktop/mobile hero and product/collection grid approval before full page generation, responsive states |
+| design | URL research + reference-design-system.html under REFERENCE-RESEARCH.md when URLs are supplied; design/brief.md, tokens.json, page-map.json; design/reference-observations.json covering exactly every supported moodboard image when present (optional or explicit empty for no images); one primary direction, real variant/slot/token mappings, desktop/mobile hero and product/collection grid approval before full page generation, responsive states |
 | admin-model | design/editability.json; each field has id, requirement_id, kind, source_of_truth, admin_surface, read_paths, surfaces; planned readers may be absent |
 | plan | test-plan.md and schema-valid tasks.json with requirement_ids, depends_on, status, owned_paths, scenario IDs |
 | review | review.json {reviewer_id,independent:true,findings:[{severity,status,...}]}; unresolved P0/P1/critical/high blocks delivery |
@@ -76,3 +76,17 @@ and named design review evidence. `bun run harness:design` enforces exact moodbo
 coverage, hashes and safe paths; reviewers judge observation/provenance truth and
 human approval. Verification and release must prove the implementation matches the
 approved primary direction and responsive/state rules.
+
+
+## Output quality acceptance (2.5)
+
+Follow [QUALITY.md](QUALITY.md) for source-to-screen catalog/media coverage,
+industry/audience color and typography preflight, route-specific anatomy and states,
+closed parameter contracts, current browser geometry/contrast/content evidence and
+independent scored review. Run `inventory-content` before deriving the catalog
+adapter, `validate-quality --phase design` before full page generation and
+`validate-quality --phase implementation` / `--phase review` before acceptance.
+Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
+certify the design. Keep prototype progress, genuine design approval, observed UI
+quality and real commercial launch as separate claims. Existing clients must
+reconcile these new contracts; do not copy template/client-private evidence.

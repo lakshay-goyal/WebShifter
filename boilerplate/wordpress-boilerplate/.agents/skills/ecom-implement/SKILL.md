@@ -46,3 +46,11 @@ git commit -m "ecom-implement: <short imperative summary>"
 ```
 
 Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Use a common product-detail view model/presentation for fixture and live adapters. Preserve supplied fields/media with verification and publication status; expose missing facts as review dependencies. Render full approved article bodies/structured blocks, never an API summary as the full page. Derive relevant filters from approved attributes. Keep explicit bounded parameter contracts and successful typed/native contract proof tied to the source. Add semantic data-quality-* hooks where measurements need them; use the read-only browser observer and real interaction/screenshot evidence. Run implementation quality acceptance after integrating the actual page set.

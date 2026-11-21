@@ -131,3 +131,7 @@ genuine organisational network.
 - Client-specific design and parametric reuse follow `.agents/harness/DESIGN.md`; run `bun run harness:design` and retain audience, brand differentiation and responsive/state evidence.
 
 - Three-input client builds follow `.agents/harness/THREE-INPUTS.md`. Use its `templates/guidelines.md`; derive asset-plan/build-readiness records rather than asking clients to author harness JSON. `harness:design` requires these outputs; verify/release reject prototype readiness and unresolved declared launch dependencies.
+
+- Website references default to `context/assets/moodboard/references/urls.json`; follow `.agents/harness/REFERENCE-RESEARCH.md`. The agent visits every source, retains live HTML/CSS/rendered evidence and compiles `context/design/reference-design-system.html`; design gates validate URL coverage and hashes. Screenshots are optional client inputs.
+
+- Generated output quality follows `.agents/harness/QUALITY.md`: inventory all supplied catalog fields/media, derive a client-specific color/font/composition preflight and route/state contracts, then retain source-bound browser measurements and independent quality review. Passed stages enforce coverage, full-body content, explicit parameter contracts and scored acceptance; structural tests alone do not certify the generated design.

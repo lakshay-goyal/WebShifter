@@ -33,3 +33,11 @@ git commit -m "ecom-release: <short imperative summary>"
 ```
 
 Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Require current source-to-screen coverage, approved preflight, observed implementation and independent quality review in addition to existing real admin, commerce/provider and launch readiness. A score cannot waive a critical content/data/accessibility defect or manufacture approval. The harness does not certify a generation improvement until controlled repeated runs and blind comparisons have actually occurred.

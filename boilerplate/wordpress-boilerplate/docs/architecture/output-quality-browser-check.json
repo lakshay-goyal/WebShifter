@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-21",
+  "method": "Read-only collector evaluated through CUA in an actual local browser. These are controlled fixtures, not generated client stores.",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "collector_sha256": "d201c6ac2e520e69ba94972822ea090ec3326afa66db1edc6dbc87545b7d7dc5",
+  "bad": {
+    "control_groups": {
+      "filters": [
+        50,
+        62
+      ]
+    },
+    "color_pairs": [
+      {
+        "kind": "normal",
+        "foreground": "#cccccc",
+        "background": "#ffffff"
+      }
+    ]
+  },
+  "good": {
+    "control_groups": {
+      "filters": [
+        50,
+        50
+      ]
+    },
+    "color_pairs": [
+      {
+        "kind": "normal",
+        "foreground": "#46554c",
+        "background": "#ffffff"
+      }
+    ]
+  },
+  "observed_common": {
+    "document_width": 1280,
+    "fonts": {
+      "display": "system-ui",
+      "body": "system-ui",
+      "label": "system-ui"
+    },
+    "unresolved_colors": [],
+    "broken_images": []
+  }
+}

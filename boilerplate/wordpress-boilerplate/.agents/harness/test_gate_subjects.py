@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from tests.quality_fixture import seed_quality
 
 HERE=Path(__file__).parent
 spec=importlib.util.spec_from_file_location('subject_cli',HERE/'cli.py')
@@ -29,6 +30,7 @@ class GateSubjectTests(unittest.TestCase):
         self.put('context/services/marketplace-decisions.json',{'decisions':[{'requirement_ids':['R1'],'rationale':'fixture custom','selected':'custom','checked_at':h.now()}]})
         self.put('context/review.json',{'reviewer_id':'independent-reviewer','independent':True,'findings':[]})
         self.put('context/acceptance.json',{'requirement_ids':['R1'],'surfaces':['web'],'services':[{'id':'S1','status':'verified','environment_id':'pilot-local','evidence':'context/evidence/service.json'}]})
+        seed_quality(self.root,h)
         self.put('context/evidence/service.json',self.proof())
     def test_service_evidence_cannot_be_architecture_proof_or_substring_subject(self):
         self.service_fixture();h.validate_stage_outputs(self.root,'verify')

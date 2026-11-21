@@ -1,6 +1,7 @@
 import importlib.util, json, tempfile, unittest
 from pathlib import Path
 from tests.readiness_fixture import seed_readiness
+from tests.quality_fixture import seed_quality, refresh_quality_evidence
 from unittest.mock import patch
 spec=importlib.util.spec_from_file_location('review_cli',Path(__file__).resolve().parents[1]/'cli.py');h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
 class ReviewRegressions(unittest.TestCase):
@@ -80,6 +81,7 @@ class ReviewRegressions(unittest.TestCase):
   for file in ['brief.md','tokens.json','page-map.json','component-map.json','state-matrix.md']:
    path=self.root/'context/design'/file
    if not path.exists():path.write_text('{}')
+  seed_quality(self.root,h)
   h.inventory_module().scan(self.root)
   for stage in h.STAGES[:h.STAGES.index('test')]:h.checkpoint(self.root,stage,'passed',self.record(stage,stage))
   for i,task in enumerate(tasks):
@@ -96,6 +98,7 @@ class ReviewRegressions(unittest.TestCase):
   for layer,checks in [('admin_roundtrip',['save','reload','denied_role','invalid_input']),('visual_regression',['before','after','revert','cache','source_unchanged'])]:
    proof=self.record('verify',layer);record=h.read_json(self.root/proof);record.update(field_id='brand',verification_kind=layer,surfaces=['web']);record['checks']=[{**record['checks'][0],'id':name,'name':name} for name in checks];self.put(proof,record);field['verification'][layer]=proof
   self.put('context/design/editability.json',{'fields':[field]})
+  refresh_quality_evidence(self.root,h)
   for stage in ['test','implement','review','verify']:h.checkpoint(self.root,stage,'passed',self.record(stage,'final-'+stage))
   rollback=self.record('release','rollback');postdeploy=self.record('release','postdeploy')
   for proof in [rollback,postdeploy]:

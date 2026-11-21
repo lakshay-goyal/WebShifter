@@ -33,3 +33,11 @@ git commit -m "ecom-plan: <short imperative summary>"
 ```
 
 Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Turn each quality-plan page assertion, supplied-field/media disposition and observed state/viewport requirement into executable acceptance work. Include full-body content, relevant attribute facets, fixture/live parity, same-size controls, crops, font/contrast states, keyboard/zoom and real merchant editing. Plan original or extended components when the reference principle cannot be represented by the current adapter; do not add generic widgets or section quotas.

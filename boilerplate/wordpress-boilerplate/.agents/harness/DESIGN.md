@@ -19,18 +19,23 @@ record an open question and inclusive provisional direction. Do not infer gender
 from names/photos or map women/men to preset colors, typography or usability.
 Do not collect individual shoppers' sensitive data to choose a design.
 
-Inspect every supported moodboard image before choosing a direction. Record
-`context/design/reference-observations.json` from
-`.agents/harness/templates/reference-observations.example.json`, with one entry per
-image containing its exact repository-relative path, current SHA-256, observed visual
-facts, intended inspiration/use, rights status and provenance. Supported extensions
-are `.avif`, `.gif`, `.jpeg`, `.jpg`, `.png`, `.svg` and `.webp` (case-insensitive,
-including nested folders). The CLI rejects omitted images, extra/stale or duplicate
-paths, path escapes, malformed entries and changed hashes. An empty moodboard needs
-no manifest for backward compatibility; an explicit `{"schema_version":1,"images":[]}`
-is also valid. Unsupported documents still need intake treatment, not fake image
-entries. The validator checks coverage and record integrity; a reviewer checks that
-observations are real and provenance claims are supported.
+Use URL references by default. Follow [REFERENCE-RESEARCH.md](REFERENCE-RESEARCH.md):
+read `context/assets/moodboard/references/urls.json`, visit every supplied URL and
+compile live page/HTML/CSS/screenshot evidence, `reference-research.json` and the
+standalone `reference-design-system.html` before choosing the client direction.
+Design completion requires complete URL coverage and fresh hashed evidence; a
+blocked visit stays unresolved. The agent performs this research with its available
+tools; the CLI only validates the outputs.
+
+Optional wireframes and supplied images remain supported. Inspect each supported
+moodboard image and record exact path, SHA-256, visual observations, intended use,
+rights and provenance in `context/design/reference-observations.json` using the
+existing schema/template. Supported image types: `.avif`, `.gif`, `.jpeg`, `.jpg`,
+`.png`, `.svg`, `.webp` (case-insensitive, nested folders included). The validator
+rejects missing/duplicate/stale paths, escapes, malformed entries and changed hashes.
+Image-free inputs may omit that legacy manifest or use an empty `images` array;
+this never exempts a supplied URL list from live research. Generated captures
+belong under `context/design/reference-research/`, outside the input moodboard.
 
 Translate references into abstract design principles, not copied artwork, logos,
 layouts, photography, illustrations or trade dress. Never embed or trace reference
@@ -159,3 +164,17 @@ exported TypeScript options to the intent contract. Browser preview checks must
 confirm computed tokens, image coverage, line-height and responsive/UI-state behavior;
 passing a manifest or SSR check alone is insufficient. See the component README
 for the isolated fixture commands.
+
+
+## Output quality acceptance (2.5)
+
+Follow [QUALITY.md](QUALITY.md) for source-to-screen catalog/media coverage,
+industry/audience color and typography preflight, route-specific anatomy and states,
+closed parameter contracts, current browser geometry/contrast/content evidence and
+independent scored review. Run `inventory-content` before deriving the catalog
+adapter, `validate-quality --phase design` before full page generation and
+`validate-quality --phase implementation` / `--phase review` before acceptance.
+Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
+certify the design. Keep prototype progress, genuine design approval, observed UI
+quality and real commercial launch as separate claims. Existing clients must
+reconcile these new contracts; do not copy template/client-private evidence.

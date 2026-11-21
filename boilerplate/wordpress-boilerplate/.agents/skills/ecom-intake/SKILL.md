@@ -43,3 +43,19 @@ git commit -m "ecom-intake: <short imperative summary>"
 ```
 
 Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+## Reference URLs
+
+Capture every supplied website and substantive research citation in
+`context/assets/moodboard/references/urls.json` using the harness template. Prefer
+canonical source pages over image proxies, favicons and tracking links. Clients
+need not supply screenshots. Preserve each source's study focus and hand live
+inspection to ecom-design under [REFERENCE-RESEARCH.md](../../harness/REFERENCE-RESEARCH.md).
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Derive industry, customer jobs, positioning, locale/languages, must-show facts, reference priorities and keep/avoid preferences from the actual intake. Preserve conflicting or missing facts. Do not assign fonts/colors from industry or gender stereotypes. The agent creates internal contracts; do not require the client to author JSON.

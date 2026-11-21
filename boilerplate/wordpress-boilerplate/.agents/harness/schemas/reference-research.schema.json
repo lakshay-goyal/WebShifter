@@ -1,0 +1,335 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "manifest_sha256",
+    "references",
+    "design_system_sheet"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "status",
+          "pages",
+          "observations",
+          "intended_use",
+          "rights_status",
+          "provenance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https?://[^\\s]+$"
+          },
+          "status": {
+            "enum": [
+              "inspected",
+              "blocked"
+            ]
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "page_type",
+                "viewport",
+                "width",
+                "height",
+                "url",
+                "final_url",
+                "retrieved_at",
+                "html",
+                "stylesheets",
+                "image_sources",
+                "css_access",
+                "observations"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "page_type": {
+                  "enum": [
+                    "home",
+                    "collection",
+                    "product",
+                    "search",
+                    "cart",
+                    "article"
+                  ]
+                },
+                "viewport": {
+                  "enum": [
+                    "desktop",
+                    "mobile"
+                  ]
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^https?://[^\\s]+$"
+                },
+                "final_url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^https?://[^\\s]+$"
+                },
+                "retrieved_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "html": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "screenshot": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "stylesheets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "url",
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^https?://[^\\s]+$"
+                      },
+                      "path": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  }
+                },
+                "image_sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "url",
+                      "role",
+                      "alt"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^https?://[^\\s]+$"
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "alt": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "css_access": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "observations": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          },
+          "observations": {
+            "type": "object",
+            "required": [
+              "layout",
+              "typography",
+              "colors",
+              "spacing",
+              "components",
+              "responsive",
+              "interactions",
+              "maintenance"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "layout": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "typography": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "colors": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "spacing": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "components": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "responsive": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "interactions": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "maintenance": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          },
+          "intended_use": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "rights_status": {
+            "enum": [
+              "reference_only"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "blocker": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "attempt_evidence": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "design_system_sheet": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent research from live reference websites"
+}
