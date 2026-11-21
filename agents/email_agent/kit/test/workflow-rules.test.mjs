@@ -349,3 +349,14 @@ test('schema-invalid workflow files are reported by schema only, and the stage c
   assert.ok(r.json.findings.every((f) => f.check === 'SCHEMA' || f.artifact !== 'workflows/wf_abandoned_checkout.workflow.json'));
   s.cleanup();
 });
+
+test('agency runtime login is a catalogue event and is custom on both boilerplates', () => {
+  const catalogue = readJson(path.join(KIT, 'catalogue/events.json'));
+  assert.equal(catalogue.events['customer.login'].subject, 'customer');
+  assert.equal(catalogue.events['customer.login'].platforms.shopify.availability, 'custom');
+  assert.equal(catalogue.events['customer.login'].platforms.woocommerce.availability, 'custom');
+  const f = fixture();
+  f.oc.trigger = { event: 'customer.login', subject: 'customer', availability: 'custom' };
+  f.oc.integration.required_events = ['customer.login'];
+  assert.ok(!has(run(f), 'WF-04', 'critical'));
+});

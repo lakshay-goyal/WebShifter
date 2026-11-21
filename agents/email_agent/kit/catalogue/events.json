@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "description": "Canonical event catalogue (PRD §11.4). Availability on a platform is events[name].platforms[platform].availability, else default_availability. \"unknown\" means the PRD records no source for that platform [U]: plan against it as custom and flag it. class abandonment|reminder ⇒ rule WF-07 requires an exit condition.",
+  "description": "Canonical event catalogue (PRD \u00a711.4). Availability on a platform is events[name].platforms[platform].availability, else default_availability. \"unknown\" means the PRD records no source for that platform [U]: plan against it as custom and flag it. class abandonment|reminder \u21d2 rule WF-07 requires an exit condition.",
   "availability_classes": {
     "native": "the platform emits it and can trigger on it",
     "derivable": "computable from native events plus a timer",
@@ -568,6 +568,26 @@
       "requires_exit": false,
       "default_availability": "unknown",
       "platforms": {}
+    },
+    "customer.login": {
+      "label": "A customer signs in through a verified application session",
+      "subject": "customer",
+      "class": "lifecycle",
+      "requires_exit": false,
+      "default_availability": "custom",
+      "platforms": {
+        "shopify": {
+          "availability": "custom",
+          "source": "Agency Hydrogen verified Customer Account event bridge",
+          "evidence": "[I] boilerplate runtime adapter"
+        },
+        "woocommerce": {
+          "availability": "custom",
+          "source": "Agency module wp_login hook",
+          "evidence": "[I] boilerplate runtime adapter"
+        }
+      },
+      "notes": "The adapter verifies the buyer identity. An anonymous request or matching an email address is not a login event. The current Hydrogen integration emits on the first authenticated account view; a once_per_subject workflow runs once per customer."
     }
   }
 }

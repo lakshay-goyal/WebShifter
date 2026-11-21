@@ -99,3 +99,7 @@ Schemas are generated once by `kit/scripts/build-schemas.mjs`; the fixture packa
 - It does not reproduce Outlook's Word rendering engine locally; a test send is on every go-live checklist.
 - It does not push anything to a platform. The handoff package is files for an integrator.
 - It does not generate content at send time. Workflows are static.
+
+## Agency boilerplate execution
+
+The WordPress and Shopify boilerplates now have optional deterministic execution adapters. This workspace remains the authoring system. Read [`docs/BOILERPLATE_RUNTIME.md`](docs/BOILERPLATE_RUNTIME.md) before generating a package for those adapters; it defines their supported events, rendering syntax and queue policy. Complete the normal review gates before handing output to a client application.
