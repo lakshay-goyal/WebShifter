@@ -1,7 +1,7 @@
 ---
 title: "Client generation harness"
 type: "repository"
-updated: "2026-11-20"
+updated: "2026-11-21"
 status: "guidance"
 summary: "Local stage skills, source inventories, isolated client context and evidence-gated delivery."
 sources: []
@@ -92,3 +92,26 @@ is separate work. Shopify remains Hydrogen/TypeScript with Shopify-owned commerc
 The CLI validates record integrity and declared blockers; scope completeness, visual
 quality, genuine approval and real provider success still need review and observed
 evidence. A protocol test suite does not prove reference-level UI generation.
+
+
+## Output quality acceptance (2026-11-21)
+
+Harness 2.5 implements the executable contracts in `.agents/harness/QUALITY.md`.
+`inventory-content` accounts for every supplied metadata leaf and actual media
+file with exact hashes, retains custom category attributes and refreshes existing
+dispositions without silently dropping changed inputs. Design completion requires
+a client-specific preflight and page/component/state plan, bounded parameter
+contracts, concrete viewport previews and a dated exact-subject human approval
+record. Implementation/review/verify/release acceptance adds current projection/
+render evidence, browser geometry/contrast/type/content/state measurements and
+independent weighted quality review. Existing editability/provider/launch gates
+remain separate and mandatory.
+
+The dependency-free runtime does not browse, generate UI, infer aesthetic truth or
+authenticate the claimed reviewer. Real observations and independent review remain
+necessary; missing proof stays pending. The controlled regression and browser
+fixture checks in `docs/architecture/output-quality-upgrade.md` establish detection
+of known failure modes across multiple product genres, not an automatic design
+quality guarantee or a measured model-generation improvement. Existing clients
+must migrate tooling conflict-safely and regenerate their own evidence. Shared
+contracts do not imply identical React/PHP adapters.

@@ -37,3 +37,11 @@ git commit -m "ecom-review: <short imperative summary>"
 ```
 
 Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Independently compare rendered pages with source data, actual references and the client preflight. Audit every withheld/excluded disposition for justification. Score applicable categories using QUALITY.md and bind the review to current plan/source/input/observation hashes. A generator checklist or invented reviewer identity is not independent acceptance. Explicitly inspect useful content, generic filler, full-body articles, product details/media, typography, spacing, facets, mobile context and fixture/live parity. Leave genuine reviewer or browser evidence pending when unavailable.

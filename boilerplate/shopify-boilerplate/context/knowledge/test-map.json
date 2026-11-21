@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "8fd56fd9608a1cb0f31934f56c934f565d5197c23401e8d0f9b6af49b5bedd0c",
+  "source_fingerprint": "5bcba0e8dd817aadd89cafc44ec9d03ac34f9f1a535600bb7d7ee0d38b187ad0",
   "tests": [
     {
       "execution": "not_run",
@@ -12,6 +12,33 @@
       "review_depth": "static-extraction",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source": ".agents/harness/tests/__init__.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/fixtures/quality-browser/bad.html",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "8c397f94fd3cf7f4d62ab2e6e548984114f9d307b95a3741a00c48095c77af12",
+      "source": ".agents/harness/tests/fixtures/quality-browser/bad.html",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/fixtures/quality-browser/good.html",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "d84f5b9b7598cd00b129b3e368c8e3a1787638d4e211d16d88b08d47e08d5a6f",
+      "source": ".agents/harness/tests/fixtures/quality-browser/good.html",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/quality_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "7e12b6c9ba09b3c0626dabe9e7fe9851d7e4faa3e23c815fbf718625de4b7a82",
+      "source": ".agents/harness/tests/quality_fixture.py",
       "verified": false
     },
     {
@@ -28,7 +55,7 @@
       "id": ".agents/harness/tests/test_cli.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "6d8093c96bbe5593ccae71fe32ad3db176817b1a9dcccac0faadf44285c303af",
+      "sha256": "e0be5507195883a1a5340ee45cf55aa4cc8aa5ae40a87f46d41a57a69bcbe347",
       "source": ".agents/harness/tests/test_cli.py",
       "verified": false
     },
@@ -37,7 +64,7 @@
       "id": ".agents/harness/tests/test_review_regressions.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "8d0956ad328f59a45811c81cf1b807471740d6dfa19ce83c26b1b0994ebfc833",
+      "sha256": "6ebf23991afab2c61df1fe328564ea0fd0687fa8b16c5fb8a2700fd772f31cb4",
       "source": ".agents/harness/tests/test_review_regressions.py",
       "verified": false
     },

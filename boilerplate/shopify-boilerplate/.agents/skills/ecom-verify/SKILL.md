@@ -47,3 +47,11 @@ git commit -m "ecom-verify: <short imperative summary>"
 ```
 
 Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Run `bun run harness:quality --phase implementation` and `--phase review` as well as existing platform/editability/launch checks. Exercise exact route × viewport × state coverage, long/empty/error cases, filter reset/back, full rich content, product data/media projection, control geometry, computed fonts/contrast, keyboard/focus/zoom, crops and real admin propagation. Unit tests and screenshot hashes are separate from actual visual review; missing browser/provider evidence cannot become passed.

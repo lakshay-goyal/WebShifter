@@ -110,7 +110,7 @@ def input_domains(root):
     question=root/'context/questions.md'
     if question.exists(): paths.append(question)
     domains={'raw':digest(json.dumps({p.relative_to(root).as_posix():digest(p.read_bytes()) for p in sorted(paths)},sort_keys=True).encode())}
-    for domain,names in {'requirements':['requirements.json'],'tasks':['tasks.json'],'composition':['composition.json'],'design':['design'],'solution':['client-profile.json','feature-matrix.json','solution.md','services','catalog/import-plan.json','catalog/normalized.json','catalog/media-manifest.json','decisions'],'plan':['test-plan.md']}.items():
+    for domain,names in {'requirements':['requirements.json'],'tasks':['tasks.json'],'composition':['composition.json'],'design':['design'],'catalog':['catalog/coverage.json'],'solution':['client-profile.json','feature-matrix.json','solution.md','services','catalog/import-plan.json','catalog/normalized.json','catalog/media-manifest.json','decisions'],'plan':['test-plan.md']}.items():
         records={}
         for name in names:
             target=root/'context'/name
@@ -128,7 +128,7 @@ def input_fingerprint(root):
 def reconcile_checkpoint_inputs(root,state):
     """Invalidate consumers of changed contracts on every checkpoint, not only pass."""
     current=input_domains(root);previous=state.get('input_domains',{})
-    starts={'raw':'intake','requirements':'scope','tasks':'plan','composition':'scaffold','design':'design','solution':'scope','plan':'plan'}
+    starts={'catalog':'catalog','raw':'intake','requirements':'scope','tasks':'plan','composition':'scaffold','design':'design','solution':'scope','plan':'plan'}
     changed=[key for key in current if current[key]!=previous.get(key)]
     if changed:
         earliest=min(STAGES.index(starts[key]) for key in changed)
@@ -376,6 +376,10 @@ def schema_errors(value,name):
 
 def validate_reference_observations(root):
     """Cover exactly the inspectable moodboard files; review still judges observations."""
+    spec=importlib.util.spec_from_file_location('harness_reference_research',Path(__file__).with_name('reference_research.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    try: module.validate(root,read_json,schema_errors,digest)
+    except ValueError as exc: raise HarnessError(str(exc)) from exc
     root=Path(root).resolve();moodboard=root/'context/assets/moodboard'
     images=sorted(p for p in moodboard.rglob('*') if p.is_file() and not p.is_symlink() and p.suffix.lower() in MOODBOARD_IMAGE_EXTENSIONS)
     actual={p.relative_to(root).as_posix() for p in images}
@@ -412,6 +416,14 @@ def validate_build_readiness(root, launch=False):
     except (ValueError, OSError) as exc:
         raise HarnessError(str(exc)) from exc
 
+
+def quality_module():
+    spec=importlib.util.spec_from_file_location('harness_quality',Path(__file__).with_name('quality.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+
+def validate_quality(root,phase='design',approved=False):
+    try:return quality_module().validate(root,phase,source_fingerprint=fingerprint(root),input_fingerprint=input_fingerprint(root),approved=approved)
+    except (ValueError,OSError,KeyError,TypeError,AttributeError) as exc:raise HarnessError('quality acceptance: '+str(exc)) from exc
 
 def validate_design_contract(root, implemented=False):
     """Validate design accountability, not visual quality; evidence review supplies that."""
@@ -461,17 +473,40 @@ def validate_design_contract(root, implemented=False):
 
 STAGE_OUTPUTS={
  'explore':['knowledge/index.json'], 'intake':['intake-coverage.json','client-profile.json','questions.md'],
- 'catalog':['catalog/validation.json','catalog/import-plan.json'], 'scope':['feature-matrix.json','composition.json'],
+ 'catalog':['catalog/validation.json','catalog/import-plan.json','catalog/coverage.json'], 'scope':['feature-matrix.json','composition.json'],
  'marketplace':['services/marketplace-decisions.json'], 'scaffold':['bootstrap.json'],
- 'design':['design/brief.md','design/tokens.json','design/page-map.json','design/client-design.json','design/component-map.json','design/state-matrix.md','design/build-readiness.json','design/asset-plan.md'],
+ 'design':['design/quality-plan.json','design/brief.md','design/tokens.json','design/page-map.json','design/client-design.json','design/component-map.json','design/state-matrix.md','design/build-readiness.json','design/asset-plan.md'],
  'admin-model':['design/editability.json'], 'plan':['test-plan.md'],
  'review':['review.json'], 'verify':['acceptance.json'], 'release':['release-manifest.json']}
+
+def validate_catalog_gate(root, launch=False, require_readiness=False):
+    """Allow an explicit product prototype while retaining a strict launch gate."""
+    result=read_json(Path(root)/'context/catalog/validation.json')
+    outcome=result.get('outcome');scope=result.get('scope')
+    if scope not in {'product','non-product'}: raise HarnessError('catalog needs product or non-product scope')
+    if scope=='non-product' and not result.get('rationale'): raise HarnessError('non-product catalog needs rationale')
+    if outcome=='passed': return result
+    if launch: raise HarnessError('public verification requires a passed production catalog')
+    if outcome!='prototype' or scope!='product' or result.get('prototype_only') is not True or result.get('harness_product_schema_outcome')!='passed' or not result.get('blocking_reasons'):
+        raise HarnessError('catalog needs passed outcome or an explicit product prototype with blockers')
+    errors=validate_products(root)
+    if errors: raise HarnessError('prototype catalog has invalid products: '+('; '.join(errors[:3])))
+    readiness=Path(root)/'context/design/build-readiness.json'
+    if require_readiness and not readiness.is_file(): raise HarnessError('prototype catalog needs build readiness')
+    if readiness.is_file() and read_json(readiness).get('target')!='prototype':
+        raise HarnessError('prototype catalog needs prototype build readiness')
+    return result
 
 def validate_stage_outputs(root,stage):
     for path in STAGE_OUTPUTS.get(stage,[]):
         target=inside(root,'context/'+path)
         if not target.is_file() or not target.stat().st_size: raise HarnessError('stage output missing: context/'+path)
-    if stage=='design': validate_design_contract(root)
+    if stage=='design':
+        validate_design_contract(root)
+        validate_quality(root,'design',approved=True)
+        catalog_path=Path(root)/'context/catalog/validation.json'
+        if catalog_path.is_file() and read_json(catalog_path).get('outcome')=='prototype':
+            validate_catalog_gate(root, require_readiness=True)
     if stage=='explore' and not inventory_module().check(root)['fresh']: raise HarnessError('exploration inventory is stale; scan and reconcile source')
     if stage=='intake':
         coverage=read_json(Path(root)/'context/intake-coverage.json')
@@ -506,9 +541,8 @@ def validate_stage_outputs(root,stage):
                 if not isinstance(task.get(key),list) or not task[key] or not all(isinstance(value,str) and value for value in task[key]): raise HarnessError('planned task needs '+key+': '+task['id'])
             for path in task['owned_paths']: inside(root,path)
     if stage=='catalog':
-        result=read_json(Path(root)/'context/catalog/validation.json')
-        if result.get('outcome')!='passed' or not result.get('scope'): raise HarnessError('catalog needs validation outcome and scope')
-        if result['scope']=='non-product' and not result.get('rationale'): raise HarnessError('non-product catalog needs rationale')
+        validate_catalog_gate(root)
+        validate_quality(root,'catalog')
     if stage=='marketplace':
         decisions=read_json(Path(root)/'context/services/marketplace-decisions.json')
         if not isinstance(decisions,dict) or not decisions.get('decisions'): raise HarnessError('marketplace needs decisions, including native-only rationale')
@@ -536,7 +570,9 @@ def validate_stage_outputs(root,stage):
             contract=next(item for item in read_json(Path(root)/'context/composition.json')['services'] if item['id']==service['id'])
             record=validate_evidence(root,service['evidence'],'verify',required_checks=contract['acceptance_checks'])
             if service['id'] not in record.get('service_ids',[]) or not set(contract['requirement_ids'])<=set(record.get('requirement_ids',[])) or service['environment_id']!=record['environment_id']: raise HarnessError('service evidence subject/environment mismatch')
+    if stage=='implement':validate_quality(root,'implementation')
     if stage in {'review','verify','release'}:
+        validate_quality(root,'review')
         review=read_json(Path(root)/'context/review.json')
         if not review.get('reviewer_id') or review.get('independent') is not True: raise HarnessError('independent reviewer identity required')
         if any(f.get('status')!='resolved' and f.get('severity') in {'P0','P1','critical','high'} for f in review.get('findings',[])): raise HarnessError('unresolved blocking review findings')
@@ -737,7 +773,9 @@ def checkpoint(root,stage,status,evidence=None):
             if STAGES.index(stage)>STAGES.index('design'):
                 validate_stage_outputs(root,'design')
                 if STAGES.index(stage)>=STAGES.index('implement'): validate_design_contract(root,implemented=True)
-            if stage in {'verify','release'}: validate_build_readiness(root,launch=True)
+            if stage in {'verify','release'}:
+                validate_catalog_gate(root, launch=True)
+                validate_build_readiness(root,launch=True)
         state['stages'][stage]={'status':status,'evidence':evidence,'evidence_sha256':digest(inside(root,evidence).read_bytes()) if evidence else None,'updated_at':now(),'outputs':{'context/'+path:digest(inside(root,'context/'+path).read_bytes()) for path in STAGE_OUTPUTS.get(stage,[]) if inside(root,'context/'+path).is_file()}}
         state.setdefault('history',[]).append({'stage':stage,**state['stages'][stage]})
         if status!='passed':
@@ -842,6 +880,11 @@ def main(argv=None):
     for command in ['scan','status','resume','validate','fingerprint','validate-editability-plan','validate-design']: sub.add_parser(command)
     readiness=sub.add_parser('validate-readiness')
     readiness.add_argument('--launch',action='store_true',help='Reject prototype targets and unresolved launch inputs')
+    quality=sub.add_parser('validate-quality')
+    quality.add_argument('--phase',choices=['catalog','design','implementation','review'],default='implementation')
+    quality.add_argument('--approved',action='store_true',help='Require actual human design approval; passed design checkpoints always require it')
+    content=sub.add_parser('inventory-content')
+    content.add_argument('--refresh',action='store_true',help='Preserve unchanged dispositions, archive prior ledger and reset changed inputs to pending')
     p=sub.add_parser('audit-editability');p.add_argument('--strict',action='store_true')
     p=sub.add_parser('checkpoint');p.add_argument('--stage',required=True);p.add_argument('--status',required=True,choices=sorted(STATUSES));p.add_argument('--evidence')
     p=sub.add_parser('record-evidence');p.add_argument('--stage',required=True);p.add_argument('--artifact',required=True);p.add_argument('--check',required=True);p.add_argument('--task',action='append',default=[]);p.add_argument('--requirement',action='append',default=[]);p.add_argument('--out',required=True);p.add_argument('--test-mode',choices=['expected_red','regression']);p.add_argument('--command');p.add_argument('--exit-code',type=int);p.add_argument('--expected-failure')
@@ -858,6 +901,15 @@ def main(argv=None):
         elif args.command=='scan':
             path=Path(__file__).with_name('inventory.py');spec=importlib.util.spec_from_file_location('harness_inventory',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             with state_lock(root): result=module.scan(root)
+        elif args.command=='validate-quality':result=validate_quality(root,args.phase,approved=args.approved)
+        elif args.command=='inventory-content':
+            with state_lock(root):
+                q=quality_module();dest=inside(root,q.COVERAGE)
+                if dest.exists() and not args.refresh:raise HarnessError('coverage exists; inspect it or use --refresh to preserve dispositions and archive the prior ledger')
+                result=q.refresh_inventory(root)
+                if dest.exists():atomic_json(root/('context/catalog/coverage-history/'+str(uuid.uuid4())+'.json'),read_json(dest))
+                atomic_json(dest,result)
+            result={'outcome':'inventoried','path':q.COVERAGE,'products':len(result['products']),'next':'Resolve every pending field/media with its runtime/review destination or a specific withholding/exclusion reason. No input or runtime source was changed.'}
         elif args.command=='validate-readiness': result=validate_build_readiness(root,launch=args.launch)
         elif args.command=='validate-design':
             validate_stage_outputs(root,'design');result={'outcome':'passed'}

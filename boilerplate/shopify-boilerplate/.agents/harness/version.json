@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.5.0",
   "minimum_python": "3.10",
   "supported_os": [
     "macOS",
@@ -22,6 +22,16 @@
     "readiness.py",
     "schemas/build-readiness.schema.json",
     "templates/guidelines.md",
-    "THREE-INPUTS.md"
+    "THREE-INPUTS.md",
+    "reference_research.py",
+    "REFERENCE-RESEARCH.md",
+    "schemas/reference-urls.schema.json",
+    "schemas/reference-research.schema.json",
+    "templates/reference-urls.example.json",
+    "quality.py",
+    "QUALITY.md",
+    "browser_observer.js",
+    "templates/quality-plan.example.json",
+    "templates/quality-review.example.json"
   ]
 }

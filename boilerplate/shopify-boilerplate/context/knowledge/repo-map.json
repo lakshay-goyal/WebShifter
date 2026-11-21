@@ -296,9 +296,12 @@
         "dev": "turbo run dev --parallel",
         "harness": "python3 .agents/harness/cli.py",
         "harness:check": "python3 .agents/harness/validate_pack.py",
+        "harness:content": "python3 .agents/harness/cli.py inventory-content",
         "harness:design": "python3 .agents/harness/cli.py validate-design",
         "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
         "harness:find": "python3 .agents/harness/inventory.py --find",
+        "harness:quality": "python3 .agents/harness/cli.py validate-quality",
+        "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design",
         "harness:readiness": "python3 .agents/harness/cli.py validate-readiness",
         "harness:scan": "python3 .agents/harness/cli.py scan",
         "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
@@ -306,7 +309,7 @@
         "test:client-readiness": "bun test tests/client-readiness && python3 tests/client-readiness/test_admin_database.py",
         "typecheck": "turbo run typecheck"
       },
-      "sha256": "3fbf1fb871ddb3e29e5ecb1ecd0f6142a8e81ee53b2f5c8c35b3017f693e5add",
+      "sha256": "e99b074e349e64a37184a366c3a3849c23eb1d5b18690f96a8fbbdec9c2a1781",
       "source": "package.json",
       "verified": false
     },
@@ -810,5 +813,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "8fd56fd9608a1cb0f31934f56c934f565d5197c23401e8d0f9b6af49b5bedd0c"
+  "source_fingerprint": "5bcba0e8dd817aadd89cafc44ec9d03ac34f9f1a535600bb7d7ee0d38b187ad0"
 }

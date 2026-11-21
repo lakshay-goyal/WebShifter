@@ -28,3 +28,11 @@ git commit -m "ecom-reconcile: <short imperative summary>"
 ```
 
 Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Refresh the content ledger with `bun run harness:content --refresh`: archive prior dispositions, retain unchanged leaf/media mappings and reset changed inputs/roles to pending. Review removed fields/products without deleting live records by omission. Reconcile the quality plan, actual human approval, source-bound observations and independent review after drift; do not merely refresh hashes to preserve an old green status.

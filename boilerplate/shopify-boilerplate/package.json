@@ -25,7 +25,10 @@
     "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
     "test:client-readiness": "bun test tests/client-readiness && python3 tests/client-readiness/test_admin_database.py",
     "harness:design": "python3 .agents/harness/cli.py validate-design",
-    "harness:readiness": "python3 .agents/harness/cli.py validate-readiness"
+    "harness:readiness": "python3 .agents/harness/cli.py validate-readiness",
+    "harness:content": "python3 .agents/harness/cli.py inventory-content",
+    "harness:quality": "python3 .agents/harness/cli.py validate-quality",
+    "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design"
   },
   "devDependencies": {
     "@shopify/cli": "5.0.1",
