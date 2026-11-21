@@ -243,3 +243,7 @@ client regeneration, independent aesthetic win-rate or provider launch is claime
 ## [2026-11-21] decision | Deterministic client email marketing
 
 Added optional runtime integrations and linked [[01-Repository/Email Automation Runtime]]. Agent output stays static; anonymous events are excluded. Local tests/builds do not establish live Shopify/WooCommerce/provider acceptance. Existing client repositories were not modified.
+
+## [2026-11-22] decision | Client-owned WhatsApp support
+
+Added an optional deterministic support runtime, persisted editable drafts/published graphs and conversation inbox. Retained client-owned credentials; Embedded Signup and real Meta activation are separate scope. Local verification and unresolved activation steps are linked from [[01-Repository/WhatsApp Support Runtime]].

@@ -139,3 +139,7 @@ genuine organisational network.
 ## Deterministic client email marketing
 
 When the client scope includes email marketing, read `docs/email-runtime-profile.md` before generating sequences with `email_agent`. Use the optional email automation integration and a separate, reviewed client package. The agent authors static JSON/HTML/text; the application verifies authenticated events, queues steps and sends. Do not infer marketing consent from login, broaden unsupported workflow semantics, or enable live sending without that client's configured provider, scheduler and acceptance evidence. See `modules/email-automation/README.md` for wiring and activation.
+
+## Client-owned WhatsApp support
+
+When scope includes a WhatsApp chatbot or support inbox, read `docs/whatsapp-runtime-profile.md` before generating output with whatsapp_agent and `docs/whatsapp-automation.md` for activation. Use the client-owned Cloud API credential setup, persisted draft/published editor and signed webhook runtime. Preserve client dashboard edits, pinned live versions, human takeover, service-window checks and tenant isolation. Lookup/identity/action boundaries remain unavailable-to-human until a separately reviewed server adapter exists; never substitute fixture values or claim template approval. Real Meta delivery and platform installation require client acceptance evidence.

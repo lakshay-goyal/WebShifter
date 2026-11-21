@@ -64,3 +64,7 @@ Use [[01-Repository/Verification Record]] for actual checks performed and [[01-R
 - [modules](<../../modules>)
 
 Current storefront implementation and scoped native checkout evidence: [[01-Repository/Storefront Parity]].
+
+## WhatsApp support — 2026-11-22
+
+Optional client-owned WhatsApp integration, visual workflow editing, durable session execution and admin history are implemented with local evidence. Provider/platform activation remains client-specific. [[01-Repository/WhatsApp Support Runtime]] records the supported scope and acceptance boundary.
