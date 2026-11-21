@@ -1,0 +1,51 @@
+# Email automation
+
+An optional must-use service block that executes a reviewed `email_agent` package. The agent authors workflow JSON and compiled HTML/text; this module verifies events, schedules steps and delivers through the existing Email Delivery module. There are no AI calls at send time and no recurring plugin billing gate. Provider usage, hosting and maintenance remain client operating costs.
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `enabled` | `false` | Explicit activation after client review and testing. |
+| `package_path` | `""` | Absolute private directory containing `workflows/`, `content/` and `templates/`. The public WordPress tree is rejected. |
+| `inactivity_delay_seconds` | `3600` | Client abandonment threshold, 1–2592000 seconds. Workflow waits run after this threshold. |
+| `postal_address` | `""` | Real sender postal address; required for commercial messages. |
+
+Read [the runtime profile](../../docs/email-runtime-profile.md) before generating the package. The module reads canonical agent output, not vendor-transpiled handoff templates. Every workflow must have `status: validated`; that field does not replace the agent's release approval process. Invalid or unsupported packages fail closed as a whole and log a rejection through `agency_log`.
+
+## Client build procedure
+
+1. Scaffold a separate client repository. Generate the client's sequences/templates using the runtime profile and complete the agent's profile, plan and release review gates.
+2. Deploy its canonical output directory outside the public web tree, with read permissions restricted to the application/operator. Run `php modules/email-automation/bin/validate.php /private/path/to/package` before activating.
+3. Select the module in that client's composition: `bun run agency enable email-automation --config config/clients/<client>.json`. Set its settings in that client's config. In a scaffolded client, edit its own `agency.config.json` instead. Run `bun run agency sync`; the generated loader owns activation.
+4. Configure the existing Email Delivery module with the client's SMTP/sending provider and verified sender domain. Configure a real server cron for Action Scheduler/WP-Cron. WP-Cron alone runs only when site traffic wakes it.
+5. Test login, both classic and Block checkout, guest exclusion, consent withdrawal, purchase cancellation, signed unsubscribe confirmation and real mailbox delivery before launch. Confirm there are no overlapping WooCommerce transactional emails.
+
+Replacing package files changes the package fingerprint and invalidates old queued work. Deploy the complete directory atomically while sending is disabled; a mixed directory is not a valid release. An in-flight provider request can finish during deactivation. Already used once-per-subject campaign keys are retained across reimports, so a new package does not replay old welcome emails.
+
+## Events and authentication
+
+| Workflow event | Built-in source |
+| --- | --- |
+| `customer.login` | WordPress's verified `wp_login` callback; one sequence per customer/workflow |
+| `cart.abandoned` | Signed-in WooCommerce cart activity, then the configured inactivity delay without newer activity |
+| `checkout.abandoned` | Signed-in checkout page entry, then the configured inactivity delay without newer activity |
+| `order.placed` | Classic and Store API checkout order processing, with current user/order ownership checked |
+| `customer.subscribed` | A signed-in customer explicitly opts in through WooCommerce account settings |
+| `customer.created` | A client registration adapter must emit it after establishing the new user's authenticated session |
+
+A guest cart, guest checkout or arbitrary customer ID never starts a sequence. `order.placed` means order submission, not successful payment. Payment completion can cancel reminders without enrolling a new recipient. Recovery jobs stop after new activity, an empty cart or a later order. Custom/headless checkout surfaces need equivalent authenticated capture before claiming parity. A queue job retains the identity verified at event time; the customer need not remain logged in for every delayed send.
+
+Trusted server extensions can call `do_action('agency_email_automation_event', $event, $userId, $subject, $values)`. The module verifies that `$userId` is the current signed-in user. Use authoritative event data and a stable subject ID. Never forward browser-provided customer identity or order data without ownership checks.
+
+## Consent, templates and reliability
+
+Commercial sends require current `agency_email_marketing_consent=yes` user meta. The account-settings checkbox provides explicit opt-in, records its update time and emits subscription only on an opt-in transition. Authentication and account creation do not imply consent. `agency_email_suppressed=yes` blocks all sends; the sending provider must also maintain bounce/complaint suppressions.
+
+The module supplies customer/store variables, the configured postal address, and signed preference/unsubscribe URLs. Visiting a link displays a confirmation form; only a token-authorized POST opts out. A link is bound to the current customer email and site auth salt. Account settings are required to opt in again. Optional `agency_email_automation_variables` filters receive values, user ID, subject and email ID; supply additional verified scalar event values there. Missing values fail closed. HTML values are escaped.
+
+Jobs use WooCommerce Action Scheduler where available, otherwise WP-Cron. A persistent step record prevents duplicate sends. Rejected SMTP calls retry three times total with 1- and 2-minute backoff. If sending throws or the process dies during submission, the step is held for operator review to avoid duplicates. A recorded send can advance after a scheduling failure without resending. Work more than six hours late exits. Inspect `agency_email_step_*` options and `agency_log` when recovering jobs; check the provider first. Provider acceptance does not prove inbox delivery. Keep dedupe records for the campaign lifetime and include this feature's account metadata, options, scheduled jobs and provider logs in client-specific privacy/export/deletion and retention procedures.
+
+Local tests: `php modules/email-automation/tests/runtime.php`, `bun run agency lint email-automation`, `bun run blocks:validate`, and PHP syntax lint. The runtime test uses boundary doubles; it does not certify live WooCommerce checkout or SMTP delivery.
+
+## Local verification record — 2026-11-21
+
+Fourteen checks passed against the real module with WordPress boundary doubles: package loading, graph/guard rejection, escaping/missing data, duplicate execution, withdrawn consent, guest exclusion, inactivity timing, purchase/new-activity cancellation, package replacement and bounded waits, and configurable inactivity. Module lint, all-module lint, registry validation and generated composition sync passed in staging; PHP syntax was checked with available PHP 8.2.29 (deployment target remains PHP 8.3+). The representative Shopify canonical checkout fixture was accepted by this importer. These checks send no mail and do not certify a live WooCommerce/SMTP deployment.

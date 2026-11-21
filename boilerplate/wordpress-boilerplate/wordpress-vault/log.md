@@ -239,3 +239,7 @@ the preserved URL-reference support. No storefront, commerce module or dependenc
 version changed. Captured a new immutable repository baseline after reconciliation.
 The controlled browser fixture demonstrated geometry/contrast collection; no real
 client regeneration, independent aesthetic win-rate or provider launch is claimed.
+
+## [2026-11-21] decision | Deterministic client email marketing
+
+Added optional runtime integrations and linked [[01-Repository/Email Automation Runtime]]. Agent output stays static; anonymous events are excluded. Local tests/builds do not establish live Shopify/WooCommerce/provider acceptance. Existing client repositories were not modified.

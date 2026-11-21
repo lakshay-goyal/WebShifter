@@ -12,7 +12,7 @@ api_versions: []
 
 # Capability matrix
 
-The baseline selects 19 modules from 28 real service modules. `_template` is excluded. A selected module can still do no work because its settings/provider/credentials/dependency are inactive. These are repository observations; external-service activation is not inferred.
+The baseline selects 19 modules from 29 real service modules. `_template` is excluded. A selected module can still do no work because its settings/provider/credentials/dependency are inactive. These are repository observations; external-service activation is not inferred.
 
 | Module | Baseline | Default enabled | Plugin prerequisite | Owning reference |
 |---|---|---|---|---|
@@ -30,6 +30,7 @@ The baseline selects 19 modules from 28 real service modules. `_template` is exc
 | `core` | selected | `n/a` | none | [[05-Services/core]] |
 | `crm-webhooks` | optional | `false` | none | [[05-Services/crm-webhooks]] |
 | `diagnostics` | selected | `true` | none | [[05-Services/diagnostics]] |
+| `email-automation` | optional | `false` | WooCommerce for commerce hooks; none for login | [[01-Repository/Email Automation Runtime]] |
 | `email` | selected | `true` | none | [[05-Services/email]] |
 | `forms` | selected | `true` | none | [[05-Services/forms]] |
 | `headless` | optional | `false` | none | [[05-Services/headless]] |

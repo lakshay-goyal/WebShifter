@@ -265,3 +265,5 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 - [[01-Repository/Client Harness]] — v2.3 three-input compilation, reusable guidelines, asset dependencies and prototype/launch readiness gates.
 
 - [[01-Repository/Client Harness]] — v2.5 source-to-screen coverage, client-specific preflight, route/state contracts and measured independent output acceptance.
+
+- [[01-Repository/Email Automation Runtime]] — static agent package execution, supported profile and client activation.
