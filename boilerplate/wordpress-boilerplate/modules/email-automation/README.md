@@ -4,22 +4,23 @@ An optional must-use service block that executes a reviewed `email_agent` packag
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `enabled` | `false` | Explicit activation after client review and testing. |
-| `package_path` | `""` | Absolute private directory containing `workflows/`, `content/` and `templates/`. The public WordPress tree is rejected. |
-| `inactivity_delay_seconds` | `3600` | Client abandonment threshold, 1–2592000 seconds. Workflow waits run after this threshold. |
-| `postal_address` | `""` | Real sender postal address; required for commercial messages. |
+| `enabled` | `false` | Enables the service; editor-published packages also require explicit dashboard activation. |
+| `package_path` | `""` | Legacy source / initial editor seed: private directory containing `workflows/`, `content/` and `templates/`. Not needed for dashboard bundle import. The public WordPress tree is rejected. |
+| `inactivity_delay_seconds` | `3600` | Legacy abandonment threshold, 1–2592000 seconds; editor-published inactivity overrides it. Workflow waits run afterward. |
+| `postal_address` | `""` | Legacy sender address; editor-published postal address overrides it. |
 
 Read [the runtime profile](../../docs/email-runtime-profile.md) before generating the package. The module reads canonical agent output, not vendor-transpiled handoff templates. Every workflow must have `status: validated`; that field does not replace the agent's release approval process. Invalid or unsupported packages fail closed as a whole and log a rejection through `agency_log`.
 
 ## Client build procedure
 
 1. Scaffold a separate client repository. Generate the client's sequences/templates using the runtime profile and complete the agent's profile, plan and release review gates.
-2. Deploy its canonical output directory outside the public web tree, with read permissions restricted to the application/operator. Run `php modules/email-automation/bin/validate.php /private/path/to/package` before activating.
+2. Import its exported bundle JSON through **Tools → Email Marketing**, or deploy its canonical output directory outside the public web tree, with read permissions restricted to the application/operator. Run `php modules/email-automation/bin/validate.php /private/path/to/package` before activating.
 3. Select the module in that client's composition: `bun run agency enable email-automation --config config/clients/<client>.json`. Set its settings in that client's config. In a scaffolded client, edit its own `agency.config.json` instead. Run `bun run agency sync`; the generated loader owns activation.
 4. Configure the existing Email Delivery module with the client's SMTP/sending provider and verified sender domain. Configure a real server cron for Action Scheduler/WP-Cron. WP-Cron alone runs only when site traffic wakes it.
-5. Test login, both classic and Block checkout, guest exclusion, consent withdrawal, purchase cancellation, signed unsubscribe confirmation and real mailbox delivery before launch. Confirm there are no overlapping WooCommerce transactional emails.
+5. Open **Tools → Email Marketing** to edit content, template design, sender details and sequences. Save, preview and publish; then explicitly activate the published version. Follow [the editor guide](../../docs/email-editor.md) for storage, review and rollback.
+6. Test login, both classic and Block checkout, guest exclusion, consent withdrawal, purchase cancellation, signed unsubscribe confirmation and real mailbox delivery before launch. Confirm there are no overlapping WooCommerce transactional emails.
 
-Replacing package files changes the package fingerprint and invalidates old queued work. Deploy the complete directory atomically while sending is disabled; a mixed directory is not a valid release. An in-flight provider request can finish during deactivation. Already used once-per-subject campaign keys are retained across reimports, so a new package does not replay old welcome emails.
+For deployments still using the legacy file source, replacing package files changes the package fingerprint and invalidates old queued work. Deploy the complete directory atomically while sending is disabled; a mixed directory is not a valid release. An in-flight provider request can finish during deactivation. Already used once-per-subject campaign keys are retained across reimports, so a new package does not replay old welcome emails.
 
 ## Events and authentication
 
@@ -44,7 +45,7 @@ The module supplies customer/store variables, the configured postal address, and
 
 Jobs use WooCommerce Action Scheduler where available, otherwise WP-Cron. A persistent step record prevents duplicate sends. Rejected SMTP calls retry three times total with 1- and 2-minute backoff. If sending throws or the process dies during submission, the step is held for operator review to avoid duplicates. A recorded send can advance after a scheduling failure without resending. Work more than six hours late exits. Inspect `agency_email_step_*` options and `agency_log` when recovering jobs; check the provider first. Provider acceptance does not prove inbox delivery. Keep dedupe records for the campaign lifetime and include this feature's account metadata, options, scheduled jobs and provider logs in client-specific privacy/export/deletion and retention procedures.
 
-Local tests: `php modules/email-automation/tests/runtime.php`, `bun run agency lint email-automation`, `bun run blocks:validate`, and PHP syntax lint. The runtime test uses boundary doubles; it does not certify live WooCommerce checkout or SMTP delivery.
+Local tests: `php modules/email-automation/tests/editor.php` (includes the runtime checks), `bun run agency lint email-automation`, `bun run blocks:validate`, and PHP syntax lint. The runtime test uses boundary doubles; it does not certify live WooCommerce checkout or SMTP delivery.
 
 ## Local verification record — 2026-11-21
 

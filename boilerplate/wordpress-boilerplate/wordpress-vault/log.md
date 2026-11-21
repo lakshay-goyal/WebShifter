@@ -247,3 +247,11 @@ Added optional runtime integrations and linked [[01-Repository/Email Automation 
 ## [2026-11-22] decision | Client-owned WhatsApp support
 
 Added an optional deterministic support runtime, persisted editable drafts/published graphs and conversation inbox. Retained client-owned credentials; Embedded Signup and real Meta activation are separate scope. Local verification and unresolved activation steps are linked from [[01-Repository/WhatsApp Support Runtime]].
+
+## [2026-11-22] decision | Editable client email marketing
+
+Added persisted merchant drafts for content, design, sequence and sender settings, explicit publication/history, protected consent and queue revision boundaries. Documented [[01-Repository/Email Automation Runtime]] and the editor guide with local synthetic browser/database/runtime evidence. New agent imports require explicit draft replacement; real Shopify/WooCommerce/provider acceptance remains per-client.
+
+## [2026-11-22] lint | Email editor verification
+
+Strict vault lint passed. Repo-audit reports drift against the older immutable baseline, including prior harness/WhatsApp/email work; retained rather than concealing it with a new snapshot. Scoped current-source evidence and verification limits are recorded in `docs/email-editor.md`.

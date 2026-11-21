@@ -60,6 +60,7 @@ final class Package
             if (!is_string($id) || !preg_match('/^[a-zA-Z0-9_-]{1,100}$/', $id) || isset($seenWorkflows[$id]) || ($w['schema'] ?? '') !== 'urn:emailkit:workflow' || ($w['schema_version'] ?? '') !== '1-0-0' || ($w['status'] ?? '') !== 'validated'
                 || !in_array($w['trigger']['event'] ?? '', ['customer.login', 'customer.created', 'customer.subscribed', 'cart.abandoned', 'checkout.abandoned', 'order.placed'], true)
                 || !in_array($w['legal_class'] ?? '', ['commercial', 'transactional'], true) || empty($w['steps']) || !is_array($w['steps']) || count($w['steps']) > 30) { throw new \RuntimeException('Unsupported workflow: ' . (string) $id); }
+            if (isset($w['enabled']) && !is_bool($w['enabled'])) { throw new \RuntimeException('Invalid workflow enabled flag'); }
             $seenWorkflows[$id] = true;
             if (isset($w['priority'])) { throw new \RuntimeException('Priority is unsupported'); }
             foreach ([$w['trigger']['derivation'] ?? null, $w['trigger']['offset'] ?? null, $w['trigger']['at_local_time'] ?? null, $w['mutually_exclusive_with'] ?? null, $w['entry']['reentry']['min_interval'] ?? null, $w['audience']['segment'] ?? null, $w['send_window'] ?? null, $w['frequency']['respect_global_cap'] ?? null, $w['frequency']['min_gap_between_marketing_emails'] ?? null] as $unsupported) {

@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace Agency\Modules\EmailAutomation;
 if (!defined('ABSPATH')) { exit; }
 require_once __DIR__ . '/package.php';
+require_once __DIR__ . '/editor-admin.php';
 
 final class Plugin
 {
@@ -11,6 +12,7 @@ final class Plugin
 
     public function boot(): void
     {
+        (new EditorAdmin())->boot();
         if (!(bool) agency_config('email-automation', 'enabled', false)) { return; }
         add_action('wp_login', [$this, 'onLogin'], 10, 2);
         add_action('woocommerce_checkout_order_processed', [$this, 'onOrder']);
@@ -27,6 +29,13 @@ final class Plugin
 
     private function package(): array
     {
+        $editor = get_option(EditorService::KEY, null);
+        if (is_array($editor) && !empty($editor['published'])) {
+            if (empty($editor['active'])) { return []; }
+            try { $bundle = Package::validate($editor['published']['bundle']); EditorModel::delivery($bundle['delivery'] ?? [], true); $bundle['version'] = $editor['published']['id']; return $bundle; }
+            catch (\Throwable $error) { agency_log('email-automation', 'Published editor package rejected', ['reason' => $error->getMessage()]); return []; }
+        }
+        if (is_array($editor) && !empty($editor['pausedLegacy'])) { return []; }
         if ($this->package !== null) { return $this->package; }
         $path = realpath((string) agency_setting('email-automation', 'package_path', ''));
         // Packages carry private campaign data. Refuse placement inside the public WordPress tree.
@@ -80,7 +89,7 @@ final class Plugin
         $this->enter($scope . '.abandoned', $userId, $scope . ':' . $userId . ':' . $token, [
             "$scope.id" => $token, "$scope.line_items_count" => (string) $quantity, "$scope.recovery_url" => wc_get_cart_url(),
             "$scope.total_price" => (string) WC()->cart->get_total('edit'), "$scope.currency" => get_woocommerce_currency(),
-        ], max(1, min(2592000, (int) agency_setting('email-automation', 'inactivity_delay_seconds', 3600))), $token);
+        ], max(1, min(2592000, (int) ($this->package()['delivery']['inactivitySeconds'] ?? agency_setting('email-automation', 'inactivity_delay_seconds', 3600)))), $token);
     }
     public function onCart(): void { $this->activity('cart'); }
     public function onCheckout(): void
@@ -93,6 +102,7 @@ final class Plugin
         if (!$userId || !get_user_by('id', $userId) || !preg_match('/^[a-zA-Z0-9:_-]{1,200}$/', $subject)) { return; }
         $bundle = $this->package();
         foreach ($bundle['workflows'] ?? [] as $workflow) {
+            if (($workflow['enabled'] ?? true) === false) { continue; }
             if ($workflow['trigger']['event'] !== $event) { continue; }
             $key = 'agency_email_enter_' . hash('sha256', $workflow['workflow_id'] . ':' . $userId . ':' . $subject);
             if (!add_option($key, 'entered', '', false)) { continue; }
@@ -117,7 +127,7 @@ final class Plugin
         if (!$user || !is_email($user->user_email) || ($bundle['version'] ?? '') !== ($job['version'] ?? '') || time() - ($job['due_at'] ?? 0) > 21600) { return; }
         $workflow = null; $step = null;
         foreach ($bundle['workflows'] as $candidate) { if ($candidate['workflow_id'] === $job['workflow']) { $workflow = $candidate; break; } }
-        if (!$workflow || (!empty($workflow['max_duration']) && time() - $job['triggered_at'] > Package::seconds($workflow['max_duration']))) { return; }
+        if (!$workflow || ($workflow['enabled'] ?? true) === false || (!empty($workflow['max_duration']) && time() - $job['triggered_at'] > Package::seconds($workflow['max_duration']))) { return; }
         foreach ($workflow['steps'] as $candidate) { if ($candidate['id'] === $job['step']) { $step = $candidate; break; } }
         if (!$step || $step['type'] === 'exit') { return; }
         if (!empty($job['activity'])) {
@@ -135,8 +145,8 @@ final class Plugin
             if ($step['type'] === 'send_email' && $state !== 'sent') {
                 $values = array_merge($job['values'], [
                     'customer.id' => (string) $userId, 'customer.email' => $user->user_email, 'customer.first_name' => $user->first_name ?: $user->display_name,
-                    'store.name' => get_bloginfo('name'), 'store.url' => home_url('/'), 'store.postal_address' => (string) agency_setting('email-automation', 'postal_address', ''),
-                    'unsubscribe_url' => $this->preferencesUrl($user), 'preferences_url' => $this->preferencesUrl($user),
+                    'store.name' => $bundle['delivery']['storeName'] ?? get_bloginfo('name'), 'store.url' => $bundle['delivery']['storeUrl'] ?? home_url('/'), 'store.postal_address' => (string) ($bundle['delivery']['postalAddress'] ?? agency_setting('email-automation', 'postal_address', '')),
+                    'unsubscribe_url' => $this->preferencesUrl($user), 'preferences_url' => $bundle['delivery']['preferencesUrl'] ?? $this->preferencesUrl($user),
                 ]);
                 $values = apply_filters('agency_email_automation_variables', $values, $userId, $job['subject'], $step['email_id']);
                 foreach ($workflow['variables'] ?? [] as $variable) {
@@ -147,10 +157,18 @@ final class Plugin
                 $email = $bundle['emails'][$step['email_id']];
                 $html = Package::render($email['html'], $values, true); $text = Package::render($email['text'], $values, false); $title = Package::render($email['subject'], $values, false);
                 if (preg_match('/[\r\n]/', $title)) { throw new \RuntimeException('Invalid subject'); }
+                // Reload merchant state before submitting mail so a concurrent publish/pause stops this version.
+                if (function_exists('wp_cache_delete')) { wp_cache_delete(EditorService::KEY, 'options'); }
+                $currentPackage = $this->package();
+                if (($currentPackage['version'] ?? '') !== $job['version']) { update_option($key, 'skipped', false); return; }
                 $alt = static function ($mailer) use ($text): void { $mailer->AltBody = $text; };
                 add_action('phpmailer_init', $alt, 999);
-                try { $sent = wp_mail($user->user_email, $title, $html, ['Content-Type: text/html; charset=UTF-8']); }
-                finally { remove_action('phpmailer_init', $alt, 999); }
+                $headers = ['Content-Type: text/html; charset=UTF-8'];
+                $delivery = isset($bundle['delivery']) ? EditorModel::delivery($bundle['delivery'], true) : null;
+                $from = static fn () => $delivery['fromAddress']; $fromName = static fn () => $delivery['fromName'];
+                if ($delivery) { add_filter('wp_mail_from', $from, 999); add_filter('wp_mail_from_name', $fromName, 999); $headers[] = 'Reply-To: ' . $delivery['replyTo']; }
+                try { $sent = wp_mail($user->user_email, $title, $html, $headers); }
+                finally { remove_action('phpmailer_init', $alt, 999); if ($delivery) { remove_filter('wp_mail_from', $from, 999); remove_filter('wp_mail_from_name', $fromName, 999); } }
                 if (!$sent) {
                     delete_option($key);
                     if ($job['attempt'] < 2) { $job['attempt']++; $this->schedule($job, time() + 60 * (2 ** ($job['attempt'] - 1))); }

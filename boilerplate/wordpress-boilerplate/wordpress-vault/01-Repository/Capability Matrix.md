@@ -30,7 +30,7 @@ The baseline selects 19 modules from 29 real service modules. `_template` is exc
 | `core` | selected | `n/a` | none | [[05-Services/core]] |
 | `crm-webhooks` | optional | `false` | none | [[05-Services/crm-webhooks]] |
 | `diagnostics` | selected | `true` | none | [[05-Services/diagnostics]] |
-| `email-automation` | optional | `false` | WooCommerce for commerce hooks; none for login | [[01-Repository/Email Automation Runtime]] |
+| `email-automation` | optional | `false` | Persisted Tools email editor; WooCommerce for commerce hooks, none for login | [[01-Repository/Email Automation Runtime]] |
 | `email` | selected | `true` | none | [[05-Services/email]] |
 | `forms` | selected | `true` | none | [[05-Services/forms]] |
 | `headless` | optional | `false` | none | [[05-Services/headless]] |

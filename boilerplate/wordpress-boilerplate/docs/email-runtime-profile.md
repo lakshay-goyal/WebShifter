@@ -6,7 +6,7 @@ The agency workflow is: client requirements → agent profile/plan approval → 
 
 ## Accepted package
 
-The canonical directory contains `workflows/*.workflow.json`, `content/<email_id>.en.content.json`, `templates/<email_id>/en/email.html`, and `email.txt`. English only in v1. Shopify's exporter embeds the subject, HTML and text in `agency-email-bundle/v1`; WordPress reads the private canonical directory. Use `schema: urn:emailkit:workflow`, `schema_version: 1-0-0`, unique canonical IDs and `status: validated` only after validation. Both applications check runtime compatibility; neither can establish author approval from a status string.
+The canonical directory contains `workflows/*.workflow.json`, `content/<email_id>.en.content.json`, `templates/<email_id>/en/email.html`, and `email.txt`. English only in v1. Shopify's exporter embeds the subject, HTML and text in `agency-email-bundle/v1`; WordPress accepts the same bundle in its dashboard and retains private canonical-directory compatibility. Use `schema: urn:emailkit:workflow`, `schema_version: 1-0-0`, unique canonical IDs and `status: validated` only after validation. Both applications check runtime compatibility; neither can establish author approval from a status string.
 
 Up to 30 workflows, 30 steps per workflow and 100 referenced emails. Each template is at most 500,000 characters/bytes as enforced by its adapter. Keep Shopify bundles below 5 MB. Each workflow is an acyclic, reachable linear chain of `wait`, `send_email`, `exit`, with explicit `start_at`/`next`. Wait durations use days/hours/minutes/seconds, from one second to 30 days. Optional `max_duration` uses the same bounded duration syntax.
 
@@ -61,3 +61,10 @@ The application enforces three send attempts total, exponential backoff starting
 ```
 
 Replace the final subject placeholder for cart, checkout or order workflows. Other error policies are rejected. SMTP cannot provide the same provider-level idempotency contract as an HTTP sending API; WordPress holds uncertain sends for operator review. Both adapters require operational monitoring and a reliable scheduler. Native authentication emails and overlapping platform notifications need separate ownership decisions.
+
+
+## Merchant editing and published runtime extensions
+
+After the initial reviewed authoring handoff, [the client editor](email-editor.md) persists editable drafts and immutable published revisions. The optional workflow `enabled` boolean controls new enrollment. The optional bundle `delivery` object supplies `storeName`, `storeUrl`, `fromName`, `fromAddress`, `replyTo`, `postalAddress`, `preferencesUrl` and integer `inactivitySeconds` (1–2592000). Published editor values feed the actual runtime; provider secrets remain server-only. Existing packages without these extensions keep legacy behavior.
+
+The editor compiles linear commercial workflows with protected consent/suppression/recovery exits. It validates templates and ensures at most 30 days of total waits, without exceeding an imported `max_duration`. Trigger changes require compatible template variables; templates shared across workflows remain shared, so duplicate a template when different scopes need different copy/URLs. Publish pauses sending and invalidates old work; it never establishes email-agent release approval from a status string.
