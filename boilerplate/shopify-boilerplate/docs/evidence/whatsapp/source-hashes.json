@@ -1,0 +1,18 @@
+{
+  "apps/admin/app/lib/whatsapp/core.d.mts": "f9a6649a9c88c3b74a7ad8aba6531c502c84d7e7d233e2eebb94cd7cfa5fcc16",
+  "apps/admin/app/lib/whatsapp/core.mjs": "154966f9d445ecae83f9674bd70de974763ca96228dea3b88da9bcd7733b6ced",
+  "apps/admin/app/lib/whatsapp/editor.d.mts": "66c91c16c052bb676ea304fbd5d5f8783b5975a358c9211c9d8061e3e0e80a82",
+  "apps/admin/app/lib/whatsapp/editor.mjs": "b7ffc899bb0786e58c65ba41d677cf0ac82bb31b0dc8b71fe4e3e7d6d606760d",
+  "apps/admin/app/lib/whatsapp/lifecycle.server.ts": "8e9339e70be7b3a1e7f97c2ddb59afc753278277c1cfecac27581912227e6faf",
+  "apps/admin/app/lib/whatsapp/provider.server.ts": "29cd0174ed8c8645937e9ff809e7b58d17442eb862521a1698d413f3dab52833",
+  "apps/admin/app/lib/whatsapp/service.server.ts": "eba66e96548eaeb6e3055bfb0f168ef1034e7e6198517873b5915a7ba56eb8a1",
+  "apps/admin/app/lib/whatsapp/store.server.ts": "d16fbcea224baff9bb791579d67023af134a2509b12855558600d4cc07314415",
+  "apps/admin/app/lib/whatsapp/webhook.server.ts": "1373d448b6ed779c8e6f54df678835f47c312d65d7650a8cdca3e83b96623433",
+  "apps/admin/app/routes/api.whatsapp-worker.tsx": "0fd51cc05efbabe50fca4dc333b4c5f220fe5b8e0f283bd5d30ebf896730cc62",
+  "apps/admin/app/routes/api.whatsapp.$shop.tsx": "f451cf2c2343f65bec53a5df573c15c2c1952b5907a986d55d7a8a72bdeb1cd2",
+  "apps/admin/app/routes/app.whatsapp-export.tsx": "ce90160a0fdb4c01e414cdb64a8f9af7863a3ac666d51704a15c1d80603ebaa2",
+  "apps/admin/app/routes/app.whatsapp.tsx": "f7f483fd82b038c34514a5b983bca31a356b78d8dc026263460bac2efc77ed96",
+  "scripts/whatsapp-automation-export.mjs": "64b328dcd42437c995cd513aa87300bdc6fb02157cd8d72082e8af3bae49b315",
+  "tests/whatsapp-automation/fixture.json": "e6dded4c45da1946c186b031e3362c2ce5439f314bf3c0b5b79396678ef823ea",
+  "tests/whatsapp-automation/runtime.test.ts": "0708265718adaf656951dbab1dd8c79c8b7fe8a4f517aecbc7caaf45d73ee941"
+}

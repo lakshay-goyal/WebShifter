@@ -312,3 +312,5 @@ Read [[00-Start/Home]] for onboarding and [[00-Start/Task Router]] for task-size
 - [[01-Repository/Client Harness]] — v2.5 source-to-screen coverage, client-specific preflight, route/state contracts and measured independent output acceptance.
 
 - [[01-Repository/Email Automation Runtime]] — static agent package execution, supported profile and client activation.
+
+- [[01-Repository/WhatsApp Support Runtime]] — client-owned WhatsApp connection, editable graph, versioned runtime and support history.

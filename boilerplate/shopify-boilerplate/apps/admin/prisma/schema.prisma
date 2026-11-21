@@ -13,6 +13,21 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// Tenant-scoped durable inbox, workflow versions, conversation history and outbox.
+// The runtime uses parameterized SQL so it also works before client type regeneration.
+model WhatsAppRecord {
+  shop String
+  id String
+  kind String
+  parent String @default("")
+  payload String
+  createdAt BigInt
+  updatedAt BigInt
+
+  @@id([shop, id])
+  @@index([shop, kind, parent, createdAt])
+}
+
 model Session {
   id            String    @id
   shop          String

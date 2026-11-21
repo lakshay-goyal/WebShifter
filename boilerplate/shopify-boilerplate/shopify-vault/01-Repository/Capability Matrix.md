@@ -53,3 +53,7 @@ Record new results with command, date, environment, and observed outcome. Manual
 - [docs/completion-record.md](../../docs/completion-record.md)
 - [apps/admin/shopify.app.toml](../../apps/admin/shopify.app.toml)
 - [apps/storefront/app/lib/cart-handlers.ts](../../apps/storefront/app/lib/cart-handlers.ts)
+
+## WhatsApp support — 2026-11-22
+
+Optional client-owned WhatsApp integration, visual workflow editing, durable session execution and admin history are implemented with local evidence. Provider/platform activation remains client-specific. [[01-Repository/WhatsApp Support Runtime]] records the supported scope and acceptance boundary.

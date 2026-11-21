@@ -1,6 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import db from "../db.server";
+import { uninstallWhatsApp } from "../lib/whatsapp/lifecycle.server";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { shop, session, topic } = await authenticate.webhook(request);
@@ -15,6 +16,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   await db.emailAutomationPackage.updateMany({ where: { shop }, data: { active: false } });
   await db.emailAutomationJob.updateMany({ where: { shop, status: { in: ["pending", "processing"] } }, data: { status: "cancelled" } });
+  await uninstallWhatsApp(shop);
 
   return new Response();
 };
