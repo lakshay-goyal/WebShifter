@@ -41,7 +41,7 @@ export interface Store {
 export class WhatsAppStore implements Store {
   constructor(
     readonly shop: string,
-    private database: PrismaClient | Prisma.TransactionClient = db,
+    readonly database: PrismaClient | Prisma.TransactionClient = db,
     private transactional = false,
   ) {}
   async get<T>(id: string): Promise<T | null> {
@@ -71,7 +71,7 @@ export class WhatsAppStore implements Store {
     oldest = false,
   ) {
     limit = Math.max(1, Math.min(limit, 1000));
-    offset = Math.max(0, Math.min(offset, 1000000));
+    offset = Math.max(0, Math.floor(offset));
     let rows: RawRow[];
     if (oldest)
       rows =

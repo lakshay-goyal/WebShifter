@@ -9,6 +9,7 @@ export default [
   route("email-automation/checkout", "routes/email-checkout.tsx"),
   route("search", "routes/search.tsx"),
   route("account", "routes/account.tsx"),
+  route("account/whatsapp-link", "routes/whatsapp-link.tsx"),
   route("design-system", "routes/design-system.tsx"),
   route("sections", "routes/sections.tsx"),
   route("*", "routes/catchall.tsx"),

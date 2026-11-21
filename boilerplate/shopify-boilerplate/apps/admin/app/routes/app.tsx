@@ -20,6 +20,7 @@ export default function App() {
     <AppProvider apiKey={apiKey}>
       <s-app-nav>
         <s-link href="/app">Home</s-link>
+        <s-link href="/app/marketing">Marketing history</s-link>
         <s-link href="/app/email-automation">Email automation</s-link>
         <s-link href="/app/email-editor">Email editor</s-link>
         <s-link href="/app/whatsapp">WhatsApp support</s-link>

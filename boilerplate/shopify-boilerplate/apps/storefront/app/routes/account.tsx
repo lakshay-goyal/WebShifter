@@ -188,6 +188,7 @@ function Customer({ customer }: { customer: Customer }) {
         {customer.emailAddress?.emailAddress ? (
           <p className="text-on-surface-secondary">{customer.emailAddress.emailAddress}</p>
         ) : null}
+        <p><a href="/account/whatsapp-link">Link WhatsApp support history</a></p>
         <LogoutForm />
       </section>
       <Orders orders={customer.orders} />

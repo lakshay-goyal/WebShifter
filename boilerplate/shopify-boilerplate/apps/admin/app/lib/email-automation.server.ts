@@ -1,3 +1,4 @@
+import { EmailLedger } from "./marketing.server";
 import { requireDelivery } from "./email-delivery-settings";
 import { createHash } from "node:crypto";
 import db from "../db.server";
@@ -111,7 +112,11 @@ export function createAutomationWorker(deps: { database: typeof db; lookup: (sho
           if (!active?.active || active.revision !== job.packageRevision || current?.status !== "processing") { await skip(); continue; }
           if (!job.providerId) {
             await database.emailAutomationJob.update({ where: { id: job.id }, data: { sendStartedAt: job.sendStartedAt || new Date(now()) } });
-            const providerId = await deps.send(payload, job.id);
+            const ledger = new EmailLedger(job.shop, database);
+            await ledger.begin({ id: job.id, customerId: job.customerId, workflowId: job.workflowId, stepId: job.stepId,
+              templateId: step.email_id!, revision: job.packageRevision, to: address.emailAddress, subject: payload.subject, html: payload.html, text: payload.text });
+            const providerId = await deps.send({ ...payload, tags: [{ name: "agency_message", value: job.id }] } as typeof payload, job.id);
+            await ledger.accepted(job.id, providerId);
             await database.emailAutomationJob.update({ where: { id: job.id }, data: { providerId } });
           }
         }
@@ -126,6 +131,7 @@ export function createAutomationWorker(deps: { database: typeof db; lookup: (sho
         await database.emailAutomationJob.update({ where: { id: job.id }, data: { status: "done", error: null } }); processed++;
       } catch (error) {
         const attempts = job.attempts + 1;
+        await new EmailLedger(job.shop,database).submissionState(job.id,attempts<3?"retry_pending":"submission_failed");
         await database.emailAutomationJob.update({ where: { id: job.id }, data: { attempts, status: attempts < 3 ? "pending" : "failed", dueAt: new Date(now() + 60_000 * 2 ** (attempts - 1)), error: (error as Error).message.slice(0, 200) } });
         failed++;
       }

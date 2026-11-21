@@ -67,6 +67,7 @@ function database() {
       "utf8",
     ),
   );
+  sql.exec(readFileSync(new URL("../../apps/admin/prisma/migrations/20261122020000_marketing_analytics/migration.sql",import.meta.url),"utf8"));
   const statement = (parts: TemplateStringsArray) => parts.join("?");
   const adapter = {
     async $queryRaw(parts: TemplateStringsArray, ...values: unknown[]) {
@@ -665,4 +666,46 @@ test("publishing rejects a human fallback that depends on unavailable runtime va
     },
   ];
   expect(() => parseBundle(b)).toThrow("Human handoff");
+});
+
+test("real button/list callback keeps authoritative option, source, destination and invalid selection history",async()=>{
+ const {sql,store}=database();
+ try{
+  await configured(store);await ingest(store,webhook("selection-start"),credentials);await work(store,"client.myshopify.com",async()=>"prompt-1");
+  const chat=(await store.get<Chat>(cid("15550001111")))!,node=bundle().graph.nodes.find(n=>n.id===chat.node)!;
+  const copy=bundle().messages.find(m=>m.id===node.message_id&&m.locale===chat.locale)!;
+  const wire=`${chat.choiceToken}:0`;
+  await ingest(store,webhook("actual-selection","","15550001111",{type:"interactive",text:undefined,context:{id:"prompt-1"},interactive:{list_reply:{id:wire,title:"Untrusted title"}}}),credentials);
+  await work(store,"client.myshopify.com",async()=>"prompt-2");
+  const message=(await store.list<ChatMessage>("message",chat.id)).find(r=>r.value.providerId==="actual-selection")!.value;
+  expect(message.body).toBe(copy.labels[node.options![0].id]);expect(message.body).not.toBe("[interactive]");
+  expect(message.selection?.optionId).toBe(node.options![0].id);expect(message.selection?.sourceNode).toBe(chat.node);expect(message.selection?.destination).toBe(node.options![0].to);
+  const interactions=await store.list<any>("interaction",chat.id);expect(interactions.some(r=>r.value.selection?.contextId==="prompt-1")).toBe(true);
+  await ingest(store,webhook("stale-selection","","15550001111",{type:"interactive",text:undefined,interactive:{list_reply:{id:wire}}}),credentials);await work(store,"client.myshopify.com",async()=>"prompt-3");
+  expect((await store.list<ChatMessage>("message",chat.id)).find(r=>r.value.providerId==="stale-selection")?.value.selection?.accepted).toBe(false);
+ }finally{sql.close();}
+});
+
+test("approved campaigns require consent and review, can send templates after the service window, and cannot bypass STOP",async()=>{
+ const {recordConsent,reviewCampaign,compileTemplate}=await import("../../apps/admin/app/lib/whatsapp/campaigns.server");
+ const {queueCampaign}=await import("../../apps/admin/app/lib/whatsapp/service.server");
+ const {sql,store}=database();
+ try{
+  await configured(store);await ingest(store,webhook("campaign-start"),credentials);await work(store,"client.myshopify.com",async()=>"campaign-prompt");
+  const id=cid("15550001111"),chat=(await store.get<Chat>(id))!;chat.lastCustomerAt=Date.now()-2*86400000;await store.put(id,"conversation","",chat);
+  const template={id:"900001",name:"marketing_notice",language:"en_US",status:"APPROVED",category:"MARKETING",components:[{type:"BODY",text:"Hello {{1}}, this is your requested update."}]};
+  const lookup=async()=>({data:[template]});const input={name:"marketing_notice",language:"en_US",body:["Sam"],header:"",recipients:[id]};
+  await expect(reviewCampaign(store,input,"owner",lookup as any)).rejects.toThrow("consent");
+  await recordConsent(store,id,true,"Customer opted in through the account form","owner");
+  const review=await reviewCampaign(store,input,"owner",lookup as any);expect(review.body).toContain("Hello Sam");
+  await queueCampaign(store,review.id,"owner");await queueCampaign(store,review.id,"owner");
+  expect((await store.list("outbox","pending")).length).toBe(1);
+  const sent:any[]=[];await work(store,"client.myshopify.com",async(_credentials,payload)=>{sent.push(payload);return "campaign-provider";});expect(sent[0].type).toBe("template");
+  expect(()=>compileTemplate({...template,status:"PENDING"},["Sam"])).toThrow();
+  const second=await reviewCampaign(store,input,"owner",lookup as any);await queueCampaign(store,second.id,"owner");
+  chat.status="suppressed";await store.put(id,"conversation","",chat);
+  await work(store,"client.myshopify.com",async()=>{throw Error("Suppressed customer must not be sent a campaign");});
+  expect((await store.list<any>("outbox","done")).some(r=>r.value.state==="cancelled")).toBe(true);
+  await expect(recordConsent(store,id,true,"Owner checked a box","owner")).rejects.toThrow("STOP");
+ }finally{sql.close();}
 });

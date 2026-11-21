@@ -4,11 +4,12 @@ import { Form, data, useActionData, useLoaderData, type ActionFunctionArgs, type
 import db from "../db.server";
 import { inactivityDelayMs, parseBundle } from "../lib/email-automation-package";
 import { authenticate } from "../shopify.server";
+import { requireMarketingAccess, sameOrigin } from "../lib/marketing.server";
 import { requireSettingsOwner } from "../lib/settings.server";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const { session } = await authenticate.admin(request);
-  requireSettingsOwner(session);
+  await requireMarketingAccess(session);
   const installed = await db.emailAutomationPackage.findUnique({ where: { shop: session.shop } });
   const jobs = await db.emailAutomationJob.findMany({ where: { shop: session.shop }, orderBy: { createdAt: "desc" }, take: 30, select: { id: true, workflowId: true, stepId: true, status: true, dueAt: true } });
   const editor = await new EmailEditorStore(session.shop).state();
@@ -16,7 +17,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
 }
 export async function action({ request }: ActionFunctionArgs) {
   const { session } = await authenticate.admin(request);
-  requireSettingsOwner(session);
+  await requireMarketingAccess(session);
+  sameOrigin(request);
   const form = await request.formData();
   const intent = form.get("intent");
   try {

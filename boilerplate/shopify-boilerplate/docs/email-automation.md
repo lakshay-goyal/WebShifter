@@ -50,3 +50,7 @@ Customer and shop redaction webhooks delete this feature's customer state; unins
 Disable overlapping native Shopify notifications before activating equivalent transactional flows. Password-reset and other native authentication notifications continue to use their existing platform mechanisms. This integration is an app feature for this headless boilerplate, not an App Store plugin that can run a background worker inside a Shopify theme.
 
 Local checks: `bun test tests/email-automation`, admin/storefront typechecks and builds. Production Shopify installation, real mailbox rendering and delivery are separate acceptance evidence.
+
+## Marketing history update — 2026-11-22
+
+See [marketing history and reporting](marketing-history.md) for engagement events, staff grants, verified customer linking, retention and approved-template campaigns. Earlier local verification records describe their original scope; they do not certify this update or live provider activation.

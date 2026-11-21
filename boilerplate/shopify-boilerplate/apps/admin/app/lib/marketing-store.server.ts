@@ -1,0 +1,140 @@
+import { randomUUID } from "node:crypto";
+import type { Prisma, PrismaClient } from "@prisma/client";
+import db from "../db.server";
+
+export interface RecordRow<T> {
+  id: string;
+  kind: string;
+  parent: string;
+  value: T;
+  createdAt: number;
+  updatedAt: number;
+}
+type RawRow = {
+  id: string;
+  kind: string;
+  parent: string;
+  payload: string;
+  createdAt: bigint;
+  updatedAt: bigint;
+};
+export interface Store {
+  get<T>(id: string): Promise<T | null>;
+  put<T>(id: string, kind: string, parent: string, value: T): Promise<void>;
+  insert<T>(
+    id: string,
+    kind: string,
+    parent: string,
+    value: T,
+  ): Promise<boolean>;
+  list<T>(
+    kind: string,
+    parent?: string,
+    limit?: number,
+    offset?: number,
+    oldest?: boolean,
+  ): Promise<RecordRow<T>[]>;
+  remove(id: string, expected?: unknown): Promise<void>;
+  removeParent(parent: string): Promise<void>;
+  transaction<T>(fn: (store: Store) => Promise<T>): Promise<T>;
+}
+export class MarketingStore implements Store {
+  constructor(
+    readonly shop: string,
+    readonly database: PrismaClient | Prisma.TransactionClient = db,
+    private transactional = false,
+  ) {}
+  async get<T>(id: string): Promise<T | null> {
+    const rows = await this.database.$queryRaw<
+      RawRow[]
+    >`SELECT * FROM MarketingRecord WHERE shop=${this.shop} AND id=${id} LIMIT 1`;
+    return rows[0] ? (JSON.parse(rows[0].payload) as T) : null;
+  }
+  async put<T>(id: string, kind: string, parent: string, value: T) {
+    const now = Date.now(),
+      payload = JSON.stringify(value);
+    await this.database
+      .$executeRaw`INSERT INTO MarketingRecord(shop,id,kind,parent,payload,createdAt,updatedAt) VALUES(${this.shop},${id},${kind},${parent},${payload},${now},${now}) ON CONFLICT(shop,id) DO UPDATE SET kind=excluded.kind,parent=excluded.parent,payload=excluded.payload,updatedAt=excluded.updatedAt`;
+  }
+  async insert<T>(id: string, kind: string, parent: string, value: T) {
+    const now = Date.now(),
+      payload = JSON.stringify(value);
+    const count = await this.database
+      .$executeRaw`INSERT INTO MarketingRecord(shop,id,kind,parent,payload,createdAt,updatedAt) VALUES(${this.shop},${id},${kind},${parent},${payload},${now},${now}) ON CONFLICT(shop,id) DO NOTHING`;
+    return count === 1;
+  }
+  async list<T>(
+    kind: string,
+    parent?: string,
+    limit = 50,
+    offset = 0,
+    oldest = false,
+  ) {
+    limit = Math.max(1, Math.min(limit, 1000));
+    offset = Math.max(0, Math.floor(offset));
+    let rows: RawRow[];
+    if (oldest)
+      rows =
+        parent === undefined
+          ? await this.database.$queryRaw<
+              RawRow[]
+            >`SELECT * FROM MarketingRecord WHERE shop=${this.shop} AND kind=${kind} ORDER BY createdAt ASC,id ASC LIMIT ${limit} OFFSET ${offset}`
+          : await this.database.$queryRaw<
+              RawRow[]
+            >`SELECT * FROM MarketingRecord WHERE shop=${this.shop} AND kind=${kind} AND parent=${parent} ORDER BY createdAt ASC,id ASC LIMIT ${limit} OFFSET ${offset}`;
+    else
+      rows =
+        parent === undefined
+          ? await this.database.$queryRaw<
+              RawRow[]
+            >`SELECT * FROM MarketingRecord WHERE shop=${this.shop} AND kind=${kind} ORDER BY createdAt DESC,id DESC LIMIT ${limit} OFFSET ${offset}`
+          : await this.database.$queryRaw<
+              RawRow[]
+            >`SELECT * FROM MarketingRecord WHERE shop=${this.shop} AND kind=${kind} AND parent=${parent} ORDER BY createdAt DESC,id DESC LIMIT ${limit} OFFSET ${offset}`;
+    return rows.map((r) => ({
+      id: r.id,
+      kind: r.kind,
+      parent: r.parent,
+      value: JSON.parse(r.payload) as T,
+      createdAt: Number(r.createdAt),
+      updatedAt: Number(r.updatedAt),
+    }));
+  }
+  async remove(id: string, expected?: unknown) {
+    if (expected === undefined)
+      await this.database
+        .$executeRaw`DELETE FROM MarketingRecord WHERE shop=${this.shop} AND id=${id}`;
+    else
+      await this.database
+        .$executeRaw`DELETE FROM MarketingRecord WHERE shop=${this.shop} AND id=${id} AND payload=${JSON.stringify(expected)}`;
+  }
+  async removeParent(parent: string) {
+    await this.database
+      .$executeRaw`DELETE FROM MarketingRecord WHERE shop=${this.shop} AND parent=${parent}`;
+  }
+  async clearTenant() {
+    await this.database
+      .$executeRaw`DELETE FROM MarketingRecord WHERE shop=${this.shop} AND id<>'lock'`;
+  }
+  async transaction<T>(fn: (store: Store) => Promise<T>): Promise<T> {
+    if (this.transactional) return fn(this);
+    return (this.database as PrismaClient).$transaction((tx) =>
+      fn(new MarketingStore(this.shop, tx, true)),
+    );
+  }
+}
+export async function locked<T>(
+  store: Store,
+  fn: () => Promise<T>,
+): Promise<T> {
+  const lease = { token: randomUUID(), acquiredAt: Date.now() };
+  if (!(await store.insert("lock", "lock", "", lease)))
+    throw new Error(
+      "WhatsApp is busy or a previous worker stopped. Check the worker before recovering its lock.",
+    );
+  try {
+    return await fn();
+  } finally {
+    await store.remove("lock", lease);
+  }
+}

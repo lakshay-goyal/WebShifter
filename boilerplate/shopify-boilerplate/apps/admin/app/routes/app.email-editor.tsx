@@ -6,19 +6,20 @@ import {
   type ActionFunctionArgs,
 } from "react-router";
 import { authenticate } from "../shopify.server";
+import { requireMarketingAccess, sameOrigin } from "../lib/marketing.server";
 import { requireSettingsOwner } from "../lib/settings.server";
 import { EmailEditorStore } from "../lib/email-editor-store.server";
 import { previewEmail } from "../lib/email-editor-model";
 export async function loader({ request }: LoaderFunctionArgs) {
   const { session } = await authenticate.admin(request);
-  requireSettingsOwner(session);
+  await requireMarketingAccess(session);
   return data(await new EmailEditorStore(session.shop).state(), {
     headers: { "Cache-Control": "private, no-store" },
   });
 }
 export async function action({ request }: ActionFunctionArgs) {
   const { session } = await authenticate.admin(request);
-  requireSettingsOwner(session);
+  await requireMarketingAccess(session);
   if (
     request.headers.get("origin") !== new URL(request.url).origin ||
     !request.headers.get("content-type")?.startsWith("application/json")

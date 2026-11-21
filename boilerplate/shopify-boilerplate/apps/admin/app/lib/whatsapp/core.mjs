@@ -589,11 +589,12 @@ export function normalizeWebhook(input, wabaId, phoneId, now = Date.now()) {
           event: {
             kind: choice
               ? "choice"
-              : m.type === "text"
+              : m.type === "button" ? "template_reply" : m.type === "text"
                 ? "text"
                 : "unsupported",
             choice: typeof choice === "string" ? choice.slice(0, 200) : "",
-            text: redact(m.text?.body ?? `[${m.type}]`),
+            text: redact(m.text?.body ?? m.button?.text ?? m[m.type]?.caption ?? `[${m.type}]`),
+            metadata: { providerType: String(m.type || "").slice(0,40), mediaId: String(m[m.type]?.id || "").slice(0,200), fileName: redact(m[m.type]?.filename || ""), templateButtonPayload: String(m.button?.payload || "").slice(0,200) },
             context: m.context?.id ?? "",
             contact,
             timestamp,
@@ -641,4 +642,19 @@ export function nextDeliveryStatus(current, incoming) {
   )
     return "failed";
   return (ranks[incoming] ?? -1) > (ranks[current] ?? -1) ? incoming : current;
+}
+
+// Resolve against the pinned workflow and current prompt, not webhook-supplied titles.
+export function selectionFor(bundle, previous, event) {
+  if (event.kind !== "choice") return null;
+  const node = bundle?.graph.nodes.find(n => n.id === previous?.node);
+  const match = event.choice?.match(/^([^:]+):(\d+)$/);
+  const index = match ? Number(match[2]) : -1;
+  const option = node?.type === "menu" ? node.options?.[index] : undefined;
+  const accepted = !!(previous?.status === "bot_active" && event.timestamp >= previous.lastProcessedAt && match && match[1] === previous.choiceToken && option);
+  const copy = bundle?.messages.find(m => m.id === node?.message_id && m.locale === previous?.locale);
+  return { wireId: event.choice || "", contextId: event.context || "", sourceNode: previous?.node || "",
+    revision: previous?.revision || "", accepted, optionId: accepted ? option.id : null,
+    label: accepted ? redact(copy?.labels?.[option.id] || option.id) : "Invalid or stale selection",
+    destination: accepted ? option.to : null };
 }

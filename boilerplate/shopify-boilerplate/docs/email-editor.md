@@ -33,7 +33,7 @@ Use a development installation and synthetic opted-in account. Change a subject,
 
 ## Shopify setup and storage
 
-In the installed embedded admin app open **Email editor** (`/app/email-editor`). **Email automation** (`/app/email-automation`) owns activation, local suppression and recent job status. Only an authenticated account-owner session is accepted; all persistence is scoped to the verified session shop.
+In the installed embedded admin app open **Email editor** (`/app/email-editor`). **Email automation** (`/app/email-automation`) owns activation, local suppression and recent job status. An authenticated account owner or explicitly granted marketing staff session is accepted; all persistence is scoped to the verified session shop.
 
 Run `bun run --cwd apps/admin setup` in the client checkout to generate Prisma and deploy migrations, including `20261122000000_email_editor`, to that client's durable database. The editor stores the draft/version in `EmailAutomationWorkspace`, published history in `EmailAutomationRevision`, and the active runtime package in `EmailAutomationPackage`. Importing from the existing Email automation page also goes to the draft. An existing live package seeds the editor once; saved merchant drafts are authoritative thereafter. Publishing atomically replaces the package, pauses it and cancels pending/processing records from earlier work. A revision check protects activation from a concurrent publish. Shop redaction also deletes the editor workspace/history.
 
@@ -54,3 +54,7 @@ The event bridge, worker secret, Resend key, shop setting and required Shopify p
 - Shopify's skill-specific Polaris validator was attempted three times but could not start because its own environment lacks `typescript`. The application's installed TypeScript and build checks passed. No live Shopify store authentication/install, real delivery, WooCommerce purchase acceptance or mailbox-client rendering was certified by these local checks.
 
 Evidence is synthetic: [source hashes](evidence/email-editor-2026-11-22/source-hashes.json), [existing-file scope audit](evidence/email-editor-2026-11-22/scope-audit.json). Screenshot fixtures use no client/customer data. These changes apply to the two reusable boilerplates; existing client repositories need an explicit backport/migration.
+
+## Marketing history update — 2026-11-22
+
+See [marketing history and reporting](marketing-history.md) for engagement events, staff grants, verified customer linking, retention and approved-template campaigns. Earlier local verification records describe their original scope; they do not certify this update or live provider activation.

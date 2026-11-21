@@ -47,3 +47,7 @@ Both inboxes paginate conversations/messages, retain support queries, record ass
 The chosen retention period is confirmed in setup. Scheduled cleanup processes old conversations in batches, erases dependent message/outbox/query content, and retains only content-free webhook retry identifiers for seven days. Monitor cleanup backlog and include database backups/provider logs in the client's policy. Credentials are encrypted; transcript redaction is best-effort, not a guarantee that all sensitive free text is detected. Do not request passwords/OTPs/payment identifiers.
 
 These inbox identities are not automatically linked to Shopify/WooCommerce customer accounts. Privacy requests for WhatsApp-only contacts require the merchant's inbox export/erasure process. Advanced media viewing, outbound templates, SaaS Embedded Signup, Meta form-based WhatsApp Flows and private commerce capability adapters are outside this session-chatbot release.
+
+## Marketing history update — 2026-11-22
+
+See [marketing history and reporting](marketing-history.md) for engagement events, staff grants, verified customer linking, retention and approved-template campaigns. Earlier local verification records describe their original scope; they do not certify this update or live provider activation.

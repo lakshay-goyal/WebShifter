@@ -42,6 +42,7 @@ const sql = [
   "20261121000000_email_automation",
   "20261121010000_email_automation_runtime",
   "20261122000000_email_editor",
+  "20261122020000_marketing_analytics",
 ]
   .map((name) =>
     readFileSync(
@@ -423,4 +424,101 @@ test("concurrent saves cannot overwrite the winning merchant draft", async () =>
   expect([one.templates.hello.subject, two.templates.hello.subject]).toContain(
     saved.document.templates.hello.subject,
   );
+});
+
+test("marketing ledger retains sent content, applies signed duplicate/out-of-order receipts and suppresses bounces", async () => {
+  const { EmailLedger, normalizeReceipt, verifyReceipt, timeMetrics }=await import("../../apps/admin/app/lib/marketing.server");
+  const { MarketingStore }=await import("../../apps/admin/app/lib/marketing-store.server");
+  await db.$executeRaw`DELETE FROM MarketingRecord`;await install();
+  await enterAutomation(event());await worker();
+  const ledger=new EmailLedger("test.myshopify.com"),store=ledger.store;
+  const message=(await store.list<any>("email"))[0].value;
+  expect(message.subject).toBeTruthy();expect(message.html).toContain("Test address");expect(message.providerId).toBe("provider-id");
+  const secret="whsec_"+Buffer.alloc(32,9).toString("base64"),at=Date.now(),stamp=String(Math.floor(at/1000));
+  const raw=JSON.stringify({type:"email.opened",created_at:new Date(at).toISOString(),data:{email_id:"provider-id"}});
+  const signature=createHmac("sha256",Buffer.alloc(32,9)).update(`evt_test.${stamp}.${raw}`).digest("base64");
+  const headers=new Headers({"svix-id":"evt_test","svix-timestamp":stamp,"svix-signature":`v1,${signature}`});
+  expect(verifyReceipt(raw,headers,secret,at)).toBe(true);expect(verifyReceipt(raw+" ",headers,secret,at)).toBe(false);expect(verifyReceipt(raw,headers,secret,at+400000)).toBe(false);
+  const opened=normalizeReceipt(JSON.parse(raw),"evt_test",at)!;
+  await ledger.receive(opened);await ledger.receive(opened);
+  await ledger.receive({...opened,id:"earlier-open",at:at-1000});
+  await ledger.receive({...opened,id:"late-delivered",type:"delivered",at:at-2000});
+  let saved=(await store.get<any>(`email:${message.id}`))!;
+  expect(saved.opens).toBe(2);expect(saved.status).toBe("opened");expect(saved.firstOpenedAt).toBe(at-1000);
+  expect(timeMetrics(saved,at).readingDurationSeconds).toBeNull();
+  await ledger.receive({...opened,id:"bounce",type:"bounced"});
+  expect((await db.emailAutomationSuppression.findUnique({where:{shop_customerId:{shop:"test.myshopify.com",customerId}}}))?.reason).toBe("bounced");
+  expect(await new MarketingStore("another.myshopify.com").get(`email:${message.id}`)).toBeNull();
+  await ledger.eraseCustomer(customerId);await ledger.receive({...opened,id:"after-erasure"});
+  expect(await store.list("email")).toHaveLength(0);expect(await store.list("event")).toHaveLength(0);
+});
+
+test("early receipts reconcile after provider mapping and staff grants are scoped and revocable",async()=>{
+  const {EmailLedger,requireMarketingAccess}=await import("../../apps/admin/app/lib/marketing.server");
+  await db.$executeRaw`DELETE FROM MarketingRecord`;
+  const ledger=new EmailLedger("test.myshopify.com"),id="a".repeat(64),at=Date.now();
+  await ledger.receive({id:"early-event",providerId:"early-provider",type:"clicked",at,receivedAt:at,link:"https://example.org",messageId:""});
+  await ledger.begin({id,customerId,workflowId:"welcome",stepId:"send",templateId:"hello",revision:"v1",to:"buyer@example.test",subject:"Snapshot",html:"<p>Original</p>",text:"Original"});
+  await ledger.accepted(id,"early-provider");
+  expect((await ledger.store.get<any>(`email:${id}`))?.clicks).toBe(1);expect(await ledger.store.list("receipt")).toHaveLength(0);
+  const staff={shop:"test.myshopify.com",isOnline:true,onlineAccessInfo:{associated_user:{id:42,account_owner:false}}};
+  await expect(requireMarketingAccess(staff)).rejects.toBeInstanceOf(Response);
+  await ledger.store.put("grant:42","grant","42",{userId:"42"});await requireMarketingAccess(staff);
+  await expect(requireMarketingAccess({...staff,shop:"other.myshopify.com"})).rejects.toBeInstanceOf(Response);
+  await ledger.store.remove("grant:42");await expect(requireMarketingAccess(staff)).rejects.toBeInstanceOf(Response);
+});
+
+test("account linking codes are expiring, single-use and tenant-bound",async()=>{
+  const {MarketingStore}=await import("../../apps/admin/app/lib/marketing-store.server");
+  const {issueLink,consumeLink}=await import("../../apps/admin/app/lib/marketing-links.server");
+  await db.$executeRaw`DELETE FROM MarketingRecord`;
+  const store=new MarketingStore("test.myshopify.com"),now=Date.now(),id="conversation:"+"b".repeat(64);
+  const issued=await issueLink(store,customerId,now);
+  expect(await consumeLink(new MarketingStore("other.myshopify.com"),id,`LINK ${issued.code}`,now)).toEqual({linked:false});
+  await store.transaction(async tx=>expect(await consumeLink(tx as any,id,`LINK ${issued.code}`,now)).toEqual({linked:true}));
+  expect((await store.get<any>(id))?.customerId).toBe(customerId);
+  expect(await consumeLink(store,id,`LINK ${issued.code}`,now)).toEqual({linked:false});
+  const expired=await issueLink(store,customerId,now+61000);
+  expect(await consumeLink(store,id,`LINK ${expired.code}`,now+700000)).toEqual({linked:false});
+});
+
+test("SQL reports and streaming exports include customer events; native summary checks write errors and readback",async()=>{
+ const {EmailLedger}=await import("../../apps/admin/app/lib/marketing.server");const {MarketingStore}=await import("../../apps/admin/app/lib/marketing-store.server");
+ const {syncNative}=await import("../../apps/admin/app/lib/marketing-native.server");
+ const waSql=readFileSync(new URL("../../apps/admin/prisma/migrations/20261122000000_whatsapp_automation/migration.sql",import.meta.url),"utf8");
+ for(const sql of waSql.split(";").filter(x=>x.trim()))await db.$executeRawUnsafe(sql);
+ await db.$executeRaw`DELETE FROM MarketingRecord`;owner=true;
+ const ledger=new EmailLedger("test.myshopify.com"),id="c".repeat(64);await ledger.begin({id,customerId,workflowId:"report_campaign",stepId:"send",templateId:"test",revision:"v1",to:"buyer@example.test",subject:"Report snapshot",html:"<p>Snapshot</p>",text:"Snapshot"});await ledger.accepted(id,"report-provider");
+ const {loader}=await import("../../apps/admin/app/routes/app.marketing");
+ const result:any=await loader({request:new Request("https://app.example.org/app/marketing")} as any);
+ expect(result.data.counts.sent).toBe(1);expect(result.data.messages[0].customerId).toBe(customerId);
+ const output=await loader({request:new Request("https://app.example.org/app/marketing?export=yes")} as any) as Response;
+ expect(await output.text()).toContain('"subject":"Report snapshot"');
+ let saved:any=null,calls=0;const admin={async graphql(_query:string,options:any){calls++;if(calls===1){saved=JSON.parse(options.variables.metafields[0].value);return Response.json({data:{metafieldsSet:{metafields:[{id:"meta-1"}],userErrors:[]}}});}return Response.json({data:{customer:{id:customerId,marketingSummary:{jsonValue:saved}}}});}};
+ await syncNative("test.myshopify.com",customerId,admin);expect(saved.email.messages).toBe(1);expect(calls).toBe(2);
+ await expect(syncNative("test.myshopify.com",customerId,{graphql:async()=>Response.json({data:{metafieldsSet:{userErrors:[{message:"Missing permission"}]}}})})).rejects.toThrow("could not be saved");
+ const store=new MarketingStore("test.myshopify.com");expect((await store.get<any>(`native:${customerId}`)).status).toBe("synced");
+ await ledger.eraseMessage((await store.get<any>(`email:${id}`))!);
+ expect((await store.get<any>(`native:${customerId}`)).status).toBe("pending");
+});
+
+test("customer/date filters retain incoming queries in exports and unlink invalidates the previous summary",async()=>{
+ const {MarketingStore}=await import("../../apps/admin/app/lib/marketing-store.server");
+ const {WhatsAppStore}=await import("../../apps/admin/app/lib/whatsapp/store.server");
+ const {loader,action}=await import("../../apps/admin/app/routes/app.marketing");
+ await db.$executeRaw`DELETE FROM MarketingRecord`;owner=true;
+ const store=new MarketingStore("test.myshopify.com"),now=Date.now(),conversationId="conversation:"+"e".repeat(64);
+ await store.put("incoming:one","incoming",customerId,{id:"one",subject:"Customer query",receivedAt:now,customerId});
+ await store.put("incoming:other","incoming","gid://shopify/Customer/999",{id:"other",subject:"Other customer",receivedAt:now});
+ const query=new URLSearchParams({customer:customerId,export:"yes"});
+ const output=await loader({request:new Request("https://app.example.org/app/marketing?"+query)} as any) as Response;
+ const body=await output.text();expect(body).toContain('"subject":"Customer query"');expect(body).not.toContain('Other customer');
+ query.set("to","2000-01-01");query.set("from","1999-01-01");
+ const excluded=await loader({request:new Request("https://app.example.org/app/marketing?"+query)} as any) as Response;
+ expect(await excluded.text()).not.toContain('Customer query');
+ await new WhatsAppStore("test.myshopify.com").put(conversationId,"conversation","",{id:conversationId});
+ await store.put(conversationId,"link",customerId,{customerId});await store.put(`native:${customerId}`,"native-sync",customerId,{status:"synced"});
+ const form=new FormData();form.set("intent","unlink");form.set("conversationId",conversationId);
+ await action({request:new Request("https://app.example.org/app/marketing",{method:"POST",headers:{origin:"https://app.example.org"},body:form})} as any);
+ expect(await store.get(conversationId)).toBeNull();expect((await store.get<any>(`native:${customerId}`)).status).toBe("pending");
 });

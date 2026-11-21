@@ -1,6 +1,11 @@
+import { MarketingStore } from "../marketing-store.server";
+import { consumeLink } from "../marketing-links.server";
+import { WhatsAppStore } from "./store.server";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import {
   advance,
+  selectionFor,
+  type Selection,
   canReply,
   nextDeliveryStatus,
   normalizeWebhook,
@@ -46,9 +51,16 @@ export type ChatMessage = {
   receivedAt: number;
   payload?: Payload;
   epoch?: number;
+  templateName?: string;
+  templateLanguage?: string;
+  campaignId?: string;
   error?: string;
+  selection?: Selection | null;
+  kind?: string;
+  metadata?: unknown;
 };
 type Outbox = {
+  campaignId?: string;
   messageId: string;
   conversationId: string;
   actor: "bot" | "human";
@@ -226,6 +238,7 @@ async function queueMessage(
   await store.put("sequence", "sequence", "", counter);
   await store.put(message.id, "message", chat.id, message);
   const job: Outbox = {
+    campaignId: message.campaignId,
     messageId: message.id,
     conversationId: chat.id,
     actor: message.actor as "bot" | "human",
@@ -287,11 +300,17 @@ async function processInbound(
     const revision = revisionId
       ? await tx.get<Revision>(`revision:${revisionId}`)
       : null;
+    const linking = /^LINK [A-F0-9]{12}$/i.test(event.event?.text?.trim() || "")
+      ? await consumeLink(new MarketingStore((tx as WhatsAppStore).shop, (tx as WhatsAppStore).database), id, event.event!.text!) : null;
+    const selection = selectionFor(revision?.bundle ?? null, previous, event.event!);
     const received: ChatMessage = {
       id: `customer:${digest(event.id)}`,
       conversationId: id,
       actor: "customer",
-      body: redact(event.event?.text ?? event.event?.choice ?? "[unsupported]"),
+      body: linking ? (linking.linked ? "Customer account linked" : "Invalid or expired account-link code") : selection ? selection.label : redact(event.event?.text ?? "[unsupported]"),
+      metadata: event.event?.metadata,
+      kind: event.event?.kind,
+      selection,
       status: "received",
       providerId: event.id,
       occurredAt: event.timestamp,
@@ -303,7 +322,7 @@ async function processInbound(
       const result = advance(
         parseBundle(revision.bundle),
         previous,
-        event.event!,
+        linking ? { ...event.event!, text: revision.bundle.graph.keywords.menu[0] } : event.event!,
         { revision: revision.id, token: randomBytes(8).toString("hex") },
       );
       chat = {
@@ -368,14 +387,23 @@ async function processInbound(
       chat.resolution = "opted_out";
     }
     chat.account = event.account!;
+    const marketing = new MarketingStore((tx as WhatsAppStore).shop,(tx as WhatsAppStore).database);
+    const linked=await marketing.get<{customerId:string}>(id);
+    if(linked)await marketing.put(`native:${linked.customerId}`,"native-sync",linked.customerId,{status:"pending",nonce:randomUUID()});
     await tx.put(id, "conversation", "", chat);
     await tx.put(`query:${digest(event.id)}`, "query", id, {
       text: received.body,
+      selection,
       status: chat.status === "closed" ? "resolved" : "open",
       node: chat.node,
       assignedTo: chat.assignedTo,
       openedAt: Date.now(),
       resolution: chat.resolution,
+    });
+    await tx.put(`interaction:${digest(event.id)}`, "interaction", id, {
+      id: event.id, kind: event.event?.kind, text: received.body, selection, metadata:event.event?.metadata,
+      sourceNode: previous?.node ?? "", destinationNode: chat.node, revision: chat.revision,
+      occurredAt: event.timestamp, receivedAt: received.receivedAt, contextId: event.event?.context ?? "",
     });
     await updateQueries(tx, chat);
     await tx.put(key, "inbound", "done", {
@@ -417,18 +445,20 @@ export async function work(store: Store, shop: string, deliver = send) {
         connection = await store.get<Connection>("connection"),
         message = await store.get<ChatMessage>(job.messageId);
       if (job.state !== "queued" || !message) continue;
+      const campaign = job.campaignId ? await store.get<{active:boolean}>(`campaign:${job.campaignId}`) : null;
+      const consent = job.campaignId ? await store.get<{optedIn:boolean;account:string}>(`consent:${job.conversationId}`) : null;
       const permitted =
         chat &&
         connection?.active &&
         connection.accountKey === chat.account &&
         connection.generation === job.generation &&
-        canReply(chat) &&
+        (job.campaignId ? job.payload.type === "template" && !!campaign?.active && !!consent?.optedIn && consent.account === chat.account && chat.status !== "suppressed" : canReply(chat) &&
         (job.actor === "human"
           ? !!chat.assignedTo &&
             ["human_active", "closed"].includes(chat.status)
           : chat.epoch === job.epoch &&
             chat.status !== "human_active" &&
-            chat.status !== "suppressed");
+            chat.status !== "suppressed"));
       if (!permitted) {
         job.state = "cancelled";
         if (message) {
@@ -579,6 +609,10 @@ export async function eraseConversation(
         if (!c || c.lastCustomerAt >= before) return;
       }
       await tx.put(`erased:${id}`, "erased", "", { at: Date.now() });
+      const marketing=new MarketingStore((tx as WhatsAppStore).shop,(tx as WhatsAppStore).database);
+      const linked=await marketing.get<{customerId:string}>(id);await marketing.remove(id);
+      if(linked)await marketing.put(`native:${linked.customerId}`,"native-sync",linked.customerId,{status:"pending",nonce:randomUUID()});
+      for(const kind of ["campaign-review","campaign"]){for(let offset=0;;offset+=1000){const rows=await tx.list<any>(kind,undefined,1000,offset);for(const row of rows)if(row.value.recipients?.includes(id)){await tx.put(row.id,kind,"",{...row.value,recipients:row.value.recipients.filter((v:string)=>v!==id),body:"[redacted after contact erasure]",template:{...row.value.template,components:[]},...(kind==="campaign-review"?{at:0}:{})});}if(rows.length<1000)break;}}
       await tx.removeParent(id);
       await tx.remove(id);
       // Retain only event IDs for Meta's retry window; never keep the erased text.
@@ -648,7 +682,7 @@ export async function prune(store: Store) {
     offset: rows.length < 100 ? 0 : position.offset + rows.length - removed,
   });
   await locked(store, async () => {
-    for (const kind of ["inbound", "audit", "erased"]) {
+    for (const kind of ["inbound", "audit", "erased", "campaign", "campaign-review"]) {
       const old = await store.list<Record<string, unknown>>(
         kind,
         kind === "inbound" ? "done" : undefined,
@@ -656,7 +690,7 @@ export async function prune(store: Store) {
         0,
         true,
       );
-      const limit = kind === "audit" ? cutoff : Date.now() - 7 * 86_400_000;
+      const limit = ["audit","campaign","campaign-review"].includes(kind) ? cutoff : Date.now() - 7 * 86_400_000;
       for (const row of old)
         if (row.createdAt < limit) await store.remove(row.id);
     }
@@ -688,4 +722,18 @@ export async function recover(store: Store) {
   }
   if (lease) await store.remove("lock", lease);
   await audit(store, "worker.recovered", "owner");
+}
+
+export async function queueCampaign(store:Store,reviewId:string,actor:string) {
+ return locked(store,()=>store.transaction(async tx=>{
+  if(await tx.get(`campaign:${reviewId}`))return; // A repeated confirmation never enqueues twice.
+  const review=await tx.get<any>(`campaign-review:${reviewId}`),connection=await tx.get<Connection>("connection");
+  if(!review||Date.now()-review.at>300000||!connection?.active||connection.generation!==review.generation)throw Error("Review the campaign again before queuing");
+  for(const id of review.recipients){const chat=await tx.get<Chat>(id),consent=await tx.get<any>(`consent:${id}`);if(!chat||chat.account!==connection.accountKey||chat.status==="suppressed"||!consent?.optedIn||consent.account!==chat.account)throw Error("A recipient no longer has marketing consent");
+   const payload:Payload={messaging_product:"whatsapp",recipient_type:"individual",...(chat.contact.includes(".")?{recipient:chat.contact}:{to:chat.contact}),type:"template",template:review.template};
+   await queueMessage(tx,chat,{id:`message:${randomUUID()}`,conversationId:id,actor:"human",agentId:actor,body:review.body,status:"queued",occurredAt:Date.now(),receivedAt:Date.now(),payload,campaignId:reviewId,templateName:review.template.name,templateLanguage:review.template.language.code},connection);
+  }
+  await tx.put(`campaign:${reviewId}`,"campaign","",{...review,active:true,queuedAt:Date.now()});
+  await audit(tx,"campaign.queued",actor,{id:reviewId,recipients:review.recipients.length});
+ }));
 }

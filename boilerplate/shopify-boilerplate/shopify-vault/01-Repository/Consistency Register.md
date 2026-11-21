@@ -62,3 +62,7 @@ Each resolution should link a code change, check result, and any activation evid
 - [apps/admin/prisma/schema.prisma](../../apps/admin/prisma/schema.prisma)
 - [apps/admin/app/routes/webhooks.customers.data_request.tsx](../../apps/admin/app/routes/webhooks.customers.data_request.tsx)
 - [apps/admin/extensions/workflow-action/shopify.extension.toml](../../apps/admin/extensions/workflow-action/shopify.extension.toml)
+
+## Marketing history reconciliation — 2026-11-22
+
+The audited missing engagement ledger and WhatsApp selection-history defect are addressed in [[01-Repository/Marketing History]]. Customer identity uses expiring account-link codes or explicit staff verification; general staff access is not implicit. Exact mailbox reading duration remains unavailable. Local fixtures do not certify live installations, scopes, approval or delivery.

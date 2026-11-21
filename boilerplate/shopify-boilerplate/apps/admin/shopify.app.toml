@@ -69,3 +69,9 @@ api_version = "2026-10"
   }
   """
   query_filter = "product.status:'ACTIVE'"
+
+# Optional marketing customer summaries; no transcript is exposed to Storefront.
+[customer.metafields.app.marketing_summary]
+name = "Marketing engagement summary"
+type = "json"
+access.admin = "merchant_read"

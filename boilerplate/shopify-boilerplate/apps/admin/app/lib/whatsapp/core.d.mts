@@ -74,6 +74,7 @@ export interface Conversation {
 }
 export interface CustomerEvent {
   kind: string;
+  metadata?: {providerType:string;mediaId:string;fileName:string;templateButtonPayload:string};
   text?: string;
   choice?: string;
   context?: string;
@@ -86,6 +87,7 @@ export interface Payload {
   to?: string;
   recipient?: string;
   type: string;
+  template?: {name:string;language:{code:string};components?:unknown[]};
   text?: { body: string; preview_url?: boolean };
   interactive?: {
     type: string;
@@ -141,3 +143,6 @@ export function normalizeWebhook(
   now?: number,
 ): NormalizedEvent[];
 export function nextDeliveryStatus(current: string, incoming: string): string;
+
+export interface Selection { wireId: string; contextId: string; sourceNode: string; revision: string; accepted: boolean; optionId: string | null; label: string; destination: string | null; }
+export function selectionFor(bundle: Bundle | null, previous: Conversation | null, event: CustomerEvent): Selection | null;

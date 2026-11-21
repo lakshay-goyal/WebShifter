@@ -42,3 +42,7 @@ Global pause/disconnect stops all outgoing messages, including human replies. Di
 A crashed worker holds its lock and ambiguous sends. Stop the prior process, inspect Meta delivery, then use recovery; no blind replay is offered. Expired windows require a new customer message; approved outbound-template sending is not part of this release.
 
 Local verification: `bun test tests/whatsapp-automation`, admin typecheck/build, and shared-editor browser checks. Actual Shopify installation/App Bridge, public callback registration and real Meta delivery remain per-client acceptance steps. See [verification](whatsapp-verification.md).
+
+## Marketing history update — 2026-11-22
+
+See [marketing history and reporting](marketing-history.md) for engagement events, staff grants, verified customer linking, retention and approved-template campaigns. Earlier local verification records describe their original scope; they do not certify this update or live provider activation.

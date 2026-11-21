@@ -1,3 +1,8 @@
+import {
+  recordConsent,
+  reviewCampaign,
+} from "../lib/whatsapp/campaigns.server";
+import { queueCampaign } from "../lib/whatsapp/service.server";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Form,
@@ -9,6 +14,7 @@ import {
   type LoaderFunctionArgs,
 } from "react-router";
 import { authenticate } from "../shopify.server";
+import { requireMarketingAccess, sameOrigin } from "../lib/marketing.server";
 import { requireSettingsOwner } from "../lib/settings.server";
 import { WhatsAppStore, locked } from "../lib/whatsapp/store.server";
 import {
@@ -58,7 +64,7 @@ function Editor({
 }
 export async function loader({ request }: LoaderFunctionArgs) {
   const { session } = await authenticate.admin(request);
-  requireSettingsOwner(session);
+  await requireMarketingAccess(session);
   const store = new WhatsAppStore(session.shop),
     url = new URL(request.url);
   const connection = await store.get<Connection>("connection"),
@@ -98,11 +104,19 @@ export async function loader({ request }: LoaderFunctionArgs) {
           "query",
           conversation.id,
           50,
+          messagePage * 50,
         )
       : [];
   return data(
     {
+      reviews: (await store.list<any>("campaign-review", undefined, 10)).map(
+        (r) => r.value,
+      ),
+      campaigns: (await store.list<any>("campaign", undefined, 20)).map(
+        (r) => r.value,
+      ),
       draft,
+      owner: !!session.onlineAccessInfo?.associated_user.account_owner,
       published,
       page,
       messagePage,
@@ -121,15 +135,16 @@ export async function loader({ request }: LoaderFunctionArgs) {
             phoneLabel: connection.phoneLabel,
           }
         : null,
-      setup: credentials
-        ? {
-            appId: credentials.appId,
-            wabaId: credentials.wabaId,
-            phoneId: credentials.phoneId,
-            apiVersion: credentials.apiVersion,
-            verifyToken: credentials.verifyToken,
-          }
-        : null,
+      setup:
+        credentials && session.onlineAccessInfo?.associated_user.account_owner
+          ? {
+              appId: credentials.appId,
+              wabaId: credentials.wabaId,
+              phoneId: credentials.phoneId,
+              apiVersion: credentials.apiVersion,
+              verifyToken: credentials.verifyToken,
+            }
+          : null,
       webhook: `${process.env.SHOPIFY_APP_URL?.replace(/\/$/, "") ?? ""}/api/whatsapp/${session.shop}`,
     },
     { headers: { "Cache-Control": "no-store" } },
@@ -137,14 +152,59 @@ export async function loader({ request }: LoaderFunctionArgs) {
 }
 export async function action({ request }: ActionFunctionArgs) {
   const { session } = await authenticate.admin(request);
-  requireSettingsOwner(session);
+  await requireMarketingAccess(session);
+  sameOrigin(request);
   if (Number(request.headers.get("content-length") ?? 0) > 3_000_000)
     return data({ ok: false, message: "Upload exceeds 3 MB" }, { status: 413 });
   const store = new WhatsAppStore(session.shop),
     form = await request.formData();
   const intent = String(form.get("intent") ?? "");
+  if (
+    ["connection", "verify", "subscribe", "disconnect", "recover"].includes(
+      intent,
+    )
+  )
+    requireSettingsOwner(session);
   try {
-    if (intent === "connection") {
+    if (intent === "consent")
+      await recordConsent(
+        store,
+        String(form.get("conversationId") || ""),
+        form.get("optedIn") === "yes",
+        String(form.get("evidence") || ""),
+        String(session.onlineAccessInfo?.associated_user.id || "owner"),
+      );
+    else if (intent === "review-campaign")
+      await reviewCampaign(
+        store,
+        {
+          name: String(form.get("templateName") || ""),
+          language: String(form.get("language") || ""),
+          body: String(form.get("bodyParameters") || "").split(/\r?\n/).map(value => value.trim()).filter(Boolean),
+          header: String(form.get("headerParameter") || ""),
+          recipients: String(form.get("recipients") || "")
+            .split(/\s+/)
+            .filter(Boolean),
+        },
+        String(session.onlineAccessInfo?.associated_user.id || "owner"),
+      );
+    else if (intent === "queue-campaign")
+      await queueCampaign(
+        store,
+        String(form.get("reviewId") || ""),
+        String(session.onlineAccessInfo?.associated_user.id || "owner"),
+      );
+    else if (intent === "pause-campaign")
+      await locked(store, async () => {
+        const id = String(form.get("reviewId") || ""),
+          campaign = await store.get<any>(`campaign:${id}`);
+        if (!campaign) throw Error("Campaign not found");
+        await store.put(`campaign:${id}`, "campaign", "", {
+          ...campaign,
+          active: false,
+        });
+      });
+    else if (intent === "connection") {
       if (form.get("retentionConfirmed") !== "yes")
         throw new Error(
           "Confirm that the selected retention period matches your privacy policy",
@@ -264,138 +324,141 @@ export default function WhatsApp() {
       {result ? (
         <p role={result.ok ? "status" : "alert"}>{result.message}</p>
       ) : null}
-      <s-section heading="Connect your WhatsApp Business account">
-        <details open={!setup}>
-          <summary>
-            {setup
-              ? `Manage connection ${connection?.phoneLabel ?? ""}`
-              : "Set up your client-owned connection"}
-          </summary>
-          <p>
-            Use your own Meta app, registered Cloud API number and system-user
-            token with WhatsApp management and messaging permissions. A personal
-            WhatsApp login cannot connect here.
-          </p>
-          <Form method="post" autoComplete="off">
-            <input type="hidden" name="intent" value="connection" />
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
-                gap: 12,
-              }}
-            >
-              {(
-                [
-                  ["appId", "Meta app ID"],
-                  ["wabaId", "WhatsApp account ID"],
-                  ["phoneId", "Phone-number ID"],
-                  ["apiVersion", "Graph API version"],
-                ] as const
-              ).map(([key, label]) => (
-                <label key={key}>
-                  {label}
+      {state.owner ? (
+        <s-section heading="Connect your WhatsApp Business account">
+          <details open={!setup}>
+            <summary>
+              {setup
+                ? `Manage connection ${connection?.phoneLabel ?? ""}`
+                : "Set up your client-owned connection"}
+            </summary>
+            <p>
+              Use your own Meta app, registered Cloud API number and system-user
+              token with WhatsApp management and messaging permissions. A
+              personal WhatsApp login cannot connect here.
+            </p>
+            <Form method="post" autoComplete="off">
+              <input type="hidden" name="intent" value="connection" />
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
+                  gap: 12,
+                }}
+              >
+                {(
+                  [
+                    ["appId", "Meta app ID"],
+                    ["wabaId", "WhatsApp account ID"],
+                    ["phoneId", "Phone-number ID"],
+                    ["apiVersion", "Graph API version"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <label key={key}>
+                    {label}
+                    <input
+                      name={key}
+                      defaultValue={
+                        setup?.[key] ?? (key === "apiVersion" ? "v27.0" : "")
+                      }
+                      required
+                      style={{ display: "block", width: "100%" }}
+                    />
+                  </label>
+                ))}
+                <label>
+                  System-user access token
                   <input
-                    name={key}
-                    defaultValue={
-                      setup?.[key] ?? (key === "apiVersion" ? "v27.0" : "")
-                    }
-                    required
+                    type="password"
+                    name="token"
+                    autoComplete="new-password"
+                    placeholder={setup ? "Leave blank to keep saved token" : ""}
+                    required={!setup}
                     style={{ display: "block", width: "100%" }}
                   />
                 </label>
-              ))}
-              <label>
-                System-user access token
-                <input
-                  type="password"
-                  name="token"
-                  autoComplete="new-password"
-                  placeholder={setup ? "Leave blank to keep saved token" : ""}
-                  required={!setup}
-                  style={{ display: "block", width: "100%" }}
-                />
-              </label>
-              <label>
-                Meta app secret
-                <input
-                  type="password"
-                  name="appSecret"
-                  autoComplete="new-password"
-                  placeholder={setup ? "Leave blank to keep saved secret" : ""}
-                  required={!setup}
-                  style={{ display: "block", width: "100%" }}
-                />
-              </label>
-              <label>
-                History retention (days)
-                <input
-                  type="number"
-                  name="retentionDays"
-                  min="1"
-                  max="3650"
-                  defaultValue={connection?.retentionDays ?? 90}
-                  required
-                />
-              </label>
-            </div>
-            <p>
-              <label>
-                <input
-                  type="checkbox"
-                  name="retentionConfirmed"
-                  value="yes"
-                  required
-                />{" "}
-                This retention period matches our privacy policy.
-              </label>
-            </p>
-            <button type="submit">Save connection securely</button>
-          </Form>
-          {setup ? (
-            <>
+                <label>
+                  Meta app secret
+                  <input
+                    type="password"
+                    name="appSecret"
+                    autoComplete="new-password"
+                    placeholder={
+                      setup ? "Leave blank to keep saved secret" : ""
+                    }
+                    required={!setup}
+                    style={{ display: "block", width: "100%" }}
+                  />
+                </label>
+                <label>
+                  History retention (days)
+                  <input
+                    type="number"
+                    name="retentionDays"
+                    min="1"
+                    max="3650"
+                    defaultValue={connection?.retentionDays ?? 90}
+                    required
+                  />
+                </label>
+              </div>
               <p>
-                Token and app secret are stored encrypted and never returned to
-                this page. Saving credentials pauses the bot and resets
-                connection checks.
+                <label>
+                  <input
+                    type="checkbox"
+                    name="retentionConfirmed"
+                    value="yes"
+                    required
+                  />{" "}
+                  This retention period matches our privacy policy.
+                </label>
               </p>
-              <p>
-                Callback URL: <code>{state.webhook}</code>
-              </p>
-              <p>
-                Webhook verify token: <code>{setup.verifyToken}</code>
-              </p>
-              <p>
-                In your dedicated Meta app, set this callback and verify token,
-                then subscribe to the messages webhook field.
-              </p>
-              <Form method="post">
-                <button name="intent" value="verify">
-                  Verify credentials and number
-                </button>{" "}
-                <button name="intent" value="subscribe">
-                  Subscribe this app to the account
-                </button>{" "}
-                <button name="intent" value="disconnect">
-                  Disconnect and remove saved credentials
-                </button>
-              </Form>
-            </>
-          ) : null}
-        </details>
-        <p>
-          Credentials: {connection?.verifiedAt ? "verified" : "pending"} ·
-          Account subscription:{" "}
-          {connection?.subscribedAt ? "confirmed" : "pending"} · Callback:{" "}
-          {connection?.webhookVerifiedAt ? "verified" : "pending"}
-        </p>
-      </s-section>
+              <button type="submit">Save connection securely</button>
+            </Form>
+            {setup ? (
+              <>
+                <p>
+                  Token and app secret are stored encrypted and never returned
+                  to this page. Saving credentials pauses the bot and resets
+                  connection checks.
+                </p>
+                <p>
+                  Callback URL: <code>{state.webhook}</code>
+                </p>
+                <p>
+                  Webhook verify token: <code>{setup.verifyToken}</code>
+                </p>
+                <p>
+                  In your dedicated Meta app, set this callback and verify
+                  token, then subscribe to the messages webhook field.
+                </p>
+                <Form method="post">
+                  <button name="intent" value="verify">
+                    Verify credentials and number
+                  </button>{" "}
+                  <button name="intent" value="subscribe">
+                    Subscribe this app to the account
+                  </button>{" "}
+                  <button name="intent" value="disconnect">
+                    Disconnect and remove saved credentials
+                  </button>
+                </Form>
+              </>
+            ) : null}
+          </details>
+          <p>
+            Credentials: {connection?.verifiedAt ? "verified" : "pending"} ·
+            Account subscription:{" "}
+            {connection?.subscribedAt ? "confirmed" : "pending"} · Callback:{" "}
+            {connection?.webhookVerifiedAt ? "verified" : "pending"}
+          </p>
+        </s-section>
+      ) : null}
       <s-section heading="Design and publish your chatbot">
         <p>
           Save a draft before publishing. Publishing creates a new version for
           new conversations; active conversations keep their existing version.
-          Outbound templates are kept as drafts and are never sent by this
-          session chatbot.
+          Outbound campaigns use the separate approved-template composer below.
         </p>
         <Form method="post" encType="multipart/form-data">
           <input type="hidden" name="intent" value="save" />
@@ -448,6 +511,9 @@ export default function WhatsApp() {
         </p>
       </s-section>
       <s-section heading="Conversations and support queries">
+        <Link to="/app/marketing">
+          Customer history and button/path reports
+        </Link>
         <p>
           <Link to={`?page=${Math.max(0, state.page - 1)}`}>
             Previous conversations
@@ -516,6 +582,14 @@ export default function WhatsApp() {
                   >
                     {row.value.body}
                   </p>
+                  {row.value.metadata ? (
+                    <details>
+                      <summary>Interaction details</summary>
+                      <pre style={{ whiteSpace: "pre-wrap" }}>
+                        {JSON.stringify(row.value.metadata, null, 2)}
+                      </pre>
+                    </details>
+                  ) : null}
                   <small>
                     {row.value.status}
                     {row.value.error ? ` — ${row.value.error}` : ""}
@@ -537,7 +611,9 @@ export default function WhatsApp() {
               </Link>
             </p>
             <details>
-              <summary>Captured support queries</summary>
+              <summary>
+                Captured support queries (same page as messages)
+              </summary>
               <ul>
                 {state.queries.map((row) => (
                   <li key={row.id}>
@@ -581,6 +657,83 @@ export default function WhatsApp() {
             setup.
           </p>
         )}
+      </s-section>
+      <s-section heading="WhatsApp marketing campaigns">
+        <p>
+          Use an approved Meta text template and recorded WhatsApp marketing
+          consent. Review the rendered message before queuing. Each campaign
+          supports up to 100 existing contacts; provider charges apply.
+        </p>
+        <Form method="post">
+          <label>
+            Conversation ID <input name="conversationId" required />
+          </label>
+          <p>
+            <label>
+              Consent evidence{" "}
+              <textarea name="evidence" required maxLength={1000} />
+            </label>
+          </p>
+          <label>
+            <input type="checkbox" name="optedIn" value="yes" /> Customer
+            explicitly opted into WhatsApp marketing
+          </label>{" "}
+          <button name="intent" value="consent">
+            Save consent record
+          </button>
+        </Form>
+        <Form method="post">
+          <label>
+            Approved template name <input name="templateName" required />
+          </label>{" "}
+          <label>
+            Language <input name="language" defaultValue="en_US" required />
+          </label>
+          <p>
+            <label>
+              Message values, one per line in template order{" "}
+              <textarea name="bodyParameters" placeholder={"First value\nSecond value"} />
+            </label>
+          </p>
+          <label>
+            Header text parameter (optional) <input name="headerParameter" />
+          </label>
+          <p>
+            <label>
+              Recipient conversation IDs (one per line){" "}
+              <textarea name="recipients" required />
+            </label>
+          </p>
+          <button name="intent" value="review-campaign">
+            Review approved campaign
+          </button>
+        </Form>
+        {state.reviews.map((r: any) => (
+          <details key={r.id}>
+            <summary>
+              {r.template.name} · {r.recipients.length} recipients
+            </summary>
+            <pre style={{ whiteSpace: "pre-wrap" }}>{r.body}</pre>
+            <p>Recipients: {r.recipients.join(", ")}</p>
+            <Form method="post">
+              <input type="hidden" name="reviewId" value={r.id} />
+              <button name="intent" value="queue-campaign">
+                Confirm and queue this reviewed campaign
+              </button>
+            </Form>
+          </details>
+        ))}
+        {state.campaigns.map((c: any) => (
+          <div key={c.id}>
+            {c.template.name} · {c.active ? "queued/active" : "paused"}
+            <Form method="post">
+              <input type="hidden" name="reviewId" value={c.id} />
+              <button name="intent" value="pause-campaign">
+                Pause remaining sends
+              </button>
+            </Form>
+          </div>
+        ))}
       </s-section>
       {state.locked ? (
         <s-section heading="Worker recovery">

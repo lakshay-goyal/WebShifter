@@ -57,3 +57,7 @@ Record new results with command, date, environment, and observed outcome. Manual
 ## WhatsApp support — 2026-11-22
 
 Optional client-owned WhatsApp integration, visual workflow editing, durable session execution and admin history are implemented with local evidence. Provider/platform activation remains client-specific. [[01-Repository/WhatsApp Support Runtime]] records the supported scope and acceptance boundary.
+
+## Marketing history update — 2026-11-22
+
+[[01-Repository/Marketing History]] records the newly implemented customer/campaign reporting, signed email feedback, WhatsApp selection retention, staff access and reviewed template campaigns. Existing client deployments require the guide’s migration/provider setup and acceptance checks.
