@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "workflow",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9_-]*$",
+      "maxLength": 100
+    },
+    "handlers": {
+      "type": "object",
+      "properties": {
+        "menu": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 100
+        },
+        "human": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 100
+        },
+        "stop": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 100
+        },
+        "unknown": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 100
+        },
+        "timeout": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 100
+        },
+        "expired": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 100
+        },
+        "after_hours": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 100
+        },
+        "unsupported": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "menu",
+        "human",
+        "stop",
+        "unknown",
+        "timeout",
+        "expired",
+        "after_hours",
+        "unsupported"
+      ],
+      "additionalProperties": false
+    },
+    "keywords": {
+      "type": "object",
+      "properties": {
+        "menu": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "human": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "stop": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "menu",
+        "human",
+        "stop"
+      ],
+      "additionalProperties": false
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "maxLength": 100
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "message",
+              "menu",
+              "input",
+              "lookup",
+              "decision",
+              "handoff",
+              "end"
+            ]
+          },
+          "message_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "maxLength": 100
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "maxLength": 100
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[a-z][a-z0-9_-]*$",
+                  "maxLength": 100
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[a-z][a-z0-9_-]*$",
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "id",
+                "to"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "outcomes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "maxLength": 100
+            }
+          },
+          "capture": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9_-]*$",
+                "maxLength": 100
+              },
+              "validation": {
+                "type": "string",
+                "enum": [
+                  "reference",
+                  "short_text"
+                ]
+              },
+              "max_length": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 500
+              }
+            },
+            "required": [
+              "field",
+              "validation",
+              "max_length"
+            ],
+            "additionalProperties": false
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "maxLength": 100
+          },
+          "max_attempts": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "max_auto_steps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "version",
+    "entry",
+    "handlers",
+    "keywords",
+    "nodes",
+    "max_auto_steps"
+  ],
+  "additionalProperties": false
+}

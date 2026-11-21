@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatsApp Quality Auditor"
+  short_description: "Author and validate WhatsApp support workflows"
+  default_prompt: "Use $whatsapp-quality-auditor for this client WhatsApp chatbot package."

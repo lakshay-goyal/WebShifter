@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatsApp Message Writer"
+  short_description: "Author and validate WhatsApp support workflows"
+  default_prompt: "Use $whatsapp-message-writer for this client WhatsApp chatbot package."

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "messages",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "maxLength": 100
+          },
+          "locale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "buttons",
+              "list"
+            ]
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "list_button": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "labels": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[a-z][a-z0-9_-]*$",
+                  "maxLength": 100
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "fact",
+                    "runtime"
+                  ]
+                },
+                "fact_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[a-z][a-z0-9_-]*$",
+                  "maxLength": 100
+                },
+                "runtime_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "example": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "max_length": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 500
+                },
+                "sensitive": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "source",
+                "example",
+                "max_length",
+                "sensitive"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "maxLength": 100
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "locale",
+          "kind",
+          "body",
+          "labels",
+          "variables",
+          "fact_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "version",
+    "messages"
+  ],
+  "additionalProperties": false
+}

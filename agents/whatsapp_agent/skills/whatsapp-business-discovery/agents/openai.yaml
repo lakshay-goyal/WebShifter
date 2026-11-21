@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatsApp Business Discovery"
+  short_description: "Author and validate WhatsApp support workflows"
+  default_prompt: "Use $whatsapp-business-discovery for this client WhatsApp chatbot package."

@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "stages": [
+    { "id": "discovery", "skill": "whatsapp-business-discovery", "files": ["business-profile.json", "knowledge-base.json"] },
+    { "id": "plan", "skill": "whatsapp-support-planner", "files": ["support-plan.json"] },
+    { "id": "workflow", "skill": "whatsapp-conversation-designer", "files": ["workflows/chatbot.json"] },
+    { "id": "copy", "skill": "whatsapp-message-writer", "files": ["messages/catalogue.json", "templates/catalogue.json"] },
+    { "id": "contract", "skill": "whatsapp-admin-handoff", "files": ["admin/contract.json"] },
+    { "id": "scenarios", "skill": "whatsapp-quality-auditor", "files": ["tests/scenarios.json"] }
+  ]
+}

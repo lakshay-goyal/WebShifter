@@ -1,0 +1,9 @@
+{
+  "name": "zapo-whatsapp-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline deterministic authoring tools for the Zapo WhatsApp agent harness",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

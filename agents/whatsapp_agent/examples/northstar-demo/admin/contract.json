@@ -1,0 +1,157 @@
+{
+  "version": "1.0.0",
+  "implementation_status": "contract_only",
+  "targets": [
+    "shopify",
+    "wordpress",
+    "woocommerce",
+    "custom"
+  ],
+  "tenant_keys": [
+    "tenant_id",
+    "conversation_id"
+  ],
+  "entities": [
+    {
+      "name": "conversation",
+      "fields": [
+        "tenant_id",
+        "conversation_id",
+        "contact_id",
+        "status",
+        "assigned_to",
+        "workflow_version",
+        "current_node",
+        "last_customer_message_at",
+        "locale",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    {
+      "name": "message",
+      "fields": [
+        "tenant_id",
+        "conversation_id",
+        "message_id",
+        "provider_message_id",
+        "direction",
+        "actor",
+        "body_redacted",
+        "occurred_at",
+        "received_at",
+        "delivery_status",
+        "reply_to_message_id",
+        "content_type",
+        "media_reference"
+      ]
+    },
+    {
+      "name": "query",
+      "fields": [
+        "tenant_id",
+        "conversation_id",
+        "query_id",
+        "intent_id",
+        "status",
+        "resolution",
+        "assigned_to",
+        "opened_at",
+        "resolved_at"
+      ]
+    },
+    {
+      "name": "event",
+      "fields": [
+        "tenant_id",
+        "conversation_id",
+        "event_id",
+        "type",
+        "actor",
+        "occurred_at",
+        "payload_redacted"
+      ]
+    }
+  ],
+  "events": [
+    "message.received",
+    "message.sent",
+    "message.status",
+    "query.opened",
+    "query.resolved",
+    "conversation.assigned",
+    "handoff.started",
+    "handoff.ended",
+    "consent.changed",
+    "data.deleted",
+    "workflow.transition"
+  ],
+  "roles": [
+    {
+      "name": "viewer",
+      "permissions": [
+        "read_redacted_history"
+      ]
+    },
+    {
+      "name": "support_agent",
+      "permissions": [
+        "read_redacted_history",
+        "reply",
+        "assign_self",
+        "manage_query"
+      ]
+    },
+    {
+      "name": "supervisor",
+      "permissions": [
+        "read_redacted_history",
+        "reply",
+        "assign",
+        "manage_query",
+        "resume_bot"
+      ]
+    },
+    {
+      "name": "administrator",
+      "permissions": [
+        "manage_access",
+        "manage_retention",
+        "export",
+        "erase",
+        "audit"
+      ]
+    }
+  ],
+  "retention": {
+    "status": "needs_confirmation",
+    "deletion": "Future adapter erases/redacts records and media under the confirmed policy; preserve only non-content audit records."
+  },
+  "identity": {
+    "method": "secure_link",
+    "scope": "tenant + customer + conversation + order reference",
+    "expiry": "Short-lived verified grant; recheck expiry and ownership before each private read."
+  },
+  "controls": [
+    "tenant_isolation",
+    "role_access",
+    "bot_pause_on_handoff",
+    "webhook_deduplication",
+    "out_of_order_statuses",
+    "redaction",
+    "export",
+    "erasure",
+    "audit_log",
+    "session_window",
+    "workflow_version_pin",
+    "identity_scope_binding"
+  ],
+  "gaps": [
+    "No WhatsApp provider or approved templates",
+    "No Shopify/WordPress plugin or admin inbox",
+    "No live database or transactional outbox",
+    "No signed webhook processing",
+    "No secure identity verifier or order API",
+    "Retention policy needs client confirmation"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "case_count": 38,
+  "locale_count": 2,
+  "simulation_count": 76,
+  "failed": 0,
+  "synthetic": true,
+  "go_live": false
+}

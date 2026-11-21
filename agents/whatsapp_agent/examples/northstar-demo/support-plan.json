@@ -1,0 +1,138 @@
+{
+  "version": "1.0.0",
+  "intents": [
+    {
+      "id": "account",
+      "title": "App and account help",
+      "status": "included",
+      "reason": "Requested by fictional demo brief",
+      "entry_node": "account_menu",
+      "knowledge_ids": [
+        "recovery",
+        "app_steps"
+      ],
+      "capabilities": [],
+      "acceptance": [
+        "Customer reaches an evidenced answer or a human without an unsupported operation claim."
+      ]
+    },
+    {
+      "id": "order",
+      "title": "Track an order",
+      "status": "included",
+      "reason": "Requested by fictional demo brief",
+      "entry_node": "order_reference",
+      "knowledge_ids": [],
+      "capabilities": [
+        "verify_identity",
+        "order_lookup"
+      ],
+      "acceptance": [
+        "Customer reaches an evidenced answer or a human without an unsupported operation claim."
+      ]
+    },
+    {
+      "id": "billing",
+      "title": "Payment support",
+      "status": "included",
+      "reason": "Requested by fictional demo brief",
+      "entry_node": "billing_menu",
+      "knowledge_ids": [
+        "billing_policy"
+      ],
+      "capabilities": [],
+      "acceptance": [
+        "Customer reaches an evidenced answer or a human without an unsupported operation claim."
+      ]
+    },
+    {
+      "id": "returns",
+      "title": "Returns support",
+      "status": "included",
+      "reason": "Requested by fictional demo brief",
+      "entry_node": "returns_menu",
+      "knowledge_ids": [
+        "returns_policy"
+      ],
+      "capabilities": [],
+      "acceptance": [
+        "Customer reaches an evidenced answer or a human without an unsupported operation claim."
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "About the business",
+      "status": "included",
+      "reason": "Requested by fictional demo brief",
+      "entry_node": "faq",
+      "knowledge_ids": [
+        "faq_policy"
+      ],
+      "capabilities": [],
+      "acceptance": [
+        "Customer reaches an evidenced answer or a human without an unsupported operation claim."
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy requests",
+      "status": "included",
+      "reason": "Requested by fictional demo brief",
+      "entry_node": "privacy_menu",
+      "knowledge_ids": [
+        "privacy_policy"
+      ],
+      "capabilities": [],
+      "acceptance": [
+        "Customer reaches an evidenced answer or a human without an unsupported operation claim."
+      ]
+    },
+    {
+      "id": "human",
+      "title": "Human support",
+      "status": "included",
+      "reason": "Requested by fictional demo brief",
+      "entry_node": "human",
+      "knowledge_ids": [],
+      "capabilities": [],
+      "acceptance": [
+        "Customer reaches an evidenced answer or a human without an unsupported operation claim."
+      ]
+    },
+    {
+      "id": "discounts",
+      "title": "Marketing offers",
+      "status": "excluded",
+      "reason": "Support-only demo; no promotion facts or marketing brief.",
+      "entry_node": "main",
+      "knowledge_ids": [],
+      "capabilities": [],
+      "acceptance": [
+        "No unsolicited promotions."
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "verify_identity",
+      "kind": "identity_verification",
+      "description": "Future secure-link verification bound to customer and order reference",
+      "availability": "planned",
+      "requires_identity": false,
+      "identity_scope": "order:reference"
+    },
+    {
+      "id": "order_lookup",
+      "kind": "read",
+      "description": "Future tenant-scoped order status lookup with confirmed resource ownership",
+      "availability": "planned",
+      "requires_identity": true,
+      "identity_scope": "order:reference"
+    }
+  ],
+  "non_goals": [
+    "No runtime AI",
+    "No plugin or provider connection",
+    "No refunds or account mutations"
+  ]
+}

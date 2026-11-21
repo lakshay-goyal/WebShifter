@@ -1,0 +1,335 @@
+{
+  "version": "1.0.0",
+  "entry": "main",
+  "handlers": {
+    "menu": "main",
+    "human": "human",
+    "stop": "stop",
+    "unknown": "unknown",
+    "timeout": "timeout",
+    "expired": "expired",
+    "after_hours": "after_hours",
+    "unsupported": "unsupported"
+  },
+  "keywords": {
+    "menu": [
+      "menu",
+      "मेनू"
+    ],
+    "human": [
+      "human",
+      "agent",
+      "इंसान"
+    ],
+    "stop": [
+      "stop",
+      "बंद"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "main",
+      "type": "menu",
+      "message_id": "main",
+      "options": [
+        {
+          "id": "account",
+          "to": "account_menu"
+        },
+        {
+          "id": "order",
+          "to": "order_reference"
+        },
+        {
+          "id": "billing",
+          "to": "billing_menu"
+        },
+        {
+          "id": "returns",
+          "to": "returns_menu"
+        },
+        {
+          "id": "faq",
+          "to": "faq"
+        },
+        {
+          "id": "privacy",
+          "to": "privacy_menu"
+        },
+        {
+          "id": "help",
+          "to": "human"
+        },
+        {
+          "id": "done",
+          "to": "closed"
+        }
+      ]
+    },
+    {
+      "id": "account_menu",
+      "type": "menu",
+      "message_id": "account_menu",
+      "options": [
+        {
+          "id": "recovery",
+          "to": "recovery"
+        },
+        {
+          "id": "app",
+          "to": "app_steps"
+        },
+        {
+          "id": "menu",
+          "to": "main"
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "type": "message",
+      "message_id": "recovery",
+      "next": "resolution"
+    },
+    {
+      "id": "app_steps",
+      "type": "message",
+      "message_id": "app_steps",
+      "next": "resolution"
+    },
+    {
+      "id": "order_reference",
+      "type": "input",
+      "message_id": "order_reference",
+      "capture": {
+        "field": "order_reference",
+        "validation": "reference",
+        "max_length": 80
+      },
+      "next": "verify_order",
+      "max_attempts": 2,
+      "outcomes": {
+        "invalid": "order_reference",
+        "exhausted": "human"
+      }
+    },
+    {
+      "id": "verify_order",
+      "type": "lookup",
+      "capability": "verify_identity",
+      "outcomes": {
+        "verified": "lookup_order",
+        "not_verified": "human",
+        "expired": "human",
+        "error": "human",
+        "unavailable": "human"
+      }
+    },
+    {
+      "id": "lookup_order",
+      "type": "lookup",
+      "capability": "order_lookup",
+      "outcomes": {
+        "success": "order_result",
+        "not_found": "human",
+        "unauthorized": "human",
+        "error": "human",
+        "unavailable": "human"
+      }
+    },
+    {
+      "id": "order_result",
+      "type": "message",
+      "message_id": "order_result",
+      "next": "resolution"
+    },
+    {
+      "id": "billing_menu",
+      "type": "menu",
+      "message_id": "billing_menu",
+      "options": [
+        {
+          "id": "policy",
+          "to": "billing_policy"
+        },
+        {
+          "id": "dispute",
+          "to": "human"
+        },
+        {
+          "id": "menu",
+          "to": "main"
+        }
+      ]
+    },
+    {
+      "id": "billing_policy",
+      "type": "message",
+      "message_id": "billing_policy",
+      "next": "resolution"
+    },
+    {
+      "id": "returns_menu",
+      "type": "menu",
+      "message_id": "returns_menu",
+      "options": [
+        {
+          "id": "policy",
+          "to": "returns_policy"
+        },
+        {
+          "id": "request",
+          "to": "return_reference"
+        },
+        {
+          "id": "menu",
+          "to": "main"
+        }
+      ]
+    },
+    {
+      "id": "returns_policy",
+      "type": "message",
+      "message_id": "returns_policy",
+      "next": "resolution"
+    },
+    {
+      "id": "return_reference",
+      "type": "input",
+      "message_id": "return_reference",
+      "capture": {
+        "field": "return_reference",
+        "validation": "reference",
+        "max_length": 80
+      },
+      "next": "human",
+      "max_attempts": 2,
+      "outcomes": {
+        "invalid": "return_reference",
+        "exhausted": "human"
+      }
+    },
+    {
+      "id": "faq",
+      "type": "message",
+      "message_id": "faq",
+      "next": "resolution"
+    },
+    {
+      "id": "privacy_menu",
+      "type": "menu",
+      "message_id": "privacy_menu",
+      "options": [
+        {
+          "id": "policy",
+          "to": "privacy_policy"
+        },
+        {
+          "id": "erase",
+          "to": "human"
+        },
+        {
+          "id": "menu",
+          "to": "main"
+        }
+      ]
+    },
+    {
+      "id": "privacy_policy",
+      "type": "message",
+      "message_id": "privacy_policy",
+      "next": "resolution"
+    },
+    {
+      "id": "resolution",
+      "type": "menu",
+      "message_id": "resolution",
+      "options": [
+        {
+          "id": "yes",
+          "to": "closed"
+        },
+        {
+          "id": "no",
+          "to": "issue_summary"
+        },
+        {
+          "id": "menu",
+          "to": "main"
+        }
+      ]
+    },
+    {
+      "id": "issue_summary",
+      "type": "input",
+      "message_id": "issue_summary",
+      "capture": {
+        "field": "issue_summary",
+        "validation": "short_text",
+        "max_length": 300
+      },
+      "next": "human",
+      "max_attempts": 2,
+      "outcomes": {
+        "invalid": "issue_summary",
+        "exhausted": "human"
+      }
+    },
+    {
+      "id": "human",
+      "type": "handoff",
+      "message_id": "human"
+    },
+    {
+      "id": "after_hours",
+      "type": "handoff",
+      "message_id": "after_hours"
+    },
+    {
+      "id": "unknown",
+      "type": "menu",
+      "message_id": "unknown",
+      "options": [
+        {
+          "id": "menu",
+          "to": "main"
+        },
+        {
+          "id": "human",
+          "to": "human"
+        },
+        {
+          "id": "done",
+          "to": "closed"
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "type": "message",
+      "message_id": "unsupported",
+      "next": "unknown"
+    },
+    {
+      "id": "timeout",
+      "type": "end",
+      "message_id": "timeout"
+    },
+    {
+      "id": "expired",
+      "type": "end",
+      "message_id": "expired"
+    },
+    {
+      "id": "stop",
+      "type": "end",
+      "message_id": "stop"
+    },
+    {
+      "id": "closed",
+      "type": "end",
+      "message_id": "closed"
+    }
+  ],
+  "max_auto_steps": 30
+}
