@@ -255,3 +255,7 @@ Added persisted merchant drafts for content, design, sequence and sender setting
 ## [2026-11-22] lint | Email editor verification
 
 Strict vault lint passed. Repo-audit reports drift against the older immutable baseline, including prior harness/WhatsApp/email work; retained rather than concealing it with a new snapshot. Scoped current-source evidence and verification limits are recorded in `docs/email-editor.md`.
+
+## [2026-11-22] implementation | Customer marketing history
+
+Added [[01-Repository/Marketing History]] and reconciled the marketing guides with the new durable ledger, signed callbacks, reports, customer linking, delegated access and reviewed WhatsApp template campaigns. Preserve original evidence snapshots; live client/provider acceptance remains separate.

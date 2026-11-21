@@ -4,9 +4,11 @@ namespace Agency\Modules\EmailAutomation;
 if (!defined('ABSPATH')) { exit; }
 require_once __DIR__ . '/package.php';
 require_once __DIR__ . '/editor-admin.php';
+require_once dirname(__DIR__) . '/marketing-data/ledger.php';
 
 final class Plugin
 {
+    public function __construct(private readonly \Agency\Modules\MarketingData\Ledger $ledger=new \Agency\Modules\MarketingData\Ledger()) {}
     private const JOB = 'agency_email_automation_step_v1';
     private ?array $package = null;
 
@@ -122,7 +124,7 @@ final class Plugin
     }
     public function run(array $job): void
     {
-        if (!(bool) agency_config('email-automation', 'enabled', false)) { return; }
+        if (!(bool) agency_config('email-automation', 'enabled', false) || (bool) agency_setting('email', 'disable_emails', false)) { return; }
         $bundle = $this->package(); $userId = (int) ($job['user'] ?? 0); $user = get_user_by('id', $userId);
         if (!$user || !is_email($user->user_email) || ($bundle['version'] ?? '') !== ($job['version'] ?? '') || time() - ($job['due_at'] ?? 0) > 21600) { return; }
         $workflow = null; $step = null;
@@ -167,9 +169,16 @@ final class Plugin
                 $delivery = isset($bundle['delivery']) ? EditorModel::delivery($bundle['delivery'], true) : null;
                 $from = static fn () => $delivery['fromAddress']; $fromName = static fn () => $delivery['fromName'];
                 if ($delivery) { add_filter('wp_mail_from', $from, 999); add_filter('wp_mail_from_name', $fromName, 999); $headers[] = 'Reply-To: ' . $delivery['replyTo']; }
-                try { $sent = wp_mail($user->user_email, $title, $html, $headers); }
+                $messageId = hash('sha256', $key);
+                $this->ledger->begin(['id'=>$messageId,'customerId'=>(string)$userId,'workflowId'=>$job['workflow'],'stepId'=>$job['step'],'templateId'=>$step['email_id'],'revision'=>$job['version'],'to'=>$user->user_email,'subject'=>$title,'html'=>$html,'text'=>$text]);
+                try {
+                    $providerId=$this->ledger->send(['from'=>($delivery ? $delivery['fromName'].' <'.$delivery['fromAddress'].'>' : get_bloginfo('name').' <'.get_option('admin_email').'>'),'reply_to'=>$delivery['replyTo']??get_option('admin_email'),'to'=>[$user->user_email],'subject'=>$title,'html'=>$html,'text'=>$text],$messageId);
+                    $sent=$providerId!==null ? true : wp_mail($user->user_email, $title, $html, $headers);
+                    if($sent)$this->ledger->accepted($messageId,$providerId??('smtp:'.$messageId),$providerId===null);
+                }
                 finally { remove_action('phpmailer_init', $alt, 999); if ($delivery) { remove_filter('wp_mail_from', $from, 999); remove_filter('wp_mail_from_name', $fromName, 999); } }
                 if (!$sent) {
+                    $this->ledger->submissionState($messageId,$job['attempt']<2?'retry_pending':'submission_failed');
                     delete_option($key);
                     if ($job['attempt'] < 2) { $job['attempt']++; $this->schedule($job, time() + 60 * (2 ** ($job['attempt'] - 1))); }
                     agency_log('email-automation', 'Delivery rejected', ['workflow' => $job['workflow'], 'attempt' => $job['attempt']]);
@@ -182,6 +191,7 @@ final class Plugin
             else { update_option($key, $step['type'] === 'send_email' ? 'sent' : 'held', false); agency_log('email-automation', 'Next step could not be scheduled', ['workflow' => $job['workflow']]); }
         } catch (\Throwable $error) {
             // SMTP may already have accepted a send when an exception occurs. Hold for review.
+            if(isset($messageId))$this->ledger->submissionState($messageId,'held');
             update_option($key, 'held', false);
             agency_log('email-automation', 'Step held for review', ['workflow' => $job['workflow'], 'step' => $job['step']]);
         }

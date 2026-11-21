@@ -35,6 +35,7 @@ namespace {
     function wp_mail(...$args) { $GLOBALS['sent'][] = $args; return true; }
     function check($condition, $label) { if (!$condition) throw new \RuntimeException('FAIL: ' . $label); echo 'PASS: ' . $label . "\n"; }
     require dirname(__DIR__) . '/email-automation.php';
+    require dirname(__DIR__,2) . '/marketing-data/tests/memory-store.php';
     use Agency\Modules\EmailAutomation\Package;
     use Agency\Modules\EmailAutomation\Plugin;
     $root = sys_get_temp_dir() . '/agency-email-wp-' . bin2hex(random_bytes(5)); mkdir($root); mkdir("$root/workflows"); mkdir("$root/content"); mkdir("$root/templates/hello/en", 0777, true);
@@ -51,17 +52,17 @@ namespace {
         try { Package::load($root); check(false, 'guard rejection'); } catch (\RuntimeException $e) { check(true, 'rejects unimplemented guards'); }
         $write($workflow); check(Package::render('{{ name }}', ['name' => '<script>'], true) === '&lt;script&gt;', 'escapes recipient HTML');
         try { Package::render('{{ missing }}', [], true); check(false, 'missing variable'); } catch (\RuntimeException $e) { check(true, 'fails closed on missing values'); }
-        $meta[1]['agency_email_marketing_consent'] = 'yes'; $plugin = new Plugin(); $plugin->onLogin('buyer', new WP_User(1)); $job = $scheduled[0]['job'];
+        $meta[1]['agency_email_marketing_consent'] = 'yes'; $plugin = new Plugin(new \Agency\Modules\MarketingData\Ledger(new \MarketingTestStore())); $plugin->onLogin('buyer', new WP_User(1)); $job = $scheduled[0]['job'];
         $plugin->run($job); $plugin->run($job); check(count($sent) === 1, 'duplicate execution sends once');
-        $options = []; $scheduled = []; $sent = []; $plugin = new Plugin(); $plugin->onLogin('buyer', new WP_User(1)); $meta[1]['agency_email_marketing_consent'] = 'no'; $plugin->run($scheduled[0]['job']); check(!$sent, 'rechecks withdrawn consent');
+        $options = []; $scheduled = []; $sent = []; $plugin = new Plugin(new \Agency\Modules\MarketingData\Ledger(new \MarketingTestStore())); $plugin->onLogin('buyer', new WP_User(1)); $meta[1]['agency_email_marketing_consent'] = 'no'; $plugin->run($scheduled[0]['job']); check(!$sent, 'rechecks withdrawn consent');
         $options = []; $scheduled = []; $sent = []; $meta[1]['agency_email_marketing_consent'] = 'yes'; $current = 0;
         $plugin->onCart(); $plugin->onCustomEvent('order.placed', 1, 'order:1'); check(!$scheduled, 'ignores guest carts and forged customer events');
-        $current = 1; $workflow['trigger']['event'] = 'cart.abandoned'; $write($workflow); $plugin = new Plugin(); $plugin->onCart();
+        $current = 1; $workflow['trigger']['event'] = 'cart.abandoned'; $write($workflow); $plugin = new Plugin(new \Agency\Modules\MarketingData\Ledger(new \MarketingTestStore())); $plugin->onCart();
         check($scheduled[0]['when'] >= time() + 3599, 'abandonment starts after one hour of inactivity');
         $settings['inactivity_delay_seconds'] = 900; $scheduled = []; $plugin->onCart(); check($scheduled[0]['when'] >= time() + 899 && $scheduled[0]['when'] <= time() + 901, 'honours the client inactivity threshold');
         $job = $scheduled[0]['job']; $job['due_at'] = time(); $meta[1]['agency_email_ordered_at'] = time(); $plugin->run($job); check(!$sent, 'purchase cancels cart reminders');
         $meta[1]['agency_email_ordered_at'] = 0; $meta[1]['agency_email_activity']['token'] = 'new-activity'; $plugin->run($job); check(!$sent, 'new activity invalidates old cart timer');
-        $workflow['trigger']['event'] = 'customer.login'; $write($workflow); $options = []; $scheduled = []; $plugin = new Plugin(); $plugin->onLogin('buyer', new WP_User(1)); $job = $scheduled[0]['job']; $workflow['name'] = 'replacement'; $write($workflow); $plugin = new Plugin(); $plugin->run($job); check(!$sent, 'package replacement invalidates queued work');
+        $workflow['trigger']['event'] = 'customer.login'; $write($workflow); $options = []; $scheduled = []; $plugin = new Plugin(new \Agency\Modules\MarketingData\Ledger(new \MarketingTestStore())); $plugin->onLogin('buyer', new WP_User(1)); $job = $scheduled[0]['job']; $workflow['name'] = 'replacement'; $write($workflow); $plugin = new Plugin(new \Agency\Modules\MarketingData\Ledger(new \MarketingTestStore())); $plugin->run($job); check(!$sent, 'package replacement invalidates queued work');
         check(Package::seconds('PT1H') === 3600 && Package::seconds('P31D') === 0, 'bounds workflow delays');
     } finally {
         foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST) as $p) { $p->isDir() ? rmdir($p->getPathname()) : unlink($p->getPathname()); } rmdir($root);

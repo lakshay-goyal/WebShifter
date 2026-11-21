@@ -40,3 +40,7 @@ Removing the selected module stops its hooks but deliberately leaves its data ta
 Delivery timeouts/crashes are held for review, not automatically replayed. Recovery requires stopping the old worker and checking Meta records. Outside the service window the chatbot cannot send ordinary replies or auto-follow-ups. Draft templates are retained but not submitted/sent. There is no automatic WooCommerce identity matching or private commerce action.
 
 Local checks: PHP syntax, `php modules/whatsapp-automation/tests/engine.php`, module/all-module lint, blocks validation, isolated WordPress integration and browser save/readback. See [verification](whatsapp-verification.md). The isolated integration test is destructive to its own test table and refuses ordinary client URLs; never run it on a client site.
+
+## Marketing history update — 2026-11-22
+
+See [marketing history and reporting](marketing-history.md) for engagement events, staff grants, verified customer linking, retention and approved-template campaigns. Earlier local verification records describe their original scope; they do not certify this update or live provider activation.

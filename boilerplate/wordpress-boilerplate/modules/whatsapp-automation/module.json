@@ -7,12 +7,20 @@
   "category": "integration",
   "type": "mu-plugin",
   "entry": "whatsapp-automation.php",
-  "requires": ["core"],
+  "requires": [
+    "core",
+    "marketing-data"
+  ],
   "recommends": [],
   "conflicts": [],
   "requiresPlugins": [],
   "composer": [],
-  "tags": ["whatsapp", "support", "chatbot", "automation"],
+  "tags": [
+    "whatsapp",
+    "support",
+    "chatbot",
+    "automation"
+  ],
   "docs": "README.md",
   "settings": {
     "worker_batch_size": {

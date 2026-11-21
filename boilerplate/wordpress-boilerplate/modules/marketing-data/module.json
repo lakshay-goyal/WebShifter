@@ -1,0 +1,10 @@
+{
+ "$schema":"../../config/schema/module.schema.json","id":"marketing-data","name":"Customer Marketing History","version":"1.0.0",
+ "description":"Durable email engagement records, signed Resend callbacks, customer histories and delegated marketing access.",
+ "category":"marketing","type":"mu-plugin","entry":"marketing-data.php","requires":["core"],"recommends":[],"conflicts":[],"requiresPlugins":[],"composer":[],"tags":["email","analytics","whatsapp"],"docs":"README.md",
+ "settings":{
+  "resend_api_key":{"type":"string","default":"","label":"Resend API key","description":"Optional API delivery with correlated engagement events; blank preserves SMTP.","sensitive":true,"env":"AGENCY_MARKETING_DATA_RESEND_API_KEY"},
+  "webhook_secret":{"type":"string","default":"","label":"Resend webhook signing secret","description":"Per-site whsec_ secret for signature verification.","sensitive":true,"env":"AGENCY_MARKETING_DATA_WEBHOOK_SECRET"},
+  "tracking_state":{"type":"string","default":"unknown","enum":["enabled","disabled","unknown"],"label":"Provider tracking state","description":"Declare enabled only after configuring provider open/click tracking."}
+ },"presets":{}
+}

@@ -50,3 +50,7 @@ Local tests: `php modules/email-automation/tests/editor.php` (includes the runti
 ## Local verification record — 2026-11-21
 
 Fourteen checks passed against the real module with WordPress boundary doubles: package loading, graph/guard rejection, escaping/missing data, duplicate execution, withdrawn consent, guest exclusion, inactivity timing, purchase/new-activity cancellation, package replacement and bounded waits, and configurable inactivity. Module lint, all-module lint, registry validation and generated composition sync passed in staging; PHP syntax was checked with available PHP 8.2.29 (deployment target remains PHP 8.3+). The representative Shopify canonical checkout fixture was accepted by this importer. These checks send no mail and do not certify a live WooCommerce/SMTP deployment.
+
+## Marketing history integration
+
+This module now requires `marketing-data`. See [the history guide](../../docs/marketing-history.md) for reports, provider callbacks, explicit staff access and account linking. WhatsApp adds a separate consented, reviewed, provider-approved template campaign composer. Existing sending activation remains explicit.

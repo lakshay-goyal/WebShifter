@@ -61,3 +61,8 @@ check(!Provider::signature($raw . ' ', $signature, 'secret'), 'Altered webhook s
 $canonical = json_encode(Engine::canonical($bundle), JSON_THROW_ON_ERROR);
 check(str_contains($canonical, '"labels":{}'), 'PHP preserves empty JSON object maps for the browser editor');
 echo "WordPress engine: 22 behavioral assertions passed\n";
+require_once dirname(__DIR__).'/campaigns.php';
+$approved=['id'=>'900001','name'=>'marketing_notice','language'=>'en_US','status'=>'APPROVED','category'=>'MARKETING','components'=>[['type'=>'BODY','text'=>'Hello {{1}}']]];
+$compiled=\Agency\Modules\WhatsAppAutomation\Campaigns::compile($approved,['Sam']);check($compiled['body']==='Hello Sam','Approved campaign template renders declared parameters');
+try{\Agency\Modules\WhatsAppAutomation\Campaigns::compile(array_merge($approved,['status'=>'PENDING']),['Sam']);throw new RuntimeException('Unapproved template accepted');}catch(InvalidArgumentException){}
+echo "Campaign template approval/rendering assertions passed\n";

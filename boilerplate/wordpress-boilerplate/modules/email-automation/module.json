@@ -9,7 +9,8 @@
   "entry": "email-automation.php",
   "requires": [
     "core",
-    "email"
+    "email",
+    "marketing-data"
   ],
   "recommends": [
     "woocommerce"

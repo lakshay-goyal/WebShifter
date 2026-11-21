@@ -2,15 +2,16 @@
 declare(strict_types=1);
 namespace Agency\Modules\EmailAutomation;
 require_once __DIR__ . '/editor-service.php';
+require_once dirname(__DIR__).'/marketing-data/access.php';
 final class EditorAdmin  {
     public static function allowed():bool {
-        return current_user_can('manage_options');
+        return \Agency\Modules\MarketingData\Access::allowed();
     }
     private function requireOwner():void {
         if(!self::allowed())wp_die('Administrator access required','',['response'=>403]);
     }
     public function boot():void {
-        add_action('admin_menu',fn()=>add_management_page('Email Marketing','Email Marketing','manage_options','agency-email-marketing',[$this,'page']));
+        add_action('admin_menu',fn()=>add_management_page('Email Marketing','Email Marketing',\Agency\Modules\MarketingData\Access::menuCapability(),'agency-email-marketing',[$this,'page']));
         add_action('admin_enqueue_scripts',[$this,'assets']);
         add_action('admin_post_agency_email_editor',[$this,'post']);
     }
@@ -21,7 +22,7 @@ final class EditorAdmin  {
         $this->requireOwner();
         $state=(new EditorService())->state();
         $url=wp_nonce_url(admin_url('admin-post.php?action=agency_email_editor'),'agency_email_editor');
-        echo '<div class="wrap"><h1>Email content, design and sequences</h1><p>Save a draft, preview it, then publish. Publishing pauses sending. Client edits are stored in this WordPress database.</p><div id="agency-email-editor" data-endpoint="'.esc_url($url).'"></div><script type="application/json" id="agency-email-initial">'.wp_json_encode($state,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script></div>';
+        echo '<div class="wrap"><h1>Email content, design and sequences</h1><p><a href="tools.php?page=agency-marketing">Customer marketing history and engagement reports</a></p><p>Save a draft, preview it, then publish. Publishing pauses sending. Client edits are stored in this WordPress database.</p><div id="agency-email-editor" data-endpoint="'.esc_url($url).'"></div><script type="application/json" id="agency-email-initial">'.wp_json_encode($state,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script></div>';
     }
     public function post():void {
         $this->requireOwner();

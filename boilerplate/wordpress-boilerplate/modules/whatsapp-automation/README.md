@@ -13,3 +13,7 @@ Credentials and retention are client-managed in Tools → WhatsApp Support and c
 This is an agency loader module, not a standalone distributable plugin: it requires the declared core runtime helpers. Works without WooCommerce; private order/account operations remain unavailable-to-human boundaries. Templates are draft-only and no messages are sent outside the active customer-service window.
 
 Checks: module/all-module lint and blocks validation; PHP syntax; tests/engine.php; isolated integration/browser evidence in docs/whatsapp-verification.md.
+
+## Marketing history integration
+
+This module now requires `marketing-data`. See [the history guide](../../docs/marketing-history.md) for reports, provider callbacks, explicit staff access and account linking. WhatsApp adds a separate consented, reviewed, provider-approved template campaign composer. Existing sending activation remains explicit.
