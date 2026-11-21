@@ -9,6 +9,9 @@ export type Env = {
   PUBLIC_CUSTOMER_ACCOUNT_API_CLIENT_ID?: string;
   SESSION_SECRET?: string;
   SHOP_ID?: string;
+  EMAIL_AUTOMATION_APP_URL?: string;
+  EMAIL_AUTOMATION_BRIDGE_SECRET?: string;
+  EMAIL_AUTOMATION_SHOP?: string;
 };
 
 export const envContext = createContext<Env>();

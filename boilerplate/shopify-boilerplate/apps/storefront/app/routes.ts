@@ -6,6 +6,7 @@ export default [
   route("collections", "routes/collections.tsx"),
   route("collections/:handle", "routes/collection.tsx"),
   route("cart", "routes/cart.tsx"),
+  route("email-automation/checkout", "routes/email-checkout.tsx"),
   route("search", "routes/search.tsx"),
   route("account", "routes/account.tsx"),
   route("design-system", "routes/design-system.tsx"),

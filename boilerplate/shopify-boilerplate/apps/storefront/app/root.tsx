@@ -1,3 +1,4 @@
+import { recordAuthenticatedCartEvent, type EmailCart } from "~/lib/email-automation";
 import { parseStoreSettings, settingsCss } from "@agency/commerce-core";
 import type { I18nConfig } from "@shopify/hydrogen";
 import { loadStoreSettings, settingsContext } from "~/lib/settings";
@@ -114,7 +115,17 @@ export const middleware: Route.MiddlewareFunction[] = [
         : [cartHandlers, predictiveSearchHandlers],
     });
 
-    if (shopifyRoute) return shopifyRoute;
+    if (shopifyRoute) {
+      const response = await shopifyRoute;
+      // Hydrogen owns cart validation and mutation results. Observe successful JSON responses only.
+      if (env.EMAIL_AUTOMATION_APP_URL && request.method === "POST" && new URL(request.url).pathname === "/api/cart" && response.ok && response.headers.get("content-type")?.includes("application/json")) {
+        context.waitUntil((async () => {
+          const result = await response.clone().json() as { cart?: EmailCart; userErrors?: unknown[]; errors?: unknown[] };
+          if (result.cart && !result.userErrors?.length && !result.errors?.length) await recordAuthenticatedCartEvent(env, request, customerAccount?.customerAccount || null, result.cart, "cart.updated");
+        })().catch(() => console.error("Email cart event was not recorded")));
+      }
+      return response;
+    }
 
     context.set(storefrontClientContext, storefrontClient);
     context.set(storefrontRequestContext, requestContext);

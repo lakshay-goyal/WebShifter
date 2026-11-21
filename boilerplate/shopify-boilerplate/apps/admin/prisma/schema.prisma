@@ -38,3 +38,53 @@ model SettingsWriteLock {
   shop String @id
   acquiredAt DateTime @default(now())
 }
+
+model EmailAutomationPackage {
+  revision  String   @default(cuid())
+  shop      String   @id
+  payload   String
+  active    Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model EmailAutomationJob {
+  runId           String
+  packageRevision String
+  eventData       String   @default("{}")
+  triggeredAt     DateTime
+  recovery        Boolean  @default(false)
+  providerId      String?
+  sendStartedAt   DateTime?
+  error           String?
+  id         String   @id
+  shop       String
+  workflowId String
+  customerId String
+  subject    String
+  stepId     String
+  dueAt      DateTime
+  status     String   @default("pending")
+  attempts   Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([status, dueAt])
+  @@index([shop, customerId])
+}
+
+model EmailAutomationSuppression {
+  shop       String
+  customerId String
+  reason     String
+  createdAt  DateTime @default(now())
+
+  @@id([shop, customerId])
+}
+
+model EmailAutomationActivity {
+  shop       String
+  customerId String
+  occurredAt DateTime
+
+  @@id([shop, customerId])
+}

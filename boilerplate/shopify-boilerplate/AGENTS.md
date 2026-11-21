@@ -39,3 +39,7 @@
 - Website references default to `context/assets/moodboard/references/urls.json`; follow `.agents/harness/REFERENCE-RESEARCH.md`. The agent visits every source, retains live HTML/CSS/rendered evidence and compiles `context/design/reference-design-system.html`; design gates validate URL coverage and hashes. Screenshots are optional client inputs.
 
 - Generated output quality follows `.agents/harness/QUALITY.md`: inventory all supplied catalog fields/media, derive a client-specific color/font/composition preflight and route/state contracts, then retain source-bound browser measurements and independent quality review. Passed stages enforce coverage, full-body content, explicit parameter contracts and scored acceptance; structural tests alone do not certify the generated design.
+
+## Deterministic client email marketing
+
+When the client scope includes email marketing, read `docs/email-runtime-profile.md` before generating sequences with `email_agent`. Use the optional email automation integration and a separate, reviewed client package. The agent authors static JSON/HTML/text; the application verifies authenticated events, queues steps and sends. Do not infer marketing consent from login, broaden unsupported workflow semantics, or enable live sending without that client's configured provider, scheduler and acceptance evidence. See `docs/email-automation.md` for wiring and activation.

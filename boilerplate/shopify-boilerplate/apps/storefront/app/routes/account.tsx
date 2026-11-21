@@ -14,6 +14,8 @@ import { useNavigation } from "react-router";
 
 import { ButtonAnchor, ButtonLink, PageContainer } from "~/components/ui";
 import { resolveCustomerSession } from "~/lib/auth";
+import { recordAuthenticatedEmailEvent } from "~/lib/email-automation";
+import { envContext } from "~/lib/env";
 import { customerAccountContext } from "~/lib/customer-account";
 import { formatPrice } from "~/lib/money";
 
@@ -24,6 +26,7 @@ const ORDERS_PAGE_SIZE = 10;
 const ACCOUNT_QUERY = gql(`
   query AccountPage($first: Int, $after: String, $last: Int, $before: String) {
     customer {
+      id
       firstName
       lastName
       emailAddress {
@@ -86,6 +89,7 @@ export async function loader({ context, request }: Route.LoaderArgs) {
     if (errors || !data.customer) {
       return { status: "error", message: errors?.[0]?.message ?? "Customer not found." } as const;
     }
+    context.waitUntil(recordAuthenticatedEmailEvent(context.get(envContext), data.customer.id).catch(() => undefined));
     return { status: "signed-in", customer: data.customer } as const;
   } catch {
     return {

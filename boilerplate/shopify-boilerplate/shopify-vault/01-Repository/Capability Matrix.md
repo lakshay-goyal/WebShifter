@@ -18,6 +18,7 @@ A package, extension folder, or successful build proves local code exists. It do
 |---|---|---|
 | Storefront browsing | Real data queries, product/options, collection filters, predictive search, cart UI | Real store link, channel publication, full-market queries, live checkout QA |
 | Hydrogen accounts | OAuth/session handlers and account history page | Real customer client, HTTPS callbacks; cart buyer synchronization is not wired |
+| Email automation | Optional JSON/template importer, authenticated event bridge and durable worker; see [[01-Repository/Email Automation Runtime]] | Per-client provider, scheduler, permissions and live acceptance; custom event surfaces need adapters |
 | Embedded admin | App Bridge shell, authenticated sample feature | Real app link/install, feature routes, production host and DB |
 | Admin action | `merchant-tools` product action scaffold | Merchant task, authentication of backend actions, target testing |
 | Checkout/account/POS UI | Three generated surface extensions | Placement, settings, eligibility, real target/device QA |

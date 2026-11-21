@@ -125,7 +125,7 @@ export function CartSummarySection({
       shipping={showShipping ? undefined : null}
       tax={showTax ? undefined : null}
       total={showTotal && total ? formatMoney(total, { locale }) : undefined}
-      checkoutHref={checkoutHref ?? checkoutState.checkoutHref ?? undefined}
+      checkoutHref={checkoutHref ?? (checkoutState.checkoutHref ? "/email-automation/checkout" : undefined)}
       checkoutLabel={checkoutLabel}
       checkoutAction={checkoutAction}
       note={combinedNote}

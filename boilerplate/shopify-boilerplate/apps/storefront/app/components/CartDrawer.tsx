@@ -291,7 +291,7 @@ function CartFooter({ freeShippingThreshold }: { freeShippingThreshold?: Money |
         {cart.checkoutUrl ? (
           <>
             <ShopPayButton width="100%" borderRadius="8px" />
-            <ButtonAnchor href={cart.checkoutUrl} variant="primary" size="md" block>
+            <ButtonAnchor href="/email-automation/checkout" variant="primary" size="md" block>
               Checkout
             </ButtonAnchor>
           </>

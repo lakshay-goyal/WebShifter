@@ -1,12 +1,18 @@
+import db from "../db.server";
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
-  const { shop, topic } = await authenticate.webhook(request);
+  const { shop, topic, payload } = await authenticate.webhook(request);
 
-  // Delete or anonymize any customer data this app persists for the shop.
-  // The template only stores shop sessions, so there is nothing to redact here.
   console.log(`Received ${topic} webhook for ${shop}`);
+
+  const customerId = `gid://shopify/Customer/${payload.customer?.id}`;
+  await db.$transaction([
+    db.emailAutomationActivity.deleteMany({ where: { shop, customerId } }),
+    db.emailAutomationJob.deleteMany({ where: { shop, customerId } }),
+    db.emailAutomationSuppression.deleteMany({ where: { shop, customerId } }),
+  ]);
 
   return new Response(null, { status: 200 });
 };

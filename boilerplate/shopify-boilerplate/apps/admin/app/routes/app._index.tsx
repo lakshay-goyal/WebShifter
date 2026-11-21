@@ -14,6 +14,7 @@ export default function Home() {
           storefront and native app.
         </p>
         <Link to="/app/settings">Edit storefront settings</Link>
+        <p><Link to="/app/email-automation">Email automation</Link></p>
       </s-section>
     </s-page>
   );

@@ -96,7 +96,7 @@ export default function CartRoute() {
                 cart.checkoutUrl ? (
                   <div className="grid gap-3">
                     <ShopPayButton width="100%" borderRadius="8px" />
-                    <ButtonAnchor href={cart.checkoutUrl} variant="primary" size="md" block>
+                    <ButtonAnchor href="/email-automation/checkout" variant="primary" size="md" block>
                       Checkout
                     </ButtonAnchor>
                   </div>

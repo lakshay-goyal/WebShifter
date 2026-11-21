@@ -13,5 +13,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     await db.session.deleteMany({ where: { shop } });
   }
 
+  await db.emailAutomationPackage.updateMany({ where: { shop }, data: { active: false } });
+  await db.emailAutomationJob.updateMany({ where: { shop, status: { in: ["pending", "processing"] } }, data: { status: "cancelled" } });
+
   return new Response();
 };
