@@ -1,3 +1,4 @@
+import { requireDelivery } from "./email-delivery-settings";
 import { createHash } from "node:crypto";
 import db from "../db.server";
 import { unauthenticated } from "../shopify.server";
@@ -44,6 +45,7 @@ export async function enterAutomation(event: AutomationEvent): Promise<number> {
     }
     let count = 0;
     for (const workflow of bundle.workflows) {
+      if (workflow.enabled === false) continue;
       const derived = (event.event === "cart.updated" && workflow.trigger.event === "cart.abandoned") || (event.event === "checkout.started" && workflow.trigger.event === "checkout.abandoned");
       if (!derived && workflow.trigger.event !== event.event) continue;
       // Empty carts cancel a prior timer and cannot start a recovery sequence.
@@ -53,7 +55,7 @@ export async function enterAutomation(event: AutomationEvent): Promise<number> {
         await tx.emailAutomationJob.create({ data: {
           id: hash([runId, workflow.start_at]), runId, shop, customerId, subject, workflowId: workflow.workflow_id, stepId: workflow.start_at,
           packageRevision: installed.revision, eventData: JSON.stringify(event.values || {}), triggeredAt: new Date(event.timestamp), recovery: derived,
-          dueAt: new Date(event.timestamp + (derived ? inactivityDelayMs(process.env.EMAIL_AUTOMATION_INACTIVITY_DELAY_SECONDS) : 0)),
+          dueAt: new Date(event.timestamp + (derived ? inactivityDelayMs(bundle.delivery ? String(bundle.delivery.inactivitySeconds) : process.env.EMAIL_AUTOMATION_INACTIVITY_DELAY_SECONDS) : 0)),
         } });
         count++;
       } catch (error) { if ((error as { code?: string }).code !== "P2002") throw error; }
@@ -90,16 +92,17 @@ export function createAutomationWorker(deps: { database: typeof db; lookup: (sho
           if (!customer || customer.id !== job.customerId || !address?.emailAddress || suppression
             || (workflow.legal_class === "commercial" && address.marketingState !== "SUBSCRIBED")
             || (job.recovery && customer.lastOrder && Date.parse(customer.lastOrder.createdAt) >= job.triggeredAt.getTime())) { await skip(); continue; }
+          const delivery = bundle.delivery ? requireDelivery(bundle.delivery) : null;
           const values: Record<string, string> = {
             ...JSON.parse(job.eventData), "customer.id": customer.id, "customer.email": address.emailAddress, "customer.first_name": customer.firstName || "",
-            "store.name": process.env.EMAIL_AUTOMATION_STORE_NAME || "", "store.url": process.env.EMAIL_AUTOMATION_STORE_URL || "",
-            "store.postal_address": process.env.EMAIL_AUTOMATION_POSTAL_ADDRESS || "", "unsubscribe_url": address.marketingUnsubscribeUrl || "", "preferences_url": process.env.EMAIL_AUTOMATION_PREFERENCES_URL || "",
+            "store.name": (delivery ? delivery.storeName : process.env.EMAIL_AUTOMATION_STORE_NAME) || "", "store.url": (delivery ? delivery.storeUrl : process.env.EMAIL_AUTOMATION_STORE_URL) || "",
+            "store.postal_address": (delivery ? delivery.postalAddress : process.env.EMAIL_AUTOMATION_POSTAL_ADDRESS) || "", "unsubscribe_url": address.marketingUnsubscribeUrl || "", "preferences_url": (delivery ? delivery.preferencesUrl : process.env.EMAIL_AUTOMATION_PREFERENCES_URL) || "",
           };
           for (const variable of workflow.variables || []) if (!values[variable.path] && variable.fallback) values[variable.path] = variable.fallback;
           if (workflow.variables?.some((item) => item.required && !values[item.path])) { await skip(); continue; }
           if (workflow.legal_class === "commercial" && (!values["store.postal_address"] || !/^https:\/\//.test(values.unsubscribe_url) || !/^https:\/\//.test(values.preferences_url))) { await skip(); continue; }
           const email = bundle.emails[step.email_id!];
-          const payload = { from: process.env.EMAIL_AUTOMATION_FROM || "", to: [address.emailAddress], subject: render(email.subject, values, false), html: render(email.html, values, true), text: render(email.text, values, false) };
+          const payload = { from: delivery ? `${delivery.fromName} <${delivery.fromAddress}>` : process.env.EMAIL_AUTOMATION_FROM || "", ...(delivery ? { reply_to: delivery.replyTo } : {}), to: [address.emailAddress], subject: render(email.subject, values, false), html: render(email.html, values, true), text: render(email.text, values, false) };
           if (/[\r\n]/.test(payload.subject)) throw new Error("Subject contains a newline");
           // An unresolved request may already have reached the provider: only retry inside its 24h dedupe window.
           if (job.sendStartedAt && now() - job.sendStartedAt.getTime() >= 23 * 3600_000) { await database.emailAutomationJob.update({ where: { id: job.id }, data: { status: "held", error: "Provider dedupe window elapsed" } }); continue; }

@@ -103,3 +103,18 @@ model EmailAutomationActivity {
 
   @@id([shop, customerId])
 }
+
+model EmailAutomationWorkspace {
+  shop String @id
+  version Int @default(0)
+  draft String
+}
+
+model EmailAutomationRevision {
+  id String @id
+  shop String
+  document String
+  payload String
+  createdAt BigInt
+  @@index([shop, createdAt])
+}

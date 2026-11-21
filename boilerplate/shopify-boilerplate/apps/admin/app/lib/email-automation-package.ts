@@ -1,7 +1,8 @@
+import type { EmailDelivery } from "./email-delivery-settings";
 /** Portable emailkit runtime profile. Reject semantics the runner cannot honour. */
 export type Step = { id: string; type: "wait" | "send_email" | "exit"; next?: string; duration?: string; email_id?: string; calendar?: string };
 export type Workflow = {
-  schema: string; schema_version: string; status: string; workflow_id: string;
+  schema: string; schema_version: string; status: string; workflow_id: string; enabled?: boolean;
   trigger: { event: string; derivation?: unknown; offset?: string; at_local_time?: string }; legal_class: "commercial" | "transactional";
   start_at: string; steps: Step[]; max_duration?: string; priority?: number; mutually_exclusive_with?: string[]; variables?: { path: string; required?: boolean; fallback?: string; type?: string }[];
   guard?: { all?: { fact: string; op: string; value: boolean }[] }; suppression?: { states?: string[] };
@@ -11,7 +12,7 @@ export type Workflow = {
     late_wake?: { max_lateness?: string; then?: string }; idempotency_key?: string;
   };
 };
-export type Bundle = { schema: "agency-email-bundle/v1"; workflows: Workflow[]; emails: Record<string, { subject: string; html: string; text: string }> };
+export type Bundle = { schema: "agency-email-bundle/v1"; delivery?: EmailDelivery; workflows: Workflow[]; emails: Record<string, { subject: string; html: string; text: string }> };
 export const EVENTS = ["customer.login", "customer.created", "customer.subscribed", "cart.abandoned", "checkout.abandoned", "order.placed"];
 export const RECOVERY_EVENTS = ["cart.abandoned", "checkout.abandoned"];
 const id = /^[a-zA-Z0-9_-]{1,100}$/;
@@ -38,6 +39,7 @@ export function parseBundle(input: unknown): Bundle {
       || workflow.audience?.segment || workflow.send_window || workflow.frequency?.respect_global_cap || workflow.frequency?.min_gap_between_marketing_emails) {
       throw new Error(`Unsupported workflow ${workflow?.workflow_id || "(missing id)"}. Use the documented runtime profile.`);
     }
+    if (workflow.enabled !== undefined && typeof workflow.enabled !== "boolean") throw new Error("Invalid workflow enabled flag");
     workflowIds.add(workflow.workflow_id);
     const scope = workflow.trigger.event.split(".")[0];
     if (workflow.max_duration && !delayMs(workflow.max_duration)) throw new Error("Unsupported maximum duration");

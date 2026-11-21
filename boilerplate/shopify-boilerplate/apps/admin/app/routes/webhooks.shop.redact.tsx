@@ -10,6 +10,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   await db.session.deleteMany({ where: { shop } });
 
   await db.$transaction([
+    db.$executeRaw`DELETE FROM EmailAutomationRevision WHERE shop=${shop}`,
+    db.$executeRaw`DELETE FROM EmailAutomationWorkspace WHERE shop=${shop}`,
     db.emailAutomationActivity.deleteMany({ where: { shop } }),
     db.emailAutomationJob.deleteMany({ where: { shop } }),
     db.emailAutomationSuppression.deleteMany({ where: { shop } }),
