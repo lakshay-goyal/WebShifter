@@ -1,0 +1,106 @@
+{
+  "tenant_id": "demo",
+  "collected_at": "2026-11-21T22:13:36.763674+00:00",
+  "capabilities": {
+    "delivery": true,
+    "read": true,
+    "reply": true,
+    "click": true,
+    "consent": true,
+    "conversations": true,
+    "cost": true
+  },
+  "contacts": [
+    {
+      "id": "demo-c1",
+      "phone": "+919999999991",
+      "country": "IN",
+      "customer_id": "demo-customer1",
+      "identity_verified": true,
+      "marketing_consent": "granted",
+      "consent_at": "2026-11-01T22:13:36.763674+00:00",
+      "consent_evidence": "Synthetic example: explicit WhatsApp opt-in"
+    },
+    {
+      "id": "demo-c2",
+      "phone": "+919999999992",
+      "country": "IN",
+      "marketing_consent": "granted",
+      "consent_at": "2026-11-01T22:13:36.763674+00:00",
+      "consent_evidence": "Synthetic example: explicit WhatsApp opt-in"
+    }
+  ],
+  "products": [
+    {
+      "id": "demo-shoe",
+      "title": "Demo lightweight running shoe",
+      "price": "2400",
+      "currency": "INR",
+      "available": true,
+      "category": "running",
+      "url": "https://example.com/products/demo-shoe",
+      "facts": {
+        "material": "mesh"
+      }
+    }
+  ],
+  "orders": [
+    {
+      "id": "demo-order1",
+      "customer_id": "demo-customer1",
+      "created_at": "2026-11-19T22:13:36.763674+00:00",
+      "total": "2400",
+      "currency": "INR",
+      "product_ids": [
+        "demo-shoe"
+      ],
+      "campaign_id": "demo-previous"
+    }
+  ],
+  "messages": [
+    {
+      "id": "demo-m1",
+      "contact_id": "demo-c1",
+      "occurred_at": "2026-11-18T22:13:36.763674+00:00",
+      "direction": "outbound",
+      "status": "read",
+      "campaign_id": "demo-previous",
+      "delivered_at": "2026-11-18T22:13:36.763674+00:00",
+      "read_at": "2026-11-18T22:13:36.763674+00:00",
+      "cost": "1",
+      "currency": "INR"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "demo-i1",
+      "contact_id": "demo-c1",
+      "occurred_at": "2026-11-19T22:13:36.763674+00:00",
+      "kind": "choice",
+      "option_id": "browse",
+      "option_label": "Browse products",
+      "from_node": "welcome",
+      "to_node": "products",
+      "accepted": true,
+      "workflow_version": "demo-v1"
+    }
+  ],
+  "events": [
+    {
+      "id": "demo-cart",
+      "kind": "checkout.abandoned",
+      "occurred_at": "2026-11-21T19:13:36.763674+00:00",
+      "contact_id": "demo-c2",
+      "checkout_token": "demo-checkout-token",
+      "product_ids": [
+        "demo-shoe"
+      ],
+      "data": {
+        "confirmed_abandoned": true
+      }
+    }
+  ],
+  "warnings": [
+    "Synthetic demonstration data; no live store or provider was contacted."
+  ]
+}

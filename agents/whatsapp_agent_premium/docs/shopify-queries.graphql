@@ -1,0 +1,52 @@
+query PremiumShop { shop { currencyCode } }
+
+query PremiumCustomers($after: String) {
+      customers(first: 100, after: $after) {
+        nodes { id defaultPhoneNumber { phoneNumber } defaultAddress { countryCodeV2 } }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+
+query PremiumVariants($after: String) {
+      productVariants(first: 100, after: $after) {
+        nodes { id title price availableForSale
+          product { title status onlineStoreUrl productType }
+        }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+
+query PremiumOrders($after: String, $query: String!) {
+      orders(first: 100, after: $after, query: $query, sortKey: CREATED_AT) {
+        nodes { id createdAt customer { id } checkoutToken displayFinancialStatus cancelledAt
+          totalPriceSet { shopMoney { amount currencyCode } }
+          totalRefundedSet { shopMoney { amount currencyCode } }
+        }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+
+query PremiumOrderItems($id: ID!, $after: String) {
+      order(id: $id) { lineItems(first: 100, after: $after) {
+        nodes { variant { id } } pageInfo { hasNextPage endCursor }
+      } }
+    }
+
+query PremiumCheckouts($after: String, $query: String!) {
+      abandonedCheckouts(first: 100, after: $after, query: $query, sortKey: CREATED_AT) {
+        nodes { id createdAt updatedAt completedAt customer { id } }
+        pageInfo { hasNextPage endCursor }
+      }
+    }
+
+query PremiumCheckoutItems($id: ID!, $after: String) {
+      node(id: $id) { ... on AbandonedCheckout {
+        lineItems(first: 100, after: $after) {
+          nodes { variant { id } } pageInfo { hasNextPage endCursor }
+        }
+      } }
+    }
+
+query PremiumCheckoutUrl($id: ID!) {
+      node(id: $id) { ... on AbandonedCheckout { abandonedCheckoutUrl } }
+    }

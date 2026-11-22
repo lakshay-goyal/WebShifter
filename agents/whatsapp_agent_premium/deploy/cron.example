@@ -1,0 +1,12 @@
+# Linux cron example, scheduler clock UTC. Paths/configuration are deployment inputs.
+# For Asia/Kolkata, 03:30 UTC = 09:00 IST. The CLI calculates windows per tenant.
+# Set PREMIUM_ROOT=/srv/whatsapp-premium in the scheduler environment.
+# Secrets come from a protected .env or secret manager; never put tokens in cron.
+30 3 * * * /bin/sh /srv/whatsapp-premium/deploy/run-job.sh review --cadence daily
+0 4 * * 1 /bin/sh /srv/whatsapp-premium/deploy/run-job.sh review --cadence weekly
+30 4 1 * * /bin/sh /srv/whatsapp-premium/deploy/run-job.sh review --cadence monthly
+*/10 * * * * /bin/sh /srv/whatsapp-premium/deploy/run-job.sh dispatch --limit 100
+*/15 * * * * /bin/sh /srv/whatsapp-premium/deploy/run-job.sh reconcile
+0 5 * * * /bin/sh /srv/whatsapp-premium/deploy/run-job.sh cleanup
+# Observe nonzero job exits using the deployment's alerting service.
+# Do not run duplicate schedulers; durable report IDs and outbox claims still dedupe.

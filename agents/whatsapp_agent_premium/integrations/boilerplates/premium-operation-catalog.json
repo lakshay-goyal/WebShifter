@@ -1,0 +1,583 @@
+[
+  {
+    "id": "connections",
+    "label": "Connection status",
+    "path": "connections",
+    "method": "GET",
+    "fields": [],
+    "body": {},
+    "group": "Overview",
+    "confirm": false
+  },
+  {
+    "id": "reports",
+    "label": "Saved performance reports",
+    "path": "reports",
+    "method": "GET",
+    "fields": [],
+    "body": {},
+    "group": "Overview",
+    "confirm": false
+  },
+  {
+    "id": "campaigns",
+    "label": "Campaign review queue",
+    "path": "campaigns",
+    "method": "GET",
+    "fields": [],
+    "body": {},
+    "group": "Overview",
+    "confirm": false
+  },
+  {
+    "id": "operations",
+    "label": "Scheduled jobs and delivery queue",
+    "path": "operations",
+    "method": "GET",
+    "fields": [],
+    "body": {},
+    "group": "Overview",
+    "confirm": false
+  },
+  {
+    "id": "review_daily",
+    "label": "Daily performance check",
+    "path": "scheduled-reviews/daily",
+    "method": "POST",
+    "fields": [],
+    "body": {},
+    "group": "Reports",
+    "confirm": false
+  },
+  {
+    "id": "review_weekly",
+    "label": "Weekly improvement report",
+    "path": "scheduled-reviews/weekly",
+    "method": "POST",
+    "fields": [],
+    "body": {},
+    "group": "Reports",
+    "confirm": false
+  },
+  {
+    "id": "review_monthly",
+    "label": "Monthly performance review",
+    "path": "scheduled-reviews/monthly",
+    "method": "POST",
+    "fields": [],
+    "body": {},
+    "group": "Reports",
+    "confirm": false
+  },
+  {
+    "id": "review_window",
+    "label": "Review a chosen reporting period",
+    "path": "reviews",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "cadence",
+        "label": "Report cadence: daily, weekly or monthly",
+        "type": "text"
+      },
+      {
+        "name": "window_start",
+        "label": "Report start (ISO timestamp with timezone)",
+        "type": "text"
+      },
+      {
+        "name": "window_end",
+        "label": "Report end (ISO timestamp with timezone)",
+        "type": "text"
+      }
+    ],
+    "body": {},
+    "group": "Reports",
+    "confirm": false
+  },
+  {
+    "id": "report",
+    "label": "Open a saved report",
+    "path": "reports/{report_id}",
+    "method": "GET",
+    "fields": [
+      {
+        "name": "report_id",
+        "label": "Report ID",
+        "type": "text"
+      }
+    ],
+    "body": {},
+    "group": "Reports",
+    "confirm": false
+  },
+  {
+    "id": "deliver_report",
+    "label": "Deliver a saved report to configured CRM",
+    "path": "reports/{report_id}/deliver",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "report_id",
+        "label": "Report ID",
+        "type": "text"
+      }
+    ],
+    "body": {},
+    "group": "Reports",
+    "confirm": true
+  },
+  {
+    "id": "verify",
+    "label": "Verify Meta account connection",
+    "path": "connections/verify",
+    "method": "POST",
+    "fields": [],
+    "body": {},
+    "group": "Operations",
+    "confirm": false
+  },
+  {
+    "id": "pause",
+    "label": "Pause Premium sending",
+    "path": "pause",
+    "method": "POST",
+    "fields": [],
+    "body": {
+      "paused": true
+    },
+    "group": "Operations",
+    "confirm": true
+  },
+  {
+    "id": "resume",
+    "label": "Resume Premium sending",
+    "path": "pause",
+    "method": "POST",
+    "fields": [],
+    "body": {
+      "paused": false
+    },
+    "group": "Operations",
+    "confirm": true
+  },
+  {
+    "id": "journeys",
+    "label": "Suggest customer journeys",
+    "path": "journeys/propose",
+    "method": "POST",
+    "fields": [],
+    "body": {},
+    "group": "Campaigns",
+    "confirm": false
+  },
+  {
+    "id": "draft_campaign",
+    "label": "Create campaign for review",
+    "path": "campaigns",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "id",
+        "label": "New campaign ID",
+        "type": "text"
+      },
+      {
+        "name": "objective",
+        "label": "Campaign objective",
+        "type": "text"
+      },
+      {
+        "name": "template_name",
+        "label": "Approved Meta template name",
+        "type": "text"
+      },
+      {
+        "name": "language",
+        "label": "Template language, e.g. en_US",
+        "type": "text"
+      },
+      {
+        "name": "contact_ids",
+        "label": "Recipient conversation IDs, one per line",
+        "type": "list"
+      },
+      {
+        "name": "product_ids",
+        "label": "Product IDs, one per line (optional)",
+        "type": "optional_list"
+      },
+      {
+        "name": "parameters",
+        "label": "Template substitutions by recipient (JSON object)",
+        "type": "json"
+      },
+      {
+        "name": "scheduled_at",
+        "label": "Schedule (ISO timestamp including timezone)",
+        "type": "text"
+      },
+      {
+        "name": "expires_at",
+        "label": "Expiry (ISO timestamp including timezone)",
+        "type": "text"
+      },
+      {
+        "name": "max_cost_per_message",
+        "label": "Maximum approved cost per message",
+        "type": "number"
+      },
+      {
+        "name": "currency",
+        "label": "Currency, e.g. INR",
+        "type": "text"
+      },
+      {
+        "name": "checkout_token",
+        "label": "Authoritative checkout token (optional)",
+        "type": "optional_text"
+      },
+      {
+        "name": "experiment_id",
+        "label": "Approved experiment ID (optional)",
+        "type": "optional_text"
+      },
+      {
+        "name": "experiment_group",
+        "label": "Experiment group: control or variant (optional)",
+        "type": "optional_text"
+      }
+    ],
+    "body": {},
+    "group": "Campaigns",
+    "confirm": false
+  },
+  {
+    "id": "approve_campaign",
+    "label": "Approve the exact reviewed campaign",
+    "path": "campaigns/{campaign_id}/approve",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "campaign_id",
+        "label": "Campaign ID",
+        "type": "text"
+      },
+      {
+        "name": "digest",
+        "label": "Review fingerprint shown in campaign review",
+        "type": "text"
+      }
+    ],
+    "body": {},
+    "group": "Campaigns",
+    "confirm": true
+  },
+  {
+    "id": "cancel_campaign",
+    "label": "Cancel campaign and pending messages",
+    "path": "campaigns/{campaign_id}/cancel",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "campaign_id",
+        "label": "Campaign ID",
+        "type": "text"
+      }
+    ],
+    "body": {},
+    "group": "Campaigns",
+    "confirm": true
+  },
+  {
+    "id": "dispatch",
+    "label": "Process approved due messages",
+    "path": "dispatch",
+    "method": "POST",
+    "fields": [],
+    "body": {},
+    "group": "Operations",
+    "confirm": true
+  },
+  {
+    "id": "reconcile",
+    "label": "Reconcile delivery receipts",
+    "path": "reconcile",
+    "method": "POST",
+    "fields": [],
+    "body": {},
+    "group": "Operations",
+    "confirm": false
+  },
+  {
+    "id": "shopping",
+    "label": "Recommend verified products",
+    "path": "shopping",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "query",
+        "label": "Customer shopping question",
+        "type": "textarea"
+      },
+      {
+        "name": "currency",
+        "label": "Currency filter (optional)",
+        "type": "optional_text"
+      },
+      {
+        "name": "max_price",
+        "label": "Maximum product price (optional)",
+        "type": "optional_number"
+      }
+    ],
+    "body": {},
+    "group": "Assistance",
+    "confirm": false
+  },
+  {
+    "id": "support",
+    "label": "Triage a customer support question",
+    "path": "support",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "contact_id",
+        "label": "Conversation ID",
+        "type": "text"
+      },
+      {
+        "name": "query",
+        "label": "Support question",
+        "type": "textarea"
+      },
+      {
+        "name": "order_id",
+        "label": "Verified customer order ID (optional)",
+        "type": "optional_text"
+      }
+    ],
+    "body": {},
+    "group": "Assistance",
+    "confirm": false
+  },
+  {
+    "id": "leads",
+    "label": "Qualify a sales enquiry",
+    "path": "leads/qualify",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "query",
+        "label": "Customer buying enquiry",
+        "type": "textarea"
+      }
+    ],
+    "body": {},
+    "group": "Assistance",
+    "confirm": false
+  },
+  {
+    "id": "template",
+    "label": "Draft a product message template",
+    "path": "templates/draft",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "name",
+        "label": "New template name",
+        "type": "text"
+      },
+      {
+        "name": "language",
+        "label": "Template language",
+        "type": "text"
+      },
+      {
+        "name": "product_ids",
+        "label": "Verified product IDs, one per line",
+        "type": "list"
+      }
+    ],
+    "body": {},
+    "group": "Assistance",
+    "confirm": false
+  },
+  {
+    "id": "handoff",
+    "label": "Take over customer conversation",
+    "path": "contacts/{contact_id}/handoff",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "contact_id",
+        "label": "Conversation ID",
+        "type": "text"
+      }
+    ],
+    "body": {
+      "active": true
+    },
+    "group": "Contacts",
+    "confirm": true
+  },
+  {
+    "id": "release",
+    "label": "Release Premium human handoff",
+    "path": "contacts/{contact_id}/handoff",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "contact_id",
+        "label": "Conversation ID",
+        "type": "text"
+      }
+    ],
+    "body": {
+      "active": false
+    },
+    "group": "Contacts",
+    "confirm": true
+  },
+  {
+    "id": "opt_out",
+    "label": "Stop Premium marketing for contact",
+    "path": "contacts/{contact_id}/opt-out",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "contact_id",
+        "label": "Conversation ID",
+        "type": "text"
+      }
+    ],
+    "body": {},
+    "group": "Contacts",
+    "confirm": true
+  },
+  {
+    "id": "reply",
+    "label": "Send an explicitly requested service reply",
+    "path": "contacts/{contact_id}/service-reply",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "contact_id",
+        "label": "Conversation ID",
+        "type": "text"
+      },
+      {
+        "name": "text",
+        "label": "Requested reply",
+        "type": "textarea"
+      },
+      {
+        "name": "idempotency_key",
+        "label": "Unique reply reference (reuse for retries)",
+        "type": "text"
+      },
+      {
+        "name": "max_cost",
+        "label": "Maximum approved cost",
+        "type": "number"
+      }
+    ],
+    "body": {},
+    "group": "Contacts",
+    "confirm": true
+  },
+  {
+    "id": "erase",
+    "label": "Erase customer records from Premium",
+    "path": "contacts/{contact_id}",
+    "method": "DELETE",
+    "fields": [
+      {
+        "name": "contact_id",
+        "label": "Conversation ID",
+        "type": "text"
+      }
+    ],
+    "body": {},
+    "group": "Contacts",
+    "confirm": true
+  },
+  {
+    "id": "cleanup",
+    "label": "Remove expired Premium history",
+    "path": "cleanup",
+    "method": "POST",
+    "fields": [],
+    "body": {},
+    "group": "Contacts",
+    "confirm": true
+  },
+  {
+    "id": "experiment",
+    "label": "Create a campaign holdout experiment",
+    "path": "experiments",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "id",
+        "label": "Experiment ID",
+        "type": "text"
+      },
+      {
+        "name": "contact_ids",
+        "label": "Audience conversation IDs, one per line",
+        "type": "list"
+      },
+      {
+        "name": "window_start",
+        "label": "Observation start (ISO timestamp with timezone)",
+        "type": "text"
+      },
+      {
+        "name": "window_end",
+        "label": "Observation end (ISO timestamp with timezone)",
+        "type": "text"
+      },
+      {
+        "name": "min_sample",
+        "label": "Minimum sample (at least 30)",
+        "type": "number"
+      }
+    ],
+    "body": {},
+    "group": "Experiments",
+    "confirm": false
+  },
+  {
+    "id": "approve_experiment",
+    "label": "Approve experiment assignment",
+    "path": "experiments/{experiment_id}/approve",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "experiment_id",
+        "label": "Experiment ID",
+        "type": "text"
+      }
+    ],
+    "body": {},
+    "group": "Experiments",
+    "confirm": true
+  },
+  {
+    "id": "evaluate_experiment",
+    "label": "Evaluate observed experiment outcomes",
+    "path": "experiments/{experiment_id}/evaluate",
+    "method": "POST",
+    "fields": [
+      {
+        "name": "experiment_id",
+        "label": "Experiment ID",
+        "type": "text"
+      }
+    ],
+    "body": {},
+    "group": "Experiments",
+    "confirm": false
+  }
+]

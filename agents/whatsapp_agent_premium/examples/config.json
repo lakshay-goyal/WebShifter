@@ -1,0 +1,25 @@
+{
+  "database": "sqlite",
+  "database_path": "var/premium.sqlite3",
+  "output_dir": "var/reports",
+  "tenants": [{
+    "id": "demo",
+    "name": "Synthetic example",
+    "timezone": "Asia/Kolkata",
+    "execution_route": "MANAGED_RUNTIME",
+    "store_platform": "SHOPIFY",
+    "sources": [{"kind":"json","options":{"path":"snapshot.json"}}],
+    "whatsapp": {"provider":"META_CLOUD_API","waba_id":"demo-waba"},
+    "reasoner": "offline",
+    "policy": {
+      "live_sending":false,
+      "allowed_countries":["IN"],
+      "blocked_countries":["US"],
+      "monthly_budget":"100",
+      "currency":"INR",
+      "approved_rate_ceiling":"1",
+      "max_messages_7_days":2,
+      "max_messages_daily":100
+    }
+  }]
+}

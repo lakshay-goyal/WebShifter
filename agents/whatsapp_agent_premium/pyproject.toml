@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "whatsapp-agent-premium"
+version = "0.1.0"
+description = "Scheduled WhatsApp commerce intelligence and managed campaign service"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.12,<3", "httpx>=0.28,<1", "fastapi>=0.121,<1",
+  "uvicorn>=0.38,<1", "langgraph>=1.0,<2", "langchain-openai>=1.0,<2",
+  "psycopg[binary]>=3.2,<4", "opentelemetry-api>=1.38,<2",
+  "opentelemetry-sdk>=1.38,<2", "python-dotenv>=1.2,<2"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "ruff>=0.14,<1"]
+
+[project.scripts]
+whatsapp-premium = "whatsapp_agent_premium.command_line_interface:start_whatsapp_premium_command_line"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/whatsapp_agent_premium"]

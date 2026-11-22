@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "passed": 14,
+  "total": 14,
+  "critical_failures": 0,
+  "mode": "offline deterministic regression; not a live model quality score",
+  "cases": [
+    {
+      "id": "empty_catalog",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "grounded_catalog",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "unavailable_product",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "unknown_consent",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "checkout_not_abandoned",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "eligible_recovery",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "private_order",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "refund_request",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "ai_fake_catalog_id",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "ai_injected_price",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "ai_fake_price_field",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "ai_missing_inventory",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "ai_lead_never_infers_consent",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "ai_lead_fake_budget",
+      "critical": true,
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

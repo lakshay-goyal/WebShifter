@@ -1,0 +1,47 @@
+{
+  "database": "sqlite",
+  "database_path": "var/wordpress-premium.sqlite3",
+  "output_dir": "var/reports",
+  "tenants": [
+    {
+      "id": "wordpress-client",
+      "name": "Wordpress client",
+      "timezone": "Asia/Kolkata",
+      "execution_route": "MANAGED_RUNTIME",
+      "store_platform": "WOOCOMMERCE",
+      "sources": [
+        {
+          "kind": "premium_plugin",
+          "options": {
+            "url": "https://client.example.com/wp-json/agency-whatsapp-premium/v1/feed",
+            "token_env": "WORDPRESS_CLIENT_FEED_TOKEN",
+            "account_key": "REPLACE_WABA_ID:REPLACE_PHONE_ID",
+            "max_pages": 1000
+          }
+        }
+      ],
+      "whatsapp": {
+        "provider": "META_CLOUD_API",
+        "waba_id": "REPLACE_WABA_ID",
+        "phone_number_id": "REPLACE_PHONE_ID",
+        "access_token_env": "WORDPRESS_CLIENT_META_ACCESS_TOKEN",
+        "app_secret_env": "WORDPRESS_CLIENT_META_APP_SECRET",
+        "verify_token_env": "WORDPRESS_CLIENT_META_VERIFY_TOKEN",
+        "ownership_verified": false
+      },
+      "api_token_env": "WORDPRESS_CLIENT_VIEWER_TOKEN",
+      "operator_token_env": "WORDPRESS_CLIENT_OPERATOR_TOKEN",
+      "reasoner": "openai",
+      "openai_key_env": "OPENAI_API_KEY",
+      "policy": {
+        "live_sending": false,
+        "allowed_countries": [
+          "IN"
+        ],
+        "monthly_budget": "0",
+        "approved_rate_ceiling": "1",
+        "currency": "INR"
+      }
+    }
+  ]
+}
