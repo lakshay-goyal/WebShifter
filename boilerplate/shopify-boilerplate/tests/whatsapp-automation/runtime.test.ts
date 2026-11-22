@@ -5,46 +5,46 @@ import { createHmac } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 import fixture from "./fixture.json";
 import {
-  parseBundle,
-  advance,
-  normalizeWebhook,
-  nextDeliveryStatus,
-  canReply,
-  type Bundle,
-} from "../../apps/admin/app/lib/whatsapp/core.mjs";
+  validateWhatsAppChatbotWorkflowPackage,
+  advanceWhatsAppChatbotConversation,
+  parseMetaWhatsAppWebhookEvents,
+  resolveWhatsAppMessageDeliveryStatus,
+  canSendWhatsAppCustomerServiceReply,
+  type WhatsAppChatbotWorkflowPackage,
+} from "../../apps/admin/app/features/whatsapp-support/whatsapp-chatbot-workflow-engine.mjs";
 import {
-  WhatsAppStore,
-  type Store,
-} from "../../apps/admin/app/lib/whatsapp/store.server";
+  WhatsAppConversationRecordRepository,
+  type WhatsAppConversationRecordStorage,
+} from "../../apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server";
 import {
-  saveDraft,
-  publish,
-  saveConnection,
-  setActive,
-  ingest,
-  work,
-  chatAction,
-  eraseConversation,
-  conversationId,
-  prune,
-  recover,
-  disconnect,
-  type Chat,
-  type ChatMessage,
-} from "../../apps/admin/app/lib/whatsapp/service.server";
+  saveWhatsAppWorkflowDraft,
+  publishSavedWhatsAppWorkflowDraft,
+  saveWhatsAppBusinessAccountConnection,
+  setWhatsAppChatbotSendingEnabled,
+  recordIncomingWhatsAppWebhookEvents,
+  processPendingWhatsAppMessages,
+  applyWhatsAppSupportInboxAction,
+  eraseWhatsAppConversationAndHistory,
+  buildWhatsAppConversationId,
+  eraseExpiredWhatsAppConversationHistory,
+  recoverInterruptedWhatsAppWorker,
+  disconnectWhatsAppBusinessAccount,
+  type WhatsAppSupportConversation,
+  type WhatsAppConversationMessage,
+} from "../../apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server";
 import {
-  encrypt,
-  decrypt,
-  validSignature,
-  secureEqual,
-  type Credentials,
-  type Connection,
-} from "../../apps/admin/app/lib/whatsapp/provider.server";
-import { createWhatsAppHandlers } from "../../apps/admin/app/lib/whatsapp/webhook.server";
+  encryptWhatsAppCloudApiCredentials,
+  decryptWhatsAppCloudApiCredentials,
+  verifyMetaWhatsAppWebhookSignature,
+  compareWhatsAppSecretsInConstantTime,
+  type WhatsAppCloudApiCredentials,
+  type WhatsAppBusinessAccountConnection,
+} from "../../apps/admin/app/features/whatsapp-support/whatsapp-cloud-api-client.server";
+import { createVerifiedWhatsAppWebhookRouteHandlers } from "../../apps/admin/app/features/whatsapp-support/whatsapp-webhook-request-handlers.server";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 
 process.env.WHATSAPP_ENCRYPTION_KEY = Buffer.alloc(32, 11).toString("base64");
-const credentials: Credentials = {
+const credentials: WhatsAppCloudApiCredentials = {
   appId: "111111",
   wabaId: "222222",
   phoneId: "333333",
@@ -54,8 +54,12 @@ const credentials: Credentials = {
   verifyToken: "test-verify-token",
 };
 const cid = (contact: string) =>
-  conversationId(contact, credentials.wabaId + ":" + credentials.phoneId);
-const bundle = () => parseBundle(structuredClone(fixture));
+  buildWhatsAppConversationId(
+    contact,
+    credentials.wabaId + ":" + credentials.phoneId,
+  );
+const bundle = () =>
+  validateWhatsAppChatbotWorkflowPackage(structuredClone(fixture));
 function database() {
   const sql = new Database(":memory:");
   sql.exec(
@@ -67,7 +71,15 @@ function database() {
       "utf8",
     ),
   );
-  sql.exec(readFileSync(new URL("../../apps/admin/prisma/migrations/20261122020000_marketing_analytics/migration.sql",import.meta.url),"utf8"));
+  sql.exec(
+    readFileSync(
+      new URL(
+        "../../apps/admin/prisma/migrations/20261122020000_marketing_analytics/migration.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
   const statement = (parts: TemplateStringsArray) => parts.join("?");
   const adapter = {
     async $queryRaw(parts: TemplateStringsArray, ...values: unknown[]) {
@@ -93,26 +105,34 @@ function database() {
   };
   return {
     sql,
-    store: new WhatsAppStore(
+    store: new WhatsAppConversationRecordRepository(
       "client.myshopify.com",
       adapter as unknown as PrismaClient,
     ),
-    other: new WhatsAppStore(
+    other: new WhatsAppConversationRecordRepository(
       "other.myshopify.com",
       adapter as unknown as PrismaClient,
     ),
   };
 }
-async function configured(store: Store) {
-  const draft = await saveDraft(store, bundle(), "");
-  const revision = await publish(store, draft.etag);
-  await saveConnection(store, "client.myshopify.com", credentials, 30);
-  const connection = (await store.get<Connection>("connection"))!;
+async function configured(store: WhatsAppConversationRecordStorage) {
+  const draft = await saveWhatsAppWorkflowDraft(store, bundle(), "");
+  const revision = await publishSavedWhatsAppWorkflowDraft(store, draft.etag);
+  await saveWhatsAppBusinessAccountConnection(
+    store,
+    "client.myshopify.com",
+    credentials,
+    30,
+  );
+  const connection =
+    (await store.findRecordById<WhatsAppBusinessAccountConnection>(
+      "connection",
+    ))!;
   connection.verifiedAt = Date.now();
   connection.webhookVerifiedAt = Date.now();
   connection.subscribedAt = Date.now();
-  await store.put("connection", "connection", "", connection);
-  await setActive(store, true);
+  await store.saveRecord("connection", "connection", "", connection);
+  await setWhatsAppChatbotSendingEnabled(store, true);
   return revision;
 }
 function webhook(
@@ -152,18 +172,19 @@ function webhook(
 test("real canonical agent fixture is supported; unsupported and malformed workflows fail closed", () => {
   expect(bundle().graph.nodes.length).toBe(26);
   for (const mutate of [
-    (b: Bundle) =>
+    (b: WhatsAppChatbotWorkflowPackage) =>
       (b.graph.nodes.find((n) => n.id === "faq")!.next = "missing"),
-    (b: Bundle) =>
+    (b: WhatsAppChatbotWorkflowPackage) =>
       (b.graph.nodes.find((n) => n.id === "lookup_order")!.outcomes!.error =
         "lookup_order"),
-    (b: Bundle) => (b.messages[0].kind = "buttons"),
-    (b: Bundle) => (b.messages[0].body = "{{unbound}}"),
-    (b: Bundle) => (b.profile.facts[0].status = "needs_confirmation" as never),
+    (b: WhatsAppChatbotWorkflowPackage) => (b.messages[0].kind = "buttons"),
+    (b: WhatsAppChatbotWorkflowPackage) => (b.messages[0].body = "{{unbound}}"),
+    (b: WhatsAppChatbotWorkflowPackage) =>
+      (b.profile.facts[0].status = "needs_confirmation" as never),
   ]) {
     const b = bundle();
     mutate(b);
-    expect(() => parseBundle(b)).toThrow();
+    expect(() => validateWhatsAppChatbotWorkflowPackage(b)).toThrow();
   }
 });
 test("client edits change published runtime behavior, while active chats remain pinned", async () => {
@@ -171,32 +192,55 @@ test("client edits change published runtime behavior, while active chats remain 
   try {
     const first = await configured(store);
     let sends: string[] = [];
-    await ingest(store, webhook("first"), credentials);
-    await work(store, "client.myshopify.com", async (_c, p) => {
-      sends.push(JSON.stringify(p));
-      return "wamid.first";
-    });
-    const draft = (await store.get<{ etag: string; bundle: Bundle }>("draft"))!;
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("first"),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async (_c, p) => {
+        sends.push(JSON.stringify(p));
+        return "wamid.first";
+      },
+    );
+    const draft = (await store.findRecordById<{
+      etag: string;
+      bundle: WhatsAppChatbotWorkflowPackage;
+    }>("draft"))!;
     draft.bundle.messages.find(
       (m) => m.id === "main" && m.locale === "en",
     )!.body = "Edited by the client";
-    const saved = await saveDraft(store, draft.bundle, draft.etag);
-    const second = await publish(store, saved.etag);
-    expect((await store.get<Chat>(cid("15550001111")))!.revision).toBe(
-      first.id,
+    const saved = await saveWhatsAppWorkflowDraft(
+      store,
+      draft.bundle,
+      draft.etag,
     );
-    await ingest(
+    const second = await publishSavedWhatsAppWorkflowDraft(store, saved.etag);
+    expect(
+      (await store.findRecordById<WhatsAppSupportConversation>(
+        cid("15550001111"),
+      ))!.revision,
+    ).toBe(first.id);
+    await recordIncomingWhatsAppWebhookEvents(
       store,
       webhook("new-contact", "Hello", "15550002222"),
       credentials,
     );
-    await work(store, "client.myshopify.com", async (_c, p) => {
-      sends.push(JSON.stringify(p));
-      return "wamid.second";
-    });
-    expect((await store.get<Chat>(cid("15550002222")))!.revision).toBe(
-      second.id,
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async (_c, p) => {
+        sends.push(JSON.stringify(p));
+        return "wamid.second";
+      },
     );
+    expect(
+      (await store.findRecordById<WhatsAppSupportConversation>(
+        cid("15550002222"),
+      ))!.revision,
+    ).toBe(second.id);
     expect(sends[1]).toContain("Edited by the client");
   } finally {
     sql.close();
@@ -205,18 +249,22 @@ test("client edits change published runtime behavior, while active chats remain 
 test("draft optimistic concurrency and transaction rollback preserve client edits", async () => {
   const { store, sql } = database();
   try {
-    const first = await saveDraft(store, bundle(), "");
-    await expect(saveDraft(store, bundle(), "old-etag")).rejects.toThrow(
-      "changed",
-    );
-    expect((await store.get<{ etag: string }>("draft"))!.etag).toBe(first.etag);
+    const first = await saveWhatsAppWorkflowDraft(store, bundle(), "");
     await expect(
-      store.transaction(async (tx) => {
-        await tx.put("rollback", "test", "", { secret: "must rollback" });
+      saveWhatsAppWorkflowDraft(store, bundle(), "old-etag"),
+    ).rejects.toThrow("changed");
+    expect((await store.findRecordById<{ etag: string }>("draft"))!.etag).toBe(
+      first.etag,
+    );
+    await expect(
+      store.runInDatabaseTransaction(async (tx) => {
+        await tx.saveRecord("rollback", "test", "", {
+          secret: "must rollback",
+        });
         throw new Error("fail");
       }),
     ).rejects.toThrow();
-    expect(await store.get("rollback")).toBeNull();
+    expect(await store.findRecordById("rollback")).toBeNull();
   } finally {
     sql.close();
   }
@@ -225,52 +273,84 @@ test("tenant SQL keys isolate configuration, workflow and history", async () => 
   const { store, other, sql } = database();
   try {
     await configured(store);
-    expect(await other.get("connection")).toBeNull();
-    expect(await other.get("draft")).toBeNull();
-    await store.put("same-id", "message", "conversation", {
+    expect(await other.findRecordById("connection")).toBeNull();
+    expect(await other.findRecordById("draft")).toBeNull();
+    await store.saveRecord("same-id", "message", "conversation", {
       text: "private A",
     });
-    await other.put("same-id", "message", "conversation", {
+    await other.saveRecord("same-id", "message", "conversation", {
       text: "private B",
     });
-    expect(await store.get("same-id")).toEqual({ text: "private A" });
-    expect(await other.get("same-id")).toEqual({ text: "private B" });
+    expect(await store.findRecordById("same-id")).toEqual({
+      text: "private A",
+    });
+    expect(await other.findRecordById("same-id")).toEqual({
+      text: "private B",
+    });
   } finally {
     sql.close();
   }
 });
 test("encrypted credentials are tenant-bound and webhook signatures reject alterations", () => {
-  const value = encrypt(credentials, "a");
+  const value = encryptWhatsAppCloudApiCredentials(credentials, "a");
   expect(value).not.toContain(credentials.token);
-  expect(decrypt(value, "a")).toEqual(credentials);
-  expect(() => decrypt(value, "b")).toThrow();
+  expect(decryptWhatsAppCloudApiCredentials(value, "a")).toEqual(credentials);
+  expect(() => decryptWhatsAppCloudApiCredentials(value, "b")).toThrow();
   const raw = JSON.stringify(webhook("signed")),
     signature =
       "sha256=" +
       createHmac("sha256", credentials.appSecret).update(raw).digest("hex");
-  expect(validSignature(raw, signature, credentials.appSecret)).toBe(true);
-  expect(validSignature(raw + " ", signature, credentials.appSecret)).toBe(
-    false,
-  );
-  expect(secureEqual("é", "a")).toBe(false);
+  expect(
+    verifyMetaWhatsAppWebhookSignature(raw, signature, credentials.appSecret),
+  ).toBe(true);
+  expect(
+    verifyMetaWhatsAppWebhookSignature(
+      raw + " ",
+      signature,
+      credentials.appSecret,
+    ),
+  ).toBe(false);
+  expect(compareWhatsAppSecretsInConstantTime("é", "a")).toBe(false);
 });
 test("webhook deduplication prevents repeated history and replies", async () => {
   const { store, sql } = database();
   try {
     await configured(store);
-    expect(await ingest(store, webhook("duplicate"), credentials)).toBe(1);
-    expect(await ingest(store, webhook("duplicate"), credentials)).toBe(0);
+    expect(
+      await recordIncomingWhatsAppWebhookEvents(
+        store,
+        webhook("duplicate"),
+        credentials,
+      ),
+    ).toBe(1);
+    expect(
+      await recordIncomingWhatsAppWebhookEvents(
+        store,
+        webhook("duplicate"),
+        credentials,
+      ),
+    ).toBe(0);
     let sends = 0;
-    await work(store, "client.myshopify.com", async () => {
-      sends++;
-      return "wamid.dedupe";
-    });
-    await work(store, "client.myshopify.com", async () => {
-      sends++;
-      return "wamid.unexpected";
-    });
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        sends++;
+        return "wamid.dedupe";
+      },
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        sends++;
+        return "wamid.unexpected";
+      },
+    );
     expect(sends).toBe(1);
-    expect((await store.list("message", cid("15550001111"))).length).toBe(2);
+    expect(
+      (await store.listRecords("message", cid("15550001111"))).length,
+    ).toBe(2);
   } finally {
     sql.close();
   }
@@ -280,33 +360,46 @@ test("username-only inbound customers are supported with recipient BSUID payload
     from: undefined,
     from_user_id: "IN.User123",
   });
-  const events = normalizeWebhook(
+  const events = parseMetaWhatsAppWebhookEvents(
     body,
     credentials.wabaId,
     credentials.phoneId,
   );
   expect(events[0].contact).toBe("IN.User123");
-  const result = advance(bundle(), null, events[0].event!, {
-    revision: "v1",
-    token: "a",
-  });
+  const result = advanceWhatsAppChatbotConversation(
+    bundle(),
+    null,
+    events[0].event!,
+    {
+      revision: "v1",
+      token: "a",
+    },
+  );
   expect(result.outgoing[0].payload.recipient).toBe("IN.User123");
   expect(result.outgoing[0].payload.to).toBeUndefined();
 });
 test("webhook account and phone substitution is rejected", () => {
   expect(() =>
-    normalizeWebhook(webhook("wrong"), "999999", credentials.phoneId),
+    parseMetaWhatsAppWebhookEvents(
+      webhook("wrong"),
+      "999999",
+      credentials.phoneId,
+    ),
   ).toThrow("account mismatch");
   expect(() =>
-    normalizeWebhook(webhook("wrong"), credentials.wabaId, "999999"),
+    parseMetaWhatsAppWebhookEvents(
+      webhook("wrong"),
+      credentials.wabaId,
+      "999999",
+    ),
   ).toThrow("phone mismatch");
 });
 test("choice IDs bind to the current prompt, independent of dictionary order", () => {
   const b = bundle();
   b.messages.find((m) => m.id === "main" && m.locale === "en")!.labels =
     Object.fromEntries(Object.entries(b.messages[0].labels).reverse());
-  const first = advance(
-    parseBundle(b),
+  const first = advanceWhatsAppChatbotConversation(
+    validateWhatsAppChatbotWorkflowPackage(b),
     null,
     {
       kind: "text",
@@ -318,7 +411,7 @@ test("choice IDs bind to the current prompt, independent of dictionary order", (
   );
   const rows = first.outgoing[0].payload.interactive!.action.sections![0].rows;
   expect(rows[0].title).toBe("App/account help");
-  const selected = advance(
+  const selected = advanceWhatsAppChatbotConversation(
     b,
     first.conversation,
     {
@@ -330,7 +423,7 @@ test("choice IDs bind to the current prompt, independent of dictionary order", (
     { revision: "v1", token: "next" },
   );
   expect(selected.conversation.node).toBe("account_menu");
-  const old = advance(
+  const old = advanceWhatsAppChatbotConversation(
     b,
     selected.conversation,
     {
@@ -347,27 +440,53 @@ test("human takeover cancels queued bot replies and retains both sides of histor
   const { store, sql } = database();
   try {
     await configured(store);
-    await ingest(store, webhook("inbox"), credentials);
-    await work(store, "client.myshopify.com", async () => "wamid.open");
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("inbox"),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "wamid.open",
+    );
     const id = cid("15550001111");
-    await chatAction(store, id, "takeover", "owner-1");
-    await ingest(store, webhook("follow-up", "A question"), credentials);
+    await applyWhatsAppSupportInboxAction(store, id, "takeover", "owner-1");
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("follow-up", "A question"),
+      credentials,
+    );
     let sent = 0;
-    await work(store, "client.myshopify.com", async () => {
-      sent++;
-      return "wamid.should-not";
-    });
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        sent++;
+        return "wamid.should-not";
+      },
+    );
     expect(sent).toBe(0);
-    await chatAction(store, id, "reply", "owner-1", "We can help.");
-    await work(store, "client.myshopify.com", async () => {
-      sent++;
-      return "wamid.human";
-    });
+    await applyWhatsAppSupportInboxAction(
+      store,
+      id,
+      "reply",
+      "owner-1",
+      "We can help.",
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        sent++;
+        return "wamid.human";
+      },
+    );
     expect(sent).toBe(1);
     expect(
-      (await store.list<ChatMessage>("message", id)).some(
-        (r) => r.value.actor === "human",
-      ),
+      (
+        await store.listRecords<WhatsAppConversationMessage>("message", id)
+      ).some((r) => r.value.actor === "human"),
     ).toBe(true);
   } finally {
     sql.close();
@@ -377,21 +496,39 @@ test("the service window is checked again when the queued reply is dispatched", 
   const { store, sql } = database();
   try {
     await configured(store);
-    await ingest(store, webhook("expiry"), credentials);
-    await work(store, "client.myshopify.com", async () => "wamid.start");
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("expiry"),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "wamid.start",
+    );
     const id = cid("15550001111");
-    await chatAction(store, id, "takeover", "owner");
-    await chatAction(store, id, "reply", "owner", "Queued before expiry");
-    const c = (await store.get<Chat>(id))!;
+    await applyWhatsAppSupportInboxAction(store, id, "takeover", "owner");
+    await applyWhatsAppSupportInboxAction(
+      store,
+      id,
+      "reply",
+      "owner",
+      "Queued before expiry",
+    );
+    const c = (await store.findRecordById<WhatsAppSupportConversation>(id))!;
     c.lastCustomerAt = Date.now() - 86_400_000;
-    await store.put(id, "conversation", "", c);
+    await store.saveRecord(id, "conversation", "", c);
     let sent = 0;
-    await work(store, "client.myshopify.com", async () => {
-      sent++;
-      return "should-not-send";
-    });
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        sent++;
+        return "should-not-send";
+      },
+    );
     expect(sent).toBe(0);
-    expect(canReply(c)).toBe(false);
+    expect(canSendWhatsAppCustomerServiceReply(c)).toBe(false);
   } finally {
     sql.close();
   }
@@ -400,18 +537,36 @@ test("STOP suppresses replies during human ownership and cannot be resumed", asy
   const { store, sql } = database();
   try {
     await configured(store);
-    await ingest(store, webhook("open"), credentials);
-    await work(store, "client.myshopify.com", async () => "wamid.one");
-    const id = cid("15550001111");
-    await chatAction(store, id, "takeover", "owner");
-    await ingest(store, webhook("stop", "STOP"), credentials);
-    await work(store, "client.myshopify.com", async () => {
-      throw new Error("No STOP send permitted");
-    });
-    expect((await store.get<Chat>(id))!.status).toBe("suppressed");
-    await expect(chatAction(store, id, "resume", "owner")).rejects.toThrow(
-      "opted-out",
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("open"),
+      credentials,
     );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "wamid.one",
+    );
+    const id = cid("15550001111");
+    await applyWhatsAppSupportInboxAction(store, id, "takeover", "owner");
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("stop", "STOP"),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        throw new Error("No STOP send permitted");
+      },
+    );
+    expect(
+      (await store.findRecordById<WhatsAppSupportConversation>(id))!.status,
+    ).toBe("suppressed");
+    await expect(
+      applyWhatsAppSupportInboxAction(store, id, "resume", "owner"),
+    ).rejects.toThrow("opted-out");
   } finally {
     sql.close();
   }
@@ -420,19 +575,31 @@ test("ambiguous delivery is held, and worker recovery never resends it", async (
   const { store, sql } = database();
   try {
     await configured(store);
-    await ingest(store, webhook("timeout"), credentials);
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("timeout"),
+      credentials,
+    );
     let attempts = 0;
-    await work(store, "client.myshopify.com", async () => {
-      attempts++;
-      throw new Error("network timeout");
-    });
-    await recover(store);
-    await work(store, "client.myshopify.com", async () => {
-      attempts++;
-      return "not-again";
-    });
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        attempts++;
+        throw new Error("network timeout");
+      },
+    );
+    await recoverInterruptedWhatsAppWorker(store);
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        attempts++;
+        return "not-again";
+      },
+    );
     expect(attempts).toBe(1);
-    expect((await store.list("outbox", "held")).length).toBe(1);
+    expect((await store.listRecords("outbox", "held")).length).toBe(1);
   } finally {
     sql.close();
   }
@@ -442,17 +609,23 @@ test("erasure removes history and payloads while keeping content-free retry tomb
   try {
     await configured(store);
     const body = webhook("erase-me", "Personal support issue");
-    await ingest(store, body, credentials);
-    await work(store, "client.myshopify.com", async () => "wamid.erase");
+    await recordIncomingWhatsAppWebhookEvents(store, body, credentials);
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "wamid.erase",
+    );
     const id = cid("15550001111");
-    await eraseConversation(store, id);
-    expect(await store.get(id)).toBeNull();
-    expect((await store.list("message", id)).length).toBe(0);
-    expect((await store.list("outbox")).length).toBe(0);
-    expect(JSON.stringify(await store.list("inbound"))).not.toContain(
+    await eraseWhatsAppConversationAndHistory(store, id);
+    expect(await store.findRecordById(id)).toBeNull();
+    expect((await store.listRecords("message", id)).length).toBe(0);
+    expect((await store.listRecords("outbox")).length).toBe(0);
+    expect(JSON.stringify(await store.listRecords("inbound"))).not.toContain(
       "Personal support issue",
     );
-    expect(await ingest(store, body, credentials)).toBe(0);
+    expect(
+      await recordIncomingWhatsAppWebhookEvents(store, body, credentials),
+    ).toBe(0);
   } finally {
     sql.close();
   }
@@ -461,29 +634,43 @@ test("configured retention erases expired conversations even after disconnect", 
   const { store, sql } = database();
   try {
     await configured(store);
-    await ingest(store, webhook("old"), credentials);
-    await work(store, "client.myshopify.com", async () => "wamid.old");
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("old"),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "wamid.old",
+    );
     const id = cid("15550001111"),
-      chat = (await store.get<Chat>(id))!;
+      chat = (await store.findRecordById<WhatsAppSupportConversation>(id))!;
     chat.lastCustomerAt = Date.now() - 31 * 86_400_000;
-    await store.put(id, "conversation", "", chat);
-    await disconnect(store);
-    await prune(store);
-    expect(await store.get(id)).toBeNull();
+    await store.saveRecord(id, "conversation", "", chat);
+    await disconnectWhatsAppBusinessAccount(store);
+    await eraseExpiredWhatsAppConversationHistory(store);
+    expect(await store.findRecordById(id)).toBeNull();
   } finally {
     sql.close();
   }
 });
 test("delivery receipts never downgrade read messages", () => {
-  expect(nextDeliveryStatus("read", "delivered")).toBe("read");
-  expect(nextDeliveryStatus("accepted", "failed")).toBe("failed");
-  expect(nextDeliveryStatus("failed", "delivered")).toBe("delivered");
+  expect(resolveWhatsAppMessageDeliveryStatus("read", "delivered")).toBe(
+    "read",
+  );
+  expect(resolveWhatsAppMessageDeliveryStatus("accepted", "failed")).toBe(
+    "failed",
+  );
+  expect(resolveWhatsAppMessageDeliveryStatus("failed", "delivered")).toBe(
+    "delivered",
+  );
 });
 test("real webhook handlers reject bad signatures/tokens and return exact valid challenges", async () => {
   const { store, sql } = database();
   try {
     await configured(store);
-    const handlers = createWhatsAppHandlers(() => store),
+    const handlers = createVerifiedWhatsAppWebhookRouteHandlers(() => store),
       params = { shop: "client.myshopify.com" };
     const request = new Request(
       "https://local.test/api/whatsapp/client.myshopify.com?hub.mode=subscribe&hub.verify_token=test-verify-token&hub.challenge=12345",
@@ -525,7 +712,7 @@ test("real webhook handlers reject bad signatures/tokens and return exact valid 
         )
       ).status,
     ).toBe(200);
-    expect((await store.list("inbound", "pending")).length).toBe(1);
+    expect((await store.listRecords("inbound", "pending")).length).toBe(1);
   } finally {
     sql.close();
   }
@@ -534,14 +721,22 @@ test("shop erasure during an in-flight send cannot resurrect local message data"
   const { store, sql } = database();
   try {
     await configured(store);
-    await ingest(store, webhook("in-flight-erase"), credentials);
-    await work(store, "client.myshopify.com", async () => {
-      await store.clearTenant();
-      return "wamid.accepted-before-erasure";
-    });
-    expect(await store.get("connection")).toBeNull();
-    expect(await store.list("message")).toEqual([]);
-    expect(await store.list("outbox")).toEqual([]);
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("in-flight-erase"),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        await store.deleteAllShopRecords();
+        return "wamid.accepted-before-erasure";
+      },
+    );
+    expect(await store.findRecordById("connection")).toBeNull();
+    expect(await store.listRecords("message")).toEqual([]);
+    expect(await store.listRecords("outbox")).toEqual([]);
   } finally {
     sql.close();
   }
@@ -550,21 +745,34 @@ test("unmatched provider receipts cannot starve customer messages", async () => 
   const { store, sql } = database();
   try {
     await configured(store);
-    await store.insert("unmatched-status", "inbound", "pending", {
-      kind: "status",
-      id: "unknown",
-      providerId: "wamid.external",
-      status: "read",
-      timestamp: Date.now(),
-    });
-    await ingest(store, webhook("after-unknown-status"), credentials);
+    await store.insertRecordIfMissing(
+      "unmatched-status",
+      "inbound",
+      "pending",
+      {
+        kind: "status",
+        id: "unknown",
+        providerId: "wamid.external",
+        status: "read",
+        timestamp: Date.now(),
+      },
+    );
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("after-unknown-status"),
+      credentials,
+    );
     let sent = 0;
-    await work(store, "client.myshopify.com", async () => {
-      sent++;
-      return "wamid.normal";
-    });
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        sent++;
+        return "wamid.normal";
+      },
+    );
     expect(sent).toBe(1);
-    expect((await store.list("inbound", "unmatched")).length).toBe(1);
+    expect((await store.listRecords("inbound", "unmatched")).length).toBe(1);
   } finally {
     sql.close();
   }
@@ -573,20 +781,44 @@ test("a human can queue a reply and resolve the query before the worker dispatch
   const { store, sql } = database();
   try {
     await configured(store);
-    await ingest(store, webhook("close-after-reply"), credentials);
-    await work(store, "client.myshopify.com", async () => "wamid.open");
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("close-after-reply"),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "wamid.open",
+    );
     const id = cid("15550001111");
-    await chatAction(store, id, "takeover", "owner");
-    await chatAction(store, id, "reply", "owner", "Here is the answer.");
-    await chatAction(store, id, "resolve", "owner", "Answered");
+    await applyWhatsAppSupportInboxAction(store, id, "takeover", "owner");
+    await applyWhatsAppSupportInboxAction(
+      store,
+      id,
+      "reply",
+      "owner",
+      "Here is the answer.",
+    );
+    await applyWhatsAppSupportInboxAction(
+      store,
+      id,
+      "resolve",
+      "owner",
+      "Answered",
+    );
     let sent = 0;
-    await work(store, "client.myshopify.com", async () => {
-      sent++;
-      return "wamid.final-human";
-    });
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        sent++;
+        return "wamid.final-human";
+      },
+    );
     expect(sent).toBe(1);
     expect(
-      (await store.list<{ status: string }>("query", id)).every(
+      (await store.listRecords<{ status: string }>("query", id)).every(
         (q) => q.value.status === "resolved",
       ),
     ).toBe(true);
@@ -603,18 +835,26 @@ test("reopened sessions keep a monotonic generation so old queued prompts cannot
       contact: "15550001111",
       timestamp: now,
     };
-  const first = advance(b, null, event, { revision: "v1", token: "first" });
-  const end = advance(
+  const first = advanceWhatsAppChatbotConversation(b, null, event, {
+    revision: "v1",
+    token: "first",
+  });
+  const end = advanceWhatsAppChatbotConversation(
     b,
     first.conversation,
     { ...event, kind: "choice", choice: `${first.conversation.choiceToken}:7` },
     { revision: "v1", token: "end" },
   );
   expect(end.conversation.status).toBe("closed");
-  const reopened = advance(b, end.conversation, event, {
-    revision: "v2",
-    token: "new",
-  });
+  const reopened = advanceWhatsAppChatbotConversation(
+    b,
+    end.conversation,
+    event,
+    {
+      revision: "v2",
+      token: "new",
+    },
+  );
   expect(reopened.conversation.epoch).toBeGreaterThan(end.conversation.epoch);
   expect(reopened.conversation.revision).toBe("v2");
 });
@@ -627,14 +867,17 @@ test("late messages preserve a closed session while late opt-outs are still hono
       contact: "15550001111",
       timestamp: now,
     };
-  const first = advance(b, null, event, { revision: "v1", token: "start" });
-  const end = advance(
+  const first = advanceWhatsAppChatbotConversation(b, null, event, {
+    revision: "v1",
+    token: "start",
+  });
+  const end = advanceWhatsAppChatbotConversation(
     b,
     first.conversation,
     { ...event, kind: "choice", choice: `${first.conversation.choiceToken}:7` },
     { revision: "v1", token: "end" },
   );
-  const late = advance(
+  const late = advanceWhatsAppChatbotConversation(
     b,
     end.conversation,
     { ...event, timestamp: now - 1000 },
@@ -643,7 +886,7 @@ test("late messages preserve a closed session while late opt-outs are still hono
   expect(late.conversation.status).toBe("closed");
   expect(late.outgoing).toEqual([]);
   expect(late.conversation.revision).toBe("v1");
-  const stop = advance(
+  const stop = advanceWhatsAppChatbotConversation(
     b,
     end.conversation,
     { ...event, text: "STOP", timestamp: now - 1000 },
@@ -665,47 +908,185 @@ test("publishing rejects a human fallback that depends on unavailable runtime va
       sensitive: false,
     },
   ];
-  expect(() => parseBundle(b)).toThrow("Human handoff");
+  expect(() => validateWhatsAppChatbotWorkflowPackage(b)).toThrow(
+    "Human handoff",
+  );
 });
 
-test("real button/list callback keeps authoritative option, source, destination and invalid selection history",async()=>{
- const {sql,store}=database();
- try{
-  await configured(store);await ingest(store,webhook("selection-start"),credentials);await work(store,"client.myshopify.com",async()=>"prompt-1");
-  const chat=(await store.get<Chat>(cid("15550001111")))!,node=bundle().graph.nodes.find(n=>n.id===chat.node)!;
-  const copy=bundle().messages.find(m=>m.id===node.message_id&&m.locale===chat.locale)!;
-  const wire=`${chat.choiceToken}:0`;
-  await ingest(store,webhook("actual-selection","","15550001111",{type:"interactive",text:undefined,context:{id:"prompt-1"},interactive:{list_reply:{id:wire,title:"Untrusted title"}}}),credentials);
-  await work(store,"client.myshopify.com",async()=>"prompt-2");
-  const message=(await store.list<ChatMessage>("message",chat.id)).find(r=>r.value.providerId==="actual-selection")!.value;
-  expect(message.body).toBe(copy.labels[node.options![0].id]);expect(message.body).not.toBe("[interactive]");
-  expect(message.selection?.optionId).toBe(node.options![0].id);expect(message.selection?.sourceNode).toBe(chat.node);expect(message.selection?.destination).toBe(node.options![0].to);
-  const interactions=await store.list<any>("interaction",chat.id);expect(interactions.some(r=>r.value.selection?.contextId==="prompt-1")).toBe(true);
-  await ingest(store,webhook("stale-selection","","15550001111",{type:"interactive",text:undefined,interactive:{list_reply:{id:wire}}}),credentials);await work(store,"client.myshopify.com",async()=>"prompt-3");
-  expect((await store.list<ChatMessage>("message",chat.id)).find(r=>r.value.providerId==="stale-selection")?.value.selection?.accepted).toBe(false);
- }finally{sql.close();}
+test("real button/list callback keeps authoritative option, source, destination and invalid selection history", async () => {
+  const { sql, store } = database();
+  try {
+    await configured(store);
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("selection-start"),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "prompt-1",
+    );
+    const chat = (await store.findRecordById<WhatsAppSupportConversation>(
+        cid("15550001111"),
+      ))!,
+      node = bundle().graph.nodes.find((n) => n.id === chat.node)!;
+    const copy = bundle().messages.find(
+      (m) => m.id === node.message_id && m.locale === chat.locale,
+    )!;
+    const wire = `${chat.choiceToken}:0`;
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("actual-selection", "", "15550001111", {
+        type: "interactive",
+        text: undefined,
+        context: { id: "prompt-1" },
+        interactive: { list_reply: { id: wire, title: "Untrusted title" } },
+      }),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "prompt-2",
+    );
+    const message = (
+      await store.listRecords<WhatsAppConversationMessage>("message", chat.id)
+    ).find((r) => r.value.providerId === "actual-selection")!.value;
+    expect(message.body).toBe(copy.labels[node.options![0].id]);
+    expect(message.body).not.toBe("[interactive]");
+    expect(message.selection?.optionId).toBe(node.options![0].id);
+    expect(message.selection?.sourceNode).toBe(chat.node);
+    expect(message.selection?.destination).toBe(node.options![0].to);
+    const interactions = await store.listRecords<any>("interaction", chat.id);
+    expect(
+      interactions.some((r) => r.value.selection?.contextId === "prompt-1"),
+    ).toBe(true);
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("stale-selection", "", "15550001111", {
+        type: "interactive",
+        text: undefined,
+        interactive: { list_reply: { id: wire } },
+      }),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "prompt-3",
+    );
+    expect(
+      (
+        await store.listRecords<WhatsAppConversationMessage>("message", chat.id)
+      ).find((r) => r.value.providerId === "stale-selection")?.value.selection
+        ?.accepted,
+    ).toBe(false);
+  } finally {
+    sql.close();
+  }
 });
 
-test("approved campaigns require consent and review, can send templates after the service window, and cannot bypass STOP",async()=>{
- const {recordConsent,reviewCampaign,compileTemplate}=await import("../../apps/admin/app/lib/whatsapp/campaigns.server");
- const {queueCampaign}=await import("../../apps/admin/app/lib/whatsapp/service.server");
- const {sql,store}=database();
+test("approved campaigns require consent and review, can send templates after the service window, and cannot bypass STOP", async () => {
+  const {
+    recordWhatsAppMarketingConsent: recordConsent,
+    createApprovedWhatsAppCampaignReview: reviewCampaign,
+    compileApprovedWhatsAppTextTemplate: compileTemplate,
+  } = await import("../../apps/admin/app/features/whatsapp-support/approved-whatsapp-template-campaigns.server");
+  const { queueReviewedWhatsAppTemplateCampaign: queueCampaign } =
+    await import("../../apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server");
+  const { sql, store } = database();
+  try {
+    await configured(store);
+    await recordIncomingWhatsAppWebhookEvents(
+      store,
+      webhook("campaign-start"),
+      credentials,
+    );
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => "campaign-prompt",
+    );
+    const id = cid("15550001111"),
+      chat = (await store.findRecordById<WhatsAppSupportConversation>(id))!;
+    chat.lastCustomerAt = Date.now() - 2 * 86400000;
+    await store.saveRecord(id, "conversation", "", chat);
+    const template = {
+      id: "900001",
+      name: "marketing_notice",
+      language: "en_US",
+      status: "APPROVED",
+      category: "MARKETING",
+      components: [
+        { type: "BODY", text: "Hello {{1}}, this is your requested update." },
+      ],
+    };
+    const lookup = async () => ({ data: [template] });
+    const input = {
+      name: "marketing_notice",
+      language: "en_US",
+      body: ["Sam"],
+      header: "",
+      recipients: [id],
+    };
+    await expect(
+      reviewCampaign(store, input, "owner", lookup as any),
+    ).rejects.toThrow("consent");
+    await recordConsent(
+      store,
+      id,
+      true,
+      "Customer opted in through the account form",
+      "owner",
+    );
+    const review = await reviewCampaign(store, input, "owner", lookup as any);
+    expect(review.body).toContain("Hello Sam");
+    await queueCampaign(store, review.id, "owner");
+    await queueCampaign(store, review.id, "owner");
+    expect((await store.listRecords("outbox", "pending")).length).toBe(1);
+    const sent: any[] = [];
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async (_credentials, payload) => {
+        sent.push(payload);
+        return "campaign-provider";
+      },
+    );
+    expect(sent[0].type).toBe("template");
+    expect(() =>
+      compileTemplate({ ...template, status: "PENDING" }, ["Sam"]),
+    ).toThrow();
+    const second = await reviewCampaign(store, input, "owner", lookup as any);
+    await queueCampaign(store, second.id, "owner");
+    chat.status = "suppressed";
+    await store.saveRecord(id, "conversation", "", chat);
+    await processPendingWhatsAppMessages(
+      store,
+      "client.myshopify.com",
+      async () => {
+        throw Error("Suppressed customer must not be sent a campaign");
+      },
+    );
+    expect(
+      (await store.listRecords<any>("outbox", "done")).some(
+        (r) => r.value.state === "cancelled",
+      ),
+    ).toBe(true);
+    await expect(
+      recordConsent(store, id, true, "Owner checked a box", "owner"),
+    ).rejects.toThrow("STOP");
+  } finally {
+    sql.close();
+  }
+});
+
+test('Premium marketing ownership blocks the native campaign queue under the existing worker lock',async()=>{
+ const {store,sql}=database();
  try{
-  await configured(store);await ingest(store,webhook("campaign-start"),credentials);await work(store,"client.myshopify.com",async()=>"campaign-prompt");
-  const id=cid("15550001111"),chat=(await store.get<Chat>(id))!;chat.lastCustomerAt=Date.now()-2*86400000;await store.put(id,"conversation","",chat);
-  const template={id:"900001",name:"marketing_notice",language:"en_US",status:"APPROVED",category:"MARKETING",components:[{type:"BODY",text:"Hello {{1}}, this is your requested update."}]};
-  const lookup=async()=>({data:[template]});const input={name:"marketing_notice",language:"en_US",body:["Sam"],header:"",recipients:[id]};
-  await expect(reviewCampaign(store,input,"owner",lookup as any)).rejects.toThrow("consent");
-  await recordConsent(store,id,true,"Customer opted in through the account form","owner");
-  const review=await reviewCampaign(store,input,"owner",lookup as any);expect(review.body).toContain("Hello Sam");
-  await queueCampaign(store,review.id,"owner");await queueCampaign(store,review.id,"owner");
-  expect((await store.list("outbox","pending")).length).toBe(1);
-  const sent:any[]=[];await work(store,"client.myshopify.com",async(_credentials,payload)=>{sent.push(payload);return "campaign-provider";});expect(sent[0].type).toBe("template");
-  expect(()=>compileTemplate({...template,status:"PENDING"},["Sam"])).toThrow();
-  const second=await reviewCampaign(store,input,"owner",lookup as any);await queueCampaign(store,second.id,"owner");
-  chat.status="suppressed";await store.put(id,"conversation","",chat);
-  await work(store,"client.myshopify.com",async()=>{throw Error("Suppressed customer must not be sent a campaign");});
-  expect((await store.list<any>("outbox","done")).some(r=>r.value.state==="cancelled")).toBe(true);
-  await expect(recordConsent(store,id,true,"Owner checked a box","owner")).rejects.toThrow("STOP");
+  await store.saveRecord('premium:settings','premium-settings','',{enabled:true});
+  const {queueReviewedWhatsAppTemplateCampaign}=await import('../../apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server');
+  await expect(queueReviewedWhatsAppTemplateCampaign(store,'unreviewed','owner')).rejects.toThrow('Premium owns marketing outreach');
  }finally{sql.close();}
 });

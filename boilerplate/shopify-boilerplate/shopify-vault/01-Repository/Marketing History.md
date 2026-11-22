@@ -5,7 +5,7 @@ updated: "2026-11-22"
 status: "guidance"
 summary: "Persisted marketing edits, engagement records, verified contact linking and explicit staff access."
 sources: []
-repo_paths: ["docs/marketing-history.md", "apps/admin/app/routes/app.marketing.tsx", "apps/admin/app/lib/marketing.server.ts"]
+repo_paths: ["docs/marketing-history.md", "apps/admin/app/features/marketing-history/MarketingHistoryDashboardPage.tsx", "apps/admin/app/features/marketing-history/email-message-history-ledger.server.ts"]
 tags: ["marketing", "email", "whatsapp"]
 api_versions: []
 ---

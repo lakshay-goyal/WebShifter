@@ -39,3 +39,9 @@ For an unfamiliar service, search `python3 shopify-vault/tools/wiki.py search "f
 ## Related notes
 
 [[01-Repository/Version Matrix]] · [[00-Start/Maintenance]]
+
+## Repository navigation — 2026-11-22
+
+[[01-Repository/Code Navigation and Naming]] explains the feature folders, current source names and newcomer reading order.
+
+- [[01-Repository/WhatsApp Agent Premium Integration]] — managed Premium dashboard, evidence feed and activation boundaries.

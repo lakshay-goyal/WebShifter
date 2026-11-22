@@ -1,0 +1,39 @@
+{
+  "conversation": [
+    "id",
+    "account",
+    "phone",
+    "contact",
+    "status",
+    "lastCustomerAt"
+  ],
+  "consent": ["account", "optedIn", "evidence", "at"],
+  "message": [
+    "id",
+    "actor",
+    "occurredAt",
+    "status",
+    "providerId",
+    "campaignId"
+  ],
+  "status": ["providerId", "status", "occurredAt"],
+  "interaction": [
+    "id",
+    "kind",
+    "occurredAt",
+    "at",
+    "selection",
+    "sourceNode",
+    "destinationNode",
+    "revision"
+  ],
+  "query": [
+    "id",
+    "status",
+    "openedAt",
+    "occurredAt",
+    "resolution",
+    "assignedTo"
+  ],
+  "transition": ["id", "at", "nodes"]
+}

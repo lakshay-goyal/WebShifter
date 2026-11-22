@@ -1,13 +1,19 @@
 import type { ActionFunctionArgs } from "react-router";
-import { WhatsAppStore } from "../lib/whatsapp/store.server";
-import { work, prune } from "../lib/whatsapp/service.server";
-import { secureEqual } from "../lib/whatsapp/provider.server";
+import { WhatsAppConversationRecordRepository } from "../features/whatsapp-support/whatsapp-conversation-record-repository.server";
+import {
+  processPendingWhatsAppMessages,
+  eraseExpiredWhatsAppConversationHistory,
+} from "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server";
+import { compareWhatsAppSecretsInConstantTime } from "../features/whatsapp-support/whatsapp-cloud-api-client.server";
 export async function action({ request }: ActionFunctionArgs) {
   const secret = process.env.WHATSAPP_WORKER_SECRET ?? "";
   if (
     request.method !== "POST" ||
     secret.length < 24 ||
-    !secureEqual(request.headers.get("authorization") ?? "", `Bearer ${secret}`)
+    !compareWhatsAppSecretsInConstantTime(
+      request.headers.get("authorization") ?? "",
+      `Bearer ${secret}`,
+    )
   )
     return new Response(null, { status: 401 });
   // Explicit configured installation; browser input never chooses a worker's tenant.
@@ -18,9 +24,9 @@ export async function action({ request }: ActionFunctionArgs) {
       { status: 503 },
     );
   try {
-    const store = new WhatsAppStore(shop),
-      result = await work(store, shop);
-    await prune(store);
+    const store = new WhatsAppConversationRecordRepository(shop),
+      result = await processPendingWhatsAppMessages(store, shop);
+    await eraseExpiredWhatsAppConversationHistory(store);
     return Response.json(result);
   } catch {
     return Response.json(

@@ -1,5 +1,7 @@
 # Shopify agency starter
 
+New to this repository? Open **[START_HERE.md](START_HERE.md)** for the folder map, agent-to-runtime walkthrough, feature entry points and naming guide. Use `bun run code:find email` to locate code by purpose.
+
 A Bun + Turborepo monorepo for Shopify agency work. It contains a Hydrogen
 storefront, an embedded admin app with extensions and Functions, an Expo mobile
 storefront, shared commerce/design/AI/UCP packages, and a local agent service.
@@ -206,3 +208,5 @@ bun run harness:test
 Python 3.10+ on macOS/Linux is required for local harness tools. The harness records
 and validates evidence; the coding agent executes application/provider/browser work.
 Existing template content is not certified dashboard-editable by installing the harness.
+
+WhatsApp Premium adds the optional Python-backed reporting, reviewed outreach and assistance integration. See [setup and activation](docs/whatsapp-agent-premium.md).

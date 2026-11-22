@@ -316,3 +316,9 @@ Read [[00-Start/Home]] for onboarding and [[00-Start/Task Router]] for task-size
 - [[01-Repository/WhatsApp Support Runtime]] — client-owned WhatsApp connection, editable graph, versioned runtime and support history.
 
 - [[01-Repository/Marketing History]] — customer histories, provider events, reports, consented campaigns and staff permissions.
+
+## Repository navigation — 2026-11-22
+
+[[01-Repository/Code Navigation and Naming]] explains the feature folders, current source names and newcomer reading order.
+
+- [[01-Repository/WhatsApp Agent Premium Integration]] — managed Premium dashboard, evidence feed and activation boundaries.

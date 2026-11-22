@@ -5,7 +5,7 @@ updated: "2026-11-22"
 status: "implemented"
 summary: "Optional execution of a reviewed static email package for customers verified at event time, with client activation and live acceptance still required."
 sources: []
-repo_paths: ["docs/email-editor.md", "docs/email-automation.md", "docs/email-runtime-profile.md", "apps/admin/app/lib/email-automation.server.ts"]
+repo_paths: ["docs/email-editor.md", "docs/email-automation.md", "docs/email-runtime-profile.md", "apps/admin/app/features/email-marketing/email-sequence-enrollment-and-delivery.server.ts"]
 tags: ["email", "repository"]
 api_versions: []
 ---

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, realpathSync, lstatSync } from "node:fs";
 import { resolve, relative } from "node:path";
-import { parseBundle } from "../apps/admin/app/lib/whatsapp/core.mjs";
+import { validateWhatsAppChatbotWorkflowPackage } from "../apps/admin/app/features/whatsapp-support/whatsapp-chatbot-workflow-engine.mjs";
 const [source, destination] = process.argv.slice(2);
 try {
   if (!source || !destination)
@@ -21,7 +21,7 @@ try {
       return JSON.parse(readFileSync(full, "utf8"));
     };
   const profile = load("business-profile.json");
-  const bundle = parseBundle({
+  const bundle = validateWhatsAppChatbotWorkflowPackage({
     version: "1.0.0",
     profile: {
       name: profile.name,

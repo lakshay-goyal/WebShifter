@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { ActionFunctionArgs } from "react-router";
-import { MarketingStore } from "../lib/marketing-store.server";
-import { issueLink } from "../lib/marketing-links.server";
+import { MarketingHistoryRecordRepository } from "../features/marketing-history/marketing-history-record-repository.server";
+import { createExpiringWhatsAppAccountLinkCode } from "../features/marketing-history/whatsapp-customer-account-linking.server";
 export async function action({ request }: ActionFunctionArgs) {
   const secret = process.env.EMAIL_AUTOMATION_BRIDGE_SECRET,
     shop = process.env.EMAIL_AUTOMATION_SHOP;
@@ -27,7 +27,10 @@ export async function action({ request }: ActionFunctionArgs) {
     )
       return new Response(null, { status: 400 });
     return Response.json(
-      await issueLink(new MarketingStore(shop), input.customerId),
+      await createExpiringWhatsAppAccountLinkCode(
+        new MarketingHistoryRecordRepository(shop),
+        input.customerId,
+      ),
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {

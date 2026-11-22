@@ -1,26 +1,39 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
-import { requireMarketingAccess, sameOrigin } from "../lib/marketing.server";
+import {
+  requireAuthorizedMarketingDashboardAccess,
+  requireSameOriginMarketingFormPost,
+} from "../features/marketing-history/marketing-dashboard-permissions.server";
 import { requireSettingsOwner } from "../lib/settings.server";
-import { WhatsAppStore } from "../lib/whatsapp/store.server";
-import type { Chat, ChatMessage } from "../lib/whatsapp/service.server";
+import { WhatsAppConversationRecordRepository } from "../features/whatsapp-support/whatsapp-conversation-record-repository.server";
+import type {
+  WhatsAppSupportConversation,
+  WhatsAppConversationMessage,
+} from "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server";
 export async function loader({ request }: LoaderFunctionArgs) {
   const { session } = await authenticate.admin(request);
-  await requireMarketingAccess(session);
+  await requireAuthorizedMarketingDashboardAccess(session);
   const id = new URL(request.url).searchParams.get("conversation") ?? "";
   if (!/^conversation:[a-f0-9]{64}$/.test(id))
     throw new Response("Invalid conversation", { status: 400 });
-  const store = new WhatsAppStore(session.shop),
-    conversation = await store.get<Chat>(id);
+  const store = new WhatsAppConversationRecordRepository(session.shop),
+    conversation = await store.findRecordById<WhatsAppSupportConversation>(id);
   if (!conversation) throw new Response("Not found", { status: 404 });
   const result: {
-    conversation: Chat;
+    conversation: WhatsAppSupportConversation;
     messages: unknown[];
     queries: unknown[];
     statuses: unknown[];
     interactions: unknown[];
     transitions: unknown[];
-  } = { conversation, messages: [], queries: [], statuses: [], interactions: [], transitions: [] };
+  } = {
+    conversation,
+    messages: [],
+    queries: [],
+    statuses: [],
+    interactions: [],
+    transitions: [],
+  };
   for (const [kind, key] of [
     ["message", "messages"],
     ["query", "queries"],
@@ -30,7 +43,12 @@ export async function loader({ request }: LoaderFunctionArgs) {
   ] as const) {
     let offset = 0;
     for (;;) {
-      const rows = await store.list<ChatMessage>(kind, id, 1000, offset);
+      const rows = await store.listRecords<WhatsAppConversationMessage>(
+        kind,
+        id,
+        1000,
+        offset,
+      );
       result[key].push(
         ...rows.map((row) => {
           const value = { ...row.value };

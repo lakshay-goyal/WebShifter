@@ -1,0 +1,518 @@
+{
+  "platform": "Shopify",
+  "updated": "2026-11-22",
+  "files": [
+    {
+      "feature": "repository overview",
+      "path": "apps/storefront/app/routes",
+      "purpose": "Customer-facing store pages, account routes, cart handlers and authenticated customer event capture.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "apps/admin/app/routes",
+      "purpose": "Stable Shopify admin and provider webhook URL entry points; follow imports into the named feature implementation.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "apps/admin/prisma",
+      "purpose": "Durable database schema and migration history.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "apps/admin/extensions",
+      "purpose": "Shopify Function, admin, checkout and other extension surface implementations.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "apps/mobile",
+      "purpose": "Expo and React Native customer storefront.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "apps/agent-service/src/server.ts",
+      "purpose": "Local agent integration health shell, currently without a configured assistant.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "packages/commerce-core",
+      "purpose": "Shared commerce rules used across application surfaces.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "packages/ai",
+      "purpose": "Shared AI tool policy helpers.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "scripts",
+      "purpose": "Validated agent-package export tools, code navigation and development checks.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "context",
+      "purpose": "Project intake and generated delivery records, separate from reusable feature source.",
+      "symbols": []
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/EmailAutomationSettingsPage.tsx",
+      "purpose": "Load and submit the admin settings screen for installed email workflows and sending activation.",
+      "symbols": [
+        "EmailAutomationSettingsPage"
+      ]
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/EmailTemplateAndSequenceEditorPage.tsx",
+      "purpose": "Connect the email editor screen to authorized draft save, preview, import, publish and restore actions.",
+      "symbols": [
+        "EmailTemplateAndSequenceEditorPage"
+      ]
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/email-automation-settings-request-handlers.server.ts",
+      "purpose": "Authorize email sending settings and update the installed/published workflow activation.",
+      "symbols": [
+        "loader",
+        "action"
+      ]
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/email-editor-draft-request-handlers.server.ts",
+      "purpose": "Authorize email draft read/save, preview, agent import, publication and revision restore.",
+      "symbols": [
+        "loader",
+        "action"
+      ]
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/email-editor-workspace-repository.server.ts",
+      "purpose": "Save versioned client email drafts, imports, published revisions and restores without overwriting concurrent edits.",
+      "symbols": [
+        "EmailMarketingWorkspaceRepository",
+        "loadEmailEditorWorkspace",
+        "saveEmailEditorDraft",
+        "importAgentPackageIntoEmailDraft",
+        "publishSavedEmailWorkflowDraft",
+        "restorePublishedEmailRevisionIntoDraft"
+      ]
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/email-sender-and-delivery-settings.ts",
+      "purpose": "Validate sender identity, postal address, reply-to settings and recovery inactivity limits.",
+      "symbols": [
+        "createEmptyEmailSenderSettings",
+        "parseEmailSenderAndDeliverySettings",
+        "requireCompleteEmailSenderSettings",
+        "EmailSenderAndDeliverySettings"
+      ]
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/email-sequence-enrollment-and-delivery.server.ts",
+      "purpose": "Enroll verified customer events and process durable email delivery jobs with consent and retry checks.",
+      "symbols": [
+        "READ_MARKETING_CUSTOMER_ELIGIBILITY_QUERY",
+        "isAuthenticatedEmailAutomationEvent",
+        "enrollCustomerInMatchingEmailSequences",
+        "createEmailSequenceDeliveryWorker",
+        "processPendingEmailSequenceDeliveries",
+        "AuthenticatedEmailAutomationEvent"
+      ]
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/email-template-and-sequence-draft-model.ts",
+      "purpose": "Validate editor content/design and compile saved drafts into supported delivery workflows.",
+      "symbols": [
+        "DEFAULT_EMAIL_TEMPLATE_DESIGN",
+        "createEmptyEmailMarketingDraft",
+        "createEmailEditorDraftFromAgentPackage",
+        "compileEmailEditorDraftForDelivery",
+        "renderEmailTemplateDraftPreview",
+        "EmailTemplateDesignSettings",
+        "EmailTemplateContentBlock",
+        "EditableEmailTemplate",
+        "EditableEmailSequenceStep",
+        "EditableEmailSequence",
+        "EmailMarketingEditorDraft"
+      ]
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/email-template-and-sequence-visual-editor.mjs",
+      "purpose": "Render and edit email content, design, sender settings and sequences in the client browser.",
+      "symbols": [
+        "mountEmailTemplateAndSequenceEditor"
+      ]
+    },
+    {
+      "feature": "email-marketing",
+      "path": "apps/admin/app/features/email-marketing/email-workflow-package-validation.ts",
+      "purpose": "Validate the supported static email package and safely render customer template values.",
+      "symbols": [
+        "SUPPORTED_EMAIL_AUTOMATION_EVENTS",
+        "EMAIL_RECOVERY_AUTOMATION_EVENTS",
+        "isSafeEmailTemplateVariablePath",
+        "validateEmailAutomationRuntimePackage",
+        "parseEmailSequenceDelayInMilliseconds",
+        "renderEmailTemplateWithCustomerValues",
+        "parseEmailRecoveryInactivityInMilliseconds",
+        "EmailAutomationWorkflowStep",
+        "EmailAutomationWorkflowDefinition",
+        "EmailAutomationRuntimePackage"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/MarketingHistoryDashboardPage.tsx",
+      "purpose": "Display customer histories, queries and reports; handle authorized export, linking, staff, retention and erasure actions.",
+      "symbols": [
+        "MarketingHistoryDashboardPage"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/customer-marketing-report-queries.server.ts",
+      "purpose": "Apply customer/date/workflow filters and query retained email histories, incoming queries and WhatsApp selections.",
+      "symbols": [
+        "listIncomingEmailQueriesForReport",
+        "parseMarketingReportFilters",
+        "listRecordedEmailsForReport",
+        "loadCustomerMarketingHistoryReport"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/email-engagement-event-processing.ts",
+      "purpose": "Parse email engagement events, apply observed status changes and calculate open timing without inventing reading duration.",
+      "symbols": [
+        "parseResendEmailEngagementEvent",
+        "applyEngagementEventToEmailHistory",
+        "calculateObservedEmailEngagementTimes"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/email-message-and-engagement-types.ts",
+      "purpose": "Define the recorded email snapshot and normalized provider event shapes.",
+      "symbols": [
+        "RecordedEmailMessage",
+        "EmailEngagementProviderEvent"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/email-message-history-ledger.server.ts",
+      "purpose": "Persist rendered email snapshots and idempotent engagement events, reconcile early callbacks and erase retained content.",
+      "symbols": [
+        "EmailMessageHistoryLedger",
+        "recordEmailSnapshotBeforeSending",
+        "recordProviderAcceptedEmail",
+        "recordEmailEngagementEvent",
+        "applyPendingEventsForProviderEmail",
+        "recordEmailSubmissionState",
+        "eraseEmailMessageAndEngagementHistory",
+        "eraseCustomerEmailHistory"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/incoming-email-query-capture.server.ts",
+      "purpose": "Capture incoming email metadata and retrieve a bounded pending message body from Resend.",
+      "symbols": [
+        "recordIncomingEmailQueryMetadata",
+        "retrieveNextPendingIncomingEmailBody"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/marketing-dashboard-permissions.server.ts",
+      "purpose": "Check marketing staff grants, administrator-only operations and authorized dashboard access.",
+      "symbols": [
+        "requireAuthorizedMarketingDashboardAccess",
+        "requireSameOriginMarketingFormPost",
+        "VerifiedMarketingAdminSession"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/marketing-history-dashboard-request-handlers.server.ts",
+      "purpose": "Authorize customer history reports, streaming exports, account links, staff access, retention and erasure.",
+      "symbols": [
+        "loader",
+        "action"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/marketing-history-maintenance-worker.server.ts",
+      "purpose": "Run bounded email history retention, pending-event reconciliation, incoming-query retrieval and Shopify summary synchronization.",
+      "symbols": [
+        "runMarketingHistoryRetentionAndSynchronization"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/marketing-history-record-repository.server.ts",
+      "purpose": "Read and write indexed marketing records with database transactions and tenant/site isolation.",
+      "symbols": [
+        "MarketingHistoryRecordRepository",
+        "findRecordById",
+        "saveRecord",
+        "insertRecordIfMissing",
+        "listRecords",
+        "deleteRecordById",
+        "deleteRecordsByParentId",
+        "deleteAllShopRecords",
+        "runInDatabaseTransaction",
+        "MarketingHistoryRecord",
+        "MarketingHistoryRecordStorage"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/marketing-record-identifier-hashing.server.ts",
+      "purpose": "Create content-free hashes for durable marketing record identifiers.",
+      "symbols": [
+        "hashMarketingRecordIdentifier"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/resend-webhook-signature-verification.server.ts",
+      "purpose": "Verify raw Resend webhook signatures, timestamps and payload size before event processing.",
+      "symbols": [
+        "verifyResendWebhookSignatureAndTimestamp"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/shopify-customer-summary-synchronization.server.ts",
+      "purpose": "Build aggregate customer engagement summaries, save them into Shopify and verify mutation readback.",
+      "symbols": [
+        "SAVE_SHOPIFY_CUSTOMER_MARKETING_SUMMARY_MUTATION",
+        "READ_SHOPIFY_CUSTOMER_MARKETING_SUMMARY_QUERY",
+        "buildShopifyCustomerMarketingSummary",
+        "saveAndVerifyShopifyCustomerMarketingSummary"
+      ]
+    },
+    {
+      "feature": "marketing-history",
+      "path": "apps/admin/app/features/marketing-history/whatsapp-customer-account-linking.server.ts",
+      "purpose": "Issue expiring signed-in customer codes and consume them to link an authenticated account to a WhatsApp contact.",
+      "symbols": [
+        "createExpiringWhatsAppAccountLinkCode",
+        "verifyAndConsumeWhatsAppAccountLinkCode"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/WhatsAppSupportDashboardPage.tsx",
+      "purpose": "Connect the client WhatsApp workflow editor, inbox, connection setup and reviewed campaign forms.",
+      "symbols": [
+        "WhatsAppSupportDashboardPage"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/approved-whatsapp-template-campaigns.server.ts",
+      "purpose": "Validate current Meta-approved text templates, record explicit consent and prepare reviewed campaigns.",
+      "symbols": [
+        "compileApprovedWhatsAppTextTemplate",
+        "recordWhatsAppMarketingConsent",
+        "createApprovedWhatsAppCampaignReview"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server.ts",
+      "purpose": "Disable WhatsApp after app uninstall and erase shop-scoped WhatsApp records after redaction.",
+      "symbols": [
+        "disableWhatsAppOnShopifyAppUninstall",
+        "eraseShopWhatsAppData"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/whatsapp-chatbot-visual-workflow-editor.mjs",
+      "purpose": "Render the editable chatbot map, message/choice controls and local conversation preview.",
+      "symbols": [
+        "mountWhatsAppChatbotWorkflowEditor"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/whatsapp-chatbot-workflow-engine.mjs",
+      "purpose": "Validate chatbot graphs and deterministically resolve prompts, choices, state transitions and Meta event payloads.",
+      "symbols": [
+        "validateWhatsAppChatbotWorkflowPackage",
+        "redactSensitiveWhatsAppCustomerText",
+        "canSendWhatsAppCustomerServiceReply",
+        "renderWhatsAppChatbotMessage",
+        "buildWhatsAppCloudApiMessagePayload",
+        "advanceWhatsAppChatbotConversation",
+        "parseMetaWhatsAppWebhookEvents",
+        "resolveWhatsAppMessageDeliveryStatus",
+        "resolveAuthoritativeWhatsAppOptionSelection"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/whatsapp-cloud-api-client.server.ts",
+      "purpose": "Encrypt provider credentials, verify signatures and call the client-owned WhatsApp Cloud API.",
+      "symbols": [
+        "encryptWhatsAppCloudApiCredentials",
+        "decryptWhatsAppCloudApiCredentials",
+        "compareWhatsAppSecretsInConstantTime",
+        "verifyMetaWhatsAppWebhookSignature",
+        "parseWhatsAppCloudApiCredentials",
+        "requestWhatsAppGraphApi",
+        "verifyWhatsAppBusinessAccountCredentials",
+        "sendWhatsAppCloudApiMessage",
+        "WhatsAppCloudApiCredentials",
+        "WhatsAppBusinessAccountConnection"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server.ts",
+      "purpose": "Persist WhatsApp conversations, queued messages, workflow revisions and interaction records transactionally.",
+      "symbols": [
+        "WhatsAppConversationRecordRepository",
+        "findRecordById",
+        "saveRecord",
+        "insertRecordIfMissing",
+        "listRecords",
+        "deleteRecordById",
+        "deleteRecordsByParentId",
+        "deleteAllShopRecords",
+        "runInDatabaseTransaction",
+        "runWithExclusiveWhatsAppWorkerLock",
+        "WhatsAppConversationRecord",
+        "WhatsAppConversationRecordStorage"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/whatsapp-support-dashboard-request-handlers.server.ts",
+      "purpose": "Authorize WhatsApp connection setup, workflow drafts, inbox actions, consent and campaign review/queue operations.",
+      "symbols": [
+        "loader",
+        "action"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/whatsapp-webhook-request-handlers.server.ts",
+      "purpose": "Verify tenant-scoped Meta challenge/signature requests before queueing webhook events.",
+      "symbols": [
+        "createVerifiedWhatsAppWebhookRouteHandlers"
+      ]
+    },
+    {
+      "feature": "whatsapp-support",
+      "path": "apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server.ts",
+      "purpose": "Coordinate published chatbot revisions, verified inbound events, durable outbound messages, support actions and erasure.",
+      "symbols": [
+        "hashWhatsAppRecordIdentifier",
+        "buildWhatsAppConversationId",
+        "recordWhatsAppAuditEvent",
+        "saveWhatsAppWorkflowDraft",
+        "publishSavedWhatsAppWorkflowDraft",
+        "saveWhatsAppBusinessAccountConnection",
+        "setWhatsAppChatbotSendingEnabled",
+        "recordIncomingWhatsAppWebhookEvents",
+        "processPendingWhatsAppMessages",
+        "applyWhatsAppSupportInboxAction",
+        "eraseWhatsAppConversationAndHistory",
+        "eraseExpiredWhatsAppConversationHistory",
+        "disconnectWhatsAppBusinessAccount",
+        "recoverInterruptedWhatsAppWorker",
+        "queueReviewedWhatsAppTemplateCampaign",
+        "WhatsAppWorkflowDraft",
+        "PublishedWhatsAppWorkflowRevision",
+        "WhatsAppSupportConversation",
+        "WhatsAppConversationMessage"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "apps/admin/app/features/whatsapp-agent-premium/PremiumServiceResult.tsx",
+      "purpose": "Display reports and returned evidence as escaped readable text.",
+      "symbols": [
+        "readableLabel",
+        "PremiumServiceResult"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "apps/admin/app/features/whatsapp-agent-premium/WhatsAppPremiumDashboardPage.tsx",
+      "purpose": "Render connection status and labelled Premium service controls.",
+      "symbols": [
+        "WhatsAppPremiumDashboardPage"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "apps/admin/app/features/whatsapp-agent-premium/premium-api-connection.server.ts",
+      "purpose": "Construct a fixed tenant connection from server environment; call allowlisted API operations with role-specific credentials and bounded responses.",
+      "symbols": [
+        "PremiumPluginConnectionFactory",
+        "TenantBoundPremiumApiClient"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "apps/admin/app/features/whatsapp-agent-premium/premium-conversation-feed.server.ts",
+      "purpose": "Authorize the independent feed token and configured installation before exporting evidence.",
+      "symbols": [
+        "PremiumConversationFeedController"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "apps/admin/app/features/whatsapp-agent-premium/premium-dashboard-request-handlers.server.ts",
+      "purpose": "Verify Shopify sessions, owner permission, same-origin forms, opt-in enablement and local inbox coordination.",
+      "symbols": [
+        "loader",
+        "action"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "apps/admin/app/features/whatsapp-agent-premium/premium-evidence-page-builder.ts",
+      "purpose": "Read narrow repository interfaces and produce paginated, redacted runtime records with verified account links.",
+      "symbols": [
+        "PremiumConversationEvidenceReader",
+        "PremiumVerifiedCustomerLinkReader",
+        "PremiumConversationEvidencePageBuilder"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "apps/admin/app/features/whatsapp-agent-premium/premium-plugin-contracts.ts",
+      "purpose": "Validate paths, form fields, tenant binding, cursor ranges and feed field allowlists.",
+      "symbols": [
+        "requireConfiguredPremiumShop",
+        "validatePremiumApiBaseUrl",
+        "readPremiumFeedCursor",
+        "selectPremiumFeedRecordFields",
+        "PremiumOperationRequestFactory"
+      ]
+    }
+  ]
+}

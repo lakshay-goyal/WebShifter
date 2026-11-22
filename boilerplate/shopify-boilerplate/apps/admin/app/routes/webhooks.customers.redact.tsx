@@ -1,7 +1,7 @@
-import { MarketingStore } from "../lib/marketing-store.server";
-import { WhatsAppStore } from "../lib/whatsapp/store.server";
-import { eraseConversation } from "../lib/whatsapp/service.server";
-import { EmailLedger } from "../lib/marketing.server";
+import { MarketingHistoryRecordRepository } from "../features/marketing-history/marketing-history-record-repository.server";
+import { WhatsAppConversationRecordRepository } from "../features/whatsapp-support/whatsapp-conversation-record-repository.server";
+import { eraseWhatsAppConversationAndHistory } from "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server";
+import { EmailMessageHistoryLedger } from "../features/marketing-history/email-message-history-ledger.server";
 import db from "../db.server";
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -12,8 +12,22 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   console.log(`Received ${topic} webhook for ${shop}`);
 
   const customerId = `gid://shopify/Customer/${payload.customer?.id}`;
-  for(;;){const links=await new MarketingStore(shop).list("link",customerId,1000);if(!links.length)break;for(const link of links)await eraseConversation(new WhatsAppStore(shop),link.id);}
-  await new EmailLedger(shop).eraseCustomer(customerId);
+  for (;;) {
+    const links = await new MarketingHistoryRecordRepository(shop).listRecords(
+      "link",
+      customerId,
+      1000,
+    );
+    if (!links.length) break;
+    for (const link of links)
+      await eraseWhatsAppConversationAndHistory(
+        new WhatsAppConversationRecordRepository(shop),
+        link.id,
+      );
+  }
+  await new EmailMessageHistoryLedger(shop).eraseCustomerEmailHistory(
+    customerId,
+  );
   await db.$transaction([
     db.emailAutomationActivity.deleteMany({ where: { shop, customerId } }),
     db.emailAutomationJob.deleteMany({ where: { shop, customerId } }),

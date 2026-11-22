@@ -219,3 +219,11 @@ Strict vault lint passed. Repo-audit reports drift against the older immutable b
 ## [2026-11-22] implementation | Customer marketing history
 
 Added [[01-Repository/Marketing History]] and reconciled the marketing guides with the new durable ledger, signed callbacks, reports, customer linking, delegated access and reviewed WhatsApp template campaigns. Preserve original evidence snapshots; live client/provider acceptance remains separate.
+
+## [2026-11-22] decision | Descriptive marketing code navigation
+
+Grouped feature source by responsibility, renamed ambiguous marketing files/classes/functions, retained public/storage contracts and added START_HERE plus a searchable code map. See [[01-Repository/Code Navigation and Naming]]. Historical raw snapshots and prior log entries were preserved.
+
+## [2026-11-22] implementation | WhatsApp Agent Premium bridge
+
+Added the optional Premium dashboard and authenticated retained-evidence feed. See [[01-Repository/WhatsApp Agent Premium Integration]] for source scope, send ownership and external activation requirements. Existing deterministic flow editing remains available.

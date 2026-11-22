@@ -5,7 +5,7 @@ updated: "2026-11-22"
 status: "implemented"
 summary: "Client-owned Cloud API support with persisted visual workflow editing, versioned conversations and an admin inbox; external activation remains client-specific."
 sources: []
-repo_paths: ["docs/whatsapp-automation.md", "docs/whatsapp-runtime-profile.md", "apps/admin/app/lib/whatsapp/service.server.ts", "apps/admin/app/routes/app.whatsapp.tsx"]
+repo_paths: ["docs/whatsapp-automation.md", "docs/whatsapp-runtime-profile.md", "apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server.ts", "apps/admin/app/features/whatsapp-support/WhatsAppSupportDashboardPage.tsx"]
 tags: ["whatsapp", "support", "repository"]
 api_versions: ["v27.0"]
 ---

@@ -1,7 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import db from "../db.server";
-import { redactWhatsAppShop } from "../lib/whatsapp/lifecycle.server";
+import { eraseShopWhatsAppData } from "../features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { shop, topic } = await authenticate.webhook(request);
@@ -18,7 +18,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     db.emailAutomationSuppression.deleteMany({ where: { shop } }),
     db.emailAutomationPackage.deleteMany({ where: { shop } }),
   ]);
-  await redactWhatsAppShop(shop);
+  await eraseShopWhatsAppData(shop);
 
   return new Response(null, { status: 200 });
 };

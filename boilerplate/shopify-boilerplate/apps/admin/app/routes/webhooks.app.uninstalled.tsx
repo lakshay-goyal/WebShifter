@@ -1,7 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import db from "../db.server";
-import { uninstallWhatsApp } from "../lib/whatsapp/lifecycle.server";
+import { disableWhatsAppOnShopifyAppUninstall } from "../features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { shop, session, topic } = await authenticate.webhook(request);
@@ -14,9 +14,15 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     await db.session.deleteMany({ where: { shop } });
   }
 
-  await db.emailAutomationPackage.updateMany({ where: { shop }, data: { active: false } });
-  await db.emailAutomationJob.updateMany({ where: { shop, status: { in: ["pending", "processing"] } }, data: { status: "cancelled" } });
-  await uninstallWhatsApp(shop);
+  await db.emailAutomationPackage.updateMany({
+    where: { shop },
+    data: { active: false },
+  });
+  await db.emailAutomationJob.updateMany({
+    where: { shop, status: { in: ["pending", "processing"] } },
+    data: { status: "cancelled" },
+  });
+  await disableWhatsAppOnShopifyAppUninstall(shop);
 
   return new Response();
 };
