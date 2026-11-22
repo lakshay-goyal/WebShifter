@@ -1,0 +1,21 @@
+{
+  "merchant": {
+    "tenant_id": "demo-store",
+    "brand_name": "Example Home",
+    "storefront_url": "https://example.com",
+    "store_platform": "shopify",
+    "market": "US",
+    "brand_color": "#183D32",
+    "image_hosts": ["images.example.com"],
+    "board_ids_by_category": {"Living Room": "123456789012"},
+    "setup_evidence": []
+  },
+  "catalog_path": "merchant-catalog.json",
+  "research_path": "keyword-research.json",
+  "output_directory": "../var/handoff",
+  "publishing_database_path": "../var/publication.sqlite3",
+  "intelligence_provider": "offline",
+  "publication_mode": "dry_run",
+  "max_pin_drafts": 10,
+  "extra_feature_names": ["ads_setup_proposal"]
+}

@@ -1,0 +1,11 @@
+{
+  "tenants": [
+    {
+      "tenant_id": "demo-store",
+      "configuration_path": "merchant-config.json",
+      "state_directory": "../var/api/demo-store",
+      "viewer_token_environment": "PINTEREST_LAUNCH_VIEWER_TOKEN",
+      "operator_token_environment": "PINTEREST_LAUNCH_OPERATOR_TOKEN"
+    }
+  ]
+}

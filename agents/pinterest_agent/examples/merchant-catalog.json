@@ -1,0 +1,35 @@
+{
+  "tenant_id": "demo-store",
+  "collected_at": "2026-11-22T00:00:00Z",
+  "source": "synthetic_merchant_fixture",
+  "products": [
+    {
+      "product_id": "coffee-table-01",
+      "title": "Oak Coffee Table",
+      "category": "Living Room",
+      "product_url": "https://example.com/products/oak-coffee-table",
+      "image_url": "https://images.example.com/oak-coffee-table.jpg",
+      "price": "149.00",
+      "currency": "USD",
+      "in_stock": true,
+      "image_rights_confirmed": true,
+      "image_width": 1200,
+      "image_height": 1600,
+      "verified_facts": {"material": "Material: solid oak.", "finish": "Finish: natural."}
+    },
+    {
+      "product_id": "lamp-02",
+      "title": "Reading Lamp",
+      "category": "Living Room",
+      "product_url": "https://example.com/products/reading-lamp",
+      "image_url": "https://images.example.com/reading-lamp.jpg",
+      "price": "49.00",
+      "currency": "USD",
+      "in_stock": false,
+      "image_rights_confirmed": true,
+      "image_width": 1000,
+      "image_height": 1500,
+      "verified_facts": {}
+    }
+  ]
+}
