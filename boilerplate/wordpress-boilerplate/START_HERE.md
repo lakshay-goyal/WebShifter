@@ -57,3 +57,7 @@ bun run code:find email
 The code map explains each source file and lists starting class/function names. Regenerate selected source with `bun run agency sync --config config/clients/<client>.json`. Use [the activation guide](docs/marketing-history.md) for real credentials, tracking, receiving and scheduling.
 
 WhatsApp Premium adds the optional Python-backed reporting, reviewed outreach and assistance integration. See [setup and activation](docs/whatsapp-agent-premium.md).
+
+## Pinterest agents
+
+[Normal and premium Pinterest plugins](docs/pinterest-agent-integration.md) connect the separate Python repositories through authenticated tenant-bound APIs, native catalog feeds, persisted evidence and exact Pin approvals.

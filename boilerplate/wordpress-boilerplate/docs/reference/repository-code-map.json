@@ -769,6 +769,25 @@
         "eraseLocalAndQueueRemote",
         "erasePersonalData"
       ]
+    },
+    {
+      "feature": "Pinterest marketing",
+      "path": "modules/pinterest-agent",
+      "purpose": "Normal Pinterest plugin with shared typed connection/feed/dashboard/ZIP and exact operation factory.",
+      "symbols": [
+        "PinterestPluginFactory",
+        "PinterestWordPressPlugin",
+        "PinterestOperationRequestFactory",
+        "PinterestWooCommerceCatalogFeed"
+      ]
+    },
+    {
+      "feature": "Pinterest marketing",
+      "path": "modules/pinterest-agent-premium",
+      "purpose": "Premium Pinterest manifest and entry, using the shared authenticated implementation.",
+      "symbols": [
+        "PinterestPluginFactory"
+      ]
     }
   ]
 }

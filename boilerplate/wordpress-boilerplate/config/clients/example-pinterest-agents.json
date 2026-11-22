@@ -1,0 +1,6 @@
+{
+  "name": "pinterest-example",
+  "extends": "../../agency.config.json",
+  "include": ["pinterest-agent", "pinterest-agent-premium"],
+  "settings": {}
+}

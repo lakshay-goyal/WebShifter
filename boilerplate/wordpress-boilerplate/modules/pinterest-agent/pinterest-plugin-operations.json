@@ -1,0 +1,77 @@
+{
+  "launch": [
+    {
+      "id": "prepare",
+      "label": "Prepare launch and handoff",
+      "fields": []
+    },
+    {
+      "id": "approve-pin",
+      "label": "Approve selected Pin",
+      "fields": ["identifier", "publish_at", "expires_at"],
+      "confirm": true
+    },
+    {
+      "id": "publish-pin",
+      "label": "Publish selected approved Pin",
+      "fields": ["identifier"],
+      "confirm": true
+    },
+    {
+      "id": "reconcile-accepted",
+      "label": "Record a verified Pinterest receipt",
+      "fields": ["identifier", "observations"],
+      "confirm": true
+    },
+    {
+      "id": "pause",
+      "label": "Pause launch operations",
+      "fields": []
+    },
+    {
+      "id": "resume",
+      "label": "Resume launch operations",
+      "fields": []
+    }
+  ],
+  "premium": [
+    {
+      "id": "review",
+      "label": "Run growth review",
+      "fields": ["cadence"]
+    },
+    {
+      "id": "approve-pin",
+      "label": "Approve and schedule selected Pin",
+      "fields": ["identifier", "publish_at", "expires_at"],
+      "confirm": true
+    },
+    {
+      "id": "worker",
+      "label": "Process approved due Pins",
+      "fields": [],
+      "confirm": true
+    },
+    {
+      "id": "evaluate-experiment",
+      "label": "Assess creative experiment",
+      "fields": ["plan", "observations"]
+    },
+    {
+      "id": "reconcile-accepted",
+      "label": "Record a verified Pinterest receipt",
+      "fields": ["identifier", "observations"],
+      "confirm": true
+    },
+    {
+      "id": "pause",
+      "label": "Pause premium operations",
+      "fields": []
+    },
+    {
+      "id": "resume",
+      "label": "Resume premium operations",
+      "fields": []
+    }
+  ]
+}
