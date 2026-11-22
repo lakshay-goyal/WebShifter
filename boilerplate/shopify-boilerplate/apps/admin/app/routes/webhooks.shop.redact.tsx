@@ -20,5 +20,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   ]);
   await eraseShopWhatsAppData(shop);
 
+  const { queuePremiumShopErasure } =
+    await import("../features/email-agent-premium/premium-lifecycle-integration.server");
+  await queuePremiumShopErasure(shop);
   return new Response(null, { status: 200 });
 };

@@ -322,3 +322,5 @@ Read [[00-Start/Home]] for onboarding and [[00-Start/Task Router]] for task-size
 [[01-Repository/Code Navigation and Naming]] explains the feature folders, current source names and newcomer reading order.
 
 - [[01-Repository/WhatsApp Agent Premium Integration]] — managed Premium dashboard, evidence feed and activation boundaries.
+
+- [[01-Repository/Email Agent Premium Bridge]] — optional hosted-agent dashboard, source feed, managed campaigns, recurring reports and privacy bridge.

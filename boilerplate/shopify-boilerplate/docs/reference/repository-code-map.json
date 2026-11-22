@@ -513,6 +513,123 @@
         "selectPremiumFeedRecordFields",
         "PremiumOperationRequestFactory"
       ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/features/email-agent-premium/EmailAgentPremiumDashboardPage.tsx",
+      "purpose": "Premium email integration: EmailAgentPremiumDashboardPage.",
+      "symbols": [
+        "JsonResult",
+        "MetricGrid",
+        "OperationsSummary",
+        "PerformanceReport",
+        "AudienceIntelligence",
+        "OperationResult",
+        "EmailAgentPremiumDashboardPage"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/features/email-agent-premium/premium-application-factory.server.ts",
+      "purpose": "Premium email integration: premium application factory.",
+      "symbols": [
+        "contracts",
+        "PremiumApplicationFactory"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/features/email-agent-premium/premium-connection-and-api-client.server.ts",
+      "purpose": "Premium email integration: premium connection and api client.",
+      "symbols": [
+        "PremiumConnection",
+        "PremiumBridgeError",
+        "PremiumConnectionResolver",
+        "verifyPremiumBearerToken",
+        "PremiumApiPort",
+        "PremiumApiClient"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/features/email-agent-premium/premium-dashboard-request-handlers.server.ts",
+      "purpose": "Premium email integration: premium dashboard request handlers.",
+      "symbols": [
+        "loader",
+        "jsonField",
+        "idField",
+        "action"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/features/email-agent-premium/premium-feedback-and-jobs.server.ts",
+      "purpose": "Premium email integration: premium feedback and jobs.",
+      "symbols": [
+        "NativeSuppressionPort",
+        "PremiumFeedbackSynchronizer",
+        "PremiumBackgroundJobs"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/features/email-agent-premium/premium-lifecycle-integration.server.ts",
+      "purpose": "Premium email integration: premium lifecycle integration.",
+      "symbols": [
+        "capturePremiumVerifiedAutomationEvent",
+        "queuePremiumCustomerErasure",
+        "disablePremiumOnUninstall",
+        "queuePremiumShopErasure"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/features/email-agent-premium/premium-snapshot-feed.server.ts",
+      "purpose": "Premium email integration: premium snapshot feed.",
+      "symbols": [
+        "PremiumNativeSnapshotPort",
+        "PremiumSnapshotFeed",
+        "PremiumInteractionCapture"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/features/email-agent-premium/premium-workspace-repository.server.ts",
+      "purpose": "Premium email integration: premium workspace repository.",
+      "symbols": [
+        "PremiumWorkspaceSettings",
+        "PremiumWorkspaceRepository"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/routes/api.email-agent-premium.event.tsx",
+      "purpose": "Premium email integration: api.email agent premium.event.",
+      "symbols": [
+        "action"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/routes/api.email-agent-premium.snapshot.tsx",
+      "purpose": "Premium email integration: api.email agent premium.snapshot.",
+      "symbols": [
+        "loader"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/routes/api.email-agent-premium.worker.tsx",
+      "purpose": "Premium email integration: api.email agent premium.worker.",
+      "symbols": [
+        "action"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "apps/admin/app/routes/app.email-agent-premium.tsx",
+      "purpose": "Premium email integration: app.email agent premium.",
+      "symbols": []
     }
   ]
 }

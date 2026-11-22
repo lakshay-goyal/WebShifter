@@ -29,6 +29,9 @@ export async function action({ request }: ActionFunctionArgs) {
   }
   if (!isAuthenticatedEmailAutomationEvent(payload, shop))
     return new Response(null, { status: 400 });
+  const { capturePremiumVerifiedAutomationEvent } =
+    await import("../features/email-agent-premium/premium-lifecycle-integration.server");
+  await capturePremiumVerifiedAutomationEvent(shop, payload);
   return Response.json({
     queued: await enrollCustomerInMatchingEmailSequences(payload),
   });

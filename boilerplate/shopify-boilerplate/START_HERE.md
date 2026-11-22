@@ -17,6 +17,10 @@ This repository is a reusable Shopify store application. Start with the customer
 | Background platform research | [Knowledge vault](shopify-vault/00-Start/Home.md) |
 
 
+## Premium email management
+
+Use [Email Agent Premium](docs/email-agent-premium.md) for the optional `email_agent_premium` integration: recurring reports, customer intelligence, reviewed campaigns and experiments backed by the hosted Python service.
+
 ## The folders in plain language
 
 - `apps/storefront`: the website customers browse. Its routes are the website's pages and authenticated event entry points.

@@ -34,5 +34,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     db.emailAutomationSuppression.deleteMany({ where: { shop, customerId } }),
   ]);
 
+  const { queuePremiumCustomerErasure } =
+    await import("../features/email-agent-premium/premium-lifecycle-integration.server");
+  await queuePremiumCustomerErasure(shop, customerId);
   return new Response(null, { status: 200 });
 };

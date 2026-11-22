@@ -24,5 +24,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   });
   await disableWhatsAppOnShopifyAppUninstall(shop);
 
+  const { disablePremiumOnUninstall } =
+    await import("../features/email-agent-premium/premium-lifecycle-integration.server");
+  await disablePremiumOnUninstall(shop);
   return new Response();
 };

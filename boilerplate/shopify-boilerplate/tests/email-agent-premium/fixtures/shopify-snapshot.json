@@ -1,0 +1,72 @@
+{
+  "tenant_id": "one",
+  "collected_at": "2026-11-20T12:00:00.000Z",
+  "customers": [
+    {
+      "id": "gid://shopify/Customer/123",
+      "marketing_consent": null,
+      "suppressed": true,
+      "traits": {}
+    }
+  ],
+  "products": [],
+  "orders": [],
+  "messages": [
+    {
+      "id": "shopify:email:message1",
+      "customer_id": "gid://shopify/Customer/123",
+      "campaign_id": "welcome",
+      "sent_at": "2026-11-20T11:59:50.000Z",
+      "category": "marketing",
+      "workflow_id": "welcome",
+      "template_version": "published-v1",
+      "provider_id": "provider1"
+    }
+  ],
+  "events": [
+    {
+      "id": "shopify:email:message1:accepted",
+      "kind": "accepted",
+      "occurred_at": "2026-11-20T11:59:50.000Z",
+      "customer_id": "gid://shopify/Customer/123",
+      "message_id": "shopify:email:message1",
+      "campaign_id": "welcome",
+      "source": "shopify_email_plugin",
+      "properties": {}
+    },
+    {
+      "id": "shopify:event:receipt1",
+      "kind": "clicked",
+      "occurred_at": "2026-11-20T11:59:55.000Z",
+      "customer_id": "gid://shopify/Customer/123",
+      "message_id": "shopify:email:message1",
+      "source": "shopify_email_plugin",
+      "properties": {
+        "received_at": "2026-11-20T11:59:59.000Z"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "workflow_id": "welcome",
+      "queued": 1,
+      "failed": 0,
+      "completed": 2,
+      "oldest_due_at": null
+    }
+  ],
+  "coverage": {
+    "customers": false,
+    "products": false,
+    "orders": false,
+    "messages": true,
+    "events": false,
+    "workflows": true
+  },
+  "warnings": [
+    "Connect the native Shopify source for authoritative customers, consent, product variants and orders.",
+    "This feed includes retained agency runtime records only. Complete messages coverage requires operator confirmation that all marketing senders are represented.",
+    "Runtime email messages are conservatively classified as marketing for frequency caps."
+  ],
+  "source": "shopify_email_agent_premium"
+}

@@ -1,5 +1,6 @@
 /** Define the recorded email snapshot and normalized provider event shapes. */
 export type RecordedEmailMessage = {
+  origin?: "email_agent_premium";
   id: string;
   customerId: string;
   workflowId: string;
