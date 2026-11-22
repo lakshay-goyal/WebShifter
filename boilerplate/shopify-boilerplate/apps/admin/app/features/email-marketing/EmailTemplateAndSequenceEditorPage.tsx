@@ -1,3 +1,4 @@
+import { DashboardPage } from "../plugin-dashboard/DashboardLayout";
 import type { loader } from "./email-editor-draft-request-handlers.server";
 /** Connect the email editor screen to authorized draft save, preview, import, publish and restore actions. */
 import { useEffect, useRef } from "react";
@@ -24,15 +25,11 @@ export default function EmailTemplateAndSequenceEditorPage() {
     };
   }, [state]);
   return (
-    <s-page heading="Email content, design and sequences">
-      <s-section>
-        <p>
-          Edit a draft, preview it, then publish. The runtime reads the
-          published package; draft edits do not affect live sending.
-        </p>
-        <a href="/app/email-automation">Sending activation and recent jobs</a>
-      </s-section>
+    <DashboardPage
+      heading="Email marketing"
+      description="Edit your emails and sequences, preview the result, then publish when you are ready."
+    >
       <div ref={root} aria-label="Email marketing editor" />
-    </s-page>
+    </DashboardPage>
   );
 }

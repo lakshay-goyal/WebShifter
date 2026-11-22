@@ -1,3 +1,7 @@
+import {
+  DashboardPage,
+  DashboardSection,
+} from "../plugin-dashboard/DashboardLayout";
 import type {
   action,
   loader,
@@ -25,8 +29,8 @@ export default function MarketingHistoryDashboardPage() {
     return `?${p}`;
   };
   return (
-    <s-page heading="Customer marketing history">
-      <s-section>
+    <DashboardPage heading="Customer marketing history">
+      <DashboardSection>
         <p>
           Review email engagement and WhatsApp selections by customer and
           campaign. Dates use UTC. Opens and clicks are observed events and can
@@ -87,8 +91,8 @@ export default function MarketingHistoryDashboardPage() {
         <a href={query({ export: "yes" })}>
           Export all matching messages and events
         </a>
-      </s-section>
-      <s-section heading="Email customer history">
+      </DashboardSection>
+      <DashboardSection heading="Email customer history">
         <div style={{ overflowX: "auto" }}>
           <table>
             <caption>50 messages per page</caption>
@@ -188,8 +192,8 @@ export default function MarketingHistoryDashboardPage() {
             </p>
           </details>
         ) : null}
-      </s-section>
-      <s-section heading="Incoming email queries">
+      </DashboardSection>
+      <DashboardSection heading="Incoming email queries">
         <p>
           Requires a Resend receiving domain. Sender addresses are unverified
           identities; incoming mail does not authenticate a customer.
@@ -248,8 +252,8 @@ export default function MarketingHistoryDashboardPage() {
           Uses the history page controls; incoming queries remain separate until
           customer identity is verified.
         </p>
-      </s-section>
-      <s-section heading="Campaign performance">
+      </DashboardSection>
+      <DashboardSection heading="Campaign performance">
         <table>
           <thead>
             <tr>
@@ -270,8 +274,8 @@ export default function MarketingHistoryDashboardPage() {
             ))}
           </tbody>
         </table>
-      </s-section>
-      <s-section heading="WhatsApp buttons and conversation paths">
+      </DashboardSection>
+      <DashboardSection heading="WhatsApp buttons and conversation paths">
         <p>
           WhatsApp uses the same date/customer filters; the email workflow
           filter applies only to email. Historical selections recorded before
@@ -340,9 +344,9 @@ export default function MarketingHistoryDashboardPage() {
             Unlink
           </button>
         </Form>
-      </s-section>
+      </DashboardSection>
       {state.owner ? (
-        <s-section heading="Access and retention">
+        <DashboardSection heading="Access and retention">
           <p>
             Grant marketing access to selected staff user IDs. Staff must also
             have access to this app in Shopify.
@@ -390,9 +394,9 @@ export default function MarketingHistoryDashboardPage() {
               Save retention
             </button>
           </Form>
-        </s-section>
+        </DashboardSection>
       ) : null}
-      <s-section heading="Shopify customer summaries">
+      <DashboardSection heading="Shopify customer summaries">
         <p>
           Detailed histories stay in this app’s database. Summaries can be
           mirrored to the app-owned customer metafield after deploying its
@@ -406,8 +410,8 @@ export default function MarketingHistoryDashboardPage() {
             Refresh Shopify customer summary
           </button>
         </Form>
-      </s-section>
-      <s-section heading="Customer email history erasure">
+      </DashboardSection>
+      <DashboardSection heading="Customer email history erasure">
         <Form method="post">
           <label>
             Customer GID <input name="customerId" required />
@@ -423,7 +427,7 @@ export default function MarketingHistoryDashboardPage() {
             Erase email history
           </button>
         </Form>
-      </s-section>
-    </s-page>
+      </DashboardSection>
+    </DashboardPage>
   );
 }

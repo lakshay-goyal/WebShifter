@@ -4,35 +4,46 @@ import { Outlet, useLoaderData, useRouteError } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
 
+import { DashboardShell } from "../features/plugin-dashboard/DashboardLayout";
+import { readPluginWorkspaceSummaries } from "../features/plugin-dashboard/plugin-workspaces.server";
+import { pluginCatalog } from "../features/plugin-dashboard/plugin-catalog";
+
 import { authenticate } from "../shopify.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  await authenticate.admin(request);
+  const { session } = await authenticate.admin(request);
 
   // eslint-disable-next-line no-undef
-  return { apiKey: process.env.SHOPIFY_API_KEY || "" };
+  return {
+    apiKey: process.env.SHOPIFY_API_KEY || "",
+    shop: session.shop,
+    plugins: await readPluginWorkspaceSummaries(session.shop),
+  };
 };
 
 export default function App() {
-  const { apiKey } = useLoaderData<typeof loader>();
+  const { apiKey, shop, plugins } = useLoaderData<typeof loader>();
 
   return (
     <AppProvider apiKey={apiKey}>
       <s-app-nav>
-        <s-link href="/app">Home</s-link>
-        <s-link href="/app/marketing">Marketing history</s-link>
-        <s-link href="/app/email-agent-premium">Email Agent Premium</s-link>
-        <s-link href="/app/email-automation">Email automation</s-link>
-        <s-link href="/app/email-editor">Email editor</s-link>
-        <s-link href="/app/whatsapp">WhatsApp support</s-link>
-        <s-link href="/app/whatsapp-premium">WhatsApp Premium</s-link>
-        <s-link href="/app/pinterest-agent">Pinterest Agent</s-link>
-        <s-link href="/app/pinterest-agent-premium">
-          Pinterest Agent Premium
-        </s-link>
+        <s-link {...{ href: "/app", rel: "home" }}>Overview</s-link>
+        {pluginCatalog
+          .filter((plugin) =>
+            plugins.some((status) => status.id === plugin.id && status.added),
+          )
+          .map((plugin) => (
+            <s-link key={plugin.id} href={plugin.href}>
+              {plugin.name}
+            </s-link>
+          ))}
+        <s-link href="/app/plugins">Add plugins</s-link>
+        <s-link href="/app/marketing">Customer history</s-link>
         <s-link href="/app/settings">Storefront settings</s-link>
       </s-app-nav>
-      <Outlet />
+      <DashboardShell shop={shop} plugins={plugins}>
+        <Outlet />
+      </DashboardShell>
     </AppProvider>
   );
 }

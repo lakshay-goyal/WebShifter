@@ -1,3 +1,7 @@
+import {
+  DashboardPage,
+  DashboardSection,
+} from "../plugin-dashboard/DashboardLayout";
 /** Client-facing Premium controls are generated from the shared operation catalog. */
 import {
   Form,
@@ -21,8 +25,8 @@ export default function WhatsAppPremiumDashboardPage() {
     (operation) => operation.id === operationId,
   )!;
   return (
-    <s-page heading="WhatsApp Premium">
-      <s-section heading="Your Premium connection">
+    <DashboardPage heading="WhatsApp Premium">
+      <DashboardSection heading="Your Premium connection">
         <p>
           Daily checks, weekly improvement reports and reviewed outreach use
           your connected Premium service.
@@ -52,9 +56,9 @@ export default function WhatsAppPremiumDashboardPage() {
           this connection blocks the feed; pause sending separately before
           retiring the service.
         </p>
-      </s-section>
+      </DashboardSection>
       {connection.enabled && (
-        <s-section heading="Premium services">
+        <DashboardSection heading="Premium services">
           <Form method="post" key={operationId}>
             <label>
               Choose a service{" "}
@@ -139,10 +143,10 @@ export default function WhatsAppPremiumDashboardPage() {
             Releasing a Premium handoff leaves the support bot paused until you
             resume it in the support inbox.
           </p>
-        </s-section>
+        </DashboardSection>
       )}
       {result && (
-        <s-section
+        <DashboardSection
           heading={
             "error" in result ? "Action needs attention" : "Service result"
           }
@@ -154,8 +158,8 @@ export default function WhatsAppPremiumDashboardPage() {
               <PremiumServiceResult value={result.result} />
             )}
           </div>
-        </s-section>
+        </DashboardSection>
       )}
-    </s-page>
+    </DashboardPage>
   );
 }

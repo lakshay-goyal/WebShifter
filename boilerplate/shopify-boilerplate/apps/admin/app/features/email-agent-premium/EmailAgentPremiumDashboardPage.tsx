@@ -1,3 +1,8 @@
+import {
+  DashboardPage,
+  DashboardSection,
+  DashboardTasks,
+} from "../plugin-dashboard/DashboardLayout";
 /** Native merchant dashboard for recurring email intelligence and managed campaigns. */
 import { Form, Link, useActionData, useLoaderData } from "react-router";
 import type {
@@ -220,8 +225,8 @@ export default function EmailAgentPremiumDashboardPage() {
   const remote = state.remote as any,
     policies = state.policies as any;
   return (
-    <s-page heading="Email Agent Premium">
-      <s-section heading="Managed email growth">
+    <DashboardPage heading="Email Agent Premium">
+      <DashboardSection heading="Managed email growth">
         <p>
           Daily health checks, weekly analysis, dynamic audiences, managed
           campaigns and measured experiments for this store. AI runs in the
@@ -246,533 +251,600 @@ export default function EmailAgentPremiumDashboardPage() {
           approval and queueing do not bypass consent, quiet hours or delivery
           checks.
         </p>
-      </s-section>
+      </DashboardSection>
       {state.owner && state.configured ? (
-        <s-section heading="Connection and schedule ownership">
-          <Form method="post">
-            <input type="hidden" name="intent" value="activation" />
-            <p>
-              <label>
-                <input
-                  type="checkbox"
-                  name="enabled"
-                  value="yes"
-                  defaultChecked={state.settings.enabled}
-                />{" "}
-                Enable this premium connection
-              </label>
-            </p>
-            <p>
-              <label>
-                Schedule owner{" "}
-                <select
-                  name="scheduleOwner"
-                  defaultValue={state.settings.scheduleOwner}
-                >
-                  <option value="python">Premium Python scheduler</option>
-                  <option value="plugin">Shopify plugin worker endpoint</option>
-                </select>
-              </label>
-            </p>
-            <p>
-              <label>
-                Store timezone{" "}
-                <input
-                  name="timezone"
-                  defaultValue={state.settings.timezone}
-                  required
-                />
-              </label>
-            </p>
-            <fieldset>
-              <legend>Plugin-owned jobs</legend>
-              <label>
-                <input
-                  type="checkbox"
-                  name="daily"
-                  value="yes"
-                  defaultChecked={state.settings.daily}
-                />{" "}
-                Daily diagnostics
-              </label>{" "}
-              <label>
-                <input
-                  type="checkbox"
-                  name="weekly"
-                  value="yes"
-                  defaultChecked={state.settings.weekly}
-                />{" "}
-                Weekly report
-              </label>{" "}
-              <label>
-                <input
-                  type="checkbox"
-                  name="monthly"
-                  value="yes"
-                  defaultChecked={state.settings.monthly}
-                />{" "}
-                Monthly review
-              </label>
+        <details>
+          <summary>Connection & schedule settings</summary>
+          <DashboardSection heading="Connection and schedule ownership">
+            <Form method="post">
+              <input type="hidden" name="intent" value="activation" />
               <p>
                 <label>
                   <input
                     type="checkbox"
-                    name="worker"
+                    name="enabled"
                     value="yes"
-                    defaultChecked={state.settings.worker}
+                    defaultChecked={state.settings.enabled}
                   />{" "}
-                  Process explicitly approved queued campaigns on worker ticks
+                  Enable this premium connection
                 </label>
               </p>
-            </fieldset>
+              <p>
+                <label>
+                  Schedule owner{" "}
+                  <select
+                    name="scheduleOwner"
+                    defaultValue={state.settings.scheduleOwner}
+                  >
+                    <option value="python">Premium Python scheduler</option>
+                    <option value="plugin">
+                      Shopify plugin worker endpoint
+                    </option>
+                  </select>
+                </label>
+              </p>
+              <p>
+                <label>
+                  Store timezone{" "}
+                  <input
+                    name="timezone"
+                    defaultValue={state.settings.timezone}
+                    required
+                  />
+                </label>
+              </p>
+              <fieldset>
+                <legend>Plugin-owned jobs</legend>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="daily"
+                    value="yes"
+                    defaultChecked={state.settings.daily}
+                  />{" "}
+                  Daily diagnostics
+                </label>{" "}
+                <label>
+                  <input
+                    type="checkbox"
+                    name="weekly"
+                    value="yes"
+                    defaultChecked={state.settings.weekly}
+                  />{" "}
+                  Weekly report
+                </label>{" "}
+                <label>
+                  <input
+                    type="checkbox"
+                    name="monthly"
+                    value="yes"
+                    defaultChecked={state.settings.monthly}
+                  />{" "}
+                  Monthly review
+                </label>
+                <p>
+                  <label>
+                    <input
+                      type="checkbox"
+                      name="worker"
+                      value="yes"
+                      defaultChecked={state.settings.worker}
+                    />{" "}
+                    Process explicitly approved queued campaigns on worker ticks
+                  </label>
+                </p>
+              </fieldset>
+              <p>
+                Install one external scheduler only. Plugin-owned jobs run when
+                the authenticated worker endpoint is invoked; Shopify does not
+                host this cron automatically.
+              </p>
+              <button type="submit">Save connection preferences</button>
+            </Form>
             <p>
-              Install one external scheduler only. Plugin-owned jobs run when
-              the authenticated worker endpoint is invoked; Shopify does not
-              host this cron automatically.
+              Authenticated snapshot feed:{" "}
+              <code style={{ overflowWrap: "anywhere" }}>
+                {state.connection.sourceUrl}
+              </code>
             </p>
-            <button type="submit">Save connection preferences</button>
-          </Form>
-          <p>
-            Authenticated snapshot feed:{" "}
-            <code style={{ overflowWrap: "anywhere" }}>
-              {state.connection.sourceUrl}
-            </code>
-          </p>
-          <p>
-            The independent source token is injected by the deployment operator.
-            It is never displayed here.
-          </p>
-        </s-section>
+            <p>
+              The independent source token is injected by the deployment
+              operator. It is never displayed here.
+            </p>
+          </DashboardSection>
+        </details>
       ) : null}
       {state.settings.enabled ? (
         <>
-          <s-section heading="Performance and reports">
-            <Form method="post">
-              <input type="hidden" name="intent" value="review" />
-              <label>
-                Review period{" "}
-                <select name="cadence">
-                  <option value="daily">Daily diagnostic</option>
-                  <option value="weekly">Weekly analysis</option>
-                  <option value="monthly">Monthly strategy</option>
-                </select>
-              </label>{" "}
-              <button>Run review</button>
-            </Form>
-            <p>
-              Missing tracking remains unknown. Provider acceptance is not
-              delivery; observed opens do not establish human reading time.
-            </p>
-            {remote?.operations ? (
-              <OperationsSummary operations={remote.operations} />
-            ) : (
-              <p>No connected operational results are available.</p>
-            )}
-            {remote?.latest_report ? (
-              <PerformanceReport report={remote.latest_report} />
-            ) : (
-              <p>No completed report yet.</p>
-            )}
-            <ul>
-              {(remote?.reports || []).map((report: any) => (
-                <li key={report.id}>
-                  {report.id} · {report.cadence}
-                  {state.owner ? (
-                    <Form method="post" style={{ display: "inline" }}>
-                      <input type="hidden" name="reportId" value={report.id} />
-                      <button name="intent" value="report-send">
-                        Email configured report contacts
-                      </button>
-                    </Form>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </s-section>
-          <s-section heading="Customers, segments and recommendations">
-            <p>
-              <Link to="?view=audience">
-                Refresh current audience intelligence
-              </Link>{" "}
-              · <Link to="?">Return to overview</Link>
-            </p>
-            <p>
-              Segmentation uses observed purchase history. Predictions,
-              discounts and product benefits are not invented.
-            </p>
-            {state.audience ? (
-              <AudienceIntelligence audience={state.audience} />
-            ) : (
-              <p>
-                Load this store’s current audience to inspect customer IDs,
-                consent, RFM segments and verified product variants before
-                drafting.
-              </p>
-            )}
-          </s-section>
-          <s-section heading="Adaptive journeys and campaign drafts">
-            <Form method="post">
-              <input type="hidden" name="intent" value="journeys" />
-              <label>
-                <input type="checkbox" name="createDrafts" value="yes" />{" "}
-                Compose reviewable drafts from verified journey evidence
-              </label>{" "}
-              <button>Find journey opportunities</button>
-            </Form>
-            <p>
-              Welcome, post-purchase, browse/cart recovery, cross-sell,
-              replenishment, win-back, loyalty and B2B journeys require their
-              corresponding verified events or facts. These actions do not
-              approve or send.
-            </p>
-            {state.audience ? (
-              <Form method="post">
-                <input type="hidden" name="intent" value="draft-simple" />
-                <p>
+          <DashboardTasks
+            tasks={[
+              {
+                id: "reports",
+                label: "Performance",
+                description:
+                  "See the latest review and request an updated report.",
+              },
+              {
+                id: "campaigns",
+                label: "Campaigns",
+                description:
+                  "Prepare, preview and approve the next customer message.",
+              },
+              {
+                id: "customers",
+                label: "Audiences",
+                description: "Explore customer groups and recommendations.",
+              },
+              {
+                id: "experiments",
+                label: "Experiments",
+                description:
+                  "Compare a proposed change with a control before scaling it.",
+              },
+              {
+                id: "settings",
+                label: "Settings",
+                description:
+                  "Manage sending policies, provider checks and feedback.",
+              },
+            ]}
+          >
+            <div>
+              {" "}
+              <DashboardSection heading="Performance and reports">
+                <Form method="post">
+                  <input type="hidden" name="intent" value="review" />
                   <label>
-                    Campaign kind{" "}
-                    <select name="kind">
-                      <option value="newsletter">Newsletter</option>
-                      <option value="new_launch">Product launch</option>
-                      <option value="cross_sell">
-                        Product recommendations
-                      </option>
-                      <option value="seasonal_campaign">
-                        Seasonal campaign
-                      </option>
+                    Review period{" "}
+                    <select name="cadence">
+                      <option value="daily">Daily diagnostic</option>
+                      <option value="weekly">Weekly analysis</option>
+                      <option value="monthly">Monthly strategy</option>
                     </select>
-                  </label>
+                  </label>{" "}
+                  <button>Run review</button>
+                </Form>
+                <p>
+                  Missing tracking remains unknown. Provider acceptance is not
+                  delivery; observed opens do not establish human reading time.
+                </p>
+                {remote?.operations ? (
+                  <OperationsSummary operations={remote.operations} />
+                ) : (
+                  <p>No connected operational results are available.</p>
+                )}
+                {remote?.latest_report ? (
+                  <PerformanceReport report={remote.latest_report} />
+                ) : (
+                  <p>No completed report yet.</p>
+                )}
+                <ul>
+                  {(remote?.reports || []).map((report: any) => (
+                    <li key={report.id}>
+                      {report.id} · {report.cadence}
+                      {state.owner ? (
+                        <Form method="post" style={{ display: "inline" }}>
+                          <input
+                            type="hidden"
+                            name="reportId"
+                            value={report.id}
+                          />
+                          <button name="intent" value="report-send">
+                            Email configured report contacts
+                          </button>
+                        </Form>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </DashboardSection>
+            </div>
+            <div>
+              {" "}
+              <DashboardSection heading="Adaptive journeys and campaign drafts">
+                <Form method="post">
+                  <input type="hidden" name="intent" value="journeys" />
+                  <label>
+                    <input type="checkbox" name="createDrafts" value="yes" />{" "}
+                    Compose reviewable drafts from verified journey evidence
+                  </label>{" "}
+                  <button>Find journey opportunities</button>
+                </Form>
+                <p>
+                  Welcome, post-purchase, browse/cart recovery, cross-sell,
+                  replenishment, win-back, loyalty and B2B journeys require
+                  their corresponding verified events or facts. These actions do
+                  not approve or send.
+                </p>
+                {state.audience ? (
+                  <Form method="post">
+                    <input type="hidden" name="intent" value="draft-simple" />
+                    <p>
+                      <label>
+                        Campaign kind{" "}
+                        <select name="kind">
+                          <option value="newsletter">Newsletter</option>
+                          <option value="new_launch">Product launch</option>
+                          <option value="cross_sell">
+                            Product recommendations
+                          </option>
+                          <option value="seasonal_campaign">
+                            Seasonal campaign
+                          </option>
+                        </select>
+                      </label>
+                    </p>
+                    <p>
+                      <label>
+                        Writing objective{" "}
+                        <textarea
+                          name="objective"
+                          rows={3}
+                          required
+                          style={{
+                            display: "block",
+                            width: "100%",
+                            boxSizing: "border-box",
+                          }}
+                        />
+                      </label>
+                    </p>
+                    <fieldset>
+                      <legend>Consented audience</legend>
+                      {(state.audience.customers || [])
+                        .filter(
+                          (customer: any) =>
+                            customer.marketing_consent === true &&
+                            !customer.suppressed,
+                        )
+                        .map((customer: any) => (
+                          <label key={customer.id} style={{ display: "block" }}>
+                            <input
+                              type="checkbox"
+                              name="customerIds"
+                              value={customer.id}
+                            />{" "}
+                            {customer.first_name || customer.id}
+                          </label>
+                        ))}
+                    </fieldset>
+                    <fieldset>
+                      <legend>Verified products</legend>
+                      {(state.audience.products || [])
+                        .filter(
+                          (product: any) =>
+                            product.available && product.inventory > 0,
+                        )
+                        .map((product: any) => (
+                          <label key={product.id} style={{ display: "block" }}>
+                            <input
+                              type="checkbox"
+                              name="productIds"
+                              value={product.id}
+                            />{" "}
+                            {product.title} — {product.currency} {product.price}
+                          </label>
+                        ))}
+                    </fieldset>
+                    <p>
+                      <label>
+                        Schedule at (UTC, optional){" "}
+                        <input type="datetime-local" name="scheduledAt" />
+                      </label>
+                    </p>
+                    <button>Create reviewable campaign</button>
+                  </Form>
+                ) : (
+                  <p>
+                    Refresh audience intelligence above to select consented
+                    customers and verified products.
+                  </p>
+                )}
+                <details>
+                  <summary>Advanced structured campaign brief</summary>
+                  <Form method="post">
+                    <input type="hidden" name="intent" value="draft" />
+                    <label style={{ display: "block" }}>
+                      Campaign brief and audience JSON
+                      <textarea
+                        name="draft"
+                        rows={13}
+                        style={{ width: "100%", boxSizing: "border-box" }}
+                        required
+                        defaultValue={formatted({
+                          brief: {
+                            kind: "newsletter",
+                            objective: "Share approved store information.",
+                            segment: "chosen-consented-customers",
+                            product_ids: [],
+                            verified_facts: {},
+                          },
+                          customer_ids: [],
+                        })}
+                      />
+                    </label>
+                    <p>
+                      Use customer and product-variant GIDs from the current
+                      audience. Facts must already be approved in the policy
+                      settings.
+                    </p>
+                    <button>Create campaign draft</button>
+                  </Form>
+                </details>
+                <div style={{ overflowX: "auto" }}>
+                  <table>
+                    <caption>Premium campaigns</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Draft</th>
+                        <th scope="col">Subject / state</th>
+                        <th scope="col">Review controls</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(remote?.campaigns || []).map((draft: any) => (
+                        <tr key={draft.id}>
+                          <td>{draft.id}</td>
+                          <td>
+                            {draft.subject ||
+                              draft.content?.subject ||
+                              draft.brief?.kind}
+                            <br />
+                            {draft.status}
+                          </td>
+                          <td>
+                            <Form method="post">
+                              <input
+                                type="hidden"
+                                name="draftId"
+                                value={draft.id}
+                              />
+                              <button name="intent" value="preview">
+                                Preview
+                              </button>{" "}
+                              <button name="intent" value="approve">
+                                Approve reviewed content
+                              </button>{" "}
+                              <button name="intent" value="queue">
+                                Queue approved campaign
+                              </button>{" "}
+                              <button name="intent" value="cancel">
+                                Cancel
+                              </button>
+                            </Form>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </DashboardSection>
+              {result?.preview ? (
+                <DashboardSection heading="Campaign preview">
+                  <p>{result.preview.subject}</p>
+                  <iframe
+                    title="Premium campaign preview"
+                    sandbox=""
+                    srcDoc={result.preview.html}
+                    style={{
+                      width: "100%",
+                      minHeight: 500,
+                      border: "1px solid #ccc",
+                    }}
+                  />
+                  <pre style={{ whiteSpace: "pre-wrap" }}>
+                    {result.preview.text}
+                  </pre>
+                </DashboardSection>
+              ) : null}
+            </div>
+            <div>
+              {" "}
+              <DashboardSection heading="Customers, segments and recommendations">
+                <p>
+                  <Link to="?view=audience">
+                    Refresh current audience intelligence
+                  </Link>{" "}
+                  · <Link to="?">Return to overview</Link>
                 </p>
                 <p>
+                  Segmentation uses observed purchase history. Predictions,
+                  discounts and product benefits are not invented.
+                </p>
+                {state.audience ? (
+                  <AudienceIntelligence audience={state.audience} />
+                ) : (
+                  <p>
+                    Load this store’s current audience to inspect customer IDs,
+                    consent, RFM segments and verified product variants before
+                    drafting.
+                  </p>
+                )}
+              </DashboardSection>
+            </div>
+            <div>
+              {" "}
+              <DashboardSection heading="Controlled experiments">
+                <p>
+                  Declare the control, variant, customer audience, observation
+                  window and primary metric. Holdouts are assigned by the
+                  service and are never queued. Approve each generated draft
+                  before queueing the experiment.
+                </p>
+                <Form method="post">
+                  <input
+                    type="hidden"
+                    name="intent"
+                    value="experiment-create"
+                  />
                   <label>
-                    Writing objective{" "}
+                    Experiment specification JSON
                     <textarea
-                      name="objective"
-                      rows={3}
-                      required
+                      name="experiment"
+                      rows={10}
                       style={{
                         display: "block",
                         width: "100%",
                         boxSizing: "border-box",
                       }}
+                      required
+                      placeholder='{"experiment_id":"subject-test-1","control_brief":{...},"variant_brief":{...},"customer_ids":[...],"start":"ISO timestamp","end":"ISO timestamp"}'
                     />
                   </label>
-                </p>
-                <fieldset>
-                  <legend>Consented audience</legend>
-                  {(state.audience.customers || [])
-                    .filter(
-                      (customer: any) =>
-                        customer.marketing_consent === true &&
-                        !customer.suppressed,
-                    )
-                    .map((customer: any) => (
-                      <label key={customer.id} style={{ display: "block" }}>
-                        <input
-                          type="checkbox"
-                          name="customerIds"
-                          value={customer.id}
-                        />{" "}
-                        {customer.first_name || customer.id}
-                      </label>
-                    ))}
-                </fieldset>
-                <fieldset>
-                  <legend>Verified products</legend>
-                  {(state.audience.products || [])
-                    .filter(
-                      (product: any) =>
-                        product.available && product.inventory > 0,
-                    )
-                    .map((product: any) => (
-                      <label key={product.id} style={{ display: "block" }}>
-                        <input
-                          type="checkbox"
-                          name="productIds"
-                          value={product.id}
-                        />{" "}
-                        {product.title} — {product.currency} {product.price}
-                      </label>
-                    ))}
-                </fieldset>
-                <p>
-                  <label>
-                    Schedule at (UTC, optional){" "}
-                    <input type="datetime-local" name="scheduledAt" />
-                  </label>
-                </p>
-                <button>Create reviewable campaign</button>
-              </Form>
-            ) : (
-              <p>
-                Refresh audience intelligence above to select consented
-                customers and verified products.
-              </p>
-            )}
-            <details>
-              <summary>Advanced structured campaign brief</summary>
-              <Form method="post">
-                <input type="hidden" name="intent" value="draft" />
-                <label style={{ display: "block" }}>
-                  Campaign brief and audience JSON
-                  <textarea
-                    name="draft"
-                    rows={13}
-                    style={{ width: "100%", boxSizing: "border-box" }}
-                    required
-                    defaultValue={formatted({
-                      brief: {
-                        kind: "newsletter",
-                        objective: "Share approved store information.",
-                        segment: "chosen-consented-customers",
-                        product_ids: [],
-                        verified_facts: {},
-                      },
-                      customer_ids: [],
-                    })}
-                  />
-                </label>
-                <p>
-                  Use customer and product-variant GIDs from the current
-                  audience. Facts must already be approved in the policy
-                  settings.
-                </p>
-                <button>Create campaign draft</button>
-              </Form>
-            </details>
-            <div style={{ overflowX: "auto" }}>
-              <table>
-                <caption>Premium campaigns</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Draft</th>
-                    <th scope="col">Subject / state</th>
-                    <th scope="col">Review controls</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {(remote?.campaigns || []).map((draft: any) => (
-                    <tr key={draft.id}>
-                      <td>{draft.id}</td>
-                      <td>
-                        {draft.subject ||
-                          draft.content?.subject ||
-                          draft.brief?.kind}
-                        <br />
-                        {draft.status}
-                      </td>
-                      <td>
-                        <Form method="post">
-                          <input
-                            type="hidden"
-                            name="draftId"
-                            value={draft.id}
-                          />
-                          <button name="intent" value="preview">
-                            Preview
-                          </button>{" "}
-                          <button name="intent" value="approve">
-                            Approve reviewed content
-                          </button>{" "}
-                          <button name="intent" value="queue">
-                            Queue approved campaign
-                          </button>{" "}
-                          <button name="intent" value="cancel">
-                            Cancel
-                          </button>
-                        </Form>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </s-section>
-          {result?.preview ? (
-            <s-section heading="Campaign preview">
-              <p>{result.preview.subject}</p>
-              <iframe
-                title="Premium campaign preview"
-                sandbox=""
-                srcDoc={result.preview.html}
-                style={{
-                  width: "100%",
-                  minHeight: 500,
-                  border: "1px solid #ccc",
-                }}
-              />
-              <pre style={{ whiteSpace: "pre-wrap" }}>
-                {result.preview.text}
-              </pre>
-            </s-section>
-          ) : null}
-          <s-section heading="Controlled experiments">
-            <p>
-              Declare the control, variant, customer audience, observation
-              window and primary metric. Holdouts are assigned by the service
-              and are never queued. Approve each generated draft before queueing
-              the experiment.
-            </p>
-            <Form method="post">
-              <input type="hidden" name="intent" value="experiment-create" />
-              <label>
-                Experiment specification JSON
-                <textarea
-                  name="experiment"
-                  rows={10}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    boxSizing: "border-box",
-                  }}
-                  required
-                  placeholder='{"experiment_id":"subject-test-1","control_brief":{...},"variant_brief":{...},"customer_ids":[...],"start":"ISO timestamp","end":"ISO timestamp"}'
-                />
-              </label>
-              <button>Create experiment plan</button>
-            </Form>
-            {(remote?.experiments || []).map((experiment: any) => (
-              <details key={experiment.experiment_id || experiment.id}>
-                <summary>
-                  {experiment.experiment_id || experiment.id} ·{" "}
-                  {experiment.status}
-                </summary>
-                <p>
-                  Experiment state: {experiment.status || "Prepared"}. Review
-                  arm drafts individually; holdouts receive no message.
-                </p>
-                <details>
-                  <summary>Advanced immutable experiment specification</summary>
-                  <JsonResult value={experiment} />
-                </details>
-                <Form method="post">
-                  <input
-                    type="hidden"
-                    name="experimentId"
-                    value={experiment.experiment_id || experiment.id}
-                  />
-                  <button name="intent" value="experiment-queue">
-                    Queue approved experiment arms
-                  </button>{" "}
-                  <button name="intent" value="experiment-evaluate">
-                    Evaluate measured outcomes
-                  </button>
+                  <button>Create experiment plan</button>
                 </Form>
-              </details>
-            ))}
-          </s-section>
-          <s-section heading="Feedback synchronization">
-            <p>
-              Sync premium opt-outs, bounces and complaints into native email
-              suppression. Premium message/event history is retained in a
-              separate namespace and excluded from the outbound source feed to
-              prevent duplicate analytics.
-            </p>
-            <Form method="post">
-              <button name="intent" value="sync">
-                Synchronize feedback now
-              </button>
-            </Form>
-          </s-section>
-          {state.owner ? (
-            <>
-              <s-section heading="Brand, calendar and sending policy">
-                <p>
-                  Owner-only settings control approved business facts, campaign
-                  calendar dates, quiet hours, limits, report contacts and AI
-                  allowances. A settings change invalidates existing campaign
-                  approvals. Sources and credentials are configured on the
-                  server.
-                </p>
-                {policies ? (
-                  <Form method="post">
-                    <input type="hidden" name="intent" value="policies" />
-                    <input
-                      type="hidden"
-                      name="revision"
-                      value={policies.revision}
-                    />
-                    <label>
-                      Persisted premium settings JSON
-                      <textarea
-                        key={policies.revision}
-                        name="policies"
-                        rows={18}
-                        style={{
-                          display: "block",
-                          width: "100%",
-                          boxSizing: "border-box",
-                        }}
-                        defaultValue={formatted(policies.settings)}
-                      />
-                    </label>
-                    <button>Save and validate policy settings</button>
-                  </Form>
-                ) : (
-                  <p>Current policy settings are unavailable.</p>
-                )}
-                <Form method="post">
-                  <button name="intent" value="pause">
-                    Pause remote premium processing
-                  </button>{" "}
-                  <button name="intent" value="resume">
-                    Resume service with live sending disabled
-                  </button>
-                </Form>
-              </s-section>
-              <s-section heading="Sender authentication audit">
-                <Form method="post">
-                  <input type="hidden" name="intent" value="sender-audit" />
-                  <p>
-                    <label>
-                      Provider domain ID <input name="domainId" required />
-                    </label>
-                  </p>
-                  <p>
-                    <label>
-                      Verified sender domain <input name="domain" required />
-                    </label>
-                  </p>
-                  <button>Read sender authentication evidence</button>
-                </Form>
-                <p>
-                  SPF and DKIM use provider evidence. DMARC remains unknown
-                  until independently verified.
-                </p>
-              </s-section>
-              <s-section heading="Premium privacy erasure">
-                <Form method="post">
-                  <input type="hidden" name="intent" value="privacy" />
-                  <label>
-                    Customer GID <input name="customerId" required />
-                  </label>
-                  <p>
-                    <label>
+                {(remote?.experiments || []).map((experiment: any) => (
+                  <details key={experiment.experiment_id || experiment.id}>
+                    <summary>
+                      {experiment.experiment_id || experiment.id} ·{" "}
+                      {experiment.status}
+                    </summary>
+                    <p>
+                      Experiment state: {experiment.status || "Prepared"}.
+                      Review arm drafts individually; holdouts receive no
+                      message.
+                    </p>
+                    <details>
+                      <summary>
+                        Advanced immutable experiment specification
+                      </summary>
+                      <JsonResult value={experiment} />
+                    </details>
+                    <Form method="post">
                       <input
-                        type="checkbox"
-                        name="confirmed"
-                        value="yes"
-                        required
-                      />{" "}
-                      I authorize erasing this customer’s premium data.
-                    </label>
-                  </p>
-                  <button>Queue privacy erasure</button>
-                </Form>
+                        type="hidden"
+                        name="experimentId"
+                        value={experiment.experiment_id || experiment.id}
+                      />
+                      <button name="intent" value="experiment-queue">
+                        Queue approved experiment arms
+                      </button>{" "}
+                      <button name="intent" value="experiment-evaluate">
+                        Evaluate measured outcomes
+                      </button>
+                    </Form>
+                  </details>
+                ))}
+              </DashboardSection>
+            </div>
+            <div>
+              {" "}
+              <DashboardSection heading="Feedback synchronization">
                 <p>
-                  The privacy worker retries idempotent erasure. Source-platform
-                  and provider retention remain separate responsibilities.
+                  Sync premium opt-outs, bounces and complaints into native
+                  email suppression. Premium message/event history is retained
+                  in a separate namespace and excluded from the outbound source
+                  feed to prevent duplicate analytics.
                 </p>
-              </s-section>
-            </>
-          ) : null}
+                <Form method="post">
+                  <button name="intent" value="sync">
+                    Synchronize feedback now
+                  </button>
+                </Form>
+              </DashboardSection>
+              {state.owner ? (
+                <>
+                  <DashboardSection heading="Brand, calendar and sending policy">
+                    <p>
+                      Owner-only settings control approved business facts,
+                      campaign calendar dates, quiet hours, limits, report
+                      contacts and AI allowances. A settings change invalidates
+                      existing campaign approvals. Sources and credentials are
+                      configured on the server.
+                    </p>
+                    {policies ? (
+                      <Form method="post">
+                        <input type="hidden" name="intent" value="policies" />
+                        <input
+                          type="hidden"
+                          name="revision"
+                          value={policies.revision}
+                        />
+                        <label>
+                          Persisted premium settings JSON
+                          <textarea
+                            key={policies.revision}
+                            name="policies"
+                            rows={18}
+                            style={{
+                              display: "block",
+                              width: "100%",
+                              boxSizing: "border-box",
+                            }}
+                            defaultValue={formatted(policies.settings)}
+                          />
+                        </label>
+                        <button>Save and validate policy settings</button>
+                      </Form>
+                    ) : (
+                      <p>Current policy settings are unavailable.</p>
+                    )}
+                    <Form method="post">
+                      <button name="intent" value="pause">
+                        Pause remote premium processing
+                      </button>{" "}
+                      <button name="intent" value="resume">
+                        Resume service with live sending disabled
+                      </button>
+                    </Form>
+                  </DashboardSection>
+                  <DashboardSection heading="Sender authentication audit">
+                    <Form method="post">
+                      <input type="hidden" name="intent" value="sender-audit" />
+                      <p>
+                        <label>
+                          Provider domain ID <input name="domainId" required />
+                        </label>
+                      </p>
+                      <p>
+                        <label>
+                          Verified sender domain{" "}
+                          <input name="domain" required />
+                        </label>
+                      </p>
+                      <button>Read sender authentication evidence</button>
+                    </Form>
+                    <p>
+                      SPF and DKIM use provider evidence. DMARC remains unknown
+                      until independently verified.
+                    </p>
+                  </DashboardSection>
+                  <DashboardSection heading="Premium privacy erasure">
+                    <Form method="post">
+                      <input type="hidden" name="intent" value="privacy" />
+                      <label>
+                        Customer GID <input name="customerId" required />
+                      </label>
+                      <p>
+                        <label>
+                          <input
+                            type="checkbox"
+                            name="confirmed"
+                            value="yes"
+                            required
+                          />{" "}
+                          I authorize erasing this customer’s premium data.
+                        </label>
+                      </p>
+                      <button>Queue privacy erasure</button>
+                    </Form>
+                    <p>
+                      The privacy worker retries idempotent erasure.
+                      Source-platform and provider retention remain separate
+                      responsibilities.
+                    </p>
+                  </DashboardSection>
+                </>
+              ) : null}
+            </div>
+          </DashboardTasks>
           {result?.result ? (
-            <s-section heading="Operation result">
+            <DashboardSection heading="Operation result">
               <OperationResult value={result.result} />
-            </s-section>
+            </DashboardSection>
           ) : null}
         </>
       ) : null}
-    </s-page>
+    </DashboardPage>
   );
 }

@@ -4,6 +4,7 @@
 
 | Feature | Owns | Start here |
 | --- | --- | --- |
+| Plugin dashboard | Shared navigation, plugin library and shop-scoped workspace registration | [Dashboard guide](../../../../docs/plugin-dashboard.md) |
 | Email marketing | Draft templates/design, sender settings, sequence compilation and email sending | [Email feature guide](email-marketing/README.md) |
 | WhatsApp support | Chatbot graph, provider connection, inbox, queues and consented template campaigns | [WhatsApp feature guide](whatsapp-support/README.md) |
 | Marketing history | Email snapshots/events, incoming queries, customer linking, reports, retention and Shopify summaries | [History feature guide](marketing-history/README.md) |

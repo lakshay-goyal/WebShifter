@@ -30,7 +30,8 @@
     "harness:quality": "python3 .agents/harness/cli.py validate-quality",
     "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design",
     "code:map": "node scripts/show-repository-code-map.mjs",
-    "code:find": "node scripts/show-repository-code-map.mjs --find"
+    "code:find": "node scripts/show-repository-code-map.mjs --find",
+    "preview:dashboard": "bun scripts/dashboard-preview/server.ts"
   },
   "devDependencies": {
     "@shopify/cli": "5.0.1",

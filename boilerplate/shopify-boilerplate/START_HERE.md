@@ -8,6 +8,7 @@ This repository is a reusable Shopify store application. Start with the customer
 | --- | --- |
 | The whole repository and naming rules | [Code organization and naming](docs/code-organization-and-naming.md) |
 | Customer storefront pages | [Storefront app](apps/storefront/README.md), then `apps/storefront/app/routes/` |
+| Plugin navigation, overview and adding workspaces | [Plugin dashboard](docs/plugin-dashboard.md) |
 | Client/admin marketing screens | [Admin feature map](apps/admin/app/features/README.md) |
 | Email templates, sequences and sender settings | [Email marketing feature](apps/admin/app/features/email-marketing/README.md) |
 | WhatsApp chatbot, support inbox and campaigns | [WhatsApp support feature](apps/admin/app/features/whatsapp-support/README.md) |

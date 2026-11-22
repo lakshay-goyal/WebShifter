@@ -23,3 +23,6 @@ context/evidence/**/*.raw.log
 
 # Local inventory readers/writers coordinate through this transient lock.
 context/state/inventory.lock
+
+# Isolated local dashboard preview storage
+.local/
