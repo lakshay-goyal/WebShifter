@@ -1,0 +1,751 @@
+{
+  "tenant_id": "demo",
+  "collected_at": "2026-11-20T12:00:00Z",
+  "customers": [
+    {
+      "id": "c1",
+      "email": "customer1@example.com",
+      "first_name": "Demo 1",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c2",
+      "email": "customer2@example.com",
+      "first_name": "Demo 2",
+      "marketing_consent": false,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c3",
+      "email": "customer3@example.com",
+      "first_name": "Demo 3",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": true,
+      "traits": {}
+    },
+    {
+      "id": "c4",
+      "email": "customer4@example.com",
+      "first_name": "Demo 4",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c5",
+      "email": "customer5@example.com",
+      "first_name": "Demo 5",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {
+        "b2b": true,
+        "reorder_days": 30
+      }
+    },
+    {
+      "id": "c6",
+      "email": "customer6@example.com",
+      "first_name": "Demo 6",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c7",
+      "email": "customer7@example.com",
+      "first_name": "Demo 7",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c8",
+      "email": "customer8@example.com",
+      "first_name": "Demo 8",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c9",
+      "email": "customer9@example.com",
+      "first_name": "Demo 9",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c10",
+      "email": "customer10@example.com",
+      "first_name": "Demo 10",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c11",
+      "email": "customer11@example.com",
+      "first_name": "Demo 11",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c12",
+      "email": "customer12@example.com",
+      "first_name": "Demo 12",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c13",
+      "email": "customer13@example.com",
+      "first_name": "Demo 13",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c14",
+      "email": "customer14@example.com",
+      "first_name": "Demo 14",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c15",
+      "email": "customer15@example.com",
+      "first_name": "Demo 15",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c16",
+      "email": "customer16@example.com",
+      "first_name": "Demo 16",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c17",
+      "email": "customer17@example.com",
+      "first_name": "Demo 17",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c18",
+      "email": "customer18@example.com",
+      "first_name": "Demo 18",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c19",
+      "email": "customer19@example.com",
+      "first_name": "Demo 19",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c20",
+      "email": "customer20@example.com",
+      "first_name": "Demo 20",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c21",
+      "email": "customer21@example.com",
+      "first_name": "Demo 21",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c22",
+      "email": "customer22@example.com",
+      "first_name": "Demo 22",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c23",
+      "email": "customer23@example.com",
+      "first_name": "Demo 23",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c24",
+      "email": "customer24@example.com",
+      "first_name": "Demo 24",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c25",
+      "email": "customer25@example.com",
+      "first_name": "Demo 25",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c26",
+      "email": "customer26@example.com",
+      "first_name": "Demo 26",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c27",
+      "email": "customer27@example.com",
+      "first_name": "Demo 27",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c28",
+      "email": "customer28@example.com",
+      "first_name": "Demo 28",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c29",
+      "email": "customer29@example.com",
+      "first_name": "Demo 29",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    },
+    {
+      "id": "c30",
+      "email": "customer30@example.com",
+      "first_name": "Demo 30",
+      "marketing_consent": true,
+      "consent_updated_at": "2026-11-01T00:00:00Z",
+      "suppressed": false,
+      "traits": {}
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "title": "Demo Ceramic Cup",
+      "url": "https://example.com/products/cup",
+      "price": "24.00",
+      "currency": "USD",
+      "inventory": 40,
+      "available": true,
+      "categories": [
+        "drinkware"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Demo Tea Refill",
+      "url": "https://example.com/products/tea",
+      "price": "12.00",
+      "currency": "USD",
+      "inventory": 100,
+      "available": true,
+      "categories": [
+        "tea"
+      ],
+      "replenishment_days": 30
+    },
+    {
+      "id": "p3",
+      "title": "Demo Tea Gift Set",
+      "url": "https://example.com/products/gift-set",
+      "price": "48.00",
+      "currency": "USD",
+      "inventory": 20,
+      "available": true,
+      "categories": [
+        "drinkware",
+        "tea"
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "o1",
+      "customer_id": "c1",
+      "occurred_at": "2026-11-19T10:00:00Z",
+      "total": "24.00",
+      "currency": "USD",
+      "product_ids": [
+        "p1"
+      ],
+      "contribution": "10.00",
+      "status": "paid"
+    },
+    {
+      "id": "o2",
+      "customer_id": "c2",
+      "occurred_at": "2026-11-19T10:00:00Z",
+      "total": "24.00",
+      "currency": "USD",
+      "product_ids": [
+        "p1"
+      ],
+      "contribution": "10.00",
+      "status": "paid"
+    },
+    {
+      "id": "o4",
+      "customer_id": "c4",
+      "occurred_at": "2026-11-19T10:00:00Z",
+      "total": "24.00",
+      "currency": "USD",
+      "product_ids": [
+        "p1"
+      ],
+      "contribution": "10.00",
+      "status": "paid"
+    },
+    {
+      "id": "o5",
+      "customer_id": "c5",
+      "occurred_at": "2026-11-19T10:00:00Z",
+      "total": "24.00",
+      "currency": "USD",
+      "product_ids": [
+        "p1"
+      ],
+      "contribution": "10.00",
+      "status": "paid"
+    },
+    {
+      "id": "o7",
+      "customer_id": "c7",
+      "occurred_at": "2026-11-10T10:00:00Z",
+      "total": "24.00",
+      "currency": "USD",
+      "product_ids": [
+        "p1"
+      ],
+      "contribution": "10.00",
+      "status": "paid"
+    },
+    {
+      "id": "o8",
+      "customer_id": "c8",
+      "occurred_at": "2026-11-10T10:00:00Z",
+      "total": "24.00",
+      "currency": "USD",
+      "product_ids": [
+        "p1"
+      ],
+      "contribution": "10.00",
+      "status": "paid"
+    },
+    {
+      "id": "o10",
+      "customer_id": "c10",
+      "occurred_at": "2026-11-10T10:00:00Z",
+      "total": "24.00",
+      "currency": "USD",
+      "product_ids": [
+        "p1"
+      ],
+      "contribution": "10.00",
+      "status": "paid"
+    },
+    {
+      "id": "old-c1",
+      "customer_id": "c1",
+      "occurred_at": "2026-09-01T10:00:00Z",
+      "total": "12.00",
+      "currency": "USD",
+      "product_ids": [
+        "p2"
+      ],
+      "status": "paid"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "customer_id": "c1",
+      "campaign_id": "welcome-v1",
+      "sent_at": "2026-11-19T08:00:00Z",
+      "provider_id": "provider-1",
+      "sending_cost": "0.001"
+    },
+    {
+      "id": "m2",
+      "customer_id": "c2",
+      "campaign_id": "autumn-newsletter",
+      "sent_at": "2026-11-19T08:00:00Z",
+      "provider_id": "provider-2",
+      "sending_cost": "0.001"
+    },
+    {
+      "id": "m3",
+      "customer_id": "c3",
+      "campaign_id": "welcome-v1",
+      "sent_at": "2026-11-19T08:00:00Z",
+      "provider_id": "provider-3",
+      "sending_cost": "0.001"
+    },
+    {
+      "id": "m4",
+      "customer_id": "c4",
+      "campaign_id": "autumn-newsletter",
+      "sent_at": "2026-11-19T08:00:00Z",
+      "provider_id": "provider-4",
+      "sending_cost": "0.001"
+    },
+    {
+      "id": "m5",
+      "customer_id": "c5",
+      "campaign_id": "welcome-v1",
+      "sent_at": "2026-11-19T08:00:00Z",
+      "provider_id": "provider-5",
+      "sending_cost": "0.001"
+    },
+    {
+      "id": "m6",
+      "customer_id": "c6",
+      "campaign_id": "autumn-newsletter",
+      "sent_at": "2026-11-19T08:00:00Z",
+      "provider_id": "provider-6",
+      "sending_cost": "0.001"
+    },
+    {
+      "id": "m7",
+      "customer_id": "c7",
+      "campaign_id": "welcome-v1",
+      "sent_at": "2026-11-10T08:00:00Z",
+      "provider_id": "provider-7",
+      "sending_cost": "0.001"
+    },
+    {
+      "id": "m8",
+      "customer_id": "c8",
+      "campaign_id": "autumn-newsletter",
+      "sent_at": "2026-11-10T08:00:00Z",
+      "provider_id": "provider-8",
+      "sending_cost": "0.001"
+    },
+    {
+      "id": "m9",
+      "customer_id": "c9",
+      "campaign_id": "welcome-v1",
+      "sent_at": "2026-11-10T08:00:00Z",
+      "provider_id": "provider-9",
+      "sending_cost": "0.001"
+    },
+    {
+      "id": "m10",
+      "customer_id": "c10",
+      "campaign_id": "autumn-newsletter",
+      "sent_at": "2026-11-10T08:00:00Z",
+      "provider_id": "provider-10",
+      "sending_cost": "0.001"
+    }
+  ],
+  "events": [
+    {
+      "id": "e1-delivered",
+      "kind": "delivered",
+      "customer_id": "c1",
+      "message_id": "m1",
+      "occurred_at": "2026-11-19T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e1-opened",
+      "kind": "opened",
+      "customer_id": "c1",
+      "message_id": "m1",
+      "occurred_at": "2026-11-19T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e1-clicked",
+      "kind": "clicked",
+      "customer_id": "c1",
+      "message_id": "m1",
+      "occurred_at": "2026-11-19T09:05:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e2-delivered",
+      "kind": "delivered",
+      "customer_id": "c2",
+      "message_id": "m2",
+      "occurred_at": "2026-11-19T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e2-opened",
+      "kind": "opened",
+      "customer_id": "c2",
+      "message_id": "m2",
+      "occurred_at": "2026-11-19T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e2-clicked",
+      "kind": "clicked",
+      "customer_id": "c2",
+      "message_id": "m2",
+      "occurred_at": "2026-11-19T09:05:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e3-delivered",
+      "kind": "delivered",
+      "customer_id": "c3",
+      "message_id": "m3",
+      "occurred_at": "2026-11-19T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e3-opened",
+      "kind": "opened",
+      "customer_id": "c3",
+      "message_id": "m3",
+      "occurred_at": "2026-11-19T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e4-delivered",
+      "kind": "delivered",
+      "customer_id": "c4",
+      "message_id": "m4",
+      "occurred_at": "2026-11-19T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e4-opened",
+      "kind": "opened",
+      "customer_id": "c4",
+      "message_id": "m4",
+      "occurred_at": "2026-11-19T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e4-clicked",
+      "kind": "clicked",
+      "customer_id": "c4",
+      "message_id": "m4",
+      "occurred_at": "2026-11-19T09:05:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e5-delivered",
+      "kind": "delivered",
+      "customer_id": "c5",
+      "message_id": "m5",
+      "occurred_at": "2026-11-19T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e5-opened",
+      "kind": "opened",
+      "customer_id": "c5",
+      "message_id": "m5",
+      "occurred_at": "2026-11-19T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e5-clicked",
+      "kind": "clicked",
+      "customer_id": "c5",
+      "message_id": "m5",
+      "occurred_at": "2026-11-19T09:05:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e6-delivered",
+      "kind": "delivered",
+      "customer_id": "c6",
+      "message_id": "m6",
+      "occurred_at": "2026-11-19T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e6-opened",
+      "kind": "opened",
+      "customer_id": "c6",
+      "message_id": "m6",
+      "occurred_at": "2026-11-19T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e7-delivered",
+      "kind": "delivered",
+      "customer_id": "c7",
+      "message_id": "m7",
+      "occurred_at": "2026-11-10T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e7-opened",
+      "kind": "opened",
+      "customer_id": "c7",
+      "message_id": "m7",
+      "occurred_at": "2026-11-10T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e7-clicked",
+      "kind": "clicked",
+      "customer_id": "c7",
+      "message_id": "m7",
+      "occurred_at": "2026-11-10T09:05:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e8-delivered",
+      "kind": "delivered",
+      "customer_id": "c8",
+      "message_id": "m8",
+      "occurred_at": "2026-11-10T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e8-opened",
+      "kind": "opened",
+      "customer_id": "c8",
+      "message_id": "m8",
+      "occurred_at": "2026-11-10T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e8-clicked",
+      "kind": "clicked",
+      "customer_id": "c8",
+      "message_id": "m8",
+      "occurred_at": "2026-11-10T09:05:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e9-delivered",
+      "kind": "delivered",
+      "customer_id": "c9",
+      "message_id": "m9",
+      "occurred_at": "2026-11-10T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e9-opened",
+      "kind": "opened",
+      "customer_id": "c9",
+      "message_id": "m9",
+      "occurred_at": "2026-11-10T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e10-delivered",
+      "kind": "delivered",
+      "customer_id": "c10",
+      "message_id": "m10",
+      "occurred_at": "2026-11-10T08:01:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e10-opened",
+      "kind": "opened",
+      "customer_id": "c10",
+      "message_id": "m10",
+      "occurred_at": "2026-11-10T09:00:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "e10-clicked",
+      "kind": "clicked",
+      "customer_id": "c10",
+      "message_id": "m10",
+      "occurred_at": "2026-11-10T09:05:00Z",
+      "source": "fixture"
+    },
+    {
+      "id": "view-c4",
+      "kind": "viewed",
+      "customer_id": "c4",
+      "occurred_at": "2026-11-20T11:00:00Z",
+      "properties": {
+        "product_id": "p3"
+      }
+    },
+    {
+      "id": "sub-c6",
+      "kind": "subscribed",
+      "customer_id": "c6",
+      "occurred_at": "2026-11-20T11:30:00Z"
+    }
+  ],
+  "workflows": [
+    {
+      "workflow_id": "welcome-v1",
+      "queued": 2,
+      "failed": 0,
+      "completed": 10
+    }
+  ],
+  "coverage": {
+    "customers": true,
+    "products": true,
+    "orders": true,
+    "messages": true,
+    "events": true,
+    "workflows": true
+  },
+  "warnings": [
+    "Synthetic demo data. No live client records were accessed."
+  ],
+  "source": "fixture"
+}

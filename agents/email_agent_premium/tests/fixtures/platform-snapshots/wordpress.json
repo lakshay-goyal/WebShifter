@@ -1,0 +1,132 @@
+{
+    "tenant_id": "wp-demo",
+    "collected_at": "2026-11-20T12:05:00Z",
+    "customers": [
+        {
+            "id": "1",
+            "email": "consented@example.test",
+            "first_name": "Consented",
+            "marketing_consent": true,
+            "suppressed": false,
+            "traits": {},
+            "consent_updated_at": "2026-11-01T00:00:00Z"
+        },
+        {
+            "id": "2",
+            "email": "unknown@example.test",
+            "first_name": "Unknown",
+            "marketing_consent": null,
+            "suppressed": false,
+            "traits": {}
+        },
+        {
+            "id": "3",
+            "email": "withdrawn@example.test",
+            "first_name": "Withdrawn",
+            "marketing_consent": false,
+            "suppressed": false,
+            "traits": {}
+        }
+    ],
+    "products": [
+        {
+            "id": "101",
+            "title": "Synthetic Ceramic Cup",
+            "url": "https://wordpress.example.test/products/101",
+            "price": "24.00",
+            "currency": "USD",
+            "inventory": 12,
+            "available": true,
+            "categories": [
+                "drinkware"
+            ],
+            "replenishment_days": 30
+        },
+        {
+            "id": "102",
+            "title": "Synthetic Gift Set",
+            "url": "https://wordpress.example.test/products/102",
+            "price": "36.00",
+            "currency": "USD",
+            "inventory": null,
+            "available": true,
+            "categories": [
+                "drinkware"
+            ],
+            "replenishment_days": 30
+        }
+    ],
+    "orders": [
+        {
+            "id": "501",
+            "customer_id": "1",
+            "occurred_at": "2026-11-19T10:00:00Z",
+            "total": "24.00",
+            "refunded": "0.00",
+            "discount": "0.00",
+            "currency": "USD",
+            "product_ids": [
+                "101"
+            ],
+            "status": "paid"
+        }
+    ],
+    "messages": [
+        {
+            "id": "wordpress-email:message-1",
+            "customer_id": "1",
+            "campaign_id": "welcome-v1",
+            "sent_at": "2026-11-19T08:00:00Z",
+            "category": "marketing",
+            "workflow_id": "welcome-v1",
+            "template_version": "published-v1",
+            "provider_id": "provider-1"
+        }
+    ],
+    "events": [
+        {
+            "id": "wordpress-email-event:event-0",
+            "kind": "delivered",
+            "occurred_at": "2026-11-19T09:00:00Z",
+            "customer_id": "1",
+            "message_id": "wordpress-email:message-1",
+            "campaign_id": "welcome-v1",
+            "source": "wordpress-email",
+            "properties": {}
+        },
+        {
+            "id": "wordpress-email-event:event-1",
+            "kind": "delayed",
+            "occurred_at": "2026-11-19T09:00:00Z",
+            "customer_id": "1",
+            "message_id": "wordpress-email:message-1",
+            "campaign_id": "welcome-v1",
+            "source": "wordpress-email",
+            "properties": {}
+        },
+        {
+            "id": "wordpress-email-event:event-2",
+            "kind": "unsubscribed",
+            "occurred_at": "2026-11-19T09:00:00Z",
+            "customer_id": "1",
+            "message_id": "wordpress-email:message-1",
+            "campaign_id": "welcome-v1",
+            "source": "wordpress-email",
+            "properties": {}
+        }
+    ],
+    "workflows": [],
+    "coverage": {
+        "customers": true,
+        "products": true,
+        "orders": true,
+        "messages": true,
+        "events": true,
+        "workflows": false
+    },
+    "warnings": [
+        "History is limited to the configured retained window. Guest orders have customer ID 0 and cannot establish a marketing audience.",
+        "Unmanaged stock quantities remain unknown; those products are not eligible for inventory-verified recommendations."
+    ],
+    "source": "wordpress-email_agent_premium"
+}
