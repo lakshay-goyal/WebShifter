@@ -21,7 +21,7 @@ project in plain language and points to the file for each feature.
 ## Run the offline example
 
 ```bash
-cd "/Users/lakshay/Desktop/agency/website/Whatsapp Agent Premium"
+cd "$(git rev-parse --show-toplevel)"
 uv sync --frozen --extra dev
 uv run --frozen whatsapp-premium demo
 ```
