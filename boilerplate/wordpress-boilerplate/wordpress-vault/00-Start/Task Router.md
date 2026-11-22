@@ -48,3 +48,7 @@ Search results are compiled context. Read the cited implementation/current offic
 [[01-Repository/Code Navigation and Naming]] explains the feature folders, current source names and newcomer reading order.
 
 - [[01-Repository/WhatsApp Agent Premium Integration]] — managed Premium dashboard, evidence feed and activation boundaries.
+
+## Premium email management — 2026-11-22
+
+[[01-Repository/Email Agent Premium Bridge]] owns the optional hosted-agent dashboard, authenticated feed, reports, campaigns and experiments.

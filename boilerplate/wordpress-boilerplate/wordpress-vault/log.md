@@ -267,3 +267,7 @@ Grouped feature source by responsibility, renamed ambiguous marketing files/clas
 ## [2026-11-22] implementation | WhatsApp Agent Premium bridge
 
 Added the optional Premium dashboard and authenticated retained-evidence feed. See [[01-Repository/WhatsApp Agent Premium Integration]] for source scope, send ownership and external activation requirements. Existing deterministic flow editing remains available.
+
+## [2026-11-22] implementation | Email Agent Premium plugin bridge
+
+Added [[01-Repository/Email Agent Premium Bridge]] for the separately hosted Python service. The optional plugin keeps verified tenant identity, server-only credentials, consent/suppression, explicit approvals and schedule ownership. It preserves existing static authoring and transactional runtimes. Local source/test evidence is recorded in the integration guide; no live provider/store activation is claimed.

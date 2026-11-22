@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/client.schema.json",
+  "name": "example-email-premium",
+  "extends": "../../agency.config.json",
+  "include": [
+    "email-agent-premium"
+  ],
+  "settings": {
+    "email-agent-premium": {
+      "enabled": false,
+      "complete_email_ledger": false
+    }
+  },
+  "notes": "Selectable premium integration. Configure client-owned service URL, tenant, operator/feed secrets; server and dashboard enable gates remain off until acceptance."
+}

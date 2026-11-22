@@ -638,6 +638,137 @@
         "TenantBoundPremiumApiClient",
         "executeAllowedOperation"
       ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "modules/email-agent-premium/email-agent-premium.php",
+      "purpose": "Premium email integration: email agent premium.",
+      "symbols": []
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "modules/email-agent-premium/src/premium-command-controller.php",
+      "purpose": "Premium email integration: premium command controller.",
+      "symbols": [
+        "PremiumPermissions",
+        "canManage",
+        "canMarket",
+        "requireFormPermission",
+        "PremiumCommandController",
+        "__construct",
+        "execute"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "modules/email-agent-premium/src/premium-connection-and-http-client.php",
+      "purpose": "Premium email integration: premium connection and http client.",
+      "symbols": [
+        "PremiumHttpTransport",
+        "request",
+        "WordPressPremiumHttpTransport",
+        "request",
+        "PremiumConnection",
+        "__construct",
+        "configured",
+        "headers",
+        "verifySnapshotToken",
+        "publicMetadata",
+        "PremiumApiClient",
+        "__construct",
+        "execute"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "modules/email-agent-premium/src/premium-dashboard-controller.php",
+      "purpose": "Premium email integration: premium dashboard controller.",
+      "symbols": [
+        "PremiumDashboardController",
+        "__construct",
+        "register",
+        "form",
+        "jsonFields",
+        "idField",
+        "table",
+        "metrics",
+        "reportSummary",
+        "result",
+        "render"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "modules/email-agent-premium/src/premium-feedback-and-scheduled-jobs.php",
+      "purpose": "Premium email integration: premium feedback and scheduled jobs.",
+      "symbols": [
+        "PremiumFeedbackSynchronizer",
+        "__construct",
+        "synchronize",
+        "PremiumScheduledJobs",
+        "__construct",
+        "queuePrivacyErasure",
+        "processProtections",
+        "tick"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "modules/email-agent-premium/src/premium-snapshot-producer.php",
+      "purpose": "Premium email integration: premium snapshot producer.",
+      "symbols": [
+        "PremiumCommerceSource",
+        "customers",
+        "products",
+        "orders",
+        "WordPressWooPremiumCommerceSource",
+        "customers",
+        "products",
+        "orders",
+        "PremiumSnapshotProducer",
+        "__construct",
+        "allRecords",
+        "collect"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "modules/email-agent-premium/src/premium-state-repository.php",
+      "purpose": "Premium email integration: premium state repository.",
+      "symbols": [
+        "PremiumStateStorage",
+        "state",
+        "save",
+        "acquireLock",
+        "releaseLock",
+        "WordPressPremiumStateRepository",
+        "state",
+        "save",
+        "acquireLock",
+        "releaseLock"
+      ]
+    },
+    {
+      "feature": "email-agent-premium",
+      "path": "modules/email-agent-premium/src/premium-wordpress-plugin.php",
+      "purpose": "Premium email integration: premium wordpress plugin.",
+      "symbols": [
+        "PremiumPluginFactory",
+        "connection",
+        "create",
+        "PremiumWordPressPlugin",
+        "__construct",
+        "register",
+        "initializeScheduledJobs",
+        "registerSourceRoute",
+        "canReadSourceSnapshot",
+        "sourceSnapshot",
+        "recordVerifiedInteraction",
+        "captureConsentChange",
+        "captureConsentedProductView",
+        "eraseLocalAndQueueRemote",
+        "erasePersonalData"
+      ]
     }
   ]
 }

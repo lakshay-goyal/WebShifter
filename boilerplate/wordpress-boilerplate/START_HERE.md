@@ -18,6 +18,10 @@ This repository builds a WordPress/WooCommerce site from selectable service modu
 | Platform background | [Knowledge vault](wordpress-vault/00-Start/Home.md) |
 
 
+## Premium email management
+
+Use [Email Agent Premium](docs/email-agent-premium.md) for the optional `email_agent_premium` integration: recurring reports, customer intelligence, reviewed campaigns and experiments backed by the hosted Python service.
+
 ## The folders in plain language
 
 - `modules/<feature>`: editable feature source, configuration manifest and operator README. The three marketing modules keep their PHP implementations in `src/`, browser editors in `assets/`, checks in `tests/`, and package tools in `bin/`.
