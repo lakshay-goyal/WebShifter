@@ -143,3 +143,9 @@ When the client scope includes email marketing, read `docs/email-runtime-profile
 ## Client-owned WhatsApp support
 
 When scope includes a WhatsApp chatbot or support inbox, read `docs/whatsapp-runtime-profile.md` before generating output with whatsapp_agent and `docs/whatsapp-automation.md` for activation. Use the client-owned Cloud API credential setup, persisted draft/published editor and signed webhook runtime. Preserve client dashboard edits, pinned live versions, human takeover, service-window checks and tenant isolation. Lookup/identity/action boundaries remain unavailable-to-human until a separately reviewed server adapter exists; never substitute fixture values or claim template approval. Real Meta delivery and platform installation require client acceptance evidence.
+
+## Code navigation and naming
+
+- Read `START_HERE.md` and `docs/code-organization-and-naming.md` before changing marketing code. Keep the code map and affected documentation current when moving or renaming a feature.
+- Prefer names that state the domain and action: `recordEmailSnapshotBeforeSending`, `WhatsAppConversationRecordRepository`, and `incoming-email-query-receiver.php`. Preserve framework entry names and public provider/storage contracts.
+- Keep generated output and dated evidence separate from editable source; follow the ownership map rather than adding new catch-all utilities.

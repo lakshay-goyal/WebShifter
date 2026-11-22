@@ -1,5 +1,7 @@
 # WordPress commerce starter
 
+New to this repository? Open **[START_HERE.md](START_HERE.md)** for the folder map, agent-to-runtime walkthrough, feature entry points and naming guide. Use `bun run code:find email` to locate code by purpose.
+
 A Bun workspace monorepo for WordPress/WooCommerce stores, using the sibling
 Shopify starter's visual system and storefront composition. Native WordPress
 owns the Site Editor, content and administration; WooCommerce owns products,
@@ -178,3 +180,5 @@ bun run harness:test
 Python 3.10+ on macOS/Linux is required for local harness tools. The harness records
 and validates evidence; the coding agent executes application/provider/browser work.
 Existing template content is not certified dashboard-editable by installing the harness.
+
+WhatsApp Premium adds the optional Python-backed reporting, reviewed outreach and assistance integration. See [setup and activation](docs/whatsapp-agent-premium.md).

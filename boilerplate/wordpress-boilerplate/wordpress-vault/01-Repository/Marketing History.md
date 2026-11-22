@@ -5,7 +5,7 @@ updated: "2026-11-22"
 status: "guidance"
 summary: "Persisted marketing edits, engagement records, verified contact linking and explicit staff access."
 sources: []
-repo_paths: ["docs/marketing-history.md", "modules/marketing-data/marketing-data.php", "modules/marketing-data/ledger.php"]
+repo_paths: ["docs/marketing-history.md", "modules/marketing-data/src/customer-marketing-history-wordpress-plugin.php", "modules/marketing-data/src/email-message-history-ledger.php"]
 tags: ["marketing", "email", "whatsapp"]
 api_versions: []
 ---

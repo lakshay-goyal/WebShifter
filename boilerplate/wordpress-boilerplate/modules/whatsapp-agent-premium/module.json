@@ -1,0 +1,68 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "whatsapp-agent-premium",
+  "name": "WhatsApp Agent Premium",
+  "version": "1.0.0",
+  "description": "Secure connection to the managed Python Premium agent for recurring reports, reviewed outreach and customer assistance.",
+  "category": "integration",
+  "type": "mu-plugin",
+  "entry": "whatsapp-agent-premium.php",
+  "requires": [
+    "core",
+    "whatsapp-automation"
+  ],
+  "recommends": [
+    "woocommerce"
+  ],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": [
+    "whatsapp",
+    "premium",
+    "reports",
+    "ai"
+  ],
+  "docs": "README.md",
+  "settings": {
+    "api_url": {
+      "type": "string",
+      "default": "",
+      "label": "Premium API HTTPS base URL",
+      "description": "Premium API HTTPS base URL. Configure on the server for this client installation.",
+      "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_API_URL"
+    },
+    "tenant_id": {
+      "type": "string",
+      "default": "",
+      "label": "Premium client ID",
+      "description": "Premium client ID. Configure on the server for this client installation.",
+      "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_TENANT_ID"
+    },
+    "viewer_token": {
+      "type": "string",
+      "default": "",
+      "label": "Premium read-only token",
+      "description": "Premium read-only token. Configure on the server for this client installation.",
+      "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_VIEWER_TOKEN",
+      "sensitive": true
+    },
+    "operator_token": {
+      "type": "string",
+      "default": "",
+      "label": "Premium operator token",
+      "description": "Premium operator token. Configure on the server for this client installation.",
+      "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_OPERATOR_TOKEN",
+      "sensitive": true
+    },
+    "feed_token": {
+      "type": "string",
+      "default": "",
+      "label": "Independent store data feed token",
+      "description": "Independent store data feed token. Configure on the server for this client installation.",
+      "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_FEED_TOKEN",
+      "sensitive": true
+    }
+  },
+  "presets": {}
+}

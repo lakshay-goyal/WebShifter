@@ -19,8 +19,8 @@ The module creates its InnoDB record table lazily on init, because loader module
 Read [the runtime authoring profile](whatsapp-runtime-profile.md). Produce a bundle directly from its canonical agent directory, then validate it:
 
 ```sh
-php modules/whatsapp-automation/bin/export.php /private/path/to/client-package /private/path/to/new-bundle.json
-php modules/whatsapp-automation/bin/validate.php /private/path/to/runtime-bundle.json
+php modules/whatsapp-automation/bin/export-whatsapp-workflow-package.php /private/path/to/client-package /private/path/to/new-bundle.json
+php modules/whatsapp-automation/bin/validate-whatsapp-workflow-package.php /private/path/to/runtime-bundle.json
 ```
 
 The runtime bundle contains profile, graph, messages and templates; it is not the agent's handoff metadata file. Clients can import/save, edit messages/choices/links, preview, download the edited draft and publish from Tools → WhatsApp Support.
@@ -39,7 +39,7 @@ Removing the selected module stops its hooks but deliberately leaves its data ta
 
 Delivery timeouts/crashes are held for review, not automatically replayed. Recovery requires stopping the old worker and checking Meta records. Outside the service window the chatbot cannot send ordinary replies or auto-follow-ups. Draft templates are retained but not submitted/sent. There is no automatic WooCommerce identity matching or private commerce action.
 
-Local checks: PHP syntax, `php modules/whatsapp-automation/tests/engine.php`, module/all-module lint, blocks validation, isolated WordPress integration and browser save/readback. See [verification](whatsapp-verification.md). The isolated integration test is destructive to its own test table and refuses ordinary client URLs; never run it on a client site.
+Local checks: PHP syntax, `php modules/whatsapp-automation/tests/whatsapp-workflow-engine-regression-tests.php`, module/all-module lint, blocks validation, isolated WordPress integration and browser save/readback. See [verification](whatsapp-verification.md). The isolated integration test is destructive to its own test table and refuses ordinary client URLs; never run it on a client site.
 
 ## Marketing history update — 2026-11-22
 

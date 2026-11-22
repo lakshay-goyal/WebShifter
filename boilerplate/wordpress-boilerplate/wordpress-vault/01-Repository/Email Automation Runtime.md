@@ -5,7 +5,7 @@ updated: "2026-11-22"
 status: "implemented"
 summary: "Optional execution of a reviewed static email package for customers verified at event time, with client activation and live acceptance still required."
 sources: []
-repo_paths: ["docs/email-editor.md", "modules/email-automation/README.md", "docs/email-runtime-profile.md", "modules/email-automation/email-automation.php"]
+repo_paths: ["docs/email-editor.md", "modules/email-automation/README.md", "docs/email-runtime-profile.md", "modules/email-automation/src/email-automation-wordpress-plugin.php"]
 tags: ["email", "repository"]
 api_versions: []
 ---

@@ -48,7 +48,9 @@
     "harness:readiness": "python3 .agents/harness/cli.py validate-readiness",
     "harness:content": "python3 .agents/harness/cli.py inventory-content",
     "harness:quality": "python3 .agents/harness/cli.py validate-quality",
-    "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design"
+    "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design",
+    "code:map": "node bin/show-repository-code-map.mjs",
+    "code:find": "node bin/show-repository-code-map.mjs --find"
   },
   "engines": {
     "node": ">=22"

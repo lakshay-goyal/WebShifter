@@ -14,7 +14,7 @@ Read [the runtime profile](../../docs/email-runtime-profile.md) before generatin
 ## Client build procedure
 
 1. Scaffold a separate client repository. Generate the client's sequences/templates using the runtime profile and complete the agent's profile, plan and release review gates.
-2. Import its exported bundle JSON through **Tools → Email Marketing**, or deploy its canonical output directory outside the public web tree, with read permissions restricted to the application/operator. Run `php modules/email-automation/bin/validate.php /private/path/to/package` before activating.
+2. Import its exported bundle JSON through **Tools → Email Marketing**, or deploy its canonical output directory outside the public web tree, with read permissions restricted to the application/operator. Run `php modules/email-automation/bin/validate-email-workflow-package.php /private/path/to/package` before activating.
 3. Select the module in that client's composition: `bun run agency enable email-automation --config config/clients/<client>.json`. Set its settings in that client's config. In a scaffolded client, edit its own `agency.config.json` instead. Run `bun run agency sync`; the generated loader owns activation.
 4. Configure the existing Email Delivery module with the client's SMTP/sending provider and verified sender domain. Configure a real server cron for Action Scheduler/WP-Cron. WP-Cron alone runs only when site traffic wakes it.
 5. Open **Tools → Email Marketing** to edit content, template design, sender details and sequences. Save, preview and publish; then explicitly activate the published version. Follow [the editor guide](../../docs/email-editor.md) for storage, review and rollback.
@@ -45,7 +45,7 @@ The module supplies customer/store variables, the configured postal address, and
 
 Jobs use WooCommerce Action Scheduler where available, otherwise WP-Cron. A persistent step record prevents duplicate sends. Rejected SMTP calls retry three times total with 1- and 2-minute backoff. If sending throws or the process dies during submission, the step is held for operator review to avoid duplicates. A recorded send can advance after a scheduling failure without resending. Work more than six hours late exits. Inspect `agency_email_step_*` options and `agency_log` when recovering jobs; check the provider first. Provider acceptance does not prove inbox delivery. Keep dedupe records for the campaign lifetime and include this feature's account metadata, options, scheduled jobs and provider logs in client-specific privacy/export/deletion and retention procedures.
 
-Local tests: `php modules/email-automation/tests/editor.php` (includes the runtime checks), `bun run agency lint email-automation`, `bun run blocks:validate`, and PHP syntax lint. The runtime test uses boundary doubles; it does not certify live WooCommerce checkout or SMTP delivery.
+Local tests: `php modules/email-automation/tests/email-editor-and-delivery-regression-tests.php` (includes the runtime checks), `bun run agency lint email-automation`, `bun run blocks:validate`, and PHP syntax lint. The runtime test uses boundary doubles; it does not certify live WooCommerce checkout or SMTP delivery.
 
 ## Local verification record — 2026-11-21
 
@@ -54,3 +54,17 @@ Fourteen checks passed against the real module with WordPress boundary doubles: 
 ## Marketing history integration
 
 This module now requires `marketing-data`. See [the history guide](../../docs/marketing-history.md) for reports, provider callbacks, explicit staff access and account linking. WhatsApp adds a separate consented, reviewed, provider-approved template campaign composer. Existing sending activation remains explicit.
+
+## Source navigation
+
+The stable `email-automation.php` entry loads the named WordPress implementation in `src/`. Edit source here, then regenerate the client module loader.
+
+| Source | Responsibility |
+| --- | --- |
+| [email-automation-wordpress-plugin.php](src/email-automation-wordpress-plugin.php) | Register authenticated WordPress/WooCommerce event sources, consent settings and scheduled email delivery. |
+| [email-editor-workspace-repository.php](src/email-editor-workspace-repository.php) | Save versioned client email drafts, imports, published revisions and restores without overwriting concurrent edits. |
+| [email-template-and-sequence-dashboard.php](src/email-template-and-sequence-dashboard.php) | Register the WordPress email editor screen and authorize draft editing, preview, publishing and activation. |
+| [email-template-and-sequence-draft-compiler.php](src/email-template-and-sequence-draft-compiler.php) | Validate editable email templates/design and compile deterministic sequence definitions for delivery. |
+| [email-workflow-package-validation.php](src/email-workflow-package-validation.php) | Validate the supported static email package and safely render customer template values. |
+
+Browser editor files live in `assets/`; regression checks live in `tests/`; package validation/export tools live in `bin/` where present. Use `bun run code:find email` from the root. Read [the naming guide](../../docs/code-organization-and-naming.md).

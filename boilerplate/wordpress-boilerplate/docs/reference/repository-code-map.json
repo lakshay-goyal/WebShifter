@@ -1,0 +1,643 @@
+{
+  "platform": "WordPress",
+  "updated": "2026-11-22",
+  "files": [
+    {
+      "feature": "repository overview",
+      "path": "agency.config.json",
+      "purpose": "Select service modules and per-project settings.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "modules",
+      "purpose": "Editable service-module source, manifests, operator documentation and tests.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "wordpress/themes/agency-block-theme",
+      "purpose": "Editable storefront presentation, templates, patterns and Site Editor configuration.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "wordpress/site/web/app/mu-plugins",
+      "purpose": "Generated loader and module copies; regenerate from modules instead of editing here.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "bin",
+      "purpose": "Composition/scaffolding/development commands and the code navigation tool.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "infrastructure",
+      "purpose": "Local runtime configuration, deployment and integration checks.",
+      "symbols": []
+    },
+    {
+      "feature": "repository overview",
+      "path": "context",
+      "purpose": "Project intake and generated delivery records; private client inputs belong in a separate client repository.",
+      "symbols": []
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/assets/email-template-and-sequence-visual-editor.mjs",
+      "purpose": "Render and edit email content, design, sender settings and sequences in the client browser.",
+      "symbols": [
+        "escapeEmailEditorHtml",
+        "cloneEmailEditorDocument",
+        "createEmailEditorRecordId",
+        "DEFAULT_EMAIL_EDITOR_DESIGN",
+        "events",
+        "css",
+        "mountEmailTemplateAndSequenceEditor"
+      ]
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/assets/initialize-email-template-and-sequence-editor.mjs",
+      "purpose": "Mount the shared email visual editor using the authorized WordPress page state and endpoint.",
+      "symbols": [
+        "root"
+      ]
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/bin/validate-email-workflow-package.php",
+      "purpose": "Validate or export supported email-automation authoring packages before client import.",
+      "symbols": []
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/email-automation.php",
+      "purpose": "Stable WordPress module entry: load the named plugin implementation from src/.",
+      "symbols": []
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/src/email-automation-wordpress-plugin.php",
+      "purpose": "Register authenticated WordPress/WooCommerce event sources, consent settings and scheduled email delivery.",
+      "symbols": [
+        "EmailAutomationWordPressPlugin",
+        "registerWordPressHooks",
+        "loadPublishedOrConfiguredEmailPackage",
+        "enrollVerifiedCustomerAfterLogin",
+        "enrollVerifiedCustomerFromCustomEvent",
+        "captureWooCommerceStoreApiOrderEvent",
+        "captureVerifiedCustomerOrderEvent",
+        "cancelRecoverySequencesAfterPayment",
+        "recordAuthenticatedCartActivity",
+        "captureAuthenticatedCartActivity",
+        "captureAuthenticatedCheckoutActivity",
+        "enrollCustomerInMatchingEmailSequences",
+        "scheduleEmailSequenceStep",
+        "processScheduledEmailSequenceStep",
+        "createSignedEmailPreferencesUrl",
+        "handleEmailPreferencesRequest",
+        "renderEmailMarketingConsentSettings",
+        "saveCustomerEmailMarketingConsent"
+      ]
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/src/email-editor-workspace-repository.php",
+      "purpose": "Save versioned client email drafts, imports, published revisions and restores without overwriting concurrent edits.",
+      "symbols": [
+        "EmailMarketingWorkspaceRepository",
+        "loadStoredEmailEditorWorkspace",
+        "loadEmailEditorWorkspace",
+        "runWithExclusiveWorkerLock",
+        "saveEmailWorkspaceIfVersionMatches",
+        "saveEmailEditorDraft",
+        "importAgentPackageIntoEmailDraft",
+        "publishSavedWorkflowDraft",
+        "restorePublishedRevisionIntoDraft",
+        "setWorkflowSendingEnabled"
+      ]
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/src/email-template-and-sequence-dashboard.php",
+      "purpose": "Register the WordPress email editor screen and authorize draft editing, preview, publishing and activation.",
+      "symbols": [
+        "EmailMarketingDashboardController",
+        "currentUserCanAccessMarketingDashboard",
+        "requireMarketingEditorAccess",
+        "registerWordPressHooks",
+        "enqueueMarketingEditorAssets",
+        "renderMarketingDashboardPage",
+        "handleMarketingDashboardFormSubmission"
+      ]
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/src/email-template-and-sequence-draft-compiler.php",
+      "purpose": "Validate editable email templates/design and compile deterministic sequence definitions for delivery.",
+      "symbols": [
+        "EmailTemplateAndSequenceDraftCompiler",
+        "html",
+        "validateEmailSenderAndDeliverySettings",
+        "empty",
+        "validateEmailTemplateDesign",
+        "createEmailEditorDraftFromAgentPackage",
+        "validateEmailEditorIdentifier",
+        "validateEmailEditorText",
+        "escapeEmailHtmlValue",
+        "escapeEmailTemplateHtml",
+        "validateEmailEditorLinkUrl",
+        "validateEmailTemplateHtmlSafety",
+        "buildEmailUnsubscribeFooterText",
+        "compileEditableEmailTemplate",
+        "compileEmailEditorDraftForDelivery",
+        "renderEmailTemplateDraftPreview"
+      ]
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/src/email-workflow-package-validation.php",
+      "purpose": "Validate the supported static email package and safely render customer template values.",
+      "symbols": [
+        "EmailWorkflowPackageValidator",
+        "parseEmailSequenceDelayInSeconds",
+        "renderEmailTemplateWithCustomerValues",
+        "loadEmailAutomationPackageFromDirectory",
+        "validateEmailAutomationRuntimePackage"
+      ]
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/tests/email-editor-and-delivery-regression-tests.php",
+      "purpose": "Regression checks for email-automation; exercise synthetic data and mocked provider boundaries.",
+      "symbols": [
+        "current_user_can",
+        "wp_die",
+        "check_admin_referer",
+        "wp_cache_delete",
+        "add_filter",
+        "remove_filter"
+      ]
+    },
+    {
+      "feature": "email-automation",
+      "path": "modules/email-automation/tests/email-sequence-runtime-regression-tests.php",
+      "purpose": "Regression checks for email-automation; exercise synthetic data and mocked provider boundaries.",
+      "symbols": [
+        "WP_User",
+        "agency_config",
+        "agency_setting",
+        "agency_log",
+        "add_action",
+        "remove_action",
+        "get_current_user_id",
+        "get_user_by",
+        "get_user_meta",
+        "update_user_meta",
+        "add_option",
+        "get_option",
+        "update_option",
+        "delete_option",
+        "wp_next_scheduled",
+        "wp_schedule_single_event",
+        "is_email",
+        "get_bloginfo",
+        "home_url",
+        "apply_filters",
+        "wp_salt",
+        "add_query_arg",
+        "wp_generate_uuid4",
+        "wc_get_cart_url",
+        "get_woocommerce_currency",
+        "WC",
+        "get_cart_contents_count",
+        "get_total",
+        "wp_mail",
+        "check"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/assets/initialize-whatsapp-workflow-editor.mjs",
+      "purpose": "Mount the shared WhatsApp visual editor and submit draft changes to the WordPress dashboard endpoint.",
+      "symbols": [
+        "root",
+        "initial",
+        "payload",
+        "form"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/assets/whatsapp-chatbot-visual-workflow-editor.mjs",
+      "purpose": "Render the editable chatbot map, message/choice controls and local conversation preview.",
+      "symbols": [
+        "mountWhatsAppChatbotWorkflowEditor"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/assets/whatsapp-chatbot-workflow-engine.mjs",
+      "purpose": "Validate chatbot graphs and deterministically resolve prompts, choices, state transitions and Meta event payloads.",
+      "symbols": [
+        "idPattern",
+        "isValidWhatsAppWorkflowIdentifier",
+        "isPlainWhatsAppWorkflowObject",
+        "requireValidWhatsAppWorkflowCondition",
+        "countUnicodeCharacters",
+        "validateWhatsAppChatbotWorkflowPackage",
+        "redactSensitiveWhatsAppCustomerText",
+        "canSendWhatsAppCustomerServiceReply",
+        "renderWhatsAppChatbotMessage",
+        "buildWhatsAppCloudApiMessagePayload",
+        "advanceWhatsAppChatbotConversation",
+        "parseMetaWhatsAppWebhookEvents",
+        "resolveWhatsAppMessageDeliveryStatus",
+        "resolveAuthoritativeWhatsAppOptionSelection"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/bin/export-whatsapp-workflow-package.php",
+      "purpose": "Validate or export supported whatsapp-automation authoring packages before client import.",
+      "symbols": []
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/bin/validate-whatsapp-workflow-package.php",
+      "purpose": "Validate or export supported whatsapp-automation authoring packages before client import.",
+      "symbols": []
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/src/approved-whatsapp-template-campaigns.php",
+      "purpose": "Validate current Meta-approved text templates, record explicit consent and prepare reviewed campaigns.",
+      "symbols": [
+        "ApprovedWhatsAppTemplateCampaignManager",
+        "compileApprovedWhatsAppTextTemplate",
+        "recordWhatsAppMarketingConsent",
+        "createApprovedWhatsAppCampaignReview"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/src/whatsapp-automation-wordpress-plugin.php",
+      "purpose": "Register Meta verification/webhook routes, initialize WhatsApp storage and schedule queue/retention workers.",
+      "symbols": [
+        "WhatsAppAutomationWordPressPlugin",
+        "registerWordPressHooks",
+        "initializeDatabaseAndScheduledJobs",
+        "registerMarketingRestApiRoutes",
+        "readMetaWebhookVerificationParameter",
+        "verifyMetaWebhookChallengePermission",
+        "respondToMetaWebhookVerificationChallenge",
+        "serveMetaVerificationChallengeAsPlainText",
+        "verifyMetaWebhookSignaturePermission",
+        "captureVerifiedMetaWebhookEvents",
+        "processPendingProviderMessages",
+        "runWhatsAppHistoryRetention"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/src/whatsapp-chatbot-workflow-engine.php",
+      "purpose": "Validate chatbot graphs and deterministically resolve prompts, choices, state transitions and Meta event payloads.",
+      "symbols": [
+        "WhatsAppChatbotWorkflowEngine",
+        "requireValidWhatsAppWorkflowCondition",
+        "isValidWhatsAppWorkflowIdentifier",
+        "getCurrentTimeInMilliseconds",
+        "serializeWhatsAppWorkflowForFingerprint",
+        "countUnicodeCharacters",
+        "listWhatsAppWorkflowStepDestinations",
+        "validateWhatsAppChatbotWorkflowPackage",
+        "redactSensitiveWhatsAppCustomerText",
+        "canSendWhatsAppCustomerServiceReply",
+        "renderWhatsAppChatbotMessage",
+        "buildWhatsAppCloudApiMessagePayload",
+        "advanceWhatsAppChatbotConversation",
+        "parseMetaWhatsAppWebhookEvents",
+        "resolveWhatsAppMessageDeliveryStatus",
+        "resolveAuthoritativeWhatsAppOptionSelection"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/src/whatsapp-cloud-api-client.php",
+      "purpose": "Encrypt provider credentials, verify signatures and call the client-owned WhatsApp Cloud API.",
+      "symbols": [
+        "WhatsAppCloudApiClient",
+        "deriveWhatsAppCredentialEncryptionKey",
+        "encryptWhatsAppCloudApiCredentials",
+        "decryptWhatsAppCloudApiCredentials",
+        "parseWhatsAppCloudApiCredentials",
+        "verifyMetaWhatsAppWebhookSignature",
+        "requestWhatsAppGraphApi",
+        "verifyWhatsAppBusinessAccountCredentials",
+        "sendProviderMessage"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/src/whatsapp-conversation-record-repository.php",
+      "purpose": "Persist WhatsApp conversations, queued messages, workflow revisions and interaction records transactionally.",
+      "symbols": [
+        "WhatsAppConversationRecordRepository",
+        "ensureDatabaseTableExists",
+        "throwIfDatabaseOperationFailed",
+        "findRecordById",
+        "saveRecord",
+        "insertRecordIfMissing",
+        "listRecords",
+        "deleteRecordById",
+        "deleteRecordsByParentId",
+        "runInDatabaseTransaction",
+        "runWithExclusiveWorkerLock"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/src/whatsapp-workflow-and-inbox-dashboard.php",
+      "purpose": "Register and render the WordPress chatbot editor, connection setup, conversation inbox and campaign composer.",
+      "symbols": [
+        "WhatsAppSupportDashboardController",
+        "registerWordPressHooks",
+        "enqueueMarketingEditorAssets",
+        "currentUserCanAccessMarketingDashboard",
+        "requireMarketingEditorAccess",
+        "beginMarketingDashboardActionForm",
+        "renderMarketingDashboardInputField",
+        "handleMarketingDashboardFormSubmission",
+        "downloadWhatsAppConversationHistory",
+        "renderMarketingDashboardPage"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/src/whatsapp-workflow-and-message-orchestrator.php",
+      "purpose": "Coordinate chatbot revisions, support interactions, incoming queues, approved campaigns and message dispatch.",
+      "symbols": [
+        "WhatsAppConversationOrchestrator",
+        "hashWhatsAppRecordIdentifier",
+        "buildWhatsAppConversationId",
+        "recordWhatsAppAuditEvent",
+        "updateSupportQueryResolutionFromConversation",
+        "saveWhatsAppWorkflowDraft",
+        "publishSavedWorkflowDraft",
+        "saveWhatsAppBusinessAccountConnection",
+        "setWorkflowSendingEnabled",
+        "recordIncomingWhatsAppWebhookEvents",
+        "queueWhatsAppOutgoingMessage",
+        "processIncomingWhatsAppCustomerEvent",
+        "processPendingProviderMessages",
+        "applyWhatsAppSupportInboxAction",
+        "eraseStoredCustomerHistory",
+        "eraseExpiredWhatsAppConversationHistory",
+        "disconnectWhatsAppBusinessAccount",
+        "recoverInterruptedWhatsAppWorker",
+        "queueReviewedWhatsAppTemplateCampaign"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/tests/whatsapp-native-wordpress-integration-tests.php",
+      "purpose": "Regression checks for whatsapp-automation; exercise synthetic data and mocked provider boundaries.",
+      "symbols": [
+        "wa_check"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/tests/whatsapp-workflow-engine-regression-tests.php",
+      "purpose": "Regression checks for whatsapp-automation; exercise synthetic data and mocked provider boundaries.",
+      "symbols": [
+        "check"
+      ]
+    },
+    {
+      "feature": "whatsapp-automation",
+      "path": "modules/whatsapp-automation/whatsapp-automation.php",
+      "purpose": "Stable WordPress module entry: load the named plugin implementation from src/.",
+      "symbols": []
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/marketing-data.php",
+      "purpose": "Stable WordPress module entry: load the named plugin implementation from src/.",
+      "symbols": []
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/src/customer-marketing-history-dashboard.php",
+      "purpose": "Render customer history/report screens and handle permission-checked exports, linking, retention and deletion.",
+      "symbols": [
+        "MarketingHistoryDashboardController",
+        "registerWordPressHooks",
+        "beginMarketingDashboardActionForm",
+        "handleMarketingDashboardFormSubmission",
+        "downloadFilteredMarketingHistory",
+        "formatMarketingTimestamp",
+        "formatElapsedEmailEngagementTime",
+        "renderMarketingDashboardPage"
+      ]
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/src/customer-marketing-history-wordpress-plugin.php",
+      "purpose": "Register signed email callbacks, incoming/retention jobs, account linking and WordPress privacy hooks.",
+      "symbols": [
+        "CustomerMarketingHistoryWordPressPlugin",
+        "registerWordPressHooks",
+        "initializeDatabaseAndScheduledJobs",
+        "verifyResendWebhookSignaturePermission",
+        "registerMarketingRestApiRoutes",
+        "captureVerifiedResendEmailEvent",
+        "eraseStoredCustomerHistory",
+        "exportCustomerMarketingPersonalData",
+        "eraseCustomerMarketingPersonalData",
+        "runMarketingHistoryRetentionAndReconciliation"
+      ]
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/src/customer-marketing-report-queries.php",
+      "purpose": "Apply customer/date/workflow filters and query retained email histories, incoming queries and WhatsApp selections.",
+      "symbols": [
+        "CustomerMarketingReportQueries",
+        "parseMarketingHistoryFilters",
+        "buildEmailHistorySqlFilters",
+        "listRecordedEmailsForReport",
+        "listIncomingEmailQueriesForReport",
+        "summarizeEmailWorkflowEngagement",
+        "summarizeWhatsAppSelectionsAndPaths"
+      ]
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/src/email-message-history-ledger.php",
+      "purpose": "Persist rendered email snapshots and idempotent engagement events, reconcile early callbacks and erase retained content.",
+      "symbols": [
+        "EmailMessageHistoryLedger",
+        "getCurrentTimeInMilliseconds",
+        "verifyResendWebhookSignatureAndTimestamp",
+        "parseResendEmailEngagementEvent",
+        "applyEngagementEventToEmailHistory",
+        "calculateObservedEmailEngagementTimes",
+        "recordEmailSnapshotBeforeSending",
+        "recordProviderAcceptedEmail",
+        "recordProviderEmailEvent",
+        "applyPendingEventsForProviderEmail",
+        "recordEmailSubmissionState",
+        "eraseEmailMessageAndEngagementHistory",
+        "eraseCustomerEmailHistory",
+        "sendProviderMessage"
+      ]
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/src/incoming-email-query-receiver.php",
+      "purpose": "Capture receiving metadata and retrieve pending incoming email bodies with bounded retries.",
+      "symbols": [
+        "IncomingEmailQueryReceiver",
+        "recordProviderEmailEvent",
+        "processPendingProviderMessages"
+      ]
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/src/marketing-dashboard-permissions.php",
+      "purpose": "Check marketing staff grants, administrator-only operations and authorized dashboard access.",
+      "symbols": [
+        "MarketingDashboardPermissions",
+        "currentUserCanAccessMarketingDashboard",
+        "getMarketingDashboardMenuCapability",
+        "requireMarketingDashboardAccess",
+        "requireAdministratorAccess"
+      ]
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/src/marketing-history-record-repository.php",
+      "purpose": "Read and write indexed marketing records with database transactions and tenant/site isolation.",
+      "symbols": [
+        "MarketingHistoryRecordStorage",
+        "MarketingHistoryRecordRepository",
+        "findRecordById",
+        "saveRecord",
+        "insertRecordIfMissing",
+        "listRecords",
+        "deleteRecordById",
+        "deleteRecordsByParentId",
+        "runInDatabaseTransaction",
+        "getDatabaseTableName",
+        "throwIfDatabaseOperationFailed",
+        "ensureDatabaseTableExists"
+      ]
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/src/whatsapp-customer-account-linking.php",
+      "purpose": "Issue expiring signed-in customer codes and consume them to link an authenticated account to a WhatsApp contact.",
+      "symbols": [
+        "WhatsAppCustomerAccountLinking",
+        "createExpiringWhatsAppAccountLinkCode",
+        "verifyAndConsumeWhatsAppAccountLinkCode",
+        "renderLoggedInCustomerAccountLinkWidget"
+      ]
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/tests/email-engagement-and-account-linking-regression-tests.php",
+      "purpose": "Regression checks for marketing-data; exercise synthetic data and mocked provider boundaries.",
+      "symbols": [
+        "agency_setting",
+        "update_user_meta",
+        "verify_test"
+      ]
+    },
+    {
+      "feature": "marketing-data",
+      "path": "modules/marketing-data/tests/in-memory-marketing-history-repository.php",
+      "purpose": "Regression checks for marketing-data; exercise synthetic data and mocked provider boundaries.",
+      "symbols": [
+        "MarketingTestStore",
+        "findRecordById",
+        "saveRecord",
+        "insertRecordIfMissing",
+        "listRecords",
+        "deleteRecordById",
+        "deleteRecordsByParentId",
+        "runInDatabaseTransaction"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "modules/whatsapp-agent-premium/src/premium-admin-dashboard.php",
+      "purpose": "Render escaped, nonce-protected administrator forms and readable results.",
+      "symbols": [
+        "PremiumAdminDashboard",
+        "beginActionForm",
+        "renderServiceResult",
+        "renderDashboard"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "modules/whatsapp-agent-premium/src/premium-operation-request-factory.php",
+      "purpose": "Build fixed tenant API operations from registered labelled fields.",
+      "symbols": [
+        "PremiumOperationRequestFactory",
+        "__construct",
+        "listAvailableOperations",
+        "createRequest"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "modules/whatsapp-agent-premium/src/premium-store-evidence-feed.php",
+      "purpose": "Export paginated runtime evidence and optional WooCommerce CRUD records through read-only interfaces.",
+      "symbols": [
+        "PremiumVerifiedCustomerLinkReader",
+        "findRecordById",
+        "PremiumConversationEvidenceReader",
+        "listRecords",
+        "PremiumReadOnlyRecordAdapter",
+        "__construct",
+        "PremiumStoreEvidenceFeed",
+        "readFeedCursor",
+        "collectEvidencePage"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "modules/whatsapp-agent-premium/src/premium-wordpress-plugin.php",
+      "purpose": "Composition factory, authenticated feed registration, administrator actions and local inbox coordination.",
+      "symbols": [
+        "PremiumWordPressPluginFactory",
+        "createServerConnection",
+        "createPlugin",
+        "PremiumWordPressPlugin",
+        "__construct",
+        "registerWordPressHooks",
+        "authorizeDataFeedRequest",
+        "serveDataFeedPage",
+        "renderAdminDashboard",
+        "processAuthorizedDashboardAction"
+      ]
+    },
+    {
+      "feature": "whatsapp-agent-premium",
+      "path": "modules/whatsapp-agent-premium/src/tenant-bound-premium-api-client.php",
+      "purpose": "Validate server connection settings and send bounded non-redirecting API requests.",
+      "symbols": [
+        "PremiumServerConnection",
+        "__construct",
+        "TenantBoundPremiumApiClient",
+        "executeAllowedOperation"
+      ]
+    }
+  ]
+}

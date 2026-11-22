@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/client.schema.json",
+  "name": "example-whatsapp-premium",
+  "extends": "example-marketing.json",
+  "include": [
+    "whatsapp-agent-premium",
+    "woocommerce"
+  ],
+  "settings": {
+    "whatsapp-agent-premium": {
+      "tenant_id": "example-client",
+      "api_url": "https://premium.example.com"
+    }
+  }
+}
