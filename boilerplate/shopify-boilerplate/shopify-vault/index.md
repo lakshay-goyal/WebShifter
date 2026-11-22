@@ -324,3 +324,5 @@ Read [[00-Start/Home]] for onboarding and [[00-Start/Task Router]] for task-size
 - [[01-Repository/WhatsApp Agent Premium Integration]] — managed Premium dashboard, evidence feed and activation boundaries.
 
 - [[01-Repository/Email Agent Premium Bridge]] — optional hosted-agent dashboard, source feed, managed campaigns, recurring reports and privacy bridge.
+
+- [[01-Repository/Pinterest Agent Integrations]] — optional normal/premium plugins, native catalog evidence, exact approvals and Python API activation.

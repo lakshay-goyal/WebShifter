@@ -231,3 +231,7 @@ Added the optional Premium dashboard and authenticated retained-evidence feed. S
 ## [2026-11-22] implementation | Email Agent Premium plugin bridge
 
 Added [[01-Repository/Email Agent Premium Bridge]] for the separately hosted Python service. The optional plugin keeps verified tenant identity, server-only credentials, consent/suppression, explicit approvals and schedule ownership. It preserves existing static authoring and transactional runtimes. Local source/test evidence is recorded in the integration guide; no live provider/store activation is claimed.
+
+## [2026-11-22] decision | Pinterest normal and premium plugins
+
+Added optional setup/premium plugin source, authenticated Python bridges, merchant catalog/evidence review, immutable per-Pin operations and cached handoff exports. Live account configuration and scheduling remain explicit client activation steps. See [[01-Repository/Pinterest Agent Integrations]].

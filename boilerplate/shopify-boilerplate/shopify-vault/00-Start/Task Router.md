@@ -49,3 +49,5 @@ For an unfamiliar service, search `python3 shopify-vault/tools/wiki.py search "f
 ## Premium email management — 2026-11-22
 
 [[01-Repository/Email Agent Premium Bridge]] owns the optional hosted-agent dashboard, authenticated feed, reports, campaigns and experiments.
+
+- [[01-Repository/Pinterest Agent Integrations]] — optional normal/premium plugins, native catalog evidence, exact approvals and Python API activation.

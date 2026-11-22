@@ -55,3 +55,7 @@ bun run code:find email
 The output gives a source path, its purpose and the class/functions to start reading. Public routes and provider payload/storage names retain their existing contracts. See [setup](docs/marketing-history.md) before enabling real delivery.
 
 WhatsApp Premium adds the optional Python-backed reporting, reviewed outreach and assistance integration. See [setup and activation](docs/whatsapp-agent-premium.md).
+
+## Pinterest agents
+
+[Normal and premium Pinterest plugins](docs/pinterest-agent-integration.md) connect the separate Python repositories through authenticated tenant-bound APIs, native catalog feeds, persisted evidence and exact Pin approvals.

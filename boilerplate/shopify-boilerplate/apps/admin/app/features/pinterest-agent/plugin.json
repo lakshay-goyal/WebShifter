@@ -1,0 +1,7 @@
+{
+  "id": "pinterest_agent",
+  "profile": "launch",
+  "route": "/app/pinterest-agent",
+  "protocol": "pinterest-agent-bridge-v1",
+  "enabledByDefault": false
+}

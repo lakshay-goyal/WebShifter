@@ -26,6 +26,10 @@ export default function App() {
         <s-link href="/app/email-editor">Email editor</s-link>
         <s-link href="/app/whatsapp">WhatsApp support</s-link>
         <s-link href="/app/whatsapp-premium">WhatsApp Premium</s-link>
+        <s-link href="/app/pinterest-agent">Pinterest Agent</s-link>
+        <s-link href="/app/pinterest-agent-premium">
+          Pinterest Agent Premium
+        </s-link>
         <s-link href="/app/settings">Storefront settings</s-link>
       </s-app-nav>
       <Outlet />

@@ -630,6 +630,25 @@
       "path": "apps/admin/app/routes/app.email-agent-premium.tsx",
       "purpose": "Premium email integration: app.email agent premium.",
       "symbols": []
+    },
+    {
+      "feature": "Pinterest marketing",
+      "path": "apps/admin/app/features/pinterest-agent",
+      "purpose": "Setup dashboard, bounded catalog feed, persisted merchant evidence, exact approvals and portable handoff ZIP.",
+      "symbols": [
+        "PinterestConnectionFactory",
+        "PinterestAgentApiClient",
+        "PinterestWorkspaceRepository",
+        "PinterestStoreCatalogFeed"
+      ]
+    },
+    {
+      "feature": "Pinterest marketing",
+      "path": "apps/admin/app/features/pinterest-agent-premium",
+      "purpose": "Premium descriptor and authenticated, opted-in recurring reviews and due-worker boundary.",
+      "symbols": [
+        "runPinterestPremiumScheduledWorker"
+      ]
     }
   ]
 }
