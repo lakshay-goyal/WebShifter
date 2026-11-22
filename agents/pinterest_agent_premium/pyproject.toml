@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pinterest-agent-premium"
+version = "0.1.0"
+description = "Approved Pinterest publishing and recurring commerce growth intelligence"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1","pydantic>=2.12,<3", "httpx>=0.28,<1", "langchain-openai>=1.0,<2", "langgraph>=1.0,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+
+[project.scripts]
+pinterest-premium-api = "pinterest_agent_premium.http_service.pinterest_agent_http_application:main"
+pinterest-premium = "pinterest_agent_premium.command_line.pinterest_growth_command_line:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pinterest_agent_premium"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

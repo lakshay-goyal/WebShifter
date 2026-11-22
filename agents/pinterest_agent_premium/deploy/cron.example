@@ -1,0 +1,6 @@
+# Example only; not installed by this repository. Use actual current time in operation.
+# Run from the repository; private configuration contains environment references.
+# 15 6 * * * uv run --frozen pinterest-premium --config /private/client.json review --cadence daily
+# 20 6 * * 1 uv run --frozen pinterest-premium --config /private/client.json review --cadence weekly
+# 25 6 1 * * uv run --frozen pinterest-premium --config /private/client.json review --cadence monthly
+# */15 * * * * uv run --frozen pinterest-premium --config /private/client.json worker --limit 20
