@@ -1,0 +1,10 @@
+{
+  "merchant-control": {
+    "impressions": 100,
+    "outbound_clicks": 5
+  },
+  "merchant-variant": {
+    "impressions": 120,
+    "outbound_clicks": 8
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "tenant_id": "demo",
+  "brand_name": "Example Home",
+  "snapshot_path": "merchant_snapshot.json",
+  "database_path": "../var/demo/pinterest.sqlite3",
+  "report_directory": "../var/demo/reports",
+  "allowed_product_hosts": [
+    "store.example.com"
+  ],
+  "allowed_image_hosts": [
+    "cdn.example.com"
+  ]
+}

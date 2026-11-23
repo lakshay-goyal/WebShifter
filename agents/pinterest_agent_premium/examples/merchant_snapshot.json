@@ -1,0 +1,86 @@
+{
+  "tenant_id": "demo",
+  "collected_at": "2026-11-21T12:00:00Z",
+  "products": [
+    {
+      "product_id": "oak-table",
+      "title": "Oak Coffee Table",
+      "category": "living room",
+      "product_url": "https://store.example.com/products/oak-table",
+      "image_url": "https://cdn.example.com/oak-table.jpg",
+      "price": "7999.00",
+      "currency": "INR",
+      "stock_quantity": 12,
+      "image_rights_verified": true,
+      "landing_page_verified_at": "2026-11-21T12:00:00Z",
+      "image_width": 1000,
+      "image_height": 1500
+    },
+    {
+      "product_id": "ceramic-vase",
+      "title": "Ceramic Vase",
+      "category": "home decor",
+      "product_url": "https://store.example.com/products/ceramic-vase",
+      "image_url": "https://cdn.example.com/ceramic-vase.jpg",
+      "price": "1299.00",
+      "currency": "INR",
+      "stock_quantity": 8,
+      "image_rights_verified": true,
+      "landing_page_verified_at": "2026-11-21T12:00:00Z",
+      "image_width": 1000,
+      "image_height": 1500
+    }
+  ],
+  "keywords": [
+    {
+      "keyword": "small living room ideas",
+      "category": "living room",
+      "source": "synthetic authorized research fixture; not live Pinterest research",
+      "relative_interest": 72,
+      "seasonal_months": [
+        11,
+        12
+      ],
+      "observed_at": "2026-11-20T00:00:00Z"
+    }
+  ],
+  "performance": [
+    {
+      "record_id": "daily-oak-2026-11-21",
+      "pin_id": "9001",
+      "product_id": "oak-table",
+      "observed_at": "2026-11-21T00:00:00Z",
+      "impressions": 1200,
+      "saves": 30,
+      "outbound_clicks": 48,
+      "sessions": 42,
+      "add_to_carts": 4
+    },
+    {
+      "record_id": "daily-vase-2026-11-21",
+      "pin_id": "9002",
+      "product_id": "ceramic-vase",
+      "observed_at": "2026-11-21T00:00:00Z",
+      "impressions": 500,
+      "saves": 15,
+      "outbound_clicks": 20,
+      "sessions": 17,
+      "add_to_carts": 2
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "order-example-1",
+      "ordered_at": "2026-11-21T15:00:00Z",
+      "revenue": "7999.00",
+      "currency": "INR",
+      "attribution_source": "merchant_utm",
+      "attribution_window": "synthetic store-side same-session UTM observation",
+      "product_ids": [
+        "oak-table"
+      ]
+    }
+  ],
+  "orders_coverage_complete": true,
+  "setup_evidence": {}
+}

@@ -1,0 +1,11 @@
+{
+  "tenants": [
+    {
+      "tenant_id": "demo",
+      "configuration_path": "config.json",
+      "state_directory": "../var/api/demo",
+      "viewer_token_environment": "PINTEREST_PREMIUM_VIEWER_TOKEN",
+      "operator_token_environment": "PINTEREST_PREMIUM_OPERATOR_TOKEN"
+    }
+  ]
+}
