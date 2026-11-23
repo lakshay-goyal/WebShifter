@@ -1,0 +1,208 @@
+/*
+ * Badge — content/badge
+ *
+ * Tone rules set ink and subtle-fill variables; variant rules map them to paint.
+ * Every value can be overridden with --agency-ui-badge-* on the component or a
+ * scoped ancestor.
+ */
+
+.agency-ui-badge {
+  --agency-ui-badge-tone: var(--agency-ui-color-text);
+  --agency-ui-badge-tone-subtle: var(--agency-ui-color-surface-subtle);
+  --agency-ui-badge-tone-ink: var(--agency-ui-badge-tone);
+  --agency-ui-badge-fill: var(--agency-ui-badge-tone-subtle);
+  --agency-ui-badge-ink: var(--agency-ui-badge-tone-ink);
+  --agency-ui-badge-solid-fill: var(--agency-ui-badge-tone);
+  --agency-ui-badge-solid-ink: var(--agency-ui-color-surface);
+  --agency-ui-badge-background: var(--agency-ui-badge-fill);
+  --agency-ui-badge-color: var(--agency-ui-badge-ink);
+  --agency-ui-badge-border-color: transparent;
+  --agency-ui-badge-border-width: var(--agency-ui-border-thin);
+  --agency-ui-badge-radius: var(--agency-ui-radius-pill);
+  --agency-ui-badge-font-size: var(--agency-ui-text-sm);
+  --agency-ui-badge-font-weight: var(--agency-ui-weight-strong);
+  --agency-ui-badge-line-height: var(--agency-ui-leading-control);
+  --agency-ui-badge-padding-y: var(--agency-ui-space-1);
+  --agency-ui-badge-padding-x: var(--agency-ui-space-2);
+  --agency-ui-badge-gap: var(--agency-ui-space-1);
+  --agency-ui-badge-count-size: 1.25rem;
+  --agency-ui-badge-count-font-size: 0.6875rem;
+  --agency-ui-badge-count-font-weight: var(--agency-ui-weight-bold);
+  --agency-ui-badge-count-padding-x: var(--agency-ui-space-1);
+  --agency-ui-badge-count-radius: var(--agency-ui-radius-pill);
+  --agency-ui-badge-count-background: var(--agency-ui-badge-tone);
+  --agency-ui-badge-count-color: var(--agency-ui-color-on-action);
+  --agency-ui-badge-rating-ink: var(--agency-ui-color-text);
+  --agency-ui-badge-rating-solid-fill: var(--agency-ui-color-rating);
+  --agency-ui-badge-rating-solid-ink: var(--agency-ui-color-text);
+  --agency-ui-badge-outline-border: currentColor;
+  --agency-ui-badge-square-radius: var(--agency-ui-radius-sm);
+  --agency-ui-badge-circle-radius: var(--agency-ui-radius-pill);
+  --agency-ui-badge-font-size-xs: 0.6875rem;
+  --agency-ui-badge-font-size-sm: 0.75rem;
+  --agency-ui-badge-font-size-md: var(--agency-ui-text-sm);
+  --agency-ui-badge-padding-y-xs: 0;
+  --agency-ui-badge-padding-y-sm: 0;
+  --agency-ui-badge-padding-y-md: var(--agency-ui-space-1);
+  --agency-ui-badge-padding-x-xs: var(--agency-ui-space-1);
+  --agency-ui-badge-padding-x-sm: var(--agency-ui-space-2);
+  --agency-ui-badge-padding-x-md: var(--agency-ui-space-2);
+  --agency-ui-badge-dot-size: 0.375rem;
+  --agency-ui-badge-icon-size: 1em;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--agency-ui-badge-gap, var(--agency-ui-space-1));
+  max-inline-size: 100%;
+  padding: var(--agency-ui-badge-padding-y, var(--agency-ui-space-1)) var(--agency-ui-badge-padding-x, var(--agency-ui-space-2));
+  border: var(--agency-ui-badge-border-width, var(--agency-ui-border-thin)) solid var(--agency-ui-badge-border-color, transparent);
+  border-radius: var(--agency-ui-badge-radius, var(--agency-ui-radius-pill));
+  background: var(--agency-ui-badge-background, var(--agency-ui-badge-fill));
+  color: var(--agency-ui-badge-color, var(--agency-ui-badge-ink));
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-badge-font-size, var(--agency-ui-text-sm));
+  font-weight: var(--agency-ui-badge-font-weight, var(--agency-ui-weight-strong));
+  line-height: var(--agency-ui-badge-line-height, var(--agency-ui-leading-control));
+  letter-spacing: 0.005em;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+/* Tone map --------------------------------------------------------------- */
+
+.agency-ui-badge[data-tone="neutral"] {
+  --agency-ui-badge-tone: var(--agency-ui-color-text);
+  --agency-ui-badge-tone-subtle: var(--agency-ui-color-surface-subtle);
+}
+
+/* Count bubbles default to the sale tone; an explicit tone below wins. */
+.agency-ui-badge[data-variant="count"] {
+  --agency-ui-badge-tone: var(--agency-ui-color-sale);
+  --agency-ui-badge-tone-subtle: var(--agency-ui-color-sale-subtle);
+  --agency-ui-badge-background: var(--agency-ui-badge-count-background, var(--agency-ui-badge-tone));
+  --agency-ui-badge-color: var(--agency-ui-badge-count-color, var(--agency-ui-color-on-action));
+  --agency-ui-badge-border-color: transparent;
+  justify-content: center;
+  min-inline-size: var(--agency-ui-badge-count-size, 1.25rem);
+  min-block-size: var(--agency-ui-badge-count-size, 1.25rem);
+  padding: 0 var(--agency-ui-badge-count-padding-x, var(--agency-ui-space-1));
+  border-radius: var(--agency-ui-badge-count-radius, var(--agency-ui-radius-pill));
+  font-size: var(--agency-ui-badge-count-font-size, 0.6875rem);
+  font-weight: var(--agency-ui-badge-count-font-weight, var(--agency-ui-weight-bold));
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.agency-ui-badge[data-tone="info"] {
+  --agency-ui-badge-tone: var(--agency-ui-color-info);
+  --agency-ui-badge-tone-subtle: var(--agency-ui-color-info-subtle);
+}
+
+.agency-ui-badge[data-tone="success"] {
+  --agency-ui-badge-tone: var(--agency-ui-color-success);
+  --agency-ui-badge-tone-subtle: var(--agency-ui-color-success-subtle);
+}
+
+.agency-ui-badge[data-tone="warning"] {
+  --agency-ui-badge-tone: var(--agency-ui-color-warning);
+  --agency-ui-badge-tone-subtle: var(--agency-ui-color-warning-subtle);
+}
+
+.agency-ui-badge[data-tone="danger"] {
+  --agency-ui-badge-tone: var(--agency-ui-color-danger);
+  --agency-ui-badge-tone-subtle: var(--agency-ui-color-danger-subtle);
+}
+
+.agency-ui-badge[data-tone="sale"] {
+  --agency-ui-badge-tone: var(--agency-ui-color-sale);
+  --agency-ui-badge-tone-subtle: var(--agency-ui-color-sale-subtle);
+}
+
+.agency-ui-badge[data-tone="rating"] {
+  --agency-ui-badge-tone: var(--agency-ui-color-rating);
+  --agency-ui-badge-tone-subtle: var(--agency-ui-color-rating-subtle);
+  --agency-ui-badge-tone-ink: var(--agency-ui-badge-rating-ink, var(--agency-ui-color-text));
+  --agency-ui-badge-solid-fill: var(--agency-ui-badge-rating-solid-fill, var(--agency-ui-color-rating));
+  --agency-ui-badge-solid-ink: var(--agency-ui-badge-rating-solid-ink, var(--agency-ui-color-text));
+}
+
+/* Appearance ------------------------------------------------------------- */
+
+.agency-ui-badge[data-variant="soft"] {
+  --agency-ui-badge-fill: var(--agency-ui-badge-tone-subtle);
+  --agency-ui-badge-ink: var(--agency-ui-badge-tone-ink);
+}
+
+.agency-ui-badge[data-variant="solid"] {
+  --agency-ui-badge-fill: var(--agency-ui-badge-solid-fill);
+  --agency-ui-badge-ink: var(--agency-ui-badge-solid-ink);
+}
+
+.agency-ui-badge[data-variant="outline"] {
+  --agency-ui-badge-fill: transparent;
+  --agency-ui-badge-ink: var(--agency-ui-badge-tone-ink);
+  --agency-ui-badge-border-color: var(--agency-ui-badge-outline-border, currentColor);
+}
+
+/* Sizes ------------------------------------------------------------------ */
+
+.agency-ui-badge[data-size="xs"] {
+  --agency-ui-badge-font-size: var(--agency-ui-badge-font-size-xs, 0.6875rem);
+  --agency-ui-badge-padding-y: var(--agency-ui-badge-padding-y-xs, 0);
+  --agency-ui-badge-padding-x: var(--agency-ui-badge-padding-x-xs, var(--agency-ui-space-1));
+}
+
+.agency-ui-badge[data-size="sm"] {
+  --agency-ui-badge-font-size: var(--agency-ui-badge-font-size-sm, 0.75rem);
+  --agency-ui-badge-padding-y: var(--agency-ui-badge-padding-y-sm, 0);
+  --agency-ui-badge-padding-x: var(--agency-ui-badge-padding-x-sm, var(--agency-ui-space-2));
+}
+
+.agency-ui-badge[data-size="md"] {
+  --agency-ui-badge-font-size: var(--agency-ui-badge-font-size-md, var(--agency-ui-text-sm));
+  --agency-ui-badge-padding-y: var(--agency-ui-badge-padding-y-md, var(--agency-ui-space-1));
+  --agency-ui-badge-padding-x: var(--agency-ui-badge-padding-x-md, var(--agency-ui-space-2));
+}
+
+/* Shapes ----------------------------------------------------------------- */
+
+.agency-ui-badge[data-shape="square"] {
+  --agency-ui-badge-radius: var(--agency-ui-badge-square-radius, var(--agency-ui-radius-sm));
+}
+
+.agency-ui-badge[data-shape="circle"] {
+  --agency-ui-badge-radius: var(--agency-ui-badge-circle-radius, var(--agency-ui-radius-pill));
+  inline-size: var(--agency-ui-badge-count-size, 1.25rem);
+  block-size: var(--agency-ui-badge-count-size, 1.25rem);
+  min-inline-size: var(--agency-ui-badge-count-size, 1.25rem);
+  min-block-size: var(--agency-ui-badge-count-size, 1.25rem);
+  padding: 0;
+  justify-content: center;
+}
+
+/* Parts ------------------------------------------------------------------ */
+
+.agency-ui-badge__dot {
+  flex: none;
+  inline-size: var(--agency-ui-badge-dot-size, 0.375rem);
+  block-size: var(--agency-ui-badge-dot-size, 0.375rem);
+  border-radius: var(--agency-ui-radius-pill);
+  background: currentColor;
+}
+
+.agency-ui-badge__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.agency-ui-badge__icon svg {
+  inline-size: var(--agency-ui-badge-icon-size, 1em);
+  block-size: var(--agency-ui-badge-icon-size, 1em);
+}
+
+.agency-ui-badge__label {
+  min-inline-size: 0;
+}

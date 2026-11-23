@@ -1,0 +1,100 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "admin-ux",
+  "name": "Admin UX",
+  "version": "1.0.0",
+  "description": "Client-branded wp-admin polish: dashboard cleanup, login styling, footer text, menu order, update-nag suppression and admin color scheme.",
+  "category": "operations",
+  "type": "mu-plugin",
+  "entry": "admin-ux.php",
+  "requires": ["core"],
+  "recommends": ["accessibility"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["admin", "branding", "dashboard", "login"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Apply the admin customisations below."
+    },
+    "hide_admin_bar_frontend": {
+      "type": "boolean",
+      "default": false,
+      "label": "Hide admin bar on front end",
+      "description": "Remove the WordPress admin bar for all front-end requests. Explicitly a front-end change, never applied inside wp-admin."
+    },
+    "dashboard_widgets": {
+      "type": "array",
+      "default": ["activity", "right_now", "quick_press"],
+      "items": {
+        "type": "string"
+      },
+      "label": "Remove dashboard widgets",
+      "description": "Widget slugs to remove: activity, right_now, quick_press, news, primary, secondary, incoming_links, plugins, site_health, recent_comments, recent_drafts, browser_nag, php_nag."
+    },
+    "login_logo_url": {
+      "type": "string",
+      "default": "",
+      "label": "Login logo URL",
+      "description": "Absolute image URL applied to the login screen with CSS. Leave empty to keep the WordPress logo."
+    },
+    "login_message": {
+      "type": "string",
+      "default": "",
+      "label": "Login message",
+      "description": "Message shown above the login form. Limited HTML is allowed through wp_kses_post."
+    },
+    "footer_text": {
+      "type": "string",
+      "default": "",
+      "label": "Admin footer text",
+      "description": "Replaces the default admin footer text. Limited HTML is allowed through wp_kses_post."
+    },
+    "custom_menu_order": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "label": "Admin menu order",
+      "description": "Ordered list of admin menu slugs, for example dashboard, edit.php, edit.php?post_type=page, woocommerce. Empty keeps WordPress order."
+    },
+    "hide_update_nags": {
+      "type": "boolean",
+      "default": false,
+      "label": "Hide update nags for non-admins",
+      "description": "Remove core maintenance/update notices for users without manage_options. Update checks and admin update screens are unchanged."
+    },
+    "remove_howdy": {
+      "type": "boolean",
+      "default": false,
+      "label": "Replace Howdy",
+      "description": "Replace the account greeting in the admin toolbar with a neutral greeting."
+    },
+    "admin_color": {
+      "type": "string",
+      "default": "fresh",
+      "label": "Admin color scheme",
+      "description": "Force a registered scheme: fresh, light, modern, blue, coffee, ectoplasm, midnight, ocean or sunrise. Empty keeps the user's choice."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    },
+    "white-label": {
+      "label": "White label",
+      "description": "Quieter dashboard and toolbar for client sites.",
+      "settings": {
+        "dashboard_widgets": ["activity", "right_now", "quick_press", "primary", "secondary"],
+        "hide_update_nags": true,
+        "remove_howdy": true
+      }
+    }
+  }
+}

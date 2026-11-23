@@ -1,0 +1,15 @@
+{
+  "id": "cron-schedule",
+  "requested_url": "https://developer.wordpress.org/plugins/cron/scheduling-wp-cron-events/",
+  "retrieved_at": "2026-11-08T07:52:56.864800+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/cron/scheduling-wp-cron-events/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "4c95187e9a840ecb43f959cbb19fe325ff1a1659576e391ce4822c73e3f2fc0a",
+  "title": "Scheduling WP Cron Events \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 711,
+  "excerpt": "Scheduling WP Cron Events In this article Table of Contents Adding the Hook Scheduling the Task Unscheduling tasks Copy page",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

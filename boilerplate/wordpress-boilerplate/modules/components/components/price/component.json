@@ -1,0 +1,147 @@
+{
+  "id": "price",
+  "title": "Price",
+  "category": "commerce",
+  "description": "Present currency amounts, discounts and pricing context with consistent money markup and honest sale states.",
+  "icon": "money-alt",
+  "keywords": ["price", "amount", "sale", "discount", "compare at", "emi", "money"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "standard",
+      "values": ["standard", "compact", "inline", "hero", "deal"],
+      "description": "Scale and emphasis. compact suits cards and rows, inline inherits surrounding type, hero is a single decisive amount and deal paints the sale token."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "unavailable"],
+      "description": "unavailable mutes and strikes the amount without hiding it."
+    },
+    {
+      "name": "as",
+      "label": "HTML element",
+      "type": "string",
+      "default": "p",
+      "values": ["p", "div", "span"],
+      "description": "Root element. Use span inside a sentence and p or div as a standalone line."
+    },
+    {
+      "name": "currentValue",
+      "label": "Current amount value",
+      "type": "string",
+      "default": "",
+      "description": "Machine-readable amount for the data element, for example 32.00. Leave empty to render a plain span."
+    },
+    {
+      "name": "compareValue",
+      "label": "Compare amount value",
+      "type": "string",
+      "default": "",
+      "description": "Machine-readable reference amount for the data element. Leave empty to render a plain span."
+    },
+    {
+      "name": "showLabels",
+      "label": "Screen reader labels",
+      "type": "boolean",
+      "default": true,
+      "description": "Add visually hidden sale and regular price context when both amounts are present."
+    }
+  ],
+  "slots": {
+    "current": {
+      "label": "Current amount",
+      "type": "string",
+      "default": "USD 32.00",
+      "control": "text",
+      "format": "text",
+      "description": "Payable amount, printed exactly as the platform formats it."
+    },
+    "compare": {
+      "label": "Compare at amount",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Struck reference amount. Only use a real previously charged price."
+    },
+    "off": {
+      "label": "Discount flag",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Discount pill, for example 20% off."
+    },
+    "save": {
+      "label": "Savings line",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional savings sentence, for example You save USD 8.00."
+    },
+    "emi": {
+      "label": "Financing line",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "html",
+      "description": "Financing context. Safe inline HTML such as strong is allowed for the amount."
+    },
+    "free": {
+      "label": "Free amount",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Zero-cost amount such as Free. Replaces the current amount when set."
+    },
+    "note": {
+      "label": "Note",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Tax, unit-price or shipping note on its own line."
+    },
+    "saleLabel": {
+      "label": "Sale screen reader label",
+      "type": "string",
+      "default": "Sale price:",
+      "control": "text",
+      "format": "text"
+    },
+    "regularLabel": {
+      "label": "Regular screen reader label",
+      "type": "string",
+      "default": "Regular price:",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-price-size", "default": "var(--agency-ui-text-lg)", "affects": "current amount size; each variant sets its own" },
+    { "variable": "--agency-ui-price-color", "default": "var(--agency-ui-color-text)", "affects": "whole-line ink; deal uses the sale token" },
+    { "variable": "--agency-ui-price-gap", "default": "var(--agency-ui-space-2)", "affects": "space between amount, compare and discount pill" },
+    { "variable": "--agency-ui-price-current-weight", "default": "var(--agency-ui-weight-bold)", "affects": "current amount weight" },
+    { "variable": "--agency-ui-price-compare-size", "default": "var(--agency-ui-text-md)", "affects": "struck reference amount size" },
+    { "variable": "--agency-ui-price-compare-color", "default": "var(--agency-ui-color-text-muted)", "affects": "struck reference amount ink" },
+    { "variable": "--agency-ui-price-off-background", "default": "var(--agency-ui-color-sale-subtle)", "affects": "discount pill fill" },
+    { "variable": "--agency-ui-price-off-color", "default": "var(--agency-ui-color-sale)", "affects": "discount pill ink" },
+    { "variable": "--agency-ui-price-save-color", "default": "var(--agency-ui-color-sale)", "affects": "savings line ink" },
+    { "variable": "--agency-ui-price-emi-color", "default": "var(--agency-ui-color-text-muted)", "affects": "financing line ink" },
+    { "variable": "--agency-ui-price-free-color", "default": "var(--agency-ui-color-success)", "affects": "zero-cost amount ink" },
+    { "variable": "--agency-ui-price-note-color", "default": "var(--agency-ui-color-text-muted)", "affects": "note and tax line ink" }
+  ],
+  "examples": [
+    { "current": "USD 32.00" },
+    { "variant": "deal", "current": "USD 32.00", "compare": "USD 40.00", "off": "20% off", "currentValue": "32.00", "compareValue": "40.00" },
+    { "variant": "hero", "current": "USD 1,299.00", "emi": "or <strong>USD 108.25/month</strong> with 12-month financing (sample)" }
+  ]
+}

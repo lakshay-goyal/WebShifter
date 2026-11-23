@@ -1,0 +1,119 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "analytics",
+  "name": "Analytics",
+  "version": "1.0.0",
+  "description": "Consent-aware GA4, Google Tag Manager, Plausible or custom analytics injection with a small window.agencyTrack() event helper.",
+  "category": "marketing",
+  "type": "mu-plugin",
+  "entry": "analytics.php",
+  "requires": ["core"],
+  "recommends": ["consent"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["analytics", "ga4", "gtm", "plausible", "consent"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn this block's behaviour on or off without removing it from the composition."
+    },
+    "provider": {
+      "type": "string",
+      "default": "none",
+      "enum": ["none", "ga4", "gtm", "plausible", "custom"],
+      "label": "Analytics provider",
+      "description": "Provider to inject. Use none when another plugin owns analytics or the site has no analytics."
+    },
+    "measurement_id": {
+      "type": "string",
+      "default": "",
+      "label": "GA4 measurement ID",
+      "description": "Google Analytics 4 measurement ID such as G-ABC123DEF4. Used only by the ga4 provider."
+    },
+    "container_id": {
+      "type": "string",
+      "default": "",
+      "label": "GTM container ID",
+      "description": "Google Tag Manager container ID such as GTM-ABC1234. Used only by the gtm provider."
+    },
+    "domain": {
+      "type": "string",
+      "default": "",
+      "label": "Plausible domain",
+      "description": "Hostname reported to Plausible, for example northwind.example. Used only by the plausible provider."
+    },
+    "script_url": {
+      "type": "string",
+      "default": "",
+      "label": "Custom script URL",
+      "description": "Optional external script loaded by the custom provider. Leave empty to use only custom head/body snippets."
+    },
+    "anonymize_ip": {
+      "type": "boolean",
+      "default": true,
+      "label": "Anonymize IP",
+      "description": "Add anonymize_ip to the GA4 configuration. GA4 anonymizes by default; exposed for reporting parity with older tags."
+    },
+    "respect_consent": {
+      "type": "boolean",
+      "default": true,
+      "label": "Respect consent",
+      "description": "Gate provider scripts and the tracking helper on the consent block's analytics category when that block is enabled."
+    },
+    "track_logged_in": {
+      "type": "boolean",
+      "default": false,
+      "label": "Track logged-in users",
+      "description": "Inject analytics for signed-in users. Leave false to keep staff activity out of client reports."
+    },
+    "custom_head": {
+      "type": "string",
+      "default": "",
+      "label": "Custom head snippet",
+      "description": "Trusted operator markup printed in wp_head for the custom provider. Not HTML-escaped; never store secrets here."
+    },
+    "custom_body": {
+      "type": "string",
+      "default": "",
+      "label": "Custom body snippet",
+      "description": "Trusted operator markup printed in wp_footer for the custom provider. Not HTML-escaped; never store secrets here."
+    }
+  },
+  "presets": {
+    "ga4": {
+      "label": "Google Analytics 4",
+      "description": "Inject a GA4 gtag.js tag. Set measurement_id in the client config.",
+      "settings": {
+        "provider": "ga4",
+        "respect_consent": true
+      }
+    },
+    "plausible": {
+      "label": "Plausible",
+      "description": "Load the Plausible script for the configured domain.",
+      "settings": {
+        "provider": "plausible",
+        "respect_consent": true
+      }
+    },
+    "gtm": {
+      "label": "Google Tag Manager",
+      "description": "Inject the GTM container and its noscript fallback. Set container_id.",
+      "settings": {
+        "provider": "gtm",
+        "respect_consent": true
+      }
+    },
+    "none": {
+      "label": "None",
+      "description": "Disable injection while keeping the block in the composition.",
+      "settings": {
+        "provider": "none"
+      }
+    }
+  }
+}

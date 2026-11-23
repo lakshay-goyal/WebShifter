@@ -1,0 +1,179 @@
+/*
+ * Empty state — feedback/empty-state
+ *
+ * Variants change the container only; the icon chip, title, description,
+ * suggestions and actions stay the same, so a project can switch variants
+ * without rewriting copy. Every value can be overridden with
+ * --agency-ui-empty-state-*.
+ */
+
+.agency-ui-empty-state {
+  --agency-ui-empty-state-padding: var(--agency-ui-space-12) var(--agency-ui-space-4);
+  --agency-ui-empty-state-padding-compact: var(--agency-ui-space-4);
+  --agency-ui-empty-state-radius: var(--agency-ui-radius-card);
+  --agency-ui-empty-state-background: transparent;
+  --agency-ui-empty-state-border-color: var(--agency-ui-color-border);
+  --agency-ui-empty-state-gap: var(--agency-ui-space-2);
+  --agency-ui-empty-state-icon-size: 3rem;
+  --agency-ui-empty-state-icon-size-compact: 2.25rem;
+  --agency-ui-empty-state-icon-glyph-size: 1.5rem;
+  --agency-ui-empty-state-icon-fill: var(--agency-ui-color-surface-subtle);
+  --agency-ui-empty-state-icon-ink: var(--agency-ui-color-text-muted);
+  --agency-ui-empty-state-title-size: var(--agency-ui-text-lg);
+  --agency-ui-empty-state-description-color: var(--agency-ui-color-text-muted);
+  --agency-ui-empty-state-description-width: var(--agency-ui-container-narrow);
+  --agency-ui-empty-state-suggestions-gap: var(--agency-ui-space-2);
+  --agency-ui-empty-state-suggestions-margin: var(--agency-ui-space-1);
+  --agency-ui-empty-state-actions-gap: var(--agency-ui-space-3);
+  --agency-ui-empty-state-search-gap: var(--agency-ui-space-3);
+  --agency-ui-empty-state-search-padding: var(--agency-ui-space-16);
+  --agency-ui-empty-state-search-padding-inline: var(--agency-ui-space-4);
+  --agency-ui-empty-state-search-description-width: 32rem;
+
+  display: grid;
+  justify-items: center;
+  gap: var(--agency-ui-empty-state-gap);
+  padding: var(--agency-ui-empty-state-padding);
+  border-radius: var(--agency-ui-empty-state-radius);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-empty-state__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--agency-ui-empty-state-icon-size);
+  block-size: var(--agency-ui-empty-state-icon-size);
+  border-radius: var(--agency-ui-radius-pill);
+  background: var(--agency-ui-empty-state-icon-fill);
+  color: var(--agency-ui-empty-state-icon-ink);
+}
+
+.agency-ui-empty-state__icon svg {
+  inline-size: var(--agency-ui-empty-state-icon-glyph-size);
+  block-size: var(--agency-ui-empty-state-icon-glyph-size);
+}
+
+.agency-ui-empty-state__title {
+  margin: 0;
+  font-size: var(--agency-ui-empty-state-title-size);
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-heading);
+}
+
+.agency-ui-empty-state__description {
+  margin: 0;
+  max-inline-size: var(--agency-ui-empty-state-description-width);
+  color: var(--agency-ui-empty-state-description-color);
+}
+
+.agency-ui-empty-state__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--agency-ui-empty-state-suggestions-gap) var(--agency-ui-space-4);
+  margin: 0;
+  margin-block-start: var(--agency-ui-empty-state-suggestions-margin);
+  padding: 0;
+  list-style: none;
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-empty-state__suggestions > li {
+  margin: 0;
+}
+
+.agency-ui-empty-state__suggestions a {
+  color: var(--agency-ui-color-action);
+  font-weight: var(--agency-ui-weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.agency-ui-empty-state__suggestions a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.agency-ui-empty-state__suggestions a:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--agency-ui-empty-state-actions-gap);
+  margin-block-start: var(--agency-ui-space-2);
+}
+
+/* Variants ---------------------------------------------------------------- */
+
+.agency-ui-empty-state[data-variant="plain"] {
+  border: 0;
+  background: transparent;
+}
+
+.agency-ui-empty-state[data-variant="panel"] {
+  border: var(--agency-ui-border-thin) dashed var(--agency-ui-empty-state-border-color);
+  background: var(--agency-ui-empty-state-background);
+}
+
+.agency-ui-empty-state[data-variant="inline"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--agency-ui-space-3);
+  padding: var(--agency-ui-empty-state-padding-compact);
+  text-align: start;
+}
+
+.agency-ui-empty-state[data-variant="inline"] .agency-ui-empty-state__icon {
+  inline-size: var(--agency-ui-empty-state-icon-size-compact);
+  block-size: var(--agency-ui-empty-state-icon-size-compact);
+}
+
+.agency-ui-empty-state[data-variant="inline"] .agency-ui-empty-state__title {
+  font-size: var(--agency-ui-text-md);
+}
+
+.agency-ui-empty-state[data-variant="inline"] .agency-ui-empty-state__description {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+
+.agency-ui-empty-state[data-variant="inline"] .agency-ui-empty-state__actions {
+  justify-content: flex-start;
+  margin-block-start: 0;
+}
+
+.agency-ui-empty-state[data-variant="search"] {
+  gap: var(--agency-ui-empty-state-search-gap);
+  padding-block: var(--agency-ui-empty-state-search-padding);
+  padding-inline: var(--agency-ui-empty-state-search-padding-inline);
+}
+
+.agency-ui-empty-state[data-variant="search"] .agency-ui-empty-state__description {
+  max-inline-size: var(--agency-ui-empty-state-search-description-width);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-empty-state,
+  .agency-ui-empty-state__icon,
+  .agency-ui-empty-state__suggestions a {
+    transition: none;
+  }
+}
+
+@media (max-width: 30em) {
+  .agency-ui-empty-state[data-variant="inline"] {
+    align-items: flex-start;
+  }
+
+  .agency-ui-empty-state[data-variant="inline"] .agency-ui-empty-state__actions {
+    inline-size: 100%;
+  }
+}

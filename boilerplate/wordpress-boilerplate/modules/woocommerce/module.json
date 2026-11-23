@@ -1,0 +1,105 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "woocommerce",
+  "name": "WooCommerce Storefront",
+  "version": "1.0.0",
+  "description": "Store integration block: HPOS compatibility, lean checkout fields, cart-fragment control, currency/country defaults, COD and shipping-threshold policy.",
+  "category": "commerce",
+  "type": "mu-plugin",
+  "entry": "woocommerce.php",
+  "requires": ["core"],
+  "recommends": ["privacy", "crm-webhooks"],
+  "conflicts": [],
+  "requiresPlugins": ["woocommerce"],
+  "composer": ["wpackagist-plugin/woocommerce:^11.2"],
+  "tags": ["commerce", "hpos", "checkout", "shipping"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn the store integration on or off without removing the block from the composition."
+    },
+    "declare_hpos_compatibility": {
+      "type": "boolean",
+      "default": true,
+      "label": "Declare HPOS compatibility",
+      "description": "Tell WooCommerce that this site's code is compatible with High-Performance Order Storage (custom order tables)."
+    },
+    "disable_cart_fragments": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable cart fragments",
+      "description": "Dequeue wc-cart-fragments outside the cart and checkout to remove the AJAX cart-refresh payload from every page."
+    },
+    "checkout_company_field": {
+      "type": "string",
+      "default": "optional",
+      "enum": ["hidden", "optional", "required"],
+      "label": "Checkout company field",
+      "description": "Show the billing/shipping company field as hidden, optional or required."
+    },
+    "checkout_phone_field": {
+      "type": "string",
+      "default": "optional",
+      "enum": ["hidden", "optional", "required"],
+      "label": "Checkout phone field",
+      "description": "Show the billing phone field as hidden, optional or required."
+    },
+    "currency": {
+      "type": "string",
+      "default": "",
+      "label": "Currency",
+      "description": "ISO 4217 currency code such as GBP. Leave empty to keep the WooCommerce store setting."
+    },
+    "country": {
+      "type": "string",
+      "default": "",
+      "label": "Default checkout country",
+      "description": "Country code, optionally with a state, for example GB or GB:ENG. Leave empty to keep WooCommerce defaults."
+    },
+    "free_shipping_threshold": {
+      "type": "number",
+      "default": 0,
+      "minimum": 0,
+      "label": "Free shipping threshold",
+      "description": "Zero every shipping rate once the cart subtotal reaches this amount, in store currency. Set 0 to disable. This changes shipping totals deliberately; it is not a silent coupon."
+    },
+    "enable_cod": {
+      "type": "boolean",
+      "default": false,
+      "label": "Enable cash on delivery",
+      "description": "Force the WooCommerce Cash on Delivery gateway to be enabled through its settings filter."
+    },
+    "cod_title": {
+      "type": "string",
+      "default": "Cash on delivery",
+      "label": "Cash on delivery title",
+      "description": "Checkout label used when the COD gateway is enabled by this block."
+    },
+    "disable_woocommerce_analytics": {
+      "type": "boolean",
+      "default": false,
+      "label": "Disable WooCommerce Analytics",
+      "description": "Remove the wc-admin analytics feature flag and its Analytics submenu. Orders and reports remain available."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    },
+    "storefront": {
+      "label": "Storefront",
+      "description": "HPOS-aware, lean front end with wc-admin analytics disabled.",
+      "settings": {
+        "declare_hpos_compatibility": true,
+        "disable_cart_fragments": true,
+        "checkout_company_field": "optional",
+        "checkout_phone_field": "optional",
+        "disable_woocommerce_analytics": true
+      }
+    }
+  }
+}

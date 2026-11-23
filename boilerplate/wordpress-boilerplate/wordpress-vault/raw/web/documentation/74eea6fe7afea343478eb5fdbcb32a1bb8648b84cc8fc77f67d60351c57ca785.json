@@ -1,0 +1,15 @@
+{
+  "id": "documentation",
+  "requested_url": "https://wordpress.org/documentation/",
+  "retrieved_at": "2026-11-08T07:52:44.610456+00:00",
+  "status": 200,
+  "url": "https://wordpress.org/documentation/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "74eea6fe7afea343478eb5fdbcb32a1bb8648b84cc8fc77f67d60351c57ca785",
+  "title": "Documentation | WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 267,
+  "excerpt": "WordPress overview Learn about WordPress and its community. Where to start? Are you new to WordPress? Learn how to get",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

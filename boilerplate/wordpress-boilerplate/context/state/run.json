@@ -1,0 +1,77 @@
+{
+  "client_id": "wordpress-template",
+  "input_domains": {
+    "composition": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "design": "4c3fb370fda8f67e2793f502bc37ec3f4521564b586b579fb3564411af1a47d6",
+    "plan": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "raw": "2943571b40473f466f606b6378d8e9b9c2f24ce98c0f36c839398e6b4602d06a",
+    "requirements": "1d1d61a8f9538b9bc3a4c0ea3a99ab1c159dcc3aef3c6785a4721de794efff38",
+    "solution": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "tasks": "24933135888862115428a5f54ceadc06d10dfaad7dba0110cc10d6894315a7f7"
+  },
+  "input_fingerprint": "1e43419bbd038dcd182fac5e93d6fd2d0cfe38bb729081cd257a26d230ab1986",
+  "project_id": "f76bedca-2d27-464f-b150-6080bb55cede",
+  "revision": 6,
+  "schema_version": 2,
+  "source_fingerprint": "6d7f3451b352780f48ced28b1b985cfbdf807ce9cc8e320fc1b7587465639305",
+  "stages": {
+    "admin-model": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "catalog": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "design": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "explore": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "implement": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "intake": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "marketplace": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "plan": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "release": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "review": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "scaffold": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "scope": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "test": {
+      "evidence": null,
+      "status": "pending"
+    },
+    "verify": {
+      "evidence": null,
+      "status": "pending"
+    }
+  },
+  "updated_at": "2026-11-11T11:55:06.639607+00:00",
+  "workers": {}
+}

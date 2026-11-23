@@ -1,0 +1,152 @@
+{
+  "id": "pagination",
+  "title": "Pagination",
+  "category": "navigation",
+  "description": "Move between stable, addressable pages of results with boxed, pill, minimal and load-more treatments.",
+  "icon": "arrow-right-alt2",
+  "keywords": ["pagination", "pager", "pages", "load more", "results"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "boxed",
+      "values": ["boxed", "pill", "minimal", "load-more"],
+      "description": "Control treatment. load-more collapses the pager into one full-width block that appends the next chunk."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md"],
+      "description": "Control height. md is the 44px touch target; sm is 36px on fine pointers and grows back on coarse pointers."
+    },
+    {
+      "name": "current",
+      "label": "Mark current page",
+      "type": "boolean",
+      "default": false,
+      "description": "Apply aria-current to the page whose label matches currentPage when no item sets current itself."
+    },
+    {
+      "name": "disabled",
+      "label": "Disable steps",
+      "type": "boolean",
+      "default": false,
+      "description": "Render Previous and Next as unavailable text even when URLs are present."
+    },
+    {
+      "name": "busy",
+      "label": "Busy",
+      "type": "boolean",
+      "default": false,
+      "description": "Set aria-busy on the load-more control while the next chunk is fetched."
+    },
+    {
+      "name": "currentPage",
+      "label": "Current page number",
+      "type": "integer",
+      "default": 2,
+      "min": 1,
+      "description": "Fallback page number used by the current prop."
+    }
+  ],
+  "slots": {
+    "pages": {
+      "label": "Pages",
+      "type": "array",
+      "default": [
+        { "label": "1", "url": "?page=1" },
+        { "label": "2", "url": "?page=2", "current": true },
+        { "label": "3", "url": "?page=3" },
+        { "label": "4", "url": "?page=4" }
+      ],
+      "control": "textarea",
+      "description": "Ordered page links. Set current: true on exactly one page, or add an ellipsis item with ellipsis: true."
+    },
+    "ariaLabel": {
+      "label": "Navigation label",
+      "type": "string",
+      "default": "Results pages",
+      "control": "text",
+      "format": "text"
+    },
+    "previousLabel": {
+      "label": "Previous label",
+      "type": "string",
+      "default": "Previous",
+      "control": "text",
+      "format": "text"
+    },
+    "previousUrl": {
+      "label": "Previous URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Leave empty on the first page; the control then renders as unavailable text."
+    },
+    "nextLabel": {
+      "label": "Next label",
+      "type": "string",
+      "default": "Next",
+      "control": "text",
+      "format": "text"
+    },
+    "nextUrl": {
+      "label": "Next URL",
+      "type": "string",
+      "default": "?page=3",
+      "control": "url",
+      "format": "url"
+    },
+    "summary": {
+      "label": "Summary",
+      "type": "string",
+      "default": "Showing 1–24 of 156 products",
+      "control": "text",
+      "format": "text"
+    },
+    "loadMoreLabel": {
+      "label": "Load more label",
+      "type": "string",
+      "default": "Load 24 more products",
+      "control": "text",
+      "format": "text"
+    },
+    "loadMoreUrl": {
+      "label": "Load more URL",
+      "type": "string",
+      "default": "?page=2",
+      "control": "url",
+      "format": "url"
+    },
+    "noscript": {
+      "label": "No-JavaScript note",
+      "type": "string",
+      "default": "Page 2 of 7 · sample link set for no-JavaScript visitors and crawlers.",
+      "control": "textarea",
+      "format": "text"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-pagination-gap", "default": "var(--agency-ui-space-2)", "affects": "space between page controls" },
+    { "variable": "--agency-ui-pagination-radius", "default": "var(--agency-ui-radius-control)", "affects": "control radius; the pill variant uses the pill radius" },
+    { "variable": "--agency-ui-pagination-border-color", "default": "var(--agency-ui-color-border)", "affects": "control edge; transparent for minimal" },
+    { "variable": "--agency-ui-pagination-border-color-hover", "default": "var(--agency-ui-color-text-muted)", "affects": "control edge on hover" },
+    { "variable": "--agency-ui-pagination-current-background", "default": "var(--agency-ui-color-action)", "affects": "current page fill" },
+    { "variable": "--agency-ui-pagination-current-color", "default": "var(--agency-ui-color-on-action)", "affects": "current page text" },
+    { "variable": "--agency-ui-pagination-disabled-color", "default": "var(--agency-ui-color-text-muted)", "affects": "unavailable Previous and Next text" },
+    { "variable": "--agency-ui-pagination-control-size", "default": "var(--agency-ui-control-height)", "affects": "minimum control box; sm sets 36px and grows on coarse pointers" },
+    { "variable": "--agency-ui-pagination-padding-x", "default": "var(--agency-ui-space-3)", "affects": "inline padding inside a control" },
+    { "variable": "--agency-ui-pagination-font-size", "default": "inherit", "affects": "control label size; sm sets the small type size" },
+    { "variable": "--agency-ui-pagination-load-more-color", "default": "var(--agency-ui-color-text)", "affects": "load-more label colour" }
+  ],
+  "examples": [
+    {},
+    { "variant": "pill" },
+    { "variant": "load-more", "pages": [{ "label": "1", "url": "?page=1" }] }
+  ]
+}

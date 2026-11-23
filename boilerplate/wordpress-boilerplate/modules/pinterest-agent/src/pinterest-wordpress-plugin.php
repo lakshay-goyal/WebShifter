@@ -1,0 +1,434 @@
+<?php
+declare(strict_types=1);
+namespace Agency\Modules\PinterestAgent;
+require_once __DIR__ . "/pinterest-connection-and-api-client.php";
+require_once __DIR__ . "/pinterest-workspace-and-operation-factory.php";
+require_once __DIR__ . "/pinterest-woocommerce-catalog-feed.php";
+require_once __DIR__ . "/pinterest-admin-dashboard.php";
+require_once __DIR__ . "/pinterest-portable-handoff-archive.php";
+final class PinterestPluginFactory
+{
+    public function create(string $profile): PinterestWordPressPlugin
+    {
+        return new PinterestWordPressPlugin(
+            $profile,
+            new PinterestConnectionResolver(),
+            new PinterestWorkspaceRepository(),
+            new PinterestOperationRequestFactory(),
+            new PinterestAdminDashboard(),
+        );
+    }
+}
+final class PinterestWordPressPlugin
+{
+    public function __construct(
+        private string $profile,
+        private PinterestConnectionResolver $connections,
+        private PinterestWorkspaceRepository $workspace,
+        private PinterestOperationRequestFactory $operations,
+        private PinterestAdminDashboard $dashboard,
+    ) {}
+    public function register(): void
+    {
+        add_action("admin_menu", [$this, "registerMenu"]);
+        add_action("admin_post_agency_pinterest_" . $this->profile, [
+            $this,
+            "handlePost",
+        ]);
+        if ($this->profile === "launch") {
+            add_action("rest_api_init", [$this, "registerFeed"]);
+        }
+        if ($this->profile === "premium") {
+            add_action("agency_pinterest_premium_hourly", [
+                $this,
+                "runScheduledReview",
+            ]);
+            add_action("init", [$this, "configureSchedule"]);
+        }
+    }
+    public function registerMenu(): void
+    {
+        add_submenu_page(
+            "woocommerce",
+            $this->profile === "premium"
+                ? "Pinterest Agent Premium"
+                : "Pinterest Agent",
+            $this->profile === "premium"
+                ? "Pinterest Agent Premium"
+                : "Pinterest Agent",
+            "manage_woocommerce",
+            "agency-pinterest-" . $this->profile,
+            [$this, "renderDashboard"],
+        );
+    }
+    public function renderDashboard(): void
+    {
+        if (!current_user_can("manage_woocommerce")) {
+            wp_die("Forbidden", 403);
+        }
+        $configured = false;
+        try {
+            $this->connections->resolve($this->profile);
+            $configured = true;
+        } catch (\Throwable $error) {
+        }
+        $notice = get_transient(
+            "agency_pinterest_notice_" . get_current_user_id(),
+        );
+        delete_transient("agency_pinterest_notice_" . get_current_user_id());
+        $this->dashboard->render(
+            $this->profile,
+            $configured,
+            $this->workspace->settings($this->profile),
+            $this->workspace->cached($this->profile),
+            $this->workspace->evidence(),
+            $this->workspace->catalogPreview(),
+            is_array($notice) ? $notice : null,
+            $this->operations,
+        );
+    }
+    public function handlePost(): void
+    {
+        if (!current_user_can("manage_options")) {
+            wp_die("Forbidden", 403);
+        }
+        check_admin_referer("agency_pinterest_" . $this->profile);
+        if ((int) ($_SERVER["CONTENT_LENGTH"] ?? 0) > 200000) {
+            wp_die("Request too large", 413);
+        }
+        $input = wp_unslash($_POST);
+        $operation = (string) ($input["operation"] ?? "");
+        $message =
+            "Pinterest operation completed. Refresh and review publication status.";
+        try {
+            if ($operation === "preview-catalog") {
+                $preview = (new PinterestWooCommerceCatalogFeed(
+                    $this->workspace,
+                ))->collect("local-preview");
+                $this->workspace->saveCatalogPreview(
+                    $preview["premium_snapshot"]["products"],
+                );
+                $message = "Current store products loaded for verification.";
+            } elseif ($operation === "verify-product") {
+                $product = null;
+                foreach ($this->workspace->catalogPreview() as $candidate) {
+                    if (
+                        $candidate["product_id"] ===
+                        ($input["productId"] ?? "")
+                    ) {
+                        $product = $candidate;
+                    }
+                }
+                if (!$product) {
+                    throw new \InvalidArgumentException(
+                        "Load the catalog and select a current product",
+                    );
+                }
+                $board = (string) ($input["boardId"] ?? "");
+                if ($board !== "" && !preg_match('/^[0-9]{1,30}$/D', $board)) {
+                    throw new \InvalidArgumentException(
+                        "Use a numeric Pinterest board ID",
+                    );
+                }
+                $evidence = $this->workspace->evidence();
+                $evidence["product_evidence"][$product["product_id"]] = [
+                    "image_rights_verified" =>
+                        ($input["imageRights"] ?? "") === "yes",
+                    "landing_page_verified_at" =>
+                        ($input["landingVerified"] ?? "") === "yes"
+                            ? gmdate("c")
+                            : null,
+                ];
+                if ($board !== "") {
+                    $evidence["board_ids_by_category"][
+                        $product["category"]
+                    ] = $board;
+                }
+                $this->workspace->saveEvidence($evidence);
+                $message =
+                    "Product verification and category board saved. Regenerate drafts after board changes.";
+            } elseif ($operation === "verify-setup") {
+                $task = (string) ($input["taskId"] ?? "");
+                $reference = trim((string) ($input["evidenceReference"] ?? ""));
+                $allowed = [
+                    "business_account",
+                    "website_claim",
+                    "native_catalog_sync",
+                    "shopping_eligibility",
+                    "boards",
+                    "tracking_tag",
+                    "conversions_api",
+                    "landing_page_test",
+                    "publishing_access",
+                    "image_export",
+                    "merchant_handoff",
+                    "tracking_purchase_test",
+                ];
+                if (
+                    !in_array($task, $allowed, true) ||
+                    $reference === "" ||
+                    strlen($reference) > 300 ||
+                    ($input["confirm"] ?? "") !== "yes"
+                ) {
+                    throw new \InvalidArgumentException(
+                        "Choose a setup task, record its verification reference and confirm the actual check",
+                    );
+                }
+                $evidence = $this->workspace->evidence();
+                $evidence["setup_evidence"][$task] = $reference;
+                if ($task !== "tracking_purchase_test") {
+                    $entries = array_filter(
+                        $evidence["launch_setup_evidence"] ?? [],
+                        fn($entry) => $entry["task_id"] !== $task,
+                    );
+                    $entries[] = [
+                        "task_id" => $task,
+                        "status" => "verified",
+                        "evidence_reference" => $reference,
+                        "verified_at" => gmdate("c"),
+                    ];
+                    $evidence["launch_setup_evidence"] = array_values($entries);
+                }
+                $this->workspace->saveEvidence($evidence);
+                $message =
+                    "Verification reference saved. This records your check; it does not install an integration.";
+            } elseif ($operation === "save-evidence") {
+                $this->workspace->saveEvidence(
+                    $this->operations->validateEvidence(
+                        (string) ($input["evidence"] ?? ""),
+                    ),
+                );
+                $message =
+                    "Evidence saved. The agent reads these persisted values.";
+            } elseif ($operation === "download-handoff") {
+                $value = $this->workspace->cached($this->profile);
+                $archive = (new PinterestPortableHandoffArchive())->createArchive(
+                    $value["value"]["handoff_files"] ?? [],
+                );
+                nocache_headers();
+                header("Content-Type: application/zip");
+                header(
+                    'Content-Disposition: attachment; filename="pinterest-handoff.zip"',
+                );
+                echo $archive;
+                exit();
+            } else {
+                $connection = $this->connections->resolve($this->profile);
+                $api = new PinterestAgentApiClient($connection);
+                $actor = "wordpress:" . get_current_user_id();
+                if ($operation === "activation") {
+                    $enabled = ($input["enabled"] ?? "") === "yes";
+                    if (!$enabled) {
+                        $api->command(
+                            "pause",
+                            ["actor" => $actor],
+                            (string) ($input["operationKey"] ?? ""),
+                        );
+                    }
+                    $this->workspace->saveSettings($this->profile, [
+                        "enabled" => $enabled,
+                        "automatic_reviews" =>
+                            $this->profile === "premium" &&
+                            ($input["automaticReviews"] ?? "") === "yes",
+                    ]);
+                    $this->configureSchedule();
+                    $message =
+                        "Preferences saved. Resume a paused service explicitly after enabling.";
+                } else {
+                    if (
+                        empty(
+                            $this->workspace->settings($this->profile)[
+                                "enabled"
+                            ]
+                        )
+                    ) {
+                        throw new \RuntimeException(
+                            "Enable this connection first",
+                        );
+                    }
+                    if ($operation === "view-report") {
+                        $value = $this->workspace->cached($this->profile);
+                        $value["selected_report"] = $api->report(
+                            (string) ($input["identifier"] ?? ""),
+                        );
+                        update_option(
+                            "agency_pinterest_" . $this->profile . "_dashboard",
+                            $value,
+                            false,
+                        );
+                    } elseif ($operation !== "refresh") {
+                        $payload = $this->operations->build(
+                            $this->profile,
+                            $operation,
+                            $input,
+                            $actor,
+                        );
+                        $result = $api->command(
+                            $operation,
+                            $payload,
+                            (string) ($input["operationKey"] ?? ""),
+                        );
+                        if (empty($result["ok"])) {
+                            throw new \RuntimeException(
+                                "Pinterest rejected this action; inspect source evidence, schedule and policy.",
+                            );
+                        }
+                    }
+                    if ($operation !== "view-report") {
+                        $this->workspace->cache(
+                            $this->profile,
+                            $api->dashboard(),
+                        );
+                    }
+                }
+            }
+        } catch (\Throwable $error) {
+            $message =
+                $error instanceof \RuntimeException ||
+                $error instanceof \InvalidArgumentException
+                    ? $error->getMessage()
+                    : "Pinterest operation failed. Refresh status before retrying.";
+        }
+        set_transient(
+            "agency_pinterest_notice_" . get_current_user_id(),
+            ["message" => $message],
+            120,
+        );
+        wp_safe_redirect(
+            admin_url("admin.php?page=agency-pinterest-" . $this->profile),
+        );
+        exit();
+    }
+    public function registerFeed(): void
+    {
+        register_rest_route("agency/v1", "/pinterest/snapshot", [
+            "methods" => "GET",
+            "permission_callback" => [$this, "authorizeFeed"],
+            "callback" => [$this, "readFeed"],
+        ]);
+    }
+    public function authorizeFeed($request): bool
+    {
+        $profile = (string) $request->get_param("profile");
+        if (!in_array($profile, ["launch", "premium"], true)) {
+            return false;
+        }
+        if (
+            $profile === "premium" &&
+            function_exists("agency_module_enabled") &&
+            !agency_module_enabled("pinterest-agent-premium")
+        ) {
+            return false;
+        }
+        try {
+            $connection = $this->connections->resolve($profile);
+            return !empty($this->workspace->settings($profile)["enabled"]) &&
+                hash_equals(
+                    "Bearer " . $connection->feedToken,
+                    (string) $request->get_header("authorization"),
+                );
+        } catch (\Throwable $error) {
+            return false;
+        }
+    }
+    public function readFeed($request)
+    {
+        if (!$this->authorizeFeed($request)) {
+            return new \WP_Error("pinterest_forbidden", "Forbidden", [
+                "status" => 403,
+            ]);
+        }
+        try {
+            $connection = $this->connections->resolve(
+                (string) $request->get_param("profile"),
+            );
+            $value = (new PinterestWooCommerceCatalogFeed(
+                $this->workspace,
+            ))->collect($connection->tenantId);
+            if ($connection->profile === "launch") {
+                unset($value["premium_snapshot"]);
+            } else {
+                unset(
+                    $value["launch_catalog"],
+                    $value["launch_research"],
+                    $value["launch_setup_evidence"],
+                );
+            }
+            $response = new \WP_REST_Response($value);
+            $response->header("Cache-Control", "private, no-store");
+            return $response;
+        } catch (\Throwable $error) {
+            return new \WP_Error(
+                "pinterest_catalog_unavailable",
+                "Catalog export failed; no truncated complete snapshot is returned",
+                ["status" => 409],
+            );
+        }
+    }
+    public function configureSchedule(): void
+    {
+        if ($this->profile !== "premium") {
+            return;
+        }
+        $settings = $this->workspace->settings("premium");
+        $enabled =
+            !empty($settings["enabled"]) &&
+            !empty($settings["automatic_reviews"]);
+        if ($enabled && !wp_next_scheduled("agency_pinterest_premium_hourly")) {
+            wp_schedule_event(
+                time() + 60,
+                "hourly",
+                "agency_pinterest_premium_hourly",
+            );
+        }
+        if (!$enabled) {
+            wp_clear_scheduled_hook("agency_pinterest_premium_hourly");
+        }
+    }
+    public function runScheduledReview(): void
+    {
+        $settings = $this->workspace->settings("premium");
+        if (
+            empty($settings["enabled"]) ||
+            empty($settings["automatic_reviews"])
+        ) {
+            return;
+        }
+        try {
+            $api = new PinterestAgentApiClient(
+                $this->connections->resolve("premium"),
+            );
+            $day = gmdate("Y-m-d");
+            $cadences = ["daily"];
+            if (gmdate("N") === "1") {
+                $cadences[] = "weekly";
+            }
+            if (gmdate("j") === "1") {
+                $cadences[] = "monthly";
+            }
+            foreach ($cadences as $cadence) {
+                $result = $api->command(
+                    "review",
+                    ["actor" => "wordpress-scheduler", "cadence" => $cadence],
+                    "scheduled_" . $cadence . "_" . $day,
+                );
+                if (empty($result["ok"])) {
+                    return;
+                }
+            }
+            $api->command(
+                "worker",
+                ["actor" => "wordpress-scheduler", "limit" => 20],
+                wp_generate_uuid4(),
+            );
+            $this->workspace->cache("premium", $api->dashboard());
+        } catch (\Throwable $error) {
+            if (function_exists("agency_log")) {
+                agency_log(
+                    "pinterest-agent-premium",
+                    "Scheduled Pinterest operation unavailable; inspect service state before retrying.",
+                );
+            }
+        }
+    }
+}

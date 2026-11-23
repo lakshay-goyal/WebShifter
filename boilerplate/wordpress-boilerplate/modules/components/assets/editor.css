@@ -1,0 +1,49 @@
+/* Agency UI — editor-only chrome around server-rendered previews. */
+
+.agency-ui-editor-block {
+  position: relative;
+}
+
+.agency-ui-editor-preview {
+  display: block;
+  min-inline-size: 0;
+}
+
+.agency-ui-editor-preview > * {
+  margin-block: 0;
+}
+
+.agency-ui-editor-block:hover::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--agency-ui-space-2) * -1);
+  border: var(--agency-ui-border-thin) dashed var(--agency-ui-color-border);
+  border-radius: var(--agency-ui-radius-md);
+  pointer-events: none;
+}
+
+.agency-ui-editor-placeholder {
+  display: grid;
+  gap: var(--agency-ui-space-2);
+  padding: var(--agency-ui-space-4);
+  border: var(--agency-ui-border-thin) dashed var(--agency-ui-color-border);
+  border-radius: var(--agency-ui-radius-md);
+  background: var(--agency-ui-color-surface-subtle);
+  color: var(--agency-ui-color-text-muted);
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-editor-placeholder strong {
+  color: var(--agency-ui-color-text);
+}
+
+.agency-ui-editor-placeholder p {
+  margin: 0;
+}
+
+.agency-ui-editor-json-error {
+  margin: var(--agency-ui-space-1) 0 0;
+  color: var(--agency-ui-color-danger);
+  font-size: var(--agency-ui-text-xs);
+}

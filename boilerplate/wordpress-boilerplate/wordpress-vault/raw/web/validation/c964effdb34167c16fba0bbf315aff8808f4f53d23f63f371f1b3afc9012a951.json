@@ -1,0 +1,15 @@
+{
+  "id": "validation",
+  "requested_url": "https://developer.wordpress.org/apis/security/data-validation/",
+  "retrieved_at": "2026-11-08T07:52:46.991767+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/apis/security/data-validation/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "c964effdb34167c16fba0bbf315aff8808f4f53d23f63f371f1b3afc9012a951",
+  "title": "Validating Data \u2013 Common APIs Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1208,
+  "excerpt": "Validating Data In this article Table of Contents Validation Philosophies Safelist Example One Example Two Validation Functions Copy page View",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

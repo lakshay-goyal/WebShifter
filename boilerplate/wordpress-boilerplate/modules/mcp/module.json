@@ -1,0 +1,92 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "mcp",
+  "name": "MCP Integration",
+  "version": "1.0.0",
+  "description": "Defensive integration with the official WordPress MCP Adapter: discovery, status, allowlisting and auth guards without reimplementing MCP.",
+  "category": "ai",
+  "type": "mu-plugin",
+  "entry": "mcp.php",
+  "requires": ["core", "ai-abilities"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": ["mcp-adapter"],
+  "composer": [],
+  "tags": ["ai", "mcp", "abilities", "integration"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Enabled",
+      "description": "Enable MCP discovery, guards and admin status. The adapter plugin still has to be active."
+    },
+    "server_name": {
+      "type": "string",
+      "default": "agency",
+      "label": "Server name",
+      "description": "Public server name shown to MCP clients and on the status screen."
+    },
+    "expose_abilities": {
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" },
+      "label": "Exposed abilities",
+      "description": "Allowlist of ability names. An empty list means every registered agency ability."
+    },
+    "require_auth": {
+      "type": "boolean",
+      "default": true,
+      "label": "Require authentication",
+      "description": "Reject unauthenticated requests to the configured MCP endpoint before the adapter handles them."
+    },
+    "allowed_roles": {
+      "type": "array",
+      "default": ["administrator", "editor"],
+      "items": { "type": "string" },
+      "label": "Allowed roles",
+      "description": "WordPress roles allowed to use the MCP endpoint. Empty means manage_options only."
+    },
+    "transport": {
+      "type": "string",
+      "default": "http",
+      "enum": ["http", "stdio"],
+      "label": "Transport",
+      "description": "Documented transport preference. HTTP is used by the discovery endpoint; stdio is for local CLI agents."
+    },
+    "endpoint": {
+      "type": "string",
+      "default": "/wp-json/agency/v1/mcp",
+      "label": "Endpoint",
+      "description": "Public path of the MCP transport and read-only discovery route."
+    },
+    "announce": {
+      "type": "boolean",
+      "default": true,
+      "label": "Announce readiness",
+      "description": "Fire agency_mcp_announce with a non-sensitive status payload once the block initialises."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    },
+    "readonly": {
+      "label": "Read only",
+      "description": "Administrator-only access to the four read abilities, with no readiness announcement.",
+      "settings": {
+        "enabled": true,
+        "require_auth": true,
+        "allowed_roles": ["administrator"],
+        "expose_abilities": [
+          "agency/site-info",
+          "agency/content-summary",
+          "agency/search-content",
+          "agency/read-post"
+        ],
+        "announce": false
+      }
+    }
+  }
+}

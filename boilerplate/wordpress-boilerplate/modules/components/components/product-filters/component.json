@@ -1,0 +1,249 @@
+{
+  "id": "product-filters",
+  "title": "Product filters",
+  "category": "sections",
+  "description": "A catalogue filter form with category, price, rating, availability and attribute groups, removable active chips, sort and a clear path back to all results.",
+  "icon": "filter",
+  "keywords": ["filters", "facets", "category", "price", "rating", "stock", "refine", "sidebar"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "layout",
+      "label": "Layout",
+      "type": "string",
+      "default": "sidebar",
+      "values": ["sidebar", "drawer", "horizontal"],
+      "description": "sidebar is the catalogue column, drawer is the mobile panel and horizontal lays the groups across a wide band."
+    },
+    {
+      "name": "collapsible",
+      "label": "Collapsible groups",
+      "type": "boolean",
+      "default": true,
+      "description": "Use native details/summary disclosure for each group. Turn off for an always-open fieldset."
+    },
+    {
+      "name": "showCounts",
+      "label": "Show option counts",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the number of matching products beside each option."
+    },
+    {
+      "name": "showPrice",
+      "label": "Show price group",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the price range group."
+    },
+    {
+      "name": "showRating",
+      "label": "Show rating group",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the star-rating group."
+    },
+    {
+      "name": "showStock",
+      "label": "Show availability group",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the in-stock, out-of-stock and on-sale group."
+    },
+    {
+      "name": "showCategories",
+      "label": "Show categories",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the category group."
+    },
+    {
+      "name": "showAttributes",
+      "label": "Show attributes",
+      "type": "boolean",
+      "default": true,
+      "description": "Render taxonomy attribute groups such as Colour or Size."
+    },
+    {
+      "name": "showActive",
+      "label": "Show active filters",
+      "type": "boolean",
+      "default": true,
+      "description": "Render removable chips for the current selection."
+    },
+    {
+      "name": "showSort",
+      "label": "Show sort",
+      "type": "boolean",
+      "default": false,
+      "description": "Include a sort select inside the filter form."
+    },
+    {
+      "name": "openFirst",
+      "label": "Open first group",
+      "type": "boolean",
+      "default": true,
+      "description": "Open the first collapsible group so the panel never looks empty."
+    },
+    {
+      "name": "sticky",
+      "label": "Sticky sidebar",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the sidebar in view while the product grid scrolls."
+    }
+  ],
+  "slots": {
+    "actionUrl": {
+      "label": "Form action",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    },
+    "heading": {
+      "label": "Heading",
+      "type": "string",
+      "default": "Filters",
+      "control": "text",
+      "format": "text"
+    },
+    "resultLabel": {
+      "label": "Result label",
+      "type": "string",
+      "default": "24 products",
+      "control": "text",
+      "format": "text"
+    },
+    "groups": {
+      "label": "Filter groups",
+      "type": "array",
+      "default": [
+        {
+          "id": "category",
+          "label": "Category",
+          "type": "checkbox",
+          "name": "category",
+          "options": [
+            { "label": "Bags", "value": "bags", "count": 18, "selected": true },
+            { "label": "Accessories", "value": "accessories", "count": 31, "selected": false }
+          ]
+        },
+        {
+          "id": "price",
+          "label": "Price",
+          "type": "range",
+          "name": "price",
+          "min": 0,
+          "max": 250,
+          "step": 1,
+          "minLabel": "USD 0",
+          "maxLabel": "USD 250",
+          "selectedMin": "",
+          "selectedMax": ""
+        },
+        {
+          "id": "rating",
+          "label": "Rating",
+          "type": "rating",
+          "name": "rating",
+          "options": [
+            { "label": "4 stars & up", "value": "4", "count": 22, "selected": false },
+            { "label": "3 stars & up", "value": "3", "count": 26, "selected": false }
+          ]
+        },
+        {
+          "id": "stock",
+          "label": "Availability",
+          "type": "checkbox",
+          "name": "stock",
+          "options": [
+            { "label": "In stock", "value": "in_stock", "count": 38, "selected": false },
+            { "label": "On sale", "value": "on_sale", "count": 9, "selected": false }
+          ]
+        }
+      ],
+      "control": "json",
+      "description": "Group objects as JSON. type is checkbox, rating or range; include options, min, max, step and selected values."
+    },
+    "active": {
+      "label": "Active filters",
+      "type": "array",
+      "default": [
+        { "key": "category", "label": "Bags", "value": "bags", "removeUrl": "/shop" }
+      ],
+      "control": "json",
+      "description": "Active chip objects as JSON: key, label, value and removeUrl."
+    },
+    "clearUrl": {
+      "label": "Clear URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    },
+    "applyLabel": {
+      "label": "Apply label",
+      "type": "string",
+      "default": "Apply filters",
+      "control": "text",
+      "format": "text"
+    },
+    "clearLabel": {
+      "label": "Clear label",
+      "type": "string",
+      "default": "Clear all",
+      "control": "text",
+      "format": "text"
+    },
+    "sortLabel": {
+      "label": "Sort label",
+      "type": "string",
+      "default": "Sort by",
+      "control": "text",
+      "format": "text"
+    },
+    "sortOptions": {
+      "label": "Sort options",
+      "type": "array",
+      "default": [
+        { "value": "featured", "label": "Featured", "selected": true },
+        { "value": "newest", "label": "Newest", "selected": false },
+        { "value": "price-asc", "label": "Price: low to high", "selected": false }
+      ],
+      "control": "json",
+      "description": "Sort option objects as JSON: value, label and selected."
+    },
+    "hiddenFields": {
+      "label": "Hidden fields",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Hidden input objects as JSON: name and value. Preserves query values the form does not edit."
+    },
+    "emptyLabel": {
+      "label": "Empty label",
+      "type": "string",
+      "default": "No filters available",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-product-filters-width", "default": "18rem", "affects": "sidebar inline size" },
+    { "variable": "--agency-ui-product-filters-gap", "default": "var(--agency-ui-space-4)", "affects": "space between groups" },
+    { "variable": "--agency-ui-product-filters-padding", "default": "var(--agency-ui-card-padding)", "affects": "inner padding of the sidebar or drawer" },
+    { "variable": "--agency-ui-product-filters-radius", "default": "var(--agency-ui-radius-card)", "affects": "outer surface radius" },
+    { "variable": "--agency-ui-product-filters-border", "default": "var(--agency-ui-color-border)", "affects": "group separators and option frames" },
+    { "variable": "--agency-ui-product-filters-label-size", "default": "var(--agency-ui-text-sm)", "affects": "group legend scale" },
+    { "variable": "--agency-ui-product-filters-option-gap", "default": "var(--agency-ui-space-2)", "affects": "space between checkbox and radio rows" },
+    { "variable": "--agency-ui-product-filters-count-color", "default": "var(--agency-ui-color-text-muted)", "affects": "option count ink" },
+    { "variable": "--agency-ui-product-filters-chip-radius", "default": "var(--agency-ui-radius-pill)", "affects": "active chip radius" },
+    { "variable": "--agency-ui-product-filters-horizontal-columns", "default": "4", "affects": "number of groups in the horizontal layout" }
+  ],
+  "examples": [
+    { "layout": "sidebar" },
+    { "layout": "drawer", "showSort": true },
+    { "layout": "horizontal", "collapsible": false }
+  ]
+}

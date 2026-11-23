@@ -1,0 +1,79 @@
+{
+  "id": "divider",
+  "title": "Divider",
+  "category": "content",
+  "description": "Separate groups with a rule when spacing alone is not enough, including labelled and vertical forms.",
+  "icon": "minus",
+  "keywords": ["separator", "rule", "hr", "thematic break", "vertical"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Line style",
+      "type": "string",
+      "default": "solid",
+      "values": ["solid", "dashed", "dotted"],
+      "description": "Rule style. solid is the structural break, dashed softens a break before an optional step, and dotted is the quietest rule."
+    },
+    {
+      "name": "orientation",
+      "label": "Orientation",
+      "type": "string",
+      "default": "horizontal",
+      "values": ["horizontal", "vertical"],
+      "description": "Horizontal rules separate blocks; vertical rules separate inline facts in a meta row."
+    },
+    {
+      "name": "spacing",
+      "label": "Spacing",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md", "lg"],
+      "description": "Margin around the rule. Spacing never changes the line itself."
+    },
+    {
+      "name": "decorative",
+      "label": "Decorative only",
+      "type": "boolean",
+      "default": false,
+      "description": "Hide the rule from assistive technology when nearby text already carries the meaning."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional wording that splits a horizontal rule, for example or pay with. Vertical rules never draw a label."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-divider-color", "default": "var(--agency-ui-color-border)", "affects": "line colour for every style, including labelled pseudo-elements" },
+    { "variable": "--agency-ui-divider-style", "default": "solid", "affects": "border style set by the variant" },
+    { "variable": "--agency-ui-divider-space", "default": "var(--agency-ui-space-6)", "affects": "space around the rule; inline margin for vertical rules" },
+    { "variable": "--agency-ui-divider-space-sm", "default": "var(--agency-ui-space-3)", "affects": "the sm step of the spacing axis" },
+    { "variable": "--agency-ui-divider-space-md", "default": "var(--agency-ui-space-6)", "affects": "the md step of the spacing axis" },
+    { "variable": "--agency-ui-divider-space-lg", "default": "var(--agency-ui-space-10)", "affects": "the lg step of the spacing axis" },
+    { "variable": "--agency-ui-divider-label-gap", "default": "var(--agency-ui-space-3)", "affects": "space between the rule segments and the label" },
+    { "variable": "--agency-ui-divider-label-color", "default": "var(--agency-ui-color-text-muted)", "affects": "label ink" },
+    { "variable": "--agency-ui-divider-label-size", "default": "var(--agency-ui-text-sm)", "affects": "label size" },
+    { "variable": "--agency-ui-divider-min-block-size", "default": "1.5rem", "affects": "minimum height of a vertical rule in a meta row" }
+  ],
+  "examples": [
+    {
+      "variant": "solid",
+      "spacing": "md"
+    },
+    {
+      "variant": "dashed",
+      "spacing": "sm",
+      "label": "or pay with"
+    },
+    {
+      "orientation": "vertical",
+      "decorative": true
+    }
+  ]
+}

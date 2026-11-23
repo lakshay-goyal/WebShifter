@@ -1,0 +1,270 @@
+{
+  "id": "order-summary",
+  "title": "Order summary",
+  "category": "sections",
+  "description": "A totals panel for cart, checkout, order confirmation or a compact mini summary, with line items, coupons, savings and a checkout or edit action.",
+  "icon": "clipboard",
+  "keywords": ["order summary", "totals", "checkout", "subtotal", "discount", "tax", "coupon"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "mode",
+      "label": "Mode",
+      "type": "string",
+      "default": "checkout",
+      "values": ["checkout", "cart", "order", "mini"],
+      "description": "checkout and cart show editable actions, order is read-only and mini is a compact totals block."
+    },
+    {
+      "name": "showItems",
+      "label": "Show items",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the line-item recap."
+    },
+    {
+      "name": "showCoupon",
+      "label": "Show coupon form",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the coupon code form and applied coupon list."
+    },
+    {
+      "name": "showTax",
+      "label": "Show tax row",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the tax total when it has a value."
+    },
+    {
+      "name": "showShipping",
+      "label": "Show shipping row",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the shipping total when it has a value."
+    },
+    {
+      "name": "showDiscount",
+      "label": "Show discount row",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the discount row when it has a value."
+    },
+    {
+      "name": "showTotal",
+      "label": "Show total row",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the grand total row."
+    },
+    {
+      "name": "showNote",
+      "label": "Show note",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the supporting shipping and tax note."
+    },
+    {
+      "name": "collapsible",
+      "label": "Collapsible",
+      "type": "boolean",
+      "default": false,
+      "description": "Wrap the summary in a native disclosure that starts open."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Order summary",
+      "control": "text",
+      "format": "text"
+    },
+    "items": {
+      "label": "Items",
+      "type": "array",
+      "default": [
+        {
+          "name": "Everyday canvas tote",
+          "url": "/shop/everyday-canvas-tote",
+          "image": null,
+          "quantity": 2,
+          "total": "USD 64.00",
+          "options": [{ "label": "Colour", "value": "Forest" }]
+        }
+      ],
+      "control": "json",
+      "description": "Line recap objects as JSON: name, url, image {src,alt}, quantity, total and options."
+    },
+    "itemCount": {
+      "label": "Item count",
+      "type": "string",
+      "default": "2",
+      "control": "text",
+      "format": "text"
+    },
+    "subtotalLabel": {
+      "label": "Subtotal label",
+      "type": "string",
+      "default": "Subtotal",
+      "control": "text",
+      "format": "text"
+    },
+    "subtotal": {
+      "label": "Subtotal",
+      "type": "string",
+      "default": "USD 64.00",
+      "control": "text",
+      "format": "text"
+    },
+    "discountLabel": {
+      "label": "Discount label",
+      "type": "string",
+      "default": "Discount",
+      "control": "text",
+      "format": "text"
+    },
+    "discount": {
+      "label": "Discount",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text"
+    },
+    "shippingLabel": {
+      "label": "Shipping label",
+      "type": "string",
+      "default": "Shipping",
+      "control": "text",
+      "format": "text"
+    },
+    "shipping": {
+      "label": "Shipping",
+      "type": "string",
+      "default": "Free",
+      "control": "text",
+      "format": "text"
+    },
+    "taxLabel": {
+      "label": "Tax label",
+      "type": "string",
+      "default": "Tax",
+      "control": "text",
+      "format": "text"
+    },
+    "tax": {
+      "label": "Tax",
+      "type": "string",
+      "default": "USD 5.12",
+      "control": "text",
+      "format": "text"
+    },
+    "totalLabel": {
+      "label": "Total label",
+      "type": "string",
+      "default": "Total",
+      "control": "text",
+      "format": "text"
+    },
+    "total": {
+      "label": "Total",
+      "type": "string",
+      "default": "USD 69.12",
+      "control": "text",
+      "format": "text"
+    },
+    "savings": {
+      "label": "Savings",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional savings line, for example You save USD 8.00."
+    },
+    "note": {
+      "label": "Note",
+      "type": "string",
+      "default": "Shipping and taxes are calculated at checkout.",
+      "control": "text",
+      "format": "text"
+    },
+    "checkoutLabel": {
+      "label": "Checkout label",
+      "type": "string",
+      "default": "Checkout",
+      "control": "text",
+      "format": "text"
+    },
+    "checkoutUrl": {
+      "label": "Checkout URL",
+      "type": "string",
+      "default": "/checkout",
+      "control": "url",
+      "format": "url"
+    },
+    "editUrl": {
+      "label": "Edit URL",
+      "type": "string",
+      "default": "/cart",
+      "control": "url",
+      "format": "url"
+    },
+    "editLabel": {
+      "label": "Edit label",
+      "type": "string",
+      "default": "Edit bag",
+      "control": "text",
+      "format": "text"
+    },
+    "couponLabel": {
+      "label": "Coupon label",
+      "type": "string",
+      "default": "Discount code",
+      "control": "text",
+      "format": "text"
+    },
+    "couponNonce": {
+      "label": "Coupon nonce field",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "form",
+      "description": "Optional hidden form-control markup. The commerce adapter supplies WooCommerce's cart nonce for no-JavaScript coupon submission."
+    },
+    "couponPlaceholder": {
+      "label": "Coupon placeholder",
+      "type": "string",
+      "default": "Enter code",
+      "control": "text",
+      "format": "text"
+    },
+    "couponAction": {
+      "label": "Coupon action",
+      "type": "string",
+      "default": "Apply",
+      "control": "text",
+      "format": "text"
+    },
+    "coupons": {
+      "label": "Applied coupons",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Coupon objects as JSON: code, label and discount."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-order-summary-padding", "default": "var(--agency-ui-card-padding)", "affects": "panel padding" },
+    { "variable": "--agency-ui-order-summary-radius", "default": "var(--agency-ui-radius-card)", "affects": "panel radius" },
+    { "variable": "--agency-ui-order-summary-border", "default": "var(--agency-ui-color-border)", "affects": "panel and row separators" },
+    { "variable": "--agency-ui-order-summary-gap", "default": "var(--agency-ui-space-3)", "affects": "space between blocks" },
+    { "variable": "--agency-ui-order-summary-thumb-size", "default": "3.5rem", "affects": "line thumbnail size" },
+    { "variable": "--agency-ui-order-summary-total-size", "default": "var(--agency-ui-text-lg)", "affects": "grand total scale" },
+    { "variable": "--agency-ui-order-summary-muted", "default": "var(--agency-ui-color-text-muted)", "affects": "labels, options and notes" }
+  ],
+  "examples": [
+    { "mode": "checkout" },
+    { "mode": "cart", "collapsible": true },
+    { "mode": "order", "showCoupon": false, "showItems": true }
+  ]
+}

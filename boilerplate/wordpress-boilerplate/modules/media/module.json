@@ -1,0 +1,104 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "media",
+  "name": "Media Pipeline",
+  "version": "1.0.0",
+  "description": "Controls image quality, large-image scaling, generated sizes, custom image sizes, alt-text advisories and opt-in WebP output.",
+  "category": "content",
+  "type": "mu-plugin",
+  "entry": "media.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["images", "uploads", "webp", "accessibility"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn the media pipeline on or off without removing it from the composition."
+    },
+    "jpeg_quality": {
+      "type": "integer",
+      "default": 82,
+      "minimum": 40,
+      "maximum": 100,
+      "label": "JPEG quality",
+      "description": "Quality used when WordPress writes JPEG images. Higher values produce larger files."
+    },
+    "big_image_threshold": {
+      "type": "integer",
+      "default": 2560,
+      "minimum": 0,
+      "label": "Big image threshold",
+      "description": "Pixel dimension above which WordPress scales an uploaded image. Set to 0 to keep the WordPress default."
+    },
+    "disable_scaling": {
+      "type": "boolean",
+      "default": false,
+      "label": "Disable big-image scaling",
+      "description": "Disable WordPress's automatic scaling of very large uploads. Overrides the threshold when enabled."
+    },
+    "enforce_alt_text": {
+      "type": "boolean",
+      "default": false,
+      "label": "Alt text advisory",
+      "description": "Show an admin notice when a post's featured image is missing alternative text. This is advisory and never blocks saving."
+    },
+    "image_sizes": {
+      "type": "array",
+      "default": [],
+      "label": "Custom image sizes",
+      "description": "Additional image sizes to register, as objects with name, width, height and crop.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "crop": {
+            "type": "boolean"
+          }
+        },
+        "required": ["name", "width", "height"]
+      }
+    },
+    "disable_generated_sizes": {
+      "type": "boolean",
+      "default": false,
+      "label": "Disable generated sizes",
+      "description": "Stop WordPress from creating intermediate image sizes. Enable only when the theme and editors use original or custom sizes."
+    },
+    "convert_webp": {
+      "type": "boolean",
+      "default": false,
+      "label": "Convert to WebP",
+      "description": "Ask the image editor to write WebP versions where supported. Requires GD or Imagick with WebP support."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    },
+    "optimized": {
+      "label": "Optimized",
+      "description": "Lower JPEG quality, a smaller scaling threshold, WebP output where supported and no intermediate sizes.",
+      "settings": {
+        "jpeg_quality": 80,
+        "big_image_threshold": 2048,
+        "convert_webp": true,
+        "disable_generated_sizes": true
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "post-types",
+  "requested_url": "https://developer.wordpress.org/plugins/post-types/registering-custom-post-types/",
+  "retrieved_at": "2026-11-08T07:52:51.348562+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/post-types/registering-custom-post-types/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "f2e82a235e29f45ac4655acf0b82a1734f05eb824f4c02b72315c6a423a5eb7c",
+  "title": "Registering Custom Post Types \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 620,
+  "excerpt": "Registering Custom Post Types In this article Table of Contents Naming Best Practices URLs A Custom Slug for a Custom",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

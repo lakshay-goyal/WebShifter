@@ -1,0 +1,105 @@
+.agency-feature-grid {
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+    color: var(--wp--preset--color--contrast, #111111);
+    background: var(--wp--preset--color--base, #ffffff);
+}
+
+.agency-feature-grid__inner {
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+.agency-feature-grid__heading {
+    max-width: 24ch;
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.agency-feature-grid__intro {
+    max-width: 42rem;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+.agency-feature-grid__intro > :first-child {
+    margin-top: 0;
+}
+
+.agency-feature-grid__intro > :last-child {
+    margin-bottom: 0;
+}
+
+.agency-feature-grid__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.agency-feature-grid__item {
+    padding: 1.35rem;
+    border: 1px solid rgba(17, 17, 17, 0.14);
+    border-radius: 0.75rem;
+    background: var(--wp--preset--color--base, #ffffff);
+}
+
+.agency-feature-grid__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    font-size: 1.35rem;
+    line-height: 1;
+    background: rgba(17, 17, 17, 0.06);
+}
+
+.agency-feature-grid__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.3;
+}
+
+.agency-feature-grid__body {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.agency-feature-grid__body > :first-child {
+    margin-top: 0;
+}
+
+.agency-feature-grid__body > :last-child {
+    margin-bottom: 0;
+}
+
+.agency-feature-grid__item--editor .components-base-control {
+    margin-bottom: 0.75rem;
+}
+
+.agency-feature-grid__editor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.agency-feature-grid__editor-add {
+    margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+    .agency-feature-grid__items {
+        grid-template-columns: 1fr;
+    }
+}

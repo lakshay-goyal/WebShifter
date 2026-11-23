@@ -1,0 +1,15 @@
+{
+  "id": "responsive-images",
+  "requested_url": "https://developer.wordpress.org/reference/functions/wp_get_attachment_image/",
+  "retrieved_at": "2026-11-08T07:53:15.386901+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/functions/wp_get_attachment_image/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "6abe6c79cd6cc1d81b4cda482c5c36b1da823ed803bb5b50a859f04deca86550",
+  "title": "wp_get_attachment_image() \u2013 Function | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1917,
+  "excerpt": "wp_get_attachment_image( int $attachment_id, string|int[] $size = \u2018thumbnail\u2019, bool $icon = false, string|array $attr = \u201d ): string In this article",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

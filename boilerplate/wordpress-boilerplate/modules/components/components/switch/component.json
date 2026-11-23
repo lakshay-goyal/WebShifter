@@ -1,0 +1,101 @@
+{
+  "id": "switch",
+  "title": "Switch",
+  "category": "forms",
+  "description": "Control an immediately applied on/off preference with a native checkbox, a visible track and plain, row and tile layouts.",
+  "icon": "controls-record",
+  "keywords": ["form", "toggle", "setting", "on off", "preference"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "plain",
+      "values": ["plain", "row", "tile"],
+      "description": "plain puts the track before the label; row and tile place the text first and the track at the inline end."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md", "small", "medium"],
+      "description": "md is the 44px row; sm shrinks the track, thumb and padding for dense settings lists. small and medium are accepted aliases."
+    },
+    {
+      "name": "name",
+      "label": "Field name",
+      "type": "string",
+      "default": "",
+      "description": "Submission key for the hidden native checkbox."
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "string",
+      "default": "",
+      "description": "Value submitted when the switch is on."
+    },
+    {
+      "name": "checked",
+      "label": "On",
+      "type": "boolean",
+      "default": false,
+      "description": "Initial on state. The checked property stays the single source of truth."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the switch and remove it from the tab order."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Email me when back in stock",
+      "control": "text",
+      "format": "text"
+    },
+    "note": {
+      "label": "Note",
+      "type": "string",
+      "default": "One email when this size returns; nothing else.",
+      "control": "text",
+      "format": "text",
+      "description": "Secondary explanation shown under the label."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-switch-track-inline", "default": "2.75rem (sm: 2.25rem)", "affects": "track width; thumb travel follows it" },
+    { "variable": "--agency-ui-switch-track-block", "default": "1.5rem (sm: 1.25rem)", "affects": "track height" },
+    { "variable": "--agency-ui-switch-thumb-size", "default": "1.125rem (sm: .9375rem)", "affects": "thumb diameter" },
+    { "variable": "--agency-ui-switch-thumb-inset", "default": ".1875rem", "affects": "thumb inset and travel padding inside the track" },
+    { "variable": "--agency-ui-switch-gap", "default": "var(--agency-ui-space-2)", "affects": "space between track and text" },
+    { "variable": "--agency-ui-switch-radius", "default": "var(--agency-ui-radius-control)", "affects": "row and tile corner radius" },
+    { "variable": "--agency-ui-switch-color-on", "default": "var(--agency-ui-color-action)", "affects": "track fill when on and the selected tile border" },
+    { "variable": "--agency-ui-switch-color-off", "default": "var(--agency-ui-color-border)", "affects": "track fill when off" },
+    { "variable": "--agency-ui-switch-color-off-hover", "default": "var(--agency-ui-color-text-muted)", "affects": "off track on hover" },
+    { "variable": "--agency-ui-switch-thumb-color", "default": "var(--agency-ui-color-surface)", "affects": "thumb fill" },
+    { "variable": "--agency-ui-switch-thumb-shadow", "default": "var(--agency-ui-shadow-sm)", "affects": "thumb shadow" },
+    { "variable": "--agency-ui-switch-padding-block", "default": "row: space-3, tile: space-4", "affects": "row and tile block padding" },
+    { "variable": "--agency-ui-switch-padding-inline", "default": "var(--agency-ui-space-4)", "affects": "row and tile inline padding" }
+  ],
+  "examples": [
+    { "label": "Email notifications", "checked": true },
+    {
+      "variant": "row",
+      "label": "Email me when back in stock",
+      "note": "Everyday canvas tote · size M. One email when it returns."
+    },
+    {
+      "variant": "tile",
+      "label": "Use shipping address as billing",
+      "note": "Turn off to enter a separate billing address at checkout.",
+      "checked": true
+    }
+  ]
+}

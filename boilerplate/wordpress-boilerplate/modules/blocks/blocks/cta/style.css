@@ -1,0 +1,77 @@
+.agency-cta {
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+    color: #ffffff;
+    background: #111111;
+}
+
+.agency-cta__inner {
+    max-width: 56rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.agency-cta__heading {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.agency-cta__body {
+    max-width: 40rem;
+    margin: 0 auto;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    opacity: 0.85;
+}
+
+.agency-cta__body > :first-child {
+    margin-top: 0;
+}
+
+.agency-cta__body > :last-child {
+    margin-bottom: 0;
+}
+
+.agency-cta__actions {
+    margin: 1.75rem 0 0;
+}
+
+.agency-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.3rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: opacity 120ms ease;
+}
+
+.agency-button--primary {
+    color: #111111;
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+.agency-button--primary:hover {
+    opacity: 0.85;
+}
+
+.agency-button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .agency-button {
+        transition: none;
+    }
+}
+
+.editor-styles-wrapper .agency-cta__actions {
+    pointer-events: none;
+}

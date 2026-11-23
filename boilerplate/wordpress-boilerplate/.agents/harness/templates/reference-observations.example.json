@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "images": [
+    {
+      "path": "context/assets/moodboard/editorial-split-hero.webp",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "observations": "A narrow editorial headline occupies the left third while two unequal product crops create a right-hand diagonal; generous empty space separates navigation, story and purchase controls.",
+      "intended_use": "Use only the observed asymmetric hierarchy and image-to-copy rhythm to inform an original hero composed from licensed client products; do not trace, embed or imitate the reference artwork.",
+      "rights_status": "reference_only",
+      "provenance": "Client-supplied study capture with its original public source recorded in the intake; no publication or derivative-artwork permission is implied."
+    }
+  ]
+}

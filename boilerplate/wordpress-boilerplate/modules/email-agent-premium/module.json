@@ -1,0 +1,99 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "email-agent-premium",
+  "name": "Email Agent Premium",
+  "version": "1.0.0",
+  "description": "Connect tenant-isolated premium email intelligence, reports, campaigns, experiments and approved sending to the Python email_agent_premium service.",
+  "category": "marketing",
+  "type": "mu-plugin",
+  "entry": "email-agent-premium.php",
+  "requires": [
+    "core",
+    "email-automation",
+    "marketing-data",
+    "woocommerce"
+  ],
+  "recommends": [
+    "consent"
+  ],
+  "conflicts": [],
+  "requiresPlugins": [
+    "woocommerce"
+  ],
+  "composer": [],
+  "tags": [
+    "email",
+    "marketing",
+    "ai",
+    "analytics"
+  ],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Server enable gate",
+      "description": "Allow configured premium integration; dashboard enablement is also required.",
+      "env": "AGENCY_EMAIL_AGENT_PREMIUM_ENABLED"
+    },
+    "service_url": {
+      "type": "string",
+      "default": "",
+      "label": "Premium service URL",
+      "description": "Credential-free HTTPS base URL of the separately deployed Python premium service.",
+      "env": "AGENCY_EMAIL_AGENT_PREMIUM_SERVICE_URL"
+    },
+    "tenant_id": {
+      "type": "string",
+      "default": "",
+      "label": "Premium tenant ID",
+      "description": "Fixed tenant assigned to this WordPress site; never supplied by browser commands.",
+      "env": "AGENCY_EMAIL_AGENT_PREMIUM_TENANT_ID"
+    },
+    "operator_token": {
+      "type": "string",
+      "default": "",
+      "label": "Premium operator token",
+      "description": "Site-specific server-only operator token for the assigned Python tenant.",
+      "sensitive": true,
+      "env": "AGENCY_EMAIL_AGENT_PREMIUM_OPERATOR_TOKEN"
+    },
+    "snapshot_token": {
+      "type": "string",
+      "default": "",
+      "label": "Snapshot feed token",
+      "description": "Independent random token of at least 32 bytes for this site\u2019s normalized source feed.",
+      "sensitive": true,
+      "env": "AGENCY_EMAIL_AGENT_PREMIUM_SNAPSHOT_TOKEN"
+    },
+    "complete_email_ledger": {
+      "type": "boolean",
+      "default": false,
+      "label": "Complete marketing send ledger",
+      "description": "Assert true only after confirming every marketing sender records messages in this site ledger; otherwise premium frequency-dependent sending is blocked."
+    },
+    "record_limit": {
+      "type": "integer",
+      "default": 5000,
+      "minimum": 10,
+      "maximum": 20000,
+      "label": "Feed record cap",
+      "description": "Maximum records per stream; larger datasets return an explicit failure, never partial complete coverage."
+    },
+    "history_days": {
+      "type": "integer",
+      "default": 180,
+      "minimum": 14,
+      "maximum": 3650,
+      "label": "History window",
+      "description": "Days of WooCommerce order and retained email/event history exposed to the premium service."
+    },
+    "capture_browse_events": {
+      "type": "boolean",
+      "default": false,
+      "label": "Consented product views",
+      "description": "Capture signed-in product views only with marketing email opt-in and explicit marketing cookie consent."
+    }
+  },
+  "presets": {}
+}

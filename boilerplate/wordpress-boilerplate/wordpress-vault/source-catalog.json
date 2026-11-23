@@ -1,0 +1,378 @@
+[
+  {
+    "id": "documentation",
+    "url": "https://wordpress.org/documentation/"
+  },
+  {
+    "id": "developer",
+    "url": "https://developer.wordpress.org/"
+  },
+  {
+    "id": "plugin-handbook",
+    "url": "https://developer.wordpress.org/plugins/"
+  },
+  {
+    "id": "mu-plugins",
+    "url": "https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/"
+  },
+  {
+    "id": "hooks",
+    "url": "https://developer.wordpress.org/plugins/hooks/"
+  },
+  {
+    "id": "actions",
+    "url": "https://developer.wordpress.org/plugins/hooks/actions/"
+  },
+  {
+    "id": "filters",
+    "url": "https://developer.wordpress.org/plugins/hooks/filters/"
+  },
+  {
+    "id": "plugin-security",
+    "url": "https://developer.wordpress.org/plugins/security/"
+  },
+  {
+    "id": "capabilities",
+    "url": "https://developer.wordpress.org/plugins/users/roles-and-capabilities/"
+  },
+  {
+    "id": "nonces",
+    "url": "https://developer.wordpress.org/apis/security/nonces/"
+  },
+  {
+    "id": "validation",
+    "url": "https://developer.wordpress.org/apis/security/data-validation/"
+  },
+  {
+    "id": "sanitization",
+    "url": "https://developer.wordpress.org/apis/security/sanitizing/"
+  },
+  {
+    "id": "escaping",
+    "url": "https://developer.wordpress.org/apis/security/escaping/"
+  },
+  {
+    "id": "rest-handbook",
+    "url": "https://developer.wordpress.org/rest-api/"
+  },
+  {
+    "id": "rest-routes",
+    "url": "https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/"
+  },
+  {
+    "id": "rest-auth",
+    "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/"
+  },
+  {
+    "id": "rest-pagination",
+    "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/"
+  },
+  {
+    "id": "rest-global",
+    "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/global-parameters/"
+  },
+  {
+    "id": "rest-schema",
+    "url": "https://developer.wordpress.org/rest-api/extending-the-rest-api/schema/"
+  },
+  {
+    "id": "post-types",
+    "url": "https://developer.wordpress.org/plugins/post-types/registering-custom-post-types/"
+  },
+  {
+    "id": "taxonomies",
+    "url": "https://developer.wordpress.org/plugins/taxonomies/working-with-custom-taxonomies/"
+  },
+  {
+    "id": "metadata",
+    "url": "https://developer.wordpress.org/plugins/metadata/"
+  },
+  {
+    "id": "options",
+    "url": "https://developer.wordpress.org/plugins/settings/options-api/"
+  },
+  {
+    "id": "settings",
+    "url": "https://developer.wordpress.org/plugins/settings/settings-api/"
+  },
+  {
+    "id": "transients",
+    "url": "https://developer.wordpress.org/apis/transients/"
+  },
+  {
+    "id": "object-cache",
+    "url": "https://developer.wordpress.org/reference/classes/wp_object_cache/"
+  },
+  {
+    "id": "wp-query",
+    "url": "https://developer.wordpress.org/reference/classes/wp_query/"
+  },
+  {
+    "id": "pre-get-posts",
+    "url": "https://developer.wordpress.org/reference/hooks/pre_get_posts/"
+  },
+  {
+    "id": "wpdb",
+    "url": "https://developer.wordpress.org/reference/classes/wpdb/"
+  },
+  {
+    "id": "db-tables",
+    "url": "https://developer.wordpress.org/plugins/creating-tables-with-plugins/"
+  },
+  {
+    "id": "http",
+    "url": "https://developer.wordpress.org/plugins/http-api/"
+  },
+  {
+    "id": "safe-http",
+    "url": "https://developer.wordpress.org/reference/functions/wp_safe_remote_post/"
+  },
+  {
+    "id": "cron",
+    "url": "https://developer.wordpress.org/plugins/cron/"
+  },
+  {
+    "id": "cron-schedule",
+    "url": "https://developer.wordpress.org/plugins/cron/scheduling-wp-cron-events/"
+  },
+  {
+    "id": "system-cron",
+    "url": "https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/"
+  },
+  {
+    "id": "mail",
+    "url": "https://developer.wordpress.org/reference/functions/wp_mail/"
+  },
+  {
+    "id": "privacy",
+    "url": "https://developer.wordpress.org/plugins/privacy/"
+  },
+  {
+    "id": "privacy-exporters",
+    "url": "https://developer.wordpress.org/plugins/privacy/adding-the-personal-data-exporter-to-your-plugin/"
+  },
+  {
+    "id": "privacy-erasers",
+    "url": "https://developer.wordpress.org/plugins/privacy/adding-the-personal-data-eraser-to-your-plugin/"
+  },
+  {
+    "id": "i18n",
+    "url": "https://developer.wordpress.org/plugins/internationalization/how-to-internationalize-your-plugin/"
+  },
+  {
+    "id": "theme-handbook",
+    "url": "https://developer.wordpress.org/themes/"
+  },
+  {
+    "id": "theme-structure",
+    "url": "https://developer.wordpress.org/themes/core-concepts/theme-structure/"
+  },
+  {
+    "id": "template-hierarchy",
+    "url": "https://developer.wordpress.org/themes/templates/template-hierarchy/"
+  },
+  {
+    "id": "templates",
+    "url": "https://developer.wordpress.org/themes/templates/templates/"
+  },
+  {
+    "id": "template-parts",
+    "url": "https://developer.wordpress.org/themes/templates/template-parts/"
+  },
+  {
+    "id": "patterns",
+    "url": "https://developer.wordpress.org/themes/features/block-patterns/"
+  },
+  {
+    "id": "global-settings",
+    "url": "https://developer.wordpress.org/themes/global-settings-and-styles/"
+  },
+  {
+    "id": "theme-json-settings",
+    "url": "https://developer.wordpress.org/themes/global-settings-and-styles/settings/"
+  },
+  {
+    "id": "theme-json-styles",
+    "url": "https://developer.wordpress.org/themes/global-settings-and-styles/styles/"
+  },
+  {
+    "id": "theme-json-variations",
+    "url": "https://developer.wordpress.org/themes/global-settings-and-styles/style-variations/"
+  },
+  {
+    "id": "theme-assets",
+    "url": "https://developer.wordpress.org/themes/core-concepts/including-assets/"
+  },
+  {
+    "id": "theme-accessibility",
+    "url": "https://developer.wordpress.org/themes/functionality/accessibility/"
+  },
+  {
+    "id": "images",
+    "url": "https://developer.wordpress.org/themes/functionality/media/images/"
+  },
+  {
+    "id": "responsive-images",
+    "url": "https://developer.wordpress.org/reference/functions/wp_get_attachment_image/"
+  },
+  {
+    "id": "block-handbook",
+    "url": "https://developer.wordpress.org/block-editor/"
+  },
+  {
+    "id": "block-metadata",
+    "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/"
+  },
+  {
+    "id": "block-attributes",
+    "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-attributes/"
+  },
+  {
+    "id": "block-supports",
+    "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-supports/"
+  },
+  {
+    "id": "block-rendering",
+    "url": "https://developer.wordpress.org/block-editor/getting-started/fundamentals/static-dynamic-rendering/"
+  },
+  {
+    "id": "block-wrapper",
+    "url": "https://developer.wordpress.org/block-editor/getting-started/fundamentals/block-wrapper/"
+  },
+  {
+    "id": "block-deprecation",
+    "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-deprecation/"
+  },
+  {
+    "id": "inner-blocks",
+    "url": "https://developer.wordpress.org/block-editor/how-to-guides/block-tutorial/nested-blocks-inner-blocks/"
+  },
+  {
+    "id": "block-context",
+    "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-context/"
+  },
+  {
+    "id": "block-variations",
+    "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-variations/"
+  },
+  {
+    "id": "block-locking",
+    "url": "https://developer.wordpress.org/block-editor/how-to-guides/curating-the-editor-experience/block-locking/"
+  },
+  {
+    "id": "interactivity",
+    "url": "https://developer.wordpress.org/block-editor/reference-guides/interactivity-api/"
+  },
+  {
+    "id": "block-bindings",
+    "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/"
+  },
+  {
+    "id": "script-modules",
+    "url": "https://developer.wordpress.org/reference/functions/wp_enqueue_script_module/"
+  },
+  {
+    "id": "shortcodes",
+    "url": "https://developer.wordpress.org/plugins/shortcodes/"
+  },
+  {
+    "id": "rewrite",
+    "url": "https://developer.wordpress.org/reference/functions/flush_rewrite_rules/"
+  },
+  {
+    "id": "sitemaps",
+    "url": "https://developer.wordpress.org/reference/classes/wp_sitemaps/"
+  },
+  {
+    "id": "robots",
+    "url": "https://developer.wordpress.org/reference/functions/wp_robots/"
+  },
+  {
+    "id": "hardening",
+    "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+  },
+  {
+    "id": "optimization",
+    "url": "https://developer.wordpress.org/advanced-administration/performance/optimization/"
+  },
+  {
+    "id": "debugging",
+    "url": "https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/"
+  },
+  {
+    "id": "backups",
+    "url": "https://developer.wordpress.org/advanced-administration/security/backup/"
+  },
+  {
+    "id": "migration",
+    "url": "https://developer.wordpress.org/advanced-administration/upgrade/migrating/"
+  },
+  {
+    "id": "multisite",
+    "url": "https://developer.wordpress.org/advanced-administration/multisite/"
+  },
+  {
+    "id": "wp-cli",
+    "url": "https://developer.wordpress.org/cli/commands/"
+  },
+  {
+    "id": "coding-standards",
+    "url": "https://developer.wordpress.org/coding-standards/wordpress-coding-standards/"
+  },
+  {
+    "id": "abilities",
+    "url": "https://developer.wordpress.org/apis/abilities-api/"
+  },
+  {
+    "id": "site-health",
+    "url": "https://developer.wordpress.org/reference/hooks/site_status_tests/"
+  },
+  {
+    "id": "support-editor",
+    "url": "https://wordpress.org/documentation/article/wordpress-block-editor/"
+  },
+  {
+    "id": "support-site-editor",
+    "url": "https://wordpress.org/documentation/article/site-editor/"
+  },
+  {
+    "id": "support-media",
+    "url": "https://wordpress.org/documentation/article/media-library-screen/"
+  },
+  {
+    "id": "support-publishing",
+    "url": "https://wordpress.org/documentation/article/post-status/"
+  },
+  {
+    "id": "woo-hpos",
+    "url": "https://developer.woocommerce.com/docs/features/high-performance-order-storage/"
+  },
+  {
+    "id": "woo-crud",
+    "url": "https://developer.woocommerce.com/docs/best-practices/data-management/crud-objects/"
+  },
+  {
+    "id": "woo-store-api",
+    "url": "https://developer.woocommerce.com/docs/apis/store-api/"
+  },
+  {
+    "id": "woo-checkout-fields",
+    "url": "https://developer.woocommerce.com/docs/block-development/tutorials/how-to-additional-checkout-fields-guide/"
+  },
+  {
+    "id": "action-scheduler",
+    "url": "https://actionscheduler.org/usage/"
+  },
+  {
+    "id": "mcp-adapter",
+    "url": "https://github.com/WordPress/mcp-adapter"
+  },
+  {
+    "id": "security-api",
+    "url": "https://developer.wordpress.org/apis/security/"
+  },
+  {
+    "id": "patterns-current",
+    "url": "https://developer.wordpress.org/themes/patterns/"
+  }
+]

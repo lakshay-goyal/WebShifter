@@ -1,0 +1,15 @@
+{
+  "id": "block-handbook",
+  "requested_url": "https://developer.wordpress.org/block-editor/",
+  "retrieved_at": "2026-11-08T07:53:17.893663+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "08608980ec19736c58e55cc42722196d273829212ef98a3163385b25cfc84b1f",
+  "title": "Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 791,
+  "excerpt": "Block Editor Handbook In this article Table of Contents Navigating this handbook Further resources Are you in the right place?",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

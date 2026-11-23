@@ -1,0 +1,15 @@
+{
+  "id": "woo-hpos",
+  "requested_url": "https://developer.woocommerce.com/docs/features/high-performance-order-storage/",
+  "retrieved_at": "2026-11-08T07:53:31.219796+00:00",
+  "status": 200,
+  "url": "https://developer.woocommerce.com/docs/features/orders/high-performance-order-storage/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "7b5cf3c2247ad06ef51fc6e37fe2464de219810fdc68253800db9082818ee8ce",
+  "title": "High Performance Order Storage (HPOS) | WooCommerce developer docs",
+  "extracted_words": 1863,
+  "excerpt": "Features Orders High Performance Order StorageOn this pageCopy markdownCopies the current page content as markdown format to your clipboard High",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

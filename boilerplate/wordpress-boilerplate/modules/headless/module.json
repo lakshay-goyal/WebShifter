@@ -1,0 +1,113 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "headless",
+  "name": "Headless Delivery",
+  "version": "1.0.0",
+  "description": "CORS, menu and block delivery, preview links, cache tags and signed revalidation for Next.js, Expo and other decoupled front ends.",
+  "category": "integration",
+  "type": "mu-plugin",
+  "entry": "headless.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["headless", "rest", "cors", "cache", "preview"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Enabled",
+      "description": "Enable headless CORS, delivery routes, preview links, cache tags and revalidation."
+    },
+    "allowed_origins": {
+      "type": "array",
+      "default": ["http://localhost:3000"],
+      "items": { "type": "string" },
+      "label": "Allowed origins",
+      "description": "Exact browser origins allowed to read REST responses. Wildcards are ignored."
+    },
+    "allow_credentials": {
+      "type": "boolean",
+      "default": false,
+      "label": "Allow credentials",
+      "description": "Send Access-Control-Allow-Credentials when the request origin exactly matches the allowlist."
+    },
+    "expose_menus": {
+      "type": "boolean",
+      "default": true,
+      "label": "Expose menus",
+      "description": "Register GET /wp-json/agency/v1/menus for classic menu locations or wp_navigation posts."
+    },
+    "expose_blocks": {
+      "type": "boolean",
+      "default": true,
+      "label": "Expose blocks",
+      "description": "Register GET /wp-json/agency/v1/blocks for allowed block names and parsed block attributes."
+    },
+    "preview_url": {
+      "type": "string",
+      "default": "",
+      "label": "Preview URL",
+      "description": "Front-end preview route. WordPress preview links and disabled front-end redirects point here."
+    },
+    "enable_preview": {
+      "type": "boolean",
+      "default": true,
+      "label": "Rewrite preview links",
+      "description": "Append id, slug, type and preview=true to preview links when preview_url is set."
+    },
+    "revalidate_url": {
+      "type": "string",
+      "default": "",
+      "label": "Revalidation URL",
+      "description": "Absolute front-end webhook that receives signed JSON when a published post changes."
+    },
+    "revalidate_secret": {
+      "type": "string",
+      "default": "",
+      "sensitive": true,
+      "env": "AGENCY_HEADLESS_REVALIDATE_SECRET",
+      "label": "Revalidation secret",
+      "description": "HMAC-SHA256 secret used to sign revalidation payloads. Revalidation is skipped when empty."
+    },
+    "revalidate_on_save": {
+      "type": "boolean",
+      "default": true,
+      "label": "Revalidate on save",
+      "description": "Send signed, non-blocking revalidation requests when published posts are saved."
+    },
+    "cache_tags": {
+      "type": "boolean",
+      "default": true,
+      "label": "Cache tags",
+      "description": "Include post, type, slug and site cache tags in revalidation and the X-Agency-Cache-Tags header."
+    },
+    "disable_frontend": {
+      "type": "boolean",
+      "default": false,
+      "label": "Disable front end",
+      "description": "Redirect anonymous front-end requests to preview_url, or return 404 when preview_url is empty."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    },
+    "strict": {
+      "label": "Strict",
+      "description": "No credentialed CORS, menus only, no block endpoint, and signed revalidation kept on.",
+      "settings": {
+        "allow_credentials": false,
+        "expose_menus": true,
+        "expose_blocks": false,
+        "enable_preview": true,
+        "revalidate_on_save": true,
+        "cache_tags": true,
+        "disable_frontend": false
+      }
+    }
+  }
+}

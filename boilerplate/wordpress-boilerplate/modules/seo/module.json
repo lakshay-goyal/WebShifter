@@ -1,0 +1,110 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "seo",
+  "name": "SEO Essentials",
+  "version": "1.0.0",
+  "description": "Search metadata, canonical URLs, robots directives, Open Graph, Twitter cards, JSON-LD and robots.txt additions with automatic deferral to an active SEO plugin.",
+  "category": "marketing",
+  "type": "mu-plugin",
+  "entry": "seo.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["seo", "metadata", "schema", "robots"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn this block's behaviour on or off without removing it from the composition."
+    },
+    "defer_to_plugin": {
+      "type": "boolean",
+      "default": true,
+      "label": "Defer to SEO plugin",
+      "description": "When Yoast SEO, Rank Math, All in One SEO or SEOPress is active, output no SEO tags so the plugin remains the single source of truth."
+    },
+    "title_separator": {
+      "type": "string",
+      "default": "—",
+      "label": "Title separator",
+      "description": "Separator used between the page title and site name in the document title. Leave empty to keep the current separator."
+    },
+    "default_description": {
+      "type": "string",
+      "default": "",
+      "label": "Default description",
+      "description": "Fallback meta description for archives, the front page and any content without an excerpt."
+    },
+    "default_og_image": {
+      "type": "string",
+      "default": "",
+      "label": "Default social image",
+      "description": "Absolute URL of the image used when a page has no featured image."
+    },
+    "twitter_handle": {
+      "type": "string",
+      "default": "",
+      "label": "Twitter/X handle",
+      "description": "Site handle including or excluding the leading @ (for example @northwind)."
+    },
+    "organization_name": {
+      "type": "string",
+      "default": "",
+      "label": "Organization name",
+      "description": "Name used in Organization and Article JSON-LD. Falls back to the site title when empty."
+    },
+    "organization_logo": {
+      "type": "string",
+      "default": "",
+      "label": "Organization logo",
+      "description": "Absolute URL of the logo used in Organization JSON-LD."
+    },
+    "enable_jsonld": {
+      "type": "boolean",
+      "default": true,
+      "label": "JSON-LD",
+      "description": "Output Organization, WebSite, BreadcrumbList and Article structured data where appropriate."
+    },
+    "enable_sitemap": {
+      "type": "boolean",
+      "default": true,
+      "label": "Core sitemap",
+      "description": "Keep WordPress core's XML sitemap enabled. Set false to disable it without adding a replacement."
+    },
+    "noindex_search": {
+      "type": "boolean",
+      "default": true,
+      "label": "Noindex search results",
+      "description": "Add a noindex directive to internal search result pages."
+    },
+    "noindex_author": {
+      "type": "boolean",
+      "default": true,
+      "label": "Noindex author archives",
+      "description": "Add a noindex directive to author archive pages."
+    },
+    "canonical": {
+      "type": "boolean",
+      "default": true,
+      "label": "Canonical URLs",
+      "description": "Replace core's rel=canonical output with canonical URLs for singular content, archives and paginated pages."
+    },
+    "robots_txt_extra": {
+      "type": "string",
+      "default": "",
+      "label": "robots.txt additions",
+      "description": "Extra lines appended to the virtual robots.txt. Plain text only; HTML is stripped."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "description": "Metadata and JSON-LD enabled, automatically deferred when a major SEO plugin is active.",
+      "settings": {}
+    }
+  }
+}

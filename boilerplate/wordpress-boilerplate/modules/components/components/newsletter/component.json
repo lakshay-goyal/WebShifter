@@ -1,0 +1,153 @@
+{
+  "id": "newsletter",
+  "title": "Newsletter",
+  "description": "Inline, split or card newsletter shell with optional media and a provider-owned form slot; it never creates subscriptions or success states.",
+  "category": "sections",
+  "icon": "layout",
+  "keywords": ["newsletter", "email", "marketing", "signup", "form"],
+  "version": "1.2.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Presentation",
+      "type": "string",
+      "default": "inline",
+      "values": ["inline", "split", "card"],
+      "description": "Inline aligns copy and provider form, split adds a media column and card frames the complete signup region."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "values": ["transparent", "soft", "contrast"],
+      "description": "Transparent, muted or inverse section presentation."
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "values": ["start", "center"],
+      "description": "Align newsletter copy and the form region."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Join the list",
+      "format": "text",
+      "label": "Title"
+    },
+    "description": {
+      "type": "string",
+      "default": "Get updates from the store.",
+      "format": "text",
+      "label": "Description"
+    },
+    "image": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "control": "url",
+      "label": "Optional image URL"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Image alt text",
+      "description": "Describe meaningful imagery; leave empty for decorative imagery."
+    },
+    "form": {
+      "type": "string",
+      "default": "<p>Configure a newsletter form before publishing.</p>",
+      "format": "form",
+      "control": "textarea",
+      "label": "Provider-owned form",
+      "description": "Supply form markup from the configured newsletter provider. The component does not submit, store or confirm subscriptions."
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-newsletter-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "soft tone background"
+    },
+    {
+      "variable": "--agency-ui-newsletter-card-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "card background"
+    },
+    {
+      "variable": "--agency-ui-newsletter-card-border-color",
+      "default": "var(--agency-ui-color-border)",
+      "affects": "card border color"
+    },
+    {
+      "variable": "--agency-ui-newsletter-card-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "card radius"
+    },
+    {
+      "variable": "--agency-ui-newsletter-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-newsletter-description-color",
+      "default": "currentColor",
+      "affects": "description color"
+    },
+    {
+      "variable": "--agency-ui-newsletter-form-gap",
+      "default": "var(--agency-ui-space-3)",
+      "affects": "provider form control spacing"
+    },
+    {
+      "variable": "--agency-ui-newsletter-gap",
+      "default": "var(--agency-ui-space-8)",
+      "affects": "content, form and media spacing"
+    },
+    {
+      "variable": "--agency-ui-newsletter-media-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "media radius"
+    },
+    {
+      "variable": "--agency-ui-newsletter-media-ratio",
+      "default": "4 / 3",
+      "affects": "split media aspect ratio"
+    },
+    {
+      "variable": "--agency-ui-newsletter-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-newsletter-title-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "title font size"
+    },
+    {
+      "variable": "--agency-ui-newsletter-title-font-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "title font weight"
+    },
+    {
+      "variable": "--agency-ui-newsletter-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "title line height"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "split"
+    },
+    {
+      "variant": "card",
+      "tone": "soft"
+    }
+  ]
+}

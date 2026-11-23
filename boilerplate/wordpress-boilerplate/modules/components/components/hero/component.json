@@ -1,0 +1,266 @@
+{
+  "id": "hero",
+  "title": "Hero",
+  "description": "Responsive split, centered, overlay, minimal or compact hero with themeable content and media.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.1.0",
+  "props": [
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "Canonical tones plus legacy soft (muted) and contrast (inverse) aliases.",
+      "values": [
+        "transparent",
+        "surface",
+        "muted",
+        "brand",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "auto",
+      "description": "align presentation setting.",
+      "values": [
+        "auto",
+        "start",
+        "center"
+      ]
+    },
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "minimal",
+      "description": "variant presentation setting.",
+      "values": [
+        "minimal",
+        "split",
+        "overlay",
+        "centered",
+        "compact"
+      ]
+    },
+    {
+      "name": "mediaPosition",
+      "label": "Media position",
+      "type": "string",
+      "default": "end",
+      "values": [
+        "start",
+        "end"
+      ],
+      "description": "Media placement on split layouts; content-first reading order on mobile."
+    },
+    {
+      "name": "titleAs",
+      "label": "Heading element",
+      "type": "string",
+      "default": "h2",
+      "values": [
+        "h1",
+        "h2",
+        "h3",
+        "p",
+        "div"
+      ],
+      "description": "Choose the page-appropriate heading level."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Discover the collection",
+      "format": "text",
+      "label": "Content"
+    },
+    "description": {
+      "type": "string",
+      "default": "Explore new arrivals and everyday essentials.",
+      "format": "text",
+      "label": "Content"
+    },
+    "image": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "label": "Content"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Content"
+    },
+    "actionLabel": {
+      "type": "string",
+      "default": "Shop now",
+      "format": "text",
+      "label": "Content"
+    },
+    "actionUrl": {
+      "type": "string",
+      "default": "/shop/",
+      "format": "url",
+      "label": "Content"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Eyebrow"
+    },
+    "secondaryActionLabel": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Secondary action"
+    },
+    "secondaryActionUrl": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "label": "Secondary URL"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-hero-description-leading",
+      "default": "var(--agency-ui-leading-body)",
+      "affects": "description leading"
+    },
+    {
+      "variable": "--agency-ui-hero-description-size",
+      "default": "var(--agency-ui-text-lg)",
+      "affects": "description size"
+    },
+    {
+      "variable": "--agency-ui-hero-description-width",
+      "default": "52ch",
+      "affects": "description width"
+    },
+    {
+      "variable": "--agency-ui-hero-gap",
+      "default": "var(--agency-ui-space-8)",
+      "affects": "gap"
+    },
+    {
+      "variable": "--agency-ui-hero-gutter",
+      "default": "var(--agency-ui-space-5)",
+      "affects": "gutter"
+    },
+    {
+      "variable": "--agency-ui-hero-media-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "media radius"
+    },
+    {
+      "variable": "--agency-ui-hero-media-ratio",
+      "default": "4 / 3",
+      "affects": "media ratio"
+    },
+    {
+      "variable": "--agency-ui-hero-min-height",
+      "default": "clamp(22rem, 50vw, 38rem)",
+      "affects": "min height"
+    },
+    {
+      "variable": "--agency-ui-hero-overlay",
+      "default": "var(--agency-ui-color-overlay)",
+      "affects": "overlay"
+    },
+    {
+      "variable": "--agency-ui-hero-overlay-color",
+      "default": "var(--agency-ui-color-on-action)",
+      "affects": "overlay color"
+    },
+    {
+      "variable": "--agency-ui-hero-padding",
+      "default": "var(--agency-ui-section-padding, 3rem)",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-hero-title-font",
+      "default": "var(--agency-ui-font-display)",
+      "affects": "title font"
+    },
+    {
+      "variable": "--agency-ui-hero-title-leading",
+      "default": "1.05",
+      "affects": "title leading"
+    },
+    {
+      "variable": "--agency-ui-hero-title-size",
+      "default": "var(--agency-ui-hero-title-size-minimal, clamp(1.75rem, 4vw, 3rem))",
+      "affects": "title size"
+    },
+    {
+      "variable": "--agency-ui-hero-title-size-centered",
+      "default": "clamp(2.25rem, 5vw, 3.75rem)",
+      "affects": "title size centered"
+    },
+    {
+      "variable": "--agency-ui-hero-title-size-compact",
+      "default": "clamp(1.5rem, 3.5vw, 2.25rem)",
+      "affects": "title size compact"
+    },
+    {
+      "variable": "--agency-ui-hero-title-size-minimal",
+      "default": "clamp(1.75rem, 4vw, 3rem)",
+      "affects": "title size minimal"
+    },
+    {
+      "variable": "--agency-ui-hero-title-size-overlay",
+      "default": "clamp(2.25rem, 5vw, 4rem)",
+      "affects": "title size overlay"
+    },
+    {
+      "variable": "--agency-ui-hero-title-size-split",
+      "default": "clamp(2rem, 4.4vw, 3.5rem)",
+      "affects": "title size split"
+    },
+    {
+      "variable": "--agency-ui-hero-title-tracking",
+      "default": "-0.02em",
+      "affects": "title tracking"
+    },
+    {
+      "variable": "--agency-ui-hero-title-weight",
+      "default": "var(--agency-ui-weight-strong)",
+      "affects": "title weight"
+    },
+    {
+      "variable": "--agency-ui-hero-title-width",
+      "default": "18ch",
+      "affects": "title width"
+    },
+    {
+      "variable": "--agency-ui-hero-width",
+      "default": "76rem",
+      "affects": "width"
+    }
+  ],
+  "examples": [
+    {
+      "variant": "minimal"
+    },
+    {
+      "variant": "split"
+    },
+    {
+      "variant": "overlay"
+    },
+    {
+      "variant": "centered"
+    },
+    {
+      "variant": "compact"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "client_id": "wordpress-template",
+  "created_at": "2026-11-11T10:38:25.685123+00:00",
+  "parallelism": {
+    "absolute_max_workers": 10,
+    "default_max_workers": 5
+  },
+  "platform": "wordpress",
+  "project_id": "f76bedca-2d27-464f-b150-6080bb55cede",
+  "schema_version": 1
+}

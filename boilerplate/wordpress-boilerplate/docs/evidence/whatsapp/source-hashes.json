@@ -1,0 +1,18 @@
+{
+  "modules/whatsapp-automation/README.md": "38a6d61d7dbd0ab236d91aa4a4aa17d326cca79700ea2e10258f3ec985865a41",
+  "modules/whatsapp-automation/admin.php": "655d4eb10a1e4e0239fcf46aed76c0966c4660e384bbef37c300b7b9c03c2da7",
+  "modules/whatsapp-automation/assets/admin.mjs": "dde6ebd0c2eaab7040d3ba77c0db42d45649420980535c91f67aa1cbfa4d7d5f",
+  "modules/whatsapp-automation/assets/core.mjs": "154966f9d445ecae83f9674bd70de974763ca96228dea3b88da9bcd7733b6ced",
+  "modules/whatsapp-automation/assets/editor.mjs": "b7ffc899bb0786e58c65ba41d677cf0ac82bb31b0dc8b71fe4e3e7d6d606760d",
+  "modules/whatsapp-automation/bin/export.php": "0170123a246c9670e6769e35b517ecd194d6be41f7698eec0d552556c3e2bc63",
+  "modules/whatsapp-automation/bin/validate.php": "d9f42e2fdcde99d472d4664202aff8bdc0383bc0cd349562c1fce5abba1d4a1c",
+  "modules/whatsapp-automation/engine.php": "265f712ac04f4300fc2761d87f13bcb7eb785547c7082cd717f432a0918a6449",
+  "modules/whatsapp-automation/module.json": "99a19c9212f8a47e28f8a9d03b0e3a3da478a70ffd5ff4b1c7157442e1f4779e",
+  "modules/whatsapp-automation/provider.php": "441e2b4745abb9ef71cb715cb17cb5c17d790079807333f8b40725950f2c1537",
+  "modules/whatsapp-automation/service.php": "264a490c5bcb6873ccba87f72b3cc4ca89c13bdafb9874762ef4f0d09e649eb4",
+  "modules/whatsapp-automation/store.php": "3912c385f679eebaa23e15c62365c9a0fc81bf48d2688f3e8c0d30d924a180a2",
+  "modules/whatsapp-automation/tests/engine.php": "8cd1740c34ce5ab6b3d49610effa1ea93982a6622ab370e1b44d4ed96c66058b",
+  "modules/whatsapp-automation/tests/fixture.json": "e6dded4c45da1946c186b031e3362c2ce5439f314bf3c0b5b79396678ef823ea",
+  "modules/whatsapp-automation/tests/integration.php": "54ebb6c8faef845dfa9b60b9f7deb56e58a3df68a26c8862ce24bc3c4bd52224",
+  "modules/whatsapp-automation/whatsapp-automation.php": "aa7db1e2619e6fc0c22acf13d02f70c18d02e82503156f80b28f831f2afdead0"
+}

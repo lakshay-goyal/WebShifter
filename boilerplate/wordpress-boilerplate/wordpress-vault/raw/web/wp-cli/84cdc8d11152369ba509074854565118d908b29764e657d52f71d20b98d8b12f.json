@@ -1,0 +1,15 @@
+{
+  "id": "wp-cli",
+  "requested_url": "https://developer.wordpress.org/cli/commands/",
+  "retrieved_at": "2026-11-08T07:53:28.401240+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/cli/commands/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "84cdc8d11152369ba509074854565118d908b29764e657d52f71d20b98d8b12f",
+  "title": "WP-CLI Commands | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 559,
+  "excerpt": "WP-CLI Commands In this article Table of Contents Commands Other Developer Resources Copy page View as Markdown Back to top",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

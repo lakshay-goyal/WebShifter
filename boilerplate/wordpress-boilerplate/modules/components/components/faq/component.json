@@ -1,0 +1,119 @@
+{
+  "id": "faq",
+  "title": "FAQ",
+  "description": "Accessible disclosure list for product, delivery or store questions.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.1.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "stacked",
+      "values": [
+        "stacked",
+        "split"
+      ],
+      "description": "Stack the heading above disclosures or place it beside them on wide screens."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Frequently asked questions",
+      "format": "text",
+      "label": "Content"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "question": "Where can I track my order?",
+          "answer": "Sign in to your account to view your orders."
+        }
+      ],
+      "format": "text",
+      "label": "Content"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-faq-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-faq-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-faq-gap",
+      "default": "var(--agency-ui-space-8)",
+      "affects": "gap"
+    },
+    {
+      "variable": "--agency-ui-faq-item-padding",
+      "default": "1rem 0",
+      "affects": "item padding"
+    },
+    {
+      "variable": "--agency-ui-faq-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-faq-title-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "title font size"
+    },
+    {
+      "variable": "--agency-ui-faq-title-font-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "title font weight"
+    },
+    {
+      "variable": "--agency-ui-faq-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "title line height"
+    },
+    {
+      "variable": "--agency-ui-faq-trigger-min-height",
+      "default": "var(--agency-ui-space-8)",
+      "affects": "trigger min height"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "stacked"
+    },
+    {
+      "variant": "split"
+    }
+  ]
+}

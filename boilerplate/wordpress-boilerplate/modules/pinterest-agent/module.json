@@ -1,0 +1,58 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "pinterest-agent",
+  "name": "Pinterest Agent",
+  "version": "1.0.0",
+  "description": "Connect the Pinterest Agent Python service to merchant catalog, evidence, reports and individually approved publication.",
+  "category": "integration",
+  "type": "mu-plugin",
+  "entry": "pinterest-agent.php",
+  "requires": ["core", "woocommerce"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": ["woocommerce"],
+  "composer": [],
+  "tags": ["pinterest", "marketing", "agents"],
+  "docs": "README.md",
+  "settings": {
+    "service_url": {
+      "type": "string",
+      "default": "",
+      "label": "Service Url",
+      "description": "Credential-free HTTPS origin for the Python agent.",
+      "env": "AGENCY_PINTEREST_AGENT_SERVICE_URL"
+    },
+    "tenant_id": {
+      "type": "string",
+      "default": "",
+      "label": "Tenant Id",
+      "description": "Fixed tenant configured on the Python service.",
+      "env": "AGENCY_PINTEREST_AGENT_TENANT_ID"
+    },
+    "viewer_token": {
+      "type": "string",
+      "default": "",
+      "label": "Viewer Token",
+      "description": "Independent server-only read token.",
+      "env": "AGENCY_PINTEREST_AGENT_VIEWER_TOKEN",
+      "sensitive": true
+    },
+    "operator_token": {
+      "type": "string",
+      "default": "",
+      "label": "Operator Token",
+      "description": "Independent server-only command token.",
+      "env": "AGENCY_PINTEREST_AGENT_OPERATOR_TOKEN",
+      "sensitive": true
+    },
+    "feed_token": {
+      "type": "string",
+      "default": "",
+      "label": "Feed Token",
+      "description": "Independent read-only product feed token.",
+      "env": "AGENCY_PINTEREST_AGENT_FEED_TOKEN",
+      "sensitive": true
+    }
+  },
+  "presets": {}
+}

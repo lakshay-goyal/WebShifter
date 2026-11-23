@@ -1,0 +1,123 @@
+{
+  "id": "marquee",
+  "title": "Marquee",
+  "description": "Benefit or brand ribbon with static, manual-scroll and user-controlled smooth-motion variants; no autoplay, duplicated content or pause control is needed.",
+  "category": "sections",
+  "icon": "layout",
+  "keywords": ["marquee", "ribbon", "benefits", "brands", "announcement"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Behavior",
+      "type": "string",
+      "default": "static",
+      "values": ["static", "scroll", "motion"],
+      "description": "Static wraps content, scroll allows manual horizontal scrolling and motion only smooths user-initiated scrolling. No variant autoplays."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "soft",
+      "values": ["transparent", "soft", "contrast"],
+      "description": "Transparent, muted or inverse ribbon presentation."
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "center",
+      "values": ["start", "center"],
+      "description": "Align static items and item copy; overflowing scroll content remains reachable from its logical start."
+    }
+  ],
+  "slots": {
+    "label": {
+      "type": "string",
+      "default": "Highlights",
+      "format": "text",
+      "label": "Accessible region label",
+      "description": "Names the ribbon for assistive technology without adding visible marketing copy."
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "label": "Add a benefit or brand message",
+          "url": ""
+        }
+      ],
+      "format": "text",
+      "label": "Ribbon items",
+      "description": "Each item supports a label and optional URL. Plain strings are also accepted as labels. Content is rendered once for all users."
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-marquee-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "soft and contrast background"
+    },
+    {
+      "variable": "--agency-ui-marquee-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "ribbon text and link color"
+    },
+    {
+      "variable": "--agency-ui-marquee-divider-color",
+      "default": "var(--agency-ui-color-border-strong)",
+      "affects": "visual item divider color"
+    },
+    {
+      "variable": "--agency-ui-marquee-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "item spacing"
+    },
+    {
+      "variable": "--agency-ui-marquee-item-size",
+      "default": "var(--agency-ui-text-sm)",
+      "affects": "item font size"
+    },
+    {
+      "variable": "--agency-ui-marquee-item-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "item font weight"
+    },
+    {
+      "variable": "--agency-ui-marquee-padding",
+      "default": "var(--agency-ui-space-3) var(--agency-ui-space-5)",
+      "affects": "ribbon padding"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "scroll",
+      "items": [
+        {
+          "label": "Benefit one",
+          "url": ""
+        },
+        {
+          "label": "Brand story",
+          "url": ""
+        },
+        {
+          "label": "Campaign update",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "variant": "motion",
+      "tone": "contrast",
+      "items": [
+        {
+          "label": "User-controlled smooth scrolling",
+          "url": ""
+        }
+      ]
+    }
+  ]
+}

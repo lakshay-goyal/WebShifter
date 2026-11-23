@@ -1,0 +1,162 @@
+/*
+ * Link — actions/link
+ *
+ * Variant rules set ink, weight and decoration hooks; the base, size and state
+ * rules read them. Every value can be overridden with --agency-ui-link-* on the
+ * link or any ancestor. Underlines keep colour from being the only signal.
+ */
+
+.agency-ui-link {
+  --agency-ui-link-color: var(--agency-ui-color-action);
+  --agency-ui-link-color-hover: var(--agency-ui-color-action-hover);
+  --agency-ui-link-visited-color: color-mix(in srgb, var(--agency-ui-link-color) 72%, var(--agency-ui-color-text));
+  --agency-ui-link-decoration-color: currentColor;
+  --agency-ui-link-decoration-thickness: 0.08em;
+  --agency-ui-link-underline-offset: 0.2em;
+  --agency-ui-link-font-size: inherit;
+  --agency-ui-link-font-weight: inherit;
+  --agency-ui-link-icon-size: 1em;
+  --agency-ui-link-icon-gap: var(--agency-ui-space-1);
+  --agency-ui-link-list-gap: var(--agency-ui-space-4);
+  --agency-ui-link-sm-font-size: var(--agency-ui-text-sm);
+
+  color: var(--agency-ui-link-color);
+  font-size: var(--agency-ui-link-font-size);
+  font-weight: var(--agency-ui-link-font-weight);
+  text-decoration-line: none;
+  text-decoration-color: var(--agency-ui-link-decoration-color);
+  text-decoration-thickness: var(--agency-ui-link-decoration-thickness);
+  text-underline-offset: var(--agency-ui-link-underline-offset);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    text-decoration-color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-link:hover {
+  color: var(--agency-ui-link-color-hover);
+}
+
+.agency-ui-link:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+/* Variants --------------------------------------------------------------- */
+
+.agency-ui-link[data-variant="inline"] {
+  text-decoration-line: underline;
+}
+
+.agency-ui-link[data-variant="navigation"] {
+  --agency-ui-link-color: var(--agency-ui-color-text);
+  --agency-ui-link-color-hover: var(--agency-ui-color-action);
+  --agency-ui-link-font-weight: var(--agency-ui-weight-medium);
+}
+
+.agency-ui-link[data-variant="navigation"]:hover {
+  text-decoration-line: underline;
+}
+
+.agency-ui-link[data-variant="subtle"] {
+  --agency-ui-link-color: var(--agency-ui-color-text-muted);
+  --agency-ui-link-color-hover: var(--agency-ui-color-text);
+  --agency-ui-link-font-size: var(--agency-ui-link-sm-font-size);
+}
+
+.agency-ui-link[data-variant="cta"] {
+  --agency-ui-link-font-weight: var(--agency-ui-weight-bold);
+}
+
+.agency-ui-link[data-variant="cta"]:hover {
+  text-decoration-line: underline;
+}
+
+.agency-ui-link[data-variant="muted"] {
+  --agency-ui-link-color: var(--agency-ui-color-text-muted);
+  --agency-ui-link-color-hover: var(--agency-ui-color-text);
+  --agency-ui-link-decoration-color: color-mix(in srgb, var(--agency-ui-color-text-muted) 55%, transparent);
+  --agency-ui-link-font-weight: var(--agency-ui-weight-normal);
+  text-decoration-line: underline;
+}
+
+/* Sizes ------------------------------------------------------------------ */
+
+.agency-ui-link[data-size="sm"] {
+  --agency-ui-link-font-size: var(--agency-ui-link-sm-font-size);
+}
+
+/* Tones ------------------------------------------------------------------ */
+
+.agency-ui-link[data-tone="sale"] {
+  --agency-ui-link-color: var(--agency-ui-color-sale);
+  --agency-ui-link-color-hover: color-mix(in srgb, var(--agency-ui-color-sale) 82%, var(--agency-ui-color-text));
+  --agency-ui-link-decoration-color: color-mix(in srgb, var(--agency-ui-color-sale) 55%, transparent);
+}
+
+/* Visited and current ---------------------------------------------------- */
+
+.agency-ui-link:visited {
+  color: var(--agency-ui-link-visited-color);
+}
+
+.agency-ui-link[aria-current="page"] {
+  color: var(--agency-ui-color-text);
+  --agency-ui-link-font-weight: var(--agency-ui-weight-bold);
+  text-decoration-line: none;
+}
+
+.agency-ui-link[data-variant="navigation"][aria-current="page"] {
+  text-decoration-line: underline;
+  --agency-ui-link-decoration-thickness: 0.125em;
+}
+
+/* Disabled action-style anchors ----------------------------------------- */
+
+.agency-ui-link[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  text-decoration-line: none;
+}
+
+/* Icons ------------------------------------------------------------------ */
+
+.agency-ui-link > .agency-ui-link__icon {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--agency-ui-link-icon-size);
+  block-size: var(--agency-ui-link-icon-size);
+  vertical-align: -0.125em;
+}
+
+.agency-ui-link > .agency-ui-link__icon--start {
+  margin-inline-end: var(--agency-ui-link-icon-gap);
+}
+
+.agency-ui-link > .agency-ui-link__icon--end {
+  margin-inline-start: var(--agency-ui-link-icon-gap);
+}
+
+/* Row composition -------------------------------------------------------- */
+
+.agency-ui-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--agency-ui-link-list-gap);
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.agency-ui-link-list > li {
+  min-inline-size: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-link {
+    transition: none;
+  }
+}

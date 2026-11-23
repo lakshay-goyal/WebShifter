@@ -1,0 +1,15 @@
+{
+  "id": "theme-json-settings",
+  "requested_url": "https://developer.wordpress.org/themes/global-settings-and-styles/settings/",
+  "retrieved_at": "2026-11-08T07:53:09.107215+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/global-settings-and-styles/settings/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "0dee9dba8392836dda903a45a6b82ed67e0d6ec78caa40064f072d0dabc0d3db",
+  "title": "Settings \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 353,
+  "excerpt": "Settings In this article Table of Contents The settings property Settings documentation Copy page View as Markdown Back to top",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

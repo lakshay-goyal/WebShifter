@@ -1,0 +1,15 @@
+{
+  "id": "block-locking",
+  "requested_url": "https://developer.wordpress.org/block-editor/how-to-guides/curating-the-editor-experience/block-locking/",
+  "retrieved_at": "2026-11-08T07:53:23.295081+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/how-to-guides/curating-the-editor-experience/block-locking/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "3e2165630d66ca807bd0c55f798ff3a18f32ab0713eae67b5dc8aae35f98c2f9",
+  "title": "Block Locking API \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 854,
+  "excerpt": "Block Locking API In this article Table of Contents Lock the ability to move or remove specific blocks Lock the",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

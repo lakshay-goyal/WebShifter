@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-hidden="true">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix type="saturate" values="0"/>
+  <feComponentTransfer><feFuncA type="linear" slope="0.09"/></feComponentTransfer>
+</filter>
+
+<linearGradient id="w3bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#f8f7f3"/><stop offset="1" stop-color="#e2dfd8"/>
+</linearGradient>
+<pattern id="w3grid" width="72" height="72" patternUnits="userSpaceOnUse">
+  <path d="M72 0H0V72" fill="none" stroke="#126747" stroke-opacity="0.13" stroke-width="1"/>
+</pattern>
+
+</defs>
+
+<rect width="800" height="1000" fill="url(#w3bg)"/>
+<rect width="800" height="1000" fill="url(#w3grid)"/>
+<rect x="100" y="160" width="90" height="620" fill="#126747"/>
+<rect x="220" y="250" width="90" height="530" fill="#126747" opacity="0.8"/>
+<rect x="340" y="340" width="90" height="440" fill="#126747" opacity="0.6"/>
+<rect x="460" y="430" width="90" height="350" fill="#126747" opacity="0.4"/>
+<path d="M100 840C260 700 520 660 700 760" fill="none" stroke="#c2410c" stroke-width="8"/>
+<circle cx="620" cy="260" r="70" fill="#c2410c" opacity="0.9"/>
+<rect width="800" height="1000" filter="url(#grain)" opacity="0.5"/>
+</svg>

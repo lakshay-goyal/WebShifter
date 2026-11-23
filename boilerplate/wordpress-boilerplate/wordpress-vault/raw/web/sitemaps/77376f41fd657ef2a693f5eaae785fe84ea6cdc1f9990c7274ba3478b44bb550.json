@@ -1,0 +1,15 @@
+{
+  "id": "sitemaps",
+  "requested_url": "https://developer.wordpress.org/reference/classes/wp_sitemaps/",
+  "retrieved_at": "2026-11-08T07:53:25.934722+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/classes/wp_sitemaps/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "77376f41fd657ef2a693f5eaae785fe84ea6cdc1f9990c7274ba3478b44bb550",
+  "title": "WP_Sitemaps \u2013 Class | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 880,
+  "excerpt": "class WP_Sitemaps {} In this article Table of Contents Methods Source Changelog Copy page View as Markdown Back to top",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

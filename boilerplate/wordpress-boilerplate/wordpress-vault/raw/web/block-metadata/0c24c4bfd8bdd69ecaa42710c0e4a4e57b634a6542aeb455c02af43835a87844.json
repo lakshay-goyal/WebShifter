@@ -1,0 +1,15 @@
+{
+  "id": "block-metadata",
+  "requested_url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/",
+  "retrieved_at": "2026-11-08T07:53:17.930703+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "0c24c4bfd8bdd69ecaa42710c0e4a4e57b634a6542aeb455c02af43835a87844",
+  "title": "Metadata in block.json \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 3938,
+  "excerpt": "Metadata in block.json In this article Table of Contents Benefits of using the metadata file Block API API version Name",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

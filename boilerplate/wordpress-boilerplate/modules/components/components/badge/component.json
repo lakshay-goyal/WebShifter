@@ -1,0 +1,115 @@
+{
+  "id": "badge",
+  "title": "Badge",
+  "category": "content",
+  "description": "Attach a short status, category, flag or numeric count to an item with independent tone, appearance, size and shape.",
+  "icon": "tag",
+  "keywords": ["tag", "chip", "status", "count", "flag", "label", "pill"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "soft",
+      "values": ["soft", "solid", "outline", "count"],
+      "description": "Appearance. soft for status columns, solid for one loud flag, outline for quiet metadata, count for numeric bubbles."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "neutral",
+      "values": ["neutral", "info", "success", "warning", "danger", "sale", "rating"],
+      "description": "Semantic colour role. Tone is independent from variant; the count variant defaults to the sale tone."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["xs", "sm", "md"],
+      "description": "Label scale and padding. xs suits media corners, sm dense table cells, md body rows."
+    },
+    {
+      "name": "shape",
+      "label": "Shape",
+      "type": "string",
+      "default": "pill",
+      "values": ["pill", "square", "circle"],
+      "description": "Corner treatment. square reads as a tag, circle is the numeric bubble."
+    },
+    {
+      "name": "iconName",
+      "label": "Icon",
+      "type": "string",
+      "default": "",
+      "control": "icon",
+      "description": "Optional shared icon before the label. Decorative and hidden from assistive technology."
+    },
+    {
+      "name": "dot",
+      "label": "Status dot",
+      "type": "boolean",
+      "default": false,
+      "description": "Show a decorative status dot that repeats the label. Never the only signal."
+    },
+    {
+      "name": "count",
+      "label": "Count",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "step": 1,
+      "description": "Numeric value shown when variant is count. Zero keeps the label slot."
+    },
+    {
+      "name": "max",
+      "label": "Count cap",
+      "type": "integer",
+      "default": 99,
+      "min": 1,
+      "step": 1,
+      "description": "Largest count rendered; higher values become max plus a plus sign."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Bestseller",
+      "control": "text",
+      "format": "text"
+    },
+    "ariaLabel": {
+      "label": "Accessible label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Required when the badge is a lone number, for example \"3 unread offers\"."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-badge-radius", "default": "var(--agency-ui-radius-pill)", "affects": "corner radius; square and circle set their own steps" },
+    { "variable": "--agency-ui-badge-background", "default": "var(--agency-ui-badge-fill)", "affects": "resting fill" },
+    { "variable": "--agency-ui-badge-color", "default": "var(--agency-ui-badge-ink)", "affects": "label and icon ink" },
+    { "variable": "--agency-ui-badge-border-color", "default": "transparent", "affects": "border colour; outline uses currentColor" },
+    { "variable": "--agency-ui-badge-border-width", "default": "var(--agency-ui-border-thin)", "affects": "border width" },
+    { "variable": "--agency-ui-badge-font-size", "default": "var(--agency-ui-text-sm)", "affects": "label size; each size sets its own" },
+    { "variable": "--agency-ui-badge-font-weight", "default": "var(--agency-ui-weight-strong)", "affects": "label weight" },
+    { "variable": "--agency-ui-badge-padding-y", "default": "var(--agency-ui-space-1)", "affects": "block padding" },
+    { "variable": "--agency-ui-badge-padding-x", "default": "var(--agency-ui-space-2)", "affects": "inline padding" },
+    { "variable": "--agency-ui-badge-gap", "default": "var(--agency-ui-space-1)", "affects": "space between dot, icon and label" },
+    { "variable": "--agency-ui-badge-count-size", "default": "1.25rem", "affects": "count and circle bubble diameter" },
+    { "variable": "--agency-ui-badge-dot-size", "default": "0.375rem", "affects": "status dot diameter" },
+    { "variable": "--agency-ui-badge-icon-size", "default": "1em", "affects": "leading icon box" },
+    { "variable": "--agency-ui-badge-solid-fill", "default": "tone colour", "affects": "solid variant fill" },
+    { "variable": "--agency-ui-badge-solid-ink", "default": "var(--agency-ui-color-surface)", "affects": "solid variant label ink" }
+  ],
+  "examples": [
+    { "label": "Bestseller", "variant": "soft", "tone": "info" },
+    { "label": "20% off", "variant": "solid", "tone": "sale", "iconName": "tag" },
+    { "variant": "count", "count": 3, "shape": "circle", "tone": "sale", "ariaLabel": "3 unread offers" }
+  ]
+}

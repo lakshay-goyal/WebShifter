@@ -1,0 +1,12 @@
+{
+  "modules/email-automation/assets/bootstrap.mjs": "44b248f5772d765bf1e67435de274d7871e92e11d916cfed348f7bf352947771",
+  "modules/email-automation/assets/ui.mjs": "a12f1ad09e2ccec9d1c212b9833b07a1ea4110248d988937dd4ccddd3a8ffe1c",
+  "modules/email-automation/editor-admin.php": "a2c5481faab0b096c19b240fdb04da2e2ec5815998bed517170f1c8d213b9d49",
+  "modules/email-automation/editor-model.php": "ef04bac3d2cc921b7615f61dafef00cfe5666b736a38fabd76c0e4adf5a5cc59",
+  "modules/email-automation/editor-service.php": "df619c7d906e97a66afb8760d2ee1af258f3d20953107d1e8c5e9602d99cfdcc",
+  "modules/email-automation/tests/editor.php": "c0a0f7a54177fe521c01efa3bb330e8e66a947de74fd96af0d7e911e48485aa5",
+  "modules/email-automation/README.md": "30b82193d45ac25db0827ca580216751c9995aaf506e9663cfce62d8cfa9cb23",
+  "modules/email-automation/email-automation.php": "e468b560faeac949b61e2102f9446439e3f658aef39ad03964be763870d221e0",
+  "modules/email-automation/module.json": "a0b3eb9ec564b12f72615f3950cda4897040408bcf7d9158e138b2884efa2452",
+  "modules/email-automation/package.php": "cc05cb4dc76189273ffe061195c14ea8c2017ca7ef3d44cce7ae48f6d53af87f"
+}

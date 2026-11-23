@@ -1,0 +1,15 @@
+{
+  "id": "block-variations",
+  "requested_url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-variations/",
+  "retrieved_at": "2026-11-08T07:53:22.615851+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-variations/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "d6213bd66a27436ff97c737c7bccfbd869712f698b670f80d0707b8dd3e7a09b",
+  "title": "Variations \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 2252,
+  "excerpt": "Variations In this article Table of Contents Defining a block variation Creating a block variation Registering block variations in PHP",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

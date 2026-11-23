@@ -1,0 +1,15 @@
+{
+  "id": "inner-blocks",
+  "requested_url": "https://developer.wordpress.org/block-editor/how-to-guides/block-tutorial/nested-blocks-inner-blocks/",
+  "retrieved_at": "2026-11-08T07:53:21.341497+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/how-to-guides/block-tutorial/nested-blocks-inner-blocks/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "297a485849562c8350074ad0ce159d9426e8b8fdcfa4dc861ed4f64b87da73de",
+  "title": "Nested Blocks: Using InnerBlocks \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1661,
+  "excerpt": "Nested Blocks: Using InnerBlocks In this article Table of Contents Allowed blocks Orientation Default block Template Post template Using parent,",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

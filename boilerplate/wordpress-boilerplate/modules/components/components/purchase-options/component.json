@@ -1,0 +1,142 @@
+{
+  "id": "purchase-options",
+  "title": "Purchase options",
+  "category": "commerce",
+  "description": "Present caller-defined one-time, subscription or bundle choices as native radios without selecting a subscription, starting billing or changing commerce state.",
+  "icon": "forms",
+  "keywords": ["purchase options", "one-time", "subscription", "bundle", "radio", "product"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "radio-cards",
+      "values": ["radio-cards", "compact"],
+      "description": "Detailed selectable cards or dense native-radio rows. Both variants retain identical form semantics."
+    },
+    {
+      "name": "name",
+      "label": "Field name",
+      "type": "string",
+      "default": "purchase_option",
+      "description": "Caller-supplied radio group name. Use a unique name for each product or form context."
+    },
+    {
+      "name": "options",
+      "label": "Options",
+      "type": "array",
+      "default": [],
+      "description": "Option objects: value, label, type, plain-text description, price, priceValue, comparePrice, comparePriceValue, priceNote, meta, badge, badgeTone and disabled. type may be one-time, subscription, bundle or custom; all text and prices are supplied by the caller."
+    },
+    {
+      "name": "selected",
+      "label": "Selected value",
+      "type": "string",
+      "default": "",
+      "description": "Explicit value to check. Empty checks nothing; the component never assumes a first option or activates a subscription."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the complete native fieldset and every radio."
+    },
+    {
+      "name": "required",
+      "label": "Required",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark each radio as required so the surrounding caller-owned form can enforce a choice."
+    },
+    {
+      "name": "showDescription",
+      "label": "Show descriptions",
+      "type": "boolean",
+      "default": true,
+      "description": "Render optional plain-text option descriptions."
+    },
+    {
+      "name": "showPrice",
+      "label": "Show prices",
+      "type": "boolean",
+      "default": true,
+      "description": "Render exact caller-formatted prices and pricing notes without calculating recurring charges."
+    },
+    {
+      "name": "showMeta",
+      "label": "Show metadata",
+      "type": "boolean",
+      "default": true,
+      "description": "Render optional caller-provided option metadata."
+    },
+    {
+      "name": "showBadge",
+      "label": "Show badges",
+      "type": "boolean",
+      "default": true,
+      "description": "Render optional caller-provided badges; no best-value or availability badge is inferred."
+    }
+  ],
+  "slots": {
+    "legend": {
+      "label": "Legend",
+      "type": "string",
+      "default": "Purchase options",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible fieldset legend."
+    },
+    "note": {
+      "label": "Group note",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "html",
+      "description": "Optional safe rich-text context. Any availability, billing or renewal language must come from the live adapter."
+    },
+    "emptyLabel": {
+      "label": "Empty label",
+      "type": "string",
+      "default": "No purchase options available.",
+      "control": "text",
+      "format": "text",
+      "description": "Neutral status shown when no valid options are supplied."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-purchase-options-gap", "default": "var(--agency-ui-space-3)", "affects": "space between choices and group-level content" },
+    { "variable": "--agency-ui-purchase-options-option-padding", "default": "var(--agency-ui-space-4)", "affects": "radio card padding" },
+    { "variable": "--agency-ui-purchase-options-option-radius", "default": "var(--agency-ui-radius-card)", "affects": "radio card corner radius" },
+    { "variable": "--agency-ui-purchase-options-border", "default": "var(--agency-ui-color-border)", "affects": "resting option border" },
+    { "variable": "--agency-ui-purchase-options-selected-border", "default": "var(--agency-ui-color-action)", "affects": "checked option border and native radio accent" },
+    { "variable": "--agency-ui-purchase-options-selected-background", "default": "var(--agency-ui-color-accent-subtle)", "affects": "checked option background" },
+    { "variable": "--agency-ui-purchase-options-description-color", "default": "var(--agency-ui-color-text-muted)", "affects": "description, metadata and group note color" },
+    { "variable": "--agency-ui-purchase-options-price-size", "default": "var(--agency-ui-text-lg)", "affects": "nested option price scale" },
+    { "variable": "--agency-ui-purchase-options-radio-size", "default": "var(--agency-ui-space-4)", "affects": "native radio dimensions" },
+    { "variable": "--agency-ui-purchase-options-disabled-opacity", "default": "0.62", "affects": "disabled option opacity" }
+  ],
+  "examples": [
+    {
+      "legend": "Example purchase options",
+      "name": "example_purchase_option",
+      "selected": "once",
+      "options": [
+        { "value": "once", "label": "One-time purchase (example)", "type": "one-time", "price": "USD 30.00" },
+        { "value": "subscribe", "label": "Subscription option (example)", "type": "subscription", "price": "USD 27.00", "priceNote": "Example display string only" },
+        { "value": "bundle", "label": "Bundle option (example)", "type": "bundle", "disabled": true, "meta": "Example unavailable option" }
+      ]
+    },
+    {
+      "variant": "compact",
+      "legend": "Unselected example options",
+      "name": "example_unselected_option",
+      "selected": "",
+      "options": [
+        { "value": "once", "label": "One-time purchase (example)", "type": "one-time" },
+        { "value": "subscribe", "label": "Subscription option (example)", "type": "subscription" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "theme-json-styles",
+  "requested_url": "https://developer.wordpress.org/themes/global-settings-and-styles/styles/",
+  "retrieved_at": "2026-11-08T07:53:09.958969+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/global-settings-and-styles/styles/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "9ad7eecbcd7b5aee625b1d4a892f4fcb5af79cff59e4ba3ebbc41bde1c450942",
+  "title": "Styles \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 352,
+  "excerpt": "Styles In this article Table of Contents The styles property Styles documentation Copy page View as Markdown Back to top",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

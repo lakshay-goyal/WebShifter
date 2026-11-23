@@ -1,0 +1,15 @@
+{
+  "id": "support-site-editor",
+  "requested_url": "https://wordpress.org/documentation/article/site-editor/",
+  "retrieved_at": "2026-11-08T07:53:30.561253+00:00",
+  "status": 200,
+  "url": "https://wordpress.org/documentation/article/site-editor/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "0ced6cdadd23b6d3ce6fb5d2c77f6b9036ef8c7ff4511b5b6123a8f9a714bb0c",
+  "title": "Site Editor | Documentation | WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 2551,
+  "excerpt": "Site Editor In this article Table of Contents How to access the Site editor Things to do in the Site",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

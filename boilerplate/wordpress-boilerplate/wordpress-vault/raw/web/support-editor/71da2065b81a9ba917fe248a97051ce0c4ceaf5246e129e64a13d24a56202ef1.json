@@ -1,0 +1,15 @@
+{
+  "id": "support-editor",
+  "requested_url": "https://wordpress.org/documentation/article/wordpress-block-editor/",
+  "retrieved_at": "2026-11-08T07:53:30.560863+00:00",
+  "status": 200,
+  "url": "https://wordpress.org/documentation/article/wordpress-block-editor/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "71da2065b81a9ba917fe248a97051ce0c4ceaf5246e129e64a13d24a56202ef1",
+  "title": "WordPress Block Editor | DocumentationWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1466,
+  "excerpt": "WordPress Block Editor In this article Table of Contents The block editor\u2019s workspace The top toolbar More options How to",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

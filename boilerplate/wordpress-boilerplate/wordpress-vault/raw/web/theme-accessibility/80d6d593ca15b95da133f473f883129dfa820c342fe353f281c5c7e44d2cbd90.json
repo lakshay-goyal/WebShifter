@@ -1,0 +1,15 @@
+{
+  "id": "theme-accessibility",
+  "requested_url": "https://developer.wordpress.org/themes/functionality/accessibility/",
+  "retrieved_at": "2026-11-08T07:53:12.785888+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/classic-themes/functionality/accessibility/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "80d6d593ca15b95da133f473f883129dfa820c342fe353f281c5c7e44d2cbd90",
+  "title": "Accessibility \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1522,
+  "excerpt": "Accessibility In this article Table of Contents The four principles of web accessibility Perceivable Operable Understandable Robust Perceivable and understandable",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "options",
+  "requested_url": "https://developer.wordpress.org/plugins/settings/options-api/",
+  "retrieved_at": "2026-11-08T07:52:51.695868+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/settings/options-api/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "7d806360f8b529038ed406b1c5017f2f230460e219f92149d4482b83a8a28bee",
+  "title": "Options API \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 309,
+  "excerpt": "Options API In this article Table of Contents Where Options are Stored? How Options are Stored? Single Value Array of",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

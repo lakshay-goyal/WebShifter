@@ -1,0 +1,15 @@
+{
+  "id": "hardening",
+  "requested_url": "https://developer.wordpress.org/advanced-administration/security/hardening/",
+  "retrieved_at": "2026-11-08T07:53:26.238579+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/advanced-administration/security/hardening/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "8498fb368c6fd9056e3d6bb6401e266ba3c75c85efb67c68ffed44c8c4310da3",
+  "title": "Hardening WordPress \u2013 Advanced Administration Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 4267,
+  "excerpt": "Hardening WordPress In this article Table of Contents What is Security? Security Themes Vulnerabilities on Your Computer Vulnerabilities in WordPress",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

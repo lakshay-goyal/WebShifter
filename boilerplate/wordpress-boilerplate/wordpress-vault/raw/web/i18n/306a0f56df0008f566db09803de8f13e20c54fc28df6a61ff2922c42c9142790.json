@@ -1,0 +1,15 @@
+{
+  "id": "i18n",
+  "requested_url": "https://developer.wordpress.org/plugins/internationalization/how-to-internationalize-your-plugin/",
+  "retrieved_at": "2026-11-08T07:53:02.587818+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/internationalization/how-to-internationalize-your-plugin/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "306a0f56df0008f566db09803de8f13e20c54fc28df6a61ff2922c42c9142790",
+  "title": "How to Internationalize Your Plugin \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 2440,
+  "excerpt": "How to Internationalize Your Plugin In this article Table of Contents Introduction to Gettext Text Domains Domain Path Basic strings",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

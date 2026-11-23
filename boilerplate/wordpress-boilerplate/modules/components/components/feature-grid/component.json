@@ -1,0 +1,152 @@
+{
+  "id": "feature-grid",
+  "title": "Feature grid",
+  "description": "Configurable icon, heading and description list without invented store claims.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.1.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "minimal",
+      "values": [
+        "minimal",
+        "cards",
+        "bordered",
+        "icon-left"
+      ],
+      "description": "Minimal list, elevated cards, outlined cards or icons beside text."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    },
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "description": "Desktop columns; 0 uses automatic responsive sizing. Small screens stack."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Feature grid",
+      "format": "text",
+      "label": "Content"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "icon": "package",
+          "title": "Your store feature",
+          "description": "Set the policy and description for this store."
+        }
+      ],
+      "format": "text",
+      "label": "Content"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-feature-grid-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-icon-height",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "icon height"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-icon-width",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "icon width"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-item-column-gap",
+      "default": "var(--agency-ui-gap)",
+      "affects": "item column gap"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-item-padding",
+      "default": "var(--agency-ui-card-padding)",
+      "affects": "item padding"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-items-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "items gap"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "radius"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-title-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "title font size"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-title-font-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "title font weight"
+    },
+    {
+      "variable": "--agency-ui-feature-grid-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "title line height"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "minimal"
+    },
+    {
+      "variant": "cards"
+    },
+    {
+      "variant": "bordered"
+    },
+    {
+      "variant": "icon-left"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "avatar",
+  "title": "Avatar",
+  "category": "content",
+  "description": "Represent a person or organization with a real image, initials fallback, presence dot and a stacked group composition.",
+  "icon": "admin-users",
+  "keywords": ["person", "profile", "user", "initials", "presence", "team", "stack"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "circle",
+      "values": ["circle", "square", "group"],
+      "description": "Shape of a single avatar, or group for the overlapping stack composition."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["xs", "sm", "md", "lg", "xl"],
+      "description": "Fixed avatar size. xs 1.5rem, sm 2rem, md 3rem, lg 4rem, xl 5rem; text and dot scale with it."
+    },
+    {
+      "name": "status",
+      "label": "Presence",
+      "type": "string",
+      "default": "none",
+      "values": ["none", "online", "away", "busy", "offline"],
+      "description": "Optional decorative status dot. The state must also exist as text or a labelled control."
+    },
+    {
+      "name": "items",
+      "label": "Stack items",
+      "type": "array",
+      "default": [],
+      "control": "textarea",
+      "description": "Group variant only. Each item accepts src, alt and initials; invalid entries are skipped."
+    }
+  ],
+  "slots": {
+    "src": {
+      "label": "Image URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url"
+    },
+    "alt": {
+      "label": "Image alternative",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr",
+      "description": "Empty for decorative avatars when a visible name sits next to them."
+    },
+    "initials": {
+      "label": "Initials",
+      "type": "string",
+      "default": "AM",
+      "control": "text",
+      "format": "text",
+      "description": "One or two characters shown when no image is available."
+    },
+    "ariaLabel": {
+      "label": "Accessible label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Use when the avatar is the only identity or when a stack stands alone."
+    },
+    "more": {
+      "label": "More chip",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Group variant only. A +N chip closes the stack, for example +12k."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-avatar-size", "default": "3rem", "affects": "width and height; each size sets its own step" },
+    { "variable": "--agency-ui-avatar-radius", "default": "var(--agency-ui-radius-pill)", "affects": "circle radius; square uses the control radius" },
+    { "variable": "--agency-ui-avatar-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "initials fill" },
+    { "variable": "--agency-ui-avatar-color", "default": "var(--agency-ui-color-text)", "affects": "initials ink" },
+    { "variable": "--agency-ui-avatar-font-size", "default": "var(--agency-ui-text-sm)", "affects": "initials size; each size sets its own" },
+    { "variable": "--agency-ui-avatar-font-weight", "default": "var(--agency-ui-weight-strong)", "affects": "initials weight" },
+    { "variable": "--agency-ui-avatar-status-color", "default": "var(--agency-ui-color-text-muted)", "affects": "status dot; each status sets its own tone" },
+    { "variable": "--agency-ui-avatar-status-size", "default": "0.625rem", "affects": "status dot diameter; each size sets its own" },
+    { "variable": "--agency-ui-avatar-status-ring-width", "default": "var(--agency-ui-border-strong)", "affects": "ring width around the status dot" },
+    { "variable": "--agency-ui-avatar-status-ring-color", "default": "var(--agency-ui-color-surface)", "affects": "ring paint around the status dot" },
+    { "variable": "--agency-ui-avatar-stack-overlap", "default": "-25% of the avatar size", "affects": "inline overlap between stacked avatars" },
+    { "variable": "--agency-ui-avatar-ring", "default": "var(--agency-ui-border-strong)", "affects": "separation ring width on stacked avatars" },
+    { "variable": "--agency-ui-avatar-ring-color", "default": "var(--agency-ui-color-surface)", "affects": "separation ring paint on stacked avatars" },
+    { "variable": "--agency-ui-avatar-more-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "+N chip fill" },
+    { "variable": "--agency-ui-avatar-more-color", "default": "var(--agency-ui-color-text-muted)", "affects": "+N chip label ink" }
+  ],
+  "examples": [
+    { "initials": "RC", "status": "online", "ariaLabel": "Rita Chen" },
+    { "variant": "square", "initials": "SS" },
+    { "variant": "group", "initials": "A", "more": "+12k", "ariaLabel": "Sample shoppers", "items": [{ "initials": "A" }, { "initials": "RC" }, { "initials": "AM" }] }
+  ]
+}

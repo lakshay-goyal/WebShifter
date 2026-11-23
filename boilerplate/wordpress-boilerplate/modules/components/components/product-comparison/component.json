@@ -1,0 +1,141 @@
+{
+  "id": "product-comparison",
+  "title": "Product comparison",
+  "category": "sections",
+  "description": "Compare two to four caller-supplied products in an accessible table or stacked cards, including explicit unknown feature values and real destination links.",
+  "icon": "layout",
+  "keywords": ["product", "comparison", "compare", "features", "table", "commerce"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "table",
+      "values": ["table", "stacked"],
+      "description": "Semantic feature table or one stacked feature list per product."
+    },
+    {
+      "name": "showImages",
+      "label": "Show images",
+      "type": "boolean",
+      "default": true,
+      "description": "Render product images when a caller supplies valid image URLs."
+    },
+    {
+      "name": "showPrices",
+      "label": "Show prices",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the exact formatted price strings supplied with each product."
+    },
+    {
+      "name": "showActions",
+      "label": "Show actions",
+      "type": "boolean",
+      "default": true,
+      "description": "Render a product action only when both its label and URL are supplied."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Heading",
+      "type": "string",
+      "default": "Compare products",
+      "control": "text",
+      "format": "text",
+      "description": "Section heading."
+    },
+    "intro": {
+      "label": "Introduction",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "html",
+      "description": "Optional safe rich-text introduction."
+    },
+    "caption": {
+      "label": "Table caption",
+      "type": "string",
+      "default": "Product feature comparison",
+      "control": "text",
+      "format": "text",
+      "description": "Visible caption that identifies the table in the table variant."
+    },
+    "products": {
+      "label": "Products",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Two to four ordered objects: name, url, image, imageAlt, price, priceValue, actionLabel and actionUrl. Only the first four valid products render."
+    },
+    "features": {
+      "label": "Features",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Feature rows: label and values, with values aligned to product order. Strings and numbers display verbatim, booleans become Yes or No, and missing, null, blank or structured values display the unknown label."
+    },
+    "unknownLabel": {
+      "label": "Unknown value label",
+      "type": "string",
+      "default": "Not provided",
+      "control": "text",
+      "format": "text",
+      "description": "Honest fallback for absent or non-scalar feature data; never substitutes a fabricated value."
+    },
+    "featureLabel": {
+      "label": "Feature column label",
+      "type": "string",
+      "default": "Feature",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible heading for the first table column."
+    },
+    "insufficientLabel": {
+      "label": "Insufficient products message",
+      "type": "string",
+      "default": "Add between two and four products to compare.",
+      "control": "text",
+      "format": "text",
+      "description": "Neutral message shown instead of pretending that zero products or one product is a comparison."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-product-comparison-gap", "default": "var(--agency-ui-space-5)", "affects": "space between section regions and stacked cards" },
+    { "variable": "--agency-ui-product-comparison-cell-padding", "default": "var(--agency-ui-space-4)", "affects": "table cell padding" },
+    { "variable": "--agency-ui-product-comparison-border", "default": "var(--agency-ui-color-border)", "affects": "table and stacked card borders" },
+    { "variable": "--agency-ui-product-comparison-header-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "product table header background" },
+    { "variable": "--agency-ui-product-comparison-card-radius", "default": "var(--agency-ui-radius-card)", "affects": "stacked card radius" },
+    { "variable": "--agency-ui-product-comparison-image-size", "default": "var(--agency-ui-space-16)", "affects": "product thumbnail square size" },
+    { "variable": "--agency-ui-product-comparison-image-radius", "default": "var(--agency-ui-radius-md)", "affects": "product thumbnail corner radius" },
+    { "variable": "--agency-ui-product-comparison-table-min-width", "default": "42rem", "affects": "scrollable narrow-screen table width" },
+    { "variable": "--agency-ui-product-comparison-muted", "default": "var(--agency-ui-color-text-muted)", "affects": "intro, feature values and supporting metadata" },
+    { "variable": "--agency-ui-product-comparison-title-size", "default": "var(--agency-ui-text-2xl)", "affects": "section title scale" }
+  ],
+  "examples": [
+    {
+      "variant": "table",
+      "title": "Example comparison",
+      "products": [
+        { "name": "Example product A", "url": "/shop/example-a/", "price": "USD 30.00", "actionLabel": "View product A", "actionUrl": "/shop/example-a/" },
+        { "name": "Example product B", "url": "/shop/example-b/", "price": "USD 45.00", "actionLabel": "View product B", "actionUrl": "/shop/example-b/" }
+      ],
+      "features": [
+        { "label": "Example feature", "values": ["Included", "Not included"] },
+        { "label": "Data supplied later", "values": [null, "Available"] }
+      ]
+    },
+    {
+      "variant": "stacked",
+      "title": "Stacked example comparison",
+      "products": [
+        { "name": "Example product A", "price": "USD 30.00" },
+        { "name": "Example product B", "price": "USD 45.00" }
+      ],
+      "features": [
+        { "label": "Example feature", "values": [true, false] }
+      ]
+    }
+  ]
+}

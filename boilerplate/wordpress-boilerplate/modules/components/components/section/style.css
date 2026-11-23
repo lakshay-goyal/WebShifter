@@ -1,0 +1,10 @@
+.agency-ui-section { gap: var(--agency-ui-section-gap, 1.5rem); }
+.agency-ui-section[data-gap="none"] { gap:0; }
+.agency-ui-section[data-gap="sm"] { gap:var(--agency-ui-section-gap, var(--agency-ui-space-3)); }
+.agency-ui-section[data-gap="lg"] { gap:var(--agency-ui-section-gap, var(--agency-ui-space-8)); }
+.agency-ui-section[data-align="start"] { align-items:start; }
+.agency-ui-section[data-align="center"] { align-items:center; }
+.agency-ui-section[data-align="end"] { align-items:end; }
+.agency-ui-section[data-align="stretch"] { align-items:stretch; }
+.agency-ui-section { display:grid; padding-block:var(--agency-ui-section-padding,3rem); }
+.agency-ui-section h2 { margin:0; font-size:var(--agency-ui-section-title-font-size, var(--agency-ui-text-2xl)); font-weight:var(--agency-ui-section-title-font-weight, var(--agency-ui-weight-medium)); }

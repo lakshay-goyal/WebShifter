@@ -1,0 +1,56 @@
+---
+name: ecom-implement
+description: Implement WordPress client slices with component reuse and bounded parallel work.
+---
+
+# WordPress implement
+
+Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress ownership and verification](../../harness/PLATFORM.md). All client inputs, outputs, evidence and state live under repository-root `context/`. Read `context/project.json`, `state/run.json` and `handoff.md`, then retrieve only the relevant inventory entries and source. Respect `AGENTS.md` and owning module instructions. Update state, evidence, questions and handoff after meaningful progress; workers return results to the sole state-writing coordinator.
+
+Require trustworthy red evidence, contracts and owned paths. Query registry entries before reading relevant source. Reuse component renderers, live sections and commerce classes; business behavior lives in owning modules and presentation in theme. Preserve native Woo session/checkout/variation behavior, use Woo CRUD/HPOS and server-only credentials. Generate the MU loader with agency sync; never hand edit it.
+
+Delegate only independent tasks with path ownership and bounded worker leases. Workers must not recursively exceed the global cap. Serialize shared files/state and integrate patches one at a time. Use ecom-service for custom plugins/integrations and ecom-mobile for native apps; satisfy all selected PRD services. Wire client fields to the agreed admin store and runtime readers, including assets and design values.
+
+Run red tests to green, refactor and execute affected integration/regression checks after merge. Capture evidence and update inventory for new components/classes/services. Record actual provider activation separately; no placeholder newsletter/payment/CRM success. Run editability checks before review and report remaining blockers honestly.
+
+## Complexity budget
+
+Complex step: normally 2–3 supporting subfolders; apply shared folder/worker guidance in WORKFLOW.md.
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
+
+Client design requirement: follow [DESIGN.md](../../harness/DESIGN.md).
+Capture audience and product genre separately from evidence-based gender relevance;
+justify brand choices beyond color and use real component parameters/tokens/slots.
+Preserve the approved direction through implementation; review actual responsive
+UI and states using the named evidence checks before delivery.
+
+## Preserve art direction through the real adapter
+
+Read [the three-input contract](../../harness/THREE-INPUTS.md) and the approved
+asset/component plan. A primitive's flexible media slot does not imply the saved
+page-composition schema exposes that slot. If the direction needs multiple layers,
+oversized type or a new section, extend its typed schema, server validation, admin
+editor/persistence and runtime consumer together, or implement a bounded client
+composition with the same editable fields. Do not silently reduce it to the starter
+hero. On WordPress, native PHP/Gutenberg remains the default; a requested headless
+TypeScript consumer is explicit additional implementation scope.
+
+## Commit suggestion
+
+End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.
+Derive the message from files actually changed in this step:
+
+```sh
+git commit -m "ecom-implement: <short imperative summary>"
+```
+
+Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Use a common product-detail view model/presentation for fixture and live adapters. Preserve supplied fields/media with verification and publication status; expose missing facts as review dependencies. Render full approved article bodies/structured blocks, never an API summary as the full page. Derive relevant filters from approved attributes. Keep explicit bounded parameter contracts and successful typed/native contract proof tied to the source. Add semantic data-quality-* hooks where measurements need them; use the read-only browser observer and real interaction/screenshot evidence. Run implementation quality acceptance after integrating the actual page set.

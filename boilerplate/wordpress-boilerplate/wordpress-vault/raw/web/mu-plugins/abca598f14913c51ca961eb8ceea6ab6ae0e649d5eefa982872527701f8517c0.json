@@ -1,0 +1,15 @@
+{
+  "id": "mu-plugins",
+  "requested_url": "https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/",
+  "retrieved_at": "2026-11-08T07:52:44.610989+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "abca598f14913c51ca961eb8ceea6ab6ae0e649d5eefa982872527701f8517c0",
+  "title": "Must-Use Plugins \u2013 Advanced Administration Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 847,
+  "excerpt": "Must-Use Plugins In this article Table of Contents When to Use Must-Use Plugins When Not to Use Must-Use Plugins Features",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

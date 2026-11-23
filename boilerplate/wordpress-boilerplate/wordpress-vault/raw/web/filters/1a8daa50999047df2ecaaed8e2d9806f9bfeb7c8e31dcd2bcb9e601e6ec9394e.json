@@ -1,0 +1,15 @@
+{
+  "id": "filters",
+  "requested_url": "https://developer.wordpress.org/plugins/hooks/filters/",
+  "retrieved_at": "2026-11-08T07:52:46.750334+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/hooks/filters/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "1a8daa50999047df2ecaaed8e2d9806f9bfeb7c8e31dcd2bcb9e601e6ec9394e",
+  "title": "Filters \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 354,
+  "excerpt": "Filters In this article Table of Contents Add Filter Additional Parameters Example Copy page View as Markdown Back to top",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

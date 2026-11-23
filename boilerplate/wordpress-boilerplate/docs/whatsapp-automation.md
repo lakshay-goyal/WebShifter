@@ -1,0 +1,46 @@
+# Client-owned WhatsApp support
+
+The optional whatsapp-automation service module adds **Tools → WhatsApp Support**, a Cloud API connection, editable visual workflows and a support inbox. It works with plain WordPress and WooCommerce without relying on WooCommerce order APIs. It is selected through the agency module loader, not a WordPress.org plugin installation.
+
+## Select for a client
+
+```sh
+bun run agency enable whatsapp-automation --config config/clients/<client>.json
+bun run agency lint whatsapp-automation
+bun run agency sync --config config/clients/<client>.json
+```
+
+Use the scaffolded client's agency.config.json for a delivered client. The shared template's default composition is unchanged. Generated mu-plugin files are owned by sync; never hand-edit them.
+
+The module creates its InnoDB record table lazily on init, because loader modules do not receive normal activation hooks. It stores workflow versions, durable events/outbox and paginated chat/query history separately from autoloaded options. Runtime requirements: the repository's supported WordPress/PHP version, OpenSSL, unique auth salts and InnoDB.
+
+## Import and client setup
+
+Read [the runtime authoring profile](whatsapp-runtime-profile.md). Produce a bundle directly from its canonical agent directory, then validate it:
+
+```sh
+php modules/whatsapp-automation/bin/export-whatsapp-workflow-package.php /private/path/to/client-package /private/path/to/new-bundle.json
+php modules/whatsapp-automation/bin/validate-whatsapp-workflow-package.php /private/path/to/runtime-bundle.json
+```
+
+The runtime bundle contains profile, graph, messages and templates; it is not the agent's handoff metadata file. Clients can import/save, edit messages/choices/links, preview, download the edited draft and publish from Tools → WhatsApp Support.
+
+Enter the client's dedicated Meta app/account/registered phone-number IDs, API version, system-user token and app secret. Confirm retention against the privacy policy. Saving pauses sending. Verify credentials, subscribe the app, copy the exact generated callback URL/verify token into Meta and subscribe the messages field. Both pretty and plain permalink callback URLs work. Publish and activate after public HTTPS and provider setup.
+
+Access token/app secret are AES-GCM encrypted using this site's auth salts and blog identity; they are not printed in HTML or JavaScript. Changing salts requires re-entering credentials. Business/billing setup, number registration/migration/coexistence and any provider approvals remain in Meta; [connection analysis](whatsapp-connection-research.md) explains the boundary.
+
+## Scheduler and operations
+
+Configure real server cron to run due WP-Cron jobs at least once per minute. Site traffic alone is not a reliable worker. Hooks: agency_whatsapp_worker and agency_whatsapp_retention. The module's worker_batch_size setting defaults to 20 and bounds outgoing replies per invocation (1–50); up to 50 inbound events are processed per run. Retention cleanup is batched and must be monitored.
+
+Administrators can page through conversations/messages, inspect queries, take over, reply, resume at the pinned main menu, resolve, export and erase. Human ownership pauses bot work. Global pause/disconnect stops all outgoing messages; disconnect removes local credentials. Remove the dedicated app's Meta subscription before retiring the callback.
+
+Removing the selected module stops its hooks but deliberately leaves its data table for export/recovery. Perform the client's export/erasure procedure before removing it. No foreign client database, credentials or histories should be shared.
+
+Delivery timeouts/crashes are held for review, not automatically replayed. Recovery requires stopping the old worker and checking Meta records. Outside the service window the chatbot cannot send ordinary replies or auto-follow-ups. Draft templates are retained but not submitted/sent. There is no automatic WooCommerce identity matching or private commerce action.
+
+Local checks: PHP syntax, `php modules/whatsapp-automation/tests/whatsapp-workflow-engine-regression-tests.php`, module/all-module lint, blocks validation, isolated WordPress integration and browser save/readback. See [verification](whatsapp-verification.md). The isolated integration test is destructive to its own test table and refuses ordinary client URLs; never run it on a client site.
+
+## Marketing history update — 2026-11-22
+
+See [marketing history and reporting](marketing-history.md) for engagement events, staff grants, verified customer linking, retention and approved-template campaigns. Earlier local verification records describe their original scope; they do not certify this update or live provider activation.

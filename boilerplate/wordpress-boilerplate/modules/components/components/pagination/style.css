@@ -1,0 +1,235 @@
+/*
+ * Pagination — navigation/pagination
+ *
+ * Unavailable steps are plain text; the current page is a real link carrying
+ * aria-current. Below 40rem numbered pages collapse to current only.
+ */
+
+.agency-ui-pagination {
+  --agency-ui-pagination-gap: var(--agency-ui-space-2);
+  --agency-ui-pagination-radius: var(--agency-ui-radius-control);
+  --agency-ui-pagination-border-color: var(--agency-ui-color-border);
+  --agency-ui-pagination-border-color-hover: var(--agency-ui-color-text-muted);
+  --agency-ui-pagination-border-width: var(--agency-ui-border-thin);
+  --agency-ui-pagination-current-background: var(--agency-ui-color-action);
+  --agency-ui-pagination-current-color: var(--agency-ui-color-on-action);
+  --agency-ui-pagination-disabled-color: var(--agency-ui-color-text-muted);
+  --agency-ui-pagination-control-size: var(--agency-ui-control-height);
+  --agency-ui-pagination-control-size-sm: 2.25rem;
+  --agency-ui-pagination-padding-x: var(--agency-ui-space-3);
+  --agency-ui-pagination-padding-y: var(--agency-ui-space-2);
+  --agency-ui-pagination-font-size: inherit;
+  --agency-ui-pagination-font-weight: var(--agency-ui-weight-medium);
+  --agency-ui-pagination-load-more-color: var(--agency-ui-color-text);
+  --agency-ui-pagination-summary-color: var(--agency-ui-color-text-muted);
+  --agency-ui-pagination-summary-size: var(--agency-ui-text-sm);
+  --agency-ui-pagination-summary-gap: var(--agency-ui-space-2);
+  --agency-ui-pagination-noscript-gap: var(--agency-ui-space-2);
+  --agency-ui-pagination-busy-opacity: 0.9;
+
+  display: block;
+  min-inline-size: 0;
+  color: var(--agency-ui-color-text);
+}
+
+.agency-ui-pagination__summary {
+  margin: 0 0 var(--agency-ui-pagination-summary-gap);
+  color: var(--agency-ui-pagination-summary-color);
+  font-size: var(--agency-ui-pagination-summary-size);
+  line-height: var(--agency-ui-leading-body);
+}
+
+.agency-ui-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--agency-ui-pagination-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-inline-size: 0;
+}
+
+.agency-ui-pagination__item {
+  min-inline-size: 0;
+}
+
+.agency-ui-pagination__control,
+.agency-ui-pagination__page,
+.agency-ui-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--agency-ui-pagination-control-size);
+  min-block-size: var(--agency-ui-pagination-control-size);
+  padding: var(--agency-ui-pagination-padding-y) var(--agency-ui-pagination-padding-x);
+  border: var(--agency-ui-pagination-border-width) solid var(--agency-ui-pagination-border-color);
+  border-radius: var(--agency-ui-pagination-radius);
+  background: transparent;
+  color: var(--agency-ui-color-text);
+  font-size: var(--agency-ui-pagination-font-size);
+  font-weight: var(--agency-ui-pagination-font-weight);
+  line-height: var(--agency-ui-leading-control);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    background var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    border-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+a.agency-ui-pagination__control:not([aria-current="page"]):hover,
+a.agency-ui-pagination__page:not([aria-current="page"]):hover {
+  background: var(--agency-ui-color-surface-subtle);
+  border-color: var(--agency-ui-pagination-border-color-hover);
+}
+
+.agency-ui-pagination__page[aria-current="page"] {
+  border-color: transparent;
+  background: var(--agency-ui-pagination-current-background);
+  color: var(--agency-ui-pagination-current-color);
+  font-weight: var(--agency-ui-weight-bold);
+}
+
+.agency-ui-pagination__control--disabled,
+.agency-ui-pagination__item > span.agency-ui-pagination__control {
+  border-color: transparent;
+  background: transparent;
+  color: var(--agency-ui-pagination-disabled-color);
+  cursor: default;
+}
+
+.agency-ui-pagination__ellipsis {
+  border-color: transparent;
+  background: transparent;
+  color: var(--agency-ui-pagination-disabled-color);
+  cursor: default;
+}
+
+/* Variants ---------------------------------------------------------------- */
+
+.agency-ui-pagination[data-variant="boxed"] {
+  --agency-ui-pagination-radius: var(--agency-ui-radius-control);
+  --agency-ui-pagination-current-background: var(--agency-ui-color-action);
+  --agency-ui-pagination-current-color: var(--agency-ui-color-on-action);
+}
+
+.agency-ui-pagination[data-variant="pill"] {
+  --agency-ui-pagination-radius: var(--agency-ui-radius-pill);
+  --agency-ui-pagination-current-background: var(--agency-ui-color-action);
+  --agency-ui-pagination-current-color: var(--agency-ui-color-on-action);
+}
+
+.agency-ui-pagination[data-variant="minimal"] {
+  --agency-ui-pagination-border-color: transparent;
+  --agency-ui-pagination-border-color-hover: transparent;
+  --agency-ui-pagination-current-background: var(--agency-ui-color-accent-subtle);
+  --agency-ui-pagination-current-color: var(--agency-ui-color-text);
+}
+
+/* Sizes ------------------------------------------------------------------- */
+
+.agency-ui-pagination[data-size="sm"] {
+  --agency-ui-pagination-control-size: var(--agency-ui-pagination-control-size-sm);
+  --agency-ui-pagination-padding-x: var(--agency-ui-space-2);
+  --agency-ui-pagination-font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-pagination[data-size="md"] {
+  --agency-ui-pagination-control-size: var(--agency-ui-control-height);
+}
+
+/* Load more --------------------------------------------------------------- */
+
+.agency-ui-pagination[data-variant="load-more"] .agency-ui-pagination__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
+}
+
+.agency-ui-pagination[data-variant="load-more"] .agency-ui-pagination__item {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.agency-ui-pagination__load-more {
+  display: flex;
+  inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--agency-ui-space-2);
+  min-block-size: var(--agency-ui-pagination-control-size);
+  padding: var(--agency-ui-space-3) var(--agency-ui-space-4);
+  border: var(--agency-ui-pagination-border-width) solid var(--agency-ui-pagination-border-color);
+  border-radius: var(--agency-ui-pagination-radius);
+  background: transparent;
+  color: var(--agency-ui-pagination-load-more-color);
+  font-size: var(--agency-ui-pagination-font-size);
+  font-weight: var(--agency-ui-weight-medium);
+  line-height: var(--agency-ui-leading-control);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    background var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    border-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-pagination__load-more:hover {
+  background: var(--agency-ui-color-surface-subtle);
+  border-color: var(--agency-ui-pagination-border-color-hover);
+}
+
+.agency-ui-pagination__load-more[aria-busy="true"] {
+  cursor: progress;
+  opacity: var(--agency-ui-pagination-busy-opacity);
+}
+
+.agency-ui-pagination__noscript {
+  margin-block: var(--agency-ui-pagination-noscript-gap) 0;
+  color: var(--agency-ui-pagination-summary-color);
+  font-size: var(--agency-ui-pagination-summary-size);
+}
+
+/* Focus ------------------------------------------------------------------- */
+
+.agency-ui-pagination__control:focus-visible,
+.agency-ui-pagination__page:focus-visible,
+.agency-ui-pagination__load-more:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 39.99rem) {
+  .agency-ui-pagination[data-variant="boxed"] .agency-ui-pagination__item--page:not([data-current="true"]),
+  .agency-ui-pagination[data-variant="pill"] .agency-ui-pagination__item--page:not([data-current="true"]),
+  .agency-ui-pagination[data-variant="minimal"] .agency-ui-pagination__item--page:not([data-current="true"]) {
+    display: none;
+  }
+
+  .agency-ui-pagination__item--ellipsis {
+    display: none;
+  }
+
+  .agency-ui-pagination__list {
+    gap: var(--agency-ui-space-1);
+  }
+}
+
+@media (pointer: coarse) {
+  .agency-ui-pagination[data-size="sm"] {
+    --agency-ui-pagination-control-size: var(--agency-ui-control-height);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-pagination__control,
+  .agency-ui-pagination__page,
+  .agency-ui-pagination__load-more {
+    transition: none;
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "forms",
+  "name": "Forms",
+  "version": "1.0.0",
+  "description": "Accessible contact forms with REST and no-JS submission paths, nonce and signed-token protection, rate limiting, honeypot, private submission storage and retention cleanup.",
+  "category": "marketing",
+  "type": "mu-plugin",
+  "entry": "forms.php",
+  "requires": ["core"],
+  "recommends": ["email"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["forms", "contact", "rest", "leads", "email"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn this block's behaviour on or off without removing it from the composition."
+    },
+    "recipients": {
+      "type": "array",
+      "default": [],
+      "label": "Recipients",
+      "description": "Email addresses that receive submissions. Falls back to the WordPress admin email when empty."
+    },
+    "from_email": {
+      "type": "string",
+      "default": "",
+      "label": "From address",
+      "description": "Optional From address for form notifications. The site's configured sender is used when empty."
+    },
+    "subject_prefix": {
+      "type": "string",
+      "default": "[Website]",
+      "label": "Subject prefix",
+      "description": "Prefix added to every notification subject, for example [Website]."
+    },
+    "honeypot": {
+      "type": "boolean",
+      "default": true,
+      "label": "Honeypot",
+      "description": "Include a visually hidden field that must remain empty. Bots that fill it receive a fake success response."
+    },
+    "rate_limit": {
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 100,
+      "label": "Submissions per window",
+      "description": "Maximum submissions allowed from one IP address in the rate window."
+    },
+    "rate_window": {
+      "type": "integer",
+      "default": 600,
+      "minimum": 60,
+      "label": "Rate window (seconds)",
+      "description": "Length of the fixed rate-limit window in seconds. Defaults to ten minutes."
+    },
+    "store_submissions": {
+      "type": "boolean",
+      "default": true,
+      "label": "Store submissions",
+      "description": "Save validated submissions to the private agency_submission post type so nothing is lost if email fails."
+    },
+    "retention_days": {
+      "type": "integer",
+      "default": 90,
+      "minimum": 1,
+      "label": "Retention (days)",
+      "description": "Days to keep stored submissions before the daily cleanup task permanently deletes them."
+    },
+    "success_message": {
+      "type": "string",
+      "default": "Thanks — we will be in touch.",
+      "label": "Success message",
+      "description": "Message shown after a valid submission."
+    },
+    "allowed_fields": {
+      "type": "array",
+      "default": ["name", "email", "phone", "company", "message", "consent"],
+      "label": "Allowed fields",
+      "description": "Fields rendered and accepted by the form. Supported values: name, email, phone, company, message, consent."
+    },
+    "min_message_length": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "label": "Minimum message length",
+      "description": "Minimum characters required in the message field. Set 0 to disable the check."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "description": "Full contact form, stored submissions and a 90-day retention window.",
+      "settings": {}
+    },
+    "minimal": {
+      "label": "Minimal",
+      "description": "Name, email, message and consent only, with no database storage.",
+      "settings": {
+        "allowed_fields": ["name", "email", "message", "consent"],
+        "store_submissions": false,
+        "min_message_length": 5
+      }
+    }
+  }
+}

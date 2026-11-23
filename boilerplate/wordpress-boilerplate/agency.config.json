@@ -1,0 +1,75 @@
+{
+  "$schema": "./config/schema/client.schema.json",
+  "name": "agency-commerce-starter",
+  "site": {
+    "title": "Atelier Store",
+    "tagline": "",
+    "locale": "en_US",
+    "timezone": "UTC",
+    "adminEmail": "dev@example.test",
+    "permalinkStructure": "/%postname%/",
+    "frontPage": "Home",
+    "postsPage": "Journal",
+    "pages": [
+      "Home",
+      "Collections",
+      "Cart",
+      "Checkout",
+      "My Account",
+      "Wishlist",
+      "Search",
+      "Privacy Policy",
+      "Sections",
+      "Design System"
+    ],
+    "dateFormat": "F j, Y",
+    "timeFormat": "g:i a",
+    "weekStartsOn": 1,
+    "searchVisibility": false
+  },
+  "modules": [
+    "core",
+    "accessibility",
+    "admin-ux",
+    "analytics",
+    "blocks",
+    "comments",
+    "components",
+    "consent",
+    "diagnostics",
+    "email",
+    "forms",
+    "media",
+    "performance",
+    "redirects",
+    "security",
+    "seo",
+    "commerce",
+    "woocommerce",
+    "search"
+  ],
+  "presets": {
+    "security": "balanced",
+    "commerce": "storefront"
+  },
+  "settings": {
+    "core": {
+      "brand_name": "Atelier Store",
+      "support_email": "hello@example.test"
+    },
+    "seo": {
+      "organization_name": "Atelier Store",
+      "twitter_handle": ""
+    },
+    "analytics": {
+      "provider": "none"
+    },
+    "commerce": {
+      "shop_page": "shop",
+      "cart_page": "cart",
+      "checkout_page": "checkout",
+      "account_page": "my-account"
+    }
+  },
+  "notes": "Commerce-first WordPress/WooCommerce counterpart to the Shopify monorepo. Native WordPress owns admin, content and checkout."
+}

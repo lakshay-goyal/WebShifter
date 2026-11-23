@@ -1,0 +1,201 @@
+{
+  "id": "field",
+  "title": "Field",
+  "category": "forms",
+  "description": "Group a form control with its label, optional tag, help text, character counter and validation message in four accessible layouts.",
+  "icon": "forms",
+  "keywords": [
+    "form field",
+    "label",
+    "help text",
+    "validation",
+    "counter",
+    "wrapper"
+  ],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Layout",
+      "type": "string",
+      "default": "stacked",
+      "values": [
+        "stacked",
+        "horizontal",
+        "inset",
+        "inline"
+      ],
+      "description": "stacked is the default column. inset adds a tinted panel, horizontal pairs a short label with the control and collapses on narrow screens, inline keeps label and control on one wrapping row."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "error",
+        "disabled",
+        "success"
+      ],
+      "description": "Field-level state. error and success reveal the matching message slot and tint the label; disabled mutes the label and help."
+    },
+    {
+      "name": "optional",
+      "label": "Optional tag",
+      "type": "boolean",
+      "default": false,
+      "description": "Append a small Optional tag beside the label when required is the default expectation."
+    },
+    {
+      "name": "counterState",
+      "label": "Counter state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "limit"
+      ],
+      "description": "Marks the character counter when the documented limit is reached."
+    },
+    {
+      "name": "controlId",
+      "label": "Control ID",
+      "type": "string",
+      "default": "",
+      "description": "ID of the inner control. Leave empty to generate a unique id per field; set it explicitly to wire your own control. Drives the label for attribute and the help, counter, error and success ids. Use {{id}} in the control markup to receive it."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Email address",
+      "control": "text",
+      "format": "text"
+    },
+    "control": {
+      "label": "Control",
+      "type": "string",
+      "default": "<input class=\"agency-ui-field__input\" id=\"{{id}}\" name=\"email\" type=\"email\" placeholder=\"name@example.com\" aria-describedby=\"{{id}}-help {{id}}-count {{id}}-error {{id}}-success\">",
+      "control": "textarea",
+      "format": "form",
+      "description": "Form-control markup for the inner field. Use {{id}} for the control id and {{id}}-help, {{id}}-count, {{id}}-error and {{id}}-success for the generated message ids. A real input, select or textarea keeps native validation and autofill working."
+    },
+    "optionalTag": {
+      "label": "Optional tag",
+      "type": "string",
+      "default": "Optional",
+      "control": "text",
+      "format": "text"
+    },
+    "help": {
+      "label": "Help text",
+      "type": "string",
+      "default": "Order confirmations go to this address.",
+      "control": "text",
+      "format": "text"
+    },
+    "error": {
+      "label": "Error message",
+      "type": "string",
+      "default": "Enter an email address such as name@example.com.",
+      "control": "text",
+      "format": "text"
+    },
+    "success": {
+      "label": "Success message",
+      "type": "string",
+      "default": "Address verified — standard delivery is available.",
+      "control": "text",
+      "format": "text"
+    },
+    "counter": {
+      "label": "Counter",
+      "type": "string",
+      "default": "19/24",
+      "control": "text",
+      "format": "text",
+      "description": "Optional character count. The application keeps the number honest and sets counterState to limit when it is reached."
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-field-gap",
+      "default": "var(--agency-ui-space-2)",
+      "affects": "space between label, control, help, meta row and messages"
+    },
+    {
+      "variable": "--agency-ui-field-help-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "help text, optional tag and disabled label"
+    },
+    {
+      "variable": "--agency-ui-field-error-color",
+      "default": "var(--agency-ui-color-danger)",
+      "affects": "error label, message, icon and plain control border"
+    },
+    {
+      "variable": "--agency-ui-field-success-color",
+      "default": "var(--agency-ui-color-success)",
+      "affects": "success message, icon and plain control border"
+    },
+    {
+      "variable": "--agency-ui-field-counter-color",
+      "default": "var(--agency-ui-field-help-color)",
+      "affects": "character counter text"
+    },
+    {
+      "variable": "--agency-ui-field-limit-color",
+      "default": "var(--agency-ui-color-danger)",
+      "affects": "counter once data-counter-state is limit"
+    },
+    {
+      "variable": "--agency-ui-field-label-width",
+      "default": "minmax(4.5rem, 7rem)",
+      "affects": "first column of the horizontal layout"
+    },
+    {
+      "variable": "--agency-ui-field-inline-gap",
+      "default": "var(--agency-ui-space-4)",
+      "affects": "column gap between label and control in the inline layout"
+    },
+    {
+      "variable": "--agency-ui-field-inline-label-cap",
+      "default": "min(45%, 12rem)",
+      "affects": "maximum inline label width before it wraps"
+    },
+    {
+      "variable": "--agency-ui-field-radius",
+      "default": "var(--agency-ui-radius-control)",
+      "affects": "inset panel radius"
+    },
+    {
+      "variable": "--agency-ui-field-inset-padding",
+      "default": "var(--agency-ui-space-4)",
+      "affects": "padding of the inset panel"
+    }
+  ],
+  "examples": [
+    {
+      "label": "Email address",
+      "help": "Order confirmations go to this address."
+    },
+    {
+      "variant": "inset",
+      "label": "Delivery address",
+      "help": "Used for this order only."
+    },
+    {
+      "state": "error",
+      "label": "Email address",
+      "error": "Enter an email address such as name@example.com."
+    },
+    {
+      "variant": "inline",
+      "optional": true,
+      "label": "Order reference",
+      "help": "Underscores are not part of the reference."
+    }
+  ]
+}

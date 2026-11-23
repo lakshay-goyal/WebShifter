@@ -1,0 +1,15 @@
+{
+  "id": "hooks",
+  "requested_url": "https://developer.wordpress.org/plugins/hooks/",
+  "retrieved_at": "2026-11-08T07:52:44.611029+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/hooks/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "f5e77a950c199e36895765beaefe9702db1a6f1000c66ced9cc2d80f9fff1d7c",
+  "title": "Hooks \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 421,
+  "excerpt": "Hooks In this article Table of Contents Actions vs. Filters More Resources Copy page View as Markdown Back to top",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

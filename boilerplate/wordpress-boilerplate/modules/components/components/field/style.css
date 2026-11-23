@@ -1,0 +1,296 @@
+/*
+ * Field — forms/field
+ *
+ * The field is layout only. It owns the label, optional tag, help, counter and
+ * validation message; the inner control supplies its own surface. Every value
+ * reads a --agency-ui-field-* variable with a shared-token fallback.
+ */
+
+.agency-ui-field {
+  --agency-ui-field-gap: var(--agency-ui-space-2);
+  --agency-ui-field-help-color: var(--agency-ui-color-text-muted);
+  --agency-ui-field-error-color: var(--agency-ui-color-danger);
+  --agency-ui-field-success-color: var(--agency-ui-color-success);
+  --agency-ui-field-counter-color: var(--agency-ui-field-help-color);
+  --agency-ui-field-limit-color: var(--agency-ui-color-danger);
+  --agency-ui-field-label-width: minmax(4.5rem, 7rem);
+  --agency-ui-field-inline-gap: var(--agency-ui-space-4);
+  --agency-ui-field-inline-label-cap: min(45%, 12rem);
+  --agency-ui-field-radius: var(--agency-ui-radius-control);
+  --agency-ui-field-inset-padding: var(--agency-ui-space-4);
+  --agency-ui-field-control-radius: var(--agency-ui-radius-control);
+  --agency-ui-field-control-background: var(--agency-ui-color-surface);
+  --agency-ui-field-control-border-color: var(--agency-ui-color-border-strong);
+  --agency-ui-field-control-border-color-hover: var(--agency-ui-color-text-muted);
+  --agency-ui-field-control-border-color-focus: var(--agency-ui-color-action);
+  --agency-ui-field-control-padding-x: var(--agency-ui-control-padding-x);
+  --agency-ui-field-control-padding-y: var(--agency-ui-control-padding-y);
+  --agency-ui-field-control-min-block-size: var(--agency-ui-control-height);
+  --agency-ui-field-control-color: var(--agency-ui-color-text);
+  --agency-ui-field-control-font-size: var(--agency-ui-text-md);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--agency-ui-field-gap, var(--agency-ui-space-2));
+  min-inline-size: 0;
+}
+
+.agency-ui-field__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--agency-ui-space-1);
+  min-inline-size: 0;
+  color: var(--agency-ui-color-text);
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-text-md);
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-control);
+}
+
+.agency-ui-field__optional {
+  color: var(--agency-ui-field-help-color, var(--agency-ui-color-text-muted));
+  font-size: var(--agency-ui-text-sm);
+  font-weight: var(--agency-ui-weight-normal);
+}
+
+.agency-ui-field__control {
+  display: grid;
+  gap: var(--agency-ui-field-gap, var(--agency-ui-space-2));
+  min-inline-size: 0;
+}
+
+/*
+ * Field ships a self-contained surface so a bare input, select or textarea is
+ * usable even when the matching control stylesheet is not enqueued. The
+ * :is() list deliberately skips checkbox, radio and range controls.
+ */
+.agency-ui-field__input,
+.agency-ui-field__control :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--agency-ui-field-control-min-block-size, var(--agency-ui-control-height));
+  padding: var(--agency-ui-field-control-padding-y, var(--agency-ui-control-padding-y)) var(--agency-ui-field-control-padding-x, var(--agency-ui-control-padding-x));
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-field-control-border-color, var(--agency-ui-color-border-strong));
+  border-radius: var(--agency-ui-field-control-radius, var(--agency-ui-radius-control));
+  background: var(--agency-ui-field-control-background, var(--agency-ui-color-surface));
+  color: var(--agency-ui-field-control-color, var(--agency-ui-color-text));
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-field-control-font-size, var(--agency-ui-text-md));
+  line-height: var(--agency-ui-leading-control);
+  transition:
+    border-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    background var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    box-shadow var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-field__control textarea {
+  resize: vertical;
+}
+
+.agency-ui-field__control select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+.agency-ui-field__input::placeholder,
+.agency-ui-field__control :is(input, textarea)::placeholder {
+  color: var(--agency-ui-color-text-muted);
+  opacity: 1;
+}
+
+.agency-ui-field__input:hover:not(:focus):not(:disabled):not([readonly]),
+.agency-ui-field__control :is(input, select, textarea):hover:not(:focus):not(:disabled):not([readonly]) {
+  border-color: var(--agency-ui-field-control-border-color-hover, var(--agency-ui-color-text-muted));
+}
+
+.agency-ui-field__input:focus-visible,
+.agency-ui-field__control :is(input, select, textarea):focus-visible {
+  border-color: var(--agency-ui-field-control-border-color-focus, var(--agency-ui-color-action));
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-field__input[aria-invalid="true"],
+.agency-ui-field__control :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--agency-ui-field-error-color, var(--agency-ui-color-danger));
+}
+
+.agency-ui-field__input:disabled,
+.agency-ui-field__control :is(input, select, textarea):disabled {
+  border-color: var(--agency-ui-color-border);
+  background: var(--agency-ui-color-surface-subtle);
+  color: var(--agency-ui-color-text-muted);
+  cursor: not-allowed;
+}
+
+.agency-ui-field__input[readonly],
+.agency-ui-field__control :is(input, textarea)[readonly] {
+  background: var(--agency-ui-color-surface-subtle);
+}
+
+.agency-ui-field__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--agency-ui-space-2);
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-field__help {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--agency-ui-field-help-color, var(--agency-ui-color-text-muted));
+  font-size: var(--agency-ui-text-sm);
+  line-height: var(--agency-ui-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-field__counter {
+  margin: 0;
+  color: var(--agency-ui-field-counter-color, var(--agency-ui-field-help-color, var(--agency-ui-color-text-muted)));
+  font-size: var(--agency-ui-text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.agency-ui-field__counter[data-state="limit"] {
+  color: var(--agency-ui-field-limit-color, var(--agency-ui-color-danger));
+  font-weight: var(--agency-ui-weight-strong);
+}
+
+.agency-ui-field__error,
+.agency-ui-field__success {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--agency-ui-space-1);
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--agency-ui-text-sm);
+  line-height: var(--agency-ui-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-field__error {
+  color: var(--agency-ui-field-error-color, var(--agency-ui-color-danger));
+}
+
+.agency-ui-field__success {
+  color: var(--agency-ui-field-success-color, var(--agency-ui-color-success));
+}
+
+.agency-ui-field__message-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block-start: 0.2em;
+}
+
+.agency-ui-field__message-icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Layouts ---------------------------------------------------------------- */
+
+.agency-ui-field[data-variant="inset"] {
+  padding: var(--agency-ui-field-inset-padding, var(--agency-ui-space-4));
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-color-border);
+  border-radius: var(--agency-ui-field-radius, var(--agency-ui-radius-control));
+  background: var(--agency-ui-color-surface-subtle);
+}
+
+.agency-ui-field[data-variant="horizontal"] {
+  grid-template-columns:
+    var(--agency-ui-field-label-width, minmax(4.5rem, 7rem))
+    minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--agency-ui-space-4);
+  row-gap: var(--agency-ui-space-1);
+}
+
+.agency-ui-field[data-variant="horizontal"] > .agency-ui-field__label {
+  padding-block-start: var(--agency-ui-space-3);
+}
+
+.agency-ui-field[data-variant="horizontal"] > .agency-ui-field__meta,
+.agency-ui-field[data-variant="horizontal"] > .agency-ui-field__error,
+.agency-ui-field[data-variant="horizontal"] > .agency-ui-field__success {
+  grid-column: 1 / -1;
+}
+
+.agency-ui-field[data-variant="inline"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--agency-ui-field-inline-gap, var(--agency-ui-space-4));
+  row-gap: var(--agency-ui-space-1);
+}
+
+.agency-ui-field[data-variant="inline"] > .agency-ui-field__label {
+  flex: 0 1 auto;
+  max-inline-size: var(--agency-ui-field-inline-label-cap, min(45%, 12rem));
+  padding-block-start: 0;
+}
+
+.agency-ui-field[data-variant="inline"] > .agency-ui-field__control {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+}
+
+.agency-ui-field[data-variant="inline"] > .agency-ui-field__meta,
+.agency-ui-field[data-variant="inline"] > .agency-ui-field__error,
+.agency-ui-field[data-variant="inline"] > .agency-ui-field__success {
+  flex-basis: 100%;
+}
+
+/* States ----------------------------------------------------------------- */
+
+.agency-ui-field[data-state="error"] > .agency-ui-field__label {
+  color: var(--agency-ui-field-error-color, var(--agency-ui-color-danger));
+}
+
+.agency-ui-field[data-state="error"] {
+  --agency-ui-field-control-border-color: var(--agency-ui-field-error-color, var(--agency-ui-color-danger));
+  --agency-ui-field-control-border-color-hover: var(--agency-ui-field-error-color, var(--agency-ui-color-danger));
+  --agency-ui-field-control-border-color-focus: var(--agency-ui-field-error-color, var(--agency-ui-color-danger));
+}
+
+.agency-ui-field[data-state="success"] {
+  --agency-ui-field-control-border-color: var(--agency-ui-field-success-color, var(--agency-ui-color-success));
+  --agency-ui-field-control-border-color-hover: var(--agency-ui-field-success-color, var(--agency-ui-color-success));
+  --agency-ui-field-control-border-color-focus: var(--agency-ui-field-success-color, var(--agency-ui-color-success));
+}
+
+.agency-ui-field[data-state="disabled"] {
+  --agency-ui-field-control-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-field-control-border-color: var(--agency-ui-color-border);
+  --agency-ui-field-control-color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-field[data-state="disabled"] > .agency-ui-field__label,
+.agency-ui-field[data-state="disabled"] .agency-ui-field__help,
+.agency-ui-field[data-state="disabled"] .agency-ui-field__optional {
+  color: var(--agency-ui-field-help-color, var(--agency-ui-color-text-muted));
+}
+
+.agency-ui-field[data-state="disabled"] > .agency-ui-field__control :is(input, select, textarea) {
+  cursor: not-allowed;
+}
+
+@media (max-width: 30rem) {
+  .agency-ui-field[data-variant="horizontal"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agency-ui-field[data-variant="horizontal"] > .agency-ui-field__label {
+    padding-block-start: 0;
+  }
+}

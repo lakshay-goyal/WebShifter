@@ -1,0 +1,62 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "core",
+  "name": "Agency Core",
+  "version": "1.0.0",
+  "description": "Foundation block: runtime helpers, a health endpoint, a block inspector and persisted client settings in wp-admin. Every composition includes it.",
+  "category": "foundation",
+  "type": "mu-plugin",
+  "entry": "core.php",
+  "always": true,
+  "requires": [],
+  "recommends": ["diagnostics"],
+  "conflicts": [],
+  "tags": ["foundation", "api", "admin"],
+  "docs": "README.md",
+  "settings": {
+    "brand_name": {
+      "type": "string",
+      "default": "Agency",
+      "label": "Brand name",
+      "description": "Shown in the block inspector and used as the default mail sender name."
+    },
+    "support_email": {
+      "type": "string",
+      "default": "",
+      "label": "Support email",
+      "description": "Optional address shown in the block inspector."
+    },
+    "health_endpoint": {
+      "type": "boolean",
+      "default": true,
+      "label": "Health endpoint",
+      "description": "Expose GET /wp-json/agency/v1/health with a non-sensitive liveness payload."
+    },
+    "modules_endpoint": {
+      "type": "boolean",
+      "default": false,
+      "label": "Modules endpoint",
+      "description": "Expose the enabled block manifest at GET /wp-json/agency/v1/modules. Requires manage_options."
+    },
+    "admin_panel": {
+      "type": "boolean",
+      "default": true,
+      "label": "Admin inspector",
+      "description": "Add a read-only Agency Blocks screen under Tools."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    },
+    "locked-down": {
+      "label": "Locked down",
+      "description": "Health only, no module manifest, no admin inspector.",
+      "settings": {
+        "modules_endpoint": false,
+        "admin_panel": false
+      }
+    }
+  }
+}

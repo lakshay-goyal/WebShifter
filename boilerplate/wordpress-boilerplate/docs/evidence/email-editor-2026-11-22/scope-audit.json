@@ -1,0 +1,17 @@
+{
+  "baseline": "Working tree at start of email-editor task",
+  "changedExistingFiles": [
+    "AGENTS.md",
+    "docs/email-runtime-profile.md",
+    "modules/email-automation/README.md",
+    "modules/email-automation/email-automation.php",
+    "modules/email-automation/module.json",
+    "modules/email-automation/package.php",
+    "wordpress-vault/01-Repository/Capability Matrix.md",
+    "wordpress-vault/01-Repository/Email Automation Runtime.md",
+    "wordpress-vault/index.md",
+    "wordpress-vault/log.md"
+  ],
+  "sourceHashes": "source-hashes.json",
+  "unrelatedBaselineFilesOverwritten": false
+}

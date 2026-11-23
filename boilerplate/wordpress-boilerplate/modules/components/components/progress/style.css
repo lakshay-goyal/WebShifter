@@ -1,0 +1,154 @@
+/*
+ * Progress indicator — feedback/progress
+ *
+ * Variants declare the bar height; tones and the complete state set the accent.
+ * The unknown-duration sweep stays neutral on purpose and only runs when motion
+ * is allowed. Every value can be overridden with --agency-ui-progress-*.
+ */
+
+.agency-ui-progress {
+  --agency-ui-progress-height: var(--agency-ui-progress-standard-height, 0.75rem);
+  --agency-ui-progress-standard-height: 0.75rem;
+  --agency-ui-progress-slim-height: 0.25rem;
+  --agency-ui-progress-strong-height: 1.25rem;
+  --agency-ui-progress-accent: var(--agency-ui-color-action);
+  --agency-ui-progress-track: var(--agency-ui-color-surface-subtle);
+  --agency-ui-progress-radius: var(--agency-ui-radius-pill);
+  --agency-ui-progress-label-gap: var(--agency-ui-space-2);
+  --agency-ui-progress-label-margin: var(--agency-ui-space-2);
+  --agency-ui-progress-value-color: inherit;
+  --agency-ui-progress-value-complete-color: var(--agency-ui-color-success);
+  --agency-ui-progress-message-color: var(--agency-ui-color-text-muted);
+  --agency-ui-progress-message-margin: var(--agency-ui-space-2);
+  --agency-ui-progress-message-complete-color: var(--agency-ui-color-success);
+  --agency-ui-progress-indeterminate-color: var(--agency-ui-color-text-muted);
+  --agency-ui-progress-duration: var(--agency-ui-duration-base);
+
+  min-inline-size: 0;
+}
+
+.agency-ui-progress__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--agency-ui-progress-label-gap);
+  margin-block-end: var(--agency-ui-progress-label-margin);
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-progress__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-progress__value {
+  color: var(--agency-ui-progress-value-color);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--agency-ui-weight-strong);
+  white-space: nowrap;
+}
+
+.agency-ui-progress__track {
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--agency-ui-progress-height);
+  border: 0;
+  border-radius: var(--agency-ui-progress-radius);
+  background: var(--agency-ui-progress-track);
+  overflow: hidden;
+}
+
+.agency-ui-progress__fill {
+  block-size: 100%;
+  inline-size: 0;
+  border-radius: inherit;
+  background: var(--agency-ui-progress-accent);
+}
+
+.agency-ui-progress[data-state="determinate"] .agency-ui-progress__fill,
+.agency-ui-progress[data-state="complete"] .agency-ui-progress__fill {
+  transition: inline-size var(--agency-ui-progress-duration) var(--agency-ui-ease);
+}
+
+.agency-ui-progress[data-state="indeterminate"] .agency-ui-progress__fill {
+  inline-size: 35%;
+  background: var(--agency-ui-progress-indeterminate-color);
+}
+
+.agency-ui-progress__message {
+  margin: 0;
+  margin-block-start: var(--agency-ui-progress-message-margin);
+  color: var(--agency-ui-progress-message-color);
+  font-size: var(--agency-ui-text-sm);
+}
+
+/* Variants ---------------------------------------------------------------- */
+
+.agency-ui-progress[data-variant="standard"] {
+  --agency-ui-progress-height: var(--agency-ui-progress-standard-height);
+}
+
+.agency-ui-progress[data-variant="slim"] {
+  --agency-ui-progress-height: var(--agency-ui-progress-slim-height);
+}
+
+.agency-ui-progress[data-variant="strong"] {
+  --agency-ui-progress-height: var(--agency-ui-progress-strong-height);
+}
+
+/* Tones ------------------------------------------------------------------- */
+
+.agency-ui-progress[data-tone="action"] {
+  --agency-ui-progress-accent: var(--agency-ui-color-action);
+}
+
+.agency-ui-progress[data-tone="success"] {
+  --agency-ui-progress-accent: var(--agency-ui-color-success);
+}
+
+.agency-ui-progress[data-tone="danger"] {
+  --agency-ui-progress-accent: var(--agency-ui-color-danger);
+}
+
+.agency-ui-progress[data-tone="sale"] {
+  --agency-ui-progress-accent: var(--agency-ui-color-sale);
+}
+
+/* Complete state ---------------------------------------------------------- */
+
+.agency-ui-progress[data-state="complete"] {
+  --agency-ui-progress-accent: var(--agency-ui-color-success);
+}
+
+.agency-ui-progress[data-state="complete"] .agency-ui-progress__value {
+  color: var(--agency-ui-progress-value-complete-color);
+}
+
+.agency-ui-progress[data-state="complete"] .agency-ui-progress__message {
+  color: var(--agency-ui-progress-message-complete-color);
+}
+
+/* Unknown duration -------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .agency-ui-progress[data-state="indeterminate"] .agency-ui-progress__fill {
+    animation: agency-ui-progress-sweep 1.6s var(--agency-ui-ease) infinite;
+  }
+}
+
+@keyframes agency-ui-progress-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+
+  to {
+    transform: translateX(320%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-progress__fill {
+    transition: none;
+  }
+}

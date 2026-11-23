@@ -1,0 +1,15 @@
+{
+  "id": "block-rendering",
+  "requested_url": "https://developer.wordpress.org/block-editor/getting-started/fundamentals/static-dynamic-rendering/",
+  "retrieved_at": "2026-11-08T07:53:20.649142+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/getting-started/fundamentals/static-dynamic-rendering/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "8e802abbd060b2551b84e102438d69c4dffc9660b2362efe293a0a670bca5e22",
+  "title": "Static or Dynamic rendering of a block \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1473,
+  "excerpt": "Static or Dynamic rendering of a block In this article Table of Contents Static rendering How to define static rendering",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

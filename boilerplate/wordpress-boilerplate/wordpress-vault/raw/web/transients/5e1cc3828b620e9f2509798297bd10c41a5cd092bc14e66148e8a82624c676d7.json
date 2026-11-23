@@ -1,0 +1,15 @@
+{
+  "id": "transients",
+  "requested_url": "https://developer.wordpress.org/apis/transients/",
+  "retrieved_at": "2026-11-08T07:52:53.572677+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/apis/transients/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "5e1cc3828b620e9f2509798297bd10c41a5cd092bc14e66148e8a82624c676d7",
+  "title": "Transients \u2013 Common APIs Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1178,
+  "excerpt": "Transients In this article Table of Contents Overview Function Reference Using Transients Saving Transients Fetching Transients Removing Saved Transients Complete",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

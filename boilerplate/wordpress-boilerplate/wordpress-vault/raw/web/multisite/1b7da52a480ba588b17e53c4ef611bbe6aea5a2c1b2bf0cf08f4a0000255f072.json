@@ -1,0 +1,15 @@
+{
+  "id": "multisite",
+  "requested_url": "https://developer.wordpress.org/advanced-administration/multisite/",
+  "retrieved_at": "2026-11-08T07:53:28.318548+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/advanced-administration/multisite/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "1b7da52a480ba588b17e53c4ef611bbe6aea5a2c1b2bf0cf08f4a0000255f072",
+  "title": "WordPress Multisite / Network \u2013 Advanced Administration Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 178,
+  "excerpt": "WordPress Multisite / Network Copy page View as Markdown Back to top WordPress Multisite is a feature of WordPress that",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

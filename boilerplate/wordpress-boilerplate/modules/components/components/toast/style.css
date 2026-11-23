@@ -1,0 +1,219 @@
+/*
+ * Toast — feedback/toast
+ *
+ * Variants and tones set the documented hooks; the base rule reads them with
+ * token fallbacks. Every value can be overridden with --agency-ui-toast-*.
+ */
+
+.agency-ui-toast {
+  --agency-ui-toast-width: 28rem;
+  --agency-ui-toast-radius: var(--agency-ui-radius-control);
+  --agency-ui-toast-background: var(--agency-ui-color-surface);
+  --agency-ui-toast-ink: var(--agency-ui-color-text);
+  --agency-ui-toast-border-color: var(--agency-ui-color-border);
+  --agency-ui-toast-border-width: var(--agency-ui-border-thin);
+  --agency-ui-toast-accent: var(--agency-ui-color-text-muted);
+  --agency-ui-toast-shadow: var(--agency-ui-shadow-md);
+  --agency-ui-toast-cart-shadow: var(--agency-ui-shadow-md);
+  --agency-ui-toast-padding: var(--agency-ui-space-4);
+  --agency-ui-toast-gap: var(--agency-ui-space-3);
+  --agency-ui-toast-icon-size: 1.25rem;
+  --agency-ui-toast-icon-offset: 0.125rem;
+  --agency-ui-toast-media-size: 3rem;
+  --agency-ui-toast-media-radius: var(--agency-ui-radius-control);
+  --agency-ui-toast-media-fill: var(--agency-ui-color-surface-subtle);
+  --agency-ui-toast-price-color: var(--agency-ui-color-text);
+  --agency-ui-toast-actions-gap: var(--agency-ui-space-2);
+  --agency-ui-toast-close-size: 2rem;
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--agency-ui-toast-gap);
+  inline-size: 100%;
+  max-inline-size: var(--agency-ui-toast-width);
+  min-inline-size: 0;
+  padding: var(--agency-ui-toast-padding);
+  border: var(--agency-ui-toast-border-width) solid var(--agency-ui-toast-border-color);
+  border-radius: var(--agency-ui-toast-radius);
+  background: var(--agency-ui-toast-background);
+  box-shadow: var(--agency-ui-toast-shadow);
+  color: var(--agency-ui-toast-ink);
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    border-color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-toast[hidden] {
+  display: none;
+}
+
+.agency-ui-toast__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--agency-ui-toast-icon-size);
+  block-size: var(--agency-ui-toast-icon-size);
+  margin-block-start: var(--agency-ui-toast-icon-offset);
+  color: var(--agency-ui-toast-accent);
+}
+
+.agency-ui-toast__icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.agency-ui-toast__media {
+  flex: none;
+  inline-size: var(--agency-ui-toast-media-size);
+  block-size: var(--agency-ui-toast-media-size);
+  margin-block-start: var(--agency-ui-toast-icon-offset);
+  border-radius: var(--agency-ui-toast-media-radius);
+  background: var(--agency-ui-toast-media-fill);
+  overflow: hidden;
+}
+
+.agency-ui-toast__media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.agency-ui-toast__body {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--agency-ui-space-1);
+  min-inline-size: 0;
+}
+
+.agency-ui-toast__body > * {
+  margin: 0;
+}
+
+.agency-ui-toast__title {
+  margin: 0;
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-control);
+}
+
+.agency-ui-toast__message {
+  margin: 0;
+  color: inherit;
+}
+
+.agency-ui-toast__price {
+  margin: 0;
+  color: var(--agency-ui-toast-price-color);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--agency-ui-weight-strong);
+}
+
+.agency-ui-toast__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--agency-ui-toast-actions-gap);
+  margin-block-start: var(--agency-ui-space-1);
+}
+
+.agency-ui-toast__close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--agency-ui-toast-close-size);
+  block-size: var(--agency-ui-toast-close-size);
+  padding: 0;
+  border: var(--agency-ui-border-thin) solid transparent;
+  border-radius: var(--agency-ui-toast-radius);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-toast__close:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.agency-ui-toast__close svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.agency-ui-toast__close:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+/* Tones ------------------------------------------------------------------- */
+
+.agency-ui-toast[data-tone="neutral"] {
+  --agency-ui-toast-accent: var(--agency-ui-color-text-muted);
+  --agency-ui-toast-border-color: var(--agency-ui-color-border);
+}
+
+.agency-ui-toast[data-tone="info"] {
+  --agency-ui-toast-accent: var(--agency-ui-color-info);
+  --agency-ui-toast-border-color: var(--agency-ui-color-info);
+}
+
+.agency-ui-toast[data-tone="success"] {
+  --agency-ui-toast-accent: var(--agency-ui-color-success);
+  --agency-ui-toast-border-color: var(--agency-ui-color-success);
+}
+
+.agency-ui-toast[data-tone="warning"] {
+  --agency-ui-toast-accent: var(--agency-ui-color-warning);
+  --agency-ui-toast-border-color: var(--agency-ui-color-warning);
+}
+
+.agency-ui-toast[data-tone="danger"] {
+  --agency-ui-toast-accent: var(--agency-ui-color-danger);
+  --agency-ui-toast-border-color: var(--agency-ui-color-danger);
+}
+
+.agency-ui-toast[data-tone="sale"] {
+  --agency-ui-toast-accent: var(--agency-ui-color-sale);
+  --agency-ui-toast-border-color: var(--agency-ui-color-sale);
+}
+
+/* Variants ---------------------------------------------------------------- */
+
+.agency-ui-toast[data-variant="surface"] {
+  --agency-ui-toast-background: var(--agency-ui-color-surface);
+}
+
+.agency-ui-toast[data-variant="success"] {
+  --agency-ui-toast-background: var(--agency-ui-color-success-subtle);
+  --agency-ui-toast-ink: var(--agency-ui-color-success);
+  --agency-ui-toast-accent: var(--agency-ui-color-success);
+  --agency-ui-toast-border-color: var(--agency-ui-color-success);
+}
+
+.agency-ui-toast[data-variant="outline"] {
+  --agency-ui-toast-background: var(--agency-ui-color-surface);
+  --agency-ui-toast-shadow: none;
+  --agency-ui-toast-border-width: var(--agency-ui-border-strong);
+}
+
+.agency-ui-toast[data-variant="cart"] {
+  --agency-ui-toast-background: var(--agency-ui-color-surface);
+  --agency-ui-toast-shadow: var(--agency-ui-toast-cart-shadow);
+}
+
+.agency-ui-toast[data-variant="promo"] {
+  --agency-ui-toast-background: var(--agency-ui-color-sale-subtle);
+  --agency-ui-toast-ink: var(--agency-ui-color-text);
+  --agency-ui-toast-accent: var(--agency-ui-color-sale);
+  --agency-ui-toast-border-color: var(--agency-ui-color-sale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-toast,
+  .agency-ui-toast__close {
+    transition: none;
+  }
+}

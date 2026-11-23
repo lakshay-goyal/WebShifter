@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agency.local/schema/module.json",
+  "title": "Agency service block module",
+  "description": "Every directory under modules/ is a self-contained service block. The CLI reads this file to compose client installations.",
+  "type": "object",
+  "required": ["id", "name", "version", "description", "category", "type", "entry"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Slug. Must match the directory name."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string", "minLength": 10 },
+    "category": {
+      "enum": ["foundation", "security", "performance", "content", "marketing", "commerce", "integration", "ai", "operations", "design"]
+    },
+    "type": {
+      "enum": ["mu-plugin", "plugin", "theme", "config"],
+      "default": "mu-plugin",
+      "description": "mu-plugin and plugin blocks are copied into the generated loader. theme blocks are copied into the theme. config blocks only carry settings/docs."
+    },
+    "entry": {
+      "type": "string",
+      "description": "PHP entry file relative to the module directory. Use an empty string for config-only blocks."
+    },
+    "always": {
+      "type": "boolean",
+      "default": false,
+      "description": "Always enabled. Only core should set this."
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "recommends": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "conflicts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "requiresPlugins": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "WordPress.org plugin slugs that must be installed for this block to do useful work."
+    },
+    "composer": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Composer package constraints to add to wordpress/site/composer.json."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "docs": { "type": "string" },
+    "settings": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "default", "label", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "enum": ["boolean", "string", "number", "integer", "array", "object"] },
+          "default": {},
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "enum": { "type": "array" },
+          "minimum": { "type": "number" },
+          "maximum": { "type": "number" },
+          "items": { "type": "object" },
+          "sensitive": { "type": "boolean", "default": false },
+          "clientEditable": { "type": "boolean", "default": true, "description": "Expose non-sensitive values in Settings → Client settings. Native settings retain their own editors." },
+          "env": { "type": "string" }
+        }
+      }
+    },
+    "presets": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "settings": { "type": "object" }
+        }
+      }
+    }
+  }
+}

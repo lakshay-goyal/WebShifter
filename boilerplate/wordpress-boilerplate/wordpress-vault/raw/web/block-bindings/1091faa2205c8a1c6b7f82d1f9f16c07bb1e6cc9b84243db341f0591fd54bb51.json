@@ -1,0 +1,15 @@
+{
+  "id": "block-bindings",
+  "requested_url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/",
+  "retrieved_at": "2026-11-08T07:53:23.570594+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "1091faa2205c8a1c6b7f82d1f9f16c07bb1e6cc9b84243db341f0591fd54bb51",
+  "title": "Bindings \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 2555,
+  "excerpt": "Bindings In this article Table of Contents Compatible blocks and their attributes Core Sources core/post-meta core/post-data core/term-data core/pattern-overrides Extending supported",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "email-automation",
+  "name": "Email Automation",
+  "version": "0.3.0",
+  "description": "Client-owned email content, template design and sequence editor with versioned publishing and authenticated deterministic delivery.",
+  "category": "marketing",
+  "type": "mu-plugin",
+  "entry": "email-automation.php",
+  "requires": [
+    "core",
+    "email",
+    "marketing-data"
+  ],
+  "recommends": [
+    "woocommerce"
+  ],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": [
+    "email",
+    "marketing",
+    "automation"
+  ],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Enabled",
+      "description": "Enable the email service; editor-published packages also require dashboard activation."
+    },
+    "package_path": {
+      "type": "string",
+      "default": "",
+      "label": "Package path",
+      "description": "Legacy private canonical source / initial editor seed. Dashboard bundle imports do not require this path."
+    },
+    "postal_address": {
+      "type": "string",
+      "default": "",
+      "label": "Sender postal address",
+      "description": "Real business postal address required for commercial emails."
+    },
+    "inactivity_delay_seconds": {
+      "type": "integer",
+      "default": 3600,
+      "minimum": 1,
+      "maximum": 2592000,
+      "label": "Abandonment inactivity delay",
+      "description": "Seconds without authenticated cart or checkout activity before entering a recovery sequence."
+    }
+  },
+  "presets": {}
+}

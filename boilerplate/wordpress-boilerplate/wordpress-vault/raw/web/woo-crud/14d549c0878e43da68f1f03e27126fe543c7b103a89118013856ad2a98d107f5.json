@@ -1,0 +1,15 @@
+{
+  "id": "woo-crud",
+  "requested_url": "https://developer.woocommerce.com/docs/best-practices/data-management/crud-objects/",
+  "retrieved_at": "2026-11-08T07:53:32.145215+00:00",
+  "status": 200,
+  "url": "https://developer.woocommerce.com/docs/best-practices/data-management/crud-objects/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "14d549c0878e43da68f1f03e27126fe543c7b103a89118013856ad2a98d107f5",
+  "title": "Developing using WooCommerce CRUD objects | WooCommerce developer docs",
+  "extracted_words": 1104,
+  "excerpt": "Best practices Data management Using CRUD objectsOn this pageCopy markdownCopies the current page content as markdown format to your clipboard",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

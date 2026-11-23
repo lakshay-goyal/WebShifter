@@ -1,0 +1,56 @@
+---
+name: ecom-verify
+description: Verify complete WordPress journeys, selected services and three-layer editability evidence.
+---
+
+# WordPress verify
+
+Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress ownership and verification](../../harness/PLATFORM.md). All client inputs, outputs, evidence and state live under repository-root `context/`. Read `context/project.json`, `state/run.json` and `handoff.md`, then retrieve only the relevant inventory entries and source. Respect `AGENTS.md` and owning module instructions. Update state, evidence, questions and handoff after meaningful progress; workers return results to the sole state-writing coordinator.
+
+Run applicable platform checks, then use the actual client development/staging runtime. Verify discovery/search -> variants -> cart -> shipping/tax/discount -> test checkout -> persisted order/account/notification. Cover selected negative/failure/authorization cases. For every noncommerce service, verify its actual boundary and provider outcome, including retries where required.
+
+Execute all three editability layers: static source/config review, admin save/persist/reload with denied-role tests, and runtime propagation in fresh browser/mobile views without code rebuild. Include responsive breakpoints, accessibility, SEO/indexability, consent-before-analytics, performance/cache and native device paths according to scope. Capture sanitized screenshots/logs/records under `context/evidence/`.
+
+Use `python3 .agents/harness/cli.py audit-editability --strict` as a mechanical gate, not proof that all literals were semantically classified. Produce requirement-to-evidence `context/verification.json` and report. Missing external credentials/device access is blocked, never passed. Local offline gateway orders do not establish production gateway behavior. Release requires all selected services and admin-editability evidence.
+
+## Complexity budget
+
+Complex step: normally 2–3 supporting subfolders; apply shared folder/worker guidance in WORKFLOW.md.
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
+Write `context/acceptance.json` listing every selected requirement, surface and service plus current task acceptance_evidence. Historical red logs remain at their original revision.
+
+Client design requirement: follow [DESIGN.md](../../harness/DESIGN.md).
+Capture audience and product genre separately from evidence-based gender relevance;
+justify brand choices beyond color and use real component parameters/tokens/slots.
+Preserve the approved direction through implementation; review actual responsive
+UI and states using the named evidence checks before delivery.
+
+## Launch input and final-media acceptance
+
+Run `bun run harness:readiness --launch` as well as the existing evidence gates;
+prototype targets and unresolved declared essentials cannot pass final acceptance.
+Review completeness against all selected requirements: `blocks_launch: false` is
+not a way to waive an essential. Recheck rendered crops, type, layouts and loading
+behavior after replacing provisional media. The record validator establishes source
+integrity and declared readiness only; inspect actual assets, approvals and provider
+results before accepting their claims.
+
+## Commit suggestion
+
+End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.
+Derive the message from files actually changed in this step:
+
+```sh
+git commit -m "ecom-verify: <short imperative summary>"
+```
+
+Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Run `bun run harness:quality --phase implementation` and `--phase review` as well as existing platform/editability/launch checks. Exercise exact route × viewport × state coverage, long/empty/error cases, filter reset/back, full rich content, product data/media projection, control geometry, computed fonts/contrast, keyboard/focus/zoom, crops and real admin propagation. Unit tests and screenshot hashes are separate from actual visual review; missing browser/provider evidence cannot become passed.

@@ -1,0 +1,7 @@
+{
+  "search": "-path:raw -path:tools",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": false
+}

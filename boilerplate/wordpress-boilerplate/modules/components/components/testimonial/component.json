@@ -1,0 +1,115 @@
+{
+  "id": "testimonial",
+  "title": "Testimonial",
+  "description": "Attributed quotation; client-provided proof only.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.1.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "quote",
+      "values": [
+        "quote",
+        "card"
+      ],
+      "description": "Open editorial quotation or framed customer quotation."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    }
+  ],
+  "slots": {
+    "quote": {
+      "type": "string",
+      "default": "Add a real customer quote here.",
+      "format": "text",
+      "label": "Content"
+    },
+    "author": {
+      "type": "string",
+      "default": "Customer name",
+      "format": "text",
+      "label": "Content"
+    },
+    "role": {
+      "type": "string",
+      "default": "Attribution",
+      "format": "text",
+      "label": "Content"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-testimonial-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-testimonial-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-testimonial-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-testimonial-quote-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "quote font size"
+    },
+    {
+      "variable": "--agency-ui-testimonial-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "radius"
+    },
+    {
+      "variable": "--agency-ui-testimonial-title-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "title font size"
+    },
+    {
+      "variable": "--agency-ui-testimonial-title-font-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "title font weight"
+    },
+    {
+      "variable": "--agency-ui-testimonial-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "title line height"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "quote"
+    },
+    {
+      "variant": "card"
+    }
+  ]
+}

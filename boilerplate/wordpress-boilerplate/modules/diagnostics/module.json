@@ -1,0 +1,69 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "diagnostics",
+  "name": "Diagnostics",
+  "version": "1.0.0",
+  "description": "Read-only Tools diagnostics, a capability-gated REST report, debug.log tailing and Site Health tests for HTTPS, debug mode, object cache and cron.",
+  "category": "operations",
+  "type": "mu-plugin",
+  "entry": "diagnostics.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["operations", "debug", "health", "rest"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn the diagnostics block on or off without removing it from the composition."
+    },
+    "admin_page": {
+      "type": "boolean",
+      "default": true,
+      "label": "Admin page",
+      "description": "Add a read-only Diagnostics screen under Tools."
+    },
+    "system_info": {
+      "type": "boolean",
+      "default": true,
+      "label": "System information",
+      "description": "Show PHP, WordPress, database, theme, disk, cron and block manifest details."
+    },
+    "log_tail": {
+      "type": "boolean",
+      "default": true,
+      "label": "Debug log tail",
+      "description": "Show the end of debug.log on the admin page after a capability and nonce check."
+    },
+    "log_lines": {
+      "type": "integer",
+      "default": 100,
+      "minimum": 10,
+      "maximum": 1000,
+      "label": "Log lines",
+      "description": "Number of debug.log lines to display, from 10 to 1000."
+    },
+    "slow_hooks": {
+      "type": "boolean",
+      "default": false,
+      "label": "Profile slow hooks",
+      "description": "Record approximate hook timings while the Diagnostics screen loads and show the slowest hooks."
+    },
+    "health_checks": {
+      "type": "boolean",
+      "default": true,
+      "label": "Site Health tests",
+      "description": "Add Site Health tests for HTTPS, debug mode, object cache and WP-Cron."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    }
+  }
+}

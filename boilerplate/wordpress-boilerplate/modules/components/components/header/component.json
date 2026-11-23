@@ -1,0 +1,278 @@
+{
+  "id": "header",
+  "title": "Site header",
+  "category": "navigation",
+  "description": "Site identity, primary navigation, search and cart in a responsive banner with promotion and mobile disclosure states.",
+  "icon": "menu",
+  "keywords": ["site header", "navigation", "brand", "cart", "storefront", "mobile menu"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "marketplace",
+      "values": ["marketplace", "boutique", "minimal", "promo"],
+      "description": "Storefront layout. marketplace puts departments on a second row, boutique keeps navigation inline, minimal shows identity plus search and cart, and promo adds the announcement strip."
+    },
+    {
+      "name": "sticky",
+      "label": "Sticky",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the header at the top of the scrolling ancestor."
+    },
+    {
+      "name": "dismissible",
+      "label": "Dismissible announcement",
+      "type": "boolean",
+      "default": false,
+      "description": "Show the dismiss control on the promotion strip; the application owns the dismissal memory."
+    },
+    {
+      "name": "navColumns",
+      "label": "Navigation columns",
+      "type": "boolean",
+      "default": false,
+      "description": "Lay the navigation list out as a mega-row of department columns when items carry children."
+    },
+    {
+      "name": "mobileMenu",
+      "label": "Mobile disclosure",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the mobile menu toggle that discloses the navigation panel on narrow screens."
+    },
+    {
+      "name": "menuOpen",
+      "label": "Menu open",
+      "type": "boolean",
+      "default": false,
+      "description": "Expanded state for the mobile disclosure. The application toggles it."
+    },
+    {
+      "name": "cartCount",
+      "label": "Cart count",
+      "type": "integer",
+      "default": 3,
+      "min": 0,
+      "description": "Authoritative cart quantity. Zero hides the decorative bubble while the accessible name still says the cart is empty."
+    },
+    {
+      "name": "cartCountCap",
+      "label": "Cart count cap",
+      "type": "integer",
+      "default": 99,
+      "min": 0,
+      "description": "Visible bubble cap. The accessible name keeps the real quantity."
+    },
+    {
+      "name": "wishlistCount",
+      "label": "Wishlist count",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "description": "Saved item quantity shown as a decorative badge in the marketplace actions."
+    },
+    {
+      "name": "searchIcon",
+      "label": "Search icon",
+      "type": "string",
+      "default": "search",
+      "control": "icon",
+      "description": "Trusted icon used by the search affordance."
+    },
+    {
+      "name": "accountIcon",
+      "label": "Account icon",
+      "type": "string",
+      "default": "user",
+      "control": "icon",
+      "description": "Trusted icon used by the account link."
+    },
+    {
+      "name": "wishlistIcon",
+      "label": "Wishlist icon",
+      "type": "string",
+      "default": "heart",
+      "control": "icon",
+      "description": "Trusted icon used by the wishlist link."
+    },
+    {
+      "name": "cartIcon",
+      "label": "Cart icon",
+      "type": "string",
+      "default": "cart",
+      "control": "icon",
+      "description": "Trusted icon used by the cart link."
+    },
+    {
+      "name": "menuIcon",
+      "label": "Menu icon",
+      "type": "string",
+      "default": "menu",
+      "control": "icon",
+      "description": "Trusted icon shown by the mobile menu toggle while the panel is closed."
+    },
+    {
+      "name": "closeIcon",
+      "label": "Close icon",
+      "type": "string",
+      "default": "close",
+      "control": "icon",
+      "description": "Trusted icon shown by the mobile menu toggle while the panel is open."
+    }
+  ],
+  "slots": {
+    "brand": {
+      "label": "Brand",
+      "type": "string",
+      "default": "Sample Studio",
+      "control": "text",
+      "format": "text"
+    },
+    "brandUrl": {
+      "label": "Brand URL",
+      "type": "string",
+      "default": "#",
+      "control": "url",
+      "format": "url"
+    },
+    "navigation": {
+      "label": "Navigation items",
+      "type": "array",
+      "default": [
+        { "label": "New in", "url": "#" },
+        { "label": "Bags", "url": "#" },
+        { "label": "Accessories", "url": "#" },
+        { "label": "Sale", "url": "#" }
+      ],
+      "control": "textarea",
+      "description": "Ordered links. An item may carry children for the navColumns mega-row."
+    },
+    "navLabel": {
+      "label": "Navigation label",
+      "type": "string",
+      "default": "Primary",
+      "control": "text",
+      "format": "text"
+    },
+    "searchLabel": {
+      "label": "Search label",
+      "type": "string",
+      "default": "Search products",
+      "control": "text",
+      "format": "text"
+    },
+    "mobileMenuLabel": {
+      "label": "Mobile menu label",
+      "type": "string",
+      "default": "Menu",
+      "control": "text",
+      "format": "text"
+    },
+    "closeMenuLabel": {
+      "label": "Close menu label",
+      "type": "string",
+      "default": "Close menu",
+      "control": "text",
+      "format": "text"
+    },
+    "accountLabel": {
+      "label": "Account label",
+      "type": "string",
+      "default": "Account",
+      "control": "text",
+      "format": "text"
+    },
+    "accountUrl": {
+      "label": "Account URL",
+      "type": "string",
+      "default": "#",
+      "control": "url",
+      "format": "url"
+    },
+    "wishlistLabel": {
+      "label": "Wishlist label",
+      "type": "string",
+      "default": "Wishlist",
+      "control": "text",
+      "format": "text"
+    },
+    "wishlistUrl": {
+      "label": "Wishlist URL",
+      "type": "string",
+      "default": "#",
+      "control": "url",
+      "format": "url"
+    },
+    "cartLabel": {
+      "label": "Cart label",
+      "type": "string",
+      "default": "Cart",
+      "control": "text",
+      "format": "text"
+    },
+    "cartUrl": {
+      "label": "Cart URL",
+      "type": "string",
+      "default": "#",
+      "control": "url",
+      "format": "url"
+    },
+    "announcement": {
+      "label": "Announcement",
+      "type": "string",
+      "default": "Free shipping on sample orders over USD 50.",
+      "control": "textarea",
+      "format": "text"
+    },
+    "announcementLabel": {
+      "label": "Announcement region label",
+      "type": "string",
+      "default": "Announcement",
+      "control": "text",
+      "format": "text"
+    },
+    "announcementLinkLabel": {
+      "label": "Announcement link label",
+      "type": "string",
+      "default": "See the sample offer",
+      "control": "text",
+      "format": "text"
+    },
+    "announcementUrl": {
+      "label": "Announcement URL",
+      "type": "string",
+      "default": "#",
+      "control": "url",
+      "format": "url"
+    },
+    "announcementDismissLabel": {
+      "label": "Dismiss label",
+      "type": "string",
+      "default": "Dismiss announcement",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-header-padding-block", "default": "var(--agency-ui-space-3)", "affects": "bar block padding" },
+    { "variable": "--agency-ui-header-padding-inline", "default": "var(--agency-ui-space-5)", "affects": "bar inline padding" },
+    { "variable": "--agency-ui-header-background", "default": "var(--agency-ui-color-surface)", "affects": "header fill" },
+    { "variable": "--agency-ui-header-border-color", "default": "var(--agency-ui-color-border)", "affects": "bottom rule, navigation divider and control edges" },
+    { "variable": "--agency-ui-header-gap", "default": "var(--agency-ui-space-4)", "affects": "space between bar groups" },
+    { "variable": "--agency-ui-header-bar-min-block-size", "default": "4.5rem", "affects": "minimum bar height; each variant sets its own" },
+    { "variable": "--agency-ui-header-link-radius", "default": "var(--agency-ui-radius-sm)", "affects": "navigation link and icon control radius" },
+    { "variable": "--agency-ui-header-actions-gap", "default": "var(--agency-ui-space-2)", "affects": "gap between action controls" },
+    { "variable": "--agency-ui-header-count-background", "default": "var(--agency-ui-color-action)", "affects": "cart and wishlist bubble fill" },
+    { "variable": "--agency-ui-header-count-color", "default": "var(--agency-ui-color-on-action)", "affects": "bubble ink" },
+    { "variable": "--agency-ui-header-announcement-background", "default": "var(--agency-ui-color-text)", "affects": "promotion strip fill" },
+    { "variable": "--agency-ui-header-announcement-color", "default": "var(--agency-ui-color-surface)", "affects": "promotion strip text and dismiss ink" },
+    { "variable": "--agency-ui-header-announcement-min-block-size", "default": "3rem", "affects": "promotion strip height floor" },
+    { "variable": "--agency-ui-header-z-index", "default": "var(--agency-ui-z-sticky)", "affects": "stacking level of a sticky header" }
+  ],
+  "examples": [
+    {}
+  ]
+}

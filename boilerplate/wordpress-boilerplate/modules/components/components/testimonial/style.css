@@ -1,0 +1,9 @@
+.agency-ui-testimonial { color:var(--agency-ui-testimonial-color, var(--agency-ui-color-text));padding:var(--agency-ui-testimonial-padding, var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)); }
+.agency-ui-testimonial[data-tone="soft"] { background:var(--agency-ui-testimonial-background, var(--agency-ui-color-surface-subtle)); }
+.agency-ui-testimonial[data-tone="contrast"] { background:var(--agency-ui-testimonial-background, var(--agency-ui-color-text));color:var(--agency-ui-testimonial-color, var(--agency-ui-color-surface)); }
+.agency-ui-testimonial[data-align="center"] { text-align:center; }
+.agency-ui-testimonial h2 { font-size:var(--agency-ui-testimonial-title-font-size, var(--agency-ui-text-2xl));font-weight:var(--agency-ui-testimonial-title-font-weight, var(--agency-ui-weight-medium));line-height:var(--agency-ui-testimonial-title-line-height, var(--agency-ui-leading-heading));margin:0 0 1rem; }
+.agency-ui-testimonial blockquote {font-size:var(--agency-ui-testimonial-quote-font-size, var(--agency-ui-text-2xl));margin:0 0 1rem;}
+
+.agency-ui-testimonial[data-variant="card"] { border: var(--agency-ui-border-thin) solid var(--agency-ui-color-border); border-radius: var(--agency-ui-testimonial-radius, var(--agency-ui-radius-card)); box-shadow: var(--agency-ui-shadow-sm); padding: var(--agency-ui-testimonial-padding, var(--agency-ui-card-padding)); }
+.agency-ui-testimonial blockquote { overflow-wrap: anywhere; }

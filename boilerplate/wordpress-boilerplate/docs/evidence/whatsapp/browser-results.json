@@ -1,0 +1,13 @@
+{
+  "validationFailureRetainsEdits": true,
+  "draftBodyPersisted": true,
+  "choiceLabelPersisted": true,
+  "choiceRoutingPersisted": true,
+  "publishedPreviewUsesEditedRoute": true,
+  "inboundAndHumanHistory": true,
+  "invalidWebhookRejected": true,
+  "validPlainTextChallenge": true,
+  "anonymousDashboardProtected": true,
+  "mobileOverflow": false,
+  "pageErrors": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "rest-handbook",
+  "requested_url": "https://developer.wordpress.org/rest-api/",
+  "retrieved_at": "2026-11-08T07:52:49.203592+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/rest-api/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "efb1651769c940a661923e8724b5cb15b6c49538e96183a6ec70fc81c7c37849",
+  "title": "REST API Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 748,
+  "excerpt": "REST API Handbook In this article Table of Contents What Is A REST API? Using the WordPress REST API Next",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

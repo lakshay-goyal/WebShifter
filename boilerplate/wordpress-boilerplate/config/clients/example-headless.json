@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/client.schema.json",
+  "name": "example-headless",
+  "extends": "../../agency.config.json",
+  "include": ["ai-abilities", "headless", "mcp", "woocommerce"],
+  "exclude": ["blocks", "comments"],
+  "settings": {
+    "headless": {
+      "allowed_origins": ["https://www.example.test", "http://localhost:3000"],
+      "revalidate_url": "https://www.example.test/api/revalidate",
+      "enable_preview": true
+    },
+    "woocommerce": {
+      "enabled": true,
+      "declare_hpos_compatibility": true
+    },
+    "ai-abilities": {
+      "enabled": true,
+      "expose_content_summary": true,
+      "required_capability": "edit_posts"
+    },
+    "mcp": {
+      "enabled": true,
+      "server_name": "example-content"
+    }
+  },
+  "notes": "Headless content and commerce API with a guarded MCP/abilities surface."
+}

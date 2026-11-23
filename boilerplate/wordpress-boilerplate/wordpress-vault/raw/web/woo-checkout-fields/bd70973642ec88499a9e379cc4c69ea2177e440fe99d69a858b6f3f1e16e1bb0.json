@@ -1,0 +1,15 @@
+{
+  "id": "woo-checkout-fields",
+  "requested_url": "https://developer.woocommerce.com/docs/block-development/tutorials/how-to-additional-checkout-fields-guide/",
+  "retrieved_at": "2026-11-08T07:53:32.487778+00:00",
+  "status": 200,
+  "url": "https://developer.woocommerce.com/docs/block-development/tutorials/how-to-additional-checkout-fields-guide/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "bd70973642ec88499a9e379cc4c69ea2177e440fe99d69a858b6f3f1e16e1bb0",
+  "title": "How to Add Additional Fields to the WooCommerce Checkout Block | WooCommerce developer docs",
+  "extracted_words": 1184,
+  "excerpt": "Block development Tutorials How to add additional fields in checkoutOn this pageCopy markdownCopies the current page content as markdown format",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

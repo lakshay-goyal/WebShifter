@@ -1,0 +1,153 @@
+{
+  "id": "quantity-selector",
+  "title": "Quantity selector",
+  "category": "commerce",
+  "description": "Choose a valid purchase quantity with a real number input, named step buttons and a native select for long ladders.",
+  "icon": "plus-alt2",
+  "keywords": ["quantity", "stepper", "qty", "cart", "buy box", "number input"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "outline",
+      "values": ["outline", "soft", "separated", "inline", "pill", "select"],
+      "description": "Frame and density. inline is borderless for cart rows and select is a native control for ten or more options."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md", "lg"],
+      "description": "Step square and value width. md is the 44px touch target."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "invalid", "at-min", "at-max"],
+      "description": "invalid paints the danger frame; at-min and at-max dim the bound step. Bounds also disable the matching button."
+    },
+    {
+      "name": "min",
+      "label": "Minimum",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 9999,
+      "step": 1,
+      "description": "Server-confirmed lower limit. The decrease button is disabled at the bound."
+    },
+    {
+      "name": "max",
+      "label": "Maximum",
+      "type": "number",
+      "default": 10,
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "description": "Server-confirmed upper limit. The increase button is disabled at the bound."
+    },
+    {
+      "name": "step",
+      "label": "Step",
+      "type": "number",
+      "default": 1,
+      "min": 0.01,
+      "max": 1000,
+      "step": 1,
+      "description": "Amount added or removed per step and the native input step."
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 9999,
+      "step": 1,
+      "description": "Current quantity as confirmed by the server."
+    },
+    {
+      "name": "name",
+      "label": "Field name",
+      "type": "string",
+      "default": "quantity",
+      "description": "Submitted field key. Use a unique name when a page shows more than one product."
+    },
+    {
+      "name": "fieldId",
+      "label": "Field ID",
+      "type": "string",
+      "default": "",
+      "description": "Optional unique ID for the input and its label, select and help text. Generated when empty."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the input or select and both step buttons."
+    },
+    {
+      "name": "busy",
+      "label": "Updating",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the group aria-busy while a cart mutation is in flight. The value stays visible."
+    },
+    {
+      "name": "hideLabel",
+      "label": "Hide label visually",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the label for assistive technology but hide it in dense rows."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Quantity",
+      "control": "text",
+      "format": "text"
+    },
+    "help": {
+      "label": "Help text",
+      "type": "string",
+      "default": "1–10 per order in this sample.",
+      "control": "text",
+      "format": "text",
+      "description": "Muted guidance tied to the control with aria-describedby."
+    },
+    "error": {
+      "label": "Error text",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Visible validation message tied to the control with aria-describedby."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-quantity-selector-width", "default": "3.5rem", "affects": "numeric input width; sm uses 3rem and lg 4rem" },
+    { "variable": "--agency-ui-quantity-selector-radius", "default": "var(--agency-ui-radius-control)", "affects": "group, separated cell and select corner radius" },
+    { "variable": "--agency-ui-quantity-selector-background", "default": "var(--agency-ui-color-surface)", "affects": "group fill; soft uses the subtle surface" },
+    { "variable": "--agency-ui-quantity-selector-border-color", "default": "var(--agency-ui-color-border-strong)", "affects": "frame, divider and select border" },
+    { "variable": "--agency-ui-quantity-selector-border-width", "default": "var(--agency-ui-border-thin)", "affects": "frame and divider width; invalid uses the strong border" },
+    { "variable": "--agency-ui-quantity-selector-color", "default": "var(--agency-ui-color-text)", "affects": "value and select ink" },
+    { "variable": "--agency-ui-quantity-selector-button-size", "default": "var(--agency-ui-control-height)", "affects": "step square and select minimum height" },
+    { "variable": "--agency-ui-quantity-selector-button-color", "default": "var(--agency-ui-color-text)", "affects": "step glyph ink" },
+    { "variable": "--agency-ui-quantity-selector-button-hover-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "hover fill of a step" },
+    { "variable": "--agency-ui-quantity-selector-glyph-size", "default": "1.25em", "affects": "minus and plus glyph size" },
+    { "variable": "--agency-ui-quantity-selector-gap", "default": "var(--agency-ui-space-2)", "affects": "gap between cells in the separated variant" }
+  ],
+  "examples": [
+    { "variant": "outline", "value": 1, "label": "Quantity" },
+    { "variant": "select", "min": 1, "max": 12, "value": 2, "name": "pack-quantity" },
+    { "variant": "inline", "size": "sm", "value": 2, "hideLabel": true }
+  ]
+}

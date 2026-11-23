@@ -1,0 +1,15 @@
+{
+  "id": "optimization",
+  "requested_url": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "retrieved_at": "2026-11-08T07:53:26.289976+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "33f306dae9c90be9e5a0fbcb64216328a27b1fed6eb8ff6854284b6b0837efb0",
+  "title": "Optimization \u2013 Advanced Administration Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 3241,
+  "excerpt": "Optimization In this article Table of Contents Performance factors Hosting WordPress Configuration Performance testing tools How to improve performance on",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

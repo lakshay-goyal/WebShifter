@@ -1,0 +1,415 @@
+{
+  "id": "product-detail",
+  "title": "Product detail",
+  "category": "sections",
+  "description": "A complete product page hero: breadcrumbs, gallery, rating, price, variants, quantity, add-to-cart form, wishlist, trust notes and tabbed details.",
+  "icon": "products",
+  "keywords": ["product detail", "pdp", "buy box", "gallery", "variants", "add to cart", "product page"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "split",
+      "values": ["split", "stacked", "editorial"],
+      "description": "split is the standard media/body grid, stacked centres the buy box below the gallery and editorial uses a wider story-led layout."
+    },
+    {
+      "name": "mediaPosition",
+      "label": "Media position",
+      "type": "string",
+      "default": "start",
+      "values": ["start", "end"],
+      "description": "Place the gallery before or after the buy box in the split layout."
+    },
+    {
+      "name": "showBreadcrumbs",
+      "label": "Show breadcrumbs",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the product breadcrumb trail."
+    },
+    {
+      "name": "showRating",
+      "label": "Show rating",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the rating summary beside the title."
+    },
+    {
+      "name": "showSku",
+      "label": "Show SKU",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the SKU line when the product has one."
+    },
+    {
+      "name": "showShortDescription",
+      "label": "Show short description",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the product short description above the buy box."
+    },
+    {
+      "name": "showVariants",
+      "label": "Show variants",
+      "type": "boolean",
+      "default": true,
+      "description": "Render variant pickers for variation attributes."
+    },
+    {
+      "name": "showQuantity",
+      "label": "Show quantity",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the quantity selector inside the buy form."
+    },
+    {
+      "name": "showTrust",
+      "label": "Show trust notes",
+      "type": "boolean",
+      "default": true,
+      "description": "Render delivery, returns and dispatch trust notes."
+    },
+    {
+      "name": "showTabs",
+      "label": "Show tabs",
+      "type": "boolean",
+      "default": true,
+      "description": "Render description, detail and review disclosure sections."
+    },
+    {
+      "name": "stickyPurchase",
+      "label": "Sticky buy box",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the buy box in view on long editorial product pages."
+    },
+    {
+      "name": "showWishlist",
+      "label": "Show wishlist",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the save control when the wishlist is enabled."
+    },
+    {
+      "name": "wishlistPressed",
+      "label": "Saved to wishlist",
+      "type": "boolean",
+      "default": false,
+      "description": "Sets aria-pressed and the saved paint on the wishlist control. The adapter owns persistence."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "sale", "preorder", "out-of-stock"],
+      "description": "Commercial state. out-of-stock disables the buy form and exposes the stock line."
+    },
+    {
+      "name": "ratingValue",
+      "label": "Rating value",
+      "type": "number",
+      "default": 4.6,
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "description": "Numeric score passed to the rating component."
+    },
+    {
+      "name": "ratingCount",
+      "label": "Rating count",
+      "type": "string",
+      "default": "28 ratings",
+      "control": "text",
+      "description": "Visible review count."
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 9999,
+      "step": 1,
+      "description": "Initial quantity shown by the selector."
+    },
+    {
+      "name": "min",
+      "label": "Minimum quantity",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 9999,
+      "step": 1,
+      "description": "Lower purchase bound from the product."
+    },
+    {
+      "name": "max",
+      "label": "Maximum quantity",
+      "type": "number",
+      "default": 10,
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "description": "Upper purchase bound from stock."
+    },
+    {
+      "name": "productId",
+      "label": "Product ID",
+      "type": "integer",
+      "default": 0,
+      "description": "Platform product id submitted by the buy form and used by the progressive-enhancement adapter."
+    },
+    {
+      "name": "ctaMode",
+      "label": "Action mode",
+      "type": "string",
+      "default": "form",
+      "values": ["form", "link"],
+      "description": "form renders a real add-to-cart form; link renders a single anchor to the product or cart."
+    }
+  ],
+  "slots": {
+    "breadcrumbs": {
+      "label": "Breadcrumbs",
+      "type": "array",
+      "default": [
+        { "label": "Home", "url": "/" },
+        { "label": "Shop", "url": "/shop" },
+        { "label": "Bags", "url": "/shop/bags" },
+        { "label": "Everyday canvas tote", "url": "/shop/everyday-canvas-tote" }
+      ],
+      "control": "json",
+      "description": "Breadcrumb objects as JSON: label and url. The last entry is the current page."
+    },
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Everyday canvas tote",
+      "control": "text",
+      "format": "text"
+    },
+    "brand": {
+      "label": "Brand",
+      "type": "string",
+      "default": "Agency",
+      "control": "text",
+      "format": "text"
+    },
+    "sku": {
+      "label": "SKU",
+      "type": "string",
+      "default": "TOTE-001",
+      "control": "text",
+      "format": "text"
+    },
+    "url": {
+      "label": "Product URL",
+      "type": "string",
+      "default": "/shop/everyday-canvas-tote",
+      "control": "url",
+      "format": "url"
+    },
+    "priceCurrent": {
+      "label": "Current price",
+      "type": "string",
+      "default": "USD 32.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceValue": {
+      "label": "Current price value",
+      "type": "string",
+      "default": "32.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceCompare": {
+      "label": "Compare price",
+      "type": "string",
+      "default": "USD 40.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceCompareValue": {
+      "label": "Compare price value",
+      "type": "string",
+      "default": "40.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceOff": {
+      "label": "Discount flag",
+      "type": "string",
+      "default": "20% off",
+      "control": "text",
+      "format": "text"
+    },
+    "priceNote": {
+      "label": "Price note",
+      "type": "string",
+      "default": "Including tax",
+      "control": "text",
+      "format": "text"
+    },
+    "shortDescription": {
+      "label": "Short description",
+      "type": "string",
+      "default": "<p>A sturdy everyday tote in heavyweight organic canvas, with a wide base and a zip pocket inside.</p>",
+      "control": "textarea",
+      "format": "html"
+    },
+    "gallery": {
+      "label": "Gallery",
+      "type": "array",
+      "default": [
+        { "src": "", "alt": "Everyday canvas tote front" },
+        { "src": "", "alt": "Everyday canvas tote detail" }
+      ],
+      "control": "json",
+      "description": "Gallery objects as JSON: src and alt. The first image is the main image; the rest become thumbnails."
+    },
+    "variants": {
+      "label": "Variants",
+      "type": "array",
+      "default": [
+        {
+          "legend": "Colour",
+          "name": "attribute_colour",
+          "type": "swatches",
+          "options": [
+            { "value": "forest", "label": "Forest", "swatch": "#33553f", "selected": true },
+            { "value": "sand", "label": "Sand", "swatch": "#d9c6a5" },
+            { "value": "ink", "label": "Ink", "swatch": "#1d232b" }
+          ]
+        },
+        {
+          "legend": "Size",
+          "name": "attribute_size",
+          "type": "chips",
+          "options": [
+            { "value": "one-size", "label": "One size", "selected": true }
+          ]
+        }
+      ],
+      "control": "json",
+      "description": "Variant group objects as JSON. Each group is passed to the variant-picker component."
+    },
+    "badges": {
+      "label": "Badges",
+      "type": "array",
+      "default": [
+        { "label": "20% off", "tone": "sale", "variant": "solid" }
+      ],
+      "control": "json",
+      "description": "Badge objects as JSON: label, tone and variant."
+    },
+    "stockLabel": {
+      "label": "Stock label",
+      "type": "string",
+      "default": "In stock",
+      "control": "text",
+      "format": "text"
+    },
+    "stockStatus": {
+      "label": "Stock status",
+      "type": "string",
+      "default": "in-stock",
+      "values": ["in-stock", "low-stock", "out-of-stock", "preorder"],
+      "description": "Machine state used by the stock line and buy form."
+    },
+    "ctaLabel": {
+      "label": "Action label",
+      "type": "string",
+      "default": "Add to cart",
+      "control": "text",
+      "format": "text"
+    },
+    "formAction": {
+      "label": "Form action",
+      "type": "string",
+      "default": "/shop/everyday-canvas-tote",
+      "control": "url",
+      "format": "url",
+      "description": "WooCommerce product URL or add-to-cart endpoint. The real add-to-cart handler stays authoritative."
+    },
+    "quantityLabel": {
+      "label": "Quantity label",
+      "type": "string",
+      "default": "Quantity",
+      "control": "text",
+      "format": "text"
+    },
+    "wishlistLabel": {
+      "label": "Wishlist label",
+      "type": "string",
+      "default": "Save to wishlist",
+      "control": "text",
+      "format": "text"
+    },
+    "trust": {
+      "label": "Trust notes",
+      "type": "array",
+      "default": [
+        { "icon": "truck", "label": "Free delivery over USD 50" },
+        { "icon": "refresh", "label": "30-day returns" },
+        { "icon": "clock", "label": "Dispatches in 1–2 business days" }
+      ],
+      "control": "json",
+      "description": "Trust objects as JSON: icon and label."
+    },
+    "tabs": {
+      "label": "Tabs",
+      "type": "array",
+      "default": [
+        {
+          "id": "description",
+          "label": "Description",
+          "content": "<p>Heavyweight organic canvas, reinforced handles and an interior zip pocket.</p>"
+        },
+        {
+          "id": "details",
+          "label": "Details",
+          "content": "<table class=\"agency-commerce-specs\"><tbody><tr><th>Material</th><td>Organic cotton canvas</td></tr><tr><th>Dimensions</th><td>38 × 34 × 12 cm</td></tr></tbody></table>"
+        }
+      ],
+      "control": "json",
+      "description": "Tab objects as JSON: id, label and safe HTML content."
+    },
+    "relatedTitle": {
+      "label": "Related title",
+      "type": "string",
+      "default": "You may also like",
+      "control": "text",
+      "format": "text"
+    },
+    "relatedUrl": {
+      "label": "Related URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url",
+      "description": "Optional link to the related collection."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-product-detail-gap", "default": "var(--agency-ui-space-8)", "affects": "space between media and buy box" },
+    { "variable": "--agency-ui-product-detail-padding-y", "default": "var(--agency-ui-space-8)", "affects": "vertical section padding" },
+    { "variable": "--agency-ui-product-detail-media-radius", "default": "var(--agency-ui-radius-card)", "affects": "main image corner radius" },
+    { "variable": "--agency-ui-product-detail-thumb-size", "default": "4.5rem", "affects": "thumbnail square size" },
+    { "variable": "--agency-ui-product-detail-title-size", "default": "var(--agency-ui-text-2xl)", "affects": "product title scale" },
+    { "variable": "--agency-ui-product-detail-price-size", "default": "var(--agency-ui-text-xl)", "affects": "price scale in the hero" },
+    { "variable": "--agency-ui-product-detail-buy-gap", "default": "var(--agency-ui-space-4)", "affects": "space between price, variants, quantity and action" },
+    { "variable": "--agency-ui-product-detail-trust-color", "default": "var(--agency-ui-color-text-muted)", "affects": "trust note ink" },
+    { "variable": "--agency-ui-product-detail-tab-border", "default": "var(--agency-ui-color-border)", "affects": "tab disclosure separator" },
+    { "variable": "--agency-ui-product-detail-gallery-columns", "default": "5", "affects": "number of thumbnails per row" }
+  ],
+  "examples": [
+    { "variant": "split", "state": "sale" },
+    { "variant": "stacked", "mediaPosition": "start", "state": "default" },
+    { "variant": "editorial", "mediaPosition": "end", "stickyPurchase": true }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "checkbox",
+  "title": "Checkbox",
+  "category": "forms",
+  "description": "Select independent choices, acknowledge a statement or show a partial selection with plain, soft and tile appearances.",
+  "icon": "yes",
+  "keywords": ["form", "choice", "consent", "filter", "tick"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "plain",
+      "values": ["plain", "soft", "tile"],
+      "description": "Surface around the control. plain keeps the box inline, soft adds a tinted row and tile adds a bordered option card."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md", "small", "medium"],
+      "description": "md is the 44px checkout row; sm suits dense desktop filter lists. small and medium are accepted aliases."
+    },
+    {
+      "name": "name",
+      "label": "Field name",
+      "type": "string",
+      "default": "",
+      "description": "Submission key. Unchecked boxes are omitted from the request."
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "string",
+      "default": "",
+      "description": "Value submitted when the box is checked."
+    },
+    {
+      "name": "checked",
+      "label": "Checked",
+      "type": "boolean",
+      "default": false,
+      "description": "Initial checked state. The browser keeps the live state."
+    },
+    {
+      "name": "indeterminate",
+      "label": "Indeterminate",
+      "type": "boolean",
+      "default": false,
+      "description": "Paint a partial-selection dash and expose aria-checked=mixed for select-all controls."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the box and remove it from the tab order."
+    },
+    {
+      "name": "invalid",
+      "label": "Invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark a required acknowledgement as missing and link the error message."
+    },
+    {
+      "name": "required",
+      "label": "Required",
+      "type": "boolean",
+      "default": false,
+      "description": "Add the native required attribute for form validation."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Email me about price drops",
+      "control": "text",
+      "format": "text"
+    },
+    "note": {
+      "label": "Note",
+      "type": "string",
+      "default": "One message when this item goes on sale.",
+      "control": "text",
+      "format": "text",
+      "description": "Secondary line. Never carries the decision on its own."
+    },
+    "error": {
+      "label": "Error message",
+      "type": "string",
+      "default": "Confirm this before continuing.",
+      "control": "text",
+      "format": "text",
+      "description": "Shown and linked with aria-describedby when invalid is true."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-checkbox-size", "default": "1.25rem (sm: 1rem)", "affects": "box size" },
+    { "variable": "--agency-ui-checkbox-radius", "default": "var(--agency-ui-radius-sm)", "affects": "box and soft/tile corner radius" },
+    { "variable": "--agency-ui-checkbox-background", "default": "var(--agency-ui-color-surface)", "affects": "unchecked box fill" },
+    { "variable": "--agency-ui-checkbox-accent", "default": "var(--agency-ui-color-action)", "affects": "checked and indeterminate fill, border and selected tile border" },
+    { "variable": "--agency-ui-checkbox-surface", "default": "soft: surface-subtle, tile: surface", "affects": "soft and tile surface" },
+    { "variable": "--agency-ui-checkbox-surface-selected", "default": "var(--agency-ui-color-accent-subtle)", "affects": "selected soft and tile surface" },
+    { "variable": "--agency-ui-checkbox-gap", "default": "var(--agency-ui-space-2)", "affects": "space between box and label" },
+    { "variable": "--agency-ui-checkbox-padding-block", "default": "var(--agency-ui-space-1)", "affects": "row block padding; soft and tile set roomier defaults" },
+    { "variable": "--agency-ui-checkbox-padding-inline", "default": "0", "affects": "row inline padding; soft and tile set their own" },
+    { "variable": "--agency-ui-checkbox-note-color", "default": "var(--agency-ui-color-text-muted)", "affects": "secondary note line" },
+    { "variable": "--agency-ui-checkbox-note-size", "default": "var(--agency-ui-text-sm)", "affects": "secondary note size" },
+    { "variable": "--agency-ui-checkbox-error-color", "default": "var(--agency-ui-color-danger)", "affects": "invalid border and error message" }
+  ],
+  "examples": [
+    { "label": "Email me about price drops", "checked": true },
+    {
+      "label": "Add gift wrap",
+      "variant": "tile",
+      "note": "+USD 4.00 · wrapped in recycled paper with a gift receipt."
+    },
+    {
+      "label": "I have read the returns policy",
+      "required": true,
+      "invalid": true
+    }
+  ]
+}

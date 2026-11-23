@@ -1,0 +1,15 @@
+{
+  "id": "interactivity",
+  "requested_url": "https://developer.wordpress.org/block-editor/reference-guides/interactivity-api/",
+  "retrieved_at": "2026-11-08T07:53:23.295270+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/reference-guides/interactivity-api/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "7a8fb33d29cb22df6e23007ed92333e7b76ebddebe31635fe2cb93d57cad0d29",
+  "title": "Interactivity API Reference \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 880,
+  "excerpt": "Interactivity API Reference In this article Table of Contents Navigating the Interactivity API docs Requirements of the Interactivity API Code",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

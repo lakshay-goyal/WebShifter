@@ -1,0 +1,170 @@
+{
+  "id": "editorial-story",
+  "title": "Editorial story",
+  "description": "Repeatable editorial stories with eyebrow, title, body, media and actions in alternating, stacked or editorial layouts.",
+  "category": "sections",
+  "icon": "layout",
+  "keywords": ["story", "editorial", "journal", "lookbook", "articles"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Layout",
+      "type": "string",
+      "default": "alternating",
+      "values": ["alternating", "stacked", "editorial"],
+      "description": "Alternating balances text and media, stacked uses a central reading column and editorial creates compact magazine rows."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "values": ["transparent", "soft", "contrast"],
+      "description": "Transparent, muted or inverse section presentation."
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "values": ["start", "center"],
+      "description": "Align section and story copy without changing the content-first mobile reading order."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Editorial stories",
+      "format": "text",
+      "label": "Section title"
+    },
+    "description": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Section description"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "eyebrow": "Journal",
+          "title": "Tell your brand story",
+          "body": "Add an editorial update, behind-the-scenes note or lookbook story.",
+          "image": "",
+          "alt": "",
+          "actionLabel": "",
+          "actionUrl": ""
+        }
+      ],
+      "format": "text",
+      "label": "Story items",
+      "description": "Each story supports eyebrow, title, body, image, alt, actionLabel and actionUrl. Actions render only with both a label and valid URL."
+    },
+    "emptyText": {
+      "type": "string",
+      "default": "No stories are available.",
+      "format": "text",
+      "label": "Empty message"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-editorial-story-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "soft and contrast background"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-body-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "story body color"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "section and story heading color"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-description-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "section description color"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-divider-color",
+      "default": "var(--agency-ui-color-border)",
+      "affects": "editorial row divider color"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-eyebrow-color",
+      "default": "currentColor",
+      "affects": "story eyebrow color"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-eyebrow-size",
+      "default": "var(--agency-ui-text-xs)",
+      "affects": "story eyebrow font size"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-gap",
+      "default": "var(--agency-ui-space-8)",
+      "affects": "story content and media gap"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-items-gap",
+      "default": "var(--agency-ui-space-16)",
+      "affects": "story spacing and header spacing"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-media-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "story media radius"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-media-ratio",
+      "default": "4 / 3",
+      "affects": "story media aspect ratio"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+      "affects": "section padding"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-title-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "section title font size"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-title-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "section title font weight"
+    },
+    {
+      "variable": "--agency-ui-editorial-story-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "section title line height"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "stacked",
+      "description": "Add a short introduction to this editorial series."
+    },
+    {
+      "variant": "editorial",
+      "items": [
+        {
+          "eyebrow": "Behind the scenes",
+          "title": "A story from the studio",
+          "body": "Use this space for a client-authored story summary.",
+          "image": "",
+          "alt": "",
+          "actionLabel": "Read the story",
+          "actionUrl": "/blog/"
+        }
+      ]
+    }
+  ]
+}

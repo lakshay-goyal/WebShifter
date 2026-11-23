@@ -1,0 +1,15 @@
+{
+  "id": "patterns-current",
+  "requested_url": "https://developer.wordpress.org/themes/patterns/",
+  "retrieved_at": "2026-11-08T07:58:48.979754+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/patterns/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "605e59e078d7c1e9ee2a83ac15e221554d05a4c9e81b6138002fe85164f2b6d6",
+  "title": "Patterns \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 299,
+  "excerpt": "Patterns Copy page View as Markdown Back to top Patterns are one of the most useful tools for theme development,",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

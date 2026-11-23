@@ -1,0 +1,282 @@
+{
+  "id": "reviews-summary",
+  "title": "Reviews summary",
+  "category": "sections",
+  "description": "A product review section with average score, star distribution, review list, verified badges, photos, sorting and a write-review path.",
+  "icon": "star-filled",
+  "keywords": [
+    "reviews",
+    "rating",
+    "product feedback",
+    "verified",
+    "testimonials",
+    "distribution"
+  ],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "standard",
+      "values": [
+        "standard",
+        "cards",
+        "compact"
+      ],
+      "description": "Divided review list, framed review cards or dense review list."
+    },
+    {
+      "name": "showDistribution",
+      "label": "Show distribution",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the 5-to-1 star histogram."
+    },
+    {
+      "name": "showPhotos",
+      "label": "Show review photos",
+      "type": "boolean",
+      "default": false,
+      "description": "Render customer photo thumbnails when a review supplies them."
+    },
+    {
+      "name": "showVerified",
+      "label": "Show verified badges",
+      "type": "boolean",
+      "default": true,
+      "description": "Mark reviews with a verified-purchase badge."
+    },
+    {
+      "name": "showForm",
+      "label": "Show write-review action",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the write-review link."
+    },
+    {
+      "name": "showSort",
+      "label": "Show sort",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the review sort select."
+    },
+    {
+      "name": "average",
+      "label": "Average score",
+      "type": "string",
+      "default": "4.6",
+      "control": "text",
+      "description": "Visible average score."
+    },
+    {
+      "name": "count",
+      "label": "Review count",
+      "type": "string",
+      "default": "28 reviews",
+      "control": "text",
+      "description": "Visible review count."
+    }
+  ],
+  "slots": {
+    "distribution": {
+      "label": "Distribution",
+      "type": "array",
+      "default": [
+        {
+          "stars": 5,
+          "count": 22,
+          "percent": 79
+        },
+        {
+          "stars": 4,
+          "count": 3,
+          "percent": 11
+        },
+        {
+          "stars": 3,
+          "count": 1,
+          "percent": 4
+        },
+        {
+          "stars": 2,
+          "count": 1,
+          "percent": 4
+        },
+        {
+          "stars": 1,
+          "count": 1,
+          "percent": 4
+        }
+      ],
+      "control": "json",
+      "description": "Histogram objects as JSON: stars, count and percent."
+    },
+    "reviews": {
+      "label": "Reviews",
+      "type": "array",
+      "default": [
+        {
+          "author": "Alex M.",
+          "date": "12 October 2026",
+          "rating": 5,
+          "title": "Exactly what I wanted",
+          "body": "<p>Sturdy, roomy and the colour is even better in person.</p>",
+          "verified": true,
+          "photos": [],
+          "helpful": "3 people found this helpful"
+        },
+        {
+          "author": "Sam R.",
+          "date": "2 October 2026",
+          "rating": 4,
+          "title": "Great everyday bag",
+          "body": "<p>Holds a laptop and lunch easily. The strap could be a little longer.</p>",
+          "verified": true,
+          "photos": [],
+          "helpful": ""
+        }
+      ],
+      "control": "json",
+      "description": "Review objects as JSON: author, date, rating, title, safe HTML body, verified, photos and helpful."
+    },
+    "writeLabel": {
+      "label": "Write review label",
+      "type": "string",
+      "default": "Write a review",
+      "control": "text",
+      "format": "text"
+    },
+    "writeUrl": {
+      "label": "Write review URL",
+      "type": "string",
+      "default": "#review_form",
+      "control": "url",
+      "format": "url"
+    },
+    "sortLabel": {
+      "label": "Sort label",
+      "type": "string",
+      "default": "Sort reviews",
+      "control": "text",
+      "format": "text"
+    },
+    "sortOptions": {
+      "label": "Sort options",
+      "type": "array",
+      "default": [
+        {
+          "value": "recent",
+          "label": "Most recent",
+          "selected": true
+        },
+        {
+          "value": "highest",
+          "label": "Highest rating",
+          "selected": false
+        },
+        {
+          "value": "lowest",
+          "label": "Lowest rating",
+          "selected": false
+        }
+      ],
+      "control": "json",
+      "description": "Sort option objects as JSON: value, label and selected."
+    },
+    "emptyLabel": {
+      "label": "Empty label",
+      "type": "string",
+      "default": "No reviews yet. Be the first to share your experience.",
+      "control": "text",
+      "format": "text"
+    },
+    "loadMoreLabel": {
+      "label": "Load more label",
+      "type": "string",
+      "default": "Load more reviews",
+      "control": "text",
+      "format": "text"
+    },
+    "loadMoreUrl": {
+      "label": "Load more URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-reviews-summary-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "space between summary and list"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-average-size",
+      "default": "var(--agency-ui-text-3xl)",
+      "affects": "big average score scale"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-bar-height",
+      "default": "0.5rem",
+      "affects": "histogram bar height"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-bar-color",
+      "default": "var(--agency-ui-color-rating)",
+      "affects": "filled histogram bar"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-bar-track",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "empty histogram track"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-border",
+      "default": "var(--agency-ui-color-border)",
+      "affects": "review separators"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-muted",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "author meta and helpful line"
+    },
+    {
+      "variable": "--agency-ui-reviews-summary-photo-size",
+      "default": "5rem",
+      "affects": "review photo thumbnails"
+    }
+  ],
+  "examples": [
+    {
+      "showDistribution": true,
+      "showVerified": true
+    },
+    {
+      "showPhotos": true,
+      "showForm": true
+    },
+    {
+      "showDistribution": false,
+      "showSort": false,
+      "average": "0",
+      "count": "0 reviews"
+    },
+    {
+      "showDistribution": true,
+      "showVerified": true,
+      "variant": "standard"
+    },
+    {
+      "showDistribution": true,
+      "showVerified": true,
+      "variant": "cards"
+    },
+    {
+      "showDistribution": true,
+      "showVerified": true,
+      "variant": "compact"
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "id": "textarea",
+  "title": "Textarea",
+  "category": "forms",
+  "description": "Capture multiline plain text with three surfaces, a controllable resize axis, validation states and an honest character counter.",
+  "icon": "editor-paragraph",
+  "keywords": [
+    "multiline",
+    "notes",
+    "message",
+    "gift message",
+    "counter",
+    "resize"
+  ],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Surface",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "filled",
+        "underline"
+      ],
+      "description": "outline is the default bordered field. filled uses the subtle surface; underline keeps only the block-end rule."
+    },
+    {
+      "name": "rows",
+      "label": "Rows",
+      "type": "integer",
+      "default": 4,
+      "min": 2,
+      "max": 20,
+      "description": "Starting number of visible text lines. The minimum height still comes from the CSS variable."
+    },
+    {
+      "name": "maxlength",
+      "label": "Maximum length",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 5000,
+      "description": "Documented character limit. Zero means no limit; when set, the counter is computed from the value."
+    },
+    {
+      "name": "resize",
+      "label": "Resize",
+      "type": "string",
+      "default": "vertical",
+      "values": [
+        "none",
+        "vertical",
+        "auto"
+      ],
+      "description": "Resize axis. auto grows with content where field-sizing is supported and otherwise stays vertical."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "success"
+      ],
+      "description": "Success paints the confirmation border after an authoritative check."
+    },
+    {
+      "name": "counterState",
+      "label": "Counter state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "limit"
+      ],
+      "description": "Marks the counter when the documented limit is reached."
+    },
+    {
+      "name": "invalid",
+      "label": "Invalid",
+      "type": "boolean",
+      "default": false,
+      "description": "Set aria-invalid and the danger border after validation fails."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Disable the control and remove it from the tab order."
+    },
+    {
+      "name": "readonly",
+      "label": "Read only",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the value selectable and submittable without allowing edits."
+    },
+    {
+      "name": "required",
+      "label": "Required",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the control as required for native form validation."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Order note",
+      "control": "text",
+      "format": "text"
+    },
+    "inputId": {
+      "label": "Textarea ID",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr"
+    },
+    "name": {
+      "label": "Name",
+      "type": "string",
+      "default": "order-note",
+      "control": "text",
+      "format": "attr"
+    },
+    "value": {
+      "label": "Value",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "text"
+    },
+    "placeholder": {
+      "label": "Placeholder",
+      "type": "string",
+      "default": "Anything we should know?",
+      "control": "text",
+      "format": "text"
+    },
+    "help": {
+      "label": "Help text",
+      "type": "string",
+      "default": "Add delivery instructions or a gift note.",
+      "control": "text",
+      "format": "text"
+    },
+    "error": {
+      "label": "Error message",
+      "type": "string",
+      "default": "Add one more sentence so the seller can process the return.",
+      "control": "text",
+      "format": "text"
+    },
+    "successMessage": {
+      "label": "Success message",
+      "type": "string",
+      "default": "Preview passed: 25 characters.",
+      "control": "text",
+      "format": "text"
+    },
+    "counter": {
+      "label": "Counter override",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional replacement for the computed value/maxlength counter."
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-textarea-min-height",
+      "default": "8rem",
+      "affects": "minimum height before the user resizes"
+    },
+    {
+      "variable": "--agency-ui-textarea-max-height",
+      "default": "none",
+      "affects": "growth cap for the resize handle and field-sizing growth"
+    },
+    {
+      "variable": "--agency-ui-textarea-meta-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "hint and character-count row"
+    },
+    {
+      "variable": "--agency-ui-textarea-meta-limit-color",
+      "default": "var(--agency-ui-color-danger)",
+      "affects": "counter once the limit is reached"
+    },
+    {
+      "variable": "--agency-ui-textarea-radius",
+      "default": "var(--agency-ui-radius-control)",
+      "affects": "corner radius of every surface"
+    },
+    {
+      "variable": "--agency-ui-textarea-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "field fill; filled and underline set their own"
+    },
+    {
+      "variable": "--agency-ui-textarea-border-color",
+      "default": "var(--agency-ui-color-border-strong)",
+      "affects": "resting border"
+    },
+    {
+      "variable": "--agency-ui-textarea-border-color-hover",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "border while hovered"
+    },
+    {
+      "variable": "--agency-ui-textarea-padding-x",
+      "default": "var(--agency-ui-control-padding-x)",
+      "affects": "inline padding"
+    },
+    {
+      "variable": "--agency-ui-textarea-padding-y",
+      "default": "var(--agency-ui-control-padding-y)",
+      "affects": "block padding"
+    },
+    {
+      "variable": "--agency-ui-textarea-danger-color",
+      "default": "var(--agency-ui-color-danger)",
+      "affects": "invalid border and message"
+    },
+    {
+      "variable": "--agency-ui-textarea-success-color",
+      "default": "var(--agency-ui-color-success)",
+      "affects": "success border and message"
+    }
+  ],
+  "examples": [
+    {
+      "label": "Order note",
+      "placeholder": "Anything we should know?"
+    },
+    {
+      "variant": "filled",
+      "label": "Gift message",
+      "rows": 3,
+      "maxlength": 200,
+      "value": "Gift wrap the tote and add a card."
+    },
+    {
+      "variant": "underline",
+      "resize": "none",
+      "label": "Review",
+      "rows": 5
+    }
+  ]
+}

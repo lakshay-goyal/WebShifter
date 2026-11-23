@@ -1,0 +1,15 @@
+{
+  "id": "block-attributes",
+  "requested_url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-attributes/",
+  "retrieved_at": "2026-11-08T07:53:18.404299+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-attributes/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "c73b6ea4f2da40e495f93ecb49a0e9259e412483be3c77ab08617386781868dd",
+  "title": "Attributes \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 2059,
+  "excerpt": "Attributes In this article Table of Contents Type validation Enum validation Value source attribute source text source html source query",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

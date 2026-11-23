@@ -1,0 +1,81 @@
+{
+  "id": "form-validation",
+  "title": "Form validation",
+  "description": "Accessible error summary or form status using caller-provided validation results.",
+  "props": [
+    {
+      "name": "status",
+      "type": "string",
+      "default": "error",
+      "values": [
+        "error",
+        "success",
+        "info"
+      ],
+      "label": "Status",
+      "description": "Message tone and announcement priority."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Heading"
+    },
+    "message": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Message"
+    },
+    "errors": {
+      "type": "array",
+      "default": [],
+      "format": "text",
+      "label": "Errors (fieldId, message)"
+    }
+  },
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.1.0",
+  "customization": [
+    {
+      "variable": "--agency-ui-form-validation-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-form-validation-border-radius",
+      "default": "var(--agency-ui-radius-control)",
+      "affects": "border radius"
+    },
+    {
+      "variable": "--agency-ui-form-validation-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-form-validation-padding",
+      "default": "1rem 1.25rem",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-form-validation-title-font-size",
+      "default": "var(--agency-ui-text-md)",
+      "affects": "title font size"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Example validation result",
+      "message": "Use actual validation errors from the form service.",
+      "errors": [
+        {
+          "fieldId": "example-email",
+          "message": "Enter a valid email address."
+        }
+      ]
+    }
+  ]
+}

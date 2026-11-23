@@ -1,0 +1,185 @@
+{
+  "id": "logo-cloud",
+  "title": "Logo cloud",
+  "description": "Accessible text or image logos with optional links in grid, inline or manually scrollable rail layouts; never autoplays.",
+  "category": "sections",
+  "icon": "layout",
+  "keywords": ["logos", "brands", "partners", "cloud", "rail"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Layout",
+      "type": "string",
+      "default": "grid",
+      "values": ["grid", "rail", "inline"],
+      "description": "Grid uses fixed desktop columns, inline wraps naturally and rail is a user-controlled horizontal scroller."
+    },
+    {
+      "name": "columns",
+      "label": "Grid columns",
+      "type": "integer",
+      "default": 4,
+      "min": 2,
+      "max": 6,
+      "description": "Desktop columns for the grid variant; small screens use two columns."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "values": ["transparent", "soft", "contrast"],
+      "description": "Transparent, muted or inverse section presentation."
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "center",
+      "values": ["start", "center"],
+      "description": "Align the title, inline logos and logo content."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Brands",
+      "format": "text",
+      "label": "Section title",
+      "description": "Use a factual client-authored heading; the component does not imply endorsements."
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "name": "Brand name",
+          "image": "",
+          "alt": "",
+          "url": "",
+          "linkLabel": ""
+        }
+      ],
+      "format": "text",
+      "label": "Logo items",
+      "description": "Each item supports name, image, alt, url and linkLabel. Image alt falls back to name; linkLabel optionally overrides the accessible link name."
+    },
+    "emptyText": {
+      "type": "string",
+      "default": "No logos are available.",
+      "format": "text",
+      "label": "Empty message"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-logo-cloud-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "soft and contrast background"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "title and text logo color"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "logo and heading spacing"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-item-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "logo item background"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-item-border-color",
+      "default": "var(--agency-ui-color-border)",
+      "affects": "logo item border color"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-item-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "logo item radius"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-logo-height",
+      "default": "3rem",
+      "affects": "maximum image logo height"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-logo-width",
+      "default": "10rem",
+      "affects": "maximum image logo width"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-10)) var(--agency-ui-space-5)",
+      "affects": "section padding"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-rail-item-width",
+      "default": "15rem",
+      "affects": "rail item width"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-text-size",
+      "default": "var(--agency-ui-text-lg)",
+      "affects": "text logo size"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-text-weight",
+      "default": "var(--agency-ui-weight-strong)",
+      "affects": "text logo weight"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-title-size",
+      "default": "var(--agency-ui-text-xl)",
+      "affects": "section title font size"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-title-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "section title font weight"
+    },
+    {
+      "variable": "--agency-ui-logo-cloud-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "section title line height"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "inline",
+      "items": [
+        {
+          "name": "Brand one",
+          "image": "",
+          "alt": "",
+          "url": "",
+          "linkLabel": ""
+        },
+        {
+          "name": "Brand two",
+          "image": "",
+          "alt": "",
+          "url": "",
+          "linkLabel": ""
+        }
+      ]
+    },
+    {
+      "variant": "rail",
+      "items": [
+        {
+          "name": "Example brand",
+          "image": "",
+          "alt": "",
+          "url": "/collections/",
+          "linkLabel": "Visit the example brand collection"
+        }
+      ]
+    }
+  ]
+}

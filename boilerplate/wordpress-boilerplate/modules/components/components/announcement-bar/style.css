@@ -1,0 +1,193 @@
+/*
+ * Announcement bar — sections/announcement-bar
+ *
+ * One line, one message, one optional link. The tone selects ink and fill; the
+ * variant decides whether the fill is solid, tinted or a hairline frame.
+ */
+
+.agency-ui-announcement-bar {
+  --agency-ui-announcement-padding-y: var(--agency-ui-space-2);
+  --agency-ui-announcement-padding-x: var(--agency-ui-space-4);
+  --agency-ui-announcement-gap: var(--agency-ui-space-3);
+  --agency-ui-announcement-font-size: var(--agency-ui-text-sm);
+  --agency-ui-announcement-background: var(--agency-ui-color-text);
+  --agency-ui-announcement-color: var(--agency-ui-color-surface);
+  --agency-ui-announcement-link-color: currentColor;
+  --agency-ui-announcement-radius: 0;
+  --agency-ui-announcement-close-size: 2rem;
+
+  position: relative;
+  z-index: var(--agency-ui-z-sticky);
+  inline-size: 100%;
+  color: var(--agency-ui-announcement-color);
+  background: var(--agency-ui-announcement-background);
+  border-radius: var(--agency-ui-announcement-radius);
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-announcement-font-size);
+}
+
+.agency-ui-announcement-bar[data-sticky="true"] {
+  position: sticky;
+  inset-block-start: 0;
+}
+
+.agency-ui-announcement-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--agency-ui-announcement-gap);
+  min-block-size: 2.75rem;
+  padding-block: var(--agency-ui-announcement-padding-y);
+  padding-inline: var(--agency-ui-announcement-padding-x);
+  text-align: center;
+}
+
+.agency-ui-announcement-bar[data-align="start"] .agency-ui-announcement-bar__inner {
+  justify-content: flex-start;
+  text-align: start;
+}
+
+.agency-ui-announcement-bar[data-align="end"] .agency-ui-announcement-bar__inner {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.agency-ui-announcement-bar__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+
+.agency-ui-announcement-bar__icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.agency-ui-announcement-bar__message {
+  margin: 0;
+  min-inline-size: 0;
+  line-height: var(--agency-ui-leading-control);
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-announcement-bar__link {
+  flex: none;
+  color: var(--agency-ui-announcement-link-color);
+  font-weight: var(--agency-ui-weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.agency-ui-announcement-bar__link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.agency-ui-announcement-bar__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--agency-ui-announcement-close-size);
+  block-size: var(--agency-ui-announcement-close-size);
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--agency-ui-radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.agency-ui-announcement-bar__close:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.agency-ui-announcement-bar__close:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-announcement-bar__close svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+/* Tones ------------------------------------------------------------------ */
+
+.agency-ui-announcement-bar[data-tone="contrast"] {
+  --agency-ui-announcement-background: var(--agency-ui-color-text);
+  --agency-ui-announcement-color: var(--agency-ui-color-surface);
+}
+
+.agency-ui-announcement-bar[data-tone="action"] {
+  --agency-ui-announcement-background: var(--agency-ui-color-action);
+  --agency-ui-announcement-color: var(--agency-ui-color-on-action);
+}
+
+.agency-ui-announcement-bar[data-tone="sale"] {
+  --agency-ui-announcement-background: var(--agency-ui-color-sale);
+  --agency-ui-announcement-color: var(--agency-ui-color-surface);
+}
+
+.agency-ui-announcement-bar[data-tone="success"] {
+  --agency-ui-announcement-background: var(--agency-ui-color-success);
+  --agency-ui-announcement-color: var(--agency-ui-color-surface);
+}
+
+.agency-ui-announcement-bar[data-tone="warning"] {
+  --agency-ui-announcement-background: var(--agency-ui-color-warning);
+  --agency-ui-announcement-color: var(--agency-ui-color-surface);
+}
+
+/* Variants --------------------------------------------------------------- */
+
+.agency-ui-announcement-bar[data-variant="soft"] {
+  --agency-ui-announcement-background: var(--agency-ui-color-accent-subtle);
+  --agency-ui-announcement-color: var(--agency-ui-color-text);
+  --agency-ui-announcement-radius: var(--agency-ui-radius-control);
+}
+
+.agency-ui-announcement-bar[data-variant="soft"][data-tone="sale"] {
+  --agency-ui-announcement-background: var(--agency-ui-color-sale-subtle);
+  --agency-ui-announcement-color: var(--agency-ui-color-sale);
+}
+
+.agency-ui-announcement-bar[data-variant="soft"][data-tone="success"] {
+  --agency-ui-announcement-background: var(--agency-ui-color-success-subtle);
+  --agency-ui-announcement-color: var(--agency-ui-color-success);
+}
+
+.agency-ui-announcement-bar[data-variant="soft"][data-tone="warning"] {
+  --agency-ui-announcement-background: var(--agency-ui-color-warning-subtle);
+  --agency-ui-announcement-color: var(--agency-ui-color-warning);
+}
+
+.agency-ui-announcement-bar[data-variant="outline"] {
+  --agency-ui-announcement-background: transparent;
+  --agency-ui-announcement-color: var(--agency-ui-color-text);
+  --agency-ui-announcement-radius: var(--agency-ui-radius-control);
+
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-color-border);
+}
+
+.agency-ui-announcement-bar[data-variant="outline"][data-tone="sale"] {
+  --agency-ui-announcement-color: var(--agency-ui-color-sale);
+
+  border-color: var(--agency-ui-color-sale);
+}
+
+/* Responsive ------------------------------------------------------------- */
+
+@media (max-width: 30rem) {
+  .agency-ui-announcement-bar__inner {
+    gap: var(--agency-ui-space-2);
+    justify-content: center;
+    padding-inline: var(--agency-ui-space-3);
+  }
+
+  .agency-ui-announcement-bar__close {
+    margin-inline-start: 0;
+  }
+}

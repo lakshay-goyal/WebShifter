@@ -1,0 +1,16 @@
+{
+  "id": "developer",
+  "requested_url": "https://developer.wordpress.org/",
+  "retrieved_at": "2026-11-08T07:52:44.610869+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "7060c0300b9e8a6c80082d1d1b99d525ed512382bfe736147764e250993238cb",
+  "title": "WordPress Developer Resources | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 0,
+  "excerpt": "",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror.",
+  "review_warning": "Check extraction: little main/article text found."
+}

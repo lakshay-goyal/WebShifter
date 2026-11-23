@@ -1,0 +1,196 @@
+{
+  "id": "collection-grid",
+  "title": "Collection grid",
+  "description": "Responsive collection links in grid, mosaic, manually scrollable rail or minimal layouts with optional supporting content.",
+  "category": "sections",
+  "icon": "layout",
+  "keywords": ["collections", "categories", "shopping", "mosaic", "rail"],
+  "version": "1.2.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Layout",
+      "type": "string",
+      "default": "grid",
+      "values": ["grid", "mosaic", "rail", "minimal"],
+      "description": "Grid preserves the original overlay cards; mosaic features the first item, rail is user-scrollable and minimal places copy below media."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "values": ["transparent", "soft", "contrast"],
+      "description": "Transparent, muted or inverse section presentation."
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "values": ["start", "center"],
+      "description": "Align the section heading, description and optional action."
+    },
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 4,
+      "description": "Desktop columns for grid, mosaic and minimal layouts. Rail controls its own item width."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Shop by category",
+      "format": "text",
+      "label": "Section title"
+    },
+    "description": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Section description",
+      "description": "Optional introduction displayed below the title."
+    },
+    "actionLabel": {
+      "type": "string",
+      "default": "",
+      "format": "text",
+      "label": "Section action label"
+    },
+    "actionUrl": {
+      "type": "string",
+      "default": "",
+      "format": "url",
+      "control": "url",
+      "label": "Section action URL"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "title": "Everyday essentials",
+          "url": "/collections/",
+          "image": "",
+          "alt": "",
+          "count": "Explore the collection",
+          "description": ""
+        }
+      ],
+      "format": "text",
+      "label": "Collection items",
+      "description": "Each item supports title, url, image, alt, count and description. Existing count content remains supported."
+    },
+    "emptyText": {
+      "type": "string",
+      "default": "No collections are available.",
+      "format": "text",
+      "label": "Empty message"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-collection-grid-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-description-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "section and minimal item description color"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-description-size",
+      "default": "var(--agency-ui-text-md)",
+      "affects": "section description font size"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-header-gap",
+      "default": "var(--agency-ui-space-5)",
+      "affects": "heading and section action gap"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-aspect-ratio",
+      "default": "1",
+      "affects": "item media aspect ratio"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "item background"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-border-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "item border radius"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-color",
+      "default": "var(--agency-ui-color-on-action)",
+      "affects": "overlay item color"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-item-content-padding",
+      "default": "var(--agency-ui-space-4)",
+      "affects": "item content padding"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-items-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "items gap and header spacing"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-overlay-background",
+      "default": "linear-gradient(0deg, var(--agency-ui-color-overlay), transparent)",
+      "affects": "overlay background"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-rail-item-width",
+      "default": "20rem",
+      "affects": "rail item width"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-title-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "title font size"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-title-font-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "title font weight"
+    },
+    {
+      "variable": "--agency-ui-collection-grid-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "title line height"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "mosaic",
+      "description": "Browse collections selected for this campaign."
+    },
+    {
+      "variant": "rail",
+      "actionLabel": "View all collections",
+      "actionUrl": "/collections/"
+    },
+    {
+      "variant": "minimal"
+    }
+  ]
+}

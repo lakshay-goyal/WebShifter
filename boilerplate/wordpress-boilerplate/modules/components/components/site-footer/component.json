@@ -1,0 +1,256 @@
+{
+  "id": "site-footer",
+  "title": "Site footer",
+  "category": "sections",
+  "description": "A complete storefront footer with brand, link columns, newsletter, social links, payment badges, legal row, locale selector and back-to-top action.",
+  "icon": "layout",
+  "keywords": ["footer", "newsletter", "legal", "social", "payments", "contact", "navigation"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "columns",
+      "values": ["columns", "compact", "editorial", "mega"],
+      "description": "columns is the standard four-block footer, compact is a single band, editorial uses a large brand statement and mega adds a wide newsletter panel."
+    },
+    {
+      "name": "showBrand",
+      "label": "Show brand",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the logo or brand name and supporting sentence."
+    },
+    {
+      "name": "showNewsletter",
+      "label": "Show newsletter",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the newsletter form."
+    },
+    {
+      "name": "showSocial",
+      "label": "Show social links",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the social link row when the social array is not empty."
+    },
+    {
+      "name": "showPayments",
+      "label": "Show payments",
+      "type": "boolean",
+      "default": true,
+      "description": "Render accepted payment badges when the payments array is not empty."
+    },
+    {
+      "name": "showLegal",
+      "label": "Show legal row",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the legal links and copyright row."
+    },
+    {
+      "name": "showLocale",
+      "label": "Show locale selector",
+      "type": "boolean",
+      "default": false,
+      "description": "Render a native language or region selector when options are supplied."
+    },
+    {
+      "name": "dark",
+      "label": "Dark surface",
+      "type": "boolean",
+      "default": false,
+      "description": "Use the dark surface treatment for contrast against a light page."
+    },
+    {
+      "name": "showBackToTop",
+      "label": "Show back to top",
+      "type": "boolean",
+      "default": true,
+      "description": "Render a quiet back-to-top link in the legal row."
+    }
+  ],
+  "slots": {
+    "brandName": {
+      "label": "Brand name",
+      "type": "string",
+      "default": "Agency",
+      "control": "text",
+      "format": "text"
+    },
+    "brandText": {
+      "label": "Brand description",
+      "type": "string",
+      "default": "Considered goods for everyday life.",
+      "control": "textarea",
+      "format": "text"
+    },
+    "logoUrl": {
+      "label": "Logo URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Optional logo image. Empty renders the brand name as text."
+    },
+    "columns": {
+      "label": "Link columns",
+      "type": "array",
+      "default": [
+        {
+          "title": "Shop",
+          "links": [
+            { "label": "New arrivals", "url": "/shop/new" },
+            { "label": "Bags", "url": "/shop/bags" },
+            { "label": "Accessories", "url": "/shop/accessories" }
+          ]
+        },
+        {
+          "title": "Help",
+          "links": [
+            { "label": "Contact", "url": "/contact" },
+            { "label": "Shipping", "url": "/shipping" },
+            { "label": "Returns", "url": "/returns" }
+          ]
+        },
+        {
+          "title": "Company",
+          "links": [
+            { "label": "About", "url": "/about" },
+            { "label": "Journal", "url": "/journal" },
+            { "label": "Careers", "url": "/careers" }
+          ]
+        }
+      ],
+      "control": "json",
+      "description": "Column objects as JSON: title and links [{label,url}]."
+    },
+    "newsletterTitle": {
+      "label": "Newsletter title",
+      "type": "string",
+      "default": "Join the list",
+      "control": "text",
+      "format": "text"
+    },
+    "newsletterText": {
+      "label": "Newsletter text",
+      "type": "string",
+      "default": "First access to new arrivals and private sales.",
+      "control": "textarea",
+      "format": "text"
+    },
+    "newsletterAction": {
+      "label": "Newsletter action URL",
+      "type": "string",
+      "default": "#",
+      "control": "url",
+      "format": "url"
+    },
+    "newsletterPlaceholder": {
+      "label": "Newsletter placeholder",
+      "type": "string",
+      "default": "Email address",
+      "control": "text",
+      "format": "text"
+    },
+    "newsletterLabel": {
+      "label": "Newsletter button label",
+      "type": "string",
+      "default": "Subscribe",
+      "control": "text",
+      "format": "text"
+    },
+    "social": {
+      "label": "Social links",
+      "type": "array",
+      "default": [
+        { "label": "Instagram", "url": "#", "icon": "share" },
+        { "label": "Facebook", "url": "#", "icon": "share" }
+      ],
+      "control": "json",
+      "description": "Social objects as JSON: label, url and trusted icon name."
+    },
+    "payments": {
+      "label": "Payment badges",
+      "type": "array",
+      "default": [
+        { "label": "Visa", "icon": "credit-card" },
+        { "label": "Mastercard", "icon": "credit-card" },
+        { "label": "PayPal", "icon": "credit-card" }
+      ],
+      "control": "json",
+      "description": "Payment objects as JSON: label and trusted icon name."
+    },
+    "legal": {
+      "label": "Legal links",
+      "type": "array",
+      "default": [
+        { "label": "Privacy", "url": "/privacy" },
+        { "label": "Terms", "url": "/terms" }
+      ],
+      "control": "json",
+      "description": "Legal link objects as JSON: label and url."
+    },
+    "copyright": {
+      "label": "Copyright",
+      "type": "string",
+      "default": "© 2026 Agency",
+      "control": "text",
+      "format": "text"
+    },
+    "localeLabel": {
+      "label": "Locale label",
+      "type": "string",
+      "default": "Language",
+      "control": "text",
+      "format": "text"
+    },
+    "localeOptions": {
+      "label": "Locale options",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Locale objects as JSON: value and label. Empty hides the selector."
+    },
+    "backToTopLabel": {
+      "label": "Back to top label",
+      "type": "string",
+      "default": "Back to top",
+      "control": "text",
+      "format": "text"
+    },
+    "contactEmail": {
+      "label": "Contact email",
+      "type": "string",
+      "default": "hello@example.test",
+      "control": "text",
+      "format": "text"
+    },
+    "contactPhone": {
+      "label": "Contact phone",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-site-footer-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "surface fill; dark switches to the text colour" },
+    { "variable": "--agency-ui-site-footer-color", "default": "var(--agency-ui-color-text)", "affects": "default ink" },
+    { "variable": "--agency-ui-site-footer-muted", "default": "var(--agency-ui-color-text-muted)", "affects": "supporting copy and legal ink" },
+    { "variable": "--agency-ui-site-footer-padding-y", "default": "var(--agency-ui-space-16)", "affects": "block padding of the footer" },
+    { "variable": "--agency-ui-site-footer-padding-x", "default": "var(--agency-ui-space-6)", "affects": "inline padding of the footer" },
+    { "variable": "--agency-ui-site-footer-gap", "default": "var(--agency-ui-space-10)", "affects": "space between the brand, columns and newsletter blocks" },
+    { "variable": "--agency-ui-site-footer-column-gap", "default": "var(--agency-ui-space-8)", "affects": "space between link columns" },
+    { "variable": "--agency-ui-site-footer-radius", "default": "0", "affects": "outer corner radius" },
+    { "variable": "--agency-ui-site-footer-newsletter-width", "default": "26rem", "affects": "maximum newsletter block width" },
+    { "variable": "--agency-ui-site-footer-border", "default": "var(--agency-ui-color-border)", "affects": "legal separator and input frame" }
+  ],
+  "examples": [
+    { "variant": "columns" },
+    { "variant": "editorial", "dark": true },
+    { "variant": "compact", "showNewsletter": false, "showLocale": true }
+  ]
+}

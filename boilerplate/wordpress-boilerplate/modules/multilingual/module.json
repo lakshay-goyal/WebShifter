@@ -1,0 +1,71 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "multilingual",
+  "name": "Multilingual Helpers",
+  "version": "1.0.0",
+  "description": "Lightweight locale routing, hreflang output, a language switcher shortcode and optional first-visit browser-language redirect. Not a translation engine.",
+  "category": "content",
+  "type": "mu-plugin",
+  "entry": "multilingual.php",
+  "requires": ["core"],
+  "recommends": ["seo"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["i18n", "hreflang", "locale", "language-switcher"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Enabled",
+      "description": "Enable hreflang, the language switcher and optional locale redirects."
+    },
+    "default_locale": {
+      "type": "string",
+      "default": "en_US",
+      "label": "Default locale",
+      "description": "WordPress-style locale used for x-default and as the fallback when no cookie or query value is present."
+    },
+    "locales": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      },
+      "label": "Locales",
+      "description": "Array of {locale,label,url?} objects. The URL must point at the equivalent page in that locale; it is required for hreflang output."
+    },
+    "hreflang": {
+      "type": "boolean",
+      "default": true,
+      "label": "Output hreflang",
+      "description": "Print alternate hreflang links and an x-default link in wp_head."
+    },
+    "browser_redirect": {
+      "type": "boolean",
+      "default": false,
+      "label": "Browser-language redirect",
+      "description": "On the first visit to the front page, redirect to a configured locale matching Accept-Language and remember it in a cookie. Never redirects when the cookie is present."
+    },
+    "cookie_name": {
+      "type": "string",
+      "default": "agency_lang",
+      "label": "Locale cookie",
+      "description": "Cookie that remembers the visitor's selected locale. Must be a valid cookie name."
+    },
+    "switcher_style": {
+      "type": "string",
+      "default": "list",
+      "enum": ["list", "dropdown"],
+      "label": "Switcher style",
+      "description": "Default rendering for [agency_language_switcher]. Can be overridden per shortcode with style=\"list|dropdown\"."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    }
+  }
+}

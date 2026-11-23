@@ -1,0 +1,15 @@
+{
+  "id": "db-tables",
+  "requested_url": "https://developer.wordpress.org/plugins/creating-tables-with-plugins/",
+  "retrieved_at": "2026-11-08T07:52:54.121654+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/creating-tables-with-plugins/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "d82b598b2b7905dbebe91bed105aa3371e680557af795de8b1437177d38f1b6f",
+  "title": "Creating Tables with Plugins \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1660,
+  "excerpt": "Creating Tables with Plugins In this article Table of Contents Create Database Tables Database Table Prefix Creating or Updating the",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wpdb",
+  "requested_url": "https://developer.wordpress.org/reference/classes/wpdb/",
+  "retrieved_at": "2026-11-08T07:52:54.059313+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/classes/wpdb/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "b5366ed8b884b017d47c12f836e79a5af241d608c411e57a78ed6b266b0cdebf",
+  "title": "wpdb \u2013 Class | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 23392,
+  "excerpt": "class wpdb {} In this article Table of Contents Description More Information An Important Note Regarding Escaping Using the $wpdb",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

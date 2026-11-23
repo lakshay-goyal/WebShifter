@@ -1,0 +1,15 @@
+{
+  "id": "plugin-handbook",
+  "requested_url": "https://developer.wordpress.org/plugins/",
+  "retrieved_at": "2026-11-08T07:52:44.610942+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "ff60a1749a52017df0cd664f8430746a51aed6b6784119ac245c2ff2fbee6062",
+  "title": "Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 295,
+  "excerpt": "Plugin Handbook Copy page View as Markdown Back to top Welcome to the WordPress Plugin Developer Handbook; are you ready",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "backups",
+  "requested_url": "https://developer.wordpress.org/advanced-administration/security/backup/",
+  "retrieved_at": "2026-11-08T07:53:27.769247+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/advanced-administration/security/backup/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "ffd239b3acbcab4d36733f83a826f44b6dde8a91c00e7491df510df71edb62d7",
+  "title": "Backups \u2013 Advanced Administration Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1636,
+  "excerpt": "Backups In this article Table of Contents WordPress Backups Backup Questions Backing Up Your WordPress Site Database Backup Instructions Simple",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

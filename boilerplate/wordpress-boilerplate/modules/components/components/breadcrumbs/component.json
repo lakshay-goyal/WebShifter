@@ -1,0 +1,105 @@
+{
+  "id": "breadcrumbs",
+  "title": "Breadcrumbs",
+  "category": "navigation",
+  "description": "Show a page's position within a hierarchy with three surface treatments, three separators and an accessible mobile back link.",
+  "icon": "admin-links",
+  "keywords": ["breadcrumbs", "trail", "hierarchy", "parent", "navigation"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "plain",
+      "values": ["plain", "soft", "bordered"],
+      "description": "Surface treatment. Plain sits on the page, soft adds a quiet band, bordered adds an edge for toolbars and dense tables."
+    },
+    {
+      "name": "separator",
+      "label": "Separator",
+      "type": "string",
+      "default": "chevron",
+      "values": ["chevron", "slash", "dot"],
+      "description": "CSS-drawn separator between items. It never enters the link text or the accessible name."
+    },
+    {
+      "name": "collapse",
+      "label": "Collapse",
+      "type": "string",
+      "default": "none",
+      "values": ["none", "mobile"],
+      "description": "Below 48rem, hide the trail and show one back link to the parent category."
+    },
+    {
+      "name": "truncate",
+      "label": "Truncate labels",
+      "type": "boolean",
+      "default": false,
+      "description": "Clamp long ancestor labels to one line with an ellipsis; the full label stays in the accessibility tree."
+    },
+    {
+      "name": "current",
+      "label": "Mark last as current",
+      "type": "boolean",
+      "default": false,
+      "description": "Force the last item to be the current page even when it carries a URL. The last item is also marked current when no item sets current itself."
+    }
+  ],
+  "slots": {
+    "items": {
+      "label": "Items",
+      "type": "array",
+      "default": [
+        { "label": "Home", "url": "#" },
+        { "label": "Collections", "url": "#" },
+        { "label": "Totes", "url": "#" },
+        { "label": "Everyday canvas tote", "current": true }
+      ],
+      "control": "textarea",
+      "description": "Ordered trail, shortest first. Set current: true on the page being viewed."
+    },
+    "ariaLabel": {
+      "label": "Navigation label",
+      "type": "string",
+      "default": "Breadcrumb",
+      "control": "text",
+      "format": "text"
+    },
+    "backLabel": {
+      "label": "Fallback back label",
+      "type": "string",
+      "default": "Back",
+      "control": "text",
+      "format": "text",
+      "description": "Used by the mobile collapse when there is no ancestor item to link to."
+    },
+    "backUrl": {
+      "label": "Fallback back URL",
+      "type": "string",
+      "default": "#",
+      "control": "url",
+      "format": "url"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-breadcrumbs-gap", "default": "var(--agency-ui-space-2)", "affects": "space between items and before each separator" },
+    { "variable": "--agency-ui-breadcrumbs-font-size", "default": "var(--agency-ui-text-sm)", "affects": "trail type size" },
+    { "variable": "--agency-ui-breadcrumbs-separator-color", "default": "var(--agency-ui-color-text-muted)", "affects": "chevron, slash and dot separator colour" },
+    { "variable": "--agency-ui-breadcrumbs-link-color", "default": "var(--agency-ui-color-text-muted)", "affects": "ancestor link colour at rest" },
+    { "variable": "--agency-ui-breadcrumbs-link-color-hover", "default": "var(--agency-ui-color-text)", "affects": "ancestor link colour on hover and focus-visible" },
+    { "variable": "--agency-ui-breadcrumbs-current-color", "default": "var(--agency-ui-color-text)", "affects": "current page text colour" },
+    { "variable": "--agency-ui-breadcrumbs-current-weight", "default": "var(--agency-ui-weight-medium)", "affects": "current page weight" },
+    { "variable": "--agency-ui-breadcrumbs-radius", "default": "var(--agency-ui-radius-control)", "affects": "corner radius of soft, bordered and the mobile back link" },
+    { "variable": "--agency-ui-breadcrumbs-border-color", "default": "var(--agency-ui-color-border)", "affects": "edge of bordered and of the mobile back link" },
+    { "variable": "--agency-ui-breadcrumbs-padding-block", "default": "var(--agency-ui-space-2)", "affects": "block padding of the soft and bordered surfaces" },
+    { "variable": "--agency-ui-breadcrumbs-padding-inline", "default": "var(--agency-ui-space-3)", "affects": "inline padding of the soft and bordered surfaces" },
+    { "variable": "--agency-ui-breadcrumbs-label-max-inline-size", "default": "12rem", "affects": "visible width ceiling for a truncated label" },
+    { "variable": "--agency-ui-breadcrumbs-underline-offset", "default": "0.2em", "affects": "hover underline offset" }
+  ],
+  "examples": [
+    {},
+    { "variant": "soft", "separator": "slash" },
+    { "variant": "bordered", "collapse": "mobile", "truncate": true }
+  ]
+}

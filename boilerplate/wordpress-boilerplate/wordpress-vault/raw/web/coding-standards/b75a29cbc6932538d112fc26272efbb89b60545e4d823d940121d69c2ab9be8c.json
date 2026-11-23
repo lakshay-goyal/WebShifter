@@ -1,0 +1,15 @@
+{
+  "id": "coding-standards",
+  "requested_url": "https://developer.wordpress.org/coding-standards/wordpress-coding-standards/",
+  "retrieved_at": "2026-11-08T07:53:28.816226+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/coding-standards/wordpress-coding-standards/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "b75a29cbc6932538d112fc26272efbb89b60545e4d823d940121d69c2ab9be8c",
+  "title": "WordPress Coding Standards \u2013 Coding Standards Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 318,
+  "excerpt": "WordPress Coding Standards In this article Table of Contents Why have coding standards? Language-specific Standards Accessibility Standards Where do the",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

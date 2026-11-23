@@ -1,0 +1,16 @@
+{
+  "id": "action-scheduler",
+  "requested_url": "https://actionscheduler.org/usage/",
+  "retrieved_at": "2026-11-08T07:53:32.753414+00:00",
+  "status": 200,
+  "url": "https://actionscheduler.org/usage/",
+  "content_type": "text/html; charset=utf-8",
+  "last_modified": "Tue, 03 Nov 2026 15:53:10 GMT",
+  "etag": "\"6aea0366-67fe\"",
+  "sha256": "d4eb89b94456be96f53d2c72d6ff2d09f29b65f86511e9c320a558e7c7f1f27a",
+  "title": "Usage | Action Scheduler - Job Queue for WordPress",
+  "extracted_words": 0,
+  "excerpt": "",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror.",
+  "review_warning": "Check extraction: little main/article text found."
+}

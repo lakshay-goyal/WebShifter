@@ -1,0 +1,63 @@
+{
+  "id": "media-gallery",
+  "title": "Media gallery",
+  "description": "Responsive product or editorial media gallery.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "grid",
+      "values": [
+        "grid",
+        "stacked",
+        "featured"
+      ],
+      "description": "Equal grid, single-column story or a full-width lead image followed by a grid."
+    },
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "integer",
+      "default": 2,
+      "description": "columns presentation setting.",
+      "min": 1,
+      "max": 3
+    }
+  ],
+  "slots": {
+    "images": {
+      "type": "array",
+      "default": [],
+      "format": "text",
+      "label": "Content"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-media-gallery-gap",
+      "default": "1rem",
+      "affects": "Space between images"
+    },
+    {
+      "variable": "--agency-ui-media-gallery-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "Image corners"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "grid"
+    },
+    {
+      "variant": "stacked"
+    },
+    {
+      "variant": "featured"
+    }
+  ]
+}

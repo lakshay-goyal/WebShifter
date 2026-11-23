@@ -1,0 +1,187 @@
+/*
+ * Avatar — content/avatar
+ *
+ * Size, radius and ink come from hooks. The status dot is a decorative
+ * pseudo-element and the group variant stacks child avatars with an overlap
+ * ring. Every value can be overridden with --agency-ui-avatar-*.
+ */
+
+.agency-ui-avatar {
+  --agency-ui-avatar-size: 3rem;
+  --agency-ui-avatar-radius: var(--agency-ui-radius-pill);
+  --agency-ui-avatar-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-avatar-color: var(--agency-ui-color-text);
+  --agency-ui-avatar-font-size: var(--agency-ui-text-sm);
+  --agency-ui-avatar-font-weight: var(--agency-ui-weight-strong);
+  --agency-ui-avatar-status-color: var(--agency-ui-color-text-muted);
+  --agency-ui-avatar-status-size: 0.625rem;
+  --agency-ui-avatar-status-ring-width: var(--agency-ui-border-strong);
+  --agency-ui-avatar-status-ring-color: var(--agency-ui-color-surface);
+  --agency-ui-avatar-stack-overlap: calc(var(--agency-ui-avatar-size, 3rem) * -0.25);
+  --agency-ui-avatar-ring: var(--agency-ui-border-strong);
+  --agency-ui-avatar-ring-color: var(--agency-ui-color-surface);
+  --agency-ui-avatar-more-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-avatar-more-color: var(--agency-ui-color-text-muted);
+  --agency-ui-avatar-more-font-size: var(--agency-ui-avatar-font-size);
+  --agency-ui-avatar-more-radius: var(--agency-ui-radius-pill);
+  --agency-ui-avatar-size-xs: 1.5rem;
+  --agency-ui-avatar-size-sm: 2rem;
+  --agency-ui-avatar-size-md: 3rem;
+  --agency-ui-avatar-size-lg: 4rem;
+  --agency-ui-avatar-size-xl: 5rem;
+  --agency-ui-avatar-font-size-xs: 0.625rem;
+  --agency-ui-avatar-font-size-sm: 0.75rem;
+  --agency-ui-avatar-font-size-md: var(--agency-ui-text-sm);
+  --agency-ui-avatar-font-size-lg: var(--agency-ui-text-md);
+  --agency-ui-avatar-font-size-xl: var(--agency-ui-text-lg);
+  --agency-ui-avatar-status-size-xs: 0.375rem;
+  --agency-ui-avatar-status-size-sm: 0.5rem;
+  --agency-ui-avatar-status-size-md: 0.625rem;
+  --agency-ui-avatar-status-size-lg: 0.75rem;
+  --agency-ui-avatar-status-size-xl: 0.875rem;
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--agency-ui-avatar-size, 3rem);
+  block-size: var(--agency-ui-avatar-size, 3rem);
+  border-radius: var(--agency-ui-avatar-radius, var(--agency-ui-radius-pill));
+  background: var(--agency-ui-avatar-background, var(--agency-ui-color-surface-subtle));
+  color: var(--agency-ui-avatar-color, var(--agency-ui-color-text));
+  font-family: var(--agency-ui-font-body);
+  font-size: var(--agency-ui-avatar-font-size, var(--agency-ui-text-sm));
+  font-weight: var(--agency-ui-avatar-font-weight, var(--agency-ui-weight-strong));
+  line-height: var(--agency-ui-leading-control);
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+
+.agency-ui-avatar__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center;
+}
+
+.agency-ui-avatar__initials {
+  display: block;
+  min-inline-size: 0;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Shape ------------------------------------------------------------------ */
+
+.agency-ui-avatar[data-variant="square"] {
+  --agency-ui-avatar-radius: var(--agency-ui-radius-control);
+}
+
+/* Sizes ------------------------------------------------------------------ */
+
+.agency-ui-avatar[data-size="xs"] {
+  --agency-ui-avatar-size: var(--agency-ui-avatar-size-xs, 1.5rem);
+  --agency-ui-avatar-font-size: var(--agency-ui-avatar-font-size-xs, 0.625rem);
+  --agency-ui-avatar-status-size: var(--agency-ui-avatar-status-size-xs, 0.375rem);
+}
+
+.agency-ui-avatar[data-size="sm"] {
+  --agency-ui-avatar-size: var(--agency-ui-avatar-size-sm, 2rem);
+  --agency-ui-avatar-font-size: var(--agency-ui-avatar-font-size-sm, 0.75rem);
+  --agency-ui-avatar-status-size: var(--agency-ui-avatar-status-size-sm, 0.5rem);
+}
+
+.agency-ui-avatar[data-size="md"] {
+  --agency-ui-avatar-size: var(--agency-ui-avatar-size-md, 3rem);
+  --agency-ui-avatar-font-size: var(--agency-ui-avatar-font-size-md, var(--agency-ui-text-sm));
+  --agency-ui-avatar-status-size: var(--agency-ui-avatar-status-size-md, 0.625rem);
+}
+
+.agency-ui-avatar[data-size="lg"] {
+  --agency-ui-avatar-size: var(--agency-ui-avatar-size-lg, 4rem);
+  --agency-ui-avatar-font-size: var(--agency-ui-avatar-font-size-lg, var(--agency-ui-text-md));
+  --agency-ui-avatar-status-size: var(--agency-ui-avatar-status-size-lg, 0.75rem);
+}
+
+.agency-ui-avatar[data-size="xl"] {
+  --agency-ui-avatar-size: var(--agency-ui-avatar-size-xl, 5rem);
+  --agency-ui-avatar-font-size: var(--agency-ui-avatar-font-size-xl, var(--agency-ui-text-lg));
+  --agency-ui-avatar-status-size: var(--agency-ui-avatar-status-size-xl, 0.875rem);
+}
+
+/* Presence dot ----------------------------------------------------------- */
+
+.agency-ui-avatar[data-status]:not([data-status="none"])::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: var(--agency-ui-avatar-status-size, 0.625rem);
+  block-size: var(--agency-ui-avatar-status-size, 0.625rem);
+  border: var(--agency-ui-avatar-status-ring-width, var(--agency-ui-border-strong)) solid var(--agency-ui-avatar-status-ring-color, var(--agency-ui-color-surface));
+  border-radius: var(--agency-ui-radius-pill);
+  background: var(--agency-ui-avatar-status-color, var(--agency-ui-color-text-muted));
+}
+
+.agency-ui-avatar[data-status="online"] {
+  --agency-ui-avatar-status-color: var(--agency-ui-color-success);
+}
+
+.agency-ui-avatar[data-status="away"] {
+  --agency-ui-avatar-status-color: var(--agency-ui-color-warning);
+}
+
+.agency-ui-avatar[data-status="busy"] {
+  --agency-ui-avatar-status-color: var(--agency-ui-color-danger);
+}
+
+.agency-ui-avatar[data-status="offline"] {
+  --agency-ui-avatar-status-color: var(--agency-ui-color-text-muted);
+}
+
+/* Group / stack ---------------------------------------------------------- */
+
+.agency-ui-avatar[data-variant="group"] {
+  display: flex;
+  align-items: center;
+  inline-size: auto;
+  block-size: auto;
+  min-inline-size: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.agency-ui-avatar[data-variant="group"]::after {
+  content: none;
+}
+
+.agency-ui-avatar[data-variant="group"] > * {
+  flex: none;
+}
+
+.agency-ui-avatar[data-variant="group"] > * + * {
+  margin-inline-start: var(--agency-ui-avatar-stack-overlap, calc(var(--agency-ui-avatar-size, 3rem) * -0.25));
+  box-shadow: 0 0 0 var(--agency-ui-avatar-ring, var(--agency-ui-border-strong)) var(--agency-ui-avatar-ring-color, var(--agency-ui-color-surface));
+}
+
+.agency-ui-avatar__more {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--agency-ui-avatar-size, 3rem);
+  block-size: var(--agency-ui-avatar-size, 3rem);
+  border-radius: var(--agency-ui-avatar-more-radius, var(--agency-ui-radius-pill));
+  background: var(--agency-ui-avatar-more-background, var(--agency-ui-color-surface-subtle));
+  color: var(--agency-ui-avatar-more-color, var(--agency-ui-color-text-muted));
+  font-size: var(--agency-ui-avatar-more-font-size, var(--agency-ui-avatar-font-size, var(--agency-ui-text-sm)));
+  font-weight: var(--agency-ui-weight-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

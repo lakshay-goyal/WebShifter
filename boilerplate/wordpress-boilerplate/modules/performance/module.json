@@ -1,0 +1,108 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "performance",
+  "name": "Front-End Performance",
+  "version": "1.0.0",
+  "description": "Trims WordPress front-end overhead: emoji and embed scripts, asset version queries, dashicons, jQuery Migrate, heartbeat and optional WooCommerce block CSS.",
+  "category": "performance",
+  "type": "mu-plugin",
+  "entry": "performance.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["assets", "heartbeat", "cache", "woocommerce"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn the performance block on or off without removing it from the composition."
+    },
+    "disable_emojis": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable emoji scripts",
+      "description": "Remove the WordPress emoji detection script, styles and resource hint."
+    },
+    "disable_embeds": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable embed discovery",
+      "description": "Remove oEmbed discovery links, host JavaScript and the public oEmbed REST route."
+    },
+    "remove_query_strings": {
+      "type": "boolean",
+      "default": false,
+      "label": "Remove asset version queries",
+      "description": "Strip the ver query argument from front-end script and style URLs. Leave off if a CDN or proxy relies on it for cache busting."
+    },
+    "disable_dashicons_frontend": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable dashicons for guests",
+      "description": "Dequeue the dashicons stylesheet on the front end for logged-out visitors. Logged-in users keep it for the admin bar."
+    },
+    "disable_jquery_migrate": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable jQuery Migrate",
+      "description": "Remove jQuery Migrate from the front-end jQuery dependency chain. Admin and the editor are untouched."
+    },
+    "disable_heartbeat": {
+      "type": "boolean",
+      "default": false,
+      "label": "Disable front-end heartbeat",
+      "description": "Remove the Heartbeat API on the front end. Admin and the editor keep heartbeat so autosave and post locking continue to work."
+    },
+    "heartbeat_interval": {
+      "type": "integer",
+      "default": 60,
+      "minimum": 15,
+      "label": "Heartbeat interval",
+      "description": "Heartbeat interval in seconds for admin screens and the editor. Values below 15 are raised to 15."
+    },
+    "add_preconnect": {
+      "type": "array",
+      "default": [],
+      "label": "Preconnect hosts",
+      "description": "Absolute URLs added as preconnect and dns-prefetch resource hints, for example https://fonts.gstatic.com.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cache_headers": {
+      "type": "boolean",
+      "default": true,
+      "label": "Cache headers",
+      "description": "Send cache-control headers for anonymous GET HTML and no-store headers for logged-in, cart and checkout responses."
+    },
+    "disable_woocommerce_blocks_css": {
+      "type": "boolean",
+      "default": false,
+      "label": "Disable WooCommerce block CSS",
+      "description": "Dequeue WooCommerce Blocks styles outside cart and checkout. Only enable when the theme supplies equivalent styling."
+    }
+  },
+  "presets": {
+    "safe": {
+      "label": "Safe",
+      "description": "Conservative defaults that keep query strings and the admin editor untouched.",
+      "settings": {}
+    },
+    "aggressive": {
+      "label": "Aggressive",
+      "description": "Also strips asset version queries, disables front-end heartbeat and removes WooCommerce block CSS.",
+      "settings": {
+        "remove_query_strings": true,
+        "disable_heartbeat": true,
+        "heartbeat_interval": 120,
+        "disable_dashicons_frontend": true,
+        "disable_jquery_migrate": true,
+        "disable_woocommerce_blocks_css": true
+      }
+    }
+  }
+}

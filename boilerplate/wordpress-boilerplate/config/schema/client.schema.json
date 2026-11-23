@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agency.local/schema/client.json",
+  "title": "Agency client composition",
+  "description": "A client config selects service blocks and tunes their values. Use extends to inherit the agency baseline.",
+  "type": "object",
+  "required": ["name"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "extends": {
+      "type": "string",
+      "description": "Relative path to a parent config. Module lists and settings are merged."
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "modules": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Full module list for a root config. Client configs normally use include/exclude instead."
+    },
+    "include": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "exclude": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "presets": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Map of module id to preset name, for example { \"security\": \"strict\" }."
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "description": "Map of module id to setting overrides."
+    },
+    "notes": { "type": "string" }
+  }
+}

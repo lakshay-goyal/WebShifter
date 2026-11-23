@@ -1,0 +1,290 @@
+{
+  "id": "reviews-section",
+  "title": "Reviews section",
+  "category": "sections",
+  "description": "A caller-fed review region with rating summaries, distributions, verified and source metadata, media, explicit request states and URL-only actions or pagination.",
+  "icon": "star-filled",
+  "keywords": ["reviews", "ratings", "testimonials", "distribution", "verified", "review media"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Layout",
+      "type": "string",
+      "default": "summary",
+      "values": ["summary", "cards", "editorial"],
+      "description": "Summary-led review list, framed review cards or a story-led editorial grid."
+    },
+    {
+      "name": "state",
+      "label": "Request state",
+      "type": "string",
+      "default": "ready",
+      "values": ["ready", "loading", "error", "empty"],
+      "description": "Caller-controlled state. Precedence is loading, error, empty, then ready; ready with no valid reviews also resolves to empty."
+    },
+    {
+      "name": "average",
+      "label": "Average rating value",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "description": "Numeric score used only when a visible average score is also supplied; defaults never fabricate a rated product."
+    },
+    {
+      "name": "showSummary",
+      "label": "Show summary",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the score and distribution panel in ready state when summary data exists."
+    },
+    {
+      "name": "showDistribution",
+      "label": "Show distribution",
+      "type": "boolean",
+      "default": true,
+      "description": "Render caller-supplied rating distribution rows inside the summary."
+    },
+    {
+      "name": "showVerified",
+      "label": "Show verified metadata",
+      "type": "boolean",
+      "default": true,
+      "description": "Show a verified badge only for reviews explicitly marked verified by the caller."
+    },
+    {
+      "name": "showDates",
+      "label": "Show dates",
+      "type": "boolean",
+      "default": true,
+      "description": "Render supplied review dates and optional machine-readable datetime values."
+    },
+    {
+      "name": "showSources",
+      "label": "Show sources",
+      "type": "boolean",
+      "default": true,
+      "description": "Render caller-supplied source labels and optional source URLs."
+    },
+    {
+      "name": "showMedia",
+      "label": "Show review media",
+      "type": "boolean",
+      "default": true,
+      "description": "Render review image lists supplied by the caller."
+    },
+    {
+      "name": "showAction",
+      "label": "Show review action",
+      "type": "boolean",
+      "default": true,
+      "description": "Show the review action link in ready and empty states when both its label and URL are supplied."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Heading",
+      "type": "string",
+      "default": "Customer reviews",
+      "control": "text",
+      "format": "text",
+      "description": "Section heading; defaults contain no testimonial content."
+    },
+    "intro": {
+      "label": "Introduction",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "html",
+      "description": "Optional safe rich-text introduction."
+    },
+    "averageScore": {
+      "label": "Visible average score",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Locale-formatted average score. Empty suppresses the score and stars rather than displaying an invented zero rating."
+    },
+    "reviewCount": {
+      "label": "Review count",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Visible caller-formatted review count associated with the average."
+    },
+    "distribution": {
+      "label": "Rating distribution",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Ordered rows: stars from 1 to 5, non-negative count and optional percent. Missing percentages are derived from supplied counts; totals of zero produce empty bars."
+    },
+    "reviews": {
+      "label": "Reviews",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Review objects: author, rating, title, safe HTML body, date, optional datetime, verified, optional verifiedLabel, source, optional sourceUrl, and media objects with src, alt, width and height. No testimonials are provided by default."
+    },
+    "emptyLabel": {
+      "label": "Empty message",
+      "type": "string",
+      "default": "No reviews yet.",
+      "control": "text",
+      "format": "text",
+      "description": "Neutral message in empty state."
+    },
+    "loadingLabel": {
+      "label": "Loading message",
+      "type": "string",
+      "default": "Loading reviews…",
+      "control": "text",
+      "format": "text",
+      "description": "Polite status announcement in loading state. The caller owns the request."
+    },
+    "errorMessage": {
+      "label": "Error message",
+      "type": "string",
+      "default": "Reviews could not be loaded.",
+      "control": "text",
+      "format": "text",
+      "description": "Caller-controlled error explanation shown instead of summary or review content."
+    },
+    "actionLabel": {
+      "label": "Review action label",
+      "type": "string",
+      "default": "Write a review",
+      "control": "text",
+      "format": "text",
+      "description": "Label for an optional URL-only action."
+    },
+    "actionUrl": {
+      "label": "Review action URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Destination for the review action. No form, submission or authentication behavior is created."
+    },
+    "retryLabel": {
+      "label": "Retry label",
+      "type": "string",
+      "default": "Try again",
+      "control": "text",
+      "format": "text",
+      "description": "Label for an optional error-state destination."
+    },
+    "retryUrl": {
+      "label": "Retry URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Caller-provided error recovery URL; no automatic request or retry is performed."
+    },
+    "previousLabel": {
+      "label": "Previous page label",
+      "type": "string",
+      "default": "Previous reviews",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible label for the optional previous-page URL."
+    },
+    "previousUrl": {
+      "label": "Previous page URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Previous review page destination supplied by the caller."
+    },
+    "nextLabel": {
+      "label": "Next page label",
+      "type": "string",
+      "default": "More reviews",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible label for the optional next-page URL."
+    },
+    "nextUrl": {
+      "label": "Next page URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Next review page destination supplied by the caller."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-reviews-section-gap", "default": "var(--agency-ui-space-6)", "affects": "space between summary, reviews and pagination" },
+    { "variable": "--agency-ui-reviews-section-summary-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "summary panel background" },
+    { "variable": "--agency-ui-reviews-section-summary-radius", "default": "var(--agency-ui-radius-card)", "affects": "summary panel and review card radius" },
+    { "variable": "--agency-ui-reviews-section-average-size", "default": "var(--agency-ui-text-3xl)", "affects": "visible average score scale" },
+    { "variable": "--agency-ui-reviews-section-bar-height", "default": "var(--agency-ui-space-2)", "affects": "distribution bar height" },
+    { "variable": "--agency-ui-reviews-section-bar-color", "default": "var(--agency-ui-color-rating)", "affects": "filled distribution bars" },
+    { "variable": "--agency-ui-reviews-section-bar-track", "default": "var(--agency-ui-color-surface)", "affects": "distribution bar tracks" },
+    { "variable": "--agency-ui-reviews-section-border", "default": "var(--agency-ui-color-border)", "affects": "review and card separators" },
+    { "variable": "--agency-ui-reviews-section-muted", "default": "var(--agency-ui-color-text-muted)", "affects": "review metadata and state copy" },
+    { "variable": "--agency-ui-reviews-section-media-size", "default": "var(--agency-ui-space-16)", "affects": "review media thumbnail square size" },
+    { "variable": "--agency-ui-reviews-section-card-padding", "default": "var(--agency-ui-card-padding)", "affects": "summary and review card padding" },
+    { "variable": "--agency-ui-reviews-section-title-size", "default": "var(--agency-ui-text-2xl)", "affects": "section title scale" }
+  ],
+  "examples": [
+    {
+      "variant": "summary",
+      "state": "ready",
+      "title": "Example reviews",
+      "average": 4.5,
+      "averageScore": "4.5",
+      "reviewCount": "2 example reviews",
+      "distribution": [
+        { "stars": 5, "count": 1, "percent": 50 },
+        { "stars": 4, "count": 1, "percent": 50 }
+      ],
+      "reviews": [
+        {
+          "author": "Example reviewer A",
+          "rating": 5,
+          "title": "Example review title",
+          "body": "<p>Example-only review content supplied to the component.</p>",
+          "date": "Example date",
+          "verified": true,
+          "source": "Example source",
+          "media": []
+        },
+        {
+          "author": "Example reviewer B",
+          "rating": 4,
+          "title": "Second example review",
+          "body": "<p>No production defaults are derived from this example.</p>",
+          "date": "Example date",
+          "verified": false,
+          "source": "Example source",
+          "media": []
+        }
+      ]
+    },
+    {
+      "variant": "cards",
+      "state": "empty",
+      "reviews": [],
+      "actionLabel": "Write a review",
+      "actionUrl": "#review_form"
+    },
+    {
+      "variant": "editorial",
+      "state": "loading",
+      "reviews": []
+    },
+    {
+      "state": "error",
+      "reviews": [],
+      "retryLabel": "Return to reviews",
+      "retryUrl": "#reviews"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "theme-json-variations",
+  "requested_url": "https://developer.wordpress.org/themes/global-settings-and-styles/style-variations/",
+  "retrieved_at": "2026-11-08T07:53:12.211944+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/global-settings-and-styles/style-variations/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "00ada21f6a3760a7346b86c20b22c42024385683e2b1ec6ca3a22fbdfc5dc4a0",
+  "title": "Style Variations \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 831,
+  "excerpt": "Style Variations In this article Table of Contents What are style variations? Adding custom style variations Style variations vs. child",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

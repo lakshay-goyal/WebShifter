@@ -1,0 +1,200 @@
+{
+  "id": "dialog",
+  "title": "Dialog",
+  "category": "overlays",
+  "description": "Ask for a bounded decision above the page with standard, compact, wide, media and confirm appearances.",
+  "icon": "welcome-comments",
+  "keywords": ["modal", "popup", "overlay", "confirm", "quick view", "lightbox"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "standard",
+      "values": ["standard", "compact", "wide", "media", "confirm"],
+      "description": "Appearance and default width. compact and confirm tighten padding, media removes it for a full-bleed image column."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md", "lg", "small", "medium", "large"],
+      "description": "Width preset: 26rem, 34rem or 46rem. small, medium and large are accepted aliases. Overrides the variant width while the variant keeps its padding and layout."
+    },
+    {
+      "name": "showClose",
+      "label": "Show close control",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the icon close button in the header. Keep a Cancel action in the footer when this is off."
+    },
+    {
+      "name": "iconName",
+      "label": "Confirmation icon",
+      "type": "string",
+      "default": "warning",
+      "control": "icon",
+      "description": "Trusted icon shown in the round badge for the confirm appearance."
+    },
+    {
+      "name": "closeIcon",
+      "label": "Close icon",
+      "type": "string",
+      "default": "close",
+      "control": "icon",
+      "description": "Trusted icon used by the close control."
+    },
+    {
+      "name": "presentation",
+      "label": "Presentation",
+      "type": "string",
+      "default": "inline",
+      "values": ["inline", "overlay"],
+      "description": "Inline renders a static visual fixture in the page flow. overlay positions the surface above the page with the backdrop scrim; the application still owns focus trapping and dismissal."
+    }
+  ],
+  "slots": {
+    "eyebrow": {
+      "label": "Eyebrow",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional overline above the title, such as Quick view or Step 2."
+    },
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Delivery information",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible name of the dialog through aria-labelledby."
+    },
+    "description": {
+      "label": "Description",
+      "type": "string",
+      "default": "Estimated from your delivery address.",
+      "control": "text",
+      "format": "text",
+      "description": "Short supporting sentence referenced by aria-describedby."
+    },
+    "body": {
+      "label": "Body",
+      "type": "string",
+      "default": "<p>Standard delivery arrives in 3-5 business days. Express options depend on your location and appear at checkout.</p>",
+      "control": "textarea",
+      "format": "html",
+      "description": "Dialog content. Long bodies scroll inside the surface."
+    },
+    "primaryLabel": {
+      "label": "Primary action",
+      "type": "string",
+      "default": "Got it",
+      "control": "text",
+      "format": "text",
+      "description": "Affirmative footer action. The confirm appearance uses the danger button variant."
+    },
+    "secondaryLabel": {
+      "label": "Secondary action",
+      "type": "string",
+      "default": "Cancel",
+      "control": "text",
+      "format": "text",
+      "description": "Optional footer dismissal action, shown before the primary action."
+    },
+    "closeLabel": {
+      "label": "Close label",
+      "type": "string",
+      "default": "Close dialog",
+      "control": "text",
+      "format": "text",
+      "description": "Accessible name for the icon close control."
+    },
+    "price": {
+      "label": "Price",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Current price line used by quick view and order summaries."
+    },
+    "comparePrice": {
+      "label": "Compare-at price",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional compare-at price shown as a strikethrough after the price."
+    },
+    "meta": {
+      "label": "Meta",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Muted variant, stock or option line."
+    },
+    "mediaUrl": {
+      "label": "Media URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Image used by the media appearance. Falls back to a decorative bag icon when empty."
+    },
+    "mediaAlt": {
+      "label": "Media alternative text",
+      "type": "string",
+      "default": "Product image",
+      "control": "text",
+      "format": "text",
+      "description": "Alternative text for the media appearance image."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-dialog-width", "default": "34rem", "affects": "maximum inline size; variants and sizes set it" },
+    { "variable": "--agency-ui-dialog-max-block-size", "default": "calc(100dvh - var(--agency-ui-space-8))", "affects": "height cap before the body scrolls" },
+    { "variable": "--agency-ui-dialog-radius", "default": "var(--agency-ui-radius-card)", "affects": "corner radius; the media visual copies it" },
+    { "variable": "--agency-ui-dialog-padding", "default": "var(--agency-ui-card-padding)", "affects": "inner spacing; compact, confirm and media override it" },
+    { "variable": "--agency-ui-dialog-media-padding", "default": "var(--agency-ui-card-padding)", "affects": "inner spacing of the media summary column" },
+    { "variable": "--agency-ui-dialog-icon-size", "default": "2.5rem", "affects": "round confirmation badge diameter" },
+    { "variable": "--agency-ui-dialog-icon-color", "default": "var(--agency-ui-color-danger)", "affects": "confirmation badge ink and tinted wash" },
+    { "variable": "--agency-ui-dialog-backdrop", "default": "color-mix(in srgb, var(--agency-ui-color-text) 55%, transparent)", "affects": "backdrop scrim used by the overlay presentation" },
+    { "variable": "--agency-ui-dialog-background", "default": "var(--agency-ui-color-surface)", "affects": "surface fill" },
+    { "variable": "--agency-ui-dialog-color", "default": "var(--agency-ui-color-text)", "affects": "surface ink" },
+    { "variable": "--agency-ui-dialog-shadow", "default": "var(--agency-ui-shadow-lg)", "affects": "surface elevation" },
+    { "variable": "--agency-ui-dialog-z-index", "default": "var(--agency-ui-z-dialog)", "affects": "stacking order in the overlay presentation" }
+  ],
+  "examples": [
+    {
+      "label": "Standard dialog",
+      "variant": "standard",
+      "title": "Delivery information",
+      "description": "Estimated from your delivery address.",
+      "primaryLabel": "Got it"
+    },
+    {
+      "label": "Remove confirmation",
+      "variant": "confirm",
+      "title": "Remove this item?",
+      "description": "Everyday canvas tote leaves your bag.",
+      "body": "<p>The line leaves your bag immediately after you confirm. You can add it again from the product page.</p>",
+      "secondaryLabel": "Keep item",
+      "primaryLabel": "Remove",
+      "iconName": "trash"
+    },
+    {
+      "label": "Quick view",
+      "variant": "media",
+      "eyebrow": "Quick view",
+      "title": "Everyday canvas tote",
+      "description": "Size: One size · Colour: Forest.",
+      "price": "USD 32.00",
+      "comparePrice": "USD 40.00",
+      "primaryLabel": "Add to cart",
+      "secondaryLabel": "View full details"
+    }
+  ]
+}

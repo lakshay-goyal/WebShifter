@@ -1,0 +1,80 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "privacy",
+  "name": "Privacy & Retention",
+  "version": "1.0.0",
+  "description": "Gravatar opt-out, scheduled order personal-data anonymisation, form-submission retention, comment IP scrubbing and WordPress privacy exporter/eraser integration.",
+  "category": "operations",
+  "type": "mu-plugin",
+  "entry": "privacy.php",
+  "requires": ["core"],
+  "recommends": ["woocommerce", "forms"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["privacy", "gdpr", "retention", "anonymisation"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Apply the privacy and retention policy."
+    },
+    "anonymize_orders_after_days": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "label": "Anonymise orders after (days)",
+      "description": "Irreversibly replace personal order fields on orders older than this. 0 disables. Order totals and line items are retained for accounting."
+    },
+    "disable_gravatar": {
+      "type": "boolean",
+      "default": false,
+      "label": "Disable Gravatar",
+      "description": "Return no avatar URL and no avatar markup, preventing requests to gravatar.com."
+    },
+    "retention_days": {
+      "type": "integer",
+      "default": 365,
+      "minimum": 1,
+      "label": "Submission retention (days)",
+      "description": "Delete agency_submission posts older than this and scrub comment IP/user-agent data older than this."
+    },
+    "policy_page_slug": {
+      "type": "string",
+      "default": "privacy-policy",
+      "label": "Privacy policy page slug",
+      "description": "Published page used by get_privacy_policy_url(). Empty leaves WordPress's own setting in place."
+    },
+    "anonymize_comments": {
+      "type": "boolean",
+      "default": false,
+      "label": "Anonymise comments",
+      "description": "Do not store comment IP addresses or user agents, and scrub old values daily after retention_days."
+    },
+    "export_requests": {
+      "type": "boolean",
+      "default": true,
+      "label": "Privacy export/erase tools",
+      "description": "Register form-submission data exporters and erasers with WordPress's privacy tools."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    },
+    "gdpr": {
+      "label": "GDPR",
+      "description": "Aggressive retention: anonymise orders after a year, remove Gravatars, scrub comments and keep export tools on.",
+      "settings": {
+        "anonymize_orders_after_days": 365,
+        "disable_gravatar": true,
+        "retention_days": 180,
+        "anonymize_comments": true,
+        "export_requests": true
+      }
+    }
+  }
+}

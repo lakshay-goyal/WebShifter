@@ -1,0 +1,180 @@
+/*
+ * Purchase options — commerce/purchase-options
+ *
+ * Native radios remain visible and operable. Selection only updates ordinary
+ * form state; no script, billing language or recurring-payment behavior is added.
+ */
+
+.agency-ui-purchase-options {
+  --agency-ui-purchase-options-gap: var(--agency-ui-space-3);
+  --agency-ui-purchase-options-option-padding: var(--agency-ui-space-4);
+  --agency-ui-purchase-options-option-radius: var(--agency-ui-radius-card);
+  --agency-ui-purchase-options-border: var(--agency-ui-color-border);
+  --agency-ui-purchase-options-selected-border: var(--agency-ui-color-action);
+  --agency-ui-purchase-options-selected-background: var(--agency-ui-color-accent-subtle);
+  --agency-ui-purchase-options-description-color: var(--agency-ui-color-text-muted);
+  --agency-ui-purchase-options-price-size: var(--agency-ui-text-lg);
+  --agency-ui-purchase-options-radio-size: var(--agency-ui-space-4);
+  --agency-ui-purchase-options-disabled-opacity: 0.62;
+
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--agency-ui-color-text);
+  font-family: var(--agency-ui-font-body);
+}
+
+.agency-ui-purchase-options__legend {
+  padding: 0;
+  font-size: var(--agency-ui-text-md);
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-heading);
+}
+
+.agency-ui-purchase-options__list {
+  display: grid;
+  gap: var(--agency-ui-purchase-options-gap);
+  margin-block-start: var(--agency-ui-space-3);
+}
+
+.agency-ui-purchase-options__option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--agency-ui-space-3);
+  align-items: start;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: var(--agency-ui-purchase-options-option-padding);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-purchase-options-border);
+  border-radius: var(--agency-ui-purchase-options-option-radius);
+  background: var(--agency-ui-color-surface);
+  color: var(--agency-ui-color-text);
+  cursor: pointer;
+  transition:
+    border-color var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    background var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-purchase-options__option:hover {
+  border-color: var(--agency-ui-color-border-strong);
+}
+
+.agency-ui-purchase-options__option:has(.agency-ui-purchase-options__radio:checked) {
+  border-color: var(--agency-ui-purchase-options-selected-border);
+  background: var(--agency-ui-purchase-options-selected-background);
+  box-shadow: inset 0 0 0 var(--agency-ui-border-thin) var(--agency-ui-purchase-options-selected-border);
+}
+
+.agency-ui-purchase-options__option:has(.agency-ui-purchase-options__radio:disabled) {
+  opacity: var(--agency-ui-purchase-options-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.agency-ui-purchase-options__radio {
+  flex: none;
+  inline-size: var(--agency-ui-purchase-options-radio-size);
+  block-size: var(--agency-ui-purchase-options-radio-size);
+  margin: var(--agency-ui-space-1) 0 0;
+  accent-color: var(--agency-ui-purchase-options-selected-border);
+  cursor: inherit;
+}
+
+.agency-ui-purchase-options__option:has(.agency-ui-purchase-options__radio:focus-visible) {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-purchase-options__radio:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-purchase-options__content,
+.agency-ui-purchase-options__heading {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.agency-ui-purchase-options__content {
+  flex-direction: column;
+  gap: var(--agency-ui-space-1);
+}
+
+.agency-ui-purchase-options__heading {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--agency-ui-space-2);
+}
+
+.agency-ui-purchase-options__label {
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-control);
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-purchase-options__description,
+.agency-ui-purchase-options__meta,
+.agency-ui-purchase-options__note,
+.agency-ui-purchase-options__empty {
+  color: var(--agency-ui-purchase-options-description-color);
+  font-size: var(--agency-ui-text-sm);
+  line-height: var(--agency-ui-leading-body);
+}
+
+.agency-ui-purchase-options__note :first-child {
+  margin-block-start: 0;
+}
+
+.agency-ui-purchase-options__note :last-child {
+  margin-block-end: 0;
+}
+
+.agency-ui-purchase-options__price {
+  max-inline-size: 100%;
+  font-size: var(--agency-ui-purchase-options-price-size);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-purchase-options__empty,
+.agency-ui-purchase-options__note {
+  margin-block: var(--agency-ui-space-3) 0;
+  margin-inline: 0;
+}
+
+.agency-ui-purchase-options[data-variant="compact"] {
+  --agency-ui-purchase-options-gap: var(--agency-ui-space-1);
+  --agency-ui-purchase-options-option-padding: var(--agency-ui-space-2);
+  --agency-ui-purchase-options-option-radius: var(--agency-ui-radius-control);
+}
+
+.agency-ui-purchase-options[data-variant="compact"] .agency-ui-purchase-options__option {
+  align-items: center;
+}
+
+.agency-ui-purchase-options[data-variant="compact"] .agency-ui-purchase-options__radio {
+  margin-block-start: 0;
+}
+
+.agency-ui-purchase-options[data-variant="compact"] .agency-ui-purchase-options__price {
+  font-size: var(--agency-ui-text-md);
+}
+
+@media (max-width: 32rem) {
+  .agency-ui-purchase-options__option {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .agency-ui-purchase-options__price {
+    grid-column: 2;
+    text-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-purchase-options__option {
+    transition: none;
+  }
+}

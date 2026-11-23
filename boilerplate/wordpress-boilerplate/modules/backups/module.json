@@ -1,0 +1,76 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "backups",
+  "name": "Backups Policy",
+  "version": "1.0.0",
+  "description": "Configuration-only backup policy consumed by infrastructure/scripts/backup.sh, the deployment runbook and external schedulers. Contains no PHP.",
+  "category": "operations",
+  "type": "config",
+  "entry": "",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["backups", "retention", "operations", "disaster-recovery"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Policy enabled",
+      "description": "Whether the deployment should schedule and monitor backups. This is a declaration for infrastructure, not a PHP switch."
+    },
+    "schedule": {
+      "type": "string",
+      "default": "daily",
+      "enum": ["hourly", "twicedaily", "daily", "weekly"],
+      "label": "Schedule",
+      "description": "Cadence the runbook maps to cron, systemd or a platform scheduler."
+    },
+    "retention_days": {
+      "type": "integer",
+      "default": 14,
+      "minimum": 1,
+      "label": "Retention (days)",
+      "description": "How long local and remote backup artifacts are kept before deletion or lifecycle expiry."
+    },
+    "include_uploads": {
+      "type": "boolean",
+      "default": true,
+      "label": "Include uploads",
+      "description": "Include the WordPress uploads directory in the archive. Disabling it requires a separate media backup."
+    },
+    "destination": {
+      "type": "string",
+      "default": "local",
+      "enum": ["local", "s3", "remote"],
+      "label": "Destination",
+      "description": "Where artifacts are stored after the local run: local disk, an S3-compatible bucket or a remote host."
+    },
+    "s3_bucket": {
+      "type": "string",
+      "default": "",
+      "label": "S3 bucket",
+      "description": "Bucket used when destination is s3, for example s3://agency-backups/atelier-store/."
+    },
+    "s3_prefix": {
+      "type": "string",
+      "default": "backups/",
+      "label": "S3 prefix",
+      "description": "Key prefix inside the bucket. Keep one prefix per client/site."
+    },
+    "notify_email": {
+      "type": "string",
+      "default": "",
+      "label": "Notification email",
+      "description": "Address alerted when a scheduled backup fails or retention cleanup removes artifacts."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "wp-query",
+  "requested_url": "https://developer.wordpress.org/reference/classes/wp_query/",
+  "retrieved_at": "2026-11-08T07:52:53.941583+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/classes/wp_query/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "ca0f96f944377fe8f4dbad006795370a5114e66ceb5c752d196da65b45761768",
+  "title": "WP_Query \u2013 Class | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 33232,
+  "excerpt": "class WP_Query {} In this article Table of Contents More Information Usage Standard Loop Standard Loop (Alternate) Multiple Loops Properties",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

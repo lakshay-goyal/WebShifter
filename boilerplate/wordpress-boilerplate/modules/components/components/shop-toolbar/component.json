@@ -1,0 +1,265 @@
+{
+  "id": "shop-toolbar",
+  "title": "Shop toolbar",
+  "category": "sections",
+  "description": "The results bar above a catalogue: result count, filter trigger, sort select, grid/list view switch and removable active-filter chips.",
+  "icon": "filter",
+  "keywords": [
+    "toolbar",
+    "sort",
+    "results",
+    "filter chips",
+    "view switch",
+    "catalogue"
+  ],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "compact",
+        "panel"
+      ],
+      "description": "Standard, dense or framed sort and filter toolbar; sticky remains independent."
+    },
+    {
+      "name": "sticky",
+      "label": "Sticky",
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the toolbar pinned below the header while the customer scrolls."
+    },
+    {
+      "name": "showCount",
+      "label": "Show result count",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the result count on the leading edge."
+    },
+    {
+      "name": "showSort",
+      "label": "Show sort",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the native sort select."
+    },
+    {
+      "name": "showView",
+      "label": "Show view switch",
+      "type": "boolean",
+      "default": true,
+      "description": "Render grid and list view links."
+    },
+    {
+      "name": "showActive",
+      "label": "Show active filters",
+      "type": "boolean",
+      "default": true,
+      "description": "Render removable chips for active filters."
+    },
+    {
+      "name": "showFiltersButton",
+      "label": "Show filters button",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the filter trigger used by the sidebar or mobile drawer."
+    }
+  ],
+  "slots": {
+    "resultLabel": {
+      "label": "Result label",
+      "type": "string",
+      "default": "24 products",
+      "control": "text",
+      "format": "text"
+    },
+    "sortLabel": {
+      "label": "Sort label",
+      "type": "string",
+      "default": "Sort by",
+      "control": "text",
+      "format": "text"
+    },
+    "sortOptions": {
+      "label": "Sort options",
+      "type": "array",
+      "default": [
+        {
+          "value": "featured",
+          "label": "Featured",
+          "selected": true
+        },
+        {
+          "value": "newest",
+          "label": "Newest",
+          "selected": false
+        },
+        {
+          "value": "price-asc",
+          "label": "Price: low to high",
+          "selected": false
+        },
+        {
+          "value": "price-desc",
+          "label": "Price: high to low",
+          "selected": false
+        }
+      ],
+      "control": "json",
+      "description": "Sort option objects as JSON: value, label and selected."
+    },
+    "view": {
+      "label": "Current view",
+      "type": "string",
+      "default": "grid",
+      "values": [
+        "grid",
+        "list"
+      ],
+      "description": "Active view. The matching view option is marked current."
+    },
+    "viewOptions": {
+      "label": "View options",
+      "type": "array",
+      "default": [
+        {
+          "value": "grid",
+          "label": "Grid",
+          "icon": "grid",
+          "selected": true,
+          "url": "/shop?view=grid"
+        },
+        {
+          "value": "list",
+          "label": "List",
+          "icon": "list",
+          "selected": false,
+          "url": "/shop?view=list"
+        }
+      ],
+      "control": "json",
+      "description": "View option objects as JSON: value, label, trusted icon, selected and url."
+    },
+    "hiddenFields": {
+      "label": "Hidden query fields",
+      "type": "array",
+      "default": [],
+      "control": "json",
+      "description": "Hidden input objects as JSON: name and value. Preserves active filters when the sort form submits."
+    },
+    "active": {
+      "label": "Active filters",
+      "type": "array",
+      "default": [
+        {
+          "key": "category",
+          "label": "Bags",
+          "value": "bags",
+          "removeUrl": "/shop"
+        }
+      ],
+      "control": "json",
+      "description": "Active filter chips as JSON: key, label, value and removeUrl."
+    },
+    "filtersUrl": {
+      "label": "Filters URL",
+      "type": "string",
+      "default": "#filters",
+      "control": "url",
+      "format": "url"
+    },
+    "filtersLabel": {
+      "label": "Filters label",
+      "type": "string",
+      "default": "Filters",
+      "control": "text",
+      "format": "text"
+    },
+    "clearUrl": {
+      "label": "Clear URL",
+      "type": "string",
+      "default": "/shop",
+      "control": "url",
+      "format": "url"
+    },
+    "clearLabel": {
+      "label": "Clear label",
+      "type": "string",
+      "default": "Clear",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-shop-toolbar-gap",
+      "default": "var(--agency-ui-space-3)",
+      "affects": "space between toolbar groups"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-padding-y",
+      "default": "var(--agency-ui-space-3)",
+      "affects": "vertical padding"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-padding-x",
+      "default": "0",
+      "affects": "inline padding"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-border",
+      "default": "var(--agency-ui-color-border)",
+      "affects": "bottom rule and chip frame"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-background",
+      "default": "var(--agency-ui-color-surface)",
+      "affects": "sticky surface fill"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-chip-radius",
+      "default": "var(--agency-ui-radius-pill)",
+      "affects": "active filter chip radius"
+    },
+    {
+      "variable": "--agency-ui-shop-toolbar-label-color",
+      "default": "var(--agency-ui-color-text-muted)",
+      "affects": "result and sort label ink"
+    }
+  ],
+  "examples": [
+    {
+      "sticky": false,
+      "resultLabel": "24 products"
+    },
+    {
+      "sticky": true,
+      "showView": false,
+      "resultLabel": "8 results"
+    },
+    {
+      "showFiltersButton": false,
+      "showActive": false,
+      "resultLabel": "All products"
+    },
+    {
+      "sticky": false,
+      "resultLabel": "24 products",
+      "variant": "default"
+    },
+    {
+      "sticky": false,
+      "resultLabel": "24 products",
+      "variant": "compact"
+    },
+    {
+      "sticky": false,
+      "resultLabel": "24 products",
+      "variant": "panel"
+    }
+  ]
+}

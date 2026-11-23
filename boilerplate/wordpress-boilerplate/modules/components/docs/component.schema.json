@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agency.local/schema/component.json",
+  "title": "Agency UI component manifest",
+  "description": "Public contract for one component in modules/components/components/<id>/component.json.",
+  "type": "object",
+  "required": ["id", "title", "category", "description", "props", "slots"],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "category": {
+      "enum": ["actions", "forms", "navigation", "feedback", "content", "commerce", "sections", "overlays"]
+    },
+    "description": { "type": "string", "minLength": 10 },
+    "icon": { "type": "string" },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "version": { "type": "string" },
+    "props": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "slots": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": { "$ref": "#/$defs/entry" }
+        },
+        {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/entry" }
+        }
+      ]
+    },
+    "customization": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["variable", "affects"],
+        "properties": {
+          "variable": { "type": "string", "pattern": "^--[a-z0-9-]+$" },
+          "default": { "type": "string" },
+          "affects": { "type": "string" }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "supports": { "type": "object" }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["type", "default"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]*$" },
+        "label": { "type": "string" },
+        "type": {
+          "enum": ["string", "boolean", "integer", "number", "array", "object"]
+        },
+        "default": {},
+        "values": {
+          "type": "array",
+          "items": { "type": ["string", "number", "boolean"] }
+        },
+        "description": { "type": "string" },
+        "control": { "type": "string" },
+        "format": {
+          "enum": ["text", "html", "form", "url", "attr"]
+        },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "step": { "type": "number" },
+        "required": { "type": "boolean" }
+      }
+    }
+  }
+}

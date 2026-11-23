@@ -1,0 +1,228 @@
+{
+  "id": "cart-item",
+  "title": "Cart item",
+  "category": "commerce",
+  "description": "Describe one identifiable cart line with media, options, quantity, price, remove action and busy, failed or unavailable states.",
+  "icon": "cart",
+  "keywords": ["cart", "basket", "line item", "checkout", "quantity", "remove"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "row",
+      "values": ["row", "compact", "panel", "mini"],
+      "description": "Frame for a cart page row, a drawer line, a card or a cart popup line."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "updating", "failed", "unavailable", "removed"],
+      "description": "Mutation and availability state. busy, failed and unavailable states keep the line readable and explain themselves in text."
+    },
+    {
+      "name": "lineKey",
+      "label": "Cart line key",
+      "type": "string",
+      "default": "",
+      "description": "Stable platform cart-line identifier. Every action targets this key, not the product."
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "type": "number",
+      "default": 2,
+      "min": 0,
+      "max": 999,
+      "step": 1,
+      "description": "Server-confirmed quantity used by the selector, the mini unit line and the quantity data element."
+    },
+    {
+      "name": "min",
+      "label": "Minimum quantity",
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 999,
+      "step": 1,
+      "description": "Lower bound passed to the quantity selector."
+    },
+    {
+      "name": "max",
+      "label": "Maximum quantity",
+      "type": "number",
+      "default": 10,
+      "min": 1,
+      "max": 9999,
+      "step": 1,
+      "description": "Upper bound passed to the quantity selector. Use the real stock limit."
+    },
+    {
+      "name": "savedForLater",
+      "label": "Saved for later",
+      "type": "boolean",
+      "default": false,
+      "description": "Marks a saved line and hides the save action. The adapter owns moving the line."
+    },
+    {
+      "name": "options",
+      "label": "Options",
+      "type": "array",
+      "default": [
+        { "label": "Size", "value": "M" },
+        { "label": "Colour", "value": "Black" }
+      ],
+      "description": "Structured option pairs as JSON. When empty the variantText slot supplies one free-form line."
+    },
+    {
+      "name": "showQuantitySelector",
+      "label": "Show quantity selector",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the composed quantity selector. Turn off for a read-only recap and show the quantity text instead."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Everyday canvas tote",
+      "control": "text",
+      "format": "text"
+    },
+    "url": {
+      "label": "Product URL",
+      "type": "string",
+      "default": "/shop/everyday-canvas-tote",
+      "control": "url",
+      "format": "url"
+    },
+    "imageSrc": {
+      "label": "Image URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url"
+    },
+    "imageAlt": {
+      "label": "Image alternative text",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Leave empty for a decorative thumbnail; the title link names the line."
+    },
+    "variantText": {
+      "label": "Variant text",
+      "type": "string",
+      "default": "Size: M · Colour: Black",
+      "control": "text",
+      "format": "text",
+      "description": "Free-form configuration line used when the options array is empty."
+    },
+    "unitPrice": {
+      "label": "Unit price",
+      "type": "string",
+      "default": "USD 32.00",
+      "control": "text",
+      "format": "text",
+      "description": "Unit amount for the mini quantity line."
+    },
+    "priceCurrent": {
+      "label": "Line total",
+      "type": "string",
+      "default": "USD 64.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceValue": {
+      "label": "Line total value",
+      "type": "string",
+      "default": "64.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceCompare": {
+      "label": "Compare price",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text"
+    },
+    "priceOff": {
+      "label": "Discount flag",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text"
+    },
+    "delivery": {
+      "label": "Delivery line",
+      "type": "string",
+      "default": "Arrives Tue 27 Oct (sample)",
+      "control": "text",
+      "format": "text"
+    },
+    "note": {
+      "label": "Note",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional line message. Failed, unavailable and removed states supply honest fallback copy when this is empty."
+    },
+    "quantityPrefix": {
+      "label": "Quantity prefix",
+      "type": "string",
+      "default": "Qty",
+      "control": "text",
+      "format": "text"
+    },
+    "quantityLabel": {
+      "label": "Quantity control label",
+      "type": "string",
+      "default": "Quantity",
+      "control": "text",
+      "format": "text"
+    },
+    "saveLabel": {
+      "label": "Save action",
+      "type": "string",
+      "default": "Save for later",
+      "control": "text",
+      "format": "text"
+    },
+    "removeLabel": {
+      "label": "Remove label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional accessible override. When empty the label names the product."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-cart-item-image-size", "default": "6rem", "affects": "square media size; compact and mini set 3.5rem" },
+    { "variable": "--agency-ui-cart-item-gap", "default": "var(--agency-ui-space-3)", "affects": "gap between media, details and actions" },
+    { "variable": "--agency-ui-cart-item-padding-block", "default": "var(--agency-ui-row-padding-y)", "affects": "vertical padding of a line" },
+    { "variable": "--agency-ui-cart-item-radius", "default": "var(--agency-ui-radius-control)", "affects": "media corner radius" },
+    { "variable": "--agency-ui-cart-item-border-color", "default": "var(--agency-ui-color-border)", "affects": "separator and panel border colour; states override it" },
+    { "variable": "--agency-ui-cart-item-background", "default": "transparent", "affects": "line fill; panel uses the surface and failed tints danger" },
+    { "variable": "--agency-ui-cart-item-panel-radius", "default": "var(--agency-ui-radius-card)", "affects": "corner radius of panel lines" },
+    { "variable": "--agency-ui-cart-item-shadow", "default": "var(--agency-ui-shadow-sm)", "affects": "elevation of panel lines" },
+    { "variable": "--agency-ui-cart-item-title-size", "default": "var(--agency-ui-text-md)", "affects": "title size; mini sets the small size" },
+    { "variable": "--agency-ui-cart-item-meta-color", "default": "var(--agency-ui-color-text-muted)", "affects": "options, quantity and delivery meta ink" },
+    { "variable": "--agency-ui-cart-item-note-color", "default": "var(--agency-ui-color-danger)", "affects": "note line ink" },
+    { "variable": "--agency-ui-cart-item-action-color", "default": "var(--agency-ui-color-action)", "affects": "save-for-later ink" },
+    { "variable": "--agency-ui-cart-item-remove-color", "default": "var(--agency-ui-color-text-muted)", "affects": "quiet remove glyph; hover switches to danger" },
+    { "variable": "--agency-ui-cart-item-remove-size", "default": "var(--agency-ui-control-height)", "affects": "remove hit area" }
+  ],
+  "examples": [
+    { "variant": "row", "quantity": 2, "priceCurrent": "USD 64.00" },
+    { "variant": "mini", "state": "updating", "quantity": 2 },
+    { "variant": "panel", "state": "unavailable", "note": "No longer available — remove it to continue to checkout." }
+  ]
+}

@@ -1,0 +1,228 @@
+/*
+ * Disclosure navigation — navigation/disclosure-nav
+ *
+ * A real button owns aria-expanded and aria-controls; the panel is hidden with
+ * the hidden attribute. Markup works without any client-side JavaScript.
+ */
+
+.agency-ui-disclosure-nav {
+  --agency-ui-disclosure-nav-padding: var(--agency-ui-space-4);
+  --agency-ui-disclosure-nav-radius: var(--agency-ui-radius-control);
+  --agency-ui-disclosure-nav-background: transparent;
+  --agency-ui-disclosure-nav-border-color: var(--agency-ui-color-border);
+  --agency-ui-disclosure-nav-border-width: var(--agency-ui-border-thin);
+  --agency-ui-disclosure-nav-divider-color: var(--agency-ui-color-border);
+  --agency-ui-disclosure-nav-head-color: var(--agency-ui-color-text);
+  --agency-ui-disclosure-nav-head-color-hover: var(--agency-ui-color-action);
+  --agency-ui-disclosure-nav-open-color: var(--agency-ui-color-action);
+  --agency-ui-disclosure-nav-link-radius: var(--agency-ui-radius-sm);
+  --agency-ui-disclosure-nav-link-background-hover: var(--agency-ui-color-surface-subtle);
+  --agency-ui-disclosure-nav-marker-size: 1rem;
+  --agency-ui-disclosure-nav-row-gap: var(--agency-ui-space-1);
+  --agency-ui-disclosure-nav-set-gap: var(--agency-ui-space-2);
+  --agency-ui-disclosure-nav-trigger-gap: var(--agency-ui-space-3);
+  --agency-ui-disclosure-nav-row-padding-y: var(--agency-ui-space-1);
+  --agency-ui-disclosure-nav-row-padding-x: var(--agency-ui-space-2);
+  --agency-ui-disclosure-nav-divider-gap: var(--agency-ui-space-2);
+  --agency-ui-disclosure-nav-rail-padding: var(--agency-ui-space-4);
+  --agency-ui-disclosure-nav-columns-min: 9rem;
+  --agency-ui-disclosure-nav-columns-gap: var(--agency-ui-space-3);
+
+  display: block;
+  min-inline-size: 0;
+  color: var(--agency-ui-color-text);
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-disclosure-nav[data-set="true"] {
+  display: grid;
+  gap: var(--agency-ui-disclosure-nav-set-gap);
+  min-inline-size: 0;
+}
+
+.agency-ui-disclosure-nav__group {
+  min-inline-size: 0;
+  padding: var(--agency-ui-disclosure-nav-padding);
+  border: var(--agency-ui-disclosure-nav-border-width) solid var(--agency-ui-disclosure-nav-border-color);
+  border-radius: var(--agency-ui-disclosure-nav-radius);
+  background: var(--agency-ui-disclosure-nav-background);
+}
+
+.agency-ui-disclosure-nav__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--agency-ui-disclosure-nav-trigger-gap);
+  inline-size: 100%;
+  min-block-size: var(--agency-ui-control-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--agency-ui-disclosure-nav-head-color);
+  font: inherit;
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-control);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-disclosure-nav__trigger:hover {
+  color: var(--agency-ui-disclosure-nav-head-color-hover);
+}
+
+.agency-ui-disclosure-nav__trigger[aria-expanded="true"] {
+  color: var(--agency-ui-disclosure-nav-open-color);
+}
+
+.agency-ui-disclosure-nav__summary {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-disclosure-nav__marker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--agency-ui-disclosure-nav-marker-size);
+  block-size: var(--agency-ui-disclosure-nav-marker-size);
+  transition: transform var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-disclosure-nav__marker svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.agency-ui-disclosure-nav__trigger[aria-expanded="true"] .agency-ui-disclosure-nav__marker {
+  transform: rotate(180deg);
+}
+
+.agency-ui-disclosure-nav__panel {
+  min-inline-size: 0;
+}
+
+.agency-ui-disclosure-nav__panel[hidden] {
+  display: none;
+}
+
+.agency-ui-disclosure-nav__list {
+  display: grid;
+  gap: var(--agency-ui-disclosure-nav-row-gap);
+  margin: var(--agency-ui-disclosure-nav-divider-gap) 0 0;
+  padding: 0;
+  padding-block-start: var(--agency-ui-disclosure-nav-divider-gap);
+  border-block-start: var(--agency-ui-border-thin) solid var(--agency-ui-disclosure-nav-divider-color);
+  list-style: none;
+  min-inline-size: 0;
+}
+
+.agency-ui-disclosure-nav__item {
+  min-inline-size: 0;
+}
+
+.agency-ui-disclosure-nav__link {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--agency-ui-control-height);
+  padding: var(--agency-ui-disclosure-nav-row-padding-y) var(--agency-ui-disclosure-nav-row-padding-x);
+  border-radius: var(--agency-ui-disclosure-nav-link-radius);
+  color: var(--agency-ui-color-text);
+  font-weight: var(--agency-ui-weight-medium);
+  line-height: var(--agency-ui-leading-control);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    background var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-disclosure-nav__link:hover {
+  background: var(--agency-ui-disclosure-nav-link-background-hover);
+  color: var(--agency-ui-color-action);
+}
+
+.agency-ui-disclosure-nav__link[aria-current="page"] {
+  color: var(--agency-ui-disclosure-nav-open-color);
+  font-weight: var(--agency-ui-weight-strong);
+}
+
+/* Variants ---------------------------------------------------------------- */
+
+.agency-ui-disclosure-nav[data-variant="bordered"] {
+  --agency-ui-disclosure-nav-border-color: var(--agency-ui-color-border);
+  --agency-ui-disclosure-nav-background: transparent;
+  --agency-ui-disclosure-nav-radius: var(--agency-ui-radius-control);
+}
+
+.agency-ui-disclosure-nav[data-variant="soft"] {
+  --agency-ui-disclosure-nav-border-color: transparent;
+  --agency-ui-disclosure-nav-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-disclosure-nav-link-background-hover: var(--agency-ui-color-surface);
+}
+
+.agency-ui-disclosure-nav[data-variant="rail"] {
+  --agency-ui-disclosure-nav-border-color: transparent;
+  --agency-ui-disclosure-nav-background: transparent;
+  --agency-ui-disclosure-nav-radius: 0;
+}
+
+.agency-ui-disclosure-nav[data-variant="rail"] .agency-ui-disclosure-nav__group {
+  border: 0;
+  border-inline-start: var(--agency-ui-border-strong) solid var(--agency-ui-color-action);
+  padding-inline-start: var(--agency-ui-disclosure-nav-rail-padding);
+}
+
+.agency-ui-disclosure-nav[data-variant="columns"] {
+  --agency-ui-disclosure-nav-border-color: transparent;
+  --agency-ui-disclosure-nav-background: transparent;
+  --agency-ui-disclosure-nav-radius: 0;
+  --agency-ui-disclosure-nav-divider-color: color-mix(in srgb, var(--agency-ui-color-border) 55%, transparent);
+}
+
+.agency-ui-disclosure-nav[data-variant="columns"] .agency-ui-disclosure-nav__group {
+  border: 0;
+  padding: 0;
+}
+
+.agency-ui-disclosure-nav[data-variant="columns"] .agency-ui-disclosure-nav__trigger {
+  border-block-end: var(--agency-ui-border-thin) solid var(--agency-ui-disclosure-nav-divider-color);
+  padding-block-end: var(--agency-ui-space-2);
+}
+
+.agency-ui-disclosure-nav[data-variant="columns"] .agency-ui-disclosure-nav__list {
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--agency-ui-disclosure-nav-columns-min), 100%), 1fr));
+  gap: var(--agency-ui-space-1) var(--agency-ui-disclosure-nav-columns-gap);
+  border-block-start: 0;
+}
+
+/* Focus ------------------------------------------------------------------- */
+
+.agency-ui-disclosure-nav__trigger:focus-visible,
+.agency-ui-disclosure-nav__link:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 20rem) {
+  .agency-ui-disclosure-nav {
+    --agency-ui-disclosure-nav-padding: var(--agency-ui-space-2);
+  }
+
+  .agency-ui-disclosure-nav[data-variant="columns"] .agency-ui-disclosure-nav__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-disclosure-nav__trigger,
+  .agency-ui-disclosure-nav__marker,
+  .agency-ui-disclosure-nav__link {
+    transition: none;
+  }
+}

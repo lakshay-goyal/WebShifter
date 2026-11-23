@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+vendor/
+bun.lockb
+package-lock.json
+yarn.lock
+
+# WordPress runtime
+wordpress/site/web/wp/
+wordpress/site/web/app/uploads/*
+!wordpress/site/web/app/uploads/.gitkeep
+wordpress/site/web/app/mu-plugins/agency/
+wordpress/site/web/app/mu-plugins/agency-loader.php
+wordpress/site/.env
+wordpress/site/.env.*
+!wordpress/site/.env.example
+wordpress/site/agency.generated.json
+
+# Generated client repositories
+clients/
+
+# Keep the curated example compositions tracked; generated client repos stay
+# ignored. The broad clients/ rule above would otherwise hide config/clients.
+!config/clients/
+!config/clients/*.json
+
+dist/
+build/
+.turbo/
+coverage/
+*.log
+.DS_Store
+
+# Editor / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+
+# Local harness transient state and Python caches
+__pycache__/
+*.pyc
+context/state/coordinator.lock
+context/evidence/**/*.raw.log
+
+# Per-client local runtime identity and private backup output
+/.env
+infrastructure/backup/artifacts/
+
+# Local inventory readers/writers coordinate through this transient lock.
+context/state/inventory.lock

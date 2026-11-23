@@ -1,0 +1,134 @@
+{
+  "id": "trust-signals",
+  "title": "Trust signals",
+  "description": "Configurable icon, heading and description list without invented store claims.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.1.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "plain",
+      "values": [
+        "plain",
+        "band"
+      ],
+      "description": "Open icon list or framed reassurance band."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "transparent",
+      "description": "tone presentation setting.",
+      "values": [
+        "transparent",
+        "soft",
+        "contrast"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center"
+      ]
+    },
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "description": "Desktop columns; 0 uses automatic responsive sizing. Small screens stack."
+    }
+  ],
+  "slots": {
+    "title": {
+      "type": "string",
+      "default": "Trust signals",
+      "format": "text",
+      "label": "Content"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "icon": "package",
+          "title": "Your store feature",
+          "description": "Set the policy and description for this store."
+        }
+      ],
+      "format": "text",
+      "label": "Content"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-trust-signals-background",
+      "default": "var(--agency-ui-color-surface-subtle)",
+      "affects": "background"
+    },
+    {
+      "variable": "--agency-ui-trust-signals-color",
+      "default": "var(--agency-ui-color-text)",
+      "affects": "color"
+    },
+    {
+      "variable": "--agency-ui-trust-signals-icon-height",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "icon height"
+    },
+    {
+      "variable": "--agency-ui-trust-signals-icon-width",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "icon width"
+    },
+    {
+      "variable": "--agency-ui-trust-signals-items-gap",
+      "default": "var(--agency-ui-space-6)",
+      "affects": "items gap"
+    },
+    {
+      "variable": "--agency-ui-trust-signals-padding",
+      "default": "var(--agency-ui-section-padding, var(--agency-ui-space-12)) var(--agency-ui-space-5)",
+      "affects": "padding"
+    },
+    {
+      "variable": "--agency-ui-trust-signals-radius",
+      "default": "var(--agency-ui-radius-card)",
+      "affects": "radius"
+    },
+    {
+      "variable": "--agency-ui-trust-signals-title-font-size",
+      "default": "var(--agency-ui-text-2xl)",
+      "affects": "title font size"
+    },
+    {
+      "variable": "--agency-ui-trust-signals-title-font-weight",
+      "default": "var(--agency-ui-weight-medium)",
+      "affects": "title font weight"
+    },
+    {
+      "variable": "--agency-ui-trust-signals-title-line-height",
+      "default": "var(--agency-ui-leading-heading)",
+      "affects": "title line height"
+    }
+  ],
+  "examples": [
+    {},
+    {
+      "variant": "plain"
+    },
+    {
+      "variant": "band"
+    }
+  ]
+}

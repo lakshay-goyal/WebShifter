@@ -1,0 +1,15 @@
+{
+  "id": "cron",
+  "requested_url": "https://developer.wordpress.org/plugins/cron/",
+  "retrieved_at": "2026-11-08T07:52:56.353497+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/cron/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "e96e533b15feb0211d6a964466b2cdf9142505e9d99729d4f9d0796ad68737d4",
+  "title": "Cron \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 275,
+  "excerpt": "Cron In this article Table of Contents What is WP-Cron Why use WP-Cron Copy page View as Markdown Back to",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

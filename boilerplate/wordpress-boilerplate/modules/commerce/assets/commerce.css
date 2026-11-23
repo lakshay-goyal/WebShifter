@@ -1,0 +1,92 @@
+/*
+ * Commerce utility layer.
+ *
+ * Section components own their layout and visual language. This file only
+ * carries cross-section behaviour: busy states, the toast, the locked page
+ * while a cart drawer is open and the shared spec table.
+ */
+
+.agency-commerce-is-busy {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.agency-commerce-toast {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline: 1rem;
+  z-index: 1400;
+  justify-self: center;
+  max-inline-size: 32rem;
+  margin-inline: auto;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--agency-ui-color-border, #e2dfd8);
+  border-radius: var(--agency-ui-radius-control, 12px);
+  background: var(--agency-ui-color-text, #17231d);
+  color: var(--agency-ui-color-surface, #fff);
+  box-shadow: var(--agency-ui-shadow-lg, 0 24px 60px rgba(17, 19, 24, 0.16));
+  font-family: var(--agency-ui-font-body, system-ui, sans-serif);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.agency-commerce-toast[data-tone="error"] {
+  background: var(--agency-ui-color-danger, #b91c1c);
+}
+
+.agency-commerce-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+
+html.agency-commerce-drawer-open {
+  overflow: hidden;
+}
+
+.agency-commerce-specs {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--agency-ui-text-sm, 0.875rem);
+}
+
+.agency-commerce-specs th,
+.agency-commerce-specs td {
+  padding-block: 0.5rem;
+  padding-inline: 0;
+  border-block-end: 1px solid var(--agency-ui-color-border, #e2dfd8);
+  text-align: start;
+  vertical-align: top;
+}
+
+.agency-commerce-specs th {
+  inline-size: 40%;
+  color: var(--agency-ui-color-text-muted, #5a665e);
+  font-weight: var(--agency-ui-weight-medium, 500);
+}
+
+.agency-commerce-add {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.agency-commerce-add__button {
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--agency-ui-color-action, #126747);
+  border-radius: var(--agency-ui-radius-control, 12px);
+  background: var(--agency-ui-color-action, #126747);
+  color: var(--agency-ui-color-on-action, #fff);
+  font: inherit;
+  font-weight: var(--agency-ui-weight-strong, 600);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-commerce-toast {
+    transition: none;
+  }
+}

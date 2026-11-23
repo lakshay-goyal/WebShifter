@@ -1,0 +1,15 @@
+{
+  "id": "templates",
+  "requested_url": "https://developer.wordpress.org/themes/templates/templates/",
+  "retrieved_at": "2026-11-08T07:53:04.815169+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/templates/templates/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "6d47363ecc81ccb2d6530eae0d71a5f220efb9673d9c671f5061a8ab0f13775e",
+  "title": "Templates \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1347,
+  "excerpt": "Templates In this article Table of Contents How do templates work? What\u2019s in a template? Organizing templates Building templates Editing",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

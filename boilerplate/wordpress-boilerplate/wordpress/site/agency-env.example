@@ -1,0 +1,16 @@
+# email.smtp_enabled — SMTP
+AGENCY_EMAIL_SMTP_ENABLED=false
+# email.host — SMTP host
+AGENCY_EMAIL_HOST=mailpit
+# email.port — SMTP port
+AGENCY_EMAIL_PORT=1025
+# email.encryption — Encryption
+AGENCY_EMAIL_ENCRYPTION=none
+# email.username — SMTP username
+AGENCY_EMAIL_USERNAME=
+# email.password — SMTP password
+AGENCY_EMAIL_PASSWORD=
+# email.from_email — From address
+AGENCY_EMAIL_FROM_EMAIL=
+# email.from_name — From name
+AGENCY_EMAIL_FROM_NAME=

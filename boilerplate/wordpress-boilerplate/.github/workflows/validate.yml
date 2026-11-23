@@ -1,0 +1,59 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  composition:
+    name: Blocks and composition
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --frozen-lockfile
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun run harness:check
+      - run: bun run harness:test
+      - run: bun run check:design-system
+      - run: python3 -m unittest discover -s tests/recovery
+      - run: bun run harness validate
+      - run: python3 .agents/harness/inventory.py --check
+      - run: bun run check
+      - run: bun run agency lint --all
+      - run: bun test tests/cli
+      - run: bun run blocks:plan
+      - name: Example compositions
+        run: |
+          for config in config/clients/example-store.json config/clients/example-headless.json config/clients/example-marketing.json; do
+            if [ -f "$config" ]; then bun run blocks:plan --config "$config"; fi
+          done
+
+  php:
+    name: PHP syntax and Composer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - name: Lint block PHP
+        run: |
+          find modules wordpress/themes infrastructure/scripts -name '*.php' -not -path '*/node_modules/*' -print0 \
+            | xargs -0 -n1 php -l
+      - name: Permission and client settings regressions
+        run: |
+          if [ -f modules/headless/headless.php ] && [ -f modules/ai-abilities/ai-abilities.php ]; then php tests/php/headless-permissions.php; fi
+          php tests/php/client-settings.php
+      - name: Validate Composer manifest
+        working-directory: wordpress/site
+        run: composer validate --strict
+      - name: Install PHP dependencies
+        working-directory: wordpress/site
+        run: composer install --no-interaction --prefer-dist --no-progress

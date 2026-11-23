@@ -1,0 +1,88 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "comments",
+  "name": "Comment Policy",
+  "version": "1.0.0",
+  "description": "Controls comment windows, pingbacks, author website fields, existing comment visibility and the comments admin menu.",
+  "category": "content",
+  "type": "mu-plugin",
+  "entry": "comments.php",
+  "requires": ["core"],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["comments", "discussion", "moderation"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn the comment policy block on or off without removing it from the composition."
+    },
+    "disable_comments": {
+      "type": "boolean",
+      "default": false,
+      "label": "Disable comments",
+      "description": "Close comments on all posts and pages while leaving existing comments in the database."
+    },
+    "close_after_days": {
+      "type": "integer",
+      "default": 30,
+      "minimum": 0,
+      "label": "Close after days",
+      "description": "Automatically close comments on posts older than this many days. Set to 0 to keep the post's own discussion setting."
+    },
+    "remove_author_url": {
+      "type": "boolean",
+      "default": true,
+      "label": "Remove author URL field",
+      "description": "Remove the website field from the front-end comment form. Stored URLs are retained but no longer shown in the form."
+    },
+    "disable_pings": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable pings",
+      "description": "Close pingbacks and trackbacks on all content."
+    },
+    "hide_existing": {
+      "type": "boolean",
+      "default": false,
+      "label": "Hide existing comments",
+      "description": "Hide existing comments and comment counts on the front end without deleting any data."
+    },
+    "disable_comments_admin_menu": {
+      "type": "boolean",
+      "default": false,
+      "label": "Remove comments menu",
+      "description": "Remove the Comments item from wp-admin. Useful when comments are fully disabled."
+    }
+  },
+  "presets": {
+    "open": {
+      "label": "Open",
+      "description": "Standard WordPress discussion: comments and pings stay open, website fields remain.",
+      "settings": {
+        "disable_comments": false,
+        "close_after_days": 0,
+        "remove_author_url": false,
+        "disable_pings": false,
+        "hide_existing": false,
+        "disable_comments_admin_menu": false
+      }
+    },
+    "closed": {
+      "label": "Closed",
+      "description": "Close comments and pings, hide existing discussion and remove the admin menu.",
+      "settings": {
+        "disable_comments": true,
+        "close_after_days": 0,
+        "remove_author_url": true,
+        "disable_pings": true,
+        "hide_existing": true,
+        "disable_comments_admin_menu": true
+      }
+    }
+  }
+}

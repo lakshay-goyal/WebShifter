@@ -1,0 +1,15 @@
+{
+  "id": "actions",
+  "requested_url": "https://developer.wordpress.org/plugins/hooks/actions/",
+  "retrieved_at": "2026-11-08T07:52:44.611065+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/plugins/hooks/actions/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "5ff87dbcf269911b8b77bf4b7d49d368e8257b4081f9882983892b4942d9b8e0",
+  "title": "Actions \u2013 Plugin Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 837,
+  "excerpt": "Actions In this article Table of Contents Adding an Action Create a callback function Assign (hook) your callback function Additional",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

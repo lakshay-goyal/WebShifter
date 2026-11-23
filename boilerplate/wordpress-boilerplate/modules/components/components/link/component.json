@@ -1,0 +1,116 @@
+{
+  "id": "link",
+  "title": "Link",
+  "category": "actions",
+  "description": "Navigate to a real destination with five typographic voices, sale tones, current-page state and optional leading or trailing icons.",
+  "icon": "admin-links",
+  "keywords": ["link", "anchor", "navigation", "inline link", "cta link", "text link"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "inline",
+      "values": ["inline", "navigation", "subtle", "cta", "muted"],
+      "description": "Voice of the link. inline for body copy, navigation for menus, subtle for legal text, cta for view-all rails and muted for meta rows."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md"],
+      "description": "sm renders small type for dense rows; md inherits the surrounding font size."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "sale"],
+      "description": "Optional deal ink. Keep the offer meaning in the wording; colour is reinforcement, never the only signal."
+    },
+    {
+      "name": "current",
+      "label": "Current page",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the active destination with aria-current. Navigation items also gain weight and a persistent underline."
+    },
+    {
+      "name": "disabled",
+      "label": "Disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Action-style anchors only. Sets aria-disabled, stays focusable and leaves navigation prevention to the application."
+    },
+    {
+      "name": "iconStart",
+      "label": "Leading icon",
+      "type": "string",
+      "default": "",
+      "control": "icon",
+      "description": "Optional decorative icon from the shared set before the label."
+    },
+    {
+      "name": "iconEnd",
+      "label": "Trailing icon",
+      "type": "string",
+      "default": "",
+      "control": "icon",
+      "description": "Optional decorative icon from the shared set after the label."
+    },
+    {
+      "name": "target",
+      "label": "Link target",
+      "type": "string",
+      "default": "_self",
+      "values": ["_self", "_blank"],
+      "description": "Open in the same tab or a new tab. New tabs receive rel=noopener noreferrer."
+    }
+  ],
+  "slots": {
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "Read the returns policy",
+      "control": "text",
+      "format": "text",
+      "description": "Descriptive destination text. Never use \"click here\"."
+    },
+    "href": {
+      "label": "URL",
+      "type": "string",
+      "default": "#",
+      "control": "url",
+      "format": "url",
+      "description": "Real destination. The application owns locale prefixes and external-link handling."
+    },
+    "ariaLabel": {
+      "label": "Accessible label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional override for icon-only or otherwise ambiguous links."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-link-color", "default": "var(--agency-ui-color-action)", "affects": "resting ink; each variant sets its own" },
+    { "variable": "--agency-ui-link-color-hover", "default": "var(--agency-ui-color-action-hover)", "affects": "hover ink" },
+    { "variable": "--agency-ui-link-visited-color", "default": "resting ink mixed 72% toward the text colour", "affects": "visited tint after real browsing history" },
+    { "variable": "--agency-ui-link-decoration-color", "default": "currentColor", "affects": "underline colour; muted and sale set a lighter mix" },
+    { "variable": "--agency-ui-link-underline-offset", "default": "0.2em", "affects": "distance between text and underline" },
+    { "variable": "--agency-ui-link-font-size", "default": "inherit", "affects": "label size; sm sets the shared small step" },
+    { "variable": "--agency-ui-link-font-weight", "default": "inherit", "affects": "label weight; navigation sets medium and cta or current set bold" },
+    { "variable": "--agency-ui-link-icon-size", "default": "1em", "affects": "decorative icon size in either slot" },
+    { "variable": "--agency-ui-link-icon-gap", "default": "var(--agency-ui-space-1)", "affects": "space between an icon and the label" },
+    { "variable": "--agency-ui-link-list-gap", "default": "var(--agency-ui-space-4)", "affects": "gap inside agency-ui-link-list rows" }
+  ],
+  "examples": [
+    { "label": "Read the returns policy", "href": "#returns" },
+    { "label": "View all new arrivals", "href": "#new", "variant": "cta", "iconEnd": "arrow-right" },
+    { "label": "New in", "href": "#new-in", "variant": "navigation", "current": true }
+  ]
+}

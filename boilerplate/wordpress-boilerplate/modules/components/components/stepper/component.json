@@ -1,0 +1,96 @@
+{
+  "id": "stepper",
+  "title": "Step indicator",
+  "category": "navigation",
+  "description": "Show location and completion within a multistep task with line, cards, vertical and slim progress layouts.",
+  "icon": "yes-alt",
+  "keywords": ["stepper", "steps", "checkout", "progress", "wizard", "order"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "line",
+      "values": ["line", "cards", "vertical", "progress"],
+      "description": "Layout. line is the page-level trail, cards gives every step a surface, vertical adds a rail, and progress is a slim segment bar with a live caption."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["md", "compact"],
+      "description": "compact reduces the marker to 24px and the gap to 8px for sticky or dense headers."
+    },
+    {
+      "name": "state",
+      "label": "Default state",
+      "type": "string",
+      "default": "upcoming",
+      "values": ["complete", "current", "upcoming", "error"],
+      "description": "Fallback state for steps that do not set their own state."
+    },
+    {
+      "name": "current",
+      "label": "Mark last as current",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the last step with aria-current and the current state when no step sets them itself."
+    },
+    {
+      "name": "progressLabel",
+      "label": "Progress caption",
+      "type": "string",
+      "default": "Step 2 of 4 · Delivery",
+      "description": "Visible caption above the progress bar; the only place the progress layout carries its words."
+    },
+    {
+      "name": "completeIcon",
+      "label": "Complete icon",
+      "type": "string",
+      "default": "check",
+      "control": "icon",
+      "description": "Trusted check icon shown inside a completed marker."
+    }
+  ],
+  "slots": {
+    "steps": {
+      "label": "Steps",
+      "type": "array",
+      "default": [
+        { "label": "Cart", "note": "Completed · 2 items", "state": "complete" },
+        { "label": "Delivery", "note": "Current step · Standard delivery", "state": "current", "current": true },
+        { "label": "Payment", "note": "Upcoming", "state": "upcoming" },
+        { "label": "Review", "note": "Upcoming", "state": "upcoming" }
+      ],
+      "control": "textarea",
+      "description": "Ordered steps. Each entry takes label, note, state and an optional url for safe back navigation."
+    },
+    "ariaLabel": {
+      "label": "Navigation label",
+      "type": "string",
+      "default": "Checkout progress",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-stepper-gap", "default": "var(--agency-ui-space-4)", "affects": "space between steps in every layout" },
+    { "variable": "--agency-ui-stepper-marker-size", "default": "2rem", "affects": "marker width and height; compact sets 1.5rem" },
+    { "variable": "--agency-ui-stepper-marker-size-compact", "default": "1.5rem", "affects": "marker size in the compact size" },
+    { "variable": "--agency-ui-stepper-progress-height", "default": "0.375rem", "affects": "segment height in the progress layout" },
+    { "variable": "--agency-ui-stepper-step-accent", "default": "var(--agency-ui-color-border)", "affects": "top rule, card rule, vertical rail and progress segment colour; each state sets its own" },
+    { "variable": "--agency-ui-stepper-marker-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "marker fill in line, cards and vertical" },
+    { "variable": "--agency-ui-stepper-marker-color", "default": "var(--agency-ui-color-text-muted)", "affects": "marker number and check colour" },
+    { "variable": "--agency-ui-stepper-label-color", "default": "var(--agency-ui-color-text)", "affects": "step label colour" },
+    { "variable": "--agency-ui-stepper-note-color", "default": "var(--agency-ui-color-text-muted)", "affects": "step note colour" },
+    { "variable": "--agency-ui-stepper-card-background", "default": "var(--agency-ui-color-surface)", "affects": "card fill in the cards layout" },
+    { "variable": "--agency-ui-stepper-radius", "default": "var(--agency-ui-radius-control)", "affects": "card and progress segment radius" }
+  ],
+  "examples": [
+    {},
+    { "variant": "cards" },
+    { "variant": "progress", "progressLabel": "Step 2 of 4 · Delivery" }
+  ]
+}

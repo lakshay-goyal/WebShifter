@@ -1,0 +1,92 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "crm-webhooks",
+  "name": "CRM Webhooks",
+  "version": "1.0.0",
+  "description": "Outbound JSON webhooks for orders, users, forms and published content, with HMAC signatures, background retries and a private delivery log.",
+  "category": "integration",
+  "type": "mu-plugin",
+  "entry": "crm-webhooks.php",
+  "requires": ["core"],
+  "recommends": ["woocommerce", "forms"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["webhooks", "crm", "integration", "hmac"],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Enabled",
+      "description": "Dispatch outbound webhooks. Leave off until at least one endpoint and secret are configured."
+    },
+    "endpoints": {
+      "type": "array",
+      "default": [],
+      "sensitive": true,
+      "items": {
+        "type": "object"
+      },
+      "label": "Endpoints",
+      "description": "Array of {url, secret, events, headers?} objects. Secrets are masked by the CLI and are never logged or written to delivery logs."
+    },
+    "events": {
+      "type": "array",
+      "default": ["order.created", "order.status_changed", "user.registered", "form.submitted", "post.published"],
+      "items": {
+        "type": "string"
+      },
+      "label": "Enabled events",
+      "description": "Global allowlist. An event is emitted only when it is listed here and subscribed to by an endpoint."
+    },
+    "timeout": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 60,
+      "label": "Request timeout",
+      "description": "Seconds allowed for each delivery request."
+    },
+    "retries": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 10,
+      "label": "Retries",
+      "description": "Retry attempts after the initial delivery fails."
+    },
+    "retry_delay": {
+      "type": "integer",
+      "default": 300,
+      "minimum": 30,
+      "label": "Retry base delay",
+      "description": "Base delay in seconds. Each retry doubles the delay: 300, 600, 1200 and so on, capped at six hours."
+    },
+    "signing_header": {
+      "type": "string",
+      "default": "X-Agency-Signature",
+      "label": "Signature header",
+      "description": "Header name carrying the HMAC-SHA256 signature. Custom endpoint headers cannot override it."
+    },
+    "user_agent": {
+      "type": "string",
+      "default": "AgencyWebhooks/1.0",
+      "label": "User agent",
+      "description": "User-Agent sent with every delivery so receivers can identify the source."
+    },
+    "log_retention_days": {
+      "type": "integer",
+      "default": 14,
+      "minimum": 1,
+      "label": "Log retention (days)",
+      "description": "Delete webhook delivery log entries older than this many days."
+    }
+  },
+  "presets": {
+    "default": {
+      "label": "Default",
+      "settings": {}
+    }
+  }
+}

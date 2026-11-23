@@ -1,0 +1,15 @@
+{
+  "id": "rest-pagination",
+  "requested_url": "https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/",
+  "retrieved_at": "2026-11-08T07:52:49.396383+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "2db3a344ad5de832ab27941bb08e05c73c4dbed95436cc97f5b986338fae2ef1",
+  "title": "Pagination \u2013 REST API Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 450,
+  "excerpt": "Pagination In this article Table of Contents Pagination Parameters Ordering Results Copy page View as Markdown Back to top WordPress",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

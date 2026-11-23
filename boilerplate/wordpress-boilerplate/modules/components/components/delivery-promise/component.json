@@ -1,0 +1,166 @@
+{
+  "id": "delivery-promise",
+  "title": "Delivery promise",
+  "category": "commerce",
+  "description": "Show delivery windows, returns, made-to-order schedules and a real pincode check with honest state wording.",
+  "icon": "car",
+  "keywords": ["delivery", "shipping", "returns", "pincode", "postcode", "estimate"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "panel",
+      "values": ["panel", "soft", "inline", "compact", "pincode"],
+      "description": "Frame. compact is one product-card meta line, inline is bare, pincode pairs the rows with a labelled lookup form."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "unknown", "free-shipping", "made-to-order", "unavailable"],
+      "description": "Tone and honesty state. unknown promises nothing until a destination is known."
+    },
+    {
+      "name": "pending",
+      "label": "Lookup pending",
+      "type": "boolean",
+      "default": false,
+      "description": "Set aria-busy while a serviceability lookup runs. The last confirmed facts stay visible."
+    },
+    {
+      "name": "copy",
+      "label": "Single copy line",
+      "type": "string",
+      "default": "",
+      "description": "Fallback sentence used when rows are empty, for example Free delivery Tue, 27 Oct."
+    },
+    {
+      "name": "rows",
+      "label": "Rows",
+      "type": "array",
+      "default": [
+        { "icon": "truck", "label": "Delivery", "value": "Free over USD 50 · Arrives in 3–5 business days" },
+        { "icon": "refresh", "label": "Returns", "value": "30 days from delivery, unused and in packaging" }
+      ],
+      "description": "Fact rows as JSON: icon, label, value, emphasis and action. Icons use the trusted shared set."
+    },
+    {
+      "name": "showForm",
+      "label": "Show pincode form",
+      "type": "boolean",
+      "default": false,
+      "description": "Add the labelled postcode form to any frame. The pincode variant shows it automatically."
+    },
+    {
+      "name": "formAction",
+      "label": "Form action",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "description": "Serviceability endpoint. Leave empty to submit to the current URL; the adapter owns the lookup."
+    },
+    {
+      "name": "formMethod",
+      "label": "Form method",
+      "type": "string",
+      "default": "get",
+      "values": ["get", "post"],
+      "description": "Native form method."
+    },
+    {
+      "name": "inputName",
+      "label": "Pincode field name",
+      "type": "string",
+      "default": "pincode",
+      "description": "Submitted postcode key."
+    },
+    {
+      "name": "inputId",
+      "label": "Pincode field ID",
+      "type": "string",
+      "default": "",
+      "description": "Optional unique ID for the label, input and result. Generated when empty."
+    },
+    {
+      "name": "inputRequired",
+      "label": "Pincode required",
+      "type": "boolean",
+      "default": true,
+      "description": "Mark the pincode input required for native validation."
+    }
+  ],
+  "slots": {
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Delivery and returns",
+      "control": "text",
+      "format": "text",
+      "description": "Optional panel and soft heading."
+    },
+    "note": {
+      "label": "Note",
+      "type": "string",
+      "default": "Sample terms shown; the checkout step confirms the applied policy.",
+      "control": "text",
+      "format": "text"
+    },
+    "action": {
+      "label": "Group action",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional text action after the rows, for example Change address."
+    },
+    "pincodeLabel": {
+      "label": "Pincode label",
+      "type": "string",
+      "default": "PIN code",
+      "control": "text",
+      "format": "text"
+    },
+    "pincodePlaceholder": {
+      "label": "Pincode placeholder",
+      "type": "string",
+      "default": "e.g. 110001",
+      "control": "text",
+      "format": "text"
+    },
+    "submitLabel": {
+      "label": "Submit label",
+      "type": "string",
+      "default": "Check",
+      "control": "text",
+      "format": "text"
+    },
+    "result": {
+      "label": "Result line",
+      "type": "string",
+      "default": "Enter a PIN code to see delivery options.",
+      "control": "text",
+      "format": "text",
+      "description": "Status line the adapter fills after a lookup. It never performs the lookup itself."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-delivery-promise-padding", "default": "var(--agency-ui-space-4)", "affects": "panel and soft inner spacing" },
+    { "variable": "--agency-ui-delivery-promise-radius", "default": "var(--agency-ui-radius-control)", "affects": "panel and soft corner radius" },
+    { "variable": "--agency-ui-delivery-promise-background", "default": "var(--agency-ui-color-surface)", "affects": "panel fill; soft uses the subtle surface" },
+    { "variable": "--agency-ui-delivery-promise-border-color", "default": "transparent", "affects": "frame border; panel uses the border token, unknown dashes it and unavailable paints it danger" },
+    { "variable": "--agency-ui-delivery-promise-icon-color", "default": "var(--agency-ui-color-action)", "affects": "leading row icons; compact uses currentColor" },
+    { "variable": "--agency-ui-delivery-promise-accent-color", "default": "var(--agency-ui-color-text)", "affects": "emphasis inside a value; free-shipping uses success and unavailable uses danger" },
+    { "variable": "--agency-ui-delivery-promise-note-color", "default": "var(--agency-ui-color-text-muted)", "affects": "small caveat line ink" },
+    { "variable": "--agency-ui-delivery-promise-result-color", "default": "var(--agency-ui-color-text-muted)", "affects": "postcode result ink" },
+    { "variable": "--agency-ui-delivery-promise-title-size", "default": "var(--agency-ui-text-lg)", "affects": "optional heading size" },
+    { "variable": "--agency-ui-delivery-promise-gap", "default": "var(--agency-ui-space-3)", "affects": "gap between title, rows, form and note" }
+  ],
+  "examples": [
+    { "variant": "panel" },
+    { "variant": "compact", "copy": "Free delivery over USD 50" },
+    { "variant": "pincode", "state": "unknown", "showForm": true }
+  ]
+}

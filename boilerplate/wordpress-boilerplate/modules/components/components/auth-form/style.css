@@ -1,0 +1,274 @@
+/*
+ * Auth form — sections/auth-form
+ *
+ * A single native form for login, registration and password reset. The same
+ * field rhythm serves a card, a split panel and an inline account band.
+ */
+
+.agency-ui-auth-form {
+  --agency-ui-auth-form-width: 26rem;
+  --agency-ui-auth-form-padding: var(--agency-ui-card-padding);
+  --agency-ui-auth-form-radius: var(--agency-ui-radius-card);
+  --agency-ui-auth-form-border: var(--agency-ui-color-border);
+  --agency-ui-auth-form-gap: var(--agency-ui-space-3);
+  --agency-ui-auth-form-muted: var(--agency-ui-color-text-muted);
+  --agency-ui-auth-form-split-gap: var(--agency-ui-space-10);
+
+  display: grid;
+  gap: var(--agency-ui-auth-form-gap);
+  inline-size: 100%;
+  max-inline-size: var(--agency-ui-auth-form-width);
+  margin-inline: auto;
+  padding: var(--agency-ui-auth-form-padding);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-auth-form-border);
+  border-radius: var(--agency-ui-auth-form-radius);
+  background: var(--agency-ui-color-surface);
+  color: var(--agency-ui-color-text);
+  font-family: var(--agency-ui-font-body);
+}
+
+.agency-ui-auth-form[data-variant="split"] {
+  max-inline-size: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--agency-ui-auth-form-split-gap);
+  align-items: start;
+}
+
+.agency-ui-auth-form[data-variant="split"] > * {
+  grid-column: 1 / -1;
+}
+
+.agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__header,
+.agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__fields,
+.agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__row,
+.agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__check--terms,
+.agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__footer {
+  grid-column: 1 / 2;
+}
+
+.agency-ui-auth-form[data-variant="inline"] {
+  max-inline-size: none;
+  padding: var(--agency-ui-space-4);
+  border-radius: var(--agency-ui-radius-control);
+}
+
+.agency-ui-auth-form[data-variant="inline"] .agency-ui-auth-form__fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+
+.agency-ui-auth-form__header {
+  display: grid;
+  gap: var(--agency-ui-space-1);
+}
+
+.agency-ui-auth-form__title {
+  margin: 0;
+  font-family: var(--agency-ui-font-display);
+  font-size: var(--agency-ui-text-2xl);
+  font-weight: var(--agency-ui-weight-strong);
+  line-height: var(--agency-ui-leading-heading);
+}
+
+.agency-ui-auth-form__subtitle {
+  margin: 0;
+  color: var(--agency-ui-auth-form-muted);
+  line-height: var(--agency-ui-leading-body);
+}
+
+.agency-ui-auth-form__notice,
+.agency-ui-auth-form__error {
+  margin: 0;
+  padding: var(--agency-ui-space-2) var(--agency-ui-space-3);
+  border-radius: var(--agency-ui-radius-control);
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-auth-form__notice {
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-color-info);
+  color: var(--agency-ui-color-info);
+  background: var(--agency-ui-color-info-subtle);
+}
+
+.agency-ui-auth-form__error {
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-color-danger);
+  color: var(--agency-ui-color-danger);
+  background: var(--agency-ui-color-danger-subtle);
+}
+
+.agency-ui-auth-form__fields {
+  display: grid;
+  gap: var(--agency-ui-auth-form-gap);
+}
+
+.agency-ui-auth-form__field {
+  display: grid;
+  gap: var(--agency-ui-space-1);
+}
+
+.agency-ui-auth-form__label {
+  color: var(--agency-ui-color-text);
+  font-size: var(--agency-ui-text-sm);
+  font-weight: var(--agency-ui-weight-medium);
+}
+
+.agency-ui-auth-form__input {
+  min-block-size: 2.75rem;
+  min-inline-size: 0;
+  inline-size: 100%;
+  padding-block: var(--agency-ui-control-padding-y);
+  padding-inline: var(--agency-ui-control-padding-x);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-auth-form-border);
+  border-radius: var(--agency-ui-radius-control);
+  background: var(--agency-ui-color-surface);
+  color: var(--agency-ui-color-text);
+  font: inherit;
+}
+
+.agency-ui-auth-form__input:focus-visible,
+.agency-ui-auth-form__forgot:focus-visible,
+.agency-ui-auth-form__switch-link:focus-visible,
+.agency-ui-auth-form__social-link:focus-visible,
+.agency-ui-auth-form__footer a:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-auth-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--agency-ui-space-2);
+}
+
+.agency-ui-auth-form__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--agency-ui-space-2);
+  color: var(--agency-ui-color-text);
+  font-size: var(--agency-ui-text-sm);
+  cursor: pointer;
+}
+
+.agency-ui-auth-form__check input {
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-block-start: 0.15em;
+  accent-color: var(--agency-ui-color-action);
+}
+
+.agency-ui-auth-form__check--terms {
+  color: var(--agency-ui-auth-form-muted);
+  line-height: var(--agency-ui-leading-body);
+}
+
+.agency-ui-auth-form__check--terms a {
+  color: var(--agency-ui-color-action);
+}
+
+.agency-ui-auth-form__forgot {
+  color: var(--agency-ui-color-action);
+  font-size: var(--agency-ui-text-sm);
+  font-weight: var(--agency-ui-weight-medium);
+  text-decoration: none;
+}
+
+.agency-ui-auth-form__forgot:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.agency-ui-auth-form__social {
+  display: grid;
+  gap: var(--agency-ui-space-2);
+  padding-block-start: var(--agency-ui-space-2);
+  border-block-start: var(--agency-ui-border-thin) solid var(--agency-ui-auth-form-border);
+}
+
+.agency-ui-auth-form__social-label {
+  margin: 0;
+  color: var(--agency-ui-auth-form-muted);
+  font-size: var(--agency-ui-text-xs);
+  text-align: center;
+}
+
+.agency-ui-auth-form__social-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--agency-ui-space-2);
+}
+
+.agency-ui-auth-form__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--agency-ui-space-1);
+  min-block-size: 2.5rem;
+  padding-inline: var(--agency-ui-space-2);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-auth-form-border);
+  border-radius: var(--agency-ui-radius-control);
+  color: var(--agency-ui-color-text);
+  text-decoration: none;
+  font-size: var(--agency-ui-text-sm);
+}
+
+.agency-ui-auth-form__social-link:hover {
+  border-color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-auth-form__social-link svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.agency-ui-auth-form__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--agency-ui-space-1);
+  padding-block-start: var(--agency-ui-space-2);
+  border-block-start: var(--agency-ui-border-thin) solid var(--agency-ui-auth-form-border);
+  color: var(--agency-ui-auth-form-muted);
+  font-size: var(--agency-ui-text-sm);
+  text-align: center;
+}
+
+.agency-ui-auth-form__footer a,
+.agency-ui-auth-form__switch-link {
+  color: var(--agency-ui-color-action);
+  font-weight: var(--agency-ui-weight-strong);
+  text-decoration: none;
+}
+
+.agency-ui-auth-form__footer a:hover,
+.agency-ui-auth-form__switch-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 48rem) {
+  .agency-ui-auth-form[data-variant="split"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__header,
+  .agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__fields,
+  .agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__row,
+  .agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__check--terms,
+  .agency-ui-auth-form[data-variant="split"] .agency-ui-auth-form__footer {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 30rem) {
+  .agency-ui-auth-form[data-variant="inline"] .agency-ui-auth-form__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agency-ui-auth-form__social-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

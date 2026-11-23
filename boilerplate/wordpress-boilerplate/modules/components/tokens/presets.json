@@ -1,0 +1,208 @@
+{
+  "themes": {
+    "neutral": {},
+    "editorial": {
+      "font-display": "Georgia, 'Times New Roman', serif",
+      "leading-heading": "1.08",
+      "tracking-heading": "-0.01em",
+      "radius-sm": "2px",
+      "radius-md": "4px",
+      "radius-lg": "8px",
+      "radius-control": "4px",
+      "shadow-sm": "none",
+      "shadow-md": "0 12px 32px rgba(17, 19, 24, 0.08)"
+    },
+    "warm": {
+      "color-action": "#b45309",
+      "color-action-hover": "#92400e",
+      "color-on-action": "#ffffff",
+      "color-accent-subtle": "#fff7ed",
+      "color-surface": "#fffbf5",
+      "color-surface-subtle": "#fef3c7",
+      "color-canvas": "#fffbf5",
+      "color-border": "#eadfce",
+      "color-border-strong": "#d6b98c",
+      "radius-sm": "6px",
+      "radius-md": "10px",
+      "radius-lg": "16px",
+      "radius-control": "10px"
+    },
+    "luxury": {
+      "font-display": "Georgia, 'Times New Roman', serif",
+      "font-body": "'Inter', 'Helvetica Neue', Arial, sans-serif",
+      "leading-heading": "1.1",
+      "tracking-heading": "0.02em",
+      "color-action": "#17171a",
+      "color-action-hover": "#000000",
+      "color-on-action": "#ffffff",
+      "color-surface": "#fbfaf8",
+      "color-surface-subtle": "#f2efe9",
+      "color-border": "#d8d2c8",
+      "color-border-strong": "#a89f91",
+      "radius-sm": "0px",
+      "radius-md": "0px",
+      "radius-lg": "2px",
+      "radius-control": "0px",
+      "shadow-sm": "none",
+      "shadow-md": "0 18px 50px rgba(17, 17, 20, 0.10)"
+    },
+    "playful": {
+      "font-display": "'Nunito', 'Trebuchet MS', system-ui, sans-serif",
+      "font-body": "'Nunito', 'Trebuchet MS', system-ui, sans-serif",
+      "color-action": "#db2777",
+      "color-action-hover": "#be185d",
+      "color-on-action": "#ffffff",
+      "color-accent-subtle": "#fdf2f8",
+      "color-surface": "#fff7fb",
+      "color-surface-subtle": "#fce7f3",
+      "color-canvas": "#fff7fb",
+      "color-border": "#fbcfe8",
+      "color-border-strong": "#f9a8d4",
+      "radius-sm": "12px",
+      "radius-md": "18px",
+      "radius-lg": "26px",
+      "radius-control": "999px",
+      "shadow-sm": "0 2px 0 rgba(17, 19, 24, 0.06)"
+    },
+    "contrast": {
+      "font-weight-strong": "700",
+      "font-weight-bold": "800",
+      "color-border": "#111318",
+      "color-border-strong": "#111318",
+      "border-thin": "2px",
+      "border-strong": "3px",
+      "radius-sm": "0px",
+      "radius-md": "0px",
+      "radius-lg": "0px",
+      "radius-control": "0px",
+      "shadow-sm": "none",
+      "shadow-md": "none"
+    },
+    "dark": {
+      "color-canvas": "#09090b",
+      "color-surface": "#111113",
+      "color-surface-subtle": "#18181b",
+      "color-text": "#fafafa",
+      "color-text-muted": "#a1a1aa",
+      "color-border": "#27272a",
+      "color-border-strong": "#3f3f46",
+      "color-accent-subtle": "#16233d",
+      "color-success": "#7ee2a8",
+      "color-success-subtle": "#10281c",
+      "color-danger": "#ff8a8a",
+      "color-danger-subtle": "#311417",
+      "color-warning": "#f5c96b",
+      "color-warning-subtle": "#2c2410",
+      "color-info": "#8ab4ff",
+      "color-info-subtle": "#121f38",
+      "color-sale": "#ff9f6b",
+      "color-sale-subtle": "#301b12",
+      "shadow-sm": "0 1px 3px 0 rgba(0, 0, 0, 0.4)",
+      "shadow-md": "0 12px 32px 0 rgba(0, 0, 0, 0.45)",
+      "shadow-lg": "0 18px 40px -12px rgba(0, 0, 0, 0.55)"
+    }
+  },
+  "densities": {
+    "comfortable": {
+      "control-height": "2.75rem",
+      "control-height-xs": "1.75rem",
+      "control-height-sm": "2.25rem",
+      "control-height-lg": "3.25rem",
+      "control-padding-y": "0.625rem",
+      "control-padding-x": "1rem",
+      "gap": "0.75rem",
+      "card-padding": "1rem",
+      "row-padding-y": "0.75rem",
+      "row-padding-x": "1rem",
+      "section-gap": "1.5rem",
+      "control-height-xl": "3.75rem"
+    },
+    "compact": {
+      "control-height": "2.25rem",
+      "control-height-xs": "1.5rem",
+      "control-height-sm": "2rem",
+      "control-height-lg": "2.75rem",
+      "control-padding-y": "0.375rem",
+      "control-padding-x": "0.75rem",
+      "gap": "0.5rem",
+      "card-padding": "0.75rem",
+      "row-padding-y": "0.5rem",
+      "row-padding-x": "0.75rem",
+      "section-gap": "1rem"
+    },
+    "spacious": {
+      "control-height": "3.125rem",
+      "control-height-xs": "2.25rem",
+      "control-height-sm": "2.75rem",
+      "control-height-lg": "3.75rem",
+      "control-padding-y": "0.875rem",
+      "control-padding-x": "1.25rem",
+      "gap": "1rem",
+      "card-padding": "1.5rem",
+      "row-padding-y": "1rem",
+      "row-padding-x": "1.25rem",
+      "section-gap": "2rem"
+    }
+  },
+  "radii": {
+    "sharp": {
+      "radius-sm": "0px",
+      "radius-md": "2px",
+      "radius-lg": "4px",
+      "radius-control": "2px"
+    },
+    "soft": {
+      "radius-sm": "8px",
+      "radius-md": "12px",
+      "radius-lg": "18px",
+      "radius-control": "12px"
+    },
+    "rounded": {
+      "radius-sm": "12px",
+      "radius-md": "16px",
+      "radius-lg": "24px",
+      "radius-control": "16px"
+    },
+    "pill": {
+      "radius-sm": "999px",
+      "radius-md": "999px",
+      "radius-lg": "999px",
+      "radius-control": "999px"
+    }
+  },
+  "modes": {
+    "dark": {
+      "color-canvas": "#09090b",
+      "color-surface": "#111113",
+      "color-surface-subtle": "#18181b",
+      "color-text": "#fafafa",
+      "color-text-muted": "#a1a1aa",
+      "color-border": "#27272a",
+      "color-border-strong": "#3f3f46",
+      "color-accent-subtle": "#16233d",
+      "color-success": "#7ee2a8",
+      "color-success-subtle": "#10281c",
+      "color-danger": "#ff8a8a",
+      "color-danger-subtle": "#311417",
+      "color-warning": "#f5c96b",
+      "color-warning-subtle": "#2c2410",
+      "color-info": "#8ab4ff",
+      "color-info-subtle": "#121f38",
+      "color-sale": "#ff9f6b",
+      "color-sale-subtle": "#301b12",
+      "shadow-sm": "0 1px 3px 0 rgba(0, 0, 0, 0.4)",
+      "shadow-md": "0 12px 32px 0 rgba(0, 0, 0, 0.45)",
+      "shadow-lg": "0 18px 40px -12px rgba(0, 0, 0, 0.55)"
+    }
+  },
+  "motion": {
+    "reduced": {
+      "duration-fast": "70ms",
+      "duration-base": "120ms"
+    },
+    "none": {
+      "duration-fast": "0ms",
+      "duration-base": "0ms"
+    }
+  }
+}

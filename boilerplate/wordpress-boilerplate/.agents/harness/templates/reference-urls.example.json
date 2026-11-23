@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "references": [
+    {
+      "id": "reference-store",
+      "name": "Replace with selected website",
+      "url": "https://example.com/",
+      "kind": "storefront",
+      "study_focus": "Replace with the actual navigation, layout, product and mobile qualities to study.",
+      "priority": "primary"
+    }
+  ]
+}

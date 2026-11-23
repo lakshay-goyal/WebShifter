@@ -1,0 +1,104 @@
+{
+  "id": "tabs",
+  "title": "Tabs",
+  "category": "navigation",
+  "description": "Switch among peer content panels with underline, segmented, pill and scrolling chip treatments and full tab semantics.",
+  "icon": "table-col-after",
+  "keywords": ["tabs", "tab panel", "segmented", "pills", "chips", "filters"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "underline",
+      "values": ["underline", "segmented", "pills", "chips"],
+      "description": "Tab treatment. underline shares a rule, segmented sits on a tinted track, pills and chips are rounded filter-like rows."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md"],
+      "description": "Tab height. md is the 44px touch target; sm is 36px on fine pointers and grows back on coarse pointers."
+    },
+    {
+      "name": "scroll",
+      "label": "Scrollable row",
+      "type": "boolean",
+      "default": false,
+      "description": "Turn the tab row into a horizontal snap scroller so long labels keep their own width."
+    },
+    {
+      "name": "selected",
+      "label": "Selected",
+      "type": "boolean",
+      "default": false,
+      "description": "Emit data-selected on the active tab for static previews and server-rendered states."
+    },
+    {
+      "name": "selectedPreview",
+      "label": "Selected preview",
+      "type": "boolean",
+      "default": false,
+      "description": "Appearance-only alias for the selected preview hook."
+    },
+    {
+      "name": "selectedIndex",
+      "label": "Selected tab index",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "description": "Zero-based index of the selected tab. Exactly one tab is always selected."
+    }
+  ],
+  "slots": {
+    "tabs": {
+      "label": "Tabs",
+      "type": "array",
+      "default": [
+        { "label": "Details", "panel": "Heavy cotton canvas with reinforced handles, cut for everyday use." },
+        { "label": "Care", "panel": "Spot clean with cool water and air dry away from direct heat." },
+        { "label": "Shipping", "panel": "Ships in two to four sample business days." }
+      ],
+      "control": "textarea",
+      "description": "Ordered tab labels and their panel content. Labels are plain text; panel content accepts safe HTML."
+    },
+    "ariaLabel": {
+      "label": "Tab list label",
+      "type": "string",
+      "default": "Product information",
+      "control": "text",
+      "format": "text"
+    },
+    "scrollHint": {
+      "label": "Scroll hint",
+      "type": "string",
+      "default": "Scroll the row sideways; each tab snaps to the start.",
+      "control": "text",
+      "format": "text",
+      "description": "Muted line under a scrolling row. It is text, not a control."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-tabs-gap", "default": "var(--agency-ui-space-2)", "affects": "space between tabs" },
+    { "variable": "--agency-ui-tabs-size", "default": "var(--agency-ui-control-height)", "affects": "tab box height; sm sets 36px and grows on coarse pointers" },
+    { "variable": "--agency-ui-tabs-padding-x", "default": "var(--agency-ui-control-padding-x)", "affects": "inline padding of every tab" },
+    { "variable": "--agency-ui-tabs-radius", "default": "var(--agency-ui-radius-control)", "affects": "tab radius; pills and chips use the pill radius" },
+    { "variable": "--agency-ui-tabs-accent", "default": "var(--agency-ui-color-action)", "affects": "selected underline colour" },
+    { "variable": "--agency-ui-tabs-color", "default": "var(--agency-ui-color-text-muted)", "affects": "resting label colour" },
+    { "variable": "--agency-ui-tabs-color-hover", "default": "var(--agency-ui-color-text)", "affects": "hover label colour" },
+    { "variable": "--agency-ui-tabs-background", "default": "transparent", "affects": "resting tab fill; chips uses the subtle surface" },
+    { "variable": "--agency-ui-tabs-background-hover", "default": "transparent", "affects": "hover fill" },
+    { "variable": "--agency-ui-tabs-border-color", "default": "transparent", "affects": "resting edge" },
+    { "variable": "--agency-ui-tabs-selected-background", "default": "transparent", "affects": "selected fill" },
+    { "variable": "--agency-ui-tabs-selected-color", "default": "var(--agency-ui-color-text)", "affects": "selected label colour" },
+    { "variable": "--agency-ui-tabs-panel-gap", "default": "var(--agency-ui-space-4)", "affects": "space between the tab row and the panel" }
+  ],
+  "examples": [
+    {},
+    { "variant": "segmented" },
+    { "variant": "chips", "scroll": true }
+  ]
+}

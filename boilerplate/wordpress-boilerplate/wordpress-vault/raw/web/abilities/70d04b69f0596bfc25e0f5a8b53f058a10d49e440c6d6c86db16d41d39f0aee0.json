@@ -1,0 +1,15 @@
+{
+  "id": "abilities",
+  "requested_url": "https://developer.wordpress.org/apis/abilities-api/",
+  "retrieved_at": "2026-11-08T07:53:29.015906+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/apis/abilities-api/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "70d04b69f0596bfc25e0f5a8b53f058a10d49e440c6d6c86db16d41d39f0aee0",
+  "title": "Abilities API \u2013 Common APIs Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 802,
+  "excerpt": "Abilities API In this article Table of Contents Core Concepts Goals and Benefits Use Cases Registration Example Copy page View",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

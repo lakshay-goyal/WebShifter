@@ -1,0 +1,274 @@
+/*
+ * Dialog — overlays/dialog
+ *
+ * Variants and sizes set local geometry variables; the base rule reads them.
+ * Everything can be overridden with --agency-ui-dialog-* on the component or
+ * any ancestor. Default presentation is an inline visual fixture; the overlay
+ * presentation adds the scrim and stacking order for the application runtime.
+ */
+
+.agency-ui-dialog {
+  --agency-ui-dialog-width: 34rem;
+  --agency-ui-dialog-max-block-size: calc(100dvh - var(--agency-ui-space-8));
+  --agency-ui-dialog-radius: var(--agency-ui-radius-card);
+  --agency-ui-dialog-padding: var(--agency-ui-card-padding);
+  --agency-ui-dialog-media-padding: var(--agency-ui-card-padding);
+  --agency-ui-dialog-icon-size: 2.5rem;
+  --agency-ui-dialog-icon-color: var(--agency-ui-color-danger);
+  --agency-ui-dialog-backdrop: color-mix(in srgb, var(--agency-ui-color-text) 55%, transparent);
+  --agency-ui-dialog-background: var(--agency-ui-color-surface);
+  --agency-ui-dialog-color: var(--agency-ui-color-text);
+  --agency-ui-dialog-shadow: var(--agency-ui-shadow-lg);
+  --agency-ui-dialog-gap: var(--agency-ui-space-4);
+  --agency-ui-dialog-footer-gap: var(--agency-ui-space-3);
+  --agency-ui-dialog-z-index: var(--agency-ui-z-dialog);
+
+  display: block;
+  inline-size: min(var(--agency-ui-dialog-width), calc(100% - var(--agency-ui-space-4)));
+  max-block-size: var(--agency-ui-dialog-max-block-size);
+  margin: 0;
+  overflow: auto;
+  padding: var(--agency-ui-dialog-padding);
+  border: var(--agency-ui-border-thin) solid var(--agency-ui-color-border);
+  border-radius: var(--agency-ui-dialog-radius);
+  background: var(--agency-ui-dialog-background);
+  box-shadow: var(--agency-ui-dialog-shadow);
+  color: var(--agency-ui-dialog-color);
+  overflow-wrap: anywhere;
+}
+
+/* Overlay presentation. The application owns focus trapping and dismissal. */
+.agency-ui-dialog[data-presentation="overlay"] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--agency-ui-dialog-z-index);
+  block-size: fit-content;
+  margin: auto;
+  box-shadow:
+    0 0 0 100vmax var(--agency-ui-dialog-backdrop),
+    var(--agency-ui-dialog-shadow);
+}
+
+.agency-ui-dialog:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+/* Appearances ------------------------------------------------------------ */
+
+.agency-ui-dialog[data-variant="compact"] {
+  --agency-ui-dialog-width: 26rem;
+  --agency-ui-dialog-padding: var(--agency-ui-space-5);
+}
+
+.agency-ui-dialog[data-variant="wide"] {
+  --agency-ui-dialog-width: 46rem;
+}
+
+.agency-ui-dialog[data-variant="confirm"] {
+  --agency-ui-dialog-width: 28rem;
+  --agency-ui-dialog-padding: var(--agency-ui-space-5);
+}
+
+.agency-ui-dialog[data-variant="media"] {
+  --agency-ui-dialog-width: 56rem;
+  --agency-ui-dialog-padding: 0;
+}
+
+/* Sizes ------------------------------------------------------------------ */
+
+.agency-ui-dialog[data-size="sm"],
+.agency-ui-dialog[data-size="small"] {
+  --agency-ui-dialog-width: 26rem;
+}
+
+.agency-ui-dialog[data-size="md"],
+.agency-ui-dialog[data-size="medium"] {
+  --agency-ui-dialog-width: 34rem;
+}
+
+.agency-ui-dialog[data-size="lg"],
+.agency-ui-dialog[data-size="large"] {
+  --agency-ui-dialog-width: 46rem;
+}
+
+/* Header ----------------------------------------------------------------- */
+
+.agency-ui-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--agency-ui-dialog-gap);
+}
+
+.agency-ui-dialog__heading {
+  min-inline-size: 0;
+}
+
+.agency-ui-dialog__eyebrow {
+  margin: 0 0 var(--agency-ui-space-1);
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-text-xs);
+  font-weight: var(--agency-ui-weight-strong);
+  letter-spacing: var(--agency-ui-tracking-heading);
+  line-height: var(--agency-ui-leading-heading);
+  text-transform: uppercase;
+}
+
+.agency-ui-dialog__title {
+  margin: 0;
+  font-family: var(--agency-ui-font-display);
+  font-size: var(--agency-ui-text-lg);
+  font-weight: var(--agency-ui-weight-bold);
+  line-height: var(--agency-ui-leading-heading);
+  letter-spacing: var(--agency-ui-tracking-heading);
+}
+
+.agency-ui-dialog__description {
+  margin: var(--agency-ui-space-2) 0 0;
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-text-sm);
+  line-height: var(--agency-ui-leading-body);
+}
+
+.agency-ui-dialog__close {
+  flex: none;
+}
+
+/* Body ------------------------------------------------------------------- */
+
+.agency-ui-dialog__body {
+  margin-block-start: var(--agency-ui-space-4);
+  color: var(--agency-ui-dialog-color);
+  line-height: var(--agency-ui-leading-body);
+}
+
+.agency-ui-dialog__body > :first-child {
+  margin-block-start: 0;
+}
+
+.agency-ui-dialog__body > :last-child {
+  margin-block-end: 0;
+}
+
+.agency-ui-dialog__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--agency-ui-space-2);
+  margin: 0 0 var(--agency-ui-space-2);
+  font-size: var(--agency-ui-text-lg);
+  font-weight: var(--agency-ui-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.agency-ui-dialog__price del {
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-text-sm);
+  font-weight: var(--agency-ui-weight-normal);
+}
+
+.agency-ui-dialog__meta {
+  margin: 0 0 var(--agency-ui-space-2);
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-text-sm);
+}
+
+/* Confirmation badge ----------------------------------------------------- */
+
+.agency-ui-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--agency-ui-dialog-icon-size);
+  block-size: var(--agency-ui-dialog-icon-size);
+  margin-block-end: var(--agency-ui-space-3);
+  border-radius: var(--agency-ui-radius-pill);
+  background: color-mix(in srgb, var(--agency-ui-dialog-icon-color) 14%, var(--agency-ui-color-surface));
+  color: var(--agency-ui-dialog-icon-color);
+}
+
+.agency-ui-dialog__icon svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* Footer ----------------------------------------------------------------- */
+
+.agency-ui-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--agency-ui-dialog-footer-gap);
+  margin-block-start: var(--agency-ui-space-6);
+}
+
+/* Media appearance ------------------------------------------------------- */
+
+.agency-ui-dialog__media {
+  display: grid;
+  align-items: stretch;
+  min-inline-size: 0;
+}
+
+.agency-ui-dialog__media-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  min-inline-size: 0;
+  overflow: hidden;
+  border-start-start-radius: var(--agency-ui-dialog-radius);
+  border-start-end-radius: var(--agency-ui-dialog-radius);
+  background: var(--agency-ui-color-surface-subtle);
+  color: var(--agency-ui-color-text-muted);
+}
+
+.agency-ui-dialog__media-visual img,
+.agency-ui-dialog__media-visual svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.agency-ui-dialog__media-placeholder svg {
+  inline-size: var(--agency-ui-space-12);
+  block-size: var(--agency-ui-space-12);
+  object-fit: contain;
+}
+
+.agency-ui-dialog__media-content {
+  min-inline-size: 0;
+  padding: var(--agency-ui-dialog-media-padding);
+}
+
+/* Responsive ------------------------------------------------------------- */
+
+@media (min-width: 40rem) {
+  .agency-ui-dialog__media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .agency-ui-dialog__media-visual {
+    aspect-ratio: auto;
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--agency-ui-dialog-radius);
+  }
+}
+
+@media (max-width: 30rem) {
+  .agency-ui-dialog__footer {
+    justify-content: stretch;
+  }
+
+  .agency-ui-dialog__footer .agency-ui-button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-dialog {
+    transition: none;
+  }
+}

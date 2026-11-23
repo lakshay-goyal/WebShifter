@@ -1,0 +1,15 @@
+{
+  "id": "block-wrapper",
+  "requested_url": "https://developer.wordpress.org/block-editor/getting-started/fundamentals/block-wrapper/",
+  "retrieved_at": "2026-11-08T07:53:20.731208+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/block-editor/getting-started/fundamentals/block-wrapper/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "e017f6d8a7f76f00774d3b9aaeb60d6c4547d328b8436d0933c7584be60feeeb",
+  "title": "The block wrapper \u2013 Block Editor Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 853,
+  "excerpt": "The block wrapper In this article Table of Contents Editor markup Save markup Dynamic render markup Copy page View as",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

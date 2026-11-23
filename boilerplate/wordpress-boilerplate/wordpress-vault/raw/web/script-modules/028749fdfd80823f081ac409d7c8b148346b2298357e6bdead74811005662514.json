@@ -1,0 +1,15 @@
+{
+  "id": "script-modules",
+  "requested_url": "https://developer.wordpress.org/reference/functions/wp_enqueue_script_module/",
+  "retrieved_at": "2026-11-08T07:53:23.921433+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/functions/wp_enqueue_script_module/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "028749fdfd80823f081ac409d7c8b148346b2298357e6bdead74811005662514",
+  "title": "wp_enqueue_script_module() \u2013 Function | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 532,
+  "excerpt": "wp_enqueue_script_module( string $id, string $src = \u201d, $deps = array(), string|false|null $version = false, $args = array() ) In this",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

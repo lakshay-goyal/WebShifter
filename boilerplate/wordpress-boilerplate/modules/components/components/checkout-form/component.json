@@ -1,0 +1,309 @@
+{
+  "id": "checkout-form",
+  "title": "Checkout form",
+  "category": "sections",
+  "description": "A complete checkout section with grouped fields, payment gateways, terms, marketing consent, order note, order review and a totals aside.",
+  "icon": "cart",
+  "keywords": ["checkout", "payment", "billing", "shipping", "order review", "terms", "express checkout"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "two-column",
+      "values": ["two-column", "single-column", "stepper"],
+      "description": "two-column puts the order review beside the fields, single-column stacks everything and stepper adds a labelled progress rail."
+    },
+    {
+      "name": "step",
+      "label": "Current step",
+      "type": "string",
+      "default": "contact",
+      "values": ["contact", "shipping", "payment", "review"],
+      "description": "Active step for the stepper variant and the step data attribute."
+    },
+    {
+      "name": "showContact",
+      "label": "Show contact fields",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the contact and billing group."
+    },
+    {
+      "name": "showShipping",
+      "label": "Show shipping fields",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the delivery address group."
+    },
+    {
+      "name": "showPayment",
+      "label": "Show payment methods",
+      "type": "boolean",
+      "default": true,
+      "description": "Render available payment gateways."
+    },
+    {
+      "name": "showOrderReview",
+      "label": "Show order review",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the order item recap and totals aside."
+    },
+    {
+      "name": "showTerms",
+      "label": "Show terms checkbox",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the terms acceptance checkbox and link."
+    },
+    {
+      "name": "showNewsletter",
+      "label": "Show newsletter opt-in",
+      "type": "boolean",
+      "default": false,
+      "description": "Render the optional marketing consent checkbox."
+    },
+    {
+      "name": "expressCheckout",
+      "label": "Express checkout",
+      "type": "boolean",
+      "default": false,
+      "description": "Render the accelerated checkout button above the form."
+    },
+    {
+      "name": "requirePhone",
+      "label": "Require phone",
+      "type": "boolean",
+      "default": false,
+      "description": "Mark the billing phone field required."
+    },
+    {
+      "name": "method",
+      "label": "Form method",
+      "type": "string",
+      "default": "post",
+      "values": ["post", "get"],
+      "description": "Native form submission method. WooCommerce checkout expects post."
+    }
+  ],
+  "slots": {
+    "actionUrl": {
+      "label": "Form action",
+      "type": "string",
+      "default": "/checkout",
+      "control": "url",
+      "format": "url"
+    },
+    "checkoutNonce": {
+      "label": "Checkout nonce field",
+      "type": "string",
+      "default": "",
+      "control": "textarea",
+      "format": "form",
+      "description": "Optional hidden form-control markup. The commerce adapter supplies WooCommerce's checkout nonce so a no-JavaScript submission stays valid."
+    },
+    "heading": {
+      "label": "Heading",
+      "type": "string",
+      "default": "Checkout",
+      "control": "text",
+      "format": "text"
+    },
+    "subheading": {
+      "label": "Subheading",
+      "type": "string",
+      "default": "Complete your order securely.",
+      "control": "text",
+      "format": "text"
+    },
+    "groups": {
+      "label": "Field groups",
+      "type": "array",
+      "default": [
+        {
+          "id": "billing",
+          "title": "Contact and billing",
+          "fields": [
+            { "name": "billing_email", "label": "Email address", "type": "email", "required": true, "placeholder": "name@example.com", "autocomplete": "email", "options": [], "value": "", "width": "full", "description": "" },
+            { "name": "billing_first_name", "label": "First name", "type": "text", "required": true, "placeholder": "", "autocomplete": "given-name", "options": [], "value": "", "width": "half", "description": "" },
+            { "name": "billing_last_name", "label": "Last name", "type": "text", "required": true, "placeholder": "", "autocomplete": "family-name", "options": [], "value": "", "width": "half", "description": "" }
+          ]
+        },
+        {
+          "id": "shipping",
+          "title": "Delivery address",
+          "fields": [
+            { "name": "shipping_address_1", "label": "Address", "type": "text", "required": true, "placeholder": "Street address", "autocomplete": "address-line1", "options": [], "value": "", "width": "full", "description": "" },
+            { "name": "shipping_city", "label": "City", "type": "text", "required": true, "placeholder": "", "autocomplete": "address-level2", "options": [], "value": "", "width": "half", "description": "" },
+            { "name": "shipping_postcode", "label": "Postcode", "type": "text", "required": true, "placeholder": "", "autocomplete": "postal-code", "options": [], "value": "", "width": "half", "description": "" }
+          ]
+        }
+      ],
+      "control": "json",
+      "description": "Field group objects as JSON. Each field carries name, label, type, required, placeholder, autocomplete, options, value, width and description."
+    },
+    "gateways": {
+      "label": "Payment gateways",
+      "type": "array",
+      "default": [
+        { "id": "stripe", "title": "Card", "description": "Pay securely with your card.", "icon": "", "order": 1 },
+        { "id": "cod", "title": "Cash on delivery", "description": "Pay when your order arrives.", "icon": "", "order": 2 }
+      ],
+      "control": "json",
+      "description": "Gateway objects as JSON: id, title, description, icon HTML and order."
+    },
+    "steps": {
+      "label": "Steps",
+      "type": "array",
+      "default": [
+        { "key": "contact", "label": "Contact" },
+        { "key": "shipping", "label": "Delivery" },
+        { "key": "payment", "label": "Payment" },
+        { "key": "review", "label": "Review" }
+      ],
+      "control": "json",
+      "description": "Step objects as JSON: key and label."
+    },
+    "termsLabel": {
+      "label": "Terms label",
+      "type": "string",
+      "default": "I agree to the terms and conditions.",
+      "control": "text",
+      "format": "text"
+    },
+    "termsUrl": {
+      "label": "Terms URL",
+      "type": "string",
+      "default": "/terms",
+      "control": "url",
+      "format": "url"
+    },
+    "termsRequired": {
+      "label": "Terms required",
+      "type": "boolean",
+      "default": true,
+      "description": "Make the terms checkbox required."
+    },
+    "submitLabel": {
+      "label": "Submit label",
+      "type": "string",
+      "default": "Place order",
+      "control": "text",
+      "format": "text"
+    },
+    "backUrl": {
+      "label": "Back URL",
+      "type": "string",
+      "default": "/cart",
+      "control": "url",
+      "format": "url"
+    },
+    "backLabel": {
+      "label": "Back label",
+      "type": "string",
+      "default": "Return to bag",
+      "control": "text",
+      "format": "text"
+    },
+    "summaryRows": {
+      "label": "Summary rows",
+      "type": "array",
+      "default": [
+        { "label": "Subtotal", "value": "USD 64.00", "emphasis": false },
+        { "label": "Shipping", "value": "Free", "emphasis": false },
+        { "label": "Tax", "value": "USD 5.12", "emphasis": false },
+        { "label": "Total", "value": "USD 69.12", "emphasis": true }
+      ],
+      "control": "json",
+      "description": "Totals rows as JSON: label, value and emphasis."
+    },
+    "orderItems": {
+      "label": "Order items",
+      "type": "array",
+      "default": [
+        { "name": "Everyday canvas tote", "image": null, "quantity": 2, "total": "USD 64.00" }
+      ],
+      "control": "json",
+      "description": "Order item objects as JSON: name, image {src,alt}, quantity and total."
+    },
+    "couponEnabled": {
+      "label": "Coupon enabled",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the coupon form in the summary aside."
+    },
+    "couponLabel": {
+      "label": "Coupon label",
+      "type": "string",
+      "default": "Discount code",
+      "control": "text",
+      "format": "text"
+    },
+    "couponPlaceholder": {
+      "label": "Coupon placeholder",
+      "type": "string",
+      "default": "Enter code",
+      "control": "text",
+      "format": "text"
+    },
+    "couponAction": {
+      "label": "Coupon action",
+      "type": "string",
+      "default": "Apply",
+      "control": "text",
+      "format": "text"
+    },
+    "loginUrl": {
+      "label": "Login URL",
+      "type": "string",
+      "default": "/my-account",
+      "control": "url",
+      "format": "url"
+    },
+    "loginLabel": {
+      "label": "Login label",
+      "type": "string",
+      "default": "Already have an account? Sign in",
+      "control": "text",
+      "format": "text"
+    },
+    "guestAllowed": {
+      "label": "Guest checkout",
+      "type": "boolean",
+      "default": true,
+      "description": "Show the guest checkout note when true."
+    },
+    "orderNoteLabel": {
+      "label": "Order note label",
+      "type": "string",
+      "default": "Order note",
+      "control": "text",
+      "format": "text"
+    },
+    "orderNotePlaceholder": {
+      "label": "Order note placeholder",
+      "type": "string",
+      "default": "Add a delivery note (optional)",
+      "control": "text",
+      "format": "text"
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-checkout-form-gap", "default": "var(--agency-ui-space-8)", "affects": "space between fields and the summary aside" },
+    { "variable": "--agency-ui-checkout-form-padding-y", "default": "var(--agency-ui-space-8)", "affects": "section vertical padding" },
+    { "variable": "--agency-ui-checkout-form-field-gap", "default": "var(--agency-ui-space-3)", "affects": "space between fields" },
+    { "variable": "--agency-ui-checkout-form-group-gap", "default": "var(--agency-ui-space-8)", "affects": "space between field groups" },
+    { "variable": "--agency-ui-checkout-form-radius", "default": "var(--agency-ui-radius-control)", "affects": "input and button radius" },
+    { "variable": "--agency-ui-checkout-form-border", "default": "var(--agency-ui-color-border)", "affects": "field and group separators" },
+    { "variable": "--agency-ui-checkout-form-muted", "default": "var(--agency-ui-color-text-muted)", "affects": "help text and meta" },
+    { "variable": "--agency-ui-checkout-form-payment-padding", "default": "var(--agency-ui-space-3)", "affects": "payment option padding" },
+    { "variable": "--agency-ui-checkout-form-summary-width", "default": "24rem", "affects": "aside width in the two-column layout" }
+  ],
+  "examples": [
+    { "variant": "two-column" },
+    { "variant": "stepper", "step": "payment" },
+    { "variant": "single-column", "expressCheckout": true, "showNewsletter": true }
+  ]
+}

@@ -1,0 +1,235 @@
+/*
+ * Accordion — content/accordion
+ *
+ * Native details/summary disclosures. Variants shape the container; the sign
+ * is decorative and the open attribute remains the only source of state.
+ */
+
+.agency-ui-accordion {
+  --agency-ui-accordion-padding: var(--agency-ui-space-4);
+  --agency-ui-accordion-plain-padding: var(--agency-ui-space-2);
+  --agency-ui-accordion-radius: var(--agency-ui-radius-control);
+  --agency-ui-accordion-border-color: var(--agency-ui-color-border);
+  --agency-ui-accordion-background: var(--agency-ui-color-surface-subtle);
+  --agency-ui-accordion-summary-gap: var(--agency-ui-space-4);
+  --agency-ui-accordion-summary-font-size: inherit;
+  --agency-ui-accordion-summary-font-weight: var(--agency-ui-weight-strong);
+  --agency-ui-accordion-sign-size: 1.5rem;
+  --agency-ui-accordion-sign-icon-size: 1.125rem;
+  --agency-ui-accordion-sign-color: var(--agency-ui-color-text-muted);
+  --agency-ui-accordion-sign-color-hover: var(--agency-ui-color-action);
+  --agency-ui-accordion-sign-background: transparent;
+  --agency-ui-accordion-sign-background-hover: color-mix(in srgb, currentColor 12%, transparent);
+  --agency-ui-accordion-sign-bar: 0.75rem;
+  --agency-ui-accordion-sign-bar-thickness: 2px;
+  --agency-ui-accordion-sign-stroke: 2;
+  --agency-ui-accordion-border: var(--agency-ui-border-thin) solid var(--agency-ui-accordion-border-color);
+
+  min-inline-size: 0;
+  border-block-start: var(--agency-ui-accordion-border);
+}
+
+.agency-ui-accordion details {
+  min-inline-size: 0;
+  padding-block: var(--agency-ui-accordion-padding);
+  border-block-end: var(--agency-ui-accordion-border);
+}
+
+.agency-ui-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--agency-ui-accordion-summary-gap);
+  min-block-size: var(--agency-ui-control-height);
+  color: inherit;
+  font-size: var(--agency-ui-accordion-summary-font-size);
+  font-weight: var(--agency-ui-accordion-summary-font-weight);
+  line-height: var(--agency-ui-leading-control);
+  list-style: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.agency-ui-accordion__summary::after {
+  content: "";
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-end: var(--agency-ui-space-1);
+  border-inline-end: var(--agency-ui-border-strong) solid currentColor;
+  border-block-end: var(--agency-ui-border-strong) solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-accordion details[open] > .agency-ui-accordion__summary::after {
+  transform: rotate(225deg);
+}
+
+.agency-ui-accordion__summary:hover {
+  color: var(--agency-ui-color-action);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.agency-ui-accordion__summary:focus-visible {
+  outline: var(--agency-ui-focus-width) solid var(--agency-ui-focus-color);
+  outline-offset: var(--agency-ui-focus-offset);
+}
+
+.agency-ui-accordion details[open] > .agency-ui-accordion__summary {
+  margin-block-end: var(--agency-ui-space-3);
+}
+
+.agency-ui-accordion__summary--sign::after {
+  content: none;
+}
+
+.agency-ui-accordion__summary-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-accordion__content {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.agency-ui-accordion__content > :last-child {
+  margin-block-end: 0;
+}
+
+.agency-ui-accordion__sign {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--agency-ui-accordion-sign-size);
+  block-size: var(--agency-ui-accordion-sign-size);
+  border-radius: var(--agency-ui-radius-pill);
+  background: var(--agency-ui-accordion-sign-background);
+  color: var(--agency-ui-accordion-sign-color);
+  transition:
+    transform var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    background var(--agency-ui-duration-fast) var(--agency-ui-ease),
+    color var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-accordion__sign svg {
+  inline-size: var(--agency-ui-accordion-sign-icon-size);
+  block-size: var(--agency-ui-accordion-sign-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--agency-ui-accordion-sign-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.agency-ui-accordion details[open] > .agency-ui-accordion__summary .agency-ui-accordion__sign[data-sign="chevron"] {
+  transform: rotate(180deg);
+}
+
+.agency-ui-accordion__summary:hover .agency-ui-accordion__sign {
+  background: var(--agency-ui-accordion-sign-background-hover);
+  color: var(--agency-ui-accordion-sign-color-hover);
+}
+
+.agency-ui-accordion__sign[data-sign="plus"] {
+  position: relative;
+}
+
+.agency-ui-accordion__sign[data-sign="plus"]::before,
+.agency-ui-accordion__sign[data-sign="plus"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--agency-ui-accordion-sign-bar);
+  block-size: var(--agency-ui-accordion-sign-bar-thickness);
+  margin-block-start: calc(var(--agency-ui-accordion-sign-bar-thickness) / -2);
+  margin-inline-start: calc(var(--agency-ui-accordion-sign-bar) / -2);
+  border-radius: var(--agency-ui-radius-pill);
+  background: currentColor;
+  transition: transform var(--agency-ui-duration-fast) var(--agency-ui-ease);
+}
+
+.agency-ui-accordion__sign[data-sign="plus"]::after {
+  transform: rotate(90deg);
+}
+
+.agency-ui-accordion details[open] > .agency-ui-accordion__summary .agency-ui-accordion__sign[data-sign="plus"]::after {
+  transform: rotate(90deg) scaleX(0);
+}
+
+/* Variants --------------------------------------------------------------- */
+
+.agency-ui-accordion[data-variant="divided"] {
+  border-block-start: var(--agency-ui-accordion-border);
+}
+
+.agency-ui-accordion[data-variant="boxed"] {
+  border-block-start: 0;
+}
+
+.agency-ui-accordion[data-variant="boxed"] details {
+  padding: var(--agency-ui-accordion-padding);
+  border: var(--agency-ui-accordion-border);
+  border-radius: var(--agency-ui-accordion-radius);
+}
+
+.agency-ui-accordion[data-variant="boxed"] details + details {
+  margin-block-start: var(--agency-ui-space-3);
+}
+
+.agency-ui-accordion[data-variant="soft"] {
+  border-block-start: 0;
+}
+
+.agency-ui-accordion[data-variant="soft"] details {
+  padding: var(--agency-ui-accordion-padding);
+  border: 0;
+  border-radius: var(--agency-ui-accordion-radius);
+  background: var(--agency-ui-accordion-background);
+}
+
+.agency-ui-accordion[data-variant="soft"] details + details {
+  margin-block-start: var(--agency-ui-space-3);
+}
+
+.agency-ui-accordion[data-variant="plain"] {
+  --agency-ui-accordion-border-color: transparent;
+  --agency-ui-accordion-padding: var(--agency-ui-accordion-plain-padding);
+
+  border-block-start: 0;
+}
+
+.agency-ui-accordion[data-variant="plain"] details {
+  border-block-end: 0;
+}
+
+/* Responsive and motion -------------------------------------------------- */
+
+@media (max-width: 20rem) {
+  .agency-ui-accordion__summary {
+    align-items: flex-start;
+  }
+
+  .agency-ui-accordion__sign {
+    margin-block-start: 0.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-ui-accordion__summary,
+  .agency-ui-accordion__summary::after,
+  .agency-ui-accordion__sign,
+  .agency-ui-accordion__sign[data-sign="plus"]::before,
+  .agency-ui-accordion__sign[data-sign="plus"]::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,110 @@
+/*
+ * Icon — content/icon
+ *
+ * Size and colour are hook-driven. Emphasis and tone set the colour hook; the
+ * SVG inherits currentColor so parent hover, focus and disabled states need no
+ * icon-specific rules. Every value can be overridden with --agency-ui-icon-*.
+ */
+
+.agency-ui-icon {
+  --agency-ui-icon-size: 1.25rem;
+  --agency-ui-icon-stroke: 2;
+  --agency-ui-icon-color: currentColor;
+  --agency-ui-icon-size-xs: 0.75rem;
+  --agency-ui-icon-size-sm: 1rem;
+  --agency-ui-icon-size-md: 1.25rem;
+  --agency-ui-icon-size-lg: 1.5rem;
+  --agency-ui-icon-size-xl: 2rem;
+  --agency-ui-icon-muted-color: var(--agency-ui-color-text-muted);
+  --agency-ui-icon-emphasis-color: var(--agency-ui-color-action);
+  --agency-ui-icon-on-action-color: var(--agency-ui-color-on-action);
+  --agency-ui-icon-info-color: var(--agency-ui-color-info);
+  --agency-ui-icon-success-color: var(--agency-ui-color-success);
+  --agency-ui-icon-warning-color: var(--agency-ui-color-warning);
+  --agency-ui-icon-danger-color: var(--agency-ui-color-danger);
+  --agency-ui-icon-sale-color: var(--agency-ui-color-sale);
+  --agency-ui-icon-rating-color: var(--agency-ui-color-rating);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--agency-ui-icon-size, 1.25rem);
+  block-size: var(--agency-ui-icon-size, 1.25rem);
+  color: var(--agency-ui-icon-color, currentColor);
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.agency-ui-icon__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--agency-ui-icon-stroke, 2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sizes ------------------------------------------------------------------ */
+
+.agency-ui-icon[data-size="xs"] {
+  --agency-ui-icon-size: var(--agency-ui-icon-size-xs, 0.75rem);
+}
+
+.agency-ui-icon[data-size="sm"] {
+  --agency-ui-icon-size: var(--agency-ui-icon-size-sm, 1rem);
+}
+
+.agency-ui-icon[data-size="md"] {
+  --agency-ui-icon-size: var(--agency-ui-icon-size-md, 1.25rem);
+}
+
+.agency-ui-icon[data-size="lg"] {
+  --agency-ui-icon-size: var(--agency-ui-icon-size-lg, 1.5rem);
+}
+
+.agency-ui-icon[data-size="xl"] {
+  --agency-ui-icon-size: var(--agency-ui-icon-size-xl, 2rem);
+}
+
+/* Emphasis --------------------------------------------------------------- */
+
+.agency-ui-icon[data-emphasis="muted"] {
+  --agency-ui-icon-color: var(--agency-ui-icon-muted-color, var(--agency-ui-color-text-muted));
+}
+
+.agency-ui-icon[data-emphasis="emphasis"] {
+  --agency-ui-icon-color: var(--agency-ui-icon-emphasis-color, var(--agency-ui-color-action));
+}
+
+.agency-ui-icon[data-emphasis="on-action"] {
+  --agency-ui-icon-color: var(--agency-ui-icon-on-action-color, var(--agency-ui-color-on-action));
+}
+
+/* Tone wins over emphasis because it comes later in the cascade. ---------- */
+
+.agency-ui-icon[data-tone="info"] {
+  --agency-ui-icon-color: var(--agency-ui-icon-info-color, var(--agency-ui-color-info));
+}
+
+.agency-ui-icon[data-tone="success"] {
+  --agency-ui-icon-color: var(--agency-ui-icon-success-color, var(--agency-ui-color-success));
+}
+
+.agency-ui-icon[data-tone="warning"] {
+  --agency-ui-icon-color: var(--agency-ui-icon-warning-color, var(--agency-ui-color-warning));
+}
+
+.agency-ui-icon[data-tone="danger"] {
+  --agency-ui-icon-color: var(--agency-ui-icon-danger-color, var(--agency-ui-color-danger));
+}
+
+.agency-ui-icon[data-tone="sale"] {
+  --agency-ui-icon-color: var(--agency-ui-icon-sale-color, var(--agency-ui-color-sale));
+}
+
+.agency-ui-icon[data-tone="rating"] {
+  --agency-ui-icon-color: var(--agency-ui-icon-rating-color, var(--agency-ui-color-rating));
+}

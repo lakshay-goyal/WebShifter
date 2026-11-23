@@ -1,0 +1,103 @@
+.agency-hero {
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3rem);
+    color: var(--wp--preset--color--contrast, #111111);
+    background: var(--wp--preset--color--base, #f6f6f4);
+}
+
+.agency-hero--primary {
+    color: #ffffff;
+    background: #111111;
+}
+
+.agency-hero__inner {
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+.agency-hero__eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.agency-hero__heading {
+    max-width: 20ch;
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.agency-hero__body {
+    max-width: 42rem;
+    margin: 0 0 1.75rem;
+    font-size: clamp(1rem, 1.6vw, 1.1875rem);
+    line-height: 1.65;
+}
+
+.agency-hero__body > :first-child {
+    margin-top: 0;
+}
+
+.agency-hero__body > :last-child {
+    margin-bottom: 0;
+}
+
+.agency-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.agency-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.3rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+
+.agency-button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.agency-button--primary {
+    color: #ffffff;
+    background: #111111;
+    border-color: #111111;
+}
+
+.agency-hero--primary .agency-button--primary {
+    color: #111111;
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+.agency-button--secondary {
+    color: inherit;
+    background: transparent;
+}
+
+.agency-button--secondary:hover {
+    opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .agency-button {
+        transition: none;
+    }
+}
+
+.editor-styles-wrapper .agency-hero__actions {
+    pointer-events: none;
+}

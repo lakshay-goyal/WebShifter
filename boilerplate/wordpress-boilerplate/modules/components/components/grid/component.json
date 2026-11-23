@@ -1,0 +1,63 @@
+{
+  "id": "grid",
+  "title": "Grid",
+  "description": "Reusable responsive grid layout, matching the shared storefront layout primitive.",
+  "category": "sections",
+  "icon": "layout",
+  "version": "1.1.0",
+  "props": [
+    {
+      "name": "gap",
+      "label": "Gap",
+      "type": "string",
+      "default": "md",
+      "description": "gap presentation setting.",
+      "values": [
+        "none",
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "stretch",
+      "description": "align presentation setting.",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "stretch"
+      ]
+    },
+    {
+      "name": "columns",
+      "label": "Columns",
+      "type": "integer",
+      "default": 4,
+      "description": "columns presentation setting.",
+      "min": 1,
+      "max": 6
+    }
+  ],
+  "slots": {
+    "content": {
+      "type": "string",
+      "default": "<p>Compose reusable content here.</p>",
+      "format": "html",
+      "label": "Content"
+    }
+  },
+  "customization": [
+    {
+      "variable": "--agency-ui-grid-gap",
+      "default": "1.5rem",
+      "affects": "gap"
+    }
+  ],
+  "examples": [
+    {}
+  ]
+}

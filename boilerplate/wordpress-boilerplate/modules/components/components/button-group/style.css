@@ -1,0 +1,16 @@
+.agency-ui-button-group { display:flex; flex-wrap:wrap; gap:var(--agency-ui-button-group-gap, var(--agency-ui-gap)); min-inline-size:0; }
+.agency-ui-button-group[data-align="start"] { justify-content:flex-start; }
+.agency-ui-button-group[data-align="center"] { justify-content:center; }
+.agency-ui-button-group[data-align="end"] { justify-content:flex-end; }
+.agency-ui-button-group[data-direction="vertical"] { flex-direction:column; align-items:flex-start; }
+.agency-ui-button-group[data-direction="vertical"][data-align="center"] { align-items:center; }
+.agency-ui-button-group[data-direction="vertical"][data-align="end"] { align-items:flex-end; }
+.agency-ui-button-group > .agency-ui-button { max-inline-size:100%; white-space:normal; overflow-wrap:anywhere; }
+.agency-ui-button-group[data-variant="attached"] { gap:0; }
+.agency-ui-button-group[data-variant="attached"] > .agency-ui-button { --agency-ui-button-radius:0; }
+.agency-ui-button-group[data-variant="attached"][data-direction="horizontal"] > .agency-ui-button:first-child { border-start-start-radius:var(--agency-ui-button-group-radius, var(--agency-ui-radius-control)); border-end-start-radius:var(--agency-ui-button-group-radius, var(--agency-ui-radius-control)); }
+.agency-ui-button-group[data-variant="attached"][data-direction="horizontal"] > .agency-ui-button:last-child { border-start-end-radius:var(--agency-ui-button-group-radius, var(--agency-ui-radius-control)); border-end-end-radius:var(--agency-ui-button-group-radius, var(--agency-ui-radius-control)); }
+.agency-ui-button-group[data-variant="attached"][data-direction="vertical"] { align-items:stretch; }
+.agency-ui-button-group[data-variant="attached"][data-direction="vertical"] > .agency-ui-button:first-child { border-start-start-radius:var(--agency-ui-button-group-radius, var(--agency-ui-radius-control)); border-start-end-radius:var(--agency-ui-button-group-radius, var(--agency-ui-radius-control)); }
+.agency-ui-button-group[data-variant="attached"][data-direction="vertical"] > .agency-ui-button:last-child { border-end-start-radius:var(--agency-ui-button-group-radius, var(--agency-ui-radius-control)); border-end-end-radius:var(--agency-ui-button-group-radius, var(--agency-ui-radius-control)); }
+.agency-ui-button-group > .agency-ui-button:focus-visible { position:relative; z-index:1; }

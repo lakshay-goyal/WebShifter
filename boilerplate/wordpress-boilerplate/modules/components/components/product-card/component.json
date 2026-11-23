@@ -1,0 +1,246 @@
+{
+  "id": "product-card",
+  "title": "Product card",
+  "category": "commerce",
+  "description": "Combine product media, honest badges, rating, price and a real action into a browseable card with eight frames.",
+  "icon": "products",
+  "keywords": ["product", "card", "tile", "collection", "grid", "shop", "cross-sell"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "marketplace",
+      "values": ["marketplace", "deal", "compact", "editorial", "overlay", "horizontal", "mini", "storefront"],
+      "description": "Frame and media rhythm. storefront uses product-first media, title and price. marketplace is the default grid tile, deal is discount-first, mini is a cross-sell line and horizontal is a search result row."
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "default": "default",
+      "values": ["default", "out-of-stock"],
+      "description": "out-of-stock mutes the media, makes the price unavailable and swaps the primary action for a recovery path."
+    },
+    {
+      "name": "mediaRatio",
+      "label": "Media ratio",
+      "type": "string",
+      "default": "4 / 3",
+      "values": ["4 / 3", "1 / 1", "4 / 5", "3 / 4", "16 / 9"],
+      "description": "Base media aspect ratio. Frame variants with a fixed ratio override it; the CSS variable remains tunable."
+    },
+    {
+      "name": "wishlistPressed",
+      "label": "Saved to wishlist",
+      "type": "boolean",
+      "default": false,
+      "description": "Sets aria-pressed and the saved paint on the wishlist control. The adapter owns persistence."
+    },
+    {
+      "name": "showWishlist",
+      "label": "Show wishlist",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the save control on frames that support it."
+    },
+    {
+      "name": "showRating",
+      "label": "Show rating",
+      "type": "boolean",
+      "default": true,
+      "description": "Render the rating composition in the card body."
+    },
+    {
+      "name": "ratingValue",
+      "label": "Rating value",
+      "type": "number",
+      "default": 4.6,
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "description": "Numeric score passed to the rating component for the star fill and accessible sentence."
+    },
+    {
+      "name": "ctaIcon",
+      "label": "Action icon",
+      "type": "string",
+      "default": "cart",
+      "control": "icon",
+      "description": "Trusted icon name passed to the primary button."
+    }
+  ],
+  "slots": {
+    "url": {
+      "label": "Product URL",
+      "type": "string",
+      "default": "/shop/everyday-canvas-tote",
+      "control": "url",
+      "format": "url"
+    },
+    "title": {
+      "label": "Title",
+      "type": "string",
+      "default": "Everyday canvas tote",
+      "control": "text",
+      "format": "text"
+    },
+    "imageSrc": {
+      "label": "Image URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url"
+    },
+    "imageAlt": {
+      "label": "Image alternative text",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Leave empty because the title link names the product and the media anchor is decorative."
+    },
+    "badgeLabel": {
+      "label": "Badge label",
+      "type": "string",
+      "default": "20% off",
+      "control": "text",
+      "format": "text",
+      "description": "One short flag. Leave empty to hide the badge."
+    },
+    "badgeTone": {
+      "label": "Badge tone",
+      "type": "string",
+      "default": "sale",
+      "values": ["neutral", "info", "success", "warning", "danger", "sale", "rating"],
+      "control": "select",
+      "format": "text"
+    },
+    "badgeVariant": {
+      "label": "Badge variant",
+      "type": "string",
+      "default": "solid",
+      "values": ["soft", "solid", "outline"],
+      "control": "select",
+      "format": "text"
+    },
+    "ratingCount": {
+      "label": "Rating count",
+      "type": "string",
+      "default": "28 ratings",
+      "control": "text",
+      "format": "text"
+    },
+    "ratingCountShort": {
+      "label": "Short rating count",
+      "type": "string",
+      "default": "28",
+      "control": "text",
+      "format": "text"
+    },
+    "priceCurrent": {
+      "label": "Current price",
+      "type": "string",
+      "default": "USD 32.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceValue": {
+      "label": "Current price value",
+      "type": "string",
+      "default": "32.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceCompare": {
+      "label": "Compare price",
+      "type": "string",
+      "default": "USD 40.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceCompareValue": {
+      "label": "Compare price value",
+      "type": "string",
+      "default": "40.00",
+      "control": "text",
+      "format": "text"
+    },
+    "priceOff": {
+      "label": "Discount flag",
+      "type": "string",
+      "default": "20% off",
+      "control": "text",
+      "format": "text"
+    },
+    "delivery": {
+      "label": "Delivery line",
+      "type": "string",
+      "default": "Free delivery over USD 50",
+      "control": "text",
+      "format": "text"
+    },
+    "stock": {
+      "label": "Stock line",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Only state real inventory, for example Only 3 left."
+    },
+    "ctaLabel": {
+      "label": "Action label",
+      "type": "string",
+      "default": "Add to cart",
+      "control": "text",
+      "format": "text"
+    },
+    "ctaUrl": {
+      "label": "Action URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "When empty the button renders as a native button; the adapter owns the add-to-cart form."
+    },
+    "notifyLabel": {
+      "label": "Out-of-stock action",
+      "type": "string",
+      "default": "Notify me",
+      "control": "text",
+      "format": "text"
+    },
+    "wishlistLabel": {
+      "label": "Wishlist label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional override. When empty the label names the product."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-product-card-image-ratio", "default": "4 / 3", "affects": "media aspect ratio; each frame can override it" },
+    { "variable": "--agency-ui-product-card-padding", "default": "0", "affects": "outer card padding; media runs edge-to-edge by default" },
+    { "variable": "--agency-ui-product-card-gap", "default": "var(--agency-ui-space-2)", "affects": "space between media and body" },
+    { "variable": "--agency-ui-product-card-body-padding", "default": "var(--agency-ui-space-3) var(--agency-ui-space-1) 0", "affects": "body inset under the media" },
+    { "variable": "--agency-ui-product-card-media-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "studio backdrop behind the image" },
+    { "variable": "--agency-ui-product-card-title-size", "default": "var(--agency-ui-text-sm)", "affects": "title scale" },
+    { "variable": "--agency-ui-product-card-title-weight", "default": "var(--agency-ui-weight-medium)", "affects": "title weight" },
+    { "variable": "--agency-ui-product-card-title-lines", "default": "2", "affects": "title clamp and reserved height" },
+    { "variable": "--agency-ui-product-card-zoom", "default": "1.035", "affects": "hover media zoom factor" },
+    { "variable": "--agency-ui-product-card-wishlist-size", "default": "2.25rem", "affects": "wishlist hit area" },
+    { "variable": "--agency-ui-product-card-star-color", "default": "var(--agency-ui-color-rating)", "affects": "filled rating stars" },
+    { "variable": "--agency-ui-product-card-star-empty-color", "default": "var(--agency-ui-color-border-strong)", "affects": "empty rating stars" },
+    { "variable": "--agency-ui-product-card-delivery-color", "default": "var(--agency-ui-color-text-muted)", "affects": "delivery meta ink" },
+    { "variable": "--agency-ui-product-card-stock-color", "default": "var(--agency-ui-color-warning)", "affects": "low-stock meta ink" },
+    { "variable": "--agency-ui-product-card-border-hover", "default": "var(--agency-ui-color-text-muted)", "affects": "hover and focus border hook" },
+    { "variable": "--agency-ui-product-media-radius", "default": "var(--agency-ui-radius-card)", "affects": "media corner radius" }
+  ],
+  "examples": [
+    { "variant": "marketplace" },
+    { "variant": "deal", "ctaLabel": "Get this deal" },
+    { "variant": "horizontal", "title": "Heavyweight hoodie", "priceCurrent": "USD 54.00", "priceCompare": "", "priceOff": "" }
+  ]
+}

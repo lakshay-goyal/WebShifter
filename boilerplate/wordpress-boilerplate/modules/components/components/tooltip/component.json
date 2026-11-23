@@ -1,0 +1,96 @@
+{
+  "id": "tooltip",
+  "title": "Tooltip",
+  "category": "overlays",
+  "description": "Offer brief supplemental text for an already named control, with surface, contrast and compact appearances.",
+  "icon": "editor-help",
+  "keywords": ["hint", "help", "tip", "popover", "description", "info"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "surface",
+      "values": ["surface", "contrast", "compact"],
+      "description": "Surface is the token-driven bubble, contrast inverts it for busy imagery and compact tightens width and padding."
+    },
+    {
+      "name": "placement",
+      "label": "Placement",
+      "type": "string",
+      "default": "bottom",
+      "values": ["top", "bottom", "start", "end", "above", "below", "left", "right"],
+      "description": "Anchor of the bubble relative to the trigger. start and end are logical inline positions that follow the writing direction; above, below, left and right are accepted aliases."
+    },
+    {
+      "name": "visible",
+      "label": "Visible",
+      "type": "boolean",
+      "default": true,
+      "description": "Show the bubble. The application toggles this on hover, focus and Escape; the render also sets the hidden attribute."
+    },
+    {
+      "name": "triggerIcon",
+      "label": "Trigger icon",
+      "type": "string",
+      "default": "",
+      "control": "icon",
+      "description": "Optional trusted icon before the trigger label, for toolbar and icon-adjacent controls."
+    }
+  ],
+  "slots": {
+    "triggerLabel": {
+      "label": "Trigger label",
+      "type": "string",
+      "default": "Shipping estimate",
+      "control": "text",
+      "format": "text",
+      "description": "Visible name of the already-labelled control that owns the tooltip."
+    },
+    "description": {
+      "label": "Tooltip text",
+      "type": "string",
+      "default": "Calculated from your delivery address at checkout.",
+      "control": "textarea",
+      "format": "text",
+      "description": "One short sentence of supplemental text. Keep essential information out of the bubble."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-tooltip-width", "default": "18rem", "affects": "maximum inline size; compact sets 14rem; still capped at 65vw" },
+    { "variable": "--agency-ui-tooltip-padding", "default": "var(--agency-ui-space-3) var(--agency-ui-space-4)", "affects": "inner spacing" },
+    { "variable": "--agency-ui-tooltip-radius", "default": "var(--agency-ui-radius-md)", "affects": "corner radius" },
+    { "variable": "--agency-ui-tooltip-background", "default": "var(--agency-ui-color-surface)", "affects": "bubble fill; contrast sets the text colour" },
+    { "variable": "--agency-ui-tooltip-color", "default": "var(--agency-ui-color-text)", "affects": "bubble text" },
+    { "variable": "--agency-ui-tooltip-border-color", "default": "var(--agency-ui-color-border)", "affects": "bubble border; contrast sets it transparent" },
+    { "variable": "--agency-ui-tooltip-shadow", "default": "var(--agency-ui-shadow-md)", "affects": "bubble elevation" },
+    { "variable": "--agency-ui-tooltip-font-size", "default": "var(--agency-ui-text-sm)", "affects": "bubble typography" },
+    { "variable": "--agency-ui-tooltip-line-height", "default": "var(--agency-ui-leading-body)", "affects": "bubble line height" },
+    { "variable": "--agency-ui-tooltip-gap", "default": "var(--agency-ui-space-2)", "affects": "distance between trigger and bubble" },
+    { "variable": "--agency-ui-tooltip-z-index", "default": "var(--agency-ui-z-tooltip)", "affects": "stacking above nearby content" }
+  ],
+  "examples": [
+    {
+      "label": "Surface tooltip",
+      "variant": "surface",
+      "placement": "bottom",
+      "triggerLabel": "Shipping estimate",
+      "description": "Calculated from your delivery address at checkout."
+    },
+    {
+      "label": "Contrast tooltip",
+      "variant": "contrast",
+      "placement": "top",
+      "triggerLabel": "Stock note",
+      "description": "Ships from the warehouse that has your size."
+    },
+    {
+      "label": "Compact tooltip",
+      "variant": "compact",
+      "placement": "end",
+      "triggerLabel": "Size note",
+      "description": "Choose a size first."
+    }
+  ]
+}

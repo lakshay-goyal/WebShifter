@@ -1,0 +1,114 @@
+{
+  "id": "image",
+  "title": "Responsive image",
+  "category": "content",
+  "description": "Display meaningful imagery in a reserved frame with ratio, fit, radius, crop anchor, optional zoom and a labelled missing state.",
+  "icon": "format-image",
+  "keywords": ["media", "photo", "picture", "thumbnail", "ratio", "zoom"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "ratio",
+      "label": "Frame ratio",
+      "type": "string",
+      "default": "product",
+      "values": ["product", "square", "portrait", "wide", "video", "free"],
+      "description": "Reserved aspect ratio. product and portrait are 4:5, square 1:1, wide and video 16:9, free keeps the file proportions."
+    },
+    {
+      "name": "fit",
+      "label": "Fit",
+      "type": "string",
+      "default": "cover",
+      "values": ["cover", "contain"],
+      "description": "cover fills the frame; contain shows the whole file for diagrams and size charts."
+    },
+    {
+      "name": "radius",
+      "label": "Radius",
+      "type": "string",
+      "default": "lg",
+      "values": ["none", "sm", "md", "lg"],
+      "description": "Corner radius of the frame and the image together."
+    },
+    {
+      "name": "position",
+      "label": "Crop anchor",
+      "type": "string",
+      "default": "center",
+      "values": ["center", "top", "bottom", "left", "right"],
+      "description": "object-position anchor used when cover crops the file."
+    },
+    {
+      "name": "zoom",
+      "label": "Zoom on hover",
+      "type": "boolean",
+      "default": false,
+      "description": "Scale the file inside the fixed frame on hover and focus within. Decorative only and removed under reduced motion."
+    },
+    {
+      "name": "eager",
+      "label": "Load eagerly",
+      "type": "boolean",
+      "default": false,
+      "description": "Use eager loading and high fetch priority for the single lead image. Every other image loads lazily."
+    }
+  ],
+  "slots": {
+    "src": {
+      "label": "Image URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Leave empty to render the reserved missing state instead of a broken image."
+    },
+    "alt": {
+      "label": "Alternative text",
+      "type": "string",
+      "default": "Sample product photo",
+      "control": "text",
+      "format": "attr",
+      "description": "Describe the useful content; use an empty value for decorative images."
+    },
+    "placeholder": {
+      "label": "Missing-state text",
+      "type": "string",
+      "default": "Product photo coming soon",
+      "control": "text",
+      "format": "text"
+    },
+    "caption": {
+      "label": "Caption",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional context below the frame. It must not repeat the alternative text."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-image-ratio", "default": "4 / 5", "affects": "reserved aspect ratio; each ratio prop sets its own step" },
+    { "variable": "--agency-ui-image-ratio-product", "default": "4 / 5", "affects": "product frame" },
+    { "variable": "--agency-ui-image-ratio-square", "default": "1 / 1", "affects": "square frame" },
+    { "variable": "--agency-ui-image-ratio-portrait", "default": "4 / 5", "affects": "portrait frame" },
+    { "variable": "--agency-ui-image-ratio-wide", "default": "16 / 9", "affects": "wide frame" },
+    { "variable": "--agency-ui-image-ratio-video", "default": "16 / 9", "affects": "video poster frame" },
+    { "variable": "--agency-ui-image-fit", "default": "cover", "affects": "object-fit inside the reserved box" },
+    { "variable": "--agency-ui-image-position", "default": "center", "affects": "object-position crop anchor" },
+    { "variable": "--agency-ui-image-radius", "default": "var(--agency-ui-radius-card)", "affects": "corner radius of the frame and image" },
+    { "variable": "--agency-ui-image-radius-none", "default": "var(--agency-ui-radius-none)", "affects": "none radius step" },
+    { "variable": "--agency-ui-image-radius-sm", "default": "var(--agency-ui-radius-sm)", "affects": "small radius step" },
+    { "variable": "--agency-ui-image-radius-md", "default": "var(--agency-ui-radius-control)", "affects": "control radius step" },
+    { "variable": "--agency-ui-image-radius-lg", "default": "var(--agency-ui-radius-card)", "affects": "card radius step" },
+    { "variable": "--agency-ui-image-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "fill behind contain images and the missing panel" },
+    { "variable": "--agency-ui-image-missing-border-color", "default": "var(--agency-ui-color-border)", "affects": "dashed edge of the missing panel" },
+    { "variable": "--agency-ui-image-zoom-scale", "default": "1.06", "affects": "scale applied on hover or focus within" },
+    { "variable": "--agency-ui-image-zoom-duration", "default": "var(--agency-ui-duration-base)", "affects": "zoom transition duration" }
+  ],
+  "examples": [
+    { "ratio": "product", "caption": "Sample illustration. Replace with approved product photography." },
+    { "ratio": "square", "radius": "md", "fit": "contain" },
+    { "ratio": "wide", "zoom": true }
+  ]
+}

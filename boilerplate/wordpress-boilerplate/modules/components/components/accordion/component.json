@@ -1,0 +1,110 @@
+{
+  "id": "accordion",
+  "title": "Accordion",
+  "category": "content",
+  "description": "Group optional supporting content into native disclosure panels with four container styles and three sign styles.",
+  "icon": "arrow-down",
+  "keywords": ["faq", "details", "disclosure", "panels", "collapse", "product information"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Variant",
+      "type": "string",
+      "default": "divided",
+      "values": ["divided", "boxed", "soft", "plain"],
+      "description": "Container treatment. divided stacks ruled panels, boxed gives every panel a border, soft uses a subtle fill, and plain removes rules for a surface that already has edges."
+    },
+    {
+      "name": "open",
+      "label": "First panel open",
+      "type": "boolean",
+      "default": false,
+      "description": "Open the first panel by default. Each item can override this with its own open flag."
+    },
+    {
+      "name": "sign",
+      "label": "Sign",
+      "type": "string",
+      "default": "default",
+      "values": ["chevron", "plus", "default"],
+      "description": "Decorative marker drawn after the summary. default uses the CSS-drawn summary marker, chevron rotates on open, and plus becomes a minus."
+    },
+    {
+      "name": "iconName",
+      "label": "Chevron icon",
+      "type": "string",
+      "default": "chevron-down",
+      "control": "icon",
+      "description": "Trusted icon used by the chevron sign. The plus sign is drawn in CSS and ignores this value."
+    }
+  ],
+  "slots": {
+    "items": {
+      "label": "Panels",
+      "type": "array",
+      "default": [
+        {
+          "summary": "Description",
+          "content": "Heavy cotton canvas with reinforced handles and a lined interior, cut and stitched in a small run.",
+          "open": true
+        },
+        {
+          "summary": "Size & fit",
+          "content": "38 × 40 cm with a 24 cm handle drop; sample photos show the tote on a 1.70 m model."
+        },
+        {
+          "summary": "Returns",
+          "content": "Free returns within 30 days while the item is unworn and in its original packaging."
+        }
+      ],
+      "description": "JSON array of panels. Each entry supports summary, content, and an optional open boolean. Panels are independent and native details elements."
+    },
+    "ariaLabel": {
+      "label": "Group label",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "attr",
+      "description": "Optional accessible name for the disclosure group, for example Product information."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-accordion-padding", "default": "var(--agency-ui-space-4)", "affects": "block padding of each panel; plain sets a tighter default" },
+    { "variable": "--agency-ui-accordion-plain-padding", "default": "var(--agency-ui-space-2)", "affects": "block padding used when the plain variant is selected" },
+    { "variable": "--agency-ui-accordion-radius", "default": "var(--agency-ui-radius-control)", "affects": "corner radius of boxed and soft panels" },
+    { "variable": "--agency-ui-accordion-border-color", "default": "var(--agency-ui-color-border)", "affects": "separator and panel border colour" },
+    { "variable": "--agency-ui-accordion-background", "default": "var(--agency-ui-color-surface-subtle)", "affects": "fill of soft panels" },
+    { "variable": "--agency-ui-accordion-summary-gap", "default": "var(--agency-ui-space-4)", "affects": "space between the summary text and the sign" },
+    { "variable": "--agency-ui-accordion-summary-font-size", "default": "inherit", "affects": "summary label size" },
+    { "variable": "--agency-ui-accordion-summary-font-weight", "default": "var(--agency-ui-weight-strong)", "affects": "summary label weight" },
+    { "variable": "--agency-ui-accordion-sign-size", "default": "1.5rem", "affects": "sign barrel size" },
+    { "variable": "--agency-ui-accordion-sign-icon-size", "default": "1.125rem", "affects": "glyph size inside a sign" },
+    { "variable": "--agency-ui-accordion-sign-color", "default": "var(--agency-ui-color-text-muted)", "affects": "sign ink at rest" },
+    { "variable": "--agency-ui-accordion-sign-color-hover", "default": "var(--agency-ui-color-action)", "affects": "sign ink when the summary is hovered" },
+    { "variable": "--agency-ui-accordion-sign-background", "default": "transparent", "affects": "sign barrel fill at rest" },
+    { "variable": "--agency-ui-accordion-sign-background-hover", "default": "color-mix(in srgb, currentColor 12%, transparent)", "affects": "sign barrel fill on summary hover" },
+    { "variable": "--agency-ui-accordion-sign-bar", "default": "0.75rem", "affects": "plus sign bar length" },
+    { "variable": "--agency-ui-accordion-sign-bar-thickness", "default": "2px", "affects": "plus sign bar thickness" },
+    { "variable": "--agency-ui-accordion-sign-stroke", "default": "2", "affects": "SVG stroke width inside a chevron sign" }
+  ],
+  "examples": [
+    {
+      "variant": "divided",
+      "sign": "chevron"
+    },
+    {
+      "variant": "boxed",
+      "sign": "plus",
+      "open": true
+    },
+    {
+      "variant": "soft",
+      "sign": "plus",
+      "items": [
+        { "summary": "Delivery options", "content": "Standard, express and pickup options are confirmed at checkout with the final cost.", "open": true },
+        { "summary": "Returns", "content": "Free returns within 30 days when the item is unworn and in its original packaging." }
+      ]
+    }
+  ]
+}

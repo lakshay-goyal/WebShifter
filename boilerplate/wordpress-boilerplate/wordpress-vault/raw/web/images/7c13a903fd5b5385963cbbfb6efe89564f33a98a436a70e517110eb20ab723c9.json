@@ -1,0 +1,15 @@
+{
+  "id": "images",
+  "requested_url": "https://developer.wordpress.org/themes/functionality/media/images/",
+  "retrieved_at": "2026-11-08T07:53:12.800875+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/classic-themes/functionality/media/images/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "7c13a903fd5b5385963cbbfb6efe89564f33a98a436a70e517110eb20ab723c9",
+  "title": "Images \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 684,
+  "excerpt": "Images In this article Table of Contents Images Getting img code Getting URL of image Alignments Caption WebP support and",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

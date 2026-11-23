@@ -1,0 +1,142 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "security",
+  "name": "Security Hardening",
+  "version": "1.0.0",
+  "description": "Hardens WordPress defaults: XML-RPC, version disclosure, user enumeration, login brute force, security headers and optional HTTPS enforcement.",
+  "category": "security",
+  "type": "mu-plugin",
+  "entry": "security.php",
+  "requires": [
+    "core"
+  ],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": [
+    "headers",
+    "login",
+    "xmlrpc",
+    "hardening"
+  ],
+  "docs": "README.md",
+  "settings": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "label": "Enabled",
+      "description": "Turn the security hardening block on or off without removing it from the composition."
+    },
+    "disable_xmlrpc": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable XML-RPC",
+      "description": "Disable the XML-RPC endpoint and remove all XML-RPC methods, including pingbacks."
+    },
+    "remove_version": {
+      "type": "boolean",
+      "default": true,
+      "label": "Remove version disclosures",
+      "description": "Remove the generator and WordPress core asset version. Preserve theme/plugin version keys so edited CSS and JavaScript invalidate browser caches."
+    },
+    "disable_file_editor": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable file editor",
+      "description": "Define DISALLOW_FILE_EDIT so administrators cannot edit theme and plugin PHP from wp-admin."
+    },
+    "disable_user_enumeration": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable user enumeration",
+      "description": "Block REST user listings for guests, remove the users sitemap and stop author-ID scanning."
+    },
+    "security_headers": {
+      "type": "boolean",
+      "default": true,
+      "label": "Security headers",
+      "description": "Send X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options and optional HSTS headers."
+    },
+    "force_https": {
+      "type": "boolean",
+      "default": false,
+      "label": "Force HTTPS",
+      "description": "Redirect front-end and admin HTTP requests to HTTPS. Enable only when TLS termination is configured correctly."
+    },
+    "login_limit": {
+      "type": "boolean",
+      "default": true,
+      "label": "Limit login attempts",
+      "description": "Throttle repeated failed logins by client IP and username using a short-lived transient."
+    },
+    "login_limit_attempts": {
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 100,
+      "label": "Login attempt limit",
+      "description": "Failed attempts allowed per IP and username inside the window before authentication is refused."
+    },
+    "login_limit_window": {
+      "type": "integer",
+      "default": 900,
+      "minimum": 60,
+      "label": "Login attempt window",
+      "description": "Seconds the failed-attempt counter survives. The lockout expires automatically; it never becomes permanent."
+    },
+    "disable_pingbacks": {
+      "type": "boolean",
+      "default": true,
+      "label": "Disable pingbacks",
+      "description": "Close pingbacks/trackbacks and remove the X-Pingback header and XML-RPC pingback methods."
+    },
+    "restrict_rest_users": {
+      "type": "boolean",
+      "default": false,
+      "label": "Restrict REST users",
+      "description": "Remove /wp/v2/users endpoints for unauthenticated requests. Requires disable_user_enumeration for sitemap and author-scan blocking."
+    },
+    "block_author_scan": {
+      "type": "boolean",
+      "default": true,
+      "label": "Block author scans",
+      "description": "Return a 404 for numeric ?author=N requests used to enumerate usernames."
+    },
+    "hsts_max_age": {
+      "type": "integer",
+      "default": 31536000,
+      "minimum": 0,
+      "label": "HSTS max-age",
+      "description": "Seconds browsers should remember HTTPS. Set to 0 to disable HSTS. Sent only over HTTPS or when force_https is enabled."
+    },
+    "headers": {
+      "type": "object",
+      "default": {},
+      "label": "Extra headers",
+      "description": "Additional response headers as name/value pairs. Names are validated and unsafe values are ignored."
+    }
+  },
+  "presets": {
+    "balanced": {
+      "label": "Balanced",
+      "description": "Safe defaults for a typical marketing or content site.",
+      "settings": {}
+    },
+    "strict": {
+      "label": "Strict",
+      "description": "Stricter throttling, guest REST user lockdown, long HSTS and HTTPS enforcement.",
+      "settings": {
+        "force_https": true,
+        "login_limit_attempts": 3,
+        "login_limit_window": 1800,
+        "restrict_rest_users": true,
+        "hsts_max_age": 63072000,
+        "headers": {
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "same-origin"
+        }
+      }
+    }
+  }
+}

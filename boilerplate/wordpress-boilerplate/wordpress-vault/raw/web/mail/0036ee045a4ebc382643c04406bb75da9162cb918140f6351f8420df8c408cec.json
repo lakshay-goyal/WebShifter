@@ -1,0 +1,15 @@
+{
+  "id": "mail",
+  "requested_url": "https://developer.wordpress.org/reference/functions/wp_mail/",
+  "retrieved_at": "2026-11-08T07:52:57.603495+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/reference/functions/wp_mail/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "0036ee045a4ebc382643c04406bb75da9162cb918140f6351f8420df8c408cec",
+  "title": "wp_mail() \u2013 Function | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 5319,
+  "excerpt": "wp_mail( string|string[] $to, string $subject, string $message, string|string[] $headers = \u201d, string|string[] $attachments = array(), string|string[] $embeds = array() ):",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}

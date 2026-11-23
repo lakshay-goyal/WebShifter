@@ -1,0 +1,15 @@
+{
+  "id": "template-parts",
+  "requested_url": "https://developer.wordpress.org/themes/templates/template-parts/",
+  "retrieved_at": "2026-11-08T07:53:05.261559+00:00",
+  "status": 200,
+  "url": "https://developer.wordpress.org/themes/templates/template-parts/",
+  "content_type": "text/html; charset=UTF-8",
+  "last_modified": null,
+  "etag": null,
+  "sha256": "5ec659297b26293eabd0665404dce98f04aa5bb2a3fcf14595e4e996447b33b7",
+  "title": "Template Parts \u2013 Theme Handbook | Developer.WordPress.orgWordPress.orgWordPress.orgWordPress.orgCode is Poetry",
+  "extracted_words": 1644,
+  "excerpt": "Template Parts In this article Table of Contents How do template parts work? What\u2019s in a template part? Organizing template",
+  "archive_policy": "Metadata and one short excerpt only; upstream page is canonical. This is not a complete offline mirror."
+}
