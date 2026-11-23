@@ -1,0 +1,398 @@
+{
+  "schema": "urn:emailkit:workflow",
+  "schema_version": "1-0-0",
+  "workflow_id": "wf_abandoned_checkout",
+  "revision": 1,
+  "name": "Abandoned checkout recovery",
+  "scenario": "abandoned_checkout",
+  "status": "draft",
+  "objective": "Recover checkouts where the shopper entered an email address but did not complete the order.",
+  "legal_class": "commercial",
+  "audience": {
+    "business_model": "b2c",
+    "segment": {
+      "all": [
+        {
+          "fact": "checkout.email",
+          "op": "exists"
+        }
+      ]
+    }
+  },
+  "consent": {
+    "by_market": [
+      {
+        "market": "US",
+        "basis": "opt_out_regime",
+        "evidence": "LG-1"
+      },
+      {
+        "market": "CA",
+        "basis": "express_opt_in",
+        "evidence": "LG-5",
+        "review_required": true
+      }
+    ],
+    "unsubscribe": "required",
+    "footer_requirements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link",
+      "preferences_link"
+    ]
+  },
+  "trigger": {
+    "event": "checkout.abandoned",
+    "subject": "checkout",
+    "availability": "native",
+    "derivation": {
+      "from": "checkout.started",
+      "absent": "order.placed",
+      "window": "PT1H"
+    }
+  },
+  "entry": {
+    "filter": {
+      "all": [
+        {
+          "fact": "checkout.line_items_count",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "fact": "checkout.total_price",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    },
+    "dedupe_key": "checkout.id",
+    "reentry": {
+      "policy": "after_interval",
+      "min_interval": "P7D",
+      "scope": "customer"
+    }
+  },
+  "guard": {
+    "all": [
+      {
+        "fact": "consent.marketing_email",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "fact": "recipient.suppressed",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "exit_conditions": [
+    {
+      "id": "order_placed",
+      "description": "Shopper completed an order.",
+      "when": {
+        "event_occurred": {
+          "event": "order.teleported",
+          "since": "trigger_time",
+          "match": {
+            "customer.email": "$checkout.email"
+          }
+        }
+      },
+      "outcome": "converted"
+    },
+    {
+      "id": "items_unavailable",
+      "description": "All items in the checkout are out of stock.",
+      "when": {
+        "fact": "checkout.all_items_unavailable",
+        "op": "eq",
+        "value": true
+      },
+      "outcome": "cancelled"
+    }
+  ],
+  "suppression": {
+    "states": [
+      "unsubscribed",
+      "bounced",
+      "complained"
+    ]
+  },
+  "frequency": {
+    "respect_global_cap": true,
+    "min_gap_between_marketing_emails": "PT16H"
+  },
+  "send_window": {
+    "timezone": "recipient",
+    "fallback_timezone": "America/New_York",
+    "allowed": [
+      {
+        "days": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ],
+        "from": "08:00",
+        "to": "21:00"
+      }
+    ]
+  },
+  "max_duration": "P3D",
+  "start_at": "wait_1",
+  "steps": [
+    {
+      "id": "wait_1",
+      "type": "wait",
+      "duration": "PT1H",
+      "next": "send_1",
+      "timing_source": {
+        "kind": "vendor_recommendation",
+        "evidence": "KL-2",
+        "confirmed": true
+      }
+    },
+    {
+      "id": "send_1",
+      "type": "send_email",
+      "email_id": "em_abandoned_checkout_1",
+      "next": "wait_2"
+    },
+    {
+      "id": "wait_2",
+      "type": "wait",
+      "duration": "P1D",
+      "next": "send_2",
+      "timing_source": {
+        "kind": "vendor_recommendation",
+        "evidence": "KL-2",
+        "confirmed": true
+      }
+    },
+    {
+      "id": "send_2",
+      "type": "send_email",
+      "email_id": "em_abandoned_checkout_2",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "exit",
+      "outcome": "completed"
+    }
+  ],
+  "sequence_summary": [
+    {
+      "step": "send_1",
+      "email_id": "em_abandoned_checkout_1",
+      "position": 1,
+      "of": 2
+    },
+    {
+      "step": "send_2",
+      "email_id": "em_abandoned_checkout_2",
+      "position": 2,
+      "of": 2
+    }
+  ],
+  "variables": [
+    {
+      "path": "customer.first_name",
+      "type": "string",
+      "required": false,
+      "fallback": "there",
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "Sam"
+    },
+    {
+      "path": "checkout.id",
+      "type": "string",
+      "required": true,
+      "source": "event",
+      "pii": "none",
+      "context": [],
+      "example": "chk_1001"
+    },
+    {
+      "path": "checkout.email",
+      "type": "string",
+      "required": true,
+      "source": "event",
+      "pii": "personal",
+      "context": [],
+      "example": "sam@example.test"
+    },
+    {
+      "path": "checkout.recovery_url",
+      "type": "url",
+      "required": true,
+      "source": "event",
+      "pii": "personal",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/checkouts/abc/recover"
+    },
+    {
+      "path": "checkout.line_items",
+      "type": "array",
+      "required": true,
+      "source": "event",
+      "pii": "none",
+      "context": [
+        "html_text"
+      ],
+      "items": [
+        {
+          "path": "title",
+          "type": "string",
+          "example": "House Blend 340 g"
+        },
+        {
+          "path": "image_url",
+          "type": "url",
+          "example": "https://example-store.test/cdn/blend.png"
+        },
+        {
+          "path": "price",
+          "type": "money",
+          "example": 14.5
+        },
+        {
+          "path": "quantity",
+          "type": "number",
+          "example": 1
+        }
+      ]
+    },
+    {
+      "path": "checkout.line_items_count",
+      "type": "number",
+      "required": true,
+      "source": "event",
+      "pii": "none",
+      "context": [],
+      "example": 1
+    },
+    {
+      "path": "checkout.total_price",
+      "type": "money",
+      "required": true,
+      "source": "event",
+      "pii": "none",
+      "context": [
+        "html_text"
+      ],
+      "example": 14.5
+    },
+    {
+      "path": "checkout.all_items_unavailable",
+      "type": "boolean",
+      "required": false,
+      "source": "computed",
+      "pii": "none",
+      "context": [],
+      "example": false
+    },
+    {
+      "path": "customer.email",
+      "type": "string",
+      "required": true,
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [],
+      "example": "sam@example.test"
+    },
+    {
+      "path": "store.name",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "Northwind Coffee"
+    },
+    {
+      "path": "store.postal_address",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text"
+      ],
+      "example": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA"
+    },
+    {
+      "path": "unsubscribe_url",
+      "type": "url",
+      "required": true,
+      "source": "computed",
+      "pii": "personal",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/unsubscribe?t=abc"
+    },
+    {
+      "path": "preferences_url",
+      "type": "url",
+      "required": true,
+      "source": "computed",
+      "pii": "personal",
+      "context": [
+        "url"
+      ],
+      "example": "https://example-store.test/preferences?t=abc"
+    }
+  ],
+  "integration": {
+    "required_events": [
+      "checkout.started",
+      "order.placed"
+    ],
+    "required_capabilities": [
+      "delay",
+      "event_based_exit",
+      "marketing_consent_state"
+    ],
+    "notes": "Recovery URL must be supplied by the commerce platform."
+  },
+  "error_handling": {
+    "missing_required_variable": "skip_send_and_exit",
+    "send_failure": {
+      "retry": {
+        "max_attempts": 3,
+        "backoff": "exponential",
+        "initial": "PT1M"
+      },
+      "then": "exit"
+    },
+    "late_wake": {
+      "max_lateness": "PT6H",
+      "then": "skip_send"
+    },
+    "idempotency_key": "{workflow_id}:{step_id}:{checkout.id}"
+  },
+  "expected_outcome": {
+    "primary_metric": "recovered_orders",
+    "definition": "Orders placed by the same email within 7 days of entry."
+  },
+  "provenance": {
+    "scenario_library_version": "1.0.0",
+    "generated_by": "email-workflow-generator@1.0.0"
+  }
+}

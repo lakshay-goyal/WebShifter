@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:emailkit:review-log:1-0-0",
+  "title": "Review log",
+  "description": "Reviewer decisions read back from the Excel workbook by `workbook import-review` (PRD §19.5). Data only: it never changes canonical files.",
+  "type": "object",
+  "required": ["schema", "schema_version", "store_id", "package_revision", "current_package_revision", "model_hash_matches", "items", "ignored_edits", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "urn:emailkit:review-log" },
+    "schema_version": { "type": "string", "pattern": "^1-[0-9]+-[0-9]+$" },
+    "store_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" },
+    "package_revision": { "type": "integer", "minimum": 0 },
+    "current_package_revision": { "type": "integer", "minimum": 0 },
+    "model_hash_matches": { "type": "boolean" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "sheet", "review_status", "notes"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["workflow", "email", "finding", "integration", "token"] },
+          "sheet": { "type": "string", "minLength": 1 },
+          "review_status": {
+            "description": "Value of the row's status column: Review status (workflow, email), Resolution status (finding) or Status (integration). null when unchanged.",
+            "type": ["string", "null"],
+            "enum": [null, "Not reviewed", "Approved", "Changes requested", "Rejected", "Open", "Fixed", "Accepted risk", "Not applicable", "Not started", "In progress", "Done"]
+          },
+          "notes": { "type": "string" },
+          "owner": { "description": "Integration requirements only: the owner chosen by the reviewer.", "type": "string" }
+        }
+      }
+    },
+    "ignored_edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sheet", "row_id", "column", "found", "expected"],
+        "additionalProperties": false,
+        "properties": {
+          "sheet": { "type": "string" },
+          "row_id": { "type": "string" },
+          "column": { "type": "string" },
+          "found": { "type": "string" },
+          "expected": { "type": "string" }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

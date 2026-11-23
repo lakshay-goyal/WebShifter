@@ -1,0 +1,9 @@
+# Northwind Coffee fixture store
+User-agent: *
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /search
+Allow: /
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,18 @@
+<!-- snippet: line-items loop | level: section (direct child of mj-body) | content block: line_items
+     ARRAY is the block's source (for example order.line_items); LIMIT is its limit.
+     The loop tags sit in mj-raw BETWEEN sections, so each item is a whole section and no logic lands inside a table.
+     Columns: delete the cell for any column the content file does not list (image, title, quantity, price).
+     The thumbnail is decorative (alt="") because the title is printed beside it. -->
+<mj-raw>{% for item in ARRAY limit: LIMIT %}</mj-raw>
+<mj-section mj-class="section-tight">
+  <mj-column>
+    <mj-table role="presentation">
+      <tr>
+        <td class="ek-cell-thumb"><img class="ek-thumb-img" src="{{ item.image_url | url }}" alt="" width="64" /></td>
+        <td>{{ item.title }}<br /><span class="ek-note">&times; {{ item.quantity }}</span></td>
+        <td class="ek-cell-value">{{ item.price | money }}</td>
+      </tr>
+    </mj-table>
+  </mj-column>
+</mj-section>
+<mj-raw>{% endfor %}</mj-raw>

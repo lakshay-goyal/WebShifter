@@ -1,0 +1,299 @@
+{
+  "schema": "urn:emailkit:email-plan",
+  "schema_version": "1-0-0",
+  "store_id": "fixture-cw-b1",
+  "scenario_library_version": "1.0.0",
+  "business_model": "b2c",
+  "platform": {
+    "commerce": "shopify",
+    "email": "klaviyo"
+  },
+  "markets": [
+    "US",
+    "CA"
+  ],
+  "languages": [
+    "en"
+  ],
+  "scenarios": {
+    "order_confirmation": {
+      "decision": "included",
+      "reason": "Baseline transactional email; order.placed is native on the platform.",
+      "workflow_ids": [
+        "wf_order_confirmation"
+      ]
+    },
+    "abandoned_checkout": {
+      "decision": "included",
+      "reason": "Email is captured at checkout; consent basis recorded per market.",
+      "workflow_ids": [
+        "wf_abandoned_checkout"
+      ]
+    },
+    "browse_abandonment": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "email_verification": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "password_reset": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "security_alert": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "account_created": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "welcome_series": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "payment_failed": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "shipping_updates": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "refund_confirmation": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "order_cancelled": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "abandoned_cart": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "post_purchase_thanks": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "review_request": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "cross_sell": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "replenishment": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "winback": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "back_in_stock": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "price_drop": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "loyalty_referral": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "birthday": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "sunset": {
+      "decision": "excluded",
+      "reason": "Not selected for the fixture package."
+    },
+    "b2b_account_request_received": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_account_approved": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_quote_followup": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_wholesale_inquiry": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_payment_reminder": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_reorder_reminder": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_lead_nurture": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    }
+  },
+  "workflows": {
+    "wf_order_confirmation": {
+      "scenario": "order_confirmation",
+      "name": "Order confirmation",
+      "legal_class": "transactional",
+      "trigger_event": "order.placed",
+      "availability": "native",
+      "consent_by_market": {
+        "US": {
+          "basis": "not_required",
+          "evidence": "LG-1",
+          "review_required": false
+        },
+        "CA": {
+          "basis": "not_required",
+          "evidence": "LG-5, LG-6",
+          "review_required": false,
+          "note": "Exempt from consent, but identification and unsubscribe are still required."
+        }
+      },
+      "email_ids": [
+        "em_order_confirmation_1"
+      ],
+      "timings": [],
+      "footer_requirements": [
+        "sender_identity",
+        "postal_address",
+        "unsubscribe_link"
+      ]
+    },
+    "wf_abandoned_checkout": {
+      "scenario": "abandoned_checkout",
+      "name": "Abandoned checkout recovery",
+      "legal_class": "commercial",
+      "trigger_event": "checkout.abandoned",
+      "availability": "native",
+      "consent_by_market": {
+        "US": {
+          "basis": "opt_out_regime",
+          "evidence": "LG-1",
+          "review_required": false
+        },
+        "CA": {
+          "basis": "express_opt_in",
+          "evidence": "LG-5",
+          "review_required": true,
+          "note": "Abandoned checkout for Canada is flagged for legal review."
+        }
+      },
+      "email_ids": [
+        "em_abandoned_checkout_1",
+        "em_abandoned_checkout_2"
+      ],
+      "timings": [
+        {
+          "id": "wait_1",
+          "description": "Delay before the first reminder",
+          "value": "PT1H",
+          "basis": "vendor_recommendation",
+          "evidence": "KL-2",
+          "confirmed": true
+        },
+        {
+          "id": "wait_2",
+          "description": "Delay before the second reminder",
+          "value": "P1D",
+          "basis": "vendor_recommendation",
+          "evidence": "KL-2",
+          "confirmed": true
+        }
+      ],
+      "footer_requirements": [
+        "sender_identity",
+        "postal_address",
+        "unsubscribe_link",
+        "preferences_link"
+      ]
+    }
+  },
+  "emails": {
+    "em_order_confirmation_1": {
+      "workflow_id": "wf_order_confirmation",
+      "purpose": "Confirm the order and show what was bought.",
+      "legal_class": "transactional",
+      "legal_test_applied": 2,
+      "classification_inputs": {
+        "function": "order_status",
+        "sender_persona": "brand",
+        "desired_action": "view_order",
+        "urgency": "low",
+        "module_count": 1,
+        "has_offer": false,
+        "sequence_position": 1
+      },
+      "presentation_tier": "T1",
+      "tier_rule_applied": 2,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    },
+    "em_abandoned_checkout_1": {
+      "workflow_id": "wf_abandoned_checkout",
+      "purpose": "Remind the shopper what they left and give a direct way back.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "recovery",
+        "sender_persona": "brand",
+        "desired_action": "return_to_checkout",
+        "urgency": "medium",
+        "module_count": 1,
+        "has_offer": false,
+        "sequence_position": 1
+      },
+      "presentation_tier": "T2",
+      "tier_rule_applied": 5,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    },
+    "em_abandoned_checkout_2": {
+      "workflow_id": "wf_abandoned_checkout",
+      "purpose": "A second, shorter reminder that answers a common hesitation about returns.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "recovery",
+        "sender_persona": "brand",
+        "desired_action": "return_to_checkout",
+        "urgency": "medium",
+        "module_count": 1,
+        "has_offer": false,
+        "sequence_position": 2
+      },
+      "presentation_tier": "T2",
+      "tier_rule_applied": 5,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    }
+  },
+  "operator_supplies": [],
+  "assumptions": [],
+  "compliance_flags": [
+    {
+      "workflow_id": "wf_abandoned_checkout",
+      "market": "CA",
+      "reason": "Express opt-in required; flagged for legal review."
+    }
+  ]
+}

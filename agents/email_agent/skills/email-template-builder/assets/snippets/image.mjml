@@ -1,0 +1,6 @@
+<!-- snippet: image | level: column | content blocks: image, hero (image part) | tiers: T2, T3
+     IMAGE_SRC is an absolute HTTPS URL from the content file (or a URL placeholder); IMAGE_ALT its alt text (alt="" if
+     decorative); IMAGE_WIDTH its display width in px, at most the column width. Keep ONE line: hero-img spans the
+     column and stays full width on phones; img keeps its own width. Add href only when the content block has one. -->
+<mj-image mj-class="hero-img" src="IMAGE_SRC" alt="IMAGE_ALT" />
+<mj-image mj-class="img" src="IMAGE_SRC" alt="IMAGE_ALT" width="IMAGE_WIDTHpx" />

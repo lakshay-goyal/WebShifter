@@ -1,0 +1,452 @@
+{
+  "version": "1.0.0",
+  "source": "docs/PRD.md §11.3 (scenario library). The human-readable copy is skills/email-strategy-planner/references/scenario-library-b2c.md and scenario-library-b2b.md; a test keeps the three in step.",
+  "notes": {
+    "legal_class": "transactional | commercial = the library names one class; either = the library allows both depending on content; mixed = the scenario yields one transactional and one commercial workflow.",
+    "timing_basis": "none = immediate only; vendor_recommendation = the library cites a vendor source [V]; assumption = the library marks the timing [A]; business_data = the library derives the timing from data the business supplies.",
+    "requires_fact_categories": "The scenario may be included only when the profile holds a fact in one of these categories with status user_provided or verified, or the plan lists the gap under operator_supplies."
+  },
+  "scenarios": [
+    {
+      "id": "email_verification",
+      "group": "b2c_shared",
+      "trigger_events": ["customer.verification_requested"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "Verified",
+      "legal_class": "transactional",
+      "prerequisites": "Platform sends or exposes the token",
+      "workflows": [
+        { "skeleton": "email_verification", "trigger_event": "customer.verification_requested", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "password_reset",
+      "group": "b2c_shared",
+      "trigger_events": ["customer.password_reset_requested"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "transactional",
+      "prerequisites": "Platform sends or exposes the token",
+      "workflows": [
+        { "skeleton": "password_reset", "trigger_event": "customer.password_reset_requested", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "security_alert",
+      "group": "b2c_shared",
+      "trigger_events": ["customer.security_event"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "transactional",
+      "prerequisites": "Event exists",
+      "workflows": [
+        { "skeleton": "security_alert", "trigger_event": "customer.security_event", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "account_created",
+      "group": "b2c_shared",
+      "trigger_events": ["customer.created"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "transactional",
+      "prerequisites": "Accounts enabled",
+      "workflows": [
+        { "skeleton": "account_created", "trigger_event": "customer.created", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "welcome_series",
+      "group": "b2c_shared",
+      "trigger_events": ["customer.subscribed"],
+      "default_sequence": "Immediate, +3 days, +4 days [V][KL-10]",
+      "timing_basis": "vendor_recommendation",
+      "timing_evidence": ["KL-10"],
+      "exit_condition": "Unsubscribed; optionally first order",
+      "legal_class": "commercial",
+      "prerequisites": "Marketing consent captured",
+      "workflows": [
+        { "skeleton": "welcome_series", "trigger_event": "customer.subscribed", "legal_class": "commercial", "emails": 3 }
+      ]
+    },
+    {
+      "id": "order_confirmation",
+      "group": "b2c_shared",
+      "trigger_events": ["order.placed"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "transactional",
+      "prerequisites": "—",
+      "workflows": [
+        { "skeleton": "order_confirmation", "trigger_event": "order.placed", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "payment_failed",
+      "group": "b2c_shared",
+      "trigger_events": ["payment.failed"],
+      "default_sequence": "1 email, immediate; optional reminder +1 day [A]",
+      "timing_basis": "assumption",
+      "timing_evidence": [],
+      "exit_condition": "Payment succeeded",
+      "legal_class": "transactional",
+      "prerequisites": "Event exists",
+      "workflows": [
+        { "skeleton": "payment_failed", "trigger_event": "payment.failed", "legal_class": "transactional", "emails": 2 }
+      ]
+    },
+    {
+      "id": "shipping_updates",
+      "group": "b2c_shared",
+      "trigger_events": ["fulfillment.shipped", "fulfillment.out_for_delivery", "fulfillment.delivered"],
+      "default_sequence": "1 email each",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "transactional",
+      "prerequisites": "Carrier events available",
+      "workflows": [
+        { "skeleton": "shipping_updates_shipped", "trigger_event": "fulfillment.shipped", "legal_class": "transactional", "emails": 1 },
+        { "skeleton": "shipping_updates_out_for_delivery", "trigger_event": "fulfillment.out_for_delivery", "legal_class": "transactional", "emails": 1 },
+        { "skeleton": "shipping_updates_delivered", "trigger_event": "fulfillment.delivered", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "refund_confirmation",
+      "group": "b2c_shared",
+      "trigger_events": ["refund.created"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "transactional",
+      "prerequisites": "—",
+      "workflows": [
+        { "skeleton": "refund_confirmation", "trigger_event": "refund.created", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "order_cancelled",
+      "group": "b2c_shared",
+      "trigger_events": ["order.cancelled"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "transactional",
+      "prerequisites": "—",
+      "workflows": [
+        { "skeleton": "order_cancelled", "trigger_event": "order.cancelled", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "abandoned_checkout",
+      "group": "b2c_shared",
+      "trigger_events": ["checkout.abandoned"],
+      "default_sequence": "+1 to 4 hours, then +20 to 48 hours; 2 to 3 emails [V][KL-2][BR-6]",
+      "timing_basis": "vendor_recommendation",
+      "timing_evidence": ["KL-2", "BR-6"],
+      "exit_condition": "Order placed; checkout items unavailable",
+      "legal_class": "commercial",
+      "prerequisites": "Email captured at checkout; consent basis valid for market",
+      "workflows": [
+        { "skeleton": "abandoned_checkout", "trigger_event": "checkout.abandoned", "legal_class": "commercial", "emails": 2 }
+      ]
+    },
+    {
+      "id": "abandoned_cart",
+      "group": "b2c_shared",
+      "trigger_events": ["cart.abandoned"],
+      "default_sequence": "As abandoned_checkout: +1 to 4 hours, then +20 to 48 hours; 2 to 3 emails [V][KL-2][BR-6]",
+      "timing_basis": "vendor_recommendation",
+      "timing_evidence": ["KL-2", "BR-6"],
+      "exit_condition": "Order placed",
+      "legal_class": "commercial",
+      "prerequisites": "Identified visitor; cart events available",
+      "workflows": [
+        { "skeleton": "abandoned_cart", "trigger_event": "cart.abandoned", "legal_class": "commercial", "emails": 2 }
+      ]
+    },
+    {
+      "id": "browse_abandonment",
+      "group": "b2c_shared",
+      "trigger_events": ["product.viewed"],
+      "trigger_note": "with no cart within window",
+      "default_sequence": "1 to 2 emails, first after at least 1 hour [V][KL-11]",
+      "timing_basis": "vendor_recommendation",
+      "timing_evidence": ["KL-11"],
+      "exit_condition": "Cart created; order placed",
+      "legal_class": "commercial",
+      "prerequisites": "Identified visitor tracking; marketing consent",
+      "workflows": [
+        { "skeleton": "browse_abandonment", "trigger_event": "product.viewed", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "post_purchase_thanks",
+      "group": "b2c_shared",
+      "trigger_events": ["order.placed"],
+      "trigger_note": "first order",
+      "default_sequence": "+1 day [V][SH-15]",
+      "timing_basis": "vendor_recommendation",
+      "timing_evidence": ["SH-15"],
+      "exit_condition": "—",
+      "legal_class": "either",
+      "legal_class_note": "Commercial unless it only confirms and informs",
+      "prerequisites": "—",
+      "workflows": [
+        { "skeleton": "post_purchase_thanks", "trigger_event": "order.placed", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "review_request",
+      "group": "b2c_shared",
+      "trigger_events": ["fulfillment.delivered"],
+      "default_sequence": "+7 to 14 days after delivery [A]",
+      "timing_basis": "assumption",
+      "timing_evidence": [],
+      "exit_condition": "Review submitted; order refunded",
+      "legal_class": "commercial",
+      "legal_class_note": "Commercial in most regimes [U]; see PRD §12.2",
+      "prerequisites": "Delivery event or estimated delay",
+      "workflows": [
+        { "skeleton": "review_request", "trigger_event": "fulfillment.delivered", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "cross_sell",
+      "group": "b2c_shared",
+      "trigger_events": ["order.placed"],
+      "default_sequence": "+14 days [A]",
+      "timing_basis": "assumption",
+      "timing_evidence": [],
+      "exit_condition": "Order placed for recommended item",
+      "legal_class": "commercial",
+      "prerequisites": "Recommendation data source defined",
+      "workflows": [
+        { "skeleton": "cross_sell", "trigger_event": "order.placed", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "replenishment",
+      "group": "b2c_shared",
+      "trigger_events": ["order.placed"],
+      "trigger_note": "for consumable SKU",
+      "default_sequence": "A few days before expected run-out, e.g. day 25 of a 30-day supply [V][KL-13]",
+      "timing_basis": "vendor_recommendation",
+      "timing_evidence": ["KL-13"],
+      "exit_condition": "Reorder placed",
+      "legal_class": "commercial",
+      "prerequisites": "Consumption period supplied by business",
+      "workflows": [
+        { "skeleton": "replenishment", "trigger_event": "order.placed", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "winback",
+      "group": "b2c_shared",
+      "trigger_events": ["customer.inactive"],
+      "trigger_note": "derived",
+      "default_sequence": "First email slightly after the average repurchase cycle; 3 emails [V][KL-12]",
+      "timing_basis": "vendor_recommendation",
+      "timing_evidence": ["KL-12"],
+      "exit_condition": "Order placed",
+      "legal_class": "commercial",
+      "prerequisites": "Order history available",
+      "workflows": [
+        { "skeleton": "winback", "trigger_event": "customer.inactive", "legal_class": "commercial", "emails": 3 }
+      ]
+    },
+    {
+      "id": "back_in_stock",
+      "group": "b2c_shared",
+      "trigger_events": ["inventory.back_in_stock"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "Item purchased",
+      "legal_class": "commercial",
+      "legal_class_note": "Commercial (requested notification)",
+      "prerequisites": "Sign-up capture exists",
+      "workflows": [
+        { "skeleton": "back_in_stock", "trigger_event": "inventory.back_in_stock", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "price_drop",
+      "group": "b2c_shared",
+      "trigger_events": ["price.dropped"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "Item purchased",
+      "legal_class": "commercial",
+      "prerequisites": "Platform trigger or price feed",
+      "workflows": [
+        { "skeleton": "price_drop", "trigger_event": "price.dropped", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "loyalty_referral",
+      "group": "b2c_shared",
+      "trigger_events": ["loyalty.tier_changed", "referral.completed"],
+      "default_sequence": "1 email each",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "commercial",
+      "prerequisites": "Programme rules user_provided",
+      "requires_fact_categories": ["loyalty_rules", "referral_rules"],
+      "workflows": [
+        { "skeleton": "loyalty_referral_tier_changed", "trigger_event": "loyalty.tier_changed", "legal_class": "commercial", "emails": 1 },
+        { "skeleton": "loyalty_referral_completed", "trigger_event": "referral.completed", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "birthday",
+      "group": "b2c_shared",
+      "trigger_events": ["customer.birthday"],
+      "trigger_note": "date-based",
+      "default_sequence": "1 email on the date",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "commercial",
+      "prerequisites": "Date collected with consent",
+      "workflows": [
+        { "skeleton": "birthday", "trigger_event": "customer.birthday", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "sunset",
+      "group": "b2c_shared",
+      "trigger_events": ["customer.unengaged"],
+      "trigger_note": "derived",
+      "default_sequence": "1 to 2 emails, then suppress [A]",
+      "timing_basis": "assumption",
+      "timing_evidence": [],
+      "exit_condition": "Engagement",
+      "legal_class": "commercial",
+      "prerequisites": "Engagement data available",
+      "workflows": [
+        { "skeleton": "sunset", "trigger_event": "customer.unengaged", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "b2b_account_request_received",
+      "group": "b2b",
+      "trigger_events": ["b2b.account_requested"],
+      "default_sequence": "1 email, immediate",
+      "timing_basis": "none",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "transactional",
+      "prerequisites": "Request form exists",
+      "workflows": [
+        { "skeleton": "b2b_account_request_received", "trigger_event": "b2b.account_requested", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "b2b_account_approved",
+      "group": "b2b",
+      "trigger_events": ["b2b.account_approved"],
+      "default_sequence": "1 email, immediate; onboarding +2 days [A]",
+      "timing_basis": "assumption",
+      "timing_evidence": [],
+      "exit_condition": "—",
+      "legal_class": "mixed",
+      "legal_class_note": "Transactional (first); commercial (onboarding)",
+      "prerequisites": "Approval process defined",
+      "workflows": [
+        { "skeleton": "b2b_account_approved", "trigger_event": "b2b.account_approved", "legal_class": "transactional", "emails": 1 },
+        { "skeleton": "b2b_account_approved_onboarding", "trigger_event": "b2b.account_approved", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "b2b_quote_followup",
+      "group": "b2b",
+      "trigger_events": ["b2b.quote_sent"],
+      "default_sequence": "+2 business days, +5 business days [A]",
+      "timing_basis": "assumption",
+      "timing_evidence": [],
+      "exit_condition": "Quote accepted, declined or expired",
+      "legal_class": "commercial",
+      "legal_class_note": "Commercial; consent basis differs for corporate recipients",
+      "prerequisites": "Quote lifecycle events",
+      "workflows": [
+        { "skeleton": "b2b_quote_followup", "trigger_event": "b2b.quote_sent", "legal_class": "commercial", "emails": 2 }
+      ]
+    },
+    {
+      "id": "b2b_wholesale_inquiry",
+      "group": "b2b",
+      "trigger_events": ["b2b.inquiry_received"],
+      "default_sequence": "Acknowledgement immediate; follow-up +3 business days [A]",
+      "timing_basis": "assumption",
+      "timing_evidence": [],
+      "exit_condition": "Reply received; account created",
+      "legal_class": "mixed",
+      "legal_class_note": "First transactional, follow-up commercial",
+      "prerequisites": "Inquiry capture",
+      "workflows": [
+        { "skeleton": "b2b_wholesale_inquiry_received", "trigger_event": "b2b.inquiry_received", "legal_class": "transactional", "emails": 1 },
+        { "skeleton": "b2b_wholesale_inquiry_followup", "trigger_event": "b2b.inquiry_received", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "b2b_payment_reminder",
+      "group": "b2b",
+      "trigger_events": ["invoice.due_soon", "invoice.due", "invoice.overdue"],
+      "default_sequence": "−3 days, due date, +7 days [A]",
+      "timing_basis": "assumption",
+      "timing_evidence": [],
+      "exit_condition": "Invoice paid",
+      "legal_class": "transactional",
+      "prerequisites": "Payment terms data",
+      "workflows": [
+        { "skeleton": "b2b_payment_reminder_due_soon", "trigger_event": "invoice.due_soon", "legal_class": "transactional", "emails": 1 },
+        { "skeleton": "b2b_payment_reminder_due", "trigger_event": "invoice.due", "legal_class": "transactional", "emails": 1 },
+        { "skeleton": "b2b_payment_reminder_overdue", "trigger_event": "invoice.overdue", "legal_class": "transactional", "emails": 1 }
+      ]
+    },
+    {
+      "id": "b2b_reorder_reminder",
+      "group": "b2b",
+      "trigger_events": ["order.placed"],
+      "trigger_note": "recurring buyer",
+      "default_sequence": "Based on account reorder cycle",
+      "timing_basis": "business_data",
+      "timing_evidence": [],
+      "exit_condition": "Order placed",
+      "legal_class": "commercial",
+      "prerequisites": "Order cadence data",
+      "workflows": [
+        { "skeleton": "b2b_reorder_reminder", "trigger_event": "order.placed", "legal_class": "commercial", "emails": 1 }
+      ]
+    },
+    {
+      "id": "b2b_lead_nurture",
+      "group": "b2b",
+      "trigger_events": ["lead.captured"],
+      "default_sequence": "3 to 5 emails over 3 to 4 weeks [A]",
+      "timing_basis": "assumption",
+      "timing_evidence": [],
+      "exit_condition": "Account requested; unsubscribed",
+      "legal_class": "commercial",
+      "prerequisites": "Lead capture with consent basis",
+      "workflows": [
+        { "skeleton": "b2b_lead_nurture", "trigger_event": "lead.captured", "legal_class": "commercial", "emails": 3 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "urn:emailkit:email-content",
+  "schema_version": "1-0-0",
+  "email_id": "em_abandoned_checkout_2",
+  "lang": "en",
+  "dir": "ltr",
+  "timing_sensitive": false,
+  "subject": "Your basket is waiting",
+  "preview_text": "Your items are still saved, with our returns policy below.",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Your basket is waiting",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Hi {{ customer.first_name | default: \"there\" }}, your items are still saved. You can finish your order whenever you are ready."
+    },
+    {
+      "type": "paragraph",
+      "text": "We accept returns of unopened items within 30 days of delivery.",
+      "claims": [
+        {
+          "fact_id": "fact_returns_window"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "label": "Return to checkout",
+      "href": "{{ checkout.recovery_url | url }}",
+      "variant": "primary"
+    }
+  ],
+  "footer": {
+    "elements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link",
+      "preferences_link"
+    ]
+  },
+  "plain_text": "Hi {{ customer.first_name | default: \"there\" }},\n\nYour items are still saved. You can finish your order whenever you are ready.\n\nWe accept returns of unopened items within 30 days of delivery.\n\nReturn to checkout: {{ checkout.recovery_url | url }}\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}",
+  "variables_used": [
+    "customer.first_name",
+    "checkout.recovery_url",
+    "store.name",
+    "store.postal_address",
+    "unsubscribe_url",
+    "preferences_url"
+  ]
+}

@@ -1,0 +1,17 @@
+# Generated packages contain business information; keep them out of this repository (PRD Q5).
+outputs/*
+!outputs/.gitkeep
+
+# Toolkit
+kit/node_modules/
+kit/.venv/
+kit/test/.tmp/
+
+# Skill links are created by `node kit/cli.mjs setup` (symlink or copy)
+.claude/skills
+.agents/skills
+.claude/settings.local.json
+
+.DS_Store
+*.pyc
+__pycache__/

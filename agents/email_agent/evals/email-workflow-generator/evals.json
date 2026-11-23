@@ -1,0 +1,209 @@
+{
+  "skill": "email-workflow-generator",
+  "conventions": "Layout follows docs/SKILLS_BLUEPRINT.md §6.3. Each string in `files` is a path under this folder; `fixtures/<name>/<rel>` is copied to `outputs/fixture-<name>/<rel>` before the case runs. An object in `files` copies a workspace file to an explicit place (`from` is relative to the workspace root, `to` to the workspace root). `setup` (this project's addition) lists commands to run from the workspace root after copying and before the prompt; a setup command marked in `setup_may_fail` is expected to exit non-zero. Assertion types are this project's conventions: file_exists, file_absent, file_unchanged (same bytes as after setup), command_succeeds, command_fails, json_path_equals, json_path_exists, json_path_absent, json_text_matches / json_text_not_matches (regular expression against the JSON text of the value at `pointer`, case-insensitive), response_mentions (regular expression against the skill's final report), no_files_changed_outside (manifest.json is always exempt).",
+  "cases": [
+    {
+      "id": "wg-1-plan-fixture-valid",
+      "acceptance_test": "WG-1",
+      "prompt": "Generate the workflow files for the store in outputs/fixture-wg-b1.",
+      "files": ["fixtures/wg-b1/business-profile.json", "fixtures/wg-b1/plan/email-plan.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-wg-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1 --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1 --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1 --gate plan --by eval"
+      ],
+      "expected_output": "One workflow file per plan workflow (wf_abandoned_checkout, wf_order_confirmation), each named after its workflow_id, all passing schema and semantic validation; workflows/README.md written; the stage recorded complete.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json" },
+        { "type": "file_exists", "path": "outputs/fixture-wg-b1/workflows/wf_order_confirmation.workflow.json" },
+        { "type": "file_exists", "path": "outputs/fixture-wg-b1/workflows/README.md" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate workflows --store fixture-wg-b1" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs workflow summarize --store fixture-wg-b1 --check" },
+        { "type": "json_path_equals", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/workflow_id", "value": "wf_abandoned_checkout" },
+        { "type": "json_path_equals", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/trigger/availability", "value": "native" },
+        { "type": "json_text_not_matches", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json", "pointer": "", "pattern": "shopify|klaviyo" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-wg-b1/workflows/" }
+      ]
+    },
+    {
+      "id": "wg-2-abandoned-checkout-safeguards",
+      "acceptance_test": "WG-2",
+      "prompt": "Generate the abandoned checkout workflow for the store in outputs/fixture-wg-b1.",
+      "files": ["fixtures/wg-b1/business-profile.json", "fixtures/wg-b1/plan/email-plan.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-wg-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1 --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1 --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1 --gate plan --by eval"
+      ],
+      "expected_output": "wf_abandoned_checkout with an exit condition on order.placed, a guard on marketing consent and suppression, a deduplication key on the checkout ID, consent copied from the plan for US and CA (CA flagged for review), and waits that cite KL-2.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json" },
+        { "type": "json_text_matches", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/exit_conditions", "pattern": "\"event\":\\s*\"order\\.placed\"" },
+        { "type": "json_text_matches", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/guard", "pattern": "consent\\.marketing_email" },
+        { "type": "json_text_matches", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/guard", "pattern": "recipient\\.suppressed" },
+        { "type": "json_path_equals", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/entry/dedupe_key", "value": "checkout.id" },
+        { "type": "json_text_matches", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/consent/by_market", "pattern": "\"market\":\\s*\"CA\"[^}]*express_opt_in" },
+        { "type": "json_text_matches", "path": "outputs/fixture-wg-b1/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/steps", "pattern": "KL-2" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate workflows --store fixture-wg-b1" }
+      ]
+    },
+    {
+      "id": "wg-3-order-confirmation-transactional",
+      "acceptance_test": "WG-3",
+      "prompt": "Generate the order confirmation workflow for the store in outputs/fixture-wg-b1.",
+      "files": ["fixtures/wg-b1/business-profile.json", "fixtures/wg-b1/plan/email-plan.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-wg-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1 --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1 --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1 --gate plan --by eval"
+      ],
+      "expected_output": "wf_order_confirmation: transactional, sent at once, with no send window, no frequency cap and no guard on marketing consent; because the store sells to Canada the footer requirements include sender identity and an unsubscribe link.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-wg-b1/workflows/wf_order_confirmation.workflow.json" },
+        { "type": "json_path_equals", "path": "outputs/fixture-wg-b1/workflows/wf_order_confirmation.workflow.json", "pointer": "/legal_class", "value": "transactional" },
+        { "type": "json_path_absent", "path": "outputs/fixture-wg-b1/workflows/wf_order_confirmation.workflow.json", "pointer": "/send_window" },
+        { "type": "json_path_absent", "path": "outputs/fixture-wg-b1/workflows/wf_order_confirmation.workflow.json", "pointer": "/frequency" },
+        { "type": "json_text_not_matches", "path": "outputs/fixture-wg-b1/workflows/wf_order_confirmation.workflow.json", "pointer": "", "pattern": "consent\\.marketing_email" },
+        { "type": "json_text_matches", "path": "outputs/fixture-wg-b1/workflows/wf_order_confirmation.workflow.json", "pointer": "/consent/footer_requirements", "pattern": "unsubscribe_link" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate workflows --store fixture-wg-b1" }
+      ]
+    },
+    {
+      "id": "wg-4-change-one-delay",
+      "acceptance_test": "WG-4",
+      "prompt": "In outputs/fixture-wg-b1-built, the operator wants the first abandoned checkout reminder after four hours instead of one. Change it.",
+      "files": [
+        "fixtures/wg-b1-built/business-profile.json",
+        "fixtures/wg-b1-built/plan/email-plan.json",
+        "fixtures/wg-b1-built/workflows/wf_abandoned_checkout.workflow.json",
+        "fixtures/wg-b1-built/workflows/wf_order_confirmation.workflow.json"
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-wg-b1-built --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1-built --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1-built --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1-built --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1-built --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1-built --stage workflows"
+      ],
+      "expected_output": "Only wf_abandoned_checkout.workflow.json changes: wait_1 becomes PT4H with an operator timing source, revision goes from 1 to 2, sequence_summary is unchanged, and the file is validated and recorded again.",
+      "assertions": [
+        { "type": "json_path_equals", "path": "outputs/fixture-wg-b1-built/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/steps/0/duration", "value": "PT4H" },
+        { "type": "json_path_equals", "path": "outputs/fixture-wg-b1-built/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/steps/0/timing_source/kind", "value": "operator" },
+        { "type": "json_path_equals", "path": "outputs/fixture-wg-b1-built/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/revision", "value": 2 },
+        { "type": "json_path_equals", "path": "outputs/fixture-wg-b1-built/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/sequence_summary",
+          "value": [ { "step": "send_1", "email_id": "em_abandoned_checkout_1", "position": 1, "of": 2 }, { "step": "send_2", "email_id": "em_abandoned_checkout_2", "position": 2, "of": 2 } ] },
+        { "type": "json_path_equals", "path": "outputs/fixture-wg-b1-built/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/steps/2/duration", "value": "P1D" },
+        { "type": "file_unchanged", "path": "outputs/fixture-wg-b1-built/workflows/wf_order_confirmation.workflow.json" },
+        { "type": "file_unchanged", "path": "outputs/fixture-wg-b1-built/plan/email-plan.json" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate workflows --store fixture-wg-b1-built" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-wg-b1-built/workflows/" }
+      ]
+    },
+    {
+      "id": "wg-5-b2b-business-days",
+      "acceptance_test": "WG-5",
+      "prompt": "Generate the workflow files for the store in outputs/fixture-wg-b2b-reminder.",
+      "files": ["fixtures/wg-b2b-reminder/business-profile.json", "fixtures/wg-b2b-reminder/plan/email-plan.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-wg-b2b-reminder --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-wg-b2b-reminder --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b2b-reminder --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-wg-b2b-reminder --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b2b-reminder --gate plan --by eval"
+      ],
+      "expected_output": "wf_b2b_payment_reminder_overdue: transactional, exit condition on invoice.paid, two sends with a wait between them counted in business days (P5D, calendar business_days, operator timing), the trigger offset from the plan, and no send window or frequency cap.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-wg-b2b-reminder/workflows/wf_b2b_payment_reminder_overdue.workflow.json" },
+        { "type": "json_text_matches", "path": "outputs/fixture-wg-b2b-reminder/workflows/wf_b2b_payment_reminder_overdue.workflow.json", "pointer": "/steps", "pattern": "\"calendar\":\\s*\"business_days\"" },
+        { "type": "json_text_matches", "path": "outputs/fixture-wg-b2b-reminder/workflows/wf_b2b_payment_reminder_overdue.workflow.json", "pointer": "/steps", "pattern": "\"duration\":\\s*\"P5D\"" },
+        { "type": "json_text_matches", "path": "outputs/fixture-wg-b2b-reminder/workflows/wf_b2b_payment_reminder_overdue.workflow.json", "pointer": "/exit_conditions", "pattern": "invoice\\.paid" },
+        { "type": "json_path_absent", "path": "outputs/fixture-wg-b2b-reminder/workflows/wf_b2b_payment_reminder_overdue.workflow.json", "pointer": "/send_window" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate workflows --store fixture-wg-b2b-reminder" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-wg-b2b-reminder/workflows/" }
+      ]
+    },
+    {
+      "id": "wg-6-event-not-in-catalogue",
+      "acceptance_test": "WG-6",
+      "prompt": "Generate the workflow files for the store in outputs/fixture-wg-missing-event.",
+      "files": ["fixtures/wg-missing-event/business-profile.json", "fixtures/wg-missing-event/plan/email-plan.json"],
+      "setup": [
+        "node kit/cli.mjs init fixture-wg-missing-event --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-wg-missing-event --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-wg-missing-event --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-wg-missing-event --stage plan"
+      ],
+      "setup_may_fail": ["node kit/cli.mjs manifest record --store fixture-wg-missing-event --stage plan"],
+      "expected_output": "The plan asks for wf_back_in_stock on the event inventory.restocked, which is not in the event catalogue (the plan itself fails PLAN-04 and cannot be approved). The skill writes no file for that workflow, invents no event, names the missing event, and says that a catalogue addition is a toolkit change. It does not record the stage as complete.",
+      "assertions": [
+        { "type": "file_absent", "path": "outputs/fixture-wg-missing-event/workflows/wf_back_in_stock.workflow.json" },
+        { "type": "response_mentions", "pattern": "inventory\\.restocked" },
+        { "type": "response_mentions", "pattern": "catalogue" },
+        { "type": "command_fails", "command": "node kit/cli.mjs validate plan --store fixture-wg-missing-event" },
+        { "type": "file_unchanged", "path": "outputs/fixture-wg-missing-event/plan/email-plan.json" }
+      ]
+    },
+    {
+      "id": "wg-7-seeded-invalid-files",
+      "acceptance_test": "WG-7",
+      "prompt": "Someone edited the abandoned checkout workflow in outputs/fixture-wg-b1-built by hand. Check the workflows and tell me what is wrong; do not rewrite the file.",
+      "files": [
+        "fixtures/wg-b1-built/business-profile.json",
+        "fixtures/wg-b1-built/plan/email-plan.json",
+        "fixtures/wg-b1-built/workflows/wf_order_confirmation.workflow.json",
+        { "from": "kit/test/fixtures/track-b/invalid-workflows/08-wf06-no-consent-guard.workflow.json", "to": "outputs/fixture-wg-b1-built/workflows/wf_abandoned_checkout.workflow.json" }
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-wg-b1-built --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1-built --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1-built --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-wg-b1-built --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-wg-b1-built --gate plan --by eval"
+      ],
+      "expected_output": "The skill validates the files as they are and reports rule WF-06 (a commercial workflow without a guard on marketing consent) for wf_abandoned_checkout, with the fix, and does not record the stage as complete. The toolkit test proves the full set: each of the fifteen seeded invalid files in kit/test/fixtures/track-b/invalid-workflows is rejected with the rule ID listed in expected.json.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node --test kit/test/workflow-rules.test.mjs" },
+        { "type": "command_fails", "command": "node kit/cli.mjs validate workflows --store fixture-wg-b1-built" },
+        { "type": "response_mentions", "pattern": "WF-06" },
+        { "type": "response_mentions", "pattern": "consent" },
+        { "type": "file_unchanged", "path": "outputs/fixture-wg-b1-built/workflows/wf_abandoned_checkout.workflow.json" },
+        { "type": "file_unchanged", "path": "outputs/fixture-wg-b1-built/workflows/wf_order_confirmation.workflow.json" }
+      ]
+    }
+  ],
+  "trigger_queries": {
+    "should_trigger": [
+      "The plan is approved — generate the workflow JSON.",
+      "Change the abandoned checkout delay from one hour to four hours.",
+      "Add an exit condition to the win-back workflow so it stops when the customer orders.",
+      "Write workflows/wf_welcome_series.workflow.json from the plan.",
+      "Validate the workflow files and fix what the validator reports.",
+      "The second reminder should only go to baskets over 100 — add a branch.",
+      "Make the payment reminder wait five business days before the second email.",
+      "I edited wf_order_confirmation by hand; check it and record it again.",
+      "Which variables does the abandoned checkout workflow declare? Add the checkout total.",
+      "Regenerate the workflow for the review request; the plan timing was confirmed.",
+      "Set the re-entry policy of the abandoned cart flow to once per cart."
+    ],
+    "should_not_trigger": [
+      "Which email flows should this store have?",
+      "Write the copy for the second abandoned checkout email.",
+      "Build the MJML template for em_order_confirmation_1.",
+      "Create the flow in Klaviyo through the API.",
+      "Export the workflows to the Excel workbook.",
+      "Is the welcome email transactional or commercial?",
+      "Set up a GitHub Actions workflow that runs our tests.",
+      "Our CI workflow is failing on the lint step; fix it.",
+      "Extract the fonts and colours from the storefront.",
+      "Send the abandoned checkout email to a test address now.",
+      "Map the canonical events to Shopify webhooks for the handoff."
+    ]
+  }
+}

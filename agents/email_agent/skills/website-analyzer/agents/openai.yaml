@@ -1,0 +1,6 @@
+interface:
+  display_name: "Website Analyzer"
+  short_description: "Snapshot a store website for design and fact extraction"
+  default_prompt: "Capture the site snapshot for <store_id> from <store URL>."
+policy:
+  allow_implicit_invocation: false

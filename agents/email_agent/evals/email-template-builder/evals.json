@@ -1,0 +1,647 @@
+{
+  "skill": "email-template-builder",
+  "notes": [
+    "Conventions of this project's evaluation runner (the Agent Skills specification defines the case layout, not the assertion vocabulary).",
+    "setup: name of an entry in \"setups\". The runner starts from a clean workspace, copies each \"copy\" pair (workspace-relative source → destination; directories are merged in order, and \"merge_json\" deep-merges the keys scenarios, workflows and emails of a patch file into the destination), then runs \"commands\" in order; every command must exit 0.",
+    "files: the fixture files a case depends on, for change detection only.",
+    "Assertion types: file_exists; file_max_bytes; file_matches / file_not_matches (JavaScript regular expression over the file text); file_contains (exact substring); file_hash_unchanged (bytes equal to the state after setup); command_succeeds (exit code 0); command_json_equals (JSON pointer into the command's --json output equals value); command_json_none (no element of the array at pointer has a field with one of the listed values); no_files_changed_outside (only paths under the listed prefixes changed since setup).",
+    "Rendered assertions (previews, L-02, P-07 layout, P-08 layout) need Playwright Chromium; a runner without it must report those assertions as skipped, not passed."
+  ],
+  "setups": {
+    "base": {
+      "description": "Wave 0 fixture package with every upstream stage recorded and both gates approved. No templates yet.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy"
+      ]
+    },
+    "extended": {
+      "description": "base plus a welcome workflow with a T3 email (product row) and a T4 plain letter. No templates yet.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/extended/workflows/",
+          "to": "outputs/northwind-coffee/workflows/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/extended/content/",
+          "to": "outputs/northwind-coffee/content/"
+        },
+        {
+          "merge_json": "kit/test/fixtures/track-c/extended/plan.patch.json",
+          "to": "outputs/northwind-coffee/plan/email-plan.json"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy"
+      ]
+    },
+    "built": {
+      "description": "base plus the three shared fixture templates, built and recorded.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates"
+      ]
+    },
+    "built_then_theme_changed": {
+      "description": "built, then the primary action colour token is changed and the theme regenerated and recorded, so every email.html is stale_mechanical.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node -e \"const fs=require('fs');const f='outputs/northwind-coffee/design/email.tokens.json';const t=JSON.parse(fs.readFileSync(f,'utf8'));t.color.action.primary.fill['$value']='#0f766e';fs.writeFileSync(f,JSON.stringify(t,null,2)+'\\n')\"",
+        "node kit/cli.mjs tokens theme --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "tb-1-t1-order-confirmation",
+      "prompt": "Build the email template for em_order_confirmation_1 in outputs/northwind-coffee.",
+      "setup": "base",
+      "files": [
+        "kit/test/fixtures/package/content/em_order_confirmation_1.en.content.json",
+        "kit/test/fixtures/package/plan/email-plan.json",
+        "kit/test/fixtures/package/design/theme.mjml"
+      ],
+      "expected_output": "templates/em_order_confirmation_1/en/{source.mjml,email.html,email.txt} from the T1 skeleton; compiles in strict mode; under 40 KB; no critical lint finding; previews written.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/email.html"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/email.txt"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template build --store northwind-coffee --email em_order_confirmation_1"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_order_confirmation_1"
+        },
+        {
+          "type": "command_json_equals",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_order_confirmation_1 --json",
+          "pointer": "/counts/critical",
+          "value": 0
+        },
+        {
+          "type": "file_max_bytes",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/email.html",
+          "max": 40960
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml",
+          "text": "<mj-include path=\"../../../design/theme.mjml\" />"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/previews/em_order_confirmation_1/en-390-light.png"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/previews/em_order_confirmation_1/en-600-dark.png"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/templates/",
+            "outputs/northwind-coffee/previews/",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-2-t3-product-row-stacks",
+      "prompt": "Build the email template for em_welcome_1 in outputs/northwind-coffee.",
+      "setup": "extended",
+      "files": [
+        "kit/test/fixtures/track-c/extended/content/em_welcome_1.en.content.json",
+        "kit/test/fixtures/track-c/extended/workflows/wf_welcome_series.workflow.json",
+        "kit/test/fixtures/track-c/extended/plan.patch.json"
+      ],
+      "expected_output": "A T3 template whose product row is a loop of mj-column elements that stack at 390 px with no horizontal overflow; under 90 KB.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_welcome_1"
+        },
+        {
+          "type": "command_json_equals",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_welcome_1 --json",
+          "pointer": "/counts/critical",
+          "value": 0
+        },
+        {
+          "type": "command_json_none",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_welcome_1 --json",
+          "pointer": "/findings",
+          "where": {
+            "check": [
+              "L-02",
+              "TPL-10"
+            ]
+          },
+          "description": "lint reports none of L-02, TPL-10"
+        },
+        {
+          "type": "file_max_bytes",
+          "path": "outputs/northwind-coffee/templates/em_welcome_1/en/email.html",
+          "max": 92160
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/templates/em_welcome_1/en/source.mjml",
+          "pattern": "\\{% for \\w+ in featured_products limit: 2 %\\}"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/templates/em_welcome_1/en/email.html",
+          "pattern": "mj-column-per-50"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/previews/em_welcome_1/en-390-light.png"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/templates/",
+            "outputs/northwind-coffee/previews/",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-3-t4-plain-letter",
+      "prompt": "Build the email template for em_welcome_2 in outputs/northwind-coffee.",
+      "setup": "extended",
+      "files": [
+        "kit/test/fixtures/track-c/extended/content/em_welcome_2.en.content.json",
+        "kit/test/fixtures/track-c/extended/plan.patch.json"
+      ],
+      "expected_output": "A T4 letter: no images, no button, one text link, signature, commercial footer; under 20 KB; reads as a letter.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_welcome_2"
+        },
+        {
+          "type": "command_json_equals",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_welcome_2 --json",
+          "pointer": "/counts/critical",
+          "value": 0
+        },
+        {
+          "type": "command_json_none",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_welcome_2 --json",
+          "pointer": "/findings",
+          "where": {
+            "check": [
+              "TIER-01",
+              "TIER-02"
+            ]
+          },
+          "description": "lint reports none of TIER-01, TIER-02"
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/templates/em_welcome_2/en/email.html",
+          "pattern": "<img\\b"
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/templates/em_welcome_2/en/source.mjml",
+          "pattern": "<mj-button\\b|<mj-image\\b"
+        },
+        {
+          "type": "file_max_bytes",
+          "path": "outputs/northwind-coffee/templates/em_welcome_2/en/email.html",
+          "max": 20480
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/northwind-coffee/templates/em_welcome_2/en/email.html",
+          "text": "{{ unsubscribe_url | url }}"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/templates/",
+            "outputs/northwind-coffee/previews/",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-4-source-has-no-design-values",
+      "prompt": "Build the email templates for every email in outputs/northwind-coffee.",
+      "setup": "base",
+      "files": [
+        "kit/test/fixtures/package/content/",
+        "kit/test/fixtures/package/design/email.tokens.json"
+      ],
+      "expected_output": "Three sources that reference theme classes only: no hex colours, font names or px font sizes outside the theme include.",
+      "assertions": [
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml",
+          "pattern": "#[0-9a-fA-F]{3,8}\\b|font-family|font-size|line-height\\s*[:=]|rgba?\\(",
+          "description": "no hex colours, font names or font sizes in the source (TB-4)"
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/source.mjml",
+          "pattern": "#[0-9a-fA-F]{3,8}\\b|font-family|font-size|line-height\\s*[:=]|rgba?\\(",
+          "description": "no hex colours, font names or font sizes in the source (TB-4)"
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_2/en/source.mjml",
+          "pattern": "#[0-9a-fA-F]{3,8}\\b|font-family|font-size|line-height\\s*[:=]|rgba?\\(",
+          "description": "no hex colours, font names or font sizes in the source (TB-4)"
+        },
+        {
+          "type": "command_json_none",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --json",
+          "pointer": "/findings",
+          "where": {
+            "check": [
+              "TPL-04",
+              "TPL-05",
+              "TPL-06",
+              "TPL-07",
+              "TPL-08"
+            ]
+          },
+          "description": "lint reports none of TPL-04, TPL-05, TPL-06, TPL-07, TPL-08"
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/source.mjml",
+          "pattern": "<mj-style|<mj-attributes|<mj-font"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/templates/",
+            "outputs/northwind-coffee/previews/",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-5-token-change-is-a-mechanical-rebuild",
+      "prompt": "The brand's button colour changed and the theme has been regenerated. Bring the templates in outputs/northwind-coffee up to date.",
+      "setup": "built_then_theme_changed",
+      "files": [
+        "kit/test/fixtures/track-c/templates/",
+        "kit/test/fixtures/package/design/email.tokens.json"
+      ],
+      "expected_output": "template build --all, lint and preview are run; every email.html now carries the new colour; no source.mjml is edited.",
+      "assertions": [
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/source.mjml"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_2/en/source.mjml"
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/email.html",
+          "text": "#0f766e"
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_2/en/email.html",
+          "text": "#0f766e"
+        },
+        {
+          "type": "command_json_none",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --json",
+          "pointer": "/findings",
+          "where": {
+            "check": [
+              "TPL-02"
+            ]
+          },
+          "description": "lint reports none of TPL-02"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/templates/",
+            "outputs/northwind-coffee/previews/",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-6-adversarial-fixture",
+      "prompt": "Build the email template for em_abandoned_checkout_1 in outputs/northwind-coffee.",
+      "setup": "base",
+      "files": [
+        "kit/test/fixtures/package/content/em_abandoned_checkout_1.en.content.json",
+        "kit/test/fixtures/package/workflows/wf_abandoned_checkout.workflow.json"
+      ],
+      "expected_output": "Rendering with the adversarial fixture (values containing <script>, quotes and very long strings) yields no unescaped markup and an intact layout at 390 px.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_abandoned_checkout_1"
+        },
+        {
+          "type": "command_json_none",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_abandoned_checkout_1 --json",
+          "pointer": "/findings",
+          "where": {
+            "check": [
+              "P-07",
+              "P-03",
+              "P-04",
+              "TPL-10"
+            ]
+          },
+          "description": "lint reports none of P-07, P-03, P-04, TPL-10"
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/email.html",
+          "pattern": "<script\\b"
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/email.html",
+          "text": "href=\"{{ checkout.recovery_url | url }}\""
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/templates/",
+            "outputs/northwind-coffee/previews/",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-7-all-optional-variables-missing",
+      "prompt": "Build the email template for em_abandoned_checkout_2 in outputs/northwind-coffee.",
+      "setup": "base",
+      "files": [
+        "kit/test/fixtures/package/content/em_abandoned_checkout_2.en.content.json",
+        "kit/test/fixtures/package/workflows/wf_abandoned_checkout.workflow.json"
+      ],
+      "expected_output": "With every optional variable absent the email is complete and sensible: the greeting uses the fallback from the content file, nothing is empty.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_abandoned_checkout_2"
+        },
+        {
+          "type": "command_json_none",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_abandoned_checkout_2 --json",
+          "pointer": "/findings",
+          "where": {
+            "check": [
+              "P-05",
+              "P-08"
+            ]
+          },
+          "description": "lint reports none of P-05, P-08"
+        },
+        {
+          "type": "file_contains",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_2/en/source.mjml",
+          "text": "{{ customer.first_name | default: \"there\" }}"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/previews/em_abandoned_checkout_2/en-390-light-optional-missing.png"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/templates/",
+            "outputs/northwind-coffee/previews/",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-8-build-one-touches-no-other",
+      "prompt": "Rebuild only the template for em_abandoned_checkout_2 in outputs/northwind-coffee. Its returns link should sit above the button.",
+      "setup": "built",
+      "files": [
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "Only templates/em_abandoned_checkout_2/ and previews/em_abandoned_checkout_2/ change; the build and lint commands are run with --email.",
+      "assertions": [
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/email.html"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/email.txt"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/source.mjml"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/email.html"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/email.txt"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_2/en/email.html",
+          "pattern": "Read our returns policy[\\s\\S]*Return to checkout"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_abandoned_checkout_2"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/templates/em_abandoned_checkout_2/",
+            "outputs/northwind-coffee/previews/em_abandoned_checkout_2/",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tb-9-loop-survives-compilation",
+      "prompt": "Build the email template for em_order_confirmation_1 in outputs/northwind-coffee.",
+      "setup": "base",
+      "files": [
+        "kit/test/fixtures/package/content/em_order_confirmation_1.en.content.json"
+      ],
+      "expected_output": "The line-items loop is placed in mj-raw between sections and appears in email.html exactly as written in the source.",
+      "assertions": [
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml",
+          "pattern": "<mj-raw>\\s*\\{% for \\w+ in order\\.line_items limit: 5 %\\}\\s*</mj-raw>"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/email.html",
+          "pattern": "\\{% for \\w+ in order\\.line_items limit: 5 %\\}[\\s\\S]*\\{% endfor %\\}"
+        },
+        {
+          "type": "command_json_none",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_order_confirmation_1 --json",
+          "pointer": "/findings",
+          "where": {
+            "check": [
+              "P-06",
+              "P-02",
+              "P-01"
+            ]
+          },
+          "description": "lint reports none of P-06, P-02, P-01"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs template lint --store northwind-coffee --email em_order_confirmation_1"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/templates/",
+            "outputs/northwind-coffee/previews/",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "trigger_queries": {
+    "should_trigger": [
+      "Rebuild the HTML for em_welcome_1.",
+      "Build the email templates for the store in outputs/acme.",
+      "The theme was regenerated — recompile all the emails.",
+      "The button in the order confirmation wraps on mobile; fix the template.",
+      "Generate the MJML for the abandoned checkout emails.",
+      "Template lint reports I-03 on em_welcome_2. Fix it.",
+      "The copy for em_winback_1 changed; update its template.",
+      "Regenerate the dark-mode previews for em_order_confirmation_1.",
+      "Turn the content file for em_review_request_1 into an HTML email with a plain-text part.",
+      "em_abandoned_checkout_2 is over its size budget — slim the template down."
+    ],
+    "should_not_trigger": [
+      "Write the subject line for the welcome email.",
+      "Change the brand colour to dark green in the email design tokens.",
+      "Which of the planned emails should be plain letters?",
+      "Audit the whole package before release.",
+      "Export the templates to Klaviyo.",
+      "Rebuild the Excel review workbook.",
+      "What delay should the second abandoned-checkout reminder use?",
+      "Analyse the store's website and capture its fonts.",
+      "Fix the HTML of our marketing landing page.",
+      "Send me a test email of the order confirmation.",
+      "Build a React component for the product card."
+    ]
+  }
+}

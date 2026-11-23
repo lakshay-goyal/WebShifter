@@ -1,0 +1,20 @@
+<!-- snippet: VML-backed button | level: column | content block: button (primary)
+     Use instead of mj-button only when rounded corners must survive Outlook on Windows.
+     Write BUTTON_HREF and BUTTON_LABEL twice (Outlook reads the first copy, every other client the second).
+     Set the width in the style of v:roundrect to fit the label (about 10 px per character plus 56 px). Every other value
+     comes from the theme through the ek-theme references and the ek-vml-btn classes: add no colour, font or size here. -->
+<mj-raw>
+  <tr>
+    <td class="ek-vml-btn-cell" align="left">
+      <!--[if mso]>
+      <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="BUTTON_HREF" style="height:ek-theme(btn.height);v-text-anchor:middle;width:240px;" arcsize="ek-theme(btn.arcsize)" stroke="f" fillcolor="ek-theme(btn-primary.fill)">
+        <w:anchorlock/>
+        <center style="color:ek-theme(btn-primary.text);font-family:ek-theme(btn.font-family);font-size:ek-theme(btn.font-size);font-weight:ek-theme(btn.font-weight);">BUTTON_LABEL</center>
+      </v:roundrect>
+      <![endif]-->
+      <!--[if !mso]><!-->
+      <a class="ek-vml-btn" href="BUTTON_HREF">BUTTON_LABEL</a>
+      <!--<![endif]-->
+    </td>
+  </tr>
+</mj-raw>

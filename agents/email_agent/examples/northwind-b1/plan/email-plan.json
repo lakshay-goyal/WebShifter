@@ -1,0 +1,446 @@
+{
+  "schema": "urn:emailkit:email-plan",
+  "schema_version": "1-0-0",
+  "store_id": "northwind-b1",
+  "scenario_library_version": "1.0.0",
+  "business_model": "b2c",
+  "platform": {
+    "commerce": "shopify",
+    "email": "klaviyo"
+  },
+  "markets": [
+    "US"
+  ],
+  "languages": [
+    "en"
+  ],
+  "scenarios": {
+    "email_verification": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "password_reset": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "security_alert": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "account_created": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "payment_failed": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "shipping_updates": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "refund_confirmation": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "order_cancelled": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "abandoned_cart": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "browse_abandonment": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "post_purchase_thanks": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "review_request": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "cross_sell": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "replenishment": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "winback": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "back_in_stock": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "price_drop": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "loyalty_referral": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "birthday": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "sunset": {
+      "decision": "excluded",
+      "reason": "Operator exclusion."
+    },
+    "b2b_account_request_received": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_account_approved": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_quote_followup": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_wholesale_inquiry": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_payment_reminder": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_reorder_reminder": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "b2b_lead_nurture": {
+      "decision": "excluded",
+      "reason": "Business model is B2C."
+    },
+    "order_confirmation": {
+      "decision": "included",
+      "reason": "Requested by the operator; order.placed is native on the platform.",
+      "workflow_ids": [
+        "wf_order_confirmation"
+      ],
+      "prerequisites": []
+    },
+    "welcome_series": {
+      "decision": "included",
+      "reason": "Requested by the operator; marketing consent is captured and customer.subscribed is native on the platform.",
+      "workflow_ids": [
+        "wf_welcome_series"
+      ],
+      "prerequisites": [
+        {
+          "name": "Marketing consent captured",
+          "met": true,
+          "note": "Single opt-in checkbox at checkout and footer signup form (profile consent)."
+        }
+      ]
+    },
+    "abandoned_checkout": {
+      "decision": "included",
+      "reason": "Requested by the operator; email is captured at checkout and the trigger is native on the platform.",
+      "workflow_ids": [
+        "wf_abandoned_checkout"
+      ],
+      "prerequisites": [
+        {
+          "name": "Email captured at checkout",
+          "met": true,
+          "note": "Checkout consent checkbox (profile consent notes)."
+        },
+        {
+          "name": "Consent basis valid for market",
+          "met": true,
+          "note": "US: opt-out regime [V][LG-1]."
+        }
+      ]
+    }
+  },
+  "workflows": {
+    "wf_order_confirmation": {
+      "scenario": "order_confirmation",
+      "name": "Order confirmation",
+      "legal_class": "transactional",
+      "trigger_event": "order.placed",
+      "availability": "native",
+      "consent_by_market": {
+        "US": {
+          "basis": "not_required",
+          "evidence": "LG-1",
+          "review_required": false
+        }
+      },
+      "email_ids": [
+        "em_order_confirmation_1"
+      ],
+      "timings": [],
+      "footer_requirements": []
+    },
+    "wf_welcome_series": {
+      "scenario": "welcome_series",
+      "name": "Welcome series",
+      "legal_class": "commercial",
+      "trigger_event": "customer.subscribed",
+      "availability": "native",
+      "consent_by_market": {
+        "US": {
+          "basis": "opt_out_regime",
+          "evidence": "LG-1",
+          "review_required": false
+        }
+      },
+      "email_ids": [
+        "em_welcome_series_1",
+        "em_welcome_series_2",
+        "em_welcome_series_3"
+      ],
+      "timings": [
+        {
+          "id": "wait_1",
+          "description": "Delay between the first and second welcome email (second email on day 3 after sign-up)",
+          "value": "P3D",
+          "basis": "vendor_recommendation",
+          "evidence": "KL-10",
+          "confirmed": true
+        },
+        {
+          "id": "wait_2",
+          "description": "Delay between the second and third welcome email (third email on day 4 after sign-up)",
+          "value": "P1D",
+          "basis": "vendor_recommendation",
+          "evidence": "KL-10",
+          "confirmed": true
+        }
+      ],
+      "footer_requirements": [
+        "sender_identity",
+        "postal_address",
+        "unsubscribe_link",
+        "preferences_link"
+      ]
+    },
+    "wf_abandoned_checkout": {
+      "scenario": "abandoned_checkout",
+      "name": "Abandoned checkout recovery",
+      "legal_class": "commercial",
+      "trigger_event": "checkout.abandoned",
+      "availability": "native",
+      "consent_by_market": {
+        "US": {
+          "basis": "opt_out_regime",
+          "evidence": "LG-1",
+          "review_required": false
+        }
+      },
+      "email_ids": [
+        "em_abandoned_checkout_1",
+        "em_abandoned_checkout_2"
+      ],
+      "timings": [
+        {
+          "id": "wait_1",
+          "description": "Delay before the first reminder",
+          "value": "PT1H",
+          "basis": "vendor_recommendation",
+          "evidence": "KL-2",
+          "confirmed": true
+        },
+        {
+          "id": "wait_2",
+          "description": "Delay before the second reminder",
+          "value": "P1D",
+          "basis": "vendor_recommendation",
+          "evidence": "KL-2",
+          "confirmed": true
+        }
+      ],
+      "footer_requirements": [
+        "sender_identity",
+        "postal_address",
+        "unsubscribe_link",
+        "preferences_link"
+      ]
+    }
+  },
+  "emails": {
+    "em_order_confirmation_1": {
+      "workflow_id": "wf_order_confirmation",
+      "purpose": "Confirm that the order was received and show what was bought.",
+      "legal_class": "transactional",
+      "legal_test_applied": 2,
+      "classification_inputs": {
+        "function": "order_status",
+        "sender_persona": "brand",
+        "desired_action": "view_order",
+        "urgency": "low",
+        "module_count": 1,
+        "has_offer": false,
+        "sequence_position": 1
+      },
+      "presentation_tier": "T1",
+      "tier_rule_applied": 2,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    },
+    "em_welcome_series_1": {
+      "workflow_id": "wf_welcome_series",
+      "purpose": "Welcome the new subscriber and say what the roastery does and what emails to expect.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "welcome",
+        "sender_persona": "brand",
+        "desired_action": "visit_store",
+        "urgency": "low",
+        "module_count": 1,
+        "has_offer": false,
+        "sequence_position": 1
+      },
+      "presentation_tier": "T2",
+      "tier_rule_applied": 5,
+      "languages": [
+        "en"
+      ],
+      "motion": "none",
+      "modules": [
+        "heading",
+        "intro",
+        "button"
+      ]
+    },
+    "em_welcome_series_2": {
+      "workflow_id": "wf_welcome_series",
+      "purpose": "Explain how ordering, dispatch and delivery work, using the published shipping policy.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "welcome",
+        "sender_persona": "brand",
+        "desired_action": "visit_store",
+        "urgency": "low",
+        "module_count": 1,
+        "has_offer": false,
+        "sequence_position": 2
+      },
+      "presentation_tier": "T2",
+      "tier_rule_applied": 5,
+      "languages": [
+        "en"
+      ],
+      "motion": "none",
+      "modules": [
+        "heading",
+        "how_it_works",
+        "button"
+      ]
+    },
+    "em_welcome_series_3": {
+      "workflow_id": "wf_welcome_series",
+      "purpose": "Remove hesitation about a first order by stating the returns policy and how to reach support.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "welcome",
+        "sender_persona": "brand",
+        "desired_action": "visit_store",
+        "urgency": "low",
+        "module_count": 1,
+        "has_offer": false,
+        "sequence_position": 3
+      },
+      "presentation_tier": "T2",
+      "tier_rule_applied": 5,
+      "languages": [
+        "en"
+      ],
+      "motion": "none",
+      "modules": [
+        "heading",
+        "returns_and_support",
+        "button"
+      ]
+    },
+    "em_abandoned_checkout_1": {
+      "workflow_id": "wf_abandoned_checkout",
+      "purpose": "Remind the shopper what they left and give a direct way back.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "recovery",
+        "sender_persona": "brand",
+        "desired_action": "return_to_checkout",
+        "urgency": "medium",
+        "module_count": 1,
+        "has_offer": false,
+        "sequence_position": 1
+      },
+      "presentation_tier": "T2",
+      "tier_rule_applied": 5,
+      "languages": [
+        "en"
+      ],
+      "motion": "none",
+      "modules": [
+        "heading",
+        "line_items",
+        "button"
+      ]
+    },
+    "em_abandoned_checkout_2": {
+      "workflow_id": "wf_abandoned_checkout",
+      "purpose": "A second, shorter reminder that answers a common hesitation about returns.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "recovery",
+        "sender_persona": "brand",
+        "desired_action": "return_to_checkout",
+        "urgency": "medium",
+        "module_count": 1,
+        "has_offer": false,
+        "sequence_position": 2
+      },
+      "presentation_tier": "T2",
+      "tier_rule_applied": 5,
+      "languages": [
+        "en"
+      ],
+      "motion": "none",
+      "modules": [
+        "heading",
+        "reassurance",
+        "button"
+      ]
+    }
+  },
+  "operator_supplies": [
+    {
+      "item": "Public HTTPS URL for the logo image (the site serves it over http://localhost only)",
+      "needed_for": [
+        "wf_order_confirmation",
+        "wf_welcome_series",
+        "wf_abandoned_checkout"
+      ],
+      "status": "missing"
+    }
+  ],
+  "assumptions": [
+    "Welcome series offsets \"+3 days, +4 days\" [V][KL-10] are read as counted from sign-up: the second email on day 3 and the third on day 4.",
+    "No offer is planned in any email: the profile holds no promotion supplied by the operator. The sale banner on the site is not a recorded fact."
+  ],
+  "compliance_flags": [],
+  "open_questions": [
+    "Should a first order end the welcome series early? The library lists it as optional; it is planned without that exit."
+  ]
+}

@@ -1,0 +1,903 @@
+{
+  "$description": "Email-safe tokens for Northwind Coffee (fixture).",
+  "$extensions": {
+    "dev.emailkit": {
+      "schema": "urn:emailkit:email-tokens",
+      "schema_version": "1-0-0"
+    }
+  },
+  "color": {
+    "surface": {
+      "page": {
+        "$type": "color",
+        "$value": "#f3f4f6",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": null,
+            "transform": "default neutral page background",
+            "confidence": "default"
+          }
+        }
+      },
+      "content": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": "color.surface.page",
+            "transform": "rgb → hex",
+            "confidence": "high"
+          }
+        }
+      },
+      "footer": {
+        "$type": "color",
+        "$value": "#f3f4f6",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": null,
+            "transform": "default neutral footer background",
+            "confidence": "default"
+          }
+        }
+      }
+    },
+    "text": {
+      "body": {
+        "$type": "color",
+        "$value": "#1f2937",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": "color.text.body",
+            "transform": "rgb → hex",
+            "confidence": "medium",
+            "contrast": {
+              "against": "color.surface.content",
+              "ratio": 14.68,
+              "required": 4.5
+            }
+          }
+        }
+      },
+      "heading": {
+        "$type": "color",
+        "$value": "#111827",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": "color.text.heading",
+            "transform": "rgb → hex",
+            "confidence": "medium",
+            "contrast": {
+              "against": "color.surface.content",
+              "ratio": 17.74,
+              "required": 4.5
+            }
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#6b7280",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": null,
+            "transform": "default muted text",
+            "confidence": "default",
+            "contrast": {
+              "against": "color.surface.content",
+              "ratio": 4.83,
+              "required": 4.5
+            }
+          }
+        }
+      },
+      "footer": {
+        "$type": "color",
+        "$value": "#4b5563",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": null,
+            "transform": "default footer text",
+            "confidence": "default",
+            "contrast": {
+              "against": "color.surface.footer",
+              "ratio": 6.87,
+              "required": 4.5
+            }
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "#1e3a8a",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": "color.action.primary",
+            "transform": "rgb → hex; reused for links",
+            "confidence": "high",
+            "contrast": {
+              "against": "color.surface.content",
+              "ratio": 10.36,
+              "required": 4.5
+            }
+          }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "fill": {
+          "$type": "color",
+          "$value": "#1e3a8a",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": "color.action.primary",
+              "transform": "rgb → hex",
+              "confidence": "high"
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#ffffff",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": null,
+              "transform": "white text chosen for contrast on the brand fill",
+              "confidence": "default",
+              "contrast": {
+                "against": "color.action.primary.fill",
+                "ratio": 10.36,
+                "required": 4.5
+              }
+            }
+          }
+        }
+      },
+      "secondary": {
+        "text": {
+          "$type": "color",
+          "$value": "#1e3a8a",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": "color.action.primary",
+              "transform": "rgb → hex",
+              "confidence": "high",
+              "contrast": {
+                "against": "color.surface.content",
+                "ratio": 10.36,
+                "required": 4.5
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#1e3a8a",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": "color.action.primary",
+              "transform": "rgb → hex",
+              "confidence": "high"
+            }
+          }
+        }
+      }
+    },
+    "accent": {
+      "default": {
+        "$type": "color",
+        "$value": "#1e3a8a",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": "color.action.primary",
+            "transform": "rgb → hex",
+            "confidence": "high"
+          }
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "#e5e7eb",
+        "$extensions": {
+          "dev.emailkit": {
+            "derived_from": null,
+            "transform": "default border",
+            "confidence": "default"
+          }
+        }
+      }
+    },
+    "dark": {
+      "surface": {
+        "page": {
+          "$type": "color",
+          "$value": "#111827",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": null,
+              "transform": "derived dark palette: near-black page",
+              "confidence": "default"
+            }
+          }
+        },
+        "content": {
+          "$type": "color",
+          "$value": "#1f2937",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": null,
+              "transform": "derived dark palette: raised surface",
+              "confidence": "default"
+            }
+          }
+        },
+        "footer": {
+          "$type": "color",
+          "$value": "#111827",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": null,
+              "transform": "derived dark palette",
+              "confidence": "default"
+            }
+          }
+        }
+      },
+      "text": {
+        "body": {
+          "$type": "color",
+          "$value": "#e5e7eb",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": null,
+              "transform": "derived dark palette",
+              "confidence": "default",
+              "contrast": {
+                "against": "color.dark.surface.content",
+                "ratio": 11.86,
+                "required": 4.5
+              }
+            }
+          }
+        },
+        "heading": {
+          "$type": "color",
+          "$value": "#f9fafb",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": null,
+              "transform": "derived dark palette",
+              "confidence": "default",
+              "contrast": {
+                "against": "color.dark.surface.content",
+                "ratio": 14.05,
+                "required": 4.5
+              }
+            }
+          }
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#9ca3af",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": null,
+              "transform": "derived dark palette",
+              "confidence": "default",
+              "contrast": {
+                "against": "color.dark.surface.content",
+                "ratio": 5.78,
+                "required": 4.5
+              }
+            }
+          }
+        },
+        "footer": {
+          "$type": "color",
+          "$value": "#9ca3af",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": null,
+              "transform": "derived dark palette",
+              "confidence": "default",
+              "contrast": {
+                "against": "color.dark.surface.footer",
+                "ratio": 6.99,
+                "required": 4.5
+              }
+            }
+          }
+        },
+        "link": {
+          "$type": "color",
+          "$value": "#93c5fd",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": "color.action.primary",
+              "transform": "lightened for dark surfaces",
+              "confidence": "medium",
+              "contrast": {
+                "against": "color.dark.surface.content",
+                "ratio": 8.14,
+                "required": 4.5
+              }
+            }
+          }
+        }
+      },
+      "action": {
+        "primary": {
+          "fill": {
+            "$type": "color",
+            "$value": "#2563eb",
+            "$extensions": {
+              "dev.emailkit": {
+                "derived_from": "color.action.primary",
+                "transform": "lightened for dark surfaces",
+                "confidence": "medium"
+              }
+            }
+          },
+          "text": {
+            "$type": "color",
+            "$value": "#ffffff",
+            "$extensions": {
+              "dev.emailkit": {
+                "derived_from": null,
+                "transform": "white text on dark-mode fill",
+                "confidence": "default",
+                "contrast": {
+                  "against": "color.dark.action.primary.fill",
+                  "ratio": 5.17,
+                  "required": 4.5
+                }
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "#374151",
+          "$extensions": {
+            "dev.emailkit": {
+              "derived_from": null,
+              "transform": "derived dark palette",
+              "confidence": "default"
+            }
+          }
+        }
+      }
+    }
+  },
+  "font": {
+    "heading": {
+      "$type": "fontFamily",
+      "$value": [
+        "Fraunces",
+        "Georgia",
+        "Times New Roman",
+        "serif"
+      ],
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "font.heading",
+          "transform": "web font kept first; transitional serif system stack appended",
+          "confidence": "high"
+        }
+      }
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter",
+        "Helvetica Neue",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "font.body",
+          "transform": "web font kept first; grotesque sans system stack appended",
+          "confidence": "high"
+        }
+      }
+    }
+  },
+  "size": {
+    "h1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "size.h1",
+          "transform": "rem → px (40); capped for email",
+          "confidence": "medium"
+        }
+      }
+    },
+    "h2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "h3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "size.body",
+          "transform": "rem → px",
+          "confidence": "medium"
+        }
+      }
+    },
+    "small": {
+      "$type": "dimension",
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    }
+  },
+  "weight": {
+    "heading": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "font.heading",
+          "transform": "computed weight kept",
+          "confidence": "medium"
+        }
+      }
+    },
+    "body": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "bold": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "button": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "button.weight",
+          "transform": "computed weight kept",
+          "confidence": "medium"
+        }
+      }
+    }
+  },
+  "lineHeight": {
+    "heading": {
+      "$type": "dimension",
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "ratio 1.2 → px",
+          "confidence": "default"
+        }
+      }
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "lineHeight.body",
+          "transform": "ratio 1.5 → px",
+          "confidence": "medium"
+        }
+      }
+    }
+  },
+  "radius": {
+    "button": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "radius.button",
+          "transform": "kept; square in Outlook on Windows",
+          "confidence": "medium"
+        }
+      }
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "image": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    }
+  },
+  "space": {
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    }
+  },
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    }
+  },
+  "button": {
+    "paddingY": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "button.padding",
+          "transform": "kept; snapped to 2 px",
+          "confidence": "medium"
+        }
+      }
+    },
+    "paddingX": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "button.padding",
+          "transform": "kept; snapped to 4 px",
+          "confidence": "medium"
+        }
+      }
+    },
+    "textTransform": {
+      "$type": "string",
+      "$value": "none",
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "letterSpacing": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    }
+  },
+  "logo": {
+    "src": {
+      "$type": "string",
+      "$value": "https://example-store.test/cdn/logo.png",
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "logo.primary",
+          "transform": "hosted URL from the site header",
+          "confidence": "medium"
+        }
+      }
+    },
+    "file": {
+      "$type": "string",
+      "$value": "site/assets/logo.png",
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "logo.primary",
+          "transform": "saved raster file",
+          "confidence": "medium"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "logo.primary",
+          "transform": "display width = half of the 240 px source (2×)",
+          "confidence": "medium"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "logo.primary",
+          "transform": "display height = half of the 64 px source (2×)",
+          "confidence": "medium"
+        }
+      }
+    },
+    "alt": {
+      "$type": "string",
+      "$value": "Northwind Coffee",
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "logo.primary",
+          "transform": "business name",
+          "confidence": "default"
+        }
+      }
+    },
+    "needsHosting": {
+      "$type": "boolean",
+      "$value": false,
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "darkSafe": {
+      "$type": "boolean",
+      "$value": true,
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": "logo.primary",
+          "transform": "opaque background; survives inversion",
+          "confidence": "medium"
+        }
+      }
+    }
+  },
+  "layout": {
+    "contentWidth": {
+      "$type": "dimension",
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "email content width",
+          "confidence": "default"
+        }
+      }
+    },
+    "textAlign": {
+      "$type": "string",
+      "$value": "left",
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "headerAlign": {
+      "$type": "string",
+      "$value": "left",
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "buttonAlign": {
+      "$type": "string",
+      "$value": "left",
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "buttonWidth": {
+      "$type": "string",
+      "$value": "auto",
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    },
+    "heroPattern": {
+      "$type": "string",
+      "$value": "none",
+      "$extensions": {
+        "dev.emailkit": {
+          "derived_from": null,
+          "transform": "default value",
+          "confidence": "default"
+        }
+      }
+    }
+  }
+}

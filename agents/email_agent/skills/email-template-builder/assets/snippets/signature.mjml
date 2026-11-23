@@ -1,0 +1,4 @@
+<!-- snippet: signature | level: column | content block: signature
+     SIGN_OFF is the block's text (delete that part when absent), SIGNATURE_NAME its name, SIGNATURE_ROLE its role
+     (delete the span when absent). A T4 letter ends with this. -->
+<mj-text mj-class="text"><p>SIGN_OFF<br />SIGNATURE_NAME<br /><span class="ek-note">SIGNATURE_ROLE</span></p></mj-text>

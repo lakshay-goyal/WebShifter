@@ -1,0 +1,32 @@
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>How your order reaches you</mj-title>
+    <mj-preview>When we roast, when we ship, and how long delivery takes.</mj-preview>
+    <mj-include path="../../../design/theme.mjml" />
+  </mj-head>
+  <mj-body>
+    <mj-section mj-class="section-header">
+      <mj-column>
+        <mj-text mj-class="h3"><span class="ek-wordmark">{{ store.name }}</span></mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-text mj-class="h1"><h1>How your order reaches you</h1></mj-text>
+        <mj-text mj-class="text"><p>Hi {{ customer.first_name | default: "there" }}, here is what happens after you order.</p></mj-text>
+        <mj-text mj-class="text"><p>Orders are roasted and shipped within 2 business days.</p></mj-text>
+        <mj-text mj-class="text"><p>Standard delivery within the contiguous United States takes 3 to 5 business days after dispatch.</p></mj-text>
+        <mj-button mj-class="btn-primary" href="{{ store.url | url }}">Browse the coffee</mj-button>
+        <mj-spacer mj-class="spacer" />
+      </mj-column>
+    </mj-section>
+
+    <mj-section mj-class="section-footer">
+      <mj-column>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+        <mj-text mj-class="footer-text"><p><a class="ek-footer-link" href="{{ unsubscribe_url | url }}">Unsubscribe</a> &nbsp;&middot;&nbsp; <a class="ek-footer-link" href="{{ preferences_url | url }}">Email preferences</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

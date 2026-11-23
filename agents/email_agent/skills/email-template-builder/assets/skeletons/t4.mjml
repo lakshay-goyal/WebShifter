@@ -1,0 +1,35 @@
+<!--
+  T4 skeleton: plain letter (a personal note from a named person or the team).
+  Single column, left-aligned text, text colours only. No header, or the text wordmark. No images (a signature image
+  at most). No button: one text link, or a "just reply" line. Promotional content only as prose. No motion.
+  The opening line is the email's h1 so that the document has a heading; in a letter it looks like body text.
+  Replace every UPPER_CASE marker with text from the content file, map the remaining content blocks with
+  assets/snippets/, and delete what the content does not have. Write no colour, font or size value.
+-->
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>SUBJECT</mj-title>
+    <mj-preview>PREVIEW_TEXT</mj-preview>
+    <mj-include path="../../../design/theme.mjml" />
+  </mj-head>
+  <mj-body>
+    <mj-section mj-class="section-letter">
+      <mj-column>
+        <mj-text mj-class="text"><h1>HEADING_TEXT</h1></mj-text>
+        <mj-text mj-class="text"><p>PARAGRAPH_TEXT</p></mj-text>
+        <mj-text mj-class="text"><p>PARAGRAPH_TEXT</p></mj-text>
+        <mj-text mj-class="text"><p><a class="ek-link" href="LINK_HREF">LINK_LABEL</a></p></mj-text>
+        <mj-text mj-class="text"><p>SIGN_OFF<br />SIGNATURE_NAME<br /><span class="ek-note">SIGNATURE_ROLE</span></p></mj-text>
+        <mj-spacer mj-class="spacer" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer: commercial. Use snippets/footer-transactional.mjml if the email is transactional -->
+    <mj-section mj-class="section-footer">
+      <mj-column>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+        <mj-text mj-class="footer-text"><p><a class="ek-footer-link" href="{{ unsubscribe_url | url }}">UNSUBSCRIBE_LABEL</a> &nbsp;&middot;&nbsp; <a class="ek-footer-link" href="{{ preferences_url | url }}">PREFERENCES_LABEL</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

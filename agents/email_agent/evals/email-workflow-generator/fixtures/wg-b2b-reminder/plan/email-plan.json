@@ -1,0 +1,227 @@
+{
+  "schema": "urn:emailkit:email-plan",
+  "schema_version": "1-0-0",
+  "store_id": "fixture-wg-b2b-reminder",
+  "scenario_library_version": "1.0.0",
+  "business_model": "b2b",
+  "platform": {
+    "commerce": "shopify",
+    "email": "klaviyo"
+  },
+  "markets": [
+    "US"
+  ],
+  "languages": [
+    "en"
+  ],
+  "scenarios": {
+    "email_verification": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "password_reset": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "security_alert": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "account_created": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "welcome_series": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "order_confirmation": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "payment_failed": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "shipping_updates": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "refund_confirmation": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "order_cancelled": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "abandoned_checkout": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "abandoned_cart": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "browse_abandonment": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "post_purchase_thanks": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "review_request": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "cross_sell": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "replenishment": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "winback": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "back_in_stock": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "price_drop": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "loyalty_referral": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "birthday": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "sunset": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_account_request_received": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_account_approved": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_quote_followup": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_wholesale_inquiry": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_payment_reminder": {
+      "decision": "included",
+      "reason": "The operator sends invoices on payment terms and wants overdue reminders.",
+      "workflow_ids": [
+        "wf_b2b_payment_reminder_overdue"
+      ]
+    },
+    "b2b_reorder_reminder": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_lead_nurture": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    }
+  },
+  "workflows": {
+    "wf_b2b_payment_reminder_overdue": {
+      "scenario": "b2b_payment_reminder",
+      "name": "Payment reminder: overdue",
+      "legal_class": "transactional",
+      "trigger_event": "invoice.overdue",
+      "availability": "derivable",
+      "consent_by_market": {
+        "US": {
+          "basis": "not_required",
+          "evidence": "LG-1",
+          "review_required": false
+        }
+      },
+      "email_ids": [
+        "em_b2b_payment_reminder_1",
+        "em_b2b_payment_reminder_2"
+      ],
+      "timings": [
+        {
+          "id": "trigger_offset",
+          "description": "Days after the due date before the first reminder",
+          "value": "P7D",
+          "basis": "assumption",
+          "confirmed": true
+        },
+        {
+          "id": "wait_1",
+          "description": "Delay before the second reminder",
+          "value": "P5D",
+          "calendar": "business_days",
+          "basis": "operator",
+          "confirmed": true
+        }
+      ],
+      "footer_requirements": []
+    }
+  },
+  "emails": {
+    "em_b2b_payment_reminder_1": {
+      "workflow_id": "wf_b2b_payment_reminder_overdue",
+      "purpose": "Tell the company that the invoice is overdue and how to pay it.",
+      "legal_class": "transactional",
+      "legal_test_applied": 2,
+      "classification_inputs": {
+        "function": "payment_status",
+        "sender_persona": "brand",
+        "desired_action": "pay_invoice",
+        "urgency": "high",
+        "module_count": 0,
+        "has_offer": false,
+        "sequence_position": 1
+      },
+      "presentation_tier": "T1",
+      "tier_rule_applied": 2,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    },
+    "em_b2b_payment_reminder_2": {
+      "workflow_id": "wf_b2b_payment_reminder_overdue",
+      "purpose": "Remind the company once more that the invoice is still unpaid.",
+      "legal_class": "transactional",
+      "legal_test_applied": 2,
+      "classification_inputs": {
+        "function": "payment_status",
+        "sender_persona": "brand",
+        "desired_action": "pay_invoice",
+        "urgency": "high",
+        "module_count": 0,
+        "has_offer": false,
+        "sequence_position": 2
+      },
+      "presentation_tier": "T1",
+      "tier_rule_applied": 2,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    }
+  },
+  "operator_supplies": [],
+  "assumptions": [],
+  "compliance_flags": []
+}

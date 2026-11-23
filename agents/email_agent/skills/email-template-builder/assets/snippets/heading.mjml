@@ -1,0 +1,6 @@
+<!-- snippet: heading | level: column | content block: heading
+     Keep ONE of the three lines. Level 1 is the email's only h1; levels 2 and 3 follow in order (never skip a level).
+     The real heading element stays inside mj-text so screen readers announce it. -->
+<mj-text mj-class="h1"><h1>HEADING_TEXT</h1></mj-text>
+<mj-text mj-class="h2"><h2>HEADING_TEXT</h2></mj-text>
+<mj-text mj-class="h3"><h3>HEADING_TEXT</h3></mj-text>

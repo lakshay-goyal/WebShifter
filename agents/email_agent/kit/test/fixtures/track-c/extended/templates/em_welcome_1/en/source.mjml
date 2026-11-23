@@ -1,0 +1,59 @@
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>Welcome to the roastery</mj-title>
+    <mj-preview>Thanks for joining us — here is a place to start.</mj-preview>
+    <mj-include path="../../../design/theme.mjml" />
+  </mj-head>
+  <mj-body>
+    <!-- Header -->
+    <mj-section mj-class="section-header">
+      <mj-column>
+        <mj-image mj-class="logo" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Hero and primary call to action -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-image mj-class="hero-img" src="https://example-store.test/cdn/welcome-hero.jpg" alt="Coffee beans being poured into a grinder" />
+        <mj-text mj-class="h1"><h1>Welcome, {{ customer.first_name | default: "friend" }}</h1></mj-text>
+        <mj-text mj-class="lead"><p>Thanks for joining us. Here is a place to start.</p></mj-text>
+        <mj-button mj-class="btn-primary" href="https://example-store.test/collections/all">Browse the shop</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <!-- Module: product row -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-divider mj-class="divider" />
+        <mj-text mj-class="h2"><h2>Two coffees to try first</h2></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section mj-class="section-cards">
+      <mj-raw>{% for product in featured_products limit: 2 %}</mj-raw>
+      <mj-column mj-class="card" width="50%">
+        <mj-image mj-class="card-img" src="{{ product.image_url | url }}" alt="{{ product.title }}" href="{{ product.url | url }}" />
+        <mj-text mj-class="value"><p>{{ product.title }}</p></mj-text>
+        <mj-text mj-class="text"><p>{{ product.price | money }}</p></mj-text>
+        <mj-button mj-class="btn-secondary" href="{{ product.url | url }}">View product</mj-button>
+      </mj-column>
+      <mj-raw>{% endfor %}</mj-raw>
+    </mj-section>
+
+    <!-- Closing text -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-text mj-class="muted"><p>You can change what we send you at any time using the links below.</p></mj-text>
+        <mj-spacer mj-class="spacer" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer: commercial -->
+    <mj-section mj-class="section-footer">
+      <mj-column>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+        <mj-text mj-class="footer-text"><p><a class="ek-footer-link" href="{{ unsubscribe_url | url }}">Unsubscribe</a> &nbsp;&middot;&nbsp; <a class="ek-footer-link" href="{{ preferences_url | url }}">Email preferences</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

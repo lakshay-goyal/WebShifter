@@ -1,0 +1,15 @@
+Hi {{ customer.first_name | default: "there" }},
+
+Here is what happens after you order.
+
+Orders are roasted and shipped within 2 business days.
+
+Standard delivery within the contiguous United States takes 3 to 5 business
+days after dispatch.
+
+Browse the coffee: {{ store.url }}
+
+{{ store.name }}
+{{ store.postal_address }}
+Unsubscribe: {{ unsubscribe_url }}
+Email preferences: {{ preferences_url }}

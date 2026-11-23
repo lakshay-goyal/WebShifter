@@ -1,0 +1,6 @@
+<!-- snippet: button | level: column | content block: button
+     Keep ONE line: variant "primary" (the default) or "secondary". One primary button per email.
+     href is the content file's href: a whole-URL placeholder such as {{ checkout.recovery_url | url }} or a static HTTPS URL.
+     Rounded corners become square in Outlook on Windows; use button-vml.mjml only if that matters to the brand. -->
+<mj-button mj-class="btn-primary" href="BUTTON_HREF">BUTTON_LABEL</mj-button>
+<mj-button mj-class="btn-secondary" href="BUTTON_HREF">BUTTON_LABEL</mj-button>

@@ -1,0 +1,10 @@
+<!-- snippet: transactional footer | level: section | legal class: transactional
+     Sender identity (footer element sender_identity). Add one line per further element ONLY if the content file's
+     footer.elements lists it: postal_address → <br />{{ store.postal_address }} inside the same paragraph;
+     unsubscribe_link or contact_link → the commercial footer's link form. A variable the workflow does not declare
+     must not appear. Never add promotional content here. -->
+<mj-section mj-class="section-footer">
+  <mj-column>
+    <mj-text mj-class="footer-text"><p>{{ store.name }}</p></mj-text>
+  </mj-column>
+</mj-section>

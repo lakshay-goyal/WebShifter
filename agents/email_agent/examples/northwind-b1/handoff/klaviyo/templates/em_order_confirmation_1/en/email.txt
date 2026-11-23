@@ -1,0 +1,11 @@
+Hi {{ first_name|default:'there' }},
+
+We have received order {{ order.number }}.
+
+Total: {{ order.total_price }}
+
+{% for item in order.line_items|slice:':5' %}- {{ item.title }} x {{ item.quantity }}
+{% endfor %}
+View your order: {{ order.status_url }}
+
+{{ store.name }}

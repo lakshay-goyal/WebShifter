@@ -1,0 +1,6 @@
+# Optional. Codex runs shell commands with network access off by default.
+# Website analysis (node kit/cli.mjs snapshot …) and link checks need it. Enabling this lets any command run in
+# this workspace reach the network; leave it commented out and run the snapshot command yourself if you prefer.
+#
+# [sandbox_workspace_write]
+# network_access = true

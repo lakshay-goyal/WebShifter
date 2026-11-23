@@ -1,0 +1,110 @@
+{
+  "description": "Seeded invalid workflow files (acceptance test WG-7). Each is the Wave 0 fixture workflow with one defect. Install the file at install_as in a copy of the fixture package; validate workflows must report the check with the severity.",
+  "cases": [
+    {
+      "file": "01-wf01-file-name-mismatch.workflow.json",
+      "install_as": "workflows/wf_order_confirmation.workflow.json",
+      "check": "WF-01",
+      "severity": "critical",
+      "description": "workflow_id differs from the file name"
+    },
+    {
+      "file": "02-wf02-dangling-next.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-02",
+      "severity": "critical",
+      "description": "a next reference points to a step that does not exist"
+    },
+    {
+      "file": "03-wf02-unreachable-step.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-02",
+      "severity": "critical",
+      "description": "a step cannot be reached from start_at"
+    },
+    {
+      "file": "04-wf02-cycle.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-02",
+      "severity": "critical",
+      "description": "the last send loops back to the first wait"
+    },
+    {
+      "file": "05-wf03-unknown-email.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-03",
+      "severity": "critical",
+      "description": "a send step references an email that is not in the plan"
+    },
+    {
+      "file": "06-wf04-unknown-event.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-04",
+      "severity": "critical",
+      "description": "an exit condition names an event that is not in the catalogue"
+    },
+    {
+      "file": "07-wf05-undeclared-fact.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-05",
+      "severity": "critical",
+      "description": "the entry filter uses a fact that is not declared"
+    },
+    {
+      "file": "08-wf06-no-consent-guard.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-06",
+      "severity": "critical",
+      "description": "a commercial workflow without a guard on consent.marketing_email"
+    },
+    {
+      "file": "09-wf07-no-exit-condition.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-07",
+      "severity": "critical",
+      "description": "an abandonment trigger with no exit condition"
+    },
+    {
+      "file": "10-wf08-overlapping-trigger.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout_again.workflow.json",
+      "check": "WF-08",
+      "severity": "warning",
+      "description": "a second workflow on the same trigger and audience with no priority or mutual exclusion"
+    },
+    {
+      "file": "11-wf09-reentry-without-interval.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-09",
+      "severity": "critical",
+      "description": "re-entry after_interval without min_interval"
+    },
+    {
+      "file": "12-wf10-second-send-without-wait.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-10",
+      "severity": "warning",
+      "description": "the second send follows the first with no wait"
+    },
+    {
+      "file": "13-wf11-required-variable-without-source.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-11",
+      "severity": "critical",
+      "description": "a required variable that neither the trigger event nor the profile can supply"
+    },
+    {
+      "file": "14-wf12-send-window-on-transactional.workflow.json",
+      "install_as": "workflows/wf_order_confirmation.workflow.json",
+      "check": "WF-12",
+      "severity": "critical",
+      "description": "a transactional workflow with a send window and a frequency cap"
+    },
+    {
+      "file": "15-wf13-zero-duration-and-bad-time-zone.workflow.json",
+      "install_as": "workflows/wf_abandoned_checkout.workflow.json",
+      "check": "WF-13",
+      "severity": "critical",
+      "description": "a zero-length wait and a time zone that is not an IANA identifier"
+    }
+  ]
+}

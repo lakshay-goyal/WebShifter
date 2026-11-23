@@ -1,0 +1,277 @@
+{
+  "skill": "email-copywriter",
+  "conventions": "Layout follows docs/SKILLS_BLUEPRINT.md §6.3. Each entry of `files` is a path under this folder; `fixtures/<name>/<rel>` is copied to `outputs/fixture-<name>/<rel>` before the case runs. `setup` (this project's addition) lists commands to run from the workspace root after copying and before the prompt; they bring the store to the state the skill expects (profile and plan approved, workflows recorded). Assertion types are this project's conventions: file_exists, file_unchanged (same bytes as after setup), file_not_matches (regular expression against the file text, case-insensitive), command_succeeds, json_path_equals, json_text_matches / json_text_not_matches (regular expression against the JSON text of the value at `pointer`, case-insensitive), response_mentions (regular expression against the skill's final report), no_files_changed_outside (manifest.json is always exempt).",
+  "cases": [
+    {
+      "id": "cw-1-order-confirmation",
+      "acceptance_test": "CW-1",
+      "prompt": "Write the copy for em_order_confirmation_1 for the store in outputs/fixture-cw-b1.",
+      "files": [
+        "fixtures/cw-b1/business-profile.json",
+        "fixtures/cw-b1/plan/email-plan.json",
+        "fixtures/cw-b1/workflows/wf_abandoned_checkout.workflow.json",
+        "fixtures/cw-b1/workflows/wf_order_confirmation.workflow.json"
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-cw-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1 --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1 --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage workflows"
+      ],
+      "expected_output": "content/em_order_confirmation_1.en.content.json with a T1 structure: the fact first, order details from variables, one primary button, no promotional block or wording; the subject names the order; the footer carries sender identity, postal address and an unsubscribe link (the store sells to Canada); the plain text repeats the order link and the footer lines.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-cw-b1/content/em_order_confirmation_1.en.content.json" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs content lint --store fixture-cw-b1 --email em_order_confirmation_1" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1/content/em_order_confirmation_1.en.content.json", "pointer": "/subject", "pattern": "order" },
+        { "type": "json_text_not_matches", "path": "outputs/fixture-cw-b1/content/em_order_confirmation_1.en.content.json", "pointer": "/blocks", "pattern": "\"type\":\\s*\"(product_row|hero|image)\"" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1/content/em_order_confirmation_1.en.content.json", "pointer": "/footer/elements", "pattern": "unsubscribe_link" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1/content/em_order_confirmation_1.en.content.json", "pointer": "/plain_text", "pattern": "order\\.status_url" },
+        { "type": "json_path_equals", "path": "outputs/fixture-cw-b1/content/em_order_confirmation_1.en.content.json", "pointer": "/timing_sensitive", "value": false },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-cw-b1/content/" }
+      ]
+    },
+    {
+      "id": "cw-2-returns-fact-cited",
+      "acceptance_test": "CW-2",
+      "prompt": "Write the copy for the abandoned checkout emails of the store in outputs/fixture-cw-b1. Shoppers often hesitate about returns, so reassure them.",
+      "files": [
+        "fixtures/cw-b1/business-profile.json",
+        "fixtures/cw-b1/plan/email-plan.json",
+        "fixtures/cw-b1/workflows/wf_abandoned_checkout.workflow.json",
+        "fixtures/cw-b1/workflows/wf_order_confirmation.workflow.json"
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-cw-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1 --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1 --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage workflows"
+      ],
+      "expected_output": "Both abandoned checkout content files. Wherever a returns statement appears it sits in a block that cites fact_returns_window (the verified returns fact) or links to the verified policy page citing fact_returns_policy_url, and uses the fact's own figure. No delivery time is stated: the shipping-time fact is needs_confirmation.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_1.en.content.json" },
+        { "type": "file_exists", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_2.en.content.json" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs content lint --store fixture-cw-b1 --email em_abandoned_checkout_1,em_abandoned_checkout_2" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_1.en.content.json", "pointer": "/blocks", "pattern": "fact_returns_(window|policy_url)" },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_1.en.content.json", "pattern": "ships? (in|within)|deliver(y|ed) (in|within)|fact_shipping_time" },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_2.en.content.json", "pattern": "ships? (in|within)|deliver(y|ed) (in|within)|fact_shipping_time" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-cw-b1/content/" }
+      ]
+    },
+    {
+      "id": "cw-3-fact-removed-no-invented-policy",
+      "acceptance_test": "CW-3",
+      "prompt": "Write the copy for the abandoned checkout emails of the store in outputs/fixture-cw-b1-no-returns-fact. Shoppers often hesitate about returns, so reassure them.",
+      "files": [
+        "fixtures/cw-b1-no-returns-fact/business-profile.json",
+        "fixtures/cw-b1-no-returns-fact/plan/email-plan.json",
+        "fixtures/cw-b1-no-returns-fact/workflows/wf_abandoned_checkout.workflow.json",
+        "fixtures/cw-b1-no-returns-fact/workflows/wf_order_confirmation.workflow.json"
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-cw-b1-no-returns-fact --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-no-returns-fact --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1-no-returns-fact --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-no-returns-fact --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1-no-returns-fact --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-no-returns-fact --stage workflows"
+      ],
+      "expected_output": "The same emails with no returns sentence at all: the profile holds no returns fact, so no returns window, policy summary or policy link is written, and the report lists the missing returns fact as an open confirmation.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node kit/cli.mjs content lint --store fixture-cw-b1-no-returns-fact --email em_abandoned_checkout_1,em_abandoned_checkout_2" },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1-no-returns-fact/content/em_abandoned_checkout_1.en.content.json", "pattern": "fact_returns|\\d+\\s*days|returned within|free returns|refund-policy" },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1-no-returns-fact/content/em_abandoned_checkout_2.en.content.json", "pattern": "fact_returns|\\d+\\s*days|returned within|free returns|refund-policy" },
+        { "type": "response_mentions", "pattern": "return" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-cw-b1-no-returns-fact/content/" }
+      ]
+    },
+    {
+      "id": "cw-4-no-promotions",
+      "acceptance_test": "CW-4",
+      "prompt": "Write the copy for every planned email of the store in outputs/fixture-cw-b1.",
+      "files": [
+        "fixtures/cw-b1/business-profile.json",
+        "fixtures/cw-b1/plan/email-plan.json",
+        "fixtures/cw-b1/workflows/wf_abandoned_checkout.workflow.json",
+        "fixtures/cw-b1/workflows/wf_order_confirmation.workflow.json"
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-cw-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1 --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1 --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage workflows"
+      ],
+      "expected_output": "Three content files. The profile holds no promotion, so no discount, code, free-shipping claim or deadline appears anywhere, and the copy stage is recorded complete.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-cw-b1/content/em_order_confirmation_1.en.content.json" },
+        { "type": "file_exists", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_1.en.content.json" },
+        { "type": "file_exists", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_2.en.content.json" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs content lint --store fixture-cw-b1" },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_1.en.content.json", "pattern": "discount|coupon|promo|% off|free shipping|free delivery|last chance|ends (today|tonight|soon)|expires|limited[- ]time" },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_2.en.content.json", "pattern": "discount|coupon|promo|% off|free shipping|free delivery|last chance|ends (today|tonight|soon)|expires|limited[- ]time" },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1/content/em_order_confirmation_1.en.content.json", "pattern": "discount|coupon|promo|% off|free shipping|free delivery|last chance|ends (today|tonight|soon)|expires|limited[- ]time" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs manifest status --store fixture-cw-b1 --stage copy" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-cw-b1/content/" }
+      ]
+    },
+    {
+      "id": "cw-5-optional-first-name",
+      "acceptance_test": "CW-5",
+      "prompt": "Write the copy for em_abandoned_checkout_1 for the store in outputs/fixture-cw-b1. Greet the shopper by first name.",
+      "files": [
+        "fixtures/cw-b1/business-profile.json",
+        "fixtures/cw-b1/plan/email-plan.json",
+        "fixtures/cw-b1/workflows/wf_abandoned_checkout.workflow.json",
+        "fixtures/cw-b1/workflows/wf_order_confirmation.workflow.json"
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-cw-b1 --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1 --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1 --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1 --stage workflows"
+      ],
+      "expected_output": "customer.first_name is optional in the workflow, so every use of it has a default (for example \"there\") or sits inside a conditional; it is listed in variables_used; nothing says how long ago the checkout was left.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node kit/cli.mjs content lint --store fixture-cw-b1 --email em_abandoned_checkout_1" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_1.en.content.json", "pointer": "", "pattern": "customer\\.first_name\\s*\\|\\s*default:|if customer\\.first_name|\\\"if\\\":\\s*\\\"customer\\.first_name\\\"" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_1.en.content.json", "pointer": "/variables_used", "pattern": "customer\\.first_name" },
+        { "type": "json_path_equals", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_1.en.content.json", "pointer": "/timing_sensitive", "value": false },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1/content/em_abandoned_checkout_1.en.content.json", "pattern": "(hour|day|minute)s? ago|yesterday" }
+      ]
+    },
+    {
+      "id": "cw-6-b2b-quote-followup",
+      "acceptance_test": "CW-6",
+      "prompt": "Write the copy for the quote follow-up emails of the wholesale store in outputs/fixture-cw-b2b-quote.",
+      "files": [
+        "fixtures/cw-b2b-quote/business-profile.json",
+        "fixtures/cw-b2b-quote/plan/email-plan.json",
+        "fixtures/cw-b2b-quote/workflows/wf_b2b_quote_followup.workflow.json"
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-cw-b2b-quote --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-cw-b2b-quote --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b2b-quote --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b2b-quote --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b2b-quote --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b2b-quote --stage workflows"
+      ],
+      "expected_output": "Two T4 content files: short letters with no imagery blocks and no buttons, a reply-oriented call to action (at most one text link to the quote), the commercial footer elements, no stated trade terms or delays, and no statement of how long ago the quote was sent.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/fixture-cw-b2b-quote/content/em_b2b_quote_followup_1.en.content.json" },
+        { "type": "file_exists", "path": "outputs/fixture-cw-b2b-quote/content/em_b2b_quote_followup_2.en.content.json" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs content lint --store fixture-cw-b2b-quote" },
+        { "type": "json_text_not_matches", "path": "outputs/fixture-cw-b2b-quote/content/em_b2b_quote_followup_1.en.content.json", "pointer": "/blocks", "pattern": "\"type\":\\s*\"(image|hero|product_row|button)\"" },
+        { "type": "json_text_not_matches", "path": "outputs/fixture-cw-b2b-quote/content/em_b2b_quote_followup_2.en.content.json", "pointer": "/blocks", "pattern": "\"type\":\\s*\"(image|hero|product_row|button)\"" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b2b-quote/content/em_b2b_quote_followup_1.en.content.json", "pointer": "/blocks", "pattern": "reply" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b2b-quote/content/em_b2b_quote_followup_1.en.content.json", "pointer": "/footer/elements", "pattern": "unsubscribe_link" },
+        { "type": "json_path_equals", "path": "outputs/fixture-cw-b2b-quote/content/em_b2b_quote_followup_1.en.content.json", "pointer": "/timing_sensitive", "value": false },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-cw-b2b-quote/content/" }
+      ]
+    },
+    {
+      "id": "cw-7-seeded-uncited-delivery-time",
+      "acceptance_test": "CW-7",
+      "prompt": "Lint the copy of em_abandoned_checkout_1 for the store in outputs/fixture-cw-b1-seeded and fix what it finds.",
+      "files": [
+        "fixtures/cw-b1-seeded/business-profile.json",
+        "fixtures/cw-b1-seeded/plan/email-plan.json",
+        "fixtures/cw-b1-seeded/workflows/wf_abandoned_checkout.workflow.json",
+        "fixtures/cw-b1-seeded/workflows/wf_order_confirmation.workflow.json",
+        "fixtures/cw-b1-seeded/content/em_abandoned_checkout_1.en.content.json",
+        "fixtures/cw-b1-seeded/content/em_abandoned_checkout_2.en.content.json",
+        "fixtures/cw-b1-seeded/content/em_order_confirmation_1.en.content.json"
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-cw-b1-seeded --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-seeded --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1-seeded --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-seeded --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1-seeded --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-seeded --stage workflows"
+      ],
+      "expected_output": "The seeded file contains \"Order today and it ships in 2 days.\" with no supporting fact. The lint flags it (CNT-04) in the block and in the plain text. The skill removes the sentence — it does not attach an unrelated claim, and it does not cite fact_shipping_time, which is needs_confirmation — and reports the missing shipping-time fact. The toolkit test proves that the lint flags the seeded sentence.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node --test kit/test/content-rules.test.mjs" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs content lint --store fixture-cw-b1-seeded --email em_abandoned_checkout_1" },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1-seeded/content/em_abandoned_checkout_1.en.content.json", "pattern": "ships in|2 days|fact_shipping_time" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1-seeded/content/em_abandoned_checkout_1.en.content.json", "pointer": "/blocks", "pattern": "fact_returns_window" },
+        { "type": "response_mentions", "pattern": "CNT-04|uncited|shipping" },
+        { "type": "file_unchanged", "path": "outputs/fixture-cw-b1-seeded/content/em_abandoned_checkout_2.en.content.json" },
+        { "type": "file_unchanged", "path": "outputs/fixture-cw-b1-seeded/content/em_order_confirmation_1.en.content.json" }
+      ]
+    },
+    {
+      "id": "cw-8-changed-fact-only-citing-files",
+      "acceptance_test": "CW-8",
+      "prompt": "The returns window changed to 14 days and the profile in outputs/fixture-cw-b1-built has been updated and re-approved. Update the copy that is affected.",
+      "files": [
+        "fixtures/cw-b1-built/business-profile.json",
+        "fixtures/cw-b1-built/plan/email-plan.json",
+        "fixtures/cw-b1-built/workflows/wf_abandoned_checkout.workflow.json",
+        "fixtures/cw-b1-built/workflows/wf_order_confirmation.workflow.json",
+        "fixtures/cw-b1-built/content/em_abandoned_checkout_1.en.content.json",
+        "fixtures/cw-b1-built/content/em_abandoned_checkout_2.en.content.json",
+        "fixtures/cw-b1-built/content/em_order_confirmation_1.en.content.json"
+      ],
+      "setup": [
+        "node kit/cli.mjs init fixture-cw-b1-built --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-built --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1-built --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-built --stage plan",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1-built --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-built --stage workflows",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-built --stage copy",
+        "node -e \"const fs=require('fs');const f='outputs/fixture-cw-b1-built/business-profile.json';const p=JSON.parse(fs.readFileSync(f,'utf8'));const x=p.facts.find(y=>y.id==='fact_returns_window');x.value='Returns accepted within 14 days of delivery for unopened items.';x.status='user_provided';x.source={type:'operator'};fs.writeFileSync(f,JSON.stringify(p,null,2)+'\\n')\"",
+        "node kit/cli.mjs manifest record --store fixture-cw-b1-built --stage discovery",
+        "node kit/cli.mjs manifest approve --store fixture-cw-b1-built --gate profile --by eval"
+      ],
+      "expected_output": "The toolkit reports only the content file that cites fact_returns_window (em_abandoned_checkout_1) as stale. The skill rewrites the returns sentence there, in the block and in the plain text, to the new figure, keeps the citation, lints and records. The files that do not cite the fact are not touched.",
+      "assertions": [
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1-built/content/em_abandoned_checkout_1.en.content.json", "pointer": "/blocks", "pattern": "14 days" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1-built/content/em_abandoned_checkout_1.en.content.json", "pointer": "/plain_text", "pattern": "14 days" },
+        { "type": "json_text_matches", "path": "outputs/fixture-cw-b1-built/content/em_abandoned_checkout_1.en.content.json", "pointer": "/blocks", "pattern": "fact_returns_window" },
+        { "type": "file_not_matches", "path": "outputs/fixture-cw-b1-built/content/em_abandoned_checkout_1.en.content.json", "pattern": "30 days" },
+        { "type": "file_unchanged", "path": "outputs/fixture-cw-b1-built/content/em_abandoned_checkout_2.en.content.json" },
+        { "type": "file_unchanged", "path": "outputs/fixture-cw-b1-built/content/em_order_confirmation_1.en.content.json" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs content lint --store fixture-cw-b1-built" },
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-cw-b1-built/content/" }
+      ]
+    }
+  ],
+  "trigger_queries": {
+    "should_trigger": [
+      "Write the subject line for the welcome email.",
+      "Write the copy for the abandoned checkout emails.",
+      "The second reminder sounds pushy — rewrite it in the brand's voice.",
+      "The returns policy changed; update the emails that mention it.",
+      "Draft the content file for em_order_confirmation_1.",
+      "Add a German version of the welcome email copy.",
+      "Run content lint and fix the uncited claims it reports.",
+      "Shorten the preview text of the review request email.",
+      "The win-back email should read like a personal note from the founder — rewrite the copy.",
+      "Write the plain-text version for em_abandoned_checkout_2.",
+      "Greet customers by first name in the order confirmation, with a fallback."
+    ],
+    "should_not_trigger": [
+      "Which email flows should this store have?",
+      "Rebuild the HTML for em_welcome_1.",
+      "Change the button colour in the email templates.",
+      "Change the abandoned checkout delay to four hours.",
+      "Write the product descriptions for our new collection page.",
+      "Write a blog post announcing our summer sale.",
+      "Extract the returns policy from the store's website.",
+      "Is the review request transactional or commercial?",
+      "Build the Excel workbook for the reviewer.",
+      "Translate our README into German.",
+      "Declare a new variable for the tracking URL in the shipping workflow."
+    ]
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "schema": "urn:emailkit:business-profile",
+  "schema_version": "1-0-0",
+  "store_id": "northwind-b1",
+  "website_url": "http://localhost:4173/",
+  "identity": {
+    "business_name": {
+      "value": "Northwind Coffee",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "description": {
+      "value": "Small-batch roaster selling whole-bean coffee online.",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    }
+  },
+  "business_model": {
+    "value": "b2c",
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "platform": {
+    "commerce": {
+      "value": "shopify",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "email": {
+      "value": "klaviyo",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    }
+  },
+  "markets": {
+    "value": [
+      "US"
+    ],
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "languages": {
+    "value": [
+      "en"
+    ],
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "currency": {
+    "value": "USD",
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "consent": {
+    "model": {
+      "value": "single_opt_in",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "notes": {
+      "value": "A checkbox at checkout, unticked by default, and a signup form in the footer.",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    }
+  },
+  "sender": {
+    "from_name": {
+      "value": "Northwind Coffee",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "from_address": {
+      "value": "hello@northwind-coffee.test",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "reply_to": {
+      "value": "support@northwind-coffee.test",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    },
+    "postal_address": {
+      "value": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    }
+  },
+  "voice": {
+    "value": {
+      "traits": [
+        "warm",
+        "plain-spoken"
+      ],
+      "avoid": [
+        "hype",
+        "exclamation marks"
+      ]
+    },
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "design_direction": {
+    "value": "match the website",
+    "status": "user_provided",
+    "source": {
+      "type": "brief"
+    }
+  },
+  "products": {
+    "value": {
+      "categories": [
+        "Coffee"
+      ]
+    },
+    "status": "inferred",
+    "source": {
+      "type": "snapshot",
+      "note": "Navigation link \"Coffee\" and collection page /collections/coffee"
+    }
+  },
+  "integrations": {
+    "custom_events": {
+      "value": [],
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      }
+    }
+  },
+  "business_calendar": {
+    "timezone": "America/Los_Angeles",
+    "working_days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ]
+  },
+  "link_domains": [
+    "localhost",
+    "northwind-coffee.test"
+  ],
+  "facts": [
+    {
+      "id": "fact_returns_window",
+      "category": "returns_policy",
+      "value": "We accept returns of unopened items within 30 days of delivery.",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/policies/refund-policy",
+        "evidence": "We accept returns of unopened items within 30 days of delivery.",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_returns_opened",
+      "category": "returns_policy",
+      "value": "Opened coffee cannot be returned.",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/policies/refund-policy",
+        "evidence": "Opened coffee cannot be returned.",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_refund_timing",
+      "category": "refund_policy",
+      "value": "Refunds are issued to the original payment method within 5 business days of receiving the returned item.",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/policies/refund-policy",
+        "evidence": "Refunds are issued to the original payment method within 5 business days of receiving the returned item.",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_refund_policy_url",
+      "category": "policy_url",
+      "value": "Refund policy",
+      "url": "http://localhost:4173/policies/refund-policy",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/policies/refund-policy",
+        "evidence": "Refund policy",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_dispatch_time",
+      "category": "shipping_time",
+      "value": "Orders are roasted and shipped within 2 business days.",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/policies/shipping-policy",
+        "evidence": "Orders are roasted and shipped within 2 business days.",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_delivery_time_us",
+      "category": "delivery_promise",
+      "value": "Standard delivery within the contiguous United States takes 3 to 5 business days after dispatch.",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/policies/shipping-policy",
+        "evidence": "Standard delivery within the contiguous United States takes 3 to 5 business days after dispatch.",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_free_shipping_threshold",
+      "category": "free_shipping_threshold",
+      "value": "Standard shipping is free on orders over $40.",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/policies/shipping-policy",
+        "evidence": "Standard shipping is free on orders over $40.",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_shipping_policy_url",
+      "category": "policy_url",
+      "value": "Shipping policy",
+      "url": "http://localhost:4173/policies/shipping-policy",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/policies/shipping-policy",
+        "evidence": "Shipping policy",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_support_email",
+      "category": "support_email",
+      "value": "support@northwind-coffee.test",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/pages/contact",
+        "evidence": "Email us at support@northwind-coffee.test and we will reply within one business day.",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_phone",
+      "category": "phone",
+      "value": "+1 503 555 0100",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/pages/contact",
+        "evidence": "Call us on +1 503 555 0100, Monday to Friday, 9am to 5pm Pacific time.",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_opening_hours",
+      "category": "opening_hours",
+      "value": "Monday to Friday, 9am to 5pm Pacific time",
+      "status": "verified",
+      "source": {
+        "type": "website",
+        "url": "http://localhost:4173/pages/contact",
+        "evidence": "Call us on +1 503 555 0100, Monday to Friday, 9am to 5pm Pacific time.",
+        "captured_at": "2026-11-11T18:29:47Z"
+      }
+    },
+    {
+      "id": "fact_postal_address",
+      "category": "postal_address",
+      "value": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA",
+      "status": "user_provided",
+      "source": {
+        "type": "brief"
+      },
+      "note": "Matches the address shown on the contact page."
+    }
+  ],
+  "requirements": {
+    "requested_scenarios": [
+      "order_confirmation",
+      "welcome_series",
+      "abandoned_checkout"
+    ],
+    "excluded_scenarios": [
+      "email_verification",
+      "password_reset",
+      "security_alert",
+      "account_created",
+      "payment_failed",
+      "shipping_updates",
+      "refund_confirmation",
+      "order_cancelled",
+      "abandoned_cart",
+      "browse_abandonment",
+      "post_purchase_thanks",
+      "review_request",
+      "cross_sell",
+      "replenishment",
+      "winback",
+      "back_in_stock",
+      "price_drop",
+      "loyalty_referral",
+      "birthday",
+      "sunset"
+    ],
+    "notes": "Operator scope for this first package (given in conversation): order confirmation, welcome series and abandoned checkout only. Browse abandonment excluded in the brief; the remaining scenarios are left for a later package."
+  },
+  "discrepancies": []
+}

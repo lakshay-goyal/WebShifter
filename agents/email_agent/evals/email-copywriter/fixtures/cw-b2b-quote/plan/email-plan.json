@@ -1,0 +1,235 @@
+{
+  "schema": "urn:emailkit:email-plan",
+  "schema_version": "1-0-0",
+  "store_id": "fixture-cw-b2b-quote",
+  "scenario_library_version": "1.0.0",
+  "business_model": "b2b",
+  "platform": {
+    "commerce": "shopify",
+    "email": "klaviyo"
+  },
+  "markets": [
+    "US"
+  ],
+  "languages": [
+    "en"
+  ],
+  "scenarios": {
+    "email_verification": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "password_reset": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "security_alert": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "account_created": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "welcome_series": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "order_confirmation": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "payment_failed": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "shipping_updates": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "refund_confirmation": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "order_cancelled": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "abandoned_checkout": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "abandoned_cart": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "browse_abandonment": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "post_purchase_thanks": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "review_request": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "cross_sell": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "replenishment": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "winback": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "back_in_stock": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "price_drop": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "loyalty_referral": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "birthday": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "sunset": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_account_request_received": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_account_approved": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_quote_followup": {
+      "decision": "included",
+      "reason": "The operator sends quotes and wants unanswered ones followed up.",
+      "workflow_ids": [
+        "wf_b2b_quote_followup"
+      ]
+    },
+    "b2b_wholesale_inquiry": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_payment_reminder": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_reorder_reminder": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    },
+    "b2b_lead_nurture": {
+      "decision": "excluded",
+      "reason": "Not selected for this evaluation fixture."
+    }
+  },
+  "workflows": {
+    "wf_b2b_quote_followup": {
+      "scenario": "b2b_quote_followup",
+      "name": "Quote follow-up",
+      "legal_class": "commercial",
+      "trigger_event": "b2b.quote_sent",
+      "availability": "unknown",
+      "consent_by_market": {
+        "US": {
+          "basis": "opt_out_regime",
+          "evidence": "LG-1",
+          "review_required": false
+        }
+      },
+      "email_ids": [
+        "em_b2b_quote_followup_1",
+        "em_b2b_quote_followup_2"
+      ],
+      "timings": [
+        {
+          "id": "wait_1",
+          "description": "Business days after the quote before the first follow-up",
+          "value": "P2D",
+          "calendar": "business_days",
+          "basis": "assumption",
+          "confirmed": true
+        },
+        {
+          "id": "wait_2",
+          "description": "Further business days before the second follow-up",
+          "value": "P3D",
+          "calendar": "business_days",
+          "basis": "assumption",
+          "confirmed": true
+        }
+      ],
+      "footer_requirements": [
+        "sender_identity",
+        "postal_address",
+        "unsubscribe_link",
+        "preferences_link"
+      ]
+    }
+  },
+  "emails": {
+    "em_b2b_quote_followup_1": {
+      "workflow_id": "wf_b2b_quote_followup",
+      "purpose": "Check that the quote arrived and invite questions.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "sales_followup",
+        "sender_persona": "team",
+        "desired_action": "reply",
+        "urgency": "medium",
+        "module_count": 0,
+        "has_offer": false,
+        "needs_product_imagery": false,
+        "sequence_position": 1
+      },
+      "presentation_tier": "T4",
+      "tier_rule_applied": 3,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    },
+    "em_b2b_quote_followup_2": {
+      "workflow_id": "wf_b2b_quote_followup",
+      "purpose": "Ask once more whether the quote is still of interest.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "sales_followup",
+        "sender_persona": "team",
+        "desired_action": "reply",
+        "urgency": "medium",
+        "module_count": 0,
+        "has_offer": false,
+        "needs_product_imagery": false,
+        "sequence_position": 2
+      },
+      "presentation_tier": "T4",
+      "tier_rule_applied": 3,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    }
+  },
+  "operator_supplies": [],
+  "assumptions": [],
+  "compliance_flags": []
+}

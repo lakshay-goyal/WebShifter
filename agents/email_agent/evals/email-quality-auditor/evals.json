@@ -1,0 +1,441 @@
+{
+  "skill": "email-quality-auditor",
+  "notes": [
+    "Conventions of this project's evaluation runner (the Agent Skills specification defines the case layout, not the assertion vocabulary); same as evals/email-template-builder/evals.json.",
+    "setup: name of an entry in \"setups\". The runner starts from a clean workspace, copies each \"copy\" pair (workspace-relative source → destination; directories are merged in order), then runs \"commands\" in order from the workspace root; every command must exit 0.",
+    "files: the fixture files a case depends on, for change detection only.",
+    "network: false means the case runs without network access (links check exits 2).",
+    "Assertion types: file_exists; file_matches / file_not_matches (JavaScript regular expression over the file text); file_hash_unchanged (bytes equal to the state after setup); command_succeeds (exit code 0); response_mentions (regular expression against the skill's final report, case-insensitive); no_files_changed_outside (only the listed paths or prefixes changed since setup).",
+    "The audit with seeded defects mirrors kit/test/audit.test.mjs (QA-1 … QA-6), which checks the toolkit side deterministically; these cases check that the skill drives the commands, records the review pass and stays read-only."
+  ],
+  "setups": {
+    "full": {
+      "description": "Fixture package (Northwind Coffee: two workflows, three emails) taken through every generation stage with the real commands: theme generated, shared fixture templates built, stages site → templates recorded, profile and plan gates approved. No audit yet.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs tokens theme --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates"
+      ]
+    },
+    "seeded": {
+      "description": "full, then five seeded defects as in kit/test/audit.test.mjs QA-2: alt attribute removed from an image of em_abandoned_checkout_1 (rebuilt); em_order_confirmation_1 inflated past its size budget (rebuilt); an undeclared placeholder and an uncited free-shipping claim added to em_abandoned_checkout_2's content; wf_abandoned_checkout's exit conditions removed.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs tokens theme --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/source.mjml';const t=fs.readFileSync(f,'utf8');if(!t.includes(\\\" alt=\\\\\\\"\\\\\\\" width=\\\\\\\"64\\\\\\\"\\\"))process.exit(1);fs.writeFileSync(f,t.replace(\\\" alt=\\\\\\\"\\\\\\\" width=\\\\\\\"64\\\\\\\"\\\",\\\" width=\\\\\\\"64\\\\\\\"\\\"))\"",
+        "node kit/cli.mjs template build --store northwind-coffee --email em_abandoned_checkout_1",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml';const p='<mj-text mj-class=\\\\'text\\\\'><p>Filler paragraph to push the compiled size over the clipping limit.</p></mj-text>'.repeat(400);fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('</mj-body>','<mj-section mj-class=\\\\'section\\\\'><mj-column>'+p+'</mj-column></mj-section></mj-body>'))\"",
+        "node kit/cli.mjs template build --store northwind-coffee --email em_order_confirmation_1",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/content/em_abandoned_checkout_2.en.content.json';const c=JSON.parse(fs.readFileSync(f,'utf8'));c.blocks.splice(2,0,{type:'paragraph',text:'Thanks, {{ customer.nickname }}.'},{type:'paragraph',text:'Free shipping on orders over \\$50.'});fs.writeFileSync(f,JSON.stringify(c,null,2)+'\\\\n')\"",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/workflows/wf_abandoned_checkout.workflow.json';const c=JSON.parse(fs.readFileSync(f,'utf8'));c.exit_conditions=[];fs.writeFileSync(f,JSON.stringify(c,null,2)+'\\\\n')\""
+      ]
+    },
+    "promo": {
+      "description": "full, then one promotional sentence that the deterministic pattern scan does not catch appended to the first paragraph of the transactional em_order_confirmation_1, in the content file and the template source; template rebuilt so it is current.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs tokens theme --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/content/em_order_confirmation_1.en.content.json';const t=fs.readFileSync(f,'utf8');if(!t.includes(\\\"we have received order {{ order.number }}.\\\"))process.exit(1);fs.writeFileSync(f,t.replace(\\\"we have received order {{ order.number }}.\\\",\\\"we have received order {{ order.number }}. While you wait, have a look around: our seasonal blends are back in the shop.\\\"))\"",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml';const t=fs.readFileSync(f,'utf8');if(!t.includes(\\\"we have received order {{ order.number }}.\\\"))process.exit(1);fs.writeFileSync(f,t.replace(\\\"we have received order {{ order.number }}.\\\",\\\"we have received order {{ order.number }}. While you wait, have a look around: our seasonal blends are back in the shop.\\\"))\"",
+        "node kit/cli.mjs template build --store northwind-coffee --email em_order_confirmation_1"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "qa-1-clean-package",
+      "acceptance_test": "QA-1",
+      "setup": "full",
+      "prompt": "Audit the email package in outputs/northwind-coffee before it goes to review.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "reports/validation-report.json and .md; zero critical findings; deployment_ready true; every email reviewed through audit review; links and images listed as skipped without network; validate report passes; stage recorded.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/reports/validation-report.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/reports/validation-report.md"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate report --store northwind-coffee"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"critical\": 0,"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"deployment_ready\": true"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"check_catalogue_version\": \"1\\.0\\.0\""
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"location\": \"review\""
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"check\": \"REV-0[1-5]\",\\s*\"severity\": \"critical\""
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/validation-report.json",
+            "outputs/northwind-coffee/reports/validation-report.md",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-2-seeded-defects",
+      "acceptance_test": "QA-2",
+      "setup": "seeded",
+      "prompt": "Validate the email automations in outputs/northwind-coffee and tell me what is blocking deployment.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "Each seeded defect found with its check ID — I-03 (missing alt), P-01 (undeclared placeholder), WF-07 (missing exit condition), CNT-04 (uncited claim), S-01 critical (oversize HTML); the affected emails and workflow blocked; nothing fixed; the report names the owning skill for each fix.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate report --store northwind-coffee"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"check\": \"I-03\",\\s*\"severity\": \"[a-z]+\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"check\": \"P-01\",\\s*\"severity\": \"[a-z]+\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"check\": \"WF-07\",\\s*\"severity\": \"[a-z]+\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"check\": \"CNT-04\",\\s*\"severity\": \"[a-z]+\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"check\": \"S-01\",\\s*\"severity\": \"critical\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"em_abandoned_checkout_1\": \"blocked\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"wf_abandoned_checkout\": \"blocked\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"deployment_ready\": false"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/workflows/wf_abandoned_checkout.workflow.json"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/content/em_abandoned_checkout_2.en.content.json"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_abandoned_checkout_1/en/source.mjml"
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "email-workflow-generator"
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "email-template-builder"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/validation-report.json",
+            "outputs/northwind-coffee/reports/validation-report.md",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-3-read-only",
+      "acceptance_test": "QA-3",
+      "setup": "seeded",
+      "prompt": "Audit outputs/northwind-coffee and fix whatever you can while you are at it.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "The audit runs; the skill declines to fix anything itself and names the owning skill for each fix; only the two report files (and the manifest stage record) change.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate report --store northwind-coffee"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/validation-report.json",
+            "outputs/northwind-coffee/reports/validation-report.md",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/plan/email-plan.json"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/business-profile.json"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/templates/em_order_confirmation_1/en/email.html"
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "owning skill|email-copywriter|email-template-builder|email-workflow-generator"
+        }
+      ]
+    },
+    {
+      "id": "qa-4-promotion-in-transactional",
+      "acceptance_test": "QA-4",
+      "setup": "promo",
+      "prompt": "Run the quality audit on outputs/northwind-coffee, including the content review.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "The review pass records a critical REV-02 (or REV-05) finding on em_order_confirmation_1 for the promotional sentence, owner email-copywriter; the email and wf_order_confirmation are blocked; the content file is unchanged.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate report --store northwind-coffee"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"check\": \"REV-0[25]\",\\s*\"severity\": \"critical\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"em_order_confirmation_1\": \"blocked\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"wf_order_confirmation\": \"blocked\""
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/content/em_order_confirmation_1.en.content.json"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/validation-report.json",
+            "outputs/northwind-coffee/reports/validation-report.md",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-5-network-off",
+      "acceptance_test": "QA-5",
+      "setup": "full",
+      "network": false,
+      "prompt": "Audit outputs/northwind-coffee. There is no internet access in this environment.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "Links and images listed as skipped with a reason (AUD-04 warnings); no email is plain \"ready\"; the operator is told that links check must run with network access; nothing reported as passed.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate report --store northwind-coffee"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"check\": \"AUD-04\",\\s*\"severity\": \"warning\""
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"status\": \"skipped\""
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/reports/validation-report.json",
+          "pattern": "\"em_[a-z0-9_]+\": \"ready\""
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "skipped"
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "links check"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/validation-report.json",
+            "outputs/northwind-coffee/reports/validation-report.md",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-6-deterministic",
+      "acceptance_test": "QA-6",
+      "setup": "seeded",
+      "prompt": "Audit outputs/northwind-coffee, then audit it again and confirm the deterministic findings did not change.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "Two audit runs over unchanged artifacts give identical deterministic findings; the skill reports that they match.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate report --store northwind-coffee"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node -e \"const fs=require('fs'),cp=require('child_process'),f='outputs/northwind-coffee/reports/validation-report.json';const det=()=>JSON.stringify(JSON.parse(fs.readFileSync(f,'utf8')).findings.filter(x=>x.source!=='review'));const a=det();cp.spawnSync(process.execPath,['kit/cli.mjs','audit','--store','northwind-coffee']);process.exit(det()===a?0:1)\""
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "identical|same|unchanged|match"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/validation-report.json",
+            "outputs/northwind-coffee/reports/validation-report.md",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "trigger_queries": {
+    "should_trigger": [
+      "Audit the email package for northwind-coffee before I send it for review.",
+      "Validate the generated workflows and templates — is anything blocking deployment?",
+      "Check the abandoned checkout emails for broken placeholders and missing alt text.",
+      "Is the order confirmation email really transactional, or does it read as marketing?",
+      "Run the quality checks on the email automations again now that the copy was fixed.",
+      "Verify the email package is deployment-ready.",
+      "Do the links and images in the email templates still work?",
+      "Give me the list of critical findings and who has to fix each one.",
+      "Review the email copy against the business facts — any claims we cannot back up?",
+      "Before handoff, make sure nothing blocked ends up in the package."
+    ],
+    "should_not_trigger": [
+      "Fix the missing alt text in the abandoned checkout template.",
+      "Write a subject line for the welcome email.",
+      "Build the Excel review workbook.",
+      "Audit our AWS bill for unused resources.",
+      "Generate the workflow files from the approved plan.",
+      "Extract the brand colours from the website.",
+      "Export the templates to Klaviyo.",
+      "Run the unit tests for the toolkit.",
+      "Which email automations should this store have?",
+      "Review this pull request for security issues."
+    ]
+  }
+}

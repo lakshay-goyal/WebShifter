@@ -1,0 +1,1647 @@
+{
+  "schema": "urn:emailkit:site-snapshot",
+  "schema_version": "1-0-0",
+  "store_id": "northwind-b1",
+  "url": "http://localhost:4173/",
+  "captured_at": "2026-11-11T18:29:47Z",
+  "capture_mode": "automated",
+  "toolkit_version": "1.0.0",
+  "user_agent": "Mozilla/5.0 (compatible; email-kit-snapshot/1.0)",
+  "pages": [
+    {
+      "url": "http://localhost:4173/",
+      "path": "/",
+      "kind": "home",
+      "status": 200,
+      "text_file": "site/pages/home.txt",
+      "screens": {
+        "desktop": "site/screens/home-desktop.png",
+        "mobile": "site/screens/home-mobile.png",
+        "elements": {
+          "header": "site/screens/home-header.png",
+          "hero": "site/screens/home-hero.png",
+          "product_card": "site/screens/home-product_card.png",
+          "primary_button": "site/screens/home-primary_button.png",
+          "footer": "site/screens/home-footer.png"
+        }
+      },
+      "title": "Northwind Coffee — small-batch coffee, roasted to order",
+      "lang": "en",
+      "meta_description": "Small-batch coffee, roasted to order."
+    },
+    {
+      "url": "http://localhost:4173/collections/coffee",
+      "path": "/collections/coffee",
+      "kind": "collection",
+      "status": 200,
+      "text_file": "site/pages/collection.txt",
+      "screens": {
+        "desktop": "site/screens/collection-desktop.png",
+        "mobile": "site/screens/collection-mobile.png",
+        "elements": {}
+      },
+      "title": "Coffee – Northwind Coffee",
+      "lang": "en",
+      "meta_description": "Whole-bean coffee in 12 oz bags."
+    },
+    {
+      "url": "http://localhost:4173/products/house-blend",
+      "path": "/products/house-blend",
+      "kind": "product",
+      "status": 200,
+      "text_file": "site/pages/product.txt",
+      "screens": {
+        "desktop": "site/screens/product-desktop.png",
+        "mobile": "site/screens/product-mobile.png",
+        "elements": {
+          "primary_button": "site/screens/product-primary_button.png"
+        }
+      },
+      "title": "House Blend – Northwind Coffee",
+      "lang": "en",
+      "meta_description": "A balanced medium roast."
+    },
+    {
+      "url": "http://localhost:4173/pages/about",
+      "path": "/pages/about",
+      "kind": "about",
+      "status": 200,
+      "text_file": "site/pages/about.txt",
+      "screens": {
+        "desktop": "site/screens/about-desktop.png",
+        "mobile": "site/screens/about-mobile.png",
+        "elements": {}
+      },
+      "title": "About – Northwind Coffee",
+      "lang": "en",
+      "meta_description": "A two-person roastery in Portland, Oregon."
+    },
+    {
+      "url": "http://localhost:4173/pages/contact",
+      "path": "/pages/contact",
+      "kind": "contact",
+      "status": 200,
+      "text_file": "site/pages/contact.txt",
+      "screens": {
+        "desktop": "site/screens/contact-desktop.png",
+        "mobile": "site/screens/contact-mobile.png",
+        "elements": {}
+      },
+      "title": "Contact – Northwind Coffee",
+      "lang": "en",
+      "meta_description": "How to reach Northwind Coffee."
+    },
+    {
+      "url": "http://localhost:4173/policies/refund-policy",
+      "path": "/policies/refund-policy",
+      "kind": "returns",
+      "status": 200,
+      "text_file": "site/pages/returns.txt",
+      "screens": {
+        "desktop": "site/screens/returns-desktop.png",
+        "mobile": "site/screens/returns-mobile.png",
+        "elements": {}
+      },
+      "title": "Refund policy – Northwind Coffee",
+      "lang": "en",
+      "meta_description": "Returns and refunds."
+    },
+    {
+      "url": "http://localhost:4173/policies/shipping-policy",
+      "path": "/policies/shipping-policy",
+      "kind": "shipping",
+      "status": 200,
+      "text_file": "site/pages/shipping.txt",
+      "screens": {
+        "desktop": "site/screens/shipping-desktop.png",
+        "mobile": "site/screens/shipping-mobile.png",
+        "elements": {}
+      },
+      "title": "Shipping policy – Northwind Coffee",
+      "lang": "en",
+      "meta_description": "Shipping times and costs."
+    }
+  ],
+  "custom_properties": [
+    {
+      "name": "--buttons-border-width",
+      "value": "1px",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--buttons-radius",
+      "value": "6px",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--card-corner-radius",
+      "value": "8px",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-background",
+      "value": "255, 255, 255",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-badge-background",
+      "value": "oklch(0.55 0.15 40)",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-base-accent-1",
+      "value": "30, 58, 138",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-base-background-1",
+      "value": "255, 255, 255",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-base-solid-button-labels",
+      "value": "255, 255, 255",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-base-text",
+      "value": "31, 41, 55",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-button",
+      "value": "30, 58, 138",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-button-text",
+      "value": "255, 255, 255",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-foreground",
+      "value": "31, 41, 55",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--color-link",
+      "value": "30, 58, 138",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-body-family",
+      "value": "\"Inter\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-body-scale",
+      "value": "1",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-body-weight",
+      "value": "400",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-heading-family",
+      "value": "\"Fraunces\", Georgia, serif",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--font-heading-weight",
+      "value": "600",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--inputs-radius",
+      "value": "4px",
+      "scope": ":root",
+      "page": "/"
+    },
+    {
+      "name": "--page-width",
+      "value": "72rem",
+      "scope": ":root",
+      "page": "/"
+    }
+  ],
+  "roles": [
+    {
+      "role": "page_background",
+      "page": "/",
+      "width": 1280,
+      "selector": "body → body.gradient.template-index",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "body_text",
+      "page": "/",
+      "width": 1280,
+      "selector": "main p → p",
+      "count": 2,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "h1",
+      "page": "/",
+      "width": 1280,
+      "selector": "main h1 → h1",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "40px",
+        "font-weight": "600",
+        "line-height": "48px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(243, 244, 246)"
+      }
+    },
+    {
+      "role": "h2",
+      "page": "/",
+      "width": 1280,
+      "selector": "main h2 → h2",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "28px",
+        "font-weight": "600",
+        "line-height": "33.6px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "h3",
+      "page": "/",
+      "width": 1280,
+      "selector": "main h3 → h3.card__heading",
+      "count": 3,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "21.6px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "link",
+      "page": "/",
+      "width": 1280,
+      "selector": "main p a → a",
+      "count": 1,
+      "styles": {
+        "color": "rgb(30, 58, 138)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(30, 58, 138)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "primary_button",
+      "page": "/",
+      "width": 1280,
+      "selector": ".button--primary → a.button.button--primary",
+      "count": 1,
+      "styles": {
+        "color": "rgb(255, 255, 255)",
+        "background-color": "rgb(30, 58, 138)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgb(30, 58, 138)",
+        "border-radius": "6px",
+        "padding": "14px 28px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(30, 58, 138)"
+      }
+    },
+    {
+      "role": "secondary_button",
+      "page": "/",
+      "width": 1280,
+      "selector": ".button--secondary → a.button.button--secondary",
+      "count": 2,
+      "styles": {
+        "color": "rgb(30, 58, 138)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgb(30, 58, 138)",
+        "border-radius": "6px",
+        "padding": "14px 28px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "header",
+      "page": "/",
+      "width": 1280,
+      "selector": "header → header.header",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "footer",
+      "page": "/",
+      "width": 1280,
+      "selector": "footer → footer.footer",
+      "count": 1,
+      "styles": {
+        "color": "rgba(31, 41, 55, 0.85)",
+        "background-color": "rgba(31, 41, 55, 0.04)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "21px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgba(31, 41, 55, 0.85)",
+        "border-radius": "0px",
+        "padding": "40px 0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgba(31, 41, 55, 0.04)",
+        "backdrop-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "product_card",
+      "page": "/",
+      "width": 1280,
+      "selector": ".card-wrapper → div.card-wrapper.product-card-wrapper",
+      "count": 3,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgba(31, 41, 55, 0.12)",
+        "border-radius": "8px",
+        "padding": "16px",
+        "box-shadow": "rgba(0, 0, 0, 0.06) 0px 1px 2px 0px",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "price",
+      "page": "/",
+      "width": 1280,
+      "selector": ".price-item--regular → span.price-item.price-item--regular",
+      "count": 3,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "badge",
+      "page": "/",
+      "width": 1280,
+      "selector": ".badge → span.badge",
+      "count": 1,
+      "styles": {
+        "color": "rgb(255, 255, 255)",
+        "background-color": "oklch(0.55 0.15 40)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "12px",
+        "font-weight": "600",
+        "line-height": "18px",
+        "letter-spacing": "0.48px",
+        "text-transform": "uppercase",
+        "border": "0px none rgb(255, 255, 255)",
+        "border-radius": "999px",
+        "padding": "2px 8px",
+        "box-shadow": "none",
+        "effective-background-color": "oklch(0.55 0.15 40)"
+      }
+    },
+    {
+      "role": "input",
+      "page": "/",
+      "width": 1280,
+      "selector": "input[type=\"email\"] → input.field__input",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "21px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgba(31, 41, 55, 0.4)",
+        "border-radius": "4px",
+        "padding": "10px 12px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/",
+      "width": 390,
+      "selector": "body → body.gradient.template-index",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "body_text",
+      "page": "/",
+      "width": 390,
+      "selector": "main p → p",
+      "count": 2,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "h1",
+      "page": "/",
+      "width": 390,
+      "selector": "main h1 → h1",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "32px",
+        "font-weight": "600",
+        "line-height": "38.4px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(243, 244, 246)"
+      }
+    },
+    {
+      "role": "h2",
+      "page": "/",
+      "width": 390,
+      "selector": "main h2 → h2",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "24px",
+        "font-weight": "600",
+        "line-height": "28.8px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "h3",
+      "page": "/",
+      "width": 390,
+      "selector": "main h3 → h3.card__heading",
+      "count": 3,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "21.6px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "link",
+      "page": "/",
+      "width": 390,
+      "selector": "main p a → a",
+      "count": 1,
+      "styles": {
+        "color": "rgb(30, 58, 138)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(30, 58, 138)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "primary_button",
+      "page": "/",
+      "width": 390,
+      "selector": ".button--primary → a.button.button--primary",
+      "count": 1,
+      "styles": {
+        "color": "rgb(255, 255, 255)",
+        "background-color": "rgb(30, 58, 138)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgb(30, 58, 138)",
+        "border-radius": "6px",
+        "padding": "14px 28px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(30, 58, 138)"
+      }
+    },
+    {
+      "role": "secondary_button",
+      "page": "/",
+      "width": 390,
+      "selector": ".button--secondary → a.button.button--secondary",
+      "count": 2,
+      "styles": {
+        "color": "rgb(30, 58, 138)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgb(30, 58, 138)",
+        "border-radius": "6px",
+        "padding": "14px 28px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "header",
+      "page": "/",
+      "width": 390,
+      "selector": "header → header.header",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "footer",
+      "page": "/",
+      "width": 390,
+      "selector": "footer → footer.footer",
+      "count": 1,
+      "styles": {
+        "color": "rgba(31, 41, 55, 0.85)",
+        "background-color": "rgba(31, 41, 55, 0.04)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "21px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgba(31, 41, 55, 0.85)",
+        "border-radius": "0px",
+        "padding": "40px 0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgba(31, 41, 55, 0.04)",
+        "backdrop-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "product_card",
+      "page": "/",
+      "width": 390,
+      "selector": ".card-wrapper → div.card-wrapper.product-card-wrapper",
+      "count": 3,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgba(31, 41, 55, 0.12)",
+        "border-radius": "8px",
+        "padding": "16px",
+        "box-shadow": "rgba(0, 0, 0, 0.06) 0px 1px 2px 0px",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "price",
+      "page": "/",
+      "width": 390,
+      "selector": ".price-item--regular → span.price-item.price-item--regular",
+      "count": 3,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "badge",
+      "page": "/",
+      "width": 390,
+      "selector": ".badge → span.badge",
+      "count": 1,
+      "styles": {
+        "color": "rgb(255, 255, 255)",
+        "background-color": "oklch(0.55 0.15 40)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "12px",
+        "font-weight": "600",
+        "line-height": "18px",
+        "letter-spacing": "0.48px",
+        "text-transform": "uppercase",
+        "border": "0px none rgb(255, 255, 255)",
+        "border-radius": "999px",
+        "padding": "2px 8px",
+        "box-shadow": "none",
+        "effective-background-color": "oklch(0.55 0.15 40)"
+      }
+    },
+    {
+      "role": "input",
+      "page": "/",
+      "width": 390,
+      "selector": "input[type=\"email\"] → input.field__input",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "21px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgba(31, 41, 55, 0.4)",
+        "border-radius": "4px",
+        "padding": "10px 12px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/collections/coffee",
+      "width": 1280,
+      "selector": "body → body.gradient.template-collection",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "h1",
+      "page": "/collections/coffee",
+      "width": 1280,
+      "selector": "main h1 → h1",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "40px",
+        "font-weight": "600",
+        "line-height": "48px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "link",
+      "page": "/collections/coffee",
+      "width": 1280,
+      "selector": "main a:not([class*=\"button\" i]):not([class*=\"btn\" i]) → a",
+      "count": 3,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "21.6px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "secondary_button",
+      "page": "/collections/coffee",
+      "width": 1280,
+      "selector": ".button--secondary → button.button.button--secondary",
+      "count": 1,
+      "styles": {
+        "color": "rgb(30, 58, 138)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgb(30, 58, 138)",
+        "border-radius": "6px",
+        "padding": "14px 28px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/collections/coffee",
+      "width": 390,
+      "selector": "body → body.gradient.template-collection",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "h1",
+      "page": "/collections/coffee",
+      "width": 390,
+      "selector": "main h1 → h1",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "32px",
+        "font-weight": "600",
+        "line-height": "38.4px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "link",
+      "page": "/collections/coffee",
+      "width": 390,
+      "selector": "main a:not([class*=\"button\" i]):not([class*=\"btn\" i]) → a",
+      "count": 3,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "21.6px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "secondary_button",
+      "page": "/collections/coffee",
+      "width": 390,
+      "selector": ".button--secondary → button.button.button--secondary",
+      "count": 1,
+      "styles": {
+        "color": "rgb(30, 58, 138)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgb(30, 58, 138)",
+        "border-radius": "6px",
+        "padding": "14px 28px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/products/house-blend",
+      "width": 1280,
+      "selector": "body → body.gradient.template-product",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "h1",
+      "page": "/products/house-blend",
+      "width": 1280,
+      "selector": "main h1 → h1.product__title",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "40px",
+        "font-weight": "600",
+        "line-height": "48px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "link",
+      "page": "/products/house-blend",
+      "width": 1280,
+      "selector": "main p a → a",
+      "count": 1,
+      "styles": {
+        "color": "rgb(30, 58, 138)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "line-height": "19.5px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(30, 58, 138)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "primary_button",
+      "page": "/products/house-blend",
+      "width": 1280,
+      "selector": "form[action*=\"/cart/add\"] button[type=\"submit\"] → button.product-form__submit.button.button--full-width",
+      "count": 1,
+      "styles": {
+        "color": "rgb(255, 255, 255)",
+        "background-color": "rgb(30, 58, 138)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgb(30, 58, 138)",
+        "border-radius": "6px",
+        "padding": "14px 28px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(30, 58, 138)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/products/house-blend",
+      "width": 390,
+      "selector": "body → body.gradient.template-product",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "h1",
+      "page": "/products/house-blend",
+      "width": 390,
+      "selector": "main h1 → h1.product__title",
+      "count": 1,
+      "styles": {
+        "color": "rgb(17, 24, 39)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "32px",
+        "font-weight": "600",
+        "line-height": "38.4px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(17, 24, 39)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "link",
+      "page": "/products/house-blend",
+      "width": 390,
+      "selector": "main p a → a",
+      "count": 1,
+      "styles": {
+        "color": "rgb(30, 58, 138)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "13px",
+        "font-weight": "400",
+        "line-height": "19.5px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(30, 58, 138)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "primary_button",
+      "page": "/products/house-blend",
+      "width": 390,
+      "selector": "form[action*=\"/cart/add\"] button[type=\"submit\"] → button.product-form__submit.button.button--full-width",
+      "count": 1,
+      "styles": {
+        "color": "rgb(255, 255, 255)",
+        "background-color": "rgb(30, 58, 138)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "600",
+        "line-height": "20px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "1px solid rgb(30, 58, 138)",
+        "border-radius": "6px",
+        "padding": "14px 28px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(30, 58, 138)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/pages/about",
+      "width": 1280,
+      "selector": "body → body.gradient.template-page",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/pages/about",
+      "width": 390,
+      "selector": "body → body.gradient.template-page",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/policies/refund-policy",
+      "width": 1280,
+      "selector": "body → body.gradient.template-policy",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "role": "page_background",
+      "page": "/policies/refund-policy",
+      "width": 390,
+      "selector": "body → body.gradient.template-policy",
+      "count": 1,
+      "styles": {
+        "color": "rgb(31, 41, 55)",
+        "background-color": "rgb(255, 255, 255)",
+        "font-family": "Inter, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "letter-spacing": "normal",
+        "text-transform": "none",
+        "border": "0px none rgb(31, 41, 55)",
+        "border-radius": "0px",
+        "padding": "0px",
+        "box-shadow": "none",
+        "effective-background-color": "rgb(255, 255, 255)"
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": "400 700",
+      "style": "normal",
+      "status": "loaded",
+      "source": "local(\"Inter\"), local(\"Helvetica Neue\"), local(\"Arial\"), local(\"Liberation Sans\"), local(\"DejaVu Sans\")",
+      "provider": "local"
+    },
+    {
+      "family": "Fraunces",
+      "weight": "600",
+      "style": "normal",
+      "status": "loaded",
+      "source": "local(\"Fraunces\"), local(\"Georgia\"), local(\"Times New Roman\"), local(\"Liberation Serif\"), local(\"DejaVu Serif\")",
+      "provider": "local"
+    }
+  ],
+  "logo_candidates": [
+    {
+      "kind": "header_img",
+      "src": "http://localhost:4173/assets/logo.png",
+      "file": "site/assets/logo-header.png",
+      "width": 240,
+      "height": 64,
+      "format": "png",
+      "alt": "Northwind Coffee"
+    },
+    {
+      "kind": "jsonld",
+      "src": "http://localhost:4173/assets/logo.png",
+      "file": "site/assets/logo-header.png",
+      "width": 240,
+      "height": 64,
+      "format": "png",
+      "alt": "Northwind Coffee"
+    },
+    {
+      "kind": "apple_touch_icon",
+      "src": "http://localhost:4173/assets/apple-touch-icon.png",
+      "file": "site/assets/apple-touch-icon.png",
+      "width": 180,
+      "height": 180,
+      "format": "png",
+      "alt": ""
+    },
+    {
+      "kind": "og_image",
+      "src": "http://localhost:4173/assets/logo.png",
+      "file": "site/assets/logo-header.png",
+      "width": 240,
+      "height": 64,
+      "format": "png",
+      "alt": ""
+    },
+    {
+      "kind": "favicon",
+      "src": "http://localhost:4173/assets/favicon.png",
+      "file": "site/assets/favicon.png",
+      "width": 32,
+      "height": 32,
+      "format": "png",
+      "alt": ""
+    }
+  ],
+  "structured_data": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Northwind Coffee",
+      "url": "/",
+      "logo": "/assets/logo.png",
+      "sameAs": []
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "House Blend",
+      "description": "A balanced medium roast with notes of cocoa and toasted almond.",
+      "offers": {
+        "@type": "Offer",
+        "price": "16.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+  ],
+  "meta": {
+    "lang": "en",
+    "title": "Northwind Coffee — small-batch coffee, roasted to order",
+    "description": "Small-batch coffee, roasted to order.",
+    "theme_color": "#1e3a8a"
+  },
+  "signals": {
+    "generator": null,
+    "globals": [
+      "Shopify",
+      "Shopify.theme",
+      "Shopify.shop"
+    ],
+    "shopify_theme": {
+      "name": "Dawn",
+      "schema_name": "Dawn",
+      "schema_version": "15.2.0"
+    },
+    "script_hosts": [
+      "localhost:4173"
+    ],
+    "stylesheet_hosts": [
+      "localhost:4173"
+    ],
+    "html_classes": [
+      "js"
+    ],
+    "body_classes": [
+      "gradient",
+      "template-index"
+    ],
+    "shopify_section_count": 3,
+    "cart_add_form": true,
+    "wp_api_link": false,
+    "wp_content_assets": 0,
+    "footer_credit": "Shopify",
+    "custom_property_families": {
+      "shopify_color": 8,
+      "shopify_font": 5,
+      "wordpress_preset": 0
+    },
+    "response_headers": {},
+    "cookie_names": [],
+    "font_request_hosts": []
+  },
+  "robots": {
+    "fetched": true,
+    "status": 200,
+    "disallowed": [
+      "/cart",
+      "/checkout",
+      "/account",
+      "/search"
+    ],
+    "allowed": [
+      "/"
+    ],
+    "skipped": [
+      "http://localhost:4173/cart"
+    ]
+  },
+  "capture_gaps": [
+    {
+      "url": "http://localhost:4173/cart",
+      "reason": "Disallowed by robots.txt"
+    }
+  ],
+  "log": [
+    {
+      "url": "http://localhost:4173/",
+      "action": "fetched",
+      "width": 1280,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/",
+      "action": "fetched",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/collections/coffee",
+      "action": "fetched",
+      "width": 1280,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/collections/coffee",
+      "action": "fetched",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/products/house-blend",
+      "action": "fetched",
+      "width": 1280,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/products/house-blend",
+      "action": "fetched",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/cart",
+      "action": "skipped_robots"
+    },
+    {
+      "url": "http://localhost:4173/pages/about",
+      "action": "fetched",
+      "width": 1280,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/pages/about",
+      "action": "fetched",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/pages/contact",
+      "action": "fetched",
+      "width": 1280,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/pages/contact",
+      "action": "fetched",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/policies/refund-policy",
+      "action": "fetched",
+      "width": 1280,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/policies/refund-policy",
+      "action": "fetched",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/policies/shipping-policy",
+      "action": "fetched",
+      "width": 1280,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:4173/policies/shipping-policy",
+      "action": "fetched",
+      "width": 390,
+      "status": 200
+    }
+  ],
+  "platform": {
+    "value": "shopify",
+    "confidence": "high",
+    "signals_used": [
+      "window.Shopify, Shopify.theme (Dawn 15.2.0) and Shopify.shop globals present",
+      "Dawn-family custom properties (--color-button, --color-foreground, --buttons-radius, --font-heading-family)",
+      "footer credit \"Powered by Shopify\"",
+      "cart add form and Shopify sections present"
+    ]
+  },
+  "facts": [
+    {
+      "category": "returns_policy",
+      "value": "We accept returns of unopened items within 30 days of delivery.",
+      "url": "http://localhost:4173/policies/refund-policy",
+      "evidence": "We accept returns of unopened items within 30 days of delivery.",
+      "page_text_file": "site/pages/returns.txt"
+    },
+    {
+      "category": "returns_policy",
+      "value": "Opened coffee cannot be returned.",
+      "url": "http://localhost:4173/policies/refund-policy",
+      "evidence": "Opened coffee cannot be returned.",
+      "page_text_file": "site/pages/returns.txt"
+    },
+    {
+      "category": "refund_policy",
+      "value": "Refunds are issued to the original payment method within 5 business days of receiving the returned item.",
+      "url": "http://localhost:4173/policies/refund-policy",
+      "evidence": "Refunds are issued to the original payment method within 5 business days of receiving the returned item.",
+      "page_text_file": "site/pages/returns.txt"
+    },
+    {
+      "category": "policy_url",
+      "value": "Refund policy",
+      "url": "http://localhost:4173/policies/refund-policy",
+      "evidence": "Refund policy",
+      "page_text_file": "site/pages/returns.txt"
+    },
+    {
+      "category": "shipping_time",
+      "value": "Orders are roasted and shipped within 2 business days.",
+      "url": "http://localhost:4173/policies/shipping-policy",
+      "evidence": "Orders are roasted and shipped within 2 business days.",
+      "page_text_file": "site/pages/shipping.txt"
+    },
+    {
+      "category": "delivery_promise",
+      "value": "Standard delivery within the contiguous United States takes 3 to 5 business days after dispatch.",
+      "url": "http://localhost:4173/policies/shipping-policy",
+      "evidence": "Standard delivery within the contiguous United States takes 3 to 5 business days after dispatch.",
+      "page_text_file": "site/pages/shipping.txt"
+    },
+    {
+      "category": "free_shipping_threshold",
+      "value": "Standard shipping is free on orders over $40.",
+      "url": "http://localhost:4173/policies/shipping-policy",
+      "evidence": "Standard shipping is free on orders over $40.",
+      "page_text_file": "site/pages/shipping.txt"
+    },
+    {
+      "category": "policy_url",
+      "value": "Shipping policy",
+      "url": "http://localhost:4173/policies/shipping-policy",
+      "evidence": "Shipping policy",
+      "page_text_file": "site/pages/shipping.txt"
+    },
+    {
+      "category": "support_email",
+      "value": "support@northwind-coffee.test",
+      "url": "http://localhost:4173/pages/contact",
+      "evidence": "Email us at support@northwind-coffee.test and we will reply within one business day.",
+      "page_text_file": "site/pages/contact.txt"
+    },
+    {
+      "category": "phone",
+      "value": "+1 503 555 0100",
+      "url": "http://localhost:4173/pages/contact",
+      "evidence": "Call us on +1 503 555 0100, Monday to Friday, 9am to 5pm Pacific time.",
+      "page_text_file": "site/pages/contact.txt"
+    },
+    {
+      "category": "opening_hours",
+      "value": "Monday to Friday, 9am to 5pm Pacific time",
+      "url": "http://localhost:4173/pages/contact",
+      "evidence": "Call us on +1 503 555 0100, Monday to Friday, 9am to 5pm Pacific time.",
+      "page_text_file": "site/pages/contact.txt"
+    },
+    {
+      "category": "postal_address",
+      "value": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA",
+      "url": "http://localhost:4173/pages/contact",
+      "evidence": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA",
+      "page_text_file": "site/pages/contact.txt"
+    }
+  ]
+}

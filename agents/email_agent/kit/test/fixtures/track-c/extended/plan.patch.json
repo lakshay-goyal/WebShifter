@@ -1,0 +1,99 @@
+{
+  "$comment": "Merged over kit/test/fixtures/package/plan/email-plan.json by kit/test/fixtures/track-c/store.mjs (templateStore({ extended: true })). Adds a T3 email with a product row and a T4 plain letter.",
+  "scenarios": {
+    "welcome_series": {
+      "decision": "included",
+      "reason": "Marketing consent is captured at sign-up (track C extended fixture).",
+      "workflow_ids": [
+        "wf_welcome_series"
+      ]
+    }
+  },
+  "workflows": {
+    "wf_welcome_series": {
+      "scenario": "welcome_series",
+      "name": "Welcome series",
+      "legal_class": "commercial",
+      "trigger_event": "customer.subscribed",
+      "availability": "native",
+      "consent_by_market": {
+        "US": {
+          "basis": "opt_out_regime",
+          "evidence": "LG-1",
+          "review_required": false
+        },
+        "CA": {
+          "basis": "express_opt_in",
+          "evidence": "LG-5",
+          "review_required": true,
+          "note": "Abandoned checkout for Canada is flagged for legal review."
+        }
+      },
+      "email_ids": [
+        "em_welcome_1",
+        "em_welcome_2"
+      ],
+      "timings": [
+        {
+          "id": "wait_1",
+          "description": "Delay before the second email",
+          "value": "P3D",
+          "basis": "vendor_recommendation",
+          "evidence": "KL-10",
+          "confirmed": true
+        }
+      ],
+      "footer_requirements": [
+        "sender_identity",
+        "postal_address",
+        "unsubscribe_link",
+        "preferences_link"
+      ]
+    }
+  },
+  "emails": {
+    "em_welcome_1": {
+      "workflow_id": "wf_welcome_series",
+      "purpose": "Welcome a new subscriber and show two products to start with.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "welcome",
+        "sender_persona": "brand",
+        "desired_action": "browse_shop",
+        "urgency": "low",
+        "module_count": 3,
+        "has_offer": false,
+        "needs_product_imagery": true,
+        "sequence_position": 1
+      },
+      "presentation_tier": "T3",
+      "tier_rule_applied": 4,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    },
+    "em_welcome_2": {
+      "workflow_id": "wf_welcome_series",
+      "purpose": "A short personal note from the founder inviting a reply.",
+      "legal_class": "commercial",
+      "legal_test_applied": 4,
+      "classification_inputs": {
+        "function": "relationship",
+        "sender_persona": "named_person",
+        "desired_action": "reply",
+        "urgency": "low",
+        "module_count": 0,
+        "has_offer": false,
+        "sequence_position": 2
+      },
+      "presentation_tier": "T4",
+      "tier_rule_applied": 3,
+      "languages": [
+        "en"
+      ],
+      "motion": "none"
+    }
+  }
+}

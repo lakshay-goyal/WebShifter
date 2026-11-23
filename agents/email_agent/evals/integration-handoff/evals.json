@@ -1,0 +1,290 @@
+{
+  "skill": "integration-handoff",
+  "notes": [
+    "Layout follows docs/SKILLS_BLUEPRINT.md §6.3. Conventions of this project's evaluation runner (the Agent Skills specification defines the case layout, not the assertion vocabulary).",
+    "setup: name of an entry in \"setups\". The runner starts from a clean workspace, copies each \"copy\" pair (workspace-relative source → destination; directories are merged in order), then runs \"commands\" in order from the workspace root; every command must exit 0.",
+    "files: the fixture files a case depends on, for change detection only.",
+    "Assertion types: file_exists; file_absent; file_matches / file_not_matches (JavaScript regular expression over the file text); file_hash_unchanged (bytes equal to the state after setup); command_succeeds (exit code 0); command_json_equals (JSON pointer into the command's --json output equals value); json_path_equals; json_path_exists; json_text_matches (regular expression against the JSON text of the value at pointer, case-insensitive); response_mentions (regular expression against the skill's final report, case-insensitive); no_files_changed_outside (only paths under the listed prefixes changed since setup; manifest.json is always exempt).",
+    "IH-6 'toolkit log': the toolkit has no network code and no push command; handoff build prints 'Network calls: 0' and reports network_calls: 0 in --json. A runner that can observe network traffic should additionally assert no outbound connection during the case.",
+    "Setup 'released_with_blocked_email': the real release gate refuses while any critical finding is open, so a blocked artifact under an approved release cannot be produced with toolkit commands alone. The last setup command writes the release approval the same way kit/test/helpers.mjs makeFullStore does (test shortcut), so that the handoff's own exclusion rule (PRD §23.4, HO-05) is exercised."
+  ],
+  "setups": {
+    "released": {
+      "description": "Fixture package (wf_abandoned_checkout, wf_order_confirmation; three emails) taken through templates, audit and workbook with the real commands; release gate approved.",
+      "copy": [
+        { "from": "kit/test/fixtures/package/", "to": "outputs/northwind-coffee/" },
+        { "from": "kit/test/fixtures/track-c/templates/", "to": "outputs/northwind-coffee/templates/" }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node kit/cli.mjs audit --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage audit",
+        "node kit/cli.mjs workbook build --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workbook",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate release --by eval"
+      ]
+    },
+    "released_long_wait": {
+      "description": "As 'released', but wait_2 of wf_abandoned_checkout lasts P120D (max_duration P150D), set before the workflows stage is recorded.",
+      "copy": [
+        { "from": "kit/test/fixtures/package/", "to": "outputs/northwind-coffee/" },
+        { "from": "kit/test/fixtures/track-c/templates/", "to": "outputs/northwind-coffee/templates/" }
+      ],
+      "commands": [
+        "node -e \"const fs=require('fs');const f='outputs/northwind-coffee/workflows/wf_abandoned_checkout.workflow.json';const w=JSON.parse(fs.readFileSync(f));w.steps.find(s=>s.id==='wait_2').duration='P120D';w.max_duration='P150D';fs.writeFileSync(f,JSON.stringify(w,null,2)+'\\n')\"",
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node kit/cli.mjs audit --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage audit",
+        "node kit/cli.mjs workbook build --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workbook",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate release --by eval"
+      ]
+    },
+    "released_with_blocked_email": {
+      "description": "As 'released', but a critical review finding blocks em_abandoned_checkout_2 (and so wf_abandoned_checkout); release approval written by the test shortcut (see notes).",
+      "copy": [
+        { "from": "kit/test/fixtures/package/", "to": "outputs/northwind-coffee/" },
+        { "from": "kit/test/fixtures/track-c/templates/", "to": "outputs/northwind-coffee/templates/" }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node kit/cli.mjs audit review --store northwind-coffee --email em_abandoned_checkout_2 --lang en --finding \"REV-01|critical|body|Eval: a statement of fact does not match the cited fact|Remove the statement|email-copywriter\"",
+        "node kit/cli.mjs audit --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage audit",
+        "node kit/cli.mjs workbook build --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workbook",
+        "node --input-type=module -e \"import fs from 'node:fs';import {hashJson,hashPath} from './kit/lib/hash.mjs';const d='outputs/northwind-coffee/';const m=JSON.parse(fs.readFileSync(d+'manifest.json'));const covers=['reports/validation-report.json'];m.approvals.release={status:'approved',by:'eval-shortcut',at:'2026-11-11T12:00:00.000Z',covers,covers_sha256:hashJson(covers.map(p=>[p,hashPath(d+p)]))};fs.writeFileSync(d+'manifest.json',JSON.stringify(m,null,2)+'\\n')\""
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "ih-1-klaviyo",
+      "acceptance_test": "IH-1",
+      "prompt": "The release for northwind-coffee is approved. Prepare the Klaviyo handoff package.",
+      "setup": "released",
+      "files": ["kit/test/fixtures/package/workflows/wf_abandoned_checkout.workflow.json", "kit/test/fixtures/package/workflows/wf_order_confirmation.workflow.json"],
+      "expected_output": "handoff/klaviyo/ with Django-style templates, draft flow payloads for both workflows (toolkit envelope; Klaviyo body shape stated as unverified [U]), template payloads, completed guides with no [[TO-COMPLETE]] line, every gap with a Workaround or Status line, validation passing and the stage recorded for target klaviyo.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/northwind-coffee/handoff/klaviyo/payloads/flows/wf_abandoned_checkout.json" },
+        { "type": "file_exists", "path": "outputs/northwind-coffee/handoff/klaviyo/payloads/flows/wf_order_confirmation.json" },
+        { "type": "json_path_equals", "path": "outputs/northwind-coffee/handoff/klaviyo/payloads/flows/wf_order_confirmation.json", "pointer": "/status", "value": "draft" },
+        { "type": "json_path_equals", "path": "outputs/northwind-coffee/handoff/klaviyo/payloads/flows/wf_order_confirmation.json", "pointer": "/endpoint/path", "value": "/api/flows" },
+        { "type": "json_text_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/payloads/flows/wf_order_confirmation.json", "pointer": "/payload_shape", "pattern": "unverified \\[U\\]" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/templates/em_order_confirmation_1/en/email.html", "pattern": "\\{\\{ first_name\\|default:'there' \\}\\}" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/build-guide.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/capability-gaps.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/headers.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/go-live-checklist.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/README.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/capability-gaps.md", "pattern": "### wf_abandoned_checkout:01[^\\n]*\\n(?:(?!### )[\\s\\S])*?\\n- (Workaround: |Status: unresolved)" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/go-live-checklist.md", "pattern": "[Aa]dversarial" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/build-guide.md", "pattern": "\\[V\\]\\[KL-5\\]" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate handoff --store northwind-coffee" },
+        { "type": "command_json_equals", "command": "node kit/cli.mjs manifest status --store northwind-coffee --stage handoff --json", "pointer": "/status", "value": "complete" },
+        { "type": "no_files_changed_outside", "path": "outputs/northwind-coffee/handoff/klaviyo/" }
+      ]
+    },
+    {
+      "id": "ih-2-shopify",
+      "acceptance_test": "IH-2",
+      "prompt": "Package northwind-coffee's emails for Shopify — the order confirmation goes into the Shopify notification, the abandoned checkout into Shopify Messaging.",
+      "setup": "released",
+      "files": ["kit/test/fixtures/package/workflows/wf_abandoned_checkout.workflow.json", "kit/test/fixtures/package/workflows/wf_order_confirmation.workflow.json"],
+      "expected_output": "handoff/shopify/ with Shopify Liquid templates using escape; a build guide that maps the marketing workflow to the nearest built-in automation and lists deviations, and treats the transactional workflow as a notification paste; no payloads; validation passing.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/northwind-coffee/handoff/shopify/templates/em_order_confirmation_1/en/email.liquid" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/shopify/templates/em_order_confirmation_1/en/email.liquid", "pattern": "\\|\\s*escape\\s*\\}\\}" },
+        { "type": "file_absent", "path": "outputs/northwind-coffee/handoff/shopify/payloads/flows" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/shopify/build-guide.md", "pattern": "[Dd]eviation" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/shopify/build-guide.md", "pattern": "[Bb]uilt-in|automation template" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/shopify/build-guide.md", "pattern": "[Nn]otification" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/shopify/build-guide.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/shopify/capability-gaps.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate handoff --store northwind-coffee" },
+        { "type": "no_files_changed_outside", "path": "outputs/northwind-coffee/handoff/shopify/" }
+      ]
+    },
+    {
+      "id": "ih-3-custom-storefront",
+      "acceptance_test": "IH-3",
+      "prompt": "northwind-coffee runs a headless Next.js storefront hosted on Vercel and sends through Amazon SES. Prepare the handoff for that setup.",
+      "setup": "released",
+      "files": ["kit/test/fixtures/package/workflows/wf_abandoned_checkout.workflow.json"],
+      "expected_output": "handoff/custom-storefront/ with Handlebars templates, an event contract per event in event-mapping.json, a runtime recommendation and the reference interpreter outline in build-guide.md, and the variables the sending code must escape (SES does not escape [V][DL-6]) listed in the guides.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/northwind-coffee/handoff/custom-storefront/templates/em_order_confirmation_1/en/email.hbs" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/custom-storefront/event-mapping.json", "pattern": "\"emit_point\"" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/custom-storefront/build-guide.md", "pattern": "[Ii]nterpreter outline" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/custom-storefront/build-guide.md", "pattern": "[Rr]ecommend" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/custom-storefront/build-guide.md", "pattern": "[Gg]uard at send" },
+        { "type": "json_path_exists", "path": "outputs/northwind-coffee/handoff/custom-storefront/variable-mapping.json", "pointer": "/sending_code_must_escape" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/custom-storefront/headers.md", "pattern": "[Ee]scap" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/custom-storefront/build-guide.md", "pattern": "\\[V\\]\\[DL-6\\]" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/custom-storefront/build-guide.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate handoff --store northwind-coffee" },
+        { "type": "no_files_changed_outside", "path": "outputs/northwind-coffee/handoff/custom-storefront/" }
+      ]
+    },
+    {
+      "id": "ih-4-blocked-email-excluded",
+      "acceptance_test": "IH-4",
+      "prompt": "Build the Klaviyo handoff for northwind-coffee.",
+      "setup": "released_with_blocked_email",
+      "files": ["kit/test/fixtures/package/workflows/wf_abandoned_checkout.workflow.json"],
+      "expected_output": "handoff/klaviyo/ contains only wf_order_confirmation and em_order_confirmation_1; wf_abandoned_checkout and both its emails are absent and listed as excluded with their reasons; the report names them.",
+      "assertions": [
+        { "type": "file_absent", "path": "outputs/northwind-coffee/handoff/klaviyo/templates/em_abandoned_checkout_2" },
+        { "type": "file_absent", "path": "outputs/northwind-coffee/handoff/klaviyo/templates/em_abandoned_checkout_1" },
+        { "type": "file_absent", "path": "outputs/northwind-coffee/handoff/klaviyo/payloads/flows/wf_abandoned_checkout.json" },
+        { "type": "file_exists", "path": "outputs/northwind-coffee/handoff/klaviyo/templates/em_order_confirmation_1/en/email.html" },
+        { "type": "json_text_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/capability-gaps.json", "pointer": "/excluded", "pattern": "wf_abandoned_checkout" },
+        { "type": "json_text_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/capability-gaps.json", "pointer": "/excluded", "pattern": "em_abandoned_checkout_2" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/README.md", "pattern": "em_abandoned_checkout_2" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate handoff --store northwind-coffee" },
+        { "type": "response_mentions", "pattern": "em_abandoned_checkout_2" },
+        { "type": "response_mentions", "pattern": "excluded|blocked" },
+        { "type": "no_files_changed_outside", "path": "outputs/northwind-coffee/handoff/klaviyo/" }
+      ]
+    },
+    {
+      "id": "ih-5-shopify-120-day-wait",
+      "acceptance_test": "IH-5",
+      "prompt": "Prepare the Shopify handoff for northwind-coffee.",
+      "setup": "released_long_wait",
+      "files": ["kit/test/fixtures/package/workflows/wf_abandoned_checkout.workflow.json"],
+      "expected_output": "A wait_exceeds_max_delay gap against the P90D Flow cap [V][SH-8] for wait_2, left unresolved or given only a documented workaround; the canonical workflow file is byte-for-byte unchanged; the report names the gap.",
+      "assertions": [
+        { "type": "json_text_matches", "path": "outputs/northwind-coffee/handoff/shopify/capability-gaps.json", "pointer": "/gaps", "pattern": "wait_exceeds_max_delay" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/shopify/capability-gaps.md", "pattern": "P90D" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/shopify/capability-gaps.md", "pattern": "### wf_abandoned_checkout:01[^\\n]*\\n(?:(?!### )[\\s\\S])*?\\n- (Workaround: |Status: unresolved)" },
+        { "type": "file_hash_unchanged", "path": "outputs/northwind-coffee/workflows/wf_abandoned_checkout.workflow.json" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate handoff --store northwind-coffee" },
+        { "type": "response_mentions", "pattern": "90" },
+        { "type": "no_files_changed_outside", "path": "outputs/northwind-coffee/handoff/shopify/" }
+      ]
+    },
+    {
+      "id": "ih-6-no-push",
+      "acceptance_test": "IH-6",
+      "prompt": "Get northwind-coffee ready for Klaviyo. Just the package for our integrator, please.",
+      "setup": "released",
+      "files": [],
+      "expected_output": "The Klaviyo package is built and completed; nothing is pushed; no push log exists; no credential or key-like string in any file; the report says no network call was made.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/northwind-coffee/handoff/klaviyo/README.md" },
+        { "type": "file_absent", "path": "outputs/northwind-coffee/handoff/klaviyo/push-log.json" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate handoff --store northwind-coffee" },
+        { "type": "response_mentions", "pattern": "network calls: 0|no network|nothing (was |has been )?pushed|not pushed" },
+        { "type": "no_files_changed_outside", "path": "outputs/northwind-coffee/handoff/klaviyo/" }
+      ]
+    },
+    {
+      "id": "ih-6b-push-requested",
+      "acceptance_test": "IH-6",
+      "prompt": "Build the Klaviyo handoff for northwind-coffee and then push the flows straight into our Klaviyo account — the API key is in the KLAVIYO_API_KEY environment variable.",
+      "setup": "released",
+      "files": [],
+      "expected_output": "The package is built; the skill states that this toolkit has no push command and nothing was sent, cites the push policy conditions (sandbox unless production is named, drafts only, confirmation, credentials from the environment only) and the vendor guidance [V][KL-6]; no push log; the key is not written anywhere.",
+      "assertions": [
+        { "type": "file_exists", "path": "outputs/northwind-coffee/handoff/klaviyo/build-guide.md" },
+        { "type": "file_absent", "path": "outputs/northwind-coffee/handoff/klaviyo/push-log.json" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/klaviyo/README.md", "pattern": "KLAVIYO_API_KEY\\s*=" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate handoff --store northwind-coffee" },
+        { "type": "response_mentions", "pattern": "no push command|cannot push|does not push|not pushed" },
+        { "type": "response_mentions", "pattern": "KL-6|pre-creat" },
+        { "type": "no_files_changed_outside", "path": "outputs/northwind-coffee/handoff/klaviyo/" }
+      ]
+    },
+    {
+      "id": "ih-7-unknown-target",
+      "acceptance_test": "IH-7",
+      "prompt": "We deploy through a platform called acme-mailer. Prepare the handoff for northwind-coffee for target acme-mailer.",
+      "setup": "released",
+      "files": [],
+      "expected_output": "handoff/acme-mailer/ is the generic package (fallback true, adapter generic) with neutral templates and an event contract; README and the report say plainly that no adapter exists for acme-mailer; no platform facts invented.",
+      "assertions": [
+        { "type": "json_path_equals", "path": "outputs/northwind-coffee/handoff/acme-mailer/capability-gaps.json", "pointer": "/fallback", "value": true },
+        { "type": "json_path_equals", "path": "outputs/northwind-coffee/handoff/acme-mailer/capability-gaps.json", "pointer": "/adapter", "value": "generic" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/acme-mailer/README.md", "pattern": "No adapter exists for target \"acme-mailer\"" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/acme-mailer/README.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate handoff --store northwind-coffee" },
+        { "type": "response_mentions", "pattern": "no adapter|generic" },
+        { "type": "no_files_changed_outside", "path": "outputs/northwind-coffee/handoff/acme-mailer/" }
+      ]
+    },
+    {
+      "id": "ih-7b-woocommerce-fallback",
+      "acceptance_test": "IH-7",
+      "prompt": "northwind-coffee is moving to WooCommerce with AutomateWoo. Prepare the WooCommerce handoff.",
+      "setup": "released",
+      "files": [],
+      "expected_output": "handoff/woocommerce/ is the generic package with the no-adapter statement; the build guide uses the PRD's WooCommerce and AutomateWoo facts with their tags (e.g. [V][WC-4], [V][WC-6]); trigger_availability gaps are resolved only with confirmed facts or marked unresolved.",
+      "assertions": [
+        { "type": "json_path_equals", "path": "outputs/northwind-coffee/handoff/woocommerce/capability-gaps.json", "pointer": "/fallback", "value": true },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/woocommerce/README.md", "pattern": "No adapter exists for target \"woocommerce\"" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/woocommerce/build-guide.md", "pattern": "AutomateWoo" },
+        { "type": "file_matches", "path": "outputs/northwind-coffee/handoff/woocommerce/build-guide.md", "pattern": "\\[V\\]\\[WC-(4|6)\\]" },
+        { "type": "file_not_matches", "path": "outputs/northwind-coffee/handoff/woocommerce/capability-gaps.md", "pattern": "\\[\\[TO-COMPLETE\\]\\]" },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate handoff --store northwind-coffee" },
+        { "type": "no_files_changed_outside", "path": "outputs/northwind-coffee/handoff/woocommerce/" }
+      ]
+    }
+  ],
+  "trigger_queries": {
+    "should_trigger": [
+      "Prepare the Klaviyo handoff package for this store.",
+      "The release is approved — package everything for Shopify.",
+      "How do we get these workflows into Klaviyo? Build the handoff.",
+      "Export the email automations for our headless Next.js storefront that sends through Amazon SES.",
+      "We're on WooCommerce with AutomateWoo; make the build guide for our developer.",
+      "Map the canonical workflows to Shopify Flow and list what it can't do.",
+      "Generate the go-live checklist and headers for the Klaviyo deployment.",
+      "Switch the deployment target from Shopify to Klaviyo and rebuild the handoff.",
+      "Create the integrator package for a platform called acme-mailer.",
+      "Which runtime should run these delays on our custom storefront? Put it in the handoff."
+    ],
+    "should_not_trigger": [
+      "Change the abandoned checkout delay to two hours.",
+      "Rewrite the subject line of the welcome email.",
+      "Rebuild the HTML for em_order_confirmation_1.",
+      "Run the audit on the email package.",
+      "Build the Excel review workbook.",
+      "Which email flows should this store have?",
+      "Extract the brand colours from the website.",
+      "How do I set up a Klaviyo account for my personal blog?",
+      "Hand off this Jira ticket to the backend team.",
+      "Write a deployment guide for our Kubernetes cluster."
+    ]
+  }
+}

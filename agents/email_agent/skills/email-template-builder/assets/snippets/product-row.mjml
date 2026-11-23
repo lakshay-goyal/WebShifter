@@ -1,0 +1,15 @@
+<!-- snippet: product row | level: section (direct child of mj-body) | content block: product_row | tiers: T2 (two-up), T3
+     ARRAY is the block's source; LIMIT its limit. Width: 50% for two products, 33.33% for three, 25% for four.
+     Columns sit side by side from 480 px and stack below it. The loop tags are mj-raw children of the section.
+     CTA_LABEL is the block's cta_label; delete the button when the content has none. Item field names (title, url,
+     image_url, price) must match the items the registry declares for ARRAY. -->
+<mj-section mj-class="section-cards">
+  <mj-raw>{% for product in ARRAY limit: LIMIT %}</mj-raw>
+  <mj-column mj-class="card" width="50%">
+    <mj-image mj-class="card-img" src="{{ product.image_url | url }}" alt="{{ product.title }}" href="{{ product.url | url }}" />
+    <mj-text mj-class="value"><p>{{ product.title }}</p></mj-text>
+    <mj-text mj-class="text"><p>{{ product.price | money }}</p></mj-text>
+    <mj-button mj-class="btn-secondary" href="{{ product.url | url }}">CTA_LABEL</mj-button>
+  </mj-column>
+  <mj-raw>{% endfor %}</mj-raw>
+</mj-section>

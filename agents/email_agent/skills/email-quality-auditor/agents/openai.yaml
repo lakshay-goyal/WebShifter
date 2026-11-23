@@ -1,0 +1,5 @@
+interface:
+  display_name: "Email Quality Auditor"
+  short_description: "Read-only audit of an email automation package"
+policy:
+  allow_implicit_invocation: true

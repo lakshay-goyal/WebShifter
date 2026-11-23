@@ -1,0 +1,5 @@
+interface:
+  display_name: "Integration Handoff"
+  short_description: "Package workflows and templates for a target platform"
+policy:
+  allow_implicit_invocation: false

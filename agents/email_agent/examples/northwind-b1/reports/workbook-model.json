@@ -1,0 +1,2845 @@
+{
+  "schema": "urn:emailkit:workbook-model",
+  "schema_version": "1-0-0",
+  "meta": {
+    "store_id": "northwind-b1",
+    "store_name": "Northwind Coffee",
+    "package_revision": 14,
+    "generated_date": "2026-11-12",
+    "spec_version": "PRD §19 (workbook model 1-0-0)",
+    "counts": {
+      "workflows": 3,
+      "steps": 13,
+      "emails": 6,
+      "email_versions": 6,
+      "variables": 27,
+      "tokens": 64,
+      "requirements": 11,
+      "findings": 3,
+      "critical": 0,
+      "warning": 1,
+      "info": 2
+    }
+  },
+  "status_styles": [
+    {
+      "field": "Readiness",
+      "value": "Ready",
+      "match": "equals",
+      "tone": "green"
+    },
+    {
+      "field": "Readiness",
+      "value": "Ready with warnings",
+      "match": "equals",
+      "tone": "amber"
+    },
+    {
+      "field": "Readiness",
+      "value": "Blocked",
+      "match": "equals",
+      "tone": "red"
+    },
+    {
+      "field": "Validation",
+      "value": "Pass",
+      "match": "equals",
+      "tone": "green"
+    },
+    {
+      "field": "Validation",
+      "value": "Warnings",
+      "match": "begins_with",
+      "tone": "amber"
+    },
+    {
+      "field": "Validation",
+      "value": "Critical",
+      "match": "begins_with",
+      "tone": "red"
+    },
+    {
+      "field": "Review status",
+      "value": "Approved",
+      "match": "equals",
+      "tone": "green"
+    },
+    {
+      "field": "Review status",
+      "value": "Changes requested",
+      "match": "equals",
+      "tone": "amber"
+    },
+    {
+      "field": "Review status",
+      "value": "Rejected",
+      "match": "equals",
+      "tone": "red"
+    },
+    {
+      "field": "Token status",
+      "value": "OK",
+      "match": "equals",
+      "tone": "green"
+    },
+    {
+      "field": "Token status",
+      "value": "Needs confirmation",
+      "match": "equals",
+      "tone": "amber"
+    },
+    {
+      "field": "Finding severity",
+      "value": "warning",
+      "match": "equals",
+      "tone": "amber"
+    },
+    {
+      "field": "Finding severity",
+      "value": "critical",
+      "match": "equals",
+      "tone": "red"
+    },
+    {
+      "field": "Finding resolution",
+      "value": "Fixed",
+      "match": "equals",
+      "tone": "green"
+    },
+    {
+      "field": "Finding resolution",
+      "value": "Accepted risk",
+      "match": "equals",
+      "tone": "amber"
+    },
+    {
+      "field": "Integration status",
+      "value": "Done",
+      "match": "equals",
+      "tone": "green"
+    },
+    {
+      "field": "Integration status",
+      "value": "In progress",
+      "match": "equals",
+      "tone": "amber"
+    },
+    {
+      "field": "Legal class",
+      "value": "Commercial",
+      "match": "equals",
+      "tone": "blue"
+    }
+  ],
+  "sheets": [
+    {
+      "name": "Cover",
+      "table": "Cover",
+      "hidden": false,
+      "freeze_first_column": false,
+      "columns": [
+        {
+          "key": "section",
+          "header": "Section",
+          "width": 16,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "item",
+          "header": "Item",
+          "width": 36,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "value",
+          "header": "Value",
+          "width": 90,
+          "kind": "status",
+          "editable": false
+        }
+      ],
+      "rows": [
+        {
+          "section": "Package",
+          "item": "Store",
+          "value": "Northwind Coffee"
+        },
+        {
+          "section": "Package",
+          "item": "Store ID",
+          "value": "northwind-b1"
+        },
+        {
+          "section": "Package",
+          "item": "Generated",
+          "value": "2026-11-12"
+        },
+        {
+          "section": "Package",
+          "item": "Package revision",
+          "value": 14
+        },
+        {
+          "section": "Package",
+          "item": "Commerce platform",
+          "value": "shopify"
+        },
+        {
+          "section": "Package",
+          "item": "Email platform",
+          "value": "klaviyo"
+        },
+        {
+          "section": "Counts",
+          "item": "Workflows",
+          "value": 3
+        },
+        {
+          "section": "Counts",
+          "item": "Emails",
+          "value": 6
+        },
+        {
+          "section": "Counts",
+          "item": "Email versions (emails × languages)",
+          "value": 6
+        },
+        {
+          "section": "Counts",
+          "item": "Findings — critical",
+          "value": 0
+        },
+        {
+          "section": "Counts",
+          "item": "Findings — warning",
+          "value": 1
+        },
+        {
+          "section": "Counts",
+          "item": "Findings — info",
+          "value": 2
+        },
+        {
+          "section": "Counts",
+          "item": "Deployment ready",
+          "value": "Yes"
+        },
+        {
+          "section": "Legend",
+          "item": "Readiness — Green",
+          "value": "Ready"
+        },
+        {
+          "section": "Legend",
+          "item": "Readiness — Amber",
+          "value": "Ready with warnings"
+        },
+        {
+          "section": "Legend",
+          "item": "Readiness — Red",
+          "value": "Blocked"
+        },
+        {
+          "section": "Legend",
+          "item": "Validation — Green",
+          "value": "Pass"
+        },
+        {
+          "section": "Legend",
+          "item": "Validation — Amber",
+          "value": "Warnings (n)"
+        },
+        {
+          "section": "Legend",
+          "item": "Validation — Red",
+          "value": "Critical (n)"
+        },
+        {
+          "section": "Legend",
+          "item": "Review status — Green",
+          "value": "Approved"
+        },
+        {
+          "section": "Legend",
+          "item": "Review status — Amber",
+          "value": "Changes requested"
+        },
+        {
+          "section": "Legend",
+          "item": "Review status — Red",
+          "value": "Rejected"
+        },
+        {
+          "section": "Legend",
+          "item": "Token status — Green",
+          "value": "OK"
+        },
+        {
+          "section": "Legend",
+          "item": "Token status — Amber",
+          "value": "Needs confirmation"
+        },
+        {
+          "section": "Legend",
+          "item": "Finding severity — Amber",
+          "value": "warning"
+        },
+        {
+          "section": "Legend",
+          "item": "Finding severity — Red",
+          "value": "critical"
+        },
+        {
+          "section": "Legend",
+          "item": "Finding resolution — Green",
+          "value": "Fixed"
+        },
+        {
+          "section": "Legend",
+          "item": "Finding resolution — Amber",
+          "value": "Accepted risk"
+        },
+        {
+          "section": "Legend",
+          "item": "Integration status — Green",
+          "value": "Done"
+        },
+        {
+          "section": "Legend",
+          "item": "Integration status — Amber",
+          "value": "In progress"
+        },
+        {
+          "section": "Legend",
+          "item": "Legal class — Blue tint",
+          "value": "Commercial"
+        },
+        {
+          "section": "Legend",
+          "item": "Legal class — neutral",
+          "value": "Transactional"
+        },
+        {
+          "section": "How to review",
+          "item": "Step 1",
+          "value": "Start with Automation Overview, then Sequence Timeline and Email Inventory. Open the linked template files and previews."
+        },
+        {
+          "section": "How to review",
+          "item": "Step 2",
+          "value": "Set \"Review status\" for every workflow and every email, and write requested changes in \"Reviewer notes\"."
+        },
+        {
+          "section": "How to review",
+          "item": "Step 3",
+          "value": "On Validation Results set \"Resolution status\". \"Accepted risk\" is for warnings only: a critical finding must be fixed."
+        },
+        {
+          "section": "How to review",
+          "item": "Step 4",
+          "value": "Only review, owner and status columns can be edited. All other cells are derived from the package and are locked."
+        },
+        {
+          "section": "How to review",
+          "item": "Step 5",
+          "value": "Save the file and return it. Review values are imported as data; nobody edits the package from this workbook."
+        },
+        {
+          "section": "Disclaimer",
+          "item": "Compliance",
+          "value": "Consent, legal classification and footer requirements in this workbook are drafts for human review, not legal advice. Compliance items require review by a qualified person before anything is sent."
+        }
+      ]
+    },
+    {
+      "name": "Automation Overview",
+      "table": "AutomationOverview",
+      "hidden": false,
+      "freeze_first_column": true,
+      "columns": [
+        {
+          "key": "workflow_id",
+          "header": "Workflow ID",
+          "width": 28,
+          "kind": "link",
+          "editable": false
+        },
+        {
+          "key": "name",
+          "header": "Name",
+          "width": 28,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "purpose",
+          "header": "Purpose",
+          "width": 44,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "audience",
+          "header": "Audience",
+          "width": 34,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "legal_class",
+          "header": "Legal class",
+          "width": 14,
+          "kind": "status",
+          "editable": false
+        },
+        {
+          "key": "trigger",
+          "header": "Trigger (plain language)",
+          "width": 30,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "emails",
+          "header": "Emails",
+          "width": 8,
+          "kind": "number",
+          "editable": false
+        },
+        {
+          "key": "total_duration",
+          "header": "Total duration",
+          "width": 18,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "stops_when",
+          "header": "Stops when",
+          "width": 40,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "consent_basis",
+          "header": "Consent basis by market",
+          "width": 34,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "platform_support",
+          "header": "Platform support",
+          "width": 16,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "readiness",
+          "header": "Readiness",
+          "width": 20,
+          "kind": "status",
+          "editable": false
+        },
+        {
+          "key": "review_status",
+          "header": "Review status",
+          "width": 18,
+          "kind": "review",
+          "editable": true,
+          "validation": [
+            "Not reviewed",
+            "Approved",
+            "Changes requested",
+            "Rejected"
+          ]
+        },
+        {
+          "key": "reviewer_notes",
+          "header": "Reviewer notes",
+          "width": 40,
+          "kind": "review",
+          "editable": true
+        }
+      ],
+      "rows": [
+        {
+          "workflow_id": {
+            "text": "wf_abandoned_checkout",
+            "sheet": "Sequence Timeline",
+            "cell": "A2"
+          },
+          "name": "Abandoned checkout recovery",
+          "purpose": "Recover checkouts where the shopper entered an email address but did not complete the order.",
+          "audience": "Consumers (B2C) — checkout email is present",
+          "legal_class": "Commercial",
+          "trigger": "A checkout is abandoned",
+          "emails": 2,
+          "total_duration": "1 day 1 hour",
+          "stops_when": "The shopper completed an order.; All items in the checkout are out of stock.",
+          "consent_basis": "US: opt-out regime",
+          "platform_support": "native",
+          "readiness": "Ready",
+          "review_status": "Not reviewed",
+          "reviewer_notes": ""
+        },
+        {
+          "workflow_id": {
+            "text": "wf_order_confirmation",
+            "sheet": "Sequence Timeline",
+            "cell": "A7"
+          },
+          "name": "Order confirmation",
+          "purpose": "Confirm that the order was received and show what was bought.",
+          "audience": "Consumers (B2C)",
+          "legal_class": "Transactional",
+          "trigger": "An order is placed",
+          "emails": 1,
+          "total_duration": "Immediate (no waiting steps)",
+          "stops_when": "",
+          "consent_basis": "US: consent not required",
+          "platform_support": "native",
+          "readiness": "Ready",
+          "review_status": "Not reviewed",
+          "reviewer_notes": ""
+        },
+        {
+          "workflow_id": {
+            "text": "wf_welcome_series",
+            "sheet": "Sequence Timeline",
+            "cell": "A9"
+          },
+          "name": "Welcome series",
+          "purpose": "Welcome a new subscriber and explain, over three emails, what the roastery does, how delivery works and what the returns policy is.",
+          "audience": "Consumers (B2C)",
+          "legal_class": "Commercial",
+          "trigger": "A customer subscribes to marketing email",
+          "emails": 3,
+          "total_duration": "4 days",
+          "stops_when": "The subscriber unsubscribed.",
+          "consent_basis": "US: opt-out regime",
+          "platform_support": "native",
+          "readiness": "Ready",
+          "review_status": "Not reviewed",
+          "reviewer_notes": ""
+        }
+      ]
+    },
+    {
+      "name": "Sequence Timeline",
+      "table": "SequenceTimeline",
+      "hidden": false,
+      "freeze_first_column": true,
+      "columns": [
+        {
+          "key": "workflow_id",
+          "header": "Workflow ID",
+          "width": 28,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "order",
+          "header": "Order",
+          "width": 8,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "step_id",
+          "header": "Step ID",
+          "width": 14,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "step_type",
+          "header": "Step type",
+          "width": 10,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "delay_before",
+          "header": "Delay before this step",
+          "width": 20,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "cumulative",
+          "header": "Cumulative time from trigger",
+          "width": 24,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "condition",
+          "header": "Condition (plain language)",
+          "width": 44,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "email_id",
+          "header": "Email ID",
+          "width": 30,
+          "kind": "link",
+          "editable": false
+        },
+        {
+          "key": "subject",
+          "header": "Subject line",
+          "width": 40,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "timing_basis",
+          "header": "Timing basis",
+          "width": 30,
+          "kind": "text",
+          "editable": false
+        }
+      ],
+      "rows": [
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "order": "1",
+          "step_id": "wait_1",
+          "step_type": "wait",
+          "delay_before": "1 hour",
+          "cumulative": "1 hour",
+          "condition": "",
+          "email_id": "",
+          "subject": "",
+          "timing_basis": "Vendor recommendation (KL-2)"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "order": "2",
+          "step_id": "send_1",
+          "step_type": "send",
+          "delay_before": "",
+          "cumulative": "1 hour",
+          "condition": "",
+          "email_id": {
+            "text": "em_abandoned_checkout_1",
+            "sheet": "Email Inventory",
+            "cell": "A2"
+          },
+          "subject": "Your coffee is still in the basket",
+          "timing_basis": ""
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "order": "3",
+          "step_id": "wait_2",
+          "step_type": "wait",
+          "delay_before": "1 day",
+          "cumulative": "1 day 1 hour",
+          "condition": "",
+          "email_id": "",
+          "subject": "",
+          "timing_basis": "Vendor recommendation (KL-2)"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "order": "4",
+          "step_id": "send_2",
+          "step_type": "send",
+          "delay_before": "",
+          "cumulative": "1 day 1 hour",
+          "condition": "",
+          "email_id": {
+            "text": "em_abandoned_checkout_2",
+            "sheet": "Email Inventory",
+            "cell": "A3"
+          },
+          "subject": "Your basket is waiting",
+          "timing_basis": ""
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "order": "5",
+          "step_id": "end",
+          "step_type": "exit",
+          "delay_before": "",
+          "cumulative": "1 day 1 hour",
+          "condition": "Ends the workflow: completed",
+          "email_id": "",
+          "subject": "",
+          "timing_basis": ""
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "order": "1",
+          "step_id": "send_1",
+          "step_type": "send",
+          "delay_before": "",
+          "cumulative": "Immediately",
+          "condition": "",
+          "email_id": {
+            "text": "em_order_confirmation_1",
+            "sheet": "Email Inventory",
+            "cell": "A4"
+          },
+          "subject": "Order {{ order.number }} confirmed",
+          "timing_basis": ""
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "order": "2",
+          "step_id": "end",
+          "step_type": "exit",
+          "delay_before": "",
+          "cumulative": "Immediately",
+          "condition": "Ends the workflow: completed",
+          "email_id": "",
+          "subject": "",
+          "timing_basis": ""
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "order": "1",
+          "step_id": "send_1",
+          "step_type": "send",
+          "delay_before": "",
+          "cumulative": "Immediately",
+          "condition": "",
+          "email_id": {
+            "text": "em_welcome_series_1",
+            "sheet": "Email Inventory",
+            "cell": "A5"
+          },
+          "subject": "Welcome to {{ store.name }}",
+          "timing_basis": ""
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "order": "2",
+          "step_id": "wait_1",
+          "step_type": "wait",
+          "delay_before": "3 days",
+          "cumulative": "3 days",
+          "condition": "",
+          "email_id": "",
+          "subject": "",
+          "timing_basis": "Vendor recommendation (KL-10)"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "order": "3",
+          "step_id": "send_2",
+          "step_type": "send",
+          "delay_before": "",
+          "cumulative": "3 days",
+          "condition": "",
+          "email_id": {
+            "text": "em_welcome_series_2",
+            "sheet": "Email Inventory",
+            "cell": "A6"
+          },
+          "subject": "How your order reaches you",
+          "timing_basis": ""
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "order": "4",
+          "step_id": "wait_2",
+          "step_type": "wait",
+          "delay_before": "1 day",
+          "cumulative": "4 days",
+          "condition": "",
+          "email_id": "",
+          "subject": "",
+          "timing_basis": "Vendor recommendation (KL-10)"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "order": "5",
+          "step_id": "send_3",
+          "step_type": "send",
+          "delay_before": "",
+          "cumulative": "4 days",
+          "condition": "",
+          "email_id": {
+            "text": "em_welcome_series_3",
+            "sheet": "Email Inventory",
+            "cell": "A7"
+          },
+          "subject": "If something is not right",
+          "timing_basis": ""
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "order": "6",
+          "step_id": "end",
+          "step_type": "exit",
+          "delay_before": "",
+          "cumulative": "4 days",
+          "condition": "Ends the workflow: completed",
+          "email_id": "",
+          "subject": "",
+          "timing_basis": ""
+        }
+      ]
+    },
+    {
+      "name": "Email Inventory",
+      "table": "EmailInventory",
+      "hidden": false,
+      "freeze_first_column": true,
+      "columns": [
+        {
+          "key": "email_id",
+          "header": "Email ID",
+          "width": 30,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "workflow",
+          "header": "Workflow",
+          "width": 28,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "purpose",
+          "header": "Purpose",
+          "width": 40,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "legal_class",
+          "header": "Legal class",
+          "width": 14,
+          "kind": "status",
+          "editable": false
+        },
+        {
+          "key": "presentation_tier",
+          "header": "Presentation tier",
+          "width": 12,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "tier_rule_applied",
+          "header": "Tier rule applied",
+          "width": 12,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "language",
+          "header": "Language",
+          "width": 10,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "subject",
+          "header": "Subject",
+          "width": 40,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "preview_text",
+          "header": "Preview text",
+          "width": 44,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "primary_cta",
+          "header": "Primary call to action",
+          "width": 24,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "html_file",
+          "header": "Template: HTML",
+          "width": 14,
+          "kind": "link",
+          "editable": false
+        },
+        {
+          "key": "text_file",
+          "header": "Template: plain text",
+          "width": 14,
+          "kind": "link",
+          "editable": false
+        },
+        {
+          "key": "preview_image",
+          "header": "Template: preview image",
+          "width": 16,
+          "kind": "link",
+          "editable": false
+        },
+        {
+          "key": "html_size_kb",
+          "header": "HTML size (KB)",
+          "width": 10,
+          "kind": "number",
+          "editable": false
+        },
+        {
+          "key": "facts_cited",
+          "header": "Facts cited",
+          "width": 28,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "validation",
+          "header": "Validation",
+          "width": 16,
+          "kind": "status",
+          "editable": false
+        },
+        {
+          "key": "review_status",
+          "header": "Review status",
+          "width": 18,
+          "kind": "review",
+          "editable": true,
+          "validation": [
+            "Not reviewed",
+            "Approved",
+            "Changes requested",
+            "Rejected"
+          ]
+        },
+        {
+          "key": "reviewer_notes",
+          "header": "Reviewer notes",
+          "width": 40,
+          "kind": "review",
+          "editable": true
+        }
+      ],
+      "rows": [
+        {
+          "email_id": "em_abandoned_checkout_1",
+          "workflow": "wf_abandoned_checkout",
+          "purpose": "Remind the shopper what they left and give a direct way back.",
+          "legal_class": "Commercial",
+          "presentation_tier": "T2",
+          "tier_rule_applied": "5",
+          "language": "en",
+          "subject": "Your coffee is still in the basket",
+          "preview_text": "Pick up where you left off. Your items are saved.",
+          "primary_cta": "Return to checkout",
+          "html_file": {
+            "text": "email.html",
+            "path": "../templates/em_abandoned_checkout_1/en/email.html"
+          },
+          "text_file": {
+            "text": "email.txt",
+            "path": "../templates/em_abandoned_checkout_1/en/email.txt"
+          },
+          "preview_image": {
+            "text": "en-390-dark.png",
+            "path": "../previews/em_abandoned_checkout_1/en-390-dark.png"
+          },
+          "html_size_kb": 20.8,
+          "facts_cited": "",
+          "validation": "Pass",
+          "review_status": "Not reviewed",
+          "reviewer_notes": ""
+        },
+        {
+          "email_id": "em_abandoned_checkout_2",
+          "workflow": "wf_abandoned_checkout",
+          "purpose": "A second, shorter reminder that answers a common hesitation about returns.",
+          "legal_class": "Commercial",
+          "presentation_tier": "T2",
+          "tier_rule_applied": "5",
+          "language": "en",
+          "subject": "Your basket is waiting",
+          "preview_text": "Your items are still saved, with our returns policy below.",
+          "primary_cta": "Return to checkout",
+          "html_file": {
+            "text": "email.html",
+            "path": "../templates/em_abandoned_checkout_2/en/email.html"
+          },
+          "text_file": {
+            "text": "email.txt",
+            "path": "../templates/em_abandoned_checkout_2/en/email.txt"
+          },
+          "preview_image": {
+            "text": "en-390-dark.png",
+            "path": "../previews/em_abandoned_checkout_2/en-390-dark.png"
+          },
+          "html_size_kb": 16.5,
+          "facts_cited": "fact_returns_window",
+          "validation": "Pass",
+          "review_status": "Not reviewed",
+          "reviewer_notes": ""
+        },
+        {
+          "email_id": "em_order_confirmation_1",
+          "workflow": "wf_order_confirmation",
+          "purpose": "Confirm that the order was received and show what was bought.",
+          "legal_class": "Transactional",
+          "presentation_tier": "T1",
+          "tier_rule_applied": "2",
+          "language": "en",
+          "subject": "Order {{ order.number }} confirmed",
+          "preview_text": "A summary of what you ordered and a link to its status.",
+          "primary_cta": "View your order",
+          "html_file": {
+            "text": "email.html",
+            "path": "../templates/em_order_confirmation_1/en/email.html"
+          },
+          "text_file": {
+            "text": "email.txt",
+            "path": "../templates/em_order_confirmation_1/en/email.txt"
+          },
+          "preview_image": {
+            "text": "en-390-dark.png",
+            "path": "../previews/em_order_confirmation_1/en-390-dark.png"
+          },
+          "html_size_kb": 21.5,
+          "facts_cited": "",
+          "validation": "Pass",
+          "review_status": "Not reviewed",
+          "reviewer_notes": ""
+        },
+        {
+          "email_id": "em_welcome_series_1",
+          "workflow": "wf_welcome_series",
+          "purpose": "Welcome the new subscriber and say what the roastery does and what emails to expect.",
+          "legal_class": "Commercial",
+          "presentation_tier": "T2",
+          "tier_rule_applied": "5",
+          "language": "en",
+          "subject": "Welcome to {{ store.name }}",
+          "preview_text": "Thanks for signing up. Here is what to expect from our emails.",
+          "primary_cta": "Visit the store",
+          "html_file": {
+            "text": "email.html",
+            "path": "../templates/em_welcome_series_1/en/email.html"
+          },
+          "text_file": {
+            "text": "email.txt",
+            "path": "../templates/em_welcome_series_1/en/email.txt"
+          },
+          "preview_image": {
+            "text": "en-390-dark.png",
+            "path": "../previews/em_welcome_series_1/en-390-dark.png"
+          },
+          "html_size_kb": 16.5,
+          "facts_cited": "",
+          "validation": "Pass",
+          "review_status": "Not reviewed",
+          "reviewer_notes": ""
+        },
+        {
+          "email_id": "em_welcome_series_2",
+          "workflow": "wf_welcome_series",
+          "purpose": "Explain how ordering, dispatch and delivery work, using the published shipping policy.",
+          "legal_class": "Commercial",
+          "presentation_tier": "T2",
+          "tier_rule_applied": "5",
+          "language": "en",
+          "subject": "How your order reaches you",
+          "preview_text": "When we roast, when we ship, and how long delivery takes.",
+          "primary_cta": "Browse the coffee",
+          "html_file": {
+            "text": "email.html",
+            "path": "../templates/em_welcome_series_2/en/email.html"
+          },
+          "text_file": {
+            "text": "email.txt",
+            "path": "../templates/em_welcome_series_2/en/email.txt"
+          },
+          "preview_image": {
+            "text": "en-390-dark.png",
+            "path": "../previews/em_welcome_series_2/en-390-dark.png"
+          },
+          "html_size_kb": 16.9,
+          "facts_cited": "fact_delivery_time_us, fact_dispatch_time",
+          "validation": "Pass",
+          "review_status": "Not reviewed",
+          "reviewer_notes": ""
+        },
+        {
+          "email_id": "em_welcome_series_3",
+          "workflow": "wf_welcome_series",
+          "purpose": "Remove hesitation about a first order by stating the returns policy and how to reach support.",
+          "legal_class": "Commercial",
+          "presentation_tier": "T2",
+          "tier_rule_applied": "5",
+          "language": "en",
+          "subject": "If something is not right",
+          "preview_text": "Our returns policy in plain words, and how to reach us.",
+          "primary_cta": "Visit the store",
+          "html_file": {
+            "text": "email.html",
+            "path": "../templates/em_welcome_series_3/en/email.html"
+          },
+          "text_file": {
+            "text": "email.txt",
+            "path": "../templates/em_welcome_series_3/en/email.txt"
+          },
+          "preview_image": {
+            "text": "en-390-dark.png",
+            "path": "../previews/em_welcome_series_3/en-390-dark.png"
+          },
+          "html_size_kb": 16.9,
+          "facts_cited": "fact_returns_opened, fact_returns_window, fact_support_email",
+          "validation": "Pass",
+          "review_status": "Not reviewed",
+          "reviewer_notes": ""
+        }
+      ]
+    },
+    {
+      "name": "Triggers and Conditions",
+      "table": "TriggersAndConditions",
+      "hidden": false,
+      "freeze_first_column": true,
+      "columns": [
+        {
+          "key": "workflow_id",
+          "header": "Workflow ID",
+          "width": 28,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "rule_type",
+          "header": "Rule type",
+          "width": 14,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "rule_plain",
+          "header": "Rule (plain language)",
+          "width": 60,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "rule_canonical",
+          "header": "Rule (canonical)",
+          "width": 60,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "events_involved",
+          "header": "Events involved",
+          "width": 30,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "evaluated",
+          "header": "Evaluated",
+          "width": 18,
+          "kind": "text",
+          "editable": false
+        }
+      ],
+      "rows": [
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "rule_type": "Trigger",
+          "rule_plain": "A checkout is abandoned (derived: \"A checkout is started\" without \"An order is placed\")",
+          "rule_canonical": "{\"event\":\"checkout.abandoned\",\"subject\":\"checkout\",\"availability\":\"native\",\"derivation\":{\"from\":\"checkout.started\",\"absent\":\"order.placed\"}}",
+          "events_involved": "checkout.abandoned, checkout.started, order.placed",
+          "evaluated": "Once at entry"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "rule_type": "Entry filter",
+          "rule_plain": "Checkout line items count is greater than 0",
+          "rule_canonical": "{\"all\":[{\"fact\":\"checkout.line_items_count\",\"op\":\"gt\",\"value\":0}]}",
+          "events_involved": "",
+          "evaluated": "Once at entry"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "rule_type": "Guard",
+          "rule_plain": "Consent marketing email is true and recipient suppressed is false",
+          "rule_canonical": "{\"all\":[{\"fact\":\"consent.marketing_email\",\"op\":\"eq\",\"value\":true},{\"fact\":\"recipient.suppressed\",\"op\":\"eq\",\"value\":false}]}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "rule_type": "Exit",
+          "rule_plain": "The shopper completed an order. — \"An order is placed\" happened since the trigger (matching customer email = checkout email) (outcome: converted)",
+          "rule_canonical": "{\"id\":\"order_placed\",\"description\":\"The shopper completed an order.\",\"when\":{\"event_occurred\":{\"event\":\"order.placed\",\"since\":\"trigger_time\",\"match\":{\"customer.email\":\"$checkout.email\"}}},\"outcome\":\"converted\"}",
+          "events_involved": "order.placed",
+          "evaluated": "Before every step"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "rule_type": "Exit",
+          "rule_plain": "All items in the checkout are out of stock. — Checkout all items unavailable is true (outcome: cancelled)",
+          "rule_canonical": "{\"id\":\"items_unavailable\",\"description\":\"All items in the checkout are out of stock.\",\"when\":{\"fact\":\"checkout.all_items_unavailable\",\"op\":\"eq\",\"value\":true},\"outcome\":\"cancelled\"}",
+          "events_involved": "",
+          "evaluated": "Before every step"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "rule_type": "Suppression",
+          "rule_plain": "Never sent to recipients who are unsubscribed, bounced, complained",
+          "rule_canonical": "{\"states\":[\"unsubscribed\",\"bounced\",\"complained\"]}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "rule_type": "Re-entry",
+          "rule_plain": "Enters once per checkout; duplicates detected by checkout id",
+          "rule_canonical": "{\"dedupe_key\":\"checkout.id\",\"reentry\":{\"policy\":\"once_per_subject\",\"scope\":\"subject\"}}",
+          "events_involved": "",
+          "evaluated": "Once at entry"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "rule_type": "Frequency",
+          "rule_plain": "Respects the global frequency cap; at least 16 hours between marketing emails",
+          "rule_canonical": "{\"respect_global_cap\":true,\"min_gap_between_marketing_emails\":\"PT16H\"}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "rule_type": "Send window",
+          "rule_plain": "Mon–Sun 08:00–21:00, recipient's time zone (fallback America/Los_Angeles)",
+          "rule_canonical": "{\"timezone\":\"recipient\",\"fallback_timezone\":\"America/Los_Angeles\",\"allowed\":[{\"days\":[\"mon\",\"tue\",\"wed\",\"thu\",\"fri\",\"sat\",\"sun\"],\"from\":\"08:00\",\"to\":\"21:00\"}]}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "rule_type": "Trigger",
+          "rule_plain": "An order is placed",
+          "rule_canonical": "{\"event\":\"order.placed\",\"subject\":\"order\",\"availability\":\"native\"}",
+          "events_involved": "order.placed",
+          "evaluated": "Once at entry"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "rule_type": "Guard",
+          "rule_plain": "Recipient suppressed is false",
+          "rule_canonical": "{\"all\":[{\"fact\":\"recipient.suppressed\",\"op\":\"eq\",\"value\":false}]}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "rule_type": "Suppression",
+          "rule_plain": "Never sent to recipients who are bounced. Transactional: marketing unsubscribes do not suppress this email.",
+          "rule_canonical": "{\"states\":[\"bounced\"],\"note\":\"Transactional: marketing unsubscribes do not suppress this email.\"}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "rule_type": "Re-entry",
+          "rule_plain": "Can enter again every time the trigger fires (per order); duplicates detected by order id",
+          "rule_canonical": "{\"dedupe_key\":\"order.id\",\"reentry\":{\"policy\":\"always\",\"scope\":\"subject\"}}",
+          "events_involved": "",
+          "evaluated": "Once at entry"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "rule_type": "Trigger",
+          "rule_plain": "A customer subscribes to marketing email",
+          "rule_canonical": "{\"event\":\"customer.subscribed\",\"subject\":\"customer\",\"availability\":\"native\"}",
+          "events_involved": "customer.subscribed",
+          "evaluated": "Once at entry"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "rule_type": "Guard",
+          "rule_plain": "Consent marketing email is true and recipient suppressed is false",
+          "rule_canonical": "{\"all\":[{\"fact\":\"consent.marketing_email\",\"op\":\"eq\",\"value\":true},{\"fact\":\"recipient.suppressed\",\"op\":\"eq\",\"value\":false}]}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "rule_type": "Exit",
+          "rule_plain": "The subscriber unsubscribed. — \"A customer unsubscribes from marketing email\" happened since entering the workflow (matching customer id = customer id) (outcome: unsubscribed)",
+          "rule_canonical": "{\"id\":\"unsubscribed\",\"description\":\"The subscriber unsubscribed.\",\"when\":{\"event_occurred\":{\"event\":\"customer.unsubscribed\",\"since\":\"run_start\",\"match\":{\"customer.id\":\"$customer.id\"}}},\"outcome\":\"unsubscribed\"}",
+          "events_involved": "customer.unsubscribed",
+          "evaluated": "Before every step"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "rule_type": "Suppression",
+          "rule_plain": "Never sent to recipients who are unsubscribed, bounced, complained",
+          "rule_canonical": "{\"states\":[\"unsubscribed\",\"bounced\",\"complained\"]}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "rule_type": "Re-entry",
+          "rule_plain": "Enters once per customer; duplicates detected by customer id",
+          "rule_canonical": "{\"dedupe_key\":\"customer.id\",\"reentry\":{\"policy\":\"once_per_subject\",\"scope\":\"customer\"}}",
+          "events_involved": "",
+          "evaluated": "Once at entry"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "rule_type": "Frequency",
+          "rule_plain": "Respects the global frequency cap; at least 16 hours between marketing emails",
+          "rule_canonical": "{\"respect_global_cap\":true,\"min_gap_between_marketing_emails\":\"PT16H\"}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "rule_type": "Send window",
+          "rule_plain": "Mon–Sun 08:00–21:00, recipient's time zone (fallback America/Los_Angeles)",
+          "rule_canonical": "{\"timezone\":\"recipient\",\"fallback_timezone\":\"America/Los_Angeles\",\"allowed\":[{\"days\":[\"mon\",\"tue\",\"wed\",\"thu\",\"fri\",\"sat\",\"sun\"],\"from\":\"08:00\",\"to\":\"21:00\"}]}",
+          "events_involved": "",
+          "evaluated": "Before every send"
+        }
+      ]
+    },
+    {
+      "name": "Personalization Variables",
+      "table": "PersonalizationVariables",
+      "hidden": false,
+      "freeze_first_column": true,
+      "columns": [
+        {
+          "key": "workflow_id",
+          "header": "Workflow ID",
+          "width": 28,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "variable",
+          "header": "Variable",
+          "width": 30,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "type",
+          "header": "Type",
+          "width": 10,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "required",
+          "header": "Required",
+          "width": 10,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "fallback",
+          "header": "Fallback",
+          "width": 16,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "data_source",
+          "header": "Data source",
+          "width": 18,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "personal_data",
+          "header": "Personal data",
+          "width": 14,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "used_in",
+          "header": "Used in (email IDs)",
+          "width": 34,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "target_platform_name",
+          "header": "Target platform name",
+          "width": 30,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "example",
+          "header": "Example value",
+          "width": 40,
+          "kind": "text",
+          "editable": false
+        }
+      ],
+      "rows": [
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "checkout.all_items_unavailable",
+          "type": "boolean",
+          "required": "No",
+          "fallback": "",
+          "data_source": "computed",
+          "personal_data": "none",
+          "used_in": "",
+          "target_platform_name": "",
+          "example": "false"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "checkout.email",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "personal",
+          "used_in": "",
+          "target_platform_name": "",
+          "example": "sam@example.test"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "checkout.id",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "none",
+          "used_in": "",
+          "target_platform_name": "",
+          "example": "chk_1001"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "checkout.line_items",
+          "type": "array",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "none",
+          "used_in": "em_abandoned_checkout_1",
+          "target_platform_name": "",
+          "example": "[{\"title\":\"Example product\",\"image_url\":\"https://example-store.test/cdn/product.png\",\"price\":14.5,\"quantity\":1}]"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "checkout.line_items_count",
+          "type": "number",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "none",
+          "used_in": "",
+          "target_platform_name": "",
+          "example": "1"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "checkout.recovery_url",
+          "type": "url",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "personal",
+          "used_in": "em_abandoned_checkout_1, em_abandoned_checkout_2",
+          "target_platform_name": "",
+          "example": "https://example-store.test/checkouts/abc/recover"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "checkout.total_price",
+          "type": "money",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "none",
+          "used_in": "",
+          "target_platform_name": "",
+          "example": "14.5"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "customer.email",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "customer profile",
+          "personal_data": "personal",
+          "used_in": "",
+          "target_platform_name": "",
+          "example": "sam@example.test"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "customer.first_name",
+          "type": "string",
+          "required": "No",
+          "fallback": "there",
+          "data_source": "customer profile",
+          "personal_data": "personal",
+          "used_in": "em_abandoned_checkout_1, em_abandoned_checkout_2",
+          "target_platform_name": "",
+          "example": "Sam"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "preferences_url",
+          "type": "url",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "computed",
+          "personal_data": "personal",
+          "used_in": "em_abandoned_checkout_1, em_abandoned_checkout_2",
+          "target_platform_name": "",
+          "example": "https://example-store.test/preferences?t=abc"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "store.name",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "store",
+          "personal_data": "none",
+          "used_in": "em_abandoned_checkout_1, em_abandoned_checkout_2",
+          "target_platform_name": "",
+          "example": "Northwind Coffee"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "store.postal_address",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "store",
+          "personal_data": "none",
+          "used_in": "em_abandoned_checkout_1, em_abandoned_checkout_2",
+          "target_platform_name": "",
+          "example": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA"
+        },
+        {
+          "workflow_id": "wf_abandoned_checkout",
+          "variable": "unsubscribe_url",
+          "type": "url",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "computed",
+          "personal_data": "personal",
+          "used_in": "em_abandoned_checkout_1, em_abandoned_checkout_2",
+          "target_platform_name": "",
+          "example": "https://example-store.test/unsubscribe?t=abc"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "variable": "customer.first_name",
+          "type": "string",
+          "required": "No",
+          "fallback": "there",
+          "data_source": "customer profile",
+          "personal_data": "personal",
+          "used_in": "em_order_confirmation_1",
+          "target_platform_name": "",
+          "example": "Sam"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "variable": "order.id",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "none",
+          "used_in": "",
+          "target_platform_name": "",
+          "example": "ord_5001"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "variable": "order.line_items",
+          "type": "array",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "none",
+          "used_in": "em_order_confirmation_1",
+          "target_platform_name": "",
+          "example": "[{\"title\":\"Example product\",\"image_url\":\"https://example-store.test/cdn/product.png\",\"price\":14.5,\"quantity\":1}]"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "variable": "order.number",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "none",
+          "used_in": "em_order_confirmation_1",
+          "target_platform_name": "",
+          "example": "#1042"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "variable": "order.status_url",
+          "type": "url",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "personal",
+          "used_in": "em_order_confirmation_1",
+          "target_platform_name": "",
+          "example": "https://example-store.test/orders/abc/status"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "variable": "order.total_price",
+          "type": "money",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "event",
+          "personal_data": "none",
+          "used_in": "em_order_confirmation_1",
+          "target_platform_name": "",
+          "example": "29"
+        },
+        {
+          "workflow_id": "wf_order_confirmation",
+          "variable": "store.name",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "store",
+          "personal_data": "none",
+          "used_in": "em_order_confirmation_1",
+          "target_platform_name": "",
+          "example": "Northwind Coffee"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "variable": "customer.first_name",
+          "type": "string",
+          "required": "No",
+          "fallback": "there",
+          "data_source": "customer profile",
+          "personal_data": "personal",
+          "used_in": "em_welcome_series_1, em_welcome_series_2, em_welcome_series_3",
+          "target_platform_name": "",
+          "example": "Sam"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "variable": "customer.id",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "customer profile",
+          "personal_data": "personal",
+          "used_in": "",
+          "target_platform_name": "",
+          "example": "cus_1001"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "variable": "preferences_url",
+          "type": "url",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "computed",
+          "personal_data": "personal",
+          "used_in": "em_welcome_series_1, em_welcome_series_2, em_welcome_series_3",
+          "target_platform_name": "",
+          "example": "https://example-store.test/preferences?t=abc"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "variable": "store.name",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "store",
+          "personal_data": "none",
+          "used_in": "em_welcome_series_1, em_welcome_series_2, em_welcome_series_3",
+          "target_platform_name": "",
+          "example": "Northwind Coffee"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "variable": "store.postal_address",
+          "type": "string",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "store",
+          "personal_data": "none",
+          "used_in": "em_welcome_series_1, em_welcome_series_2, em_welcome_series_3",
+          "target_platform_name": "",
+          "example": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "variable": "store.url",
+          "type": "url",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "store",
+          "personal_data": "none",
+          "used_in": "em_welcome_series_1, em_welcome_series_2, em_welcome_series_3",
+          "target_platform_name": "",
+          "example": "http://localhost:4173/"
+        },
+        {
+          "workflow_id": "wf_welcome_series",
+          "variable": "unsubscribe_url",
+          "type": "url",
+          "required": "Yes",
+          "fallback": "",
+          "data_source": "computed",
+          "personal_data": "personal",
+          "used_in": "em_welcome_series_1, em_welcome_series_2, em_welcome_series_3",
+          "target_platform_name": "",
+          "example": "https://example-store.test/unsubscribe?t=abc"
+        }
+      ]
+    },
+    {
+      "name": "Brand Design Tokens",
+      "table": "BrandDesignTokens",
+      "hidden": false,
+      "freeze_first_column": true,
+      "columns": [
+        {
+          "key": "token",
+          "header": "Token",
+          "width": 30,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "group",
+          "header": "Group",
+          "width": 12,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "email_value",
+          "header": "Email value",
+          "width": 34,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "swatch",
+          "header": "Swatch",
+          "width": 10,
+          "kind": "swatch",
+          "editable": false
+        },
+        {
+          "key": "website_value",
+          "header": "Website value",
+          "width": 40,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "transformation",
+          "header": "Transformation",
+          "width": 44,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "contrast_ratio",
+          "header": "Contrast ratio",
+          "width": 36,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "confidence",
+          "header": "Confidence",
+          "width": 12,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "status",
+          "header": "Status",
+          "width": 20,
+          "kind": "status",
+          "editable": false
+        }
+      ],
+      "rows": [
+        {
+          "token": "border.width",
+          "group": "border",
+          "email_value": "1px",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "button.letterSpacing",
+          "group": "button",
+          "email_value": "0px",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "button.paddingX",
+          "group": "button",
+          "email_value": "28px",
+          "swatch": "",
+          "website_value": "button.padding: 14px 28px",
+          "transformation": "second value of \"14px 28px\"",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "button.paddingY",
+          "group": "button",
+          "email_value": "14px",
+          "swatch": "",
+          "website_value": "button.padding: 14px 28px",
+          "transformation": "first value of \"14px 28px\"; on the 4 px grid within 2 px",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "button.textTransform",
+          "group": "button",
+          "email_value": "none",
+          "swatch": "",
+          "website_value": "button.transform: none",
+          "transformation": "kept",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.accent.default",
+          "group": "color",
+          "email_value": "#b74b21",
+          "swatch": "#b74b21",
+          "website_value": "color.accent.badge: #b74b21",
+          "transformation": "oklch → hex",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.action.primary.fill",
+          "group": "color",
+          "email_value": "#1e3a8a",
+          "swatch": "#1e3a8a",
+          "website_value": "color.action.primary: #1e3a8a",
+          "transformation": "rgb → hex",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "color.action.primary.text",
+          "group": "color",
+          "email_value": "#ffffff",
+          "swatch": "#ffffff",
+          "website_value": "color.action.primaryText: #ffffff",
+          "transformation": "rgb → hex",
+          "contrast_ratio": "10.35:1 against color.action.primary.fill (minimum 4.5:1)",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "color.action.secondary.border",
+          "group": "color",
+          "email_value": "#1e3a8a",
+          "swatch": "#1e3a8a",
+          "website_value": "color.action.primary: #1e3a8a",
+          "transformation": "rgb → hex",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "color.action.secondary.text",
+          "group": "color",
+          "email_value": "#1e3a8a",
+          "swatch": "#1e3a8a",
+          "website_value": "color.action.primary: #1e3a8a",
+          "transformation": "rgb → hex; outlined secondary button uses the action colour",
+          "contrast_ratio": "10.35:1 against color.surface.content (minimum 4.5:1)",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "color.border.default",
+          "group": "color",
+          "email_value": "#e4e5e7",
+          "swatch": "#e4e5e7",
+          "website_value": "color.border.card: #e4e5e7",
+          "transformation": "alpha flattened against #ffffff → hex",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.action.primary.fill",
+          "group": "color",
+          "email_value": "#2563eb",
+          "swatch": "#2563eb",
+          "website_value": "color.action.primary: #1e3a8a",
+          "transformation": "brand blue lightened for dark surfaces",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.action.primary.text",
+          "group": "color",
+          "email_value": "#ffffff",
+          "swatch": "#ffffff",
+          "website_value": "color.action.primaryText: #ffffff",
+          "transformation": "white kept; checked against the dark-mode fill",
+          "contrast_ratio": "5.16:1 against color.dark.action.primary.fill (minimum 4.5:1)",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.border.default",
+          "group": "color",
+          "email_value": "#374151",
+          "swatch": "#374151",
+          "website_value": "",
+          "transformation": "default dark palette: grey rule",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.surface.content",
+          "group": "color",
+          "email_value": "#1f2937",
+          "swatch": "#1f2937",
+          "website_value": "",
+          "transformation": "default dark palette: raised dark surface",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.surface.footer",
+          "group": "color",
+          "email_value": "#111827",
+          "swatch": "#111827",
+          "website_value": "",
+          "transformation": "default dark palette: footer matches page",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.surface.page",
+          "group": "color",
+          "email_value": "#111827",
+          "swatch": "#111827",
+          "website_value": "",
+          "transformation": "default dark palette: near-black page",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.text.body",
+          "group": "color",
+          "email_value": "#e5e7eb",
+          "swatch": "#e5e7eb",
+          "website_value": "",
+          "transformation": "default dark palette: light grey body text",
+          "contrast_ratio": "11.85:1 against color.dark.surface.content (minimum 4.5:1)",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.text.footer",
+          "group": "color",
+          "email_value": "#9ca3af",
+          "swatch": "#9ca3af",
+          "website_value": "",
+          "transformation": "default dark palette: grey footer text",
+          "contrast_ratio": "6.98:1 against color.dark.surface.footer (minimum 4.5:1)",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.text.heading",
+          "group": "color",
+          "email_value": "#f9fafb",
+          "swatch": "#f9fafb",
+          "website_value": "",
+          "transformation": "default dark palette: near-white headings",
+          "contrast_ratio": "14.04:1 against color.dark.surface.content (minimum 4.5:1)",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.text.link",
+          "group": "color",
+          "email_value": "#93c5fd",
+          "swatch": "#93c5fd",
+          "website_value": "color.text.link: #1e3a8a",
+          "transformation": "brand blue lightened for dark surfaces",
+          "contrast_ratio": "8.14:1 against color.dark.surface.content (minimum 4.5:1)",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.dark.text.muted",
+          "group": "color",
+          "email_value": "#9ca3af",
+          "swatch": "#9ca3af",
+          "website_value": "",
+          "transformation": "default dark palette: mid grey secondary text",
+          "contrast_ratio": "5.78:1 against color.dark.surface.content (minimum 4.5:1)",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "color.surface.content",
+          "group": "color",
+          "email_value": "#ffffff",
+          "swatch": "#ffffff",
+          "website_value": "color.surface.page: #ffffff",
+          "transformation": "rgb → hex",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "color.surface.footer",
+          "group": "color",
+          "email_value": "#f6f6f7",
+          "swatch": "#f6f6f7",
+          "website_value": "color.surface.footer: #f6f6f7",
+          "transformation": "alpha flattened against #ffffff → hex",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.surface.page",
+          "group": "color",
+          "email_value": "#f3f4f6",
+          "swatch": "#f3f4f6",
+          "website_value": "color.surface.band: #f3f4f6",
+          "transformation": "rgb → hex; the site's pale band used as the page behind the content column",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.text.body",
+          "group": "color",
+          "email_value": "#1f2937",
+          "swatch": "#1f2937",
+          "website_value": "color.text.body: #1f2937",
+          "transformation": "rgb → hex",
+          "contrast_ratio": "14.67:1 against color.surface.content (minimum 4.5:1)",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "color.text.footer",
+          "group": "color",
+          "email_value": "#3f4854",
+          "swatch": "#3f4854",
+          "website_value": "color.text.footer: #3f4854",
+          "transformation": "alpha flattened against #f6f6f7 → hex",
+          "contrast_ratio": "8.57:1 against color.surface.footer (minimum 4.5:1)",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.text.heading",
+          "group": "color",
+          "email_value": "#111827",
+          "swatch": "#111827",
+          "website_value": "color.text.heading: #111827",
+          "transformation": "rgb → hex",
+          "contrast_ratio": "17.73:1 against color.surface.content (minimum 4.5:1)",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "color.text.link",
+          "group": "color",
+          "email_value": "#1e3a8a",
+          "swatch": "#1e3a8a",
+          "website_value": "color.text.link: #1e3a8a",
+          "transformation": "rgb → hex",
+          "contrast_ratio": "10.35:1 against color.surface.content (minimum 4.5:1)",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "color.text.muted",
+          "group": "color",
+          "email_value": "#6b7280",
+          "swatch": "#6b7280",
+          "website_value": "",
+          "transformation": "default: mid grey secondary text",
+          "contrast_ratio": "4.83:1 against color.surface.content (minimum 4.5:1)",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "font.body",
+          "group": "font",
+          "email_value": "Inter, Helvetica Neue, Helvetica, Arial, sans-serif",
+          "swatch": "",
+          "website_value": "font.body: Inter, Helvetica Neue, Helvetica, Arial, sans-serif",
+          "transformation": "web font kept first; grotesque sans system stack as on the site; generic sans-serif",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "font.heading",
+          "group": "font",
+          "email_value": "Fraunces, Georgia, Times New Roman, serif",
+          "swatch": "",
+          "website_value": "font.heading: Fraunces, Georgia, serif",
+          "transformation": "web font kept first; transitional serif system stack appended (Georgia, Times New Roman); generic serif",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "layout.buttonAlign",
+          "group": "layout",
+          "email_value": "left",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "layout.buttonWidth",
+          "group": "layout",
+          "email_value": "auto",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "layout.contentWidth",
+          "group": "layout",
+          "email_value": "600px",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default: email content width",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "layout.headerAlign",
+          "group": "layout",
+          "email_value": "left",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "layout.heroPattern",
+          "group": "layout",
+          "email_value": "color_band",
+          "swatch": "",
+          "website_value": "layout.heroPattern: colour band, left-aligned headline, no image",
+          "transformation": "site hero is a pale colour band with a left-aligned headline and no image",
+          "contrast_ratio": "",
+          "confidence": "low",
+          "status": "Needs confirmation"
+        },
+        {
+          "token": "layout.textAlign",
+          "group": "layout",
+          "email_value": "left",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "lineHeight.body",
+          "group": "lineHeight",
+          "email_value": "24px",
+          "swatch": "",
+          "website_value": "lineHeight.body: 1.5",
+          "transformation": "ratio 1.5 × 16 px → 24 px",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "lineHeight.heading",
+          "group": "lineHeight",
+          "email_value": "34px",
+          "swatch": "",
+          "website_value": "lineHeight.heading: 1.2",
+          "transformation": "ratio 1.2 × 28 px → 34 px",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "logo.alt",
+          "group": "logo",
+          "email_value": "Northwind Coffee",
+          "swatch": "",
+          "website_value": "logo.primary: site/assets/logo-header.png",
+          "transformation": "alt text from the header image",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "logo.darkSafe",
+          "group": "logo",
+          "email_value": "true",
+          "swatch": "",
+          "website_value": "logo.primary: site/assets/logo-header.png",
+          "transformation": "opaque block with its own background; survives colour inversion",
+          "contrast_ratio": "",
+          "confidence": "low",
+          "status": "Needs confirmation"
+        },
+        {
+          "token": "logo.file",
+          "group": "logo",
+          "email_value": "site/assets/logo-header.png",
+          "swatch": "",
+          "website_value": "logo.primary: site/assets/logo-header.png",
+          "transformation": "saved raster file from the site header (PNG, 240 × 64)",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "logo.height",
+          "group": "logo",
+          "email_value": "32px",
+          "swatch": "",
+          "website_value": "logo.primary: site/assets/logo-header.png",
+          "transformation": "display height = half of the 64 px source (2×)",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "logo.needsHosting",
+          "group": "logo",
+          "email_value": "true",
+          "swatch": "",
+          "website_value": "logo.primary: site/assets/logo-header.png",
+          "transformation": "needs a public HTTPS URL before it can be used in email",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "logo.src",
+          "group": "logo",
+          "email_value": "",
+          "swatch": "",
+          "website_value": "logo.primary: site/assets/logo-header.png",
+          "transformation": "the site serves the logo over http://localhost only; no public HTTPS URL yet, so templates use the text wordmark",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "logo.width",
+          "group": "logo",
+          "email_value": "120px",
+          "swatch": "",
+          "website_value": "logo.primary: site/assets/logo-header.png",
+          "transformation": "display width = half of the 240 px source (2×)",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "radius.button",
+          "group": "radius",
+          "email_value": "6px",
+          "swatch": "",
+          "website_value": "radius.button: 6px",
+          "transformation": "kept; square in Outlook on Windows unless the VML button is used",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "radius.card",
+          "group": "radius",
+          "email_value": "8px",
+          "swatch": "",
+          "website_value": "radius.card: 8px",
+          "transformation": "kept",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "radius.image",
+          "group": "radius",
+          "email_value": "4px",
+          "swatch": "",
+          "website_value": "radius.input: 4px",
+          "transformation": "small-element radius reused for images",
+          "contrast_ratio": "",
+          "confidence": "low",
+          "status": "Needs confirmation"
+        },
+        {
+          "token": "size.body",
+          "group": "size",
+          "email_value": "16px",
+          "swatch": "",
+          "website_value": "size.body: 16px",
+          "transformation": "kept as px (within 14–18 px)",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "size.h1",
+          "group": "size",
+          "email_value": "28px",
+          "swatch": "",
+          "website_value": "size.h1: 40px",
+          "transformation": "40 px on the site; reduced to 28 px for a 600 px email column",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "size.h2",
+          "group": "size",
+          "email_value": "22px",
+          "swatch": "",
+          "website_value": "size.h2: 28px",
+          "transformation": "28 px on the site; reduced to 22 px for a 600 px email column",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "size.h3",
+          "group": "size",
+          "email_value": "18px",
+          "swatch": "",
+          "website_value": "size.h3: 18px",
+          "transformation": "kept as px",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "size.small",
+          "group": "size",
+          "email_value": "14px",
+          "swatch": "",
+          "website_value": "size.small: 14px",
+          "transformation": "kept as px",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "space.lg",
+          "group": "space",
+          "email_value": "24px",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default: 4 px grid",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "space.md",
+          "group": "space",
+          "email_value": "16px",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default: 4 px grid",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "space.sm",
+          "group": "space",
+          "email_value": "8px",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default: 4 px grid",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "space.xl",
+          "group": "space",
+          "email_value": "32px",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default: 4 px grid",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "space.xs",
+          "group": "space",
+          "email_value": "4px",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default: 4 px grid",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "weight.body",
+          "group": "weight",
+          "email_value": "400",
+          "swatch": "",
+          "website_value": "weight.body: 400",
+          "transformation": "computed weight kept",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        },
+        {
+          "token": "weight.bold",
+          "group": "weight",
+          "email_value": "600",
+          "swatch": "",
+          "website_value": "",
+          "transformation": "default",
+          "contrast_ratio": "",
+          "confidence": "default",
+          "status": "OK"
+        },
+        {
+          "token": "weight.button",
+          "group": "weight",
+          "email_value": "600",
+          "swatch": "",
+          "website_value": "button.weight: 600",
+          "transformation": "computed weight kept",
+          "contrast_ratio": "",
+          "confidence": "medium",
+          "status": "OK"
+        },
+        {
+          "token": "weight.heading",
+          "group": "weight",
+          "email_value": "600",
+          "swatch": "",
+          "website_value": "weight.heading: 600",
+          "transformation": "computed weight kept",
+          "contrast_ratio": "",
+          "confidence": "high",
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "Integration Requirements",
+      "table": "IntegrationRequirements",
+      "hidden": false,
+      "freeze_first_column": true,
+      "columns": [
+        {
+          "key": "requirement",
+          "header": "Requirement",
+          "width": 50,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "needed_by",
+          "header": "Needed by (workflows)",
+          "width": 34,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "availability",
+          "header": "Availability on target",
+          "width": 18,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "platform_source",
+          "header": "Platform source",
+          "width": 44,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "work_required",
+          "header": "Work required",
+          "width": 50,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "owner",
+          "header": "Owner",
+          "width": 24,
+          "kind": "review",
+          "editable": true,
+          "validation": [
+            "Not assigned",
+            "Store operator",
+            "Developer or integrator",
+            "Email platform admin"
+          ]
+        },
+        {
+          "key": "status",
+          "header": "Status",
+          "width": 16,
+          "kind": "review",
+          "editable": true,
+          "validation": [
+            "Not started",
+            "In progress",
+            "Done",
+            "Not applicable"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "requirement": "Capability: delay",
+          "needed_by": "wf_abandoned_checkout, wf_welcome_series",
+          "availability": "unknown",
+          "platform_source": "",
+          "work_required": "Confirm with the target platform",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Capability: event_based_exit",
+          "needed_by": "wf_abandoned_checkout, wf_welcome_series",
+          "availability": "unknown",
+          "platform_source": "",
+          "work_required": "Confirm with the target platform",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Capability: marketing_consent_state",
+          "needed_by": "wf_abandoned_checkout, wf_welcome_series",
+          "availability": "native",
+          "platform_source": "yes",
+          "work_required": "None — supported by the platform",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Capability: transactional_send",
+          "needed_by": "wf_order_confirmation",
+          "availability": "unknown",
+          "platform_source": "",
+          "work_required": "Confirm with the target platform",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Event: checkout.abandoned — A checkout is abandoned",
+          "needed_by": "wf_abandoned_checkout",
+          "availability": "native",
+          "platform_source": "Flow \"Customer abandons checkout\" (10 minutes after email capture)",
+          "work_required": "None — available on the platform",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Event: checkout.started — A checkout is started",
+          "needed_by": "wf_abandoned_checkout",
+          "availability": "native",
+          "platform_source": "webhook checkouts/create",
+          "work_required": "None — available on the platform",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Event: customer.subscribed — A customer subscribes to marketing email",
+          "needed_by": "wf_welcome_series",
+          "availability": "native",
+          "platform_source": "webhook customers_email_marketing_consent/update; Flow \"Customer subscribed to email marketing\"",
+          "work_required": "None — available on the platform",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Event: customer.unsubscribed — A customer unsubscribes from marketing email",
+          "needed_by": "wf_welcome_series",
+          "availability": "unknown",
+          "platform_source": "",
+          "work_required": "Confirm availability on the target platform",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Event: order.placed — An order is placed",
+          "needed_by": "wf_abandoned_checkout, wf_order_confirmation",
+          "availability": "native",
+          "platform_source": "webhook orders/create; Flow \"Order created\"",
+          "work_required": "None — available on the platform",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Manual task: Public HTTPS URL for the logo image (the site serves it over http://localhost only)",
+          "needed_by": "",
+          "availability": "",
+          "platform_source": "",
+          "work_required": "To be done by the owner before launch",
+          "owner": "Not assigned",
+          "status": "Not started"
+        },
+        {
+          "requirement": "Manual task: The recovery URL must be supplied by the commerce platform.",
+          "needed_by": "wf_abandoned_checkout",
+          "availability": "",
+          "platform_source": "",
+          "work_required": "To be done by the owner before launch",
+          "owner": "Not assigned",
+          "status": "Not started"
+        }
+      ]
+    },
+    {
+      "name": "Validation Results",
+      "table": "ValidationResults",
+      "hidden": false,
+      "freeze_first_column": true,
+      "columns": [
+        {
+          "key": "finding_id",
+          "header": "Finding ID",
+          "width": 34,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "check_id",
+          "header": "Check ID",
+          "width": 12,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "severity",
+          "header": "Severity",
+          "width": 12,
+          "kind": "status",
+          "editable": false
+        },
+        {
+          "key": "area",
+          "header": "Area",
+          "width": 14,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "artifact",
+          "header": "Artifact",
+          "width": 44,
+          "kind": "link",
+          "editable": false
+        },
+        {
+          "key": "what",
+          "header": "What was found",
+          "width": 60,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "fix",
+          "header": "Recommended fix",
+          "width": 60,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "blocks_deployment",
+          "header": "Blocks deployment",
+          "width": 12,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "resolution_status",
+          "header": "Resolution status",
+          "width": 18,
+          "kind": "review",
+          "editable": true,
+          "validation": [
+            "Open",
+            "Fixed",
+            "Accepted risk",
+            "Not applicable"
+          ],
+          "validation_by": {
+            "key": "severity",
+            "values": {
+              "critical": [
+                "Open",
+                "Fixed",
+                "Not applicable"
+              ]
+            }
+          }
+        }
+      ],
+      "rows": [
+        {
+          "finding_id": "AUD-03:workflows:8dcb",
+          "check_id": "AUD-03",
+          "severity": "info",
+          "area": "workflow",
+          "artifact": {
+            "text": "workflows",
+            "path": "../workflows"
+          },
+          "what": "Frequency simulation over 3 workflow(s): a customer who triggers every workflow at the same moment could receive up to 3 email(s) in 24 hours, 2 of them commercial — wf_abandoned_checkout (+1 h); wf_order_confirmation (at once); wf_welcome_series (at once). The declared minimum gap between marketing emails (PT16H) implies at most 2 commercial email(s) in 24 hours. Guards, exit conditions, send windows and the platform's own cap are not applied in this estimate. (at frequency simulation)",
+          "fix": "",
+          "blocks_deployment": "No",
+          "resolution_status": "Open"
+        },
+        {
+          "finding_id": "TOK-07:email.tokens.json:272a",
+          "check_id": "TOK-07",
+          "severity": "warning",
+          "area": "tokens",
+          "artifact": {
+            "text": "design/email.tokens.json",
+            "path": "../design/email.tokens.json"
+          },
+          "what": "button boundary: fill against content surface (dark palette): #2563eb against #1f2937 is 2.84:1 (guide 3:1). (at /color/dark/action/primary/fill)",
+          "fix": "Check this combination in the preview; adjust if the element is hard to see.",
+          "blocks_deployment": "No",
+          "resolution_status": "Open"
+        },
+        {
+          "finding_id": "TOK-09:email.tokens.json:f1f6",
+          "check_id": "TOK-09",
+          "severity": "info",
+          "area": "tokens",
+          "artifact": {
+            "text": "design/email.tokens.json",
+            "path": "../design/email.tokens.json"
+          },
+          "what": "25 token(s) have default or low confidence and need operator confirmation: color.text.muted (default), color.dark.surface.page (default), color.dark.surface.content (default), color.dark.surface.footer (default), color.dark.text.body (default), color.dark.text.heading (default), color.dark.text.muted (default), color.dark.text.footer (default), color.dark.border.default (default), weight.bold (default), radius.image (low), space.xs (default), …",
+          "fix": "",
+          "blocks_deployment": "No",
+          "resolution_status": "Open"
+        }
+      ]
+    },
+    {
+      "name": "_meta",
+      "table": "PackageMeta",
+      "hidden": true,
+      "freeze_first_column": false,
+      "columns": [
+        {
+          "key": "key",
+          "header": "Key",
+          "width": 24,
+          "kind": "text",
+          "editable": false
+        },
+        {
+          "key": "value",
+          "header": "Value",
+          "width": 70,
+          "kind": "text",
+          "editable": false
+        }
+      ],
+      "rows": [
+        {
+          "key": "store_id",
+          "value": "northwind-b1"
+        },
+        {
+          "key": "package_revision",
+          "value": 14
+        },
+        {
+          "key": "model_schema",
+          "value": "urn:emailkit:workbook-model@1-0-0"
+        },
+        {
+          "key": "generated_date",
+          "value": "2026-11-12"
+        },
+        {
+          "key": "model_sha256",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

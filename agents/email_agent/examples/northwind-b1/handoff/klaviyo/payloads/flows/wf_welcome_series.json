@@ -1,0 +1,144 @@
+{
+  "payload_shape": "emailkit/klaviyo-flow-draft/1 — request body shape unverified [U]. The PRD records only the endpoint, not its request body. `body` is canonical data in this toolkit's own layout and is NOT a verified Klaviyo request: map it to the current API reference before any call. Nothing in this toolkit sends it.",
+  "status": "draft [U]",
+  "endpoint": {
+    "method": "POST",
+    "path": "/api/flows",
+    "evidence": "[V][KL-5]",
+    "note": "creates a draft flow; 100 per day"
+  },
+  "unresolved": [
+    "Request body shape of the endpoint: not recorded in the PRD [U]; verify against the API reference.",
+    "Klaviyo metric name for event customer.subscribed: unmapped — integrator to supply.",
+    "Klaviyo metric name for event customer.unsubscribed: unmapped — integrator to supply.",
+    "Klaviyo variable names (unmapped — integrator to supply): customer.id, store.url, store.name, store.postal_address, unsubscribe_url, preferences_url."
+  ],
+  "not_expressed": [
+    "audience: canonical value is in build-guide.md, not in body",
+    "suppression: canonical value is in build-guide.md, not in body",
+    "frequency: canonical value is in build-guide.md, not in body",
+    "send_window: canonical value is in build-guide.md, not in body",
+    "error_handling: canonical value is in build-guide.md, not in body",
+    "exit_condition: Exit condition unsubscribed ({\"event_occurred\":{\"event\":\"customer.unsubscribed\",\"since\":\"run_start\",\"match\":{\"customer.id\":\"$customer.id\"}}} → unsubscribed) must be expressed on the target; the adapter does not configure it."
+  ],
+  "body": {
+    "workflow_id": "wf_welcome_series",
+    "name": "Welcome series",
+    "status": "draft",
+    "legal_class": "commercial",
+    "trigger": {
+      "event": "customer.subscribed",
+      "metric_name": "unmapped — integrator to supply"
+    },
+    "entry": {
+      "dedupe_key": "customer.id",
+      "reentry": {
+        "policy": "once_per_subject",
+        "scope": "customer"
+      }
+    },
+    "guard": {
+      "all": [
+        {
+          "fact": "consent.marketing_email",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "fact": "recipient.suppressed",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "exit_conditions": [
+      {
+        "id": "unsubscribed",
+        "description": "The subscriber unsubscribed.",
+        "when": {
+          "event_occurred": {
+            "event": "customer.unsubscribed",
+            "since": "run_start",
+            "match": {
+              "customer.id": "$customer.id"
+            }
+          }
+        },
+        "outcome": "unsubscribed"
+      }
+    ],
+    "consent": {
+      "by_market": [
+        {
+          "market": "US",
+          "basis": "opt_out_regime",
+          "evidence": "LG-1"
+        }
+      ],
+      "unsubscribe": "required",
+      "footer_requirements": [
+        "sender_identity",
+        "postal_address",
+        "unsubscribe_link",
+        "preferences_link"
+      ]
+    },
+    "start_at": "send_1",
+    "steps": [
+      {
+        "id": "send_1",
+        "type": "send_email",
+        "email_id": "em_welcome_series_1",
+        "next": "wait_1",
+        "templates": [
+          "payloads/templates/em_welcome_series_1.en.json"
+        ]
+      },
+      {
+        "id": "wait_1",
+        "type": "wait",
+        "duration": "P3D",
+        "next": "send_2",
+        "timing_source": {
+          "kind": "vendor_recommendation",
+          "evidence": "KL-10",
+          "confirmed": true
+        }
+      },
+      {
+        "id": "send_2",
+        "type": "send_email",
+        "email_id": "em_welcome_series_2",
+        "next": "wait_2",
+        "templates": [
+          "payloads/templates/em_welcome_series_2.en.json"
+        ]
+      },
+      {
+        "id": "wait_2",
+        "type": "wait",
+        "duration": "P1D",
+        "next": "send_3",
+        "timing_source": {
+          "kind": "vendor_recommendation",
+          "evidence": "KL-10",
+          "confirmed": true
+        }
+      },
+      {
+        "id": "send_3",
+        "type": "send_email",
+        "email_id": "em_welcome_series_3",
+        "next": "end",
+        "templates": [
+          "payloads/templates/em_welcome_series_3.en.json"
+        ]
+      },
+      {
+        "id": "end",
+        "type": "exit",
+        "outcome": "completed"
+      }
+    ]
+  }
+}

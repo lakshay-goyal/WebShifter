@@ -1,0 +1,62 @@
+{
+  "schema": "urn:emailkit:email-content",
+  "schema_version": "1-0-0",
+  "email_id": "em_welcome_series_2",
+  "lang": "en",
+  "dir": "ltr",
+  "timing_sensitive": false,
+  "subject": "How your order reaches you",
+  "preview_text": "When we roast, when we ship, and how long delivery takes.",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "How your order reaches you",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Hi {{ customer.first_name | default: \"there\" }}, here is what happens after you order."
+    },
+    {
+      "type": "paragraph",
+      "text": "Orders are roasted and shipped within 2 business days.",
+      "claims": [
+        {
+          "fact_id": "fact_dispatch_time"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Standard delivery within the contiguous United States takes 3 to 5 business days after dispatch.",
+      "claims": [
+        {
+          "fact_id": "fact_delivery_time_us"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "label": "Browse the coffee",
+      "href": "{{ store.url | url }}",
+      "variant": "primary"
+    }
+  ],
+  "footer": {
+    "elements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link",
+      "preferences_link"
+    ]
+  },
+  "plain_text": "Hi {{ customer.first_name | default: \"there\" }},\n\nHere is what happens after you order.\n\nOrders are roasted and shipped within 2 business days.\n\nStandard delivery within the contiguous United States takes 3 to 5 business days after dispatch.\n\nBrowse the coffee: {{ store.url | url }}\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}",
+  "variables_used": [
+    "customer.first_name",
+    "store.url",
+    "store.name",
+    "store.postal_address",
+    "unsubscribe_url",
+    "preferences_url"
+  ]
+}

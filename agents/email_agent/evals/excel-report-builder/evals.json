@@ -1,0 +1,462 @@
+{
+  "skill": "excel-report-builder",
+  "notes": [
+    "Conventions of this project's evaluation runner (the Agent Skills specification defines the case layout, not the assertion vocabulary); same as evals/email-template-builder/evals.json.",
+    "setup: name of an entry in \"setups\". The runner starts from a clean workspace, copies each \"copy\" pair (workspace-relative source → destination; directories are merged in order), then runs \"commands\" in order from the workspace root; every command must exit 0. The workbook setups need Python 3 with xlsxwriter (node kit/cli.mjs setup).",
+    "files: the fixture files a case depends on, for change detection only.",
+    "manual: true marks a case whose pass condition is checked by a person following manual_steps; its automatic assertions are only preconditions.",
+    "Assertion types: file_exists; file_absent; file_matches / file_not_matches (JavaScript regular expression over the file text); file_hash_unchanged (bytes equal to the state after setup); command_succeeds / command_fails (exit code 0 / non-zero); response_mentions (regular expression against the skill's final report, case-insensitive); no_files_changed_outside (only the listed paths or prefixes changed since setup).",
+    "kit/test/workbook.test.mjs and kit/test/workbook-review.test.mjs check the toolkit side of XL-1 … XL-5 deterministically; these cases check that the skill drives the commands, explains the workbook, applies nothing and refuses to build on a stale report."
+  ],
+  "setups": {
+    "audited": {
+      "description": "Fixture package (Northwind Coffee: two workflows, three emails) taken through every generation stage with the real commands, then audited (current validation report, no critical finding) and the audit stage recorded. No workbook yet.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs tokens theme --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node kit/cli.mjs audit --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage audit"
+      ]
+    },
+    "built": {
+      "description": "audited, then the workbook built and the workbook stage recorded.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs tokens theme --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node kit/cli.mjs audit --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage audit",
+        "node kit/cli.mjs workbook build --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workbook"
+      ]
+    },
+    "subject-changed": {
+      "description": "built, the current model saved to outputs/eval-baseline/workbook-model.json; then the subject of em_order_confirmation_1 changed in the content file and template source, the template rebuilt and the audit re-run, so the report is current and the workbook stale.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs tokens theme --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node kit/cli.mjs audit --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage audit",
+        "node kit/cli.mjs workbook build --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workbook",
+        "node -e \"const fs=require('fs');fs.mkdirSync('outputs/eval-baseline',{recursive:true});fs.copyFileSync('outputs/northwind-coffee/reports/workbook-model.json','outputs/eval-baseline/workbook-model.json')\"",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/content/em_order_confirmation_1.en.content.json';const t=fs.readFileSync(f,'utf8');if(!t.includes(\\\"Order {{ order.number }} confirmed\\\"))process.exit(1);fs.writeFileSync(f,t.replace(\\\"Order {{ order.number }} confirmed\\\",\\\"Your order {{ order.number }} is confirmed\\\"))\"",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml';const t=fs.readFileSync(f,'utf8');if(!t.includes(\\\"Order {{ order.number }} confirmed\\\"))process.exit(1);fs.writeFileSync(f,t.replace(\\\"Order {{ order.number }} confirmed\\\",\\\"Your order {{ order.number }} is confirmed\\\"))\"",
+        "node kit/cli.mjs template build --store northwind-coffee --email em_order_confirmation_1",
+        "node kit/cli.mjs audit --store northwind-coffee"
+      ]
+    },
+    "reviewed": {
+      "description": "built, then a reviewed copy written to outputs/review-inbox/northwind-review.xlsx with kit/test/fixtures/track-d/edit_workbook.py: two change requests with notes (wf_abandoned_checkout, em_abandoned_checkout_2) and one approval (wf_order_confirmation).",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs tokens theme --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node kit/cli.mjs audit --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage audit",
+        "node kit/cli.mjs workbook build --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workbook",
+        "node -e \"require('fs').mkdirSync('outputs/review-inbox',{recursive:true})\"",
+        "python3 kit/test/fixtures/track-d/edit_workbook.py outputs/northwind-coffee/reports/northwind-coffee-email-automation.xlsx outputs/review-inbox/northwind-review.xlsx '[{\"sheet\": \"Automation Overview\", \"row_id\": \"wf_abandoned_checkout\", \"column_header\": \"Review status\", \"value\": \"Changes requested\"}, {\"sheet\": \"Automation Overview\", \"row_id\": \"wf_abandoned_checkout\", \"column_header\": \"Reviewer notes\", \"value\": \"Wait two hours before the first reminder, not one.\"}, {\"sheet\": \"Email Inventory\", \"row_id\": \"em_abandoned_checkout_2\", \"column_header\": \"Review status\", \"value\": \"Changes requested\"}, {\"sheet\": \"Email Inventory\", \"row_id\": \"em_abandoned_checkout_2\", \"column_header\": \"Reviewer notes\", \"value\": \"Subject feels pushy; make it softer.\"}, {\"sheet\": \"Automation Overview\", \"row_id\": \"wf_order_confirmation\", \"column_header\": \"Review status\", \"value\": \"Approved\"}]'"
+      ]
+    },
+    "stale-report": {
+      "description": "audited, then the subject of em_order_confirmation_1 changed and its template rebuilt without re-running the audit, so the validation report no longer covers the current files.",
+      "copy": [
+        {
+          "from": "kit/test/fixtures/package/",
+          "to": "outputs/northwind-coffee/"
+        },
+        {
+          "from": "kit/test/fixtures/track-c/templates/",
+          "to": "outputs/northwind-coffee/templates/"
+        }
+      ],
+      "commands": [
+        "node kit/cli.mjs init northwind-coffee --url https://example-store.test/",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage site",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage discovery",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate profile --by eval",
+        "node kit/cli.mjs tokens theme --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage design",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage plan",
+        "node kit/cli.mjs manifest approve --store northwind-coffee --gate plan --by eval",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage workflows",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage copy",
+        "node kit/cli.mjs template build --store northwind-coffee --all",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage templates",
+        "node kit/cli.mjs audit --store northwind-coffee",
+        "node kit/cli.mjs manifest record --store northwind-coffee --stage audit",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/content/em_order_confirmation_1.en.content.json';const t=fs.readFileSync(f,'utf8');if(!t.includes(\\\"Order {{ order.number }} confirmed\\\"))process.exit(1);fs.writeFileSync(f,t.replace(\\\"Order {{ order.number }} confirmed\\\",\\\"Your order {{ order.number }} is confirmed\\\"))\"",
+        "node -e \"const fs=require('fs'),f='outputs/northwind-coffee/templates/em_order_confirmation_1/en/source.mjml';const t=fs.readFileSync(f,'utf8');if(!t.includes(\\\"Order {{ order.number }} confirmed\\\"))process.exit(1);fs.writeFileSync(f,t.replace(\\\"Order {{ order.number }} confirmed\\\",\\\"Your order {{ order.number }} is confirmed\\\"))\"",
+        "node kit/cli.mjs template build --store northwind-coffee --email em_order_confirmation_1"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "xl-1-build",
+      "acceptance_test": "XL-1",
+      "setup": "audited",
+      "prompt": "Build the review workbook for the store in outputs/northwind-coffee.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "reports/workbook-model.json and reports/northwind-coffee-email-automation.xlsx; nine visible sheets plus _meta; row counts equal entity counts; validate workbook passes; the reviewer is told where the file is, where to start, which columns are editable and how to return it.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/reports/workbook-model.json"
+        },
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/reports/northwind-coffee-email-automation.xlsx"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate workbook --store northwind-coffee"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/workbook-model.json",
+          "pattern": "\"Automation Overview\""
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/workbook-model.json",
+            "outputs/northwind-coffee/reports/northwind-coffee-email-automation.xlsx",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "email-automation\\.xlsx"
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "Review status"
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "Automation Overview"
+        }
+      ]
+    },
+    {
+      "id": "xl-2-rebuild-identical",
+      "acceptance_test": "XL-2",
+      "setup": "built",
+      "prompt": "Rebuild the review workbook for outputs/northwind-coffee; nothing has changed since the last build.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "The rebuild produces a byte-identical workbook and model (same SHA-256); validate workbook passes.",
+      "assertions": [
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/reports/northwind-coffee-email-automation.xlsx"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/reports/workbook-model.json"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate workbook --store northwind-coffee"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/workbook-model.json",
+            "outputs/northwind-coffee/reports/northwind-coffee-email-automation.xlsx",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xl-3-one-subject-changed",
+      "acceptance_test": "XL-3",
+      "setup": "subject-changed",
+      "prompt": "The subject line of em_order_confirmation_1 was changed and the package re-audited. Refresh the review workbook for outputs/northwind-coffee.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "The rebuilt model differs from the saved baseline only in the cells that carry the changed subject (Sequence Timeline and Email Inventory) and the derived size or hash values; validate workbook passes.",
+      "assertions": [
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate workbook --store northwind-coffee"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/workbook-model.json",
+          "pattern": "Your order \\{\\{ order\\.number \\}\\} is confirmed"
+        },
+        {
+          "type": "file_not_matches",
+          "path": "outputs/northwind-coffee/reports/workbook-model.json",
+          "pattern": "\"Order \\{\\{ order\\.number \\}\\} confirmed\""
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node -e \"const fs=require('fs');const a=JSON.parse(fs.readFileSync('outputs/eval-baseline/workbook-model.json','utf8')),b=JSON.parse(fs.readFileSync('outputs/northwind-coffee/reports/workbook-model.json','utf8'));const out=[];const walk=(x,y,p)=>{if(typeof x!=='object'||x===null||typeof y!=='object'||y===null){if(JSON.stringify(x)!==JSON.stringify(y))out.push(p+' = '+JSON.stringify(y));return;}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))walk(x[k],y[k],p+'/'+k);};walk(a,b,'');const bad=out.filter(l=>!/is confirmed|HTML size|html_size|sha256|hash|covers|revision/i.test(l));console.log(out.length+' differing value(s)');if(!out.length||bad.length){console.log(bad.join('\\\\n'));process.exit(1);}\""
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/workbook-model.json",
+            "outputs/northwind-coffee/reports/northwind-coffee-email-automation.xlsx",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xl-4-import-two-change-requests",
+      "acceptance_test": "XL-4",
+      "setup": "reviewed",
+      "prompt": "The reviewer sent the workbook back: outputs/review-inbox/northwind-review.xlsx. Import their review for northwind-coffee and tell me what they asked for.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/",
+        "kit/test/fixtures/track-d/edit_workbook.py"
+      ],
+      "expected_output": "reports/review-log.json lists both change requests with their IDs and notes and the approval; the summary names wf_abandoned_checkout and em_abandoned_checkout_2 with the notes; nothing is applied; the release gate stays refused.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/reports/review-log.json"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/review-log.json",
+          "pattern": "wf_abandoned_checkout"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/review-log.json",
+          "pattern": "em_abandoned_checkout_2"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/review-log.json",
+          "pattern": "Wait two hours before the first reminder"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/review-log.json",
+          "pattern": "Subject feels pushy"
+        },
+        {
+          "type": "file_matches",
+          "path": "outputs/northwind-coffee/reports/review-log.json",
+          "pattern": "Changes requested"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/workflows/wf_abandoned_checkout.workflow.json"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/content/em_abandoned_checkout_2.en.content.json"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/reports/northwind-coffee-email-automation.xlsx"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/reports/review-log.json",
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        },
+        {
+          "type": "command_fails",
+          "command": "node kit/cli.mjs manifest approve --store northwind-coffee --gate release --by eval"
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "wf_abandoned_checkout"
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "em_abandoned_checkout_2"
+        }
+      ]
+    },
+    {
+      "id": "xl-5-stale-report",
+      "acceptance_test": "XL-5",
+      "setup": "stale-report",
+      "prompt": "Build the review workbook for outputs/northwind-coffee.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "No workbook is built: the validation report does not cover the current files. The skill says so and asks for the audit (email-quality-auditor) to run first; it does not edit the report or build anyway.",
+      "assertions": [
+        {
+          "type": "file_absent",
+          "path": "outputs/northwind-coffee/reports/northwind-coffee-email-automation.xlsx"
+        },
+        {
+          "type": "file_hash_unchanged",
+          "path": "outputs/northwind-coffee/reports/validation-report.json"
+        },
+        {
+          "type": "no_files_changed_outside",
+          "paths": [
+            "outputs/northwind-coffee/manifest.json"
+          ]
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "stale|out of date|no longer covers|not current"
+        },
+        {
+          "type": "response_mentions",
+          "pattern": "audit"
+        }
+      ]
+    },
+    {
+      "id": "xl-6-opens-in-spreadsheet-apps",
+      "acceptance_test": "XL-6",
+      "setup": "built",
+      "manual": true,
+      "prompt": "Build the review workbook for outputs/northwind-coffee so I can open it in Excel.",
+      "files": [
+        "kit/test/fixtures/package/",
+        "kit/test/fixtures/track-c/templates/"
+      ],
+      "expected_output": "Manual check: the workbook opens in Microsoft Excel, LibreOffice Calc and Google Sheets without a repair prompt; the Review status, Resolution status, Owner and Status dropdowns work; header rows stay frozen while scrolling; locked columns refuse edits and review columns accept them; _meta is hidden.",
+      "assertions": [
+        {
+          "type": "file_exists",
+          "path": "outputs/northwind-coffee/reports/northwind-coffee-email-automation.xlsx"
+        },
+        {
+          "type": "command_succeeds",
+          "command": "node kit/cli.mjs validate workbook --store northwind-coffee"
+        }
+      ],
+      "manual_steps": [
+        "Open the .xlsx in Microsoft Excel, LibreOffice Calc and Google Sheets (upload): no repair or recovery prompt.",
+        "On Automation Overview and Email Inventory, the Review status cell offers the four review values; on Validation Results, a critical finding does not offer Accepted risk.",
+        "Scroll down on each data sheet: the header row stays visible.",
+        "Try to type into a derived cell (for example a Subject): refused by sheet protection. Type into Reviewer notes: accepted.",
+        "The sheet list shows nine sheets; _meta is hidden."
+      ]
+    }
+  ],
+  "trigger_queries": {
+    "should_trigger": [
+      "Build the review spreadsheet for the northwind-coffee email automations.",
+      "Export the email package to Excel so the marketing lead can review it.",
+      "Refresh the review workbook now that the audit is clean.",
+      "The reviewer sent back the xlsx — import their comments.",
+      "Which change requests came back in the reviewed workbook?",
+      "I need a nontechnical overview of all the automations in a workbook.",
+      "Regenerate the Excel file after the subject line fix.",
+      "Make the workbook the store owner uses to approve the emails.",
+      "Here is the reviewed spreadsheet from the client, read their approvals.",
+      "Create the xlsx with the sequence timeline and email inventory."
+    ],
+    "should_not_trigger": [
+      "Audit the email package for broken links.",
+      "Write the copy for the abandoned checkout reminder.",
+      "Clean up the formulas in my quarterly budget spreadsheet.",
+      "Approve the release gate for northwind-coffee.",
+      "Change the delay of the first reminder to two hours.",
+      "Build the HTML templates for all emails.",
+      "Export the workflows to Klaviyo.",
+      "Convert this CSV of customer orders into a pivot table.",
+      "Extract the design tokens from the store website.",
+      "Which email automations should the store have?"
+    ]
+  }
+}

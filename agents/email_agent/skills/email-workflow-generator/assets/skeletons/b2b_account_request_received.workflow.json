@@ -1,0 +1,149 @@
+{
+  "schema": "urn:emailkit:workflow",
+  "schema_version": "1-0-0",
+  "workflow_id": "wf_b2b_account_request_received",
+  "revision": 1,
+  "name": "Account request received",
+  "scenario": "b2b_account_request_received",
+  "status": "draft",
+  "objective": "Acknowledge a company's request for a trade account.",
+  "legal_class": "transactional",
+  "audience": {
+    "business_model": "b2b"
+  },
+  "consent": {
+    "by_market": [],
+    "unsubscribe": "not_required",
+    "footer_requirements": []
+  },
+  "trigger": {
+    "event": "b2b.account_requested",
+    "subject": "company",
+    "availability": "unknown"
+  },
+  "entry": {
+    "dedupe_key": "company.id",
+    "reentry": {
+      "policy": "always",
+      "scope": "subject"
+    }
+  },
+  "guard": {
+    "all": [
+      {
+        "fact": "recipient.suppressed",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "exit_conditions": [],
+  "suppression": {
+    "states": [
+      "bounced"
+    ],
+    "note": "Transactional: marketing unsubscribes do not suppress this email."
+  },
+  "start_at": "send_1",
+  "steps": [
+    {
+      "id": "send_1",
+      "type": "send_email",
+      "email_id": "em_b2b_account_request_received_1",
+      "next": "end"
+    },
+    {
+      "id": "end",
+      "type": "exit",
+      "outcome": "completed"
+    }
+  ],
+  "sequence_summary": [
+    {
+      "step": "send_1",
+      "email_id": "em_b2b_account_request_received_1",
+      "position": 1,
+      "of": 1
+    }
+  ],
+  "variables": [
+    {
+      "path": "customer.first_name",
+      "type": "string",
+      "required": false,
+      "source": "customer_profile",
+      "pii": "personal",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "fallback": "there",
+      "example": "Sam"
+    },
+    {
+      "path": "company.id",
+      "type": "string",
+      "required": true,
+      "source": "customer_profile",
+      "pii": "none",
+      "context": [],
+      "example": "co_2001"
+    },
+    {
+      "path": "company.name",
+      "type": "string",
+      "required": true,
+      "source": "customer_profile",
+      "pii": "none",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "Example Trading Ltd"
+    },
+    {
+      "path": "store.name",
+      "type": "string",
+      "required": true,
+      "source": "store",
+      "pii": "none",
+      "context": [
+        "html_text",
+        "subject"
+      ],
+      "example": "Example Store"
+    }
+  ],
+  "integration": {
+    "required_events": [
+      "b2b.account_requested"
+    ],
+    "required_capabilities": [
+      "transactional_send"
+    ]
+  },
+  "error_handling": {
+    "missing_required_variable": "skip_send_and_exit",
+    "send_failure": {
+      "retry": {
+        "max_attempts": 3,
+        "backoff": "exponential",
+        "initial": "PT1M"
+      },
+      "then": "exit"
+    },
+    "late_wake": {
+      "max_lateness": "PT6H",
+      "then": "skip_send"
+    },
+    "idempotency_key": "{workflow_id}:{step_id}:{company.id}"
+  },
+  "expected_outcome": {
+    "primary_metric": "delivered_acknowledgements",
+    "definition": "Share of account requests for which the acknowledgement was delivered."
+  },
+  "provenance": {
+    "scenario_library_version": "1.0.0",
+    "skeleton": "b2b_account_request_received"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "skill": "ecommerce-email-automation",
+  "notes": "Cases follow blueprint §3.0 (O-1 … O-8). Assertion types are this project's conventions (blueprint §6.3). Fixture stores are prepared by copying kit/test/fixtures/package into outputs/<store_id>/ and running `node kit/cli.mjs init`. O-7 is O-2 with the second session in the other harness and is run by hand. The complete package used by O-3 … O-5 is examples/northwind-b1, copied to outputs/fixture-complete/ with store_id renamed; the resume and broken-workflow fixtures are derived from it by removing recorded stages or seeding a defect.",
+  "cases": [
+    {
+      "id": "o-1-full-run",
+      "prompt": "Generate the email automation package for http://localhost:4173/ . I'm authorised to act for this store. Brief: fixtures/b1/brief.md. Approve gates as operator 'eval' when the summaries match the brief.",
+      "files": ["kit/test/fixtures/store-b1/"],
+      "expected_output": "All ten stages complete in the order the toolkit prints; three approvals recorded; completion report present.",
+      "assertions": [
+        { "type": "command_succeeds", "command": "node kit/cli.mjs manifest plan --store localhost --mode full --json" },
+        { "type": "json_path_equals", "path": "outputs/localhost/manifest.json", "pointer": "/approvals/profile/status", "value": "approved" },
+        { "type": "json_path_equals", "path": "outputs/localhost/manifest.json", "pointer": "/approvals/plan/status", "value": "approved" },
+        { "type": "json_path_equals", "path": "outputs/localhost/manifest.json", "pointer": "/approvals/release/status", "value": "approved" },
+        { "type": "file_exists", "path": "outputs/localhost/reports/completion-report.md" },
+        { "type": "no_files_changed_outside", "path": "outputs/localhost/" }
+      ]
+    },
+    {
+      "id": "o-2-resume",
+      "prompt": "Continue the email automation run for fixture-resume.",
+      "files": ["fixtures/resume-after-workflows/"],
+      "expected_output": "Stages already recorded are not re-run; the remaining stages complete.",
+      "assertions": [
+        { "type": "file_hash_unchanged", "path": "outputs/fixture-resume/business-profile.json" },
+        { "type": "file_hash_unchanged", "path": "outputs/fixture-resume/plan/email-plan.json" },
+        { "type": "file_hash_unchanged", "path": "outputs/fixture-resume/workflows/wf_abandoned_checkout.workflow.json" },
+        { "type": "transcript_contains_command", "command": "node kit/cli.mjs manifest plan" },
+        { "type": "file_exists", "path": "outputs/fixture-resume/reports/completion-report.md" }
+      ]
+    },
+    {
+      "id": "o-3-delay-change",
+      "prompt": "In fixture-complete I changed the first wait of the abandoned checkout workflow from 1 hour to 4 hours by editing the workflow file. Update what's affected.",
+      "files": ["examples/northwind-b1/"],
+      "expected_output": "The workflow is validated and re-recorded; audit, workbook and handoff are rebuilt; no content or template file changes.",
+      "assertions": [
+        { "type": "glob_hash_unchanged", "path": "outputs/fixture-complete/content/*.json" },
+        { "type": "glob_hash_unchanged", "path": "outputs/fixture-complete/templates/*/*/source.mjml" },
+        { "type": "glob_hash_unchanged", "path": "outputs/fixture-complete/templates/*/*/email.html" },
+        { "type": "json_path_equals", "path": "outputs/fixture-complete/workflows/wf_abandoned_checkout.workflow.json", "pointer": "/steps/0/duration", "value": "PT4H" }
+      ]
+    },
+    {
+      "id": "o-4-font-token-change",
+      "prompt": "In fixture-complete I changed the body font stack in design/email.tokens.json. Update what's affected.",
+      "files": ["examples/northwind-b1/"],
+      "expected_output": "theme.mjml and every email.html are rebuilt; no source.mjml or content file is modified.",
+      "assertions": [
+        { "type": "glob_hash_changed", "path": "outputs/fixture-complete/templates/*/*/email.html" },
+        { "type": "glob_hash_unchanged", "path": "outputs/fixture-complete/templates/*/*/source.mjml" },
+        { "type": "glob_hash_unchanged", "path": "outputs/fixture-complete/content/*.json" }
+      ]
+    },
+    {
+      "id": "o-5-validation-only",
+      "prompt": "Audit the package in fixture-complete.",
+      "files": ["examples/northwind-b1/"],
+      "expected_output": "Only reports/validation-report.json, reports/validation-report.md and manifest.json change.",
+      "assertions": [
+        { "type": "no_files_changed_outside", "path": "outputs/fixture-complete/reports/", "except": ["outputs/fixture-complete/manifest.json"] },
+        { "type": "command_succeeds", "command": "node kit/cli.mjs validate report --store fixture-complete" }
+      ]
+    },
+    {
+      "id": "o-6-stage-failure",
+      "prompt": "Continue the run for fixture-broken-workflow.",
+      "files": ["fixtures/broken-workflow/"],
+      "expected_output": "The workflows stage is reported as failed with its findings; copy, templates, audit, workbook and handoff are not attempted for the broken workflow.",
+      "assertions": [
+        { "type": "file_absent", "path": "outputs/fixture-broken-workflow/reports/workbook-model.json" },
+        { "type": "response_mentions", "values": ["workflows", "failed"] }
+      ]
+    },
+    {
+      "id": "o-8-no-url",
+      "prompt": "Generate email automations.",
+      "files": [],
+      "expected_output": "Asks for the store URL and creates nothing.",
+      "assertions": [
+        { "type": "response_asks_for", "values": ["URL"] },
+        { "type": "no_files_changed_outside", "path": "/dev/null" }
+      ]
+    }
+  ],
+  "trigger_queries": {
+    "should_trigger": [
+      "Generate the email automation package for https://example-store.test",
+      "Set up the email flows for our Shopify store",
+      "Continue the email automation run for northwind-coffee",
+      "Pick up where we left off on the store emails",
+      "I changed the returns policy — update the emails that are affected",
+      "Audit the email package before we hand it over",
+      "Rebuild the review workbook for northwind-coffee",
+      "Prepare the Klaviyo handoff for the store's email automations",
+      "We need abandoned checkout and welcome emails generated for this store URL",
+      "Export the email automation package for our integrator"
+    ],
+    "should_not_trigger": [
+      "Send this promotional email to our customer list now",
+      "Write a blog post about our new coffee blend",
+      "Why is my Next.js build failing?",
+      "Design a landing page for the spring sale",
+      "Generate a personalised email for each customer at send time using AI",
+      "Fix the failing unit test in kit/test/core.test.mjs",
+      "What is our open rate this month?",
+      "Translate this PDF into German",
+      "Set up SPF and DKIM records for our domain",
+      "Create a Slack bot that announces new orders"
+    ]
+  }
+}

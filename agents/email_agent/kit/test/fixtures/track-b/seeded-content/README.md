@@ -1,0 +1,1 @@
+Seeded content for acceptance test CW-7: the Wave 0 fixture email `em_abandoned_checkout_1` with one added sentence, "Order today and it ships in 2 days.", that cites no fact. `content lint` must flag it (CNT-04) in the block and in the plain text.

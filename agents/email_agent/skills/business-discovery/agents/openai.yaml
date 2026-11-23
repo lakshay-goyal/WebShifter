@@ -1,0 +1,6 @@
+interface:
+  display_name: "Business Discovery"
+  short_description: "Normalise the business brief into an evidenced profile"
+  default_prompt: "Build the business profile for <store_id> from the brief and the site snapshot."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,55 @@
+<!--
+  T2 skeleton: branded (reminders, recovery, simple lifecycle messages).
+  Single column, with an optional two-up product row. Logo and optional hero image. Up to 3 images.
+  One primary button and at most one secondary. Motion only if the plan says so (references/motion-policy.md).
+  Replace every UPPER_CASE marker with text from the content file, map the remaining content blocks with
+  assets/snippets/, and delete what the content does not have. Write no colour, font or size value.
+-->
+<mjml lang="en" dir="ltr">
+  <mj-head>
+    <mj-title>SUBJECT</mj-title>
+    <mj-preview>PREVIEW_TEXT</mj-preview>
+    <mj-include path="../../../design/theme.mjml" />
+  </mj-head>
+  <mj-body>
+    <!-- Header: logo, or snippets/header-wordmark.mjml when the tokens have no hosted logo -->
+    <mj-section mj-class="section-header">
+      <mj-column>
+        <mj-image mj-class="logo" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Optional hero image: keep only if the content file has a hero or image block (snippets/image.mjml) -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-image mj-class="hero-img" src="HERO_SRC" alt="HERO_ALT" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Content, in the order of the content file's blocks -->
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-text mj-class="h1"><h1>HEADING_TEXT</h1></mj-text>
+        <mj-text mj-class="text"><p>PARAGRAPH_TEXT</p></mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Line items or a two-up product row go here as their own sections (snippets/line-items.mjml, product-row.mjml) -->
+
+    <mj-section mj-class="section">
+      <mj-column>
+        <mj-button mj-class="btn-primary" href="BUTTON_HREF">BUTTON_LABEL</mj-button>
+        <mj-text mj-class="text"><p>PARAGRAPH_TEXT</p></mj-text>
+        <mj-spacer mj-class="spacer" />
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer: commercial. Use snippets/footer-transactional.mjml if the email is transactional -->
+    <mj-section mj-class="section-footer">
+      <mj-column>
+        <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+        <mj-text mj-class="footer-text"><p><a class="ek-footer-link" href="{{ unsubscribe_url | url }}">UNSUBSCRIBE_LABEL</a> &nbsp;&middot;&nbsp; <a class="ek-footer-link" href="{{ preferences_url | url }}">PREFERENCES_LABEL</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

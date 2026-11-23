@@ -1,0 +1,62 @@
+{
+  "schema": "urn:emailkit:email-content",
+  "schema_version": "1-0-0",
+  "email_id": "em_abandoned_checkout_1",
+  "lang": "en",
+  "dir": "ltr",
+  "subject": "Your coffee is still in the basket",
+  "preview_text": "Pick up where you left off — your items are saved.",
+  "timing_sensitive": false,
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Still thinking it over?",
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Hi {{ customer.first_name | default: \"there\" }}, the items below are saved for you."
+    },
+    {
+      "type": "line_items",
+      "source": "checkout.line_items",
+      "limit": 5
+    },
+    {
+      "type": "button",
+      "label": "Return to checkout",
+      "href": "{{ checkout.recovery_url | url }}"
+    },
+    {
+      "type": "paragraph",
+      "text": "Order today and it ships in 2 days."
+    },
+    {
+      "type": "paragraph",
+      "text": "Unopened items can be returned within 30 days of delivery.",
+      "claims": [
+        {
+          "fact_id": "fact_returns_window"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "elements": [
+      "sender_identity",
+      "postal_address",
+      "unsubscribe_link",
+      "preferences_link"
+    ]
+  },
+  "plain_text": "Hi {{ customer.first_name | default: \"there\" }},\n\nThe items in your basket are saved for you.\n\nReturn to checkout: {{ checkout.recovery_url | url }}\n\nOrder today and it ships in 2 days.\n\nUnopened items can be returned within 30 days of delivery.\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}",
+  "variables_used": [
+    "customer.first_name",
+    "checkout.line_items",
+    "checkout.recovery_url",
+    "store.name",
+    "store.postal_address",
+    "unsubscribe_url",
+    "preferences_url"
+  ]
+}

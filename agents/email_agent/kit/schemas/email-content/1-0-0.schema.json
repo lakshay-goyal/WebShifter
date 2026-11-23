@@ -1,0 +1,656 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:emailkit:email-content:1-0-0",
+  "title": "Email content",
+  "description": "Structure plus words for one email in one language (PRD §18.8). No styling. Placeholders use the neutral restricted-Liquid syntax (PRD §14.4).",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "email_id",
+    "lang",
+    "subject",
+    "preview_text",
+    "timing_sensitive",
+    "blocks",
+    "footer",
+    "plain_text",
+    "variables_used"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "urn:emailkit:email-content"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1-[0-9]+-[0-9]+$"
+    },
+    "email_id": {
+      "type": "string",
+      "pattern": "^em_[a-z0-9_]{3,60}$"
+    },
+    "lang": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "dir": {
+      "enum": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+    },
+    "preview_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "timing_sensitive": {
+      "type": "boolean"
+    },
+    "blocks": {
+      "$ref": "#/$defs/blockList"
+    },
+    "footer": {
+      "type": "object",
+      "required": [
+        "elements"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "elements": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "sender_identity",
+              "postal_address",
+              "unsubscribe_link",
+              "preferences_link",
+              "contact_link",
+              "legal_identity",
+              "reason_for_email"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "plain_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variables_used": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+      },
+      "uniqueItems": true
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "fact_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "fact_id": {
+            "type": "string",
+            "pattern": "^fact_[a-z0-9_]{2,60}$"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "blockList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "discriminator": {
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/block_heading"
+          },
+          {
+            "$ref": "#/$defs/block_paragraph"
+          },
+          {
+            "$ref": "#/$defs/block_button"
+          },
+          {
+            "$ref": "#/$defs/block_text_link"
+          },
+          {
+            "$ref": "#/$defs/block_line_items"
+          },
+          {
+            "$ref": "#/$defs/block_product_row"
+          },
+          {
+            "$ref": "#/$defs/block_key_value"
+          },
+          {
+            "$ref": "#/$defs/block_list"
+          },
+          {
+            "$ref": "#/$defs/block_image"
+          },
+          {
+            "$ref": "#/$defs/block_hero"
+          },
+          {
+            "$ref": "#/$defs/block_divider"
+          },
+          {
+            "$ref": "#/$defs/block_code"
+          },
+          {
+            "$ref": "#/$defs/block_signature"
+          },
+          {
+            "$ref": "#/$defs/block_conditional"
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "block_heading": {
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "heading"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "block_paragraph": {
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "paragraph"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "style": {
+          "enum": [
+            "normal",
+            "lead",
+            "muted"
+          ]
+        }
+      }
+    },
+    "block_button": {
+      "type": "object",
+      "required": [
+        "type",
+        "label",
+        "href"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "button"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "href": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variant": {
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        }
+      }
+    },
+    "block_text_link": {
+      "type": "object",
+      "required": [
+        "type",
+        "label",
+        "href"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "text_link"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "href": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "block_line_items": {
+      "type": "object",
+      "required": [
+        "type",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "line_items"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "image",
+              "title",
+              "quantity",
+              "price"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "block_product_row": {
+      "type": "object",
+      "required": [
+        "type",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "product_row"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "cta_label": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "block_key_value": {
+      "type": "object",
+      "required": [
+        "type",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "key_value"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "block_list": {
+      "type": "object",
+      "required": [
+        "type",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "list"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "ordered": {
+          "type": "boolean"
+        }
+      }
+    },
+    "block_image": {
+      "type": "object",
+      "required": [
+        "type",
+        "src",
+        "alt",
+        "width"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "image"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alt": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "href": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "block_hero": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "hero"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "image": {
+          "type": "object",
+          "required": [
+            "src",
+            "alt",
+            "width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "src": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alt": {
+              "type": "string"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "heading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "block_divider": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "divider"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        }
+      }
+    },
+    "block_code": {
+      "type": "object",
+      "required": [
+        "type",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "code"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "block_signature": {
+      "type": "object",
+      "required": [
+        "type",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "signature"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "block_conditional": {
+      "type": "object",
+      "required": [
+        "type",
+        "if",
+        "blocks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "conditional"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "claims": {
+          "$ref": "#/$defs/claims"
+        },
+        "if": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.]*( (==|!=|>|>=|<|<=) (\"[^\"]*\"|-?[0-9.]+|true|false))?$",
+          "description": "Variable presence or boolean, or one comparison to a literal (PRD §14.4)."
+        },
+        "blocks": {
+          "$ref": "#/$defs/blockList"
+        },
+        "else": {
+          "$ref": "#/$defs/blockList"
+        }
+      }
+    }
+  }
+}

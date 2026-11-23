@@ -1,0 +1,3 @@
+<!-- snippet: text link | level: column | content block: text_link
+     The link text is the content file's label; it must describe the destination. Keep class ek-link (underlined). -->
+<mj-text mj-class="text"><p><a class="ek-link" href="LINK_HREF">LINK_LABEL</a></p></mj-text>

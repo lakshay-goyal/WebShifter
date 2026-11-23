@@ -1,0 +1,10 @@
+<!-- snippet: commercial footer | level: section | legal class: commercial
+     Sender identity, postal address, unsubscribe link and preferences link are all required (lint K-05, PRD SEC-5).
+     UNSUBSCRIBE_LABEL and PREFERENCES_LABEL are the words used on those lines of plain_text in the content file.
+     Add further lines only for footer elements the content file lists (contact_link, legal_identity, reason_for_email). -->
+<mj-section mj-class="section-footer">
+  <mj-column>
+    <mj-text mj-class="footer-text"><p>{{ store.name }}<br />{{ store.postal_address }}</p></mj-text>
+    <mj-text mj-class="footer-text"><p><a class="ek-footer-link" href="{{ unsubscribe_url | url }}">UNSUBSCRIBE_LABEL</a> &nbsp;&middot;&nbsp; <a class="ek-footer-link" href="{{ preferences_url | url }}">PREFERENCES_LABEL</a></p></mj-text>
+  </mj-column>
+</mj-section>
