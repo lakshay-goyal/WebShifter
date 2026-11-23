@@ -1,0 +1,12 @@
+# Example only: install after configuration and deployment acceptance.
+# CRON_TZ requires a cron implementation supporting it. Otherwise translate to server TZ.
+CRON_TZ=Asia/Kolkata
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# run-job.sh loads the private environment and execs the installed Python CLI.
+*/15 * * * * /srv/email-agent-premium/deploy/run-job.sh worker --limit 100 >> /var/log/email-premium.log 2>&1
+10 * * * * /srv/email-agent-premium/deploy/run-job.sh journeys --draft --limit 25 >> /var/log/email-premium.log 2>&1
+0 3 * * * /srv/email-agent-premium/deploy/run-job.sh run daily >> /var/log/email-premium.log 2>&1
+0 4 * * 1 /srv/email-agent-premium/deploy/run-job.sh run weekly --email-report >> /var/log/email-premium.log 2>&1
+0 5 1 * * /srv/email-agent-premium/deploy/run-job.sh run monthly >> /var/log/email-premium.log 2>&1

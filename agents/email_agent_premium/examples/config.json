@@ -1,0 +1,38 @@
+{
+  "data_dir": "../var",
+  "tenants": [
+    {
+      "id": "demo",
+      "name": "Example Demo Store",
+      "currency": "USD",
+      "timezone": "Asia/Kolkata",
+      "sources": [
+        {
+          "kind": "fixture",
+          "options": {
+            "path": "snapshot.json"
+          }
+        }
+      ],
+      "sender": "reports@example.com",
+      "reply_to": "support@example.com",
+      "postal_address": "Example Demo, 1 Sample Street, Example City (synthetic fixture)",
+      "store_url": "https://example.com",
+      "unsubscribe_url": "https://email.example.com/v1/unsubscribe/demo?token={token}",
+      "preferences_url": "https://email.example.com/v1/preferences/demo?token={token}",
+      "reasoner": "offline",
+      "composer": "offline",
+      "provider": "dry_run",
+      "live_sending": false,
+      "report_recipients": [
+        "owner@example.com"
+      ],
+      "approved_facts": {
+        "brand.story": "Our demonstration catalog includes tea and drinkware."
+      },
+      "monthly_ai_call_limit": 100,
+      "sending_cost_per_email": "0.001",
+      "management_cost_per_week": "50.00"
+    }
+  ]
+}

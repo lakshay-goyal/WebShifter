@@ -1,0 +1,11 @@
+{
+  "kind": "newsletter",
+  "objective": "Invite customers to explore verified catalog information.",
+  "segment": "consented-customers",
+  "product_ids": [
+    "p1"
+  ],
+  "verified_facts": {
+    "brand.story": "Our demonstration catalog includes tea and drinkware."
+  }
+}
