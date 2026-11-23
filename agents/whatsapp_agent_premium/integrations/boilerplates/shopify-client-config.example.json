@@ -1,0 +1,56 @@
+{
+  "database": "sqlite",
+  "database_path": "var/shopify-premium.sqlite3",
+  "output_dir": "var/reports",
+  "tenants": [
+    {
+      "id": "shopify-client",
+      "name": "Shopify client",
+      "timezone": "Asia/Kolkata",
+      "execution_route": "MANAGED_RUNTIME",
+      "store_platform": "SHOPIFY",
+      "sources": [
+        {
+          "kind": "premium_plugin",
+          "options": {
+            "url": "https://admin.client.example.com/api/whatsapp-premium-feed",
+            "token_env": "SHOPIFY_CLIENT_FEED_TOKEN",
+            "account_key": "REPLACE_WABA_ID:REPLACE_PHONE_ID",
+            "max_pages": 1000
+          }
+        },
+        {
+          "kind": "shopify",
+          "options": {
+            "shop_domain": "client.myshopify.com",
+            "api_version": "2026-10",
+            "token_env": "SHOPIFY_CLIENT_ADMIN_TOKEN",
+            "include_checkouts": false
+          }
+        }
+      ],
+      "whatsapp": {
+        "provider": "META_CLOUD_API",
+        "waba_id": "REPLACE_WABA_ID",
+        "phone_number_id": "REPLACE_PHONE_ID",
+        "access_token_env": "SHOPIFY_CLIENT_META_ACCESS_TOKEN",
+        "app_secret_env": "SHOPIFY_CLIENT_META_APP_SECRET",
+        "verify_token_env": "SHOPIFY_CLIENT_META_VERIFY_TOKEN",
+        "ownership_verified": false
+      },
+      "api_token_env": "SHOPIFY_CLIENT_VIEWER_TOKEN",
+      "operator_token_env": "SHOPIFY_CLIENT_OPERATOR_TOKEN",
+      "reasoner": "openai",
+      "openai_key_env": "OPENAI_API_KEY",
+      "policy": {
+        "live_sending": false,
+        "allowed_countries": [
+          "IN"
+        ],
+        "monthly_budget": "0",
+        "approved_rate_ceiling": "1",
+        "currency": "INR"
+      }
+    }
+  ]
+}

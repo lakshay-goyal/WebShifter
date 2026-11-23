@@ -1,0 +1,16 @@
+Preimplementation baseline — 2026-11-22
+
+Behavior tests and acceptance dataset were written before intelligence code.
+Command: PYTHONPATH=src '../Email Agent Premium/.venv/bin/python' -m pytest tests/test_intelligence.py -q
+Result: exit 2, collection failed as expected.
+ModuleNotFoundError: No module named 'whatsapp_agent_premium.intelligence'
+
+The system Python has no pytest installed, so the existing sibling environment
+was used read-only for this baseline. No live model or provider was contacted.
+
+OpenAI assistant extension baseline (before ai_assistants.py was created):
+Command: .venv/bin/python -m pytest tests/test_intelligence.py -q
+Result: exit 2, ImportError: cannot import name 'OpenAIShoppingAssistant'.
+The added preimplementation cases cover unknown catalog IDs, invented price
+fields, hostile instructions, missing inventory, grounded lead extraction and
+invented budget rejection.
