@@ -1,0 +1,253 @@
+.ss-pricing {
+  padding-top: 100px;
+  scroll-margin-top: 110px;
+}
+
+.ss-pricing-heading {
+  max-width: 960px;
+  margin: 0 auto 32px;
+  text-align: left;
+}
+
+.ss-pricing-label {
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ss-pricing-content { max-width: 960px; margin: 0 auto; }
+
+.ss-pricing-plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 12px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--secondary) 55%, var(--background));
+}
+
+/* Shared rows keep prices, inclusions, and actions aligned as copy wraps. */
+.ss-pricing-card {
+  --pricing-card-ink: var(--foreground);
+  --pricing-card-muted: var(--muted-foreground);
+  --pricing-card-line: var(--border);
+  --pricing-card-check: var(--commerce-green);
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 16;
+  row-gap: 0;
+  min-width: 0;
+  padding: 30px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--pricing-card-ink);
+}
+
+.ss-pricing-card--pro {
+  --pricing-card-ink: var(--primary-foreground);
+  --pricing-card-muted: var(--inverse-muted);
+  --pricing-card-line: color-mix(in srgb, var(--commerce-white) 18%, transparent);
+  --pricing-card-check: var(--commerce-mint);
+  border-color: var(--foreground);
+  background: var(--foreground);
+}
+
+.ss-pricing-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ss-pricing-icon {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  color: inherit;
+}
+
+.ss-pricing-icon svg { width: 30px; height: 30px; stroke-width: 1.5; }
+
+.ss-pricing-badge {
+  border-radius: 6px;
+  padding: 6px 11px;
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ss-pricing-card h3 {
+  font-size: 22px;
+  font-weight: 550;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.ss-pricing-description {
+  margin-top: 8px;
+  color: var(--pricing-card-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.ss-pricing-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-top: 28px;
+}
+
+.ss-pricing-price-value {
+  font-size: clamp(2.75rem, 4vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ss-pricing-price > span {
+  color: var(--pricing-card-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Pro's recurring charge sits beside the setup price so the two plans
+   don't read as identical: bold, mint, and clearly a monthly amount. */
+.ss-pricing-price-recurring {
+  font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--commerce-mint);
+  white-space: nowrap;
+}
+
+.ss-pricing-price-plus {
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.ss-pricing-price-period {
+  margin-left: 3px;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: inherit;
+  opacity: 0.9;
+}
+
+.ss-pricing-billing {
+  margin-top: 12px;
+  color: var(--pricing-card-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ss-pricing-card--pro .ss-pricing-billing { color: var(--commerce-mint); }
+
+.ss-pricing-inclusions {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 9;
+  row-gap: 0;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--pricing-card-line);
+}
+
+.ss-pricing-inclusions h4 { margin-bottom: 18px; font-size: 13px; font-weight: 550; }
+.ss-pricing-inclusions ul {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 8;
+  row-gap: 12px;
+}
+
+.ss-pricing-inclusions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--pricing-card-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ss-pricing-inclusions li svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  color: var(--pricing-card-check);
+  stroke-width: 1.6;
+}
+
+.ss-pricing-boundary {
+  padding: 26px 0 24px;
+  color: var(--pricing-card-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ss-pricing-button {
+  position: relative;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--foreground) 12%, transparent);
+  transition-property: background-color, box-shadow, translate;
+}
+
+/* The masked gradient shades only the edge; shared button fills stay intact. */
+.ss-pricing-button::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(125deg,
+    var(--commerce-mint), var(--foreground) 32%,
+    var(--commerce-mint) 64%, var(--foreground) 86%, var(--commerce-mint));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.ss-pricing-card--pro .ss-pricing-button::before {
+  background: linear-gradient(125deg,
+    var(--commerce-white), var(--accent) 32%,
+    var(--commerce-mint) 64%, var(--accent) 86%, var(--commerce-white));
+}
+
+.ss-pricing-terms {
+  max-width: 780px;
+  margin: 24px auto 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .ss-pricing { padding-top: 65px; }
+  .ss-pricing-heading { margin-bottom: 24px; }
+  .ss-pricing-plans { gap: 10px; padding: 10px; }
+  .ss-pricing-card { padding: 24px 20px; }
+  .ss-pricing-price > span,
+  .ss-pricing-price-recurring { flex-basis: 100%; }
+}
+
+@media (max-width: 600px) {
+  .ss-pricing-plans { grid-template-columns: minmax(0, 1fr); }
+  .ss-pricing-price > span { flex-basis: auto; }
+  .ss-pricing-terms { padding-inline: 6px; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-pricing-button { transition: none; }
+  .ss-pricing-button:active { translate: none; }
+}
