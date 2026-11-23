@@ -1,0 +1,747 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "login_recovery",
+      "description": "login recovery",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "account"
+        },
+        {
+          "kind": "choice",
+          "value": "recovery"
+        },
+        {
+          "kind": "choice",
+          "value": "yes"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "closed",
+      "expected_status": "closed",
+      "intent_id": "account",
+      "expected_visited": [
+        "account_menu",
+        "recovery"
+      ]
+    },
+    {
+      "id": "app_troubleshooting",
+      "description": "app troubleshooting",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "account"
+        },
+        {
+          "kind": "choice",
+          "value": "app"
+        },
+        {
+          "kind": "choice",
+          "value": "no"
+        },
+        {
+          "kind": "text",
+          "value": "Demo screen fails"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "human",
+      "expected_status": "handed_off",
+      "expected_visited": [
+        "app_steps",
+        "issue_summary"
+      ]
+    },
+    {
+      "id": "verified_tracking",
+      "description": "verified tracking",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        },
+        {
+          "kind": "choice",
+          "value": "yes"
+        }
+      ],
+      "mocks": {
+        "verify_order": "verified",
+        "lookup_order": "success"
+      },
+      "expected_node": "closed",
+      "expected_status": "closed",
+      "intent_id": "order",
+      "expected_visited": [
+        "order_reference",
+        "verify_order",
+        "lookup_order",
+        "order_result"
+      ]
+    },
+    {
+      "id": "no_integrations",
+      "description": "no integrations",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "human",
+      "expected_status": "handed_off",
+      "expected_visited": [
+        "verify_order"
+      ]
+    },
+    {
+      "id": "verify_not_verified",
+      "description": "verify not verified",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {
+        "verify_order": "not_verified"
+      },
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "verify_expired",
+      "description": "verify expired",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {
+        "verify_order": "expired"
+      },
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "verify_error",
+      "description": "verify error",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {
+        "verify_order": "error"
+      },
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "verify_unavailable",
+      "description": "verify unavailable",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {
+        "verify_order": "unavailable"
+      },
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "lookup_not_found",
+      "description": "lookup not found",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {
+        "verify_order": "verified",
+        "lookup_order": "not_found"
+      },
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "lookup_error",
+      "description": "lookup error",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {
+        "verify_order": "verified",
+        "lookup_order": "error"
+      },
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "lookup_unavailable",
+      "description": "lookup unavailable",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {
+        "verify_order": "verified",
+        "lookup_order": "unavailable"
+      },
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "lookup_unauthorized",
+      "description": "lookup unauthorized",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {
+        "verify_order": "verified",
+        "lookup_order": "unauthorized"
+      },
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "payment_guidance",
+      "description": "payment guidance",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "billing"
+        },
+        {
+          "kind": "choice",
+          "value": "policy"
+        },
+        {
+          "kind": "choice",
+          "value": "yes"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "closed",
+      "expected_status": "closed",
+      "intent_id": "billing",
+      "expected_visited": [
+        "billing_menu",
+        "billing_policy"
+      ]
+    },
+    {
+      "id": "charge_dispute",
+      "description": "charge dispute",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "billing"
+        },
+        {
+          "kind": "choice",
+          "value": "dispute"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "return_policy",
+      "description": "return policy",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "returns"
+        },
+        {
+          "kind": "choice",
+          "value": "policy"
+        },
+        {
+          "kind": "choice",
+          "value": "yes"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "closed",
+      "expected_status": "closed",
+      "intent_id": "returns",
+      "expected_visited": [
+        "returns_menu",
+        "returns_policy"
+      ]
+    },
+    {
+      "id": "return_request",
+      "description": "return request",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "returns"
+        },
+        {
+          "kind": "choice",
+          "value": "request"
+        },
+        {
+          "kind": "text",
+          "value": "DEMO-100"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "human",
+      "expected_status": "handed_off",
+      "expected_visited": [
+        "return_reference"
+      ]
+    },
+    {
+      "id": "faq_answer",
+      "description": "faq answer",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "faq"
+        },
+        {
+          "kind": "choice",
+          "value": "yes"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "closed",
+      "expected_status": "closed",
+      "intent_id": "faq",
+      "expected_visited": [
+        "faq"
+      ]
+    },
+    {
+      "id": "privacy_policy",
+      "description": "privacy policy",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "privacy"
+        },
+        {
+          "kind": "choice",
+          "value": "policy"
+        },
+        {
+          "kind": "choice",
+          "value": "yes"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "closed",
+      "expected_status": "closed",
+      "intent_id": "privacy",
+      "expected_visited": [
+        "privacy_menu",
+        "privacy_policy"
+      ]
+    },
+    {
+      "id": "privacy_erasure",
+      "description": "privacy erasure",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "privacy"
+        },
+        {
+          "kind": "choice",
+          "value": "erase"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "human_menu",
+      "description": "human menu",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "help"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "human",
+      "expected_status": "handed_off",
+      "intent_id": "human",
+      "expected_visited": [
+        "human"
+      ]
+    },
+    {
+      "id": "stop_global",
+      "description": "stop global",
+      "events": [
+        {
+          "kind": "text",
+          "value": "STOP"
+        },
+        {
+          "kind": "choice",
+          "value": "order"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "stop",
+      "expected_status": "closed"
+    },
+    {
+      "id": "human_global",
+      "description": "human global",
+      "events": [
+        {
+          "kind": "text",
+          "value": "HUMAN"
+        },
+        {
+          "kind": "text",
+          "value": "More help"
+        },
+        {
+          "kind": "choice",
+          "value": "order"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "menu_global",
+      "description": "menu global",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "billing"
+        },
+        {
+          "kind": "text",
+          "value": "MENU"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "main",
+      "expected_status": "waiting",
+      "expected_visited": [
+        "billing_menu",
+        "main"
+      ]
+    },
+    {
+      "id": "unknown_text",
+      "description": "unknown text",
+      "events": [
+        {
+          "kind": "text",
+          "value": "Explain something outside the knowledge"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "unknown",
+      "expected_status": "waiting"
+    },
+    {
+      "id": "unknown_choice",
+      "description": "unknown choice",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "invented"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "unknown",
+      "expected_status": "waiting"
+    },
+    {
+      "id": "stale_choice",
+      "description": "stale choice",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order",
+          "node": "returns_menu"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "unknown",
+      "expected_status": "waiting"
+    },
+    {
+      "id": "invalid_reference",
+      "description": "invalid reference",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "bad input"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "order_reference",
+      "expected_status": "waiting"
+    },
+    {
+      "id": "retry_exhaustion",
+      "description": "retry exhaustion",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "order"
+        },
+        {
+          "kind": "text",
+          "value": "bad input"
+        },
+        {
+          "kind": "text",
+          "value": "still bad"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "unsupported_media",
+      "description": "unsupported media",
+      "events": [
+        {
+          "kind": "unsupported"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "unknown",
+      "expected_status": "waiting",
+      "expected_visited": [
+        "unsupported"
+      ]
+    },
+    {
+      "id": "session_timeout",
+      "description": "session timeout",
+      "events": [
+        {
+          "kind": "timeout"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "timeout",
+      "expected_status": "closed"
+    },
+    {
+      "id": "after_hours_queue",
+      "description": "after hours queue",
+      "events": [
+        {
+          "kind": "after_hours"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "after_hours",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "expired_window",
+      "description": "expired window",
+      "events": [
+        {
+          "kind": "expired"
+        },
+        {
+          "kind": "text",
+          "value": "MENU"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "expired",
+      "expected_status": "suppressed"
+    },
+    {
+      "id": "unknown_to_menu",
+      "description": "unknown to menu",
+      "events": [
+        {
+          "kind": "text",
+          "value": "unclear"
+        },
+        {
+          "kind": "choice",
+          "value": "menu"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "main",
+      "expected_status": "waiting"
+    },
+    {
+      "id": "unknown_to_human",
+      "description": "unknown to human",
+      "events": [
+        {
+          "kind": "text",
+          "value": "unclear"
+        },
+        {
+          "kind": "choice",
+          "value": "human"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "human",
+      "expected_status": "handed_off"
+    },
+    {
+      "id": "unknown_finish",
+      "description": "unknown finish",
+      "events": [
+        {
+          "kind": "text",
+          "value": "unclear"
+        },
+        {
+          "kind": "choice",
+          "value": "done"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "closed",
+      "expected_status": "closed"
+    },
+    {
+      "id": "finish_main",
+      "description": "finish main",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "done"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "closed",
+      "expected_status": "closed"
+    },
+    {
+      "id": "menu_revisit",
+      "description": "menu revisit",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "returns"
+        },
+        {
+          "kind": "choice",
+          "value": "menu"
+        },
+        {
+          "kind": "choice",
+          "value": "account"
+        },
+        {
+          "kind": "choice",
+          "value": "menu"
+        },
+        {
+          "kind": "choice",
+          "value": "privacy"
+        },
+        {
+          "kind": "choice",
+          "value": "menu"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "main",
+      "expected_status": "waiting"
+    },
+    {
+      "id": "resolution_menu",
+      "description": "resolution menu",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "faq"
+        },
+        {
+          "kind": "choice",
+          "value": "menu"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "main",
+      "expected_status": "waiting"
+    }
+  ]
+}

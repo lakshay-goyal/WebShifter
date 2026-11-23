@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatsApp Support Planner"
+  short_description: "Author and validate WhatsApp support workflows"
+  default_prompt: "Use $whatsapp-support-planner for this client WhatsApp chatbot package."

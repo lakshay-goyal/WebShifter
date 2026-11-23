@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatsApp Conversation Designer"
+  short_description: "Author and validate WhatsApp support workflows"
+  default_prompt: "Use $whatsapp-conversation-designer for this client WhatsApp chatbot package."

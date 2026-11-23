@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "articles": [
+    {
+      "id": "recovery",
+      "topic": "recovery",
+      "question_variants": [
+        "recovery"
+      ],
+      "answer": {
+        "en": "Open the app sign-in page and choose Reset password. Use the secure email link; never share your password or verification code in chat.",
+        "hi": "ऐप के साइन-इन पेज पर Reset password चुनें और ईमेल में मिला सुरक्षित लिंक खोलें। पासवर्ड या सत्यापन कोड चैट में साझा न करें।"
+      },
+      "fact_ids": [
+        "recovery"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "app_steps",
+      "topic": "app_steps",
+      "question_variants": [
+        "app steps"
+      ],
+      "answer": {
+        "en": "Update the Northstar app, restart it, then retry. If the error remains, describe the screen and error text without sharing personal details.",
+        "hi": "नॉर्थस्टार ऐप अपडेट करें, दोबारा शुरू करें और फिर प्रयास करें। समस्या रहे तो निजी जानकारी हटाकर स्क्रीन और त्रुटि का विवरण दें।"
+      },
+      "fact_ids": [
+        "app_steps"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "billing_policy",
+      "topic": "billing_policy",
+      "question_variants": [
+        "billing policy"
+      ],
+      "answer": {
+        "en": "Payment disputes and duplicate charges are reviewed by the support team. Do not share card details in chat.",
+        "hi": "भुगतान विवाद और दोहरे शुल्क की जाँच सहायता टीम करती है। कार्ड विवरण चैट में साझा न करें।"
+      },
+      "fact_ids": [
+        "billing_policy"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "returns_policy",
+      "topic": "returns_policy",
+      "question_variants": [
+        "returns policy"
+      ],
+      "answer": {
+        "en": "For this fictional demo, return requests for unused physical goods can be reviewed within 14 days of delivery. Support confirms eligibility before approval.",
+        "hi": "इस काल्पनिक डेमो में, अप्रयुक्त भौतिक सामान के वापसी अनुरोध की समीक्षा डिलीवरी के 14 दिनों के भीतर की जा सकती है। सहायता टीम पात्रता की पुष्टि करेगी।"
+      },
+      "fact_ids": [
+        "returns_policy"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "faq_policy",
+      "topic": "faq_policy",
+      "question_variants": [
+        "faq policy"
+      ],
+      "answer": {
+        "en": "Northstar is a fictional demo store with a companion order-management app.",
+        "hi": "नॉर्थस्टार एक काल्पनिक डेमो स्टोर है जिसके साथ ऑर्डर प्रबंधन ऐप है।"
+      },
+      "fact_ids": [
+        "faq_policy"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "privacy_policy",
+      "topic": "privacy_policy",
+      "question_variants": [
+        "privacy policy"
+      ],
+      "answer": {
+        "en": "For this fictional demo, privacy and deletion requests are reviewed by support at support@northstar.example.",
+        "hi": "इस काल्पनिक डेमो में गोपनीयता और डेटा हटाने के अनुरोध की समीक्षा support@northstar.example पर सहायता टीम करती है।"
+      },
+      "fact_ids": [
+        "privacy_policy"
+      ],
+      "status": "confirmed"
+    }
+  ]
+}

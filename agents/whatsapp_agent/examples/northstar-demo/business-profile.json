@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "client_id": "northstar-demo",
+  "name": "Northstar Demo (fictional)",
+  "platform": "shopify",
+  "website": "https://northstar.example",
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "default_language": "en",
+  "voice": "Clear, calm and concise",
+  "sources": [
+    {
+      "id": "demo_brief",
+      "location": "brief.md (fictional fixture)",
+      "captured_at": "2026-11-21T00:00:00Z",
+      "excerpt": "support@northstar.example\nOpen the app sign-in page and choose Reset password. Use the secure email link; never share your password or verification code in chat.\nUpdate the Northstar app, restart it, then retry. If the error remains, describe the screen and error text without sharing personal details.\nPayment disputes and duplicate charges are reviewed by the support team. Do not share card details in chat.\nFor this fictional demo, return requests for unused physical goods can be reviewed within 14 days of delivery. Support confirms eligibility before approval.\nNorthstar is a fictional demo store with a companion order-management app.\nFor this fictional demo, privacy and deletion requests are reviewed by support at support@northstar.example."
+    }
+  ],
+  "facts": [
+    {
+      "id": "contact",
+      "text": "support@northstar.example",
+      "source_id": "demo_brief",
+      "status": "confirmed"
+    },
+    {
+      "id": "recovery",
+      "text": "Open the app sign-in page and choose Reset password. Use the secure email link; never share your password or verification code in chat.",
+      "source_id": "demo_brief",
+      "status": "confirmed"
+    },
+    {
+      "id": "app_steps",
+      "text": "Update the Northstar app, restart it, then retry. If the error remains, describe the screen and error text without sharing personal details.",
+      "source_id": "demo_brief",
+      "status": "confirmed"
+    },
+    {
+      "id": "billing_policy",
+      "text": "Payment disputes and duplicate charges are reviewed by the support team. Do not share card details in chat.",
+      "source_id": "demo_brief",
+      "status": "confirmed"
+    },
+    {
+      "id": "returns_policy",
+      "text": "For this fictional demo, return requests for unused physical goods can be reviewed within 14 days of delivery. Support confirms eligibility before approval.",
+      "source_id": "demo_brief",
+      "status": "confirmed"
+    },
+    {
+      "id": "faq_policy",
+      "text": "Northstar is a fictional demo store with a companion order-management app.",
+      "source_id": "demo_brief",
+      "status": "confirmed"
+    },
+    {
+      "id": "privacy_policy",
+      "text": "For this fictional demo, privacy and deletion requests are reviewed by support at support@northstar.example.",
+      "source_id": "demo_brief",
+      "status": "confirmed"
+    }
+  ],
+  "support": {
+    "handoff_mode": "queue",
+    "contact_fact_id": "contact",
+    "timezone": "Asia/Kolkata"
+  },
+  "unknowns": [
+    {
+      "id": "retention_policy",
+      "question": "What retention period should the future admin inbox use?",
+      "blocks": [
+        "admin.retention",
+        "live_deployment"
+      ]
+    }
+  ]
+}

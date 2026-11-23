@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatsApp Admin Handoff"
+  short_description: "Author and validate WhatsApp support workflows"
+  default_prompt: "Use $whatsapp-admin-handoff for this client WhatsApp chatbot package."

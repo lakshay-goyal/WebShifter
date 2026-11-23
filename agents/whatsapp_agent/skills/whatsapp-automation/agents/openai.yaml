@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatsApp Automation"
+  short_description: "Author and validate WhatsApp support workflows"
+  default_prompt: "Use $whatsapp-automation for this client WhatsApp chatbot package."

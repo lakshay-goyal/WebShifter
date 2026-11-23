@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "templates": [
+    {
+      "id": "support_update",
+      "locale": "en",
+      "name": "support_update",
+      "category": "UTILITY",
+      "purpose": "Proposed support-case update; only after a real update and separate template approval/eligibility checks",
+      "body": "An update is available for your support request. Reply to continue.",
+      "variables": [],
+      "fact_ids": [],
+      "provider_status": "draft",
+      "consent_required": true,
+      "resume_node": "main"
+    },
+    {
+      "id": "support_update",
+      "locale": "hi",
+      "name": "support_update",
+      "category": "UTILITY",
+      "purpose": "Proposed support-case update; only after a real update and separate template approval/eligibility checks",
+      "body": "आपके सहायता अनुरोध पर नई जानकारी है। जारी रखने के लिए उत्तर दें।",
+      "variables": [],
+      "fact_ids": [],
+      "provider_status": "draft",
+      "consent_required": true,
+      "resume_node": "main"
+    }
+  ]
+}

@@ -1,0 +1,591 @@
+{
+  "version": "1.0.0",
+  "messages": [
+    {
+      "id": "main",
+      "locale": "en",
+      "kind": "list",
+      "body": "Welcome to Northstar support. Choose a topic. You can type MENU, HUMAN or STOP at any time.",
+      "labels": {
+        "account": "App/account help",
+        "order": "Track order",
+        "billing": "Payment help",
+        "returns": "Returns",
+        "faq": "About us",
+        "privacy": "Privacy",
+        "help": "Talk to a person",
+        "done": "Finish"
+      },
+      "variables": [],
+      "fact_ids": [],
+      "list_button": "Choose a topic"
+    },
+    {
+      "id": "main",
+      "locale": "hi",
+      "kind": "list",
+      "body": "नॉर्थस्टार सहायता में आपका स्वागत है। विषय चुनें। कभी भी मेनू, इंसान या बंद लिखें।",
+      "labels": {
+        "account": "ऐप और खाता",
+        "order": "ऑर्डर की स्थिति",
+        "billing": "भुगतान सहायता",
+        "returns": "वापसी",
+        "faq": "हमारे बारे में",
+        "privacy": "गोपनीयता",
+        "help": "व्यक्ति से बात",
+        "done": "समाप्त"
+      },
+      "variables": [],
+      "fact_ids": [],
+      "list_button": "विषय चुनें"
+    },
+    {
+      "id": "account_menu",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "What do you need help with?",
+      "labels": {
+        "recovery": "Reset password",
+        "app": "App issue",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "account_menu",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "आपको किसमें सहायता चाहिए?",
+      "labels": {
+        "recovery": "पासवर्ड रीसेट",
+        "app": "ऐप की समस्या",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "recovery",
+      "locale": "en",
+      "kind": "text",
+      "body": "Open the app sign-in page and choose Reset password. Use the secure email link; never share your password or verification code in chat.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "recovery",
+      "locale": "hi",
+      "kind": "text",
+      "body": "ऐप के साइन-इन पेज पर Reset password चुनें और ईमेल में मिला सुरक्षित लिंक खोलें। पासवर्ड या सत्यापन कोड चैट में साझा न करें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "app_steps",
+      "locale": "en",
+      "kind": "text",
+      "body": "Update the Northstar app, restart it, then retry. If the error remains, describe the screen and error text without sharing personal details.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "app_steps"
+      ]
+    },
+    {
+      "id": "app_steps",
+      "locale": "hi",
+      "kind": "text",
+      "body": "नॉर्थस्टार ऐप अपडेट करें, दोबारा शुरू करें और फिर प्रयास करें। समस्या रहे तो निजी जानकारी हटाकर स्क्रीन और त्रुटि का विवरण दें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "app_steps"
+      ]
+    },
+    {
+      "id": "order_reference",
+      "locale": "en",
+      "kind": "text",
+      "body": "Enter your order reference only. Ownership will need verification through a secure link. Do not send passwords or codes.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "order_reference",
+      "locale": "hi",
+      "kind": "text",
+      "body": "केवल ऑर्डर संदर्भ लिखें। सुरक्षित लिंक से स्वामित्व सत्यापन आवश्यक होगा। पासवर्ड या कोड न भेजें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "order_result",
+      "locale": "en",
+      "kind": "text",
+      "body": "Your order status is {{order_state}}. Do you need anything else?",
+      "labels": {},
+      "variables": [
+        {
+          "name": "order_state",
+          "source": "runtime",
+          "runtime_key": "verified_order.display_status",
+          "example": "processing (synthetic example)",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": []
+    },
+    {
+      "id": "order_result",
+      "locale": "hi",
+      "kind": "text",
+      "body": "आपके ऑर्डर की स्थिति: {{order_state}}। क्या और सहायता चाहिए?",
+      "labels": {},
+      "variables": [
+        {
+          "name": "order_state",
+          "source": "runtime",
+          "runtime_key": "verified_order.display_status",
+          "example": "processing (synthetic example)",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": []
+    },
+    {
+      "id": "billing_menu",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "Choose a payment topic.",
+      "labels": {
+        "policy": "Payment guidance",
+        "dispute": "Charge dispute",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "billing_menu",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "भुगतान का विषय चुनें।",
+      "labels": {
+        "policy": "भुगतान जानकारी",
+        "dispute": "भुगतान विवाद",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "billing_policy",
+      "locale": "en",
+      "kind": "text",
+      "body": "Payment disputes and duplicate charges are reviewed by the support team. Do not share card details in chat.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "billing_policy"
+      ]
+    },
+    {
+      "id": "billing_policy",
+      "locale": "hi",
+      "kind": "text",
+      "body": "भुगतान विवाद और दोहरे शुल्क की जाँच सहायता टीम करती है। कार्ड विवरण चैट में साझा न करें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "billing_policy"
+      ]
+    },
+    {
+      "id": "returns_menu",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "What would you like to do? A request is not an approved return.",
+      "labels": {
+        "policy": "Return policy",
+        "request": "Request a return",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "returns_menu",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "आप क्या करना चाहेंगे? अनुरोध का अर्थ स्वीकृत वापसी नहीं है।",
+      "labels": {
+        "policy": "वापसी नीति",
+        "request": "वापसी अनुरोध",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "returns_policy",
+      "locale": "en",
+      "kind": "text",
+      "body": "For this fictional demo, return requests for unused physical goods can be reviewed within 14 days of delivery. Support confirms eligibility before approval.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "returns_policy"
+      ]
+    },
+    {
+      "id": "returns_policy",
+      "locale": "hi",
+      "kind": "text",
+      "body": "इस काल्पनिक डेमो में, अप्रयुक्त भौतिक सामान के वापसी अनुरोध की समीक्षा डिलीवरी के 14 दिनों के भीतर की जा सकती है। सहायता टीम पात्रता की पुष्टि करेगी।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "returns_policy"
+      ]
+    },
+    {
+      "id": "return_reference",
+      "locale": "en",
+      "kind": "text",
+      "body": "Enter the order reference for a human to review. This does not approve a return.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "return_reference",
+      "locale": "hi",
+      "kind": "text",
+      "body": "समीक्षा के लिए ऑर्डर संदर्भ लिखें। इससे वापसी स्वीकृत नहीं होती।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "faq",
+      "locale": "en",
+      "kind": "text",
+      "body": "Northstar is a fictional demo store with a companion order-management app.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "faq_policy"
+      ]
+    },
+    {
+      "id": "faq",
+      "locale": "hi",
+      "kind": "text",
+      "body": "नॉर्थस्टार एक काल्पनिक डेमो स्टोर है जिसके साथ ऑर्डर प्रबंधन ऐप है।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "faq_policy"
+      ]
+    },
+    {
+      "id": "privacy_menu",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "Choose a privacy topic.",
+      "labels": {
+        "policy": "Privacy information",
+        "erase": "Deletion request",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "privacy_menu",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "गोपनीयता का विषय चुनें।",
+      "labels": {
+        "policy": "गोपनीयता जानकारी",
+        "erase": "डेटा हटाने का अनुरोध",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "privacy_policy",
+      "locale": "en",
+      "kind": "text",
+      "body": "For this fictional demo, privacy and deletion requests are reviewed by support at support@northstar.example.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "privacy_policy"
+      ]
+    },
+    {
+      "id": "privacy_policy",
+      "locale": "hi",
+      "kind": "text",
+      "body": "इस काल्पनिक डेमो में गोपनीयता और डेटा हटाने के अनुरोध की समीक्षा support@northstar.example पर सहायता टीम करती है।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "privacy_policy"
+      ]
+    },
+    {
+      "id": "resolution",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "Did this resolve your question?",
+      "labels": {
+        "yes": "Yes, finish",
+        "no": "Still need help",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "resolution",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "क्या आपका प्रश्न हल हुआ?",
+      "labels": {
+        "yes": "हाँ, समाप्त",
+        "no": "अभी सहायता चाहिए",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "issue_summary",
+      "locale": "en",
+      "kind": "text",
+      "body": "Describe the issue briefly without passwords, codes, payment or personal details. A person will review it.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "issue_summary",
+      "locale": "hi",
+      "kind": "text",
+      "body": "पासवर्ड, कोड, भुगतान या निजी जानकारी के बिना समस्या संक्षेप में लिखें। एक व्यक्ति इसकी समीक्षा करेगा।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "human",
+      "locale": "en",
+      "kind": "text",
+      "body": "This needs a person to review. Contact {{support_contact}} for help.",
+      "labels": {},
+      "variables": [
+        {
+          "name": "support_contact",
+          "source": "fact",
+          "fact_id": "contact",
+          "example": "support@northstar.example",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": [
+        "contact"
+      ]
+    },
+    {
+      "id": "human",
+      "locale": "hi",
+      "kind": "text",
+      "body": "इसके लिए व्यक्ति की समीक्षा आवश्यक है। सहायता के लिए {{support_contact}} पर संपर्क करें।",
+      "labels": {},
+      "variables": [
+        {
+          "name": "support_contact",
+          "source": "fact",
+          "fact_id": "contact",
+          "example": "support@northstar.example",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": [
+        "contact"
+      ]
+    },
+    {
+      "id": "after_hours",
+      "locale": "en",
+      "kind": "text",
+      "body": "This needs a person. Contact {{support_contact}}. No response time is confirmed.",
+      "labels": {},
+      "variables": [
+        {
+          "name": "support_contact",
+          "source": "fact",
+          "fact_id": "contact",
+          "example": "support@northstar.example",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": [
+        "contact"
+      ]
+    },
+    {
+      "id": "after_hours",
+      "locale": "hi",
+      "kind": "text",
+      "body": "व्यक्ति की सहायता आवश्यक है। {{support_contact}} पर संपर्क करें। उत्तर का समय निश्चित नहीं है।",
+      "labels": {},
+      "variables": [
+        {
+          "name": "support_contact",
+          "source": "fact",
+          "fact_id": "contact",
+          "example": "support@northstar.example",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": [
+        "contact"
+      ]
+    },
+    {
+      "id": "unknown",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "I could not match that reply. Choose an option or ask a person.",
+      "labels": {
+        "menu": "Main menu",
+        "human": "Human support",
+        "done": "Finish"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "unknown",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "मैं उत्तर समझ नहीं पाया। विकल्प चुनें या व्यक्ति से सहायता लें।",
+      "labels": {
+        "menu": "मुख्य मेनू",
+        "human": "व्यक्ति की सहायता",
+        "done": "समाप्त"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "unsupported",
+      "locale": "en",
+      "kind": "text",
+      "body": "This chatbot cannot interpret that media. Please choose a topic or ask a person.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "unsupported",
+      "locale": "hi",
+      "kind": "text",
+      "body": "यह चैटबॉट इस मीडिया को समझ नहीं सकता। विषय चुनें या व्यक्ति से सहायता लें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "timeout",
+      "locale": "en",
+      "kind": "text",
+      "body": "This session has paused. Send a new message when you need help.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "timeout",
+      "locale": "hi",
+      "kind": "text",
+      "body": "सत्र रुक गया है। सहायता के लिए नया संदेश भेजें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "expired",
+      "locale": "en",
+      "kind": "text",
+      "body": "Internal expired-window marker; this message is never sent.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "expired",
+      "locale": "hi",
+      "kind": "text",
+      "body": "आंतरिक समाप्त-सत्र संकेत; यह संदेश भेजा नहीं जाता।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "stop",
+      "locale": "en",
+      "kind": "text",
+      "body": "You have opted out. Automated messages are stopped.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "stop",
+      "locale": "hi",
+      "kind": "text",
+      "body": "आपने संदेश बंद करने का विकल्प चुना है। स्वचालित संदेश बंद हैं।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "closed",
+      "locale": "en",
+      "kind": "text",
+      "body": "Thank you. This support conversation is closed.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "closed",
+      "locale": "hi",
+      "kind": "text",
+      "body": "धन्यवाद। सहायता वार्तालाप समाप्त है।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    }
+  ]
+}
