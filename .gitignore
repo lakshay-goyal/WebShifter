@@ -1,0 +1,12 @@
+/clients
+*.excalidraw
+
+# Untracked / non-service working directories — kept out of the monorepo
+.DS_Store
+/website/heeman-shopify-dev
+/website/reports
+
+# Boilerplate root scaffolding (each boilerplate lives in its own subdirectory)
+/boilerplate/*
+!/boilerplate/wordpress-boilerplate/
+!/boilerplate/shopify-boilerplate/
