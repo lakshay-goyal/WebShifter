@@ -1,0 +1,30 @@
+{
+  "id": "hero",
+  "title": "Hero section",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/marketing/hero/Hero Section - Pattern.md",
+  "html": "patterns/marketing/hero/reference/hero-reference.html",
+  "css": "patterns/marketing/hero/reference/hero.css",
+  "dependencies": [
+    "grid",
+    "stack",
+    "button",
+    "image"
+  ],
+  "metadata": "patterns/marketing/hero/hero.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1673",
+    "referenceNodeId": "4:1673",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 50,
+  "aliases": [],
+  "summary": "Introduce one offer with a clear next action."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "checkout-handoff",
+  "title": "Checkout handoff",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "templates/checkout-handoff/Checkout Handoff - Page Recipe.md",
+  "html": "templates/checkout-handoff/reference/checkout-handoff-reference.html",
+  "css": "templates/checkout-handoff/reference/checkout-handoff.css",
+  "dependencies": [
+    "cart-summary",
+    "alert",
+    "card",
+    "list",
+    "button"
+  ],
+  "metadata": "templates/checkout-handoff/checkout-handoff.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "schemaVersion": 1,
+  "order": 79,
+  "aliases": [
+    "checkout",
+    "checkout page"
+  ],
+  "summary": "Review surfaces and an honest boundary before handing payment to the platform checkout."
+}

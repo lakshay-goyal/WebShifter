@@ -1,0 +1,28 @@
+{
+  "id": "landing-page",
+  "title": "Landing page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "templates/landing-page/Landing Page - Page Recipe.md",
+  "html": "templates/landing-page/reference/landing-page-reference.html",
+  "dependencies": [
+    "hero",
+    "feature-grid",
+    "site-footer"
+  ],
+  "metadata": "templates/landing-page/landing-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "6:598",
+    "referenceNodeId": "6:598",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 62,
+  "aliases": [],
+  "summary": "Offer \u2192 benefits \u2192 relevant detail \u2192 clear next action. Use real proof only when supplied."
+}

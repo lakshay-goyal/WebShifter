@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "system": "starter-shifter",
+  "version": "0.5.0",
+  "fileKey": "AExtmMlUIINMerzAK8300z",
+  "url": "https://www.figma.com/design/AExtmMlUIINMerzAK8300z?node-id=2-169",
+  "pages": [
+    {
+      "id": "0:1",
+      "name": "00 Start"
+    },
+    {
+      "id": "2:167",
+      "name": "01 Components"
+    },
+    {
+      "id": "2:168",
+      "name": "02 Layouts and journeys"
+    }
+  ],
+  "codeTokens": 197,
+  "figmaVariables": 162,
+  "aliases": 97,
+  "defaultTheme": "agency-default-light",
+  "fontSubstitution": {
+    "web": "system-ui stack",
+    "figma": "Inter",
+    "note": "Editable portable reference, not a pixel-identical browser capture"
+  },
+  "nativeButtonFamily": {
+    "id": "button",
+    "familyNodeId": "8:652",
+    "variantIds": [
+      "8:636",
+      "8:639",
+      "8:642",
+      "8:645",
+      "8:648",
+      "8:651"
+    ],
+    "variantCount": 6,
+    "properties": {
+      "Label#8:0": {
+        "type": "TEXT",
+        "defaultValue": "Add to cart"
+      },
+      "Style": {
+        "type": "VARIANT",
+        "defaultValue": "Primary",
+        "variantOptions": [
+          "Primary",
+          "Secondary",
+          "Danger"
+        ]
+      },
+      "Size": {
+        "type": "VARIANT",
+        "defaultValue": "Default",
+        "variantOptions": [
+          "Default",
+          "Small"
+        ]
+      },
+      "State": {
+        "type": "VARIANT",
+        "defaultValue": "Default",
+        "variantOptions": [
+          "Default",
+          "Disabled",
+          "Loading"
+        ]
+      }
+    },
+    "reimportPending": "The 0.4.0 code reference regenerated the nine-appearance button family and all commerce variant galleries; run figma/import-library.js to refresh the native specimens."
+  },
+  "nodes": [
+    {
+      "id": "button",
+      "nodeId": "8:652",
+      "referenceNodeId": "3:6",
+      "reviewNodeId": "3:4",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "link",
+      "nodeId": "3:46",
+      "referenceNodeId": "3:46",
+      "reviewNodeId": "3:44",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "icon-button",
+      "nodeId": "3:56",
+      "referenceNodeId": "3:56",
+      "reviewNodeId": "3:54",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "container",
+      "nodeId": "4:1509",
+      "referenceNodeId": "4:1509",
+      "reviewNodeId": "4:1507",
+      "pageId": "2:168",
+      "kind": "layout",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "stack",
+      "nodeId": "4:1523",
+      "referenceNodeId": "4:1523",
+      "reviewNodeId": "4:1521",
+      "pageId": "2:168",
+      "kind": "layout",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "cluster",
+      "nodeId": "4:1549",
+      "referenceNodeId": "4:1549",
+      "reviewNodeId": "4:1547",
+      "pageId": "2:168",
+      "kind": "layout",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "grid",
+      "nodeId": "4:1573",
+      "referenceNodeId": "4:1573",
+      "reviewNodeId": "4:1571",
+      "pageId": "2:168",
+      "kind": "layout",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "sidebar",
+      "nodeId": "4:1613",
+      "referenceNodeId": "4:1613",
+      "reviewNodeId": "4:1611",
+      "pageId": "2:168",
+      "kind": "layout",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "section",
+      "nodeId": "4:1647",
+      "referenceNodeId": "4:1647",
+      "reviewNodeId": "4:1645",
+      "pageId": "2:168",
+      "kind": "layout",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "hero",
+      "nodeId": "4:1673",
+      "referenceNodeId": "4:1673",
+      "reviewNodeId": "4:1671",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "feature-grid",
+      "nodeId": "4:1729",
+      "referenceNodeId": "4:1729",
+      "reviewNodeId": "4:1727",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "pricing-comparison",
+      "nodeId": "4:1797",
+      "referenceNodeId": "4:1797",
+      "reviewNodeId": "4:1795",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "field",
+      "nodeId": "5:810",
+      "referenceNodeId": "5:810",
+      "reviewNodeId": "5:808",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "text-input",
+      "nodeId": "5:844",
+      "referenceNodeId": "5:844",
+      "reviewNodeId": "5:842",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "textarea",
+      "nodeId": "5:892",
+      "referenceNodeId": "5:892",
+      "reviewNodeId": "5:890",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "select",
+      "nodeId": "5:912",
+      "referenceNodeId": "5:912",
+      "reviewNodeId": "5:910",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "checkbox",
+      "nodeId": "5:932",
+      "referenceNodeId": "5:932",
+      "reviewNodeId": "5:930",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "radio",
+      "nodeId": "5:994",
+      "referenceNodeId": "5:994",
+      "reviewNodeId": "5:992",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "switch",
+      "nodeId": "5:1040",
+      "referenceNodeId": "5:1040",
+      "reviewNodeId": "5:1038",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "file-input",
+      "nodeId": "5:1062",
+      "referenceNodeId": "5:1062",
+      "reviewNodeId": "5:1060",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "range",
+      "nodeId": "5:1088",
+      "referenceNodeId": "5:1088",
+      "reviewNodeId": "5:1086",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "date-input",
+      "nodeId": "5:1114",
+      "referenceNodeId": "5:1114",
+      "reviewNodeId": "5:1112",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "search-input",
+      "nodeId": "5:1140",
+      "referenceNodeId": "5:1140",
+      "reviewNodeId": "5:1138",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "header",
+      "nodeId": "5:1174",
+      "referenceNodeId": "5:1174",
+      "reviewNodeId": "5:1172",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "breadcrumbs",
+      "nodeId": "5:1204",
+      "referenceNodeId": "5:1204",
+      "reviewNodeId": "5:1202",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "pagination",
+      "nodeId": "5:1226",
+      "referenceNodeId": "5:1226",
+      "reviewNodeId": "5:1224",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "tabs",
+      "nodeId": "5:1250",
+      "referenceNodeId": "5:1250",
+      "reviewNodeId": "5:1248",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "disclosure-nav",
+      "nodeId": "5:1290",
+      "referenceNodeId": "5:1290",
+      "reviewNodeId": "5:1288",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "stepper",
+      "nodeId": "5:1328",
+      "referenceNodeId": "5:1328",
+      "reviewNodeId": "5:1326",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "alert",
+      "nodeId": "5:1362",
+      "referenceNodeId": "5:1362",
+      "reviewNodeId": "5:1360",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "toast",
+      "nodeId": "5:1420",
+      "referenceNodeId": "5:1420",
+      "reviewNodeId": "5:1418",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "progress",
+      "nodeId": "5:1432",
+      "referenceNodeId": "5:1432",
+      "reviewNodeId": "5:1430",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "skeleton",
+      "nodeId": "5:1464",
+      "referenceNodeId": "5:1464",
+      "reviewNodeId": "5:1462",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "empty-state",
+      "nodeId": "5:1498",
+      "referenceNodeId": "5:1498",
+      "reviewNodeId": "5:1496",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "badge",
+      "nodeId": "5:1530",
+      "referenceNodeId": "5:1530",
+      "reviewNodeId": "5:1528",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "avatar",
+      "nodeId": "5:1552",
+      "referenceNodeId": "5:1552",
+      "reviewNodeId": "5:1550",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "icon",
+      "nodeId": "5:1572",
+      "referenceNodeId": "5:1572",
+      "reviewNodeId": "5:1570",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "image",
+      "nodeId": "5:1582",
+      "referenceNodeId": "5:1582",
+      "reviewNodeId": "5:1580",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "card",
+      "nodeId": "5:1616",
+      "referenceNodeId": "5:1616",
+      "reviewNodeId": "5:1614",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "accordion",
+      "nodeId": "5:1650",
+      "referenceNodeId": "5:1650",
+      "reviewNodeId": "5:1648",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "divider",
+      "nodeId": "5:1692",
+      "referenceNodeId": "5:1692",
+      "reviewNodeId": "5:1690",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "table",
+      "nodeId": "5:1716",
+      "referenceNodeId": "5:1716",
+      "reviewNodeId": "5:1714",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "stat",
+      "nodeId": "5:1790",
+      "referenceNodeId": "5:1790",
+      "reviewNodeId": "5:1788",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "list",
+      "nodeId": "5:1824",
+      "referenceNodeId": "5:1824",
+      "reviewNodeId": "5:1822",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "dialog",
+      "nodeId": "5:1870",
+      "referenceNodeId": "5:1870",
+      "reviewNodeId": "5:1868",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "drawer",
+      "nodeId": "5:1896",
+      "referenceNodeId": "5:1896",
+      "reviewNodeId": "5:1894",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "tooltip",
+      "nodeId": "5:1920",
+      "referenceNodeId": "5:1920",
+      "reviewNodeId": "5:1918",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "price",
+      "nodeId": "5:1938",
+      "referenceNodeId": "5:1938",
+      "reviewNodeId": "5:1936",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "rating",
+      "nodeId": "5:1948",
+      "referenceNodeId": "5:1948",
+      "reviewNodeId": "5:1946",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "quantity-selector",
+      "nodeId": "5:1964",
+      "referenceNodeId": "5:1964",
+      "reviewNodeId": "5:1962",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "variant-picker",
+      "nodeId": "5:2004",
+      "referenceNodeId": "5:2004",
+      "reviewNodeId": "5:2002",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "product-card",
+      "nodeId": "5:2062",
+      "referenceNodeId": "5:2062",
+      "reviewNodeId": "5:2060",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "cart-item",
+      "nodeId": "5:2112",
+      "referenceNodeId": "5:2112",
+      "reviewNodeId": "5:2110",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "delivery-promise",
+      "nodeId": "5:2162",
+      "referenceNodeId": "5:2162",
+      "reviewNodeId": "5:2160",
+      "pageId": "2:167",
+      "kind": "component",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "site-footer",
+      "nodeId": "5:2212",
+      "referenceNodeId": "5:2212",
+      "reviewNodeId": "5:2210",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "purchase-panel",
+      "nodeId": "5:2290",
+      "referenceNodeId": "5:2290",
+      "reviewNodeId": "5:2288",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "collection-filters",
+      "nodeId": "5:2422",
+      "referenceNodeId": "5:2422",
+      "reviewNodeId": "5:2420",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "cart-summary",
+      "nodeId": "5:2574",
+      "referenceNodeId": "5:2574",
+      "reviewNodeId": "5:2572",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "form-validation",
+      "nodeId": "5:2668",
+      "referenceNodeId": "5:2668",
+      "reviewNodeId": "5:2666",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "auth-form",
+      "nodeId": "5:2720",
+      "referenceNodeId": "5:2720",
+      "reviewNodeId": "5:2718",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "dashboard-toolbar",
+      "nodeId": "5:2778",
+      "referenceNodeId": "5:2778",
+      "reviewNodeId": "5:2776",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "consent-banner",
+      "nodeId": "5:2890",
+      "referenceNodeId": "5:2890",
+      "reviewNodeId": "5:2888",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "media-gallery",
+      "nodeId": "5:2928",
+      "referenceNodeId": "5:2928",
+      "reviewNodeId": "5:2926",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "testimonial",
+      "nodeId": "5:2974",
+      "referenceNodeId": "5:2974",
+      "reviewNodeId": "5:2972",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "order-status",
+      "nodeId": "5:3012",
+      "referenceNodeId": "5:3012",
+      "reviewNodeId": "5:3010",
+      "pageId": "2:168",
+      "kind": "pattern",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "landing-page",
+      "nodeId": "6:598",
+      "referenceNodeId": "6:598",
+      "reviewNodeId": "6:596",
+      "pageId": "2:168",
+      "kind": "template",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "collection-page",
+      "nodeId": "6:1444",
+      "referenceNodeId": "6:1444",
+      "reviewNodeId": "6:1442",
+      "pageId": "2:168",
+      "kind": "template",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "cart-page",
+      "nodeId": "6:1862",
+      "referenceNodeId": "6:1862",
+      "reviewNodeId": "6:1860",
+      "pageId": "2:168",
+      "kind": "template",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "dashboard-page",
+      "nodeId": "7:968",
+      "referenceNodeId": "7:968",
+      "reviewNodeId": "7:966",
+      "pageId": "2:168",
+      "kind": "template",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "settings-page",
+      "nodeId": "7:1754",
+      "referenceNodeId": "7:1754",
+      "reviewNodeId": "7:1752",
+      "pageId": "2:168",
+      "kind": "template",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "content-page",
+      "nodeId": "7:1834",
+      "referenceNodeId": "7:1834",
+      "reviewNodeId": "7:1832",
+      "pageId": "2:168",
+      "kind": "template",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "onboarding-page",
+      "nodeId": "7:1964",
+      "referenceNodeId": "7:1964",
+      "reviewNodeId": "7:1962",
+      "pageId": "2:168",
+      "kind": "template",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    },
+    {
+      "id": "product-page",
+      "nodeId": "8:1836",
+      "referenceNodeId": "8:1836",
+      "reviewNodeId": "8:1834",
+      "pageId": "2:168",
+      "kind": "template",
+      "coverage": "Recorded canonical reference states; application states remain adapter requirements"
+    }
+  ],
+  "pendingNative": [
+    "product-grid",
+    "faq",
+    "trust-signals",
+    "search-page",
+    "account-page",
+    "order-confirmation-page",
+    "checkout-handoff"
+  ]
+}

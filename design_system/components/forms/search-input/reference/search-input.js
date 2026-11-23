@@ -1,0 +1,2 @@
+/* Reference wiring: every form marked with data-demo-search answers locally instead of navigating. */
+document.querySelectorAll('[data-demo-search]').forEach(form=>{form.addEventListener('submit',event=>{event.preventDefault();const value=new FormData(form).get('q');const q=(value||'').trim();const status=form.querySelector('[data-search-status], [role="status"]');if(!status)return;status.textContent=q?'Reference only: connect a search route for “'+q+'”.':'Enter a search term.';});});

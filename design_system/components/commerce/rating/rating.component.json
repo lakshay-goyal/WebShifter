@@ -1,0 +1,133 @@
+{
+  "id": "rating",
+  "title": "Rating summary",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/commerce/rating/Rating Summary - Component.md",
+  "html": "components/commerce/rating/reference/rating-reference.html",
+  "css": "components/commerce/rating/reference/rating.css",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "stars",
+      "values": [
+        "stars",
+        "compact",
+        "chip",
+        "panel",
+        "input"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-rating--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "attribute": "data-size"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "empty"
+      ],
+      "attribute": "data-state"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "default": "success",
+      "values": [
+        "success",
+        "rating"
+      ],
+      "attribute": "data-tone",
+      "note": "Chip variant only: marketplace green or pure rating gold."
+    }
+  ],
+  "states": [
+    "default",
+    "partial",
+    "empty",
+    "selected",
+    "focus-visible"
+  ],
+  "slots": [
+    "stars",
+    "score",
+    "count",
+    "histogram",
+    "input"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-rating-size",
+      "default": "--ss-type-body",
+      "affects": "text scale; sizes set their own"
+    },
+    {
+      "variable": "--ss-rating-star-size",
+      "default": "1rem",
+      "affects": "star glyph scale"
+    },
+    {
+      "variable": "--ss-rating-star-color",
+      "default": "--ss-color-rating-star",
+      "affects": "filled stars, bar fills and input selection"
+    },
+    {
+      "variable": "--ss-rating-empty-color",
+      "default": "--ss-color-text-muted",
+      "affects": "empty star track"
+    },
+    {
+      "variable": "--ss-rating-value",
+      "default": "100%",
+      "affects": "fill percentage of stars and histogram bars"
+    },
+    {
+      "variable": "--ss-rating-chip-background",
+      "default": "--ss-color-success",
+      "affects": "chip fill; tone=rating uses the rating token"
+    },
+    {
+      "variable": "--ss-rating-chip-color",
+      "default": "--ss-color-surface",
+      "affects": "chip ink"
+    }
+  ],
+  "commerceUse": [
+    "product card and search result score rows",
+    "product detail review summary with clickable histogram",
+    "marketplace rating chip on dense grids",
+    "review submission input",
+    "trust signal beside add to cart"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/rating/rating.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1948",
+    "referenceNodeId": "5:1948",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 39,
+  "aliases": [],
+  "summary": "Show review scores with the vocabulary shoppers already read."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "cart-summary",
+  "title": "Cart summary",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/commerce/cart-summary/Cart Summary - Pattern.md",
+  "html": "patterns/commerce/cart-summary/reference/cart-summary-reference.html",
+  "css": "patterns/commerce/cart-summary/reference/cart-summary.css",
+  "dependencies": [
+    "cart-item",
+    "price",
+    "button",
+    "stack"
+  ],
+  "metadata": "patterns/commerce/cart-summary/cart-summary.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2574",
+    "referenceNodeId": "5:2574",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 56,
+  "aliases": [
+    "basket summary"
+  ],
+  "summary": "Keep line items, totals and next action consistent with authoritative cart data."
+}

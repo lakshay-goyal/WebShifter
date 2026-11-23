@@ -1,0 +1,175 @@
+{
+  "id": "icon-button",
+  "title": "Icon button",
+  "kind": "component",
+  "category": "actions",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/actions/icon-button/Icon Button - Component.md",
+  "html": "components/actions/icon-button/reference/icon-button-reference.html",
+  "css": "components/actions/icon-button/reference/icon-button.css",
+  "dependencies": [
+    "button"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "solid",
+      "values": [
+        "solid",
+        "soft",
+        "outline",
+        "quiet",
+        "contrast",
+        "floating",
+        "danger"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-icon-button--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "aliases": [
+        "small",
+        "large"
+      ],
+      "attribute": "data-size"
+    },
+    {
+      "name": "shape",
+      "type": "string",
+      "default": "square",
+      "values": [
+        "square",
+        "circle"
+      ],
+      "attribute": "data-shape",
+      "classPattern": "ss-icon-button--{value}"
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "pressed",
+    "busy"
+  ],
+  "slots": [
+    "icon",
+    "aria-label",
+    "badge"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-icon-button-size",
+      "default": "--ss-control-height",
+      "affects": "square box size at every breakpoint"
+    },
+    {
+      "variable": "--ss-icon-button-icon-size",
+      "default": "1.25rem",
+      "affects": "glyph size independent of the box"
+    },
+    {
+      "variable": "--ss-icon-button-radius",
+      "default": "--ss-radius-control",
+      "affects": "corner radius; shapes circle/square set it"
+    },
+    {
+      "variable": "--ss-icon-button-background",
+      "default": "--ss-color-action",
+      "affects": "fill; each variant sets its own"
+    },
+    {
+      "variable": "--ss-icon-button-background-hover",
+      "default": "--ss-color-action-hover",
+      "affects": "hover fill"
+    },
+    {
+      "variable": "--ss-icon-button-color",
+      "default": "--ss-color-on-action",
+      "affects": "icon color"
+    },
+    {
+      "variable": "--ss-icon-button-color-hover",
+      "default": "variant color",
+      "affects": "hover icon color"
+    },
+    {
+      "variable": "--ss-icon-button-border-color",
+      "default": "transparent",
+      "affects": "outline/contrast/floating border"
+    },
+    {
+      "variable": "--ss-icon-button-border-color-hover",
+      "default": "variant border-color",
+      "affects": "hover border color"
+    },
+    {
+      "variable": "--ss-icon-button-shadow",
+      "default": "none",
+      "affects": "elevation; floating sets --ss-shadow-subtle"
+    }
+  ],
+  "compoundVariants": [
+    {
+      "when": {
+        "variant": "floating"
+      },
+      "sets": [
+        "--ss-icon-button-radius:--ss-radius-pill",
+        "--ss-icon-button-shadow:--ss-shadow-subtle"
+      ]
+    },
+    {
+      "when": {
+        "variant": "contrast"
+      },
+      "sets": [
+        "--ss-icon-button-radius:--ss-radius-pill"
+      ]
+    },
+    {
+      "when": {
+        "pressed": "true"
+      },
+      "sets": [
+        "fill:--ss-color-action",
+        "ink:--ss-color-on-action"
+      ]
+    }
+  ],
+  "commerceUse": [
+    "wishlist toggle on product cards and media",
+    "quick view and media zoom controls",
+    "remove or save a cart line",
+    "header search, account, wishlist and cart actions with count badge",
+    "gallery previous and next controls"
+  ],
+  "interactionSource": null,
+  "metadata": "components/actions/icon-button/icon-button.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.icon-button.padding"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "3:56",
+    "referenceNodeId": "3:56",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 2,
+  "aliases": [],
+  "summary": "Expose a compact action with an explicit accessible name."
+}

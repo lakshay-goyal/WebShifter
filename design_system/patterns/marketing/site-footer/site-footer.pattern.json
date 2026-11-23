@@ -1,0 +1,30 @@
+{
+  "id": "site-footer",
+  "title": "Site footer",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/marketing/site-footer/Site Footer - Pattern.md",
+  "html": "patterns/marketing/site-footer/reference/site-footer-reference.html",
+  "css": "patterns/marketing/site-footer/reference/site-footer.css",
+  "dependencies": [
+    "grid",
+    "container"
+  ],
+  "metadata": "patterns/marketing/site-footer/site-footer.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.site-footer.padding-block"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2212",
+    "referenceNodeId": "5:2212",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 53,
+  "aliases": [],
+  "summary": "Provide durable utility navigation and business identity."
+}

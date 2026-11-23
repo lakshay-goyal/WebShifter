@@ -1,0 +1,75 @@
+{
+  "baseline": {
+    "tasks": 14,
+    "successes": 11,
+    "retrievedInputTokens": 343097,
+    "fileReads": 420,
+    "duplicateReads": 0,
+    "wallMs": 698.666
+  },
+  "optimized": {
+    "tasks": 14,
+    "successes": 14,
+    "retrievedInputTokens": 166315,
+    "fileReads": 232,
+    "duplicateReads": 0,
+    "wallMs": 67.768
+  },
+  "payloadReductionPercent": 51.53,
+  "baselineCommit": "11cc2be9d83a5ba126f7ea9c2289315d44e607e0",
+  "optimizedSourceDigest": "9d7e210ee40557839b4ab1ee3c89927c5b4e4466113047eac73fdddde9b19388",
+  "fixturesSha256": "983d3bf67609c0b49118e018fda3d484f6d4f18556fb1a1e1e95ccbce3db7997",
+  "tokenizer": "tiktoken 0.12.0",
+  "encoding": "o200k_base",
+  "indexBytes": 8405,
+  "baselineCatalogBytes": 62734,
+  "duplicateParagraphsBaselineAllNotes": 231,
+  "duplicateParagraphsOptimizedAllNotes": 79,
+  "modelInputTokens": null,
+  "modelOutputTokens": null,
+  "liveModelComparison": "pending; offline retrieval policies are not model sessions",
+  "retrievalPollution": [
+    {
+      "query": "--ss-color-action",
+      "baselineBroadMatches": 27,
+      "baselineExcludedArtifactMatches": 3,
+      "baselineExcludedArtifactPaths": [
+        "assets/design-system-bundle.generated.css",
+        "assets/design-tokens.generated.css",
+        "previews/component-catalog.generated.css"
+      ],
+      "optimizedSourceMatches": 25,
+      "optimizedExcludedArtifactMatches": 0
+    },
+    {
+      "query": "purchase-panel",
+      "baselineBroadMatches": 26,
+      "baselineExcludedArtifactMatches": 11,
+      "baselineExcludedArtifactPaths": [
+        "assets/design-system-bundle.generated.css",
+        "assets/design-system-imports.generated.css",
+        "assets/design-tokens.generated.css",
+        "design-system.catalog.json",
+        "figma/import-library.js",
+        "figma/reference-snapshot.generated.json",
+        "governance/migrations/descriptive-filenames.migration.json",
+        "previews/component-catalog.generated.js",
+        "previews/qa/design-system-browser-results.json",
+        "registry/component-source-registry.generated.json",
+        "tokens/resolved-design-tokens.generated.json"
+      ],
+      "optimizedSourceMatches": 16,
+      "optimizedExcludedArtifactMatches": 0
+    },
+    {
+      "query": "sourceHashes",
+      "baselineBroadMatches": 3,
+      "baselineExcludedArtifactMatches": 1,
+      "baselineExcludedArtifactPaths": [
+        "figma/import-library.js"
+      ],
+      "optimizedSourceMatches": 3,
+      "optimizedExcludedArtifactMatches": 0
+    }
+  ]
+}

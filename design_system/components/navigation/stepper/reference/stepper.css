@@ -1,0 +1,38 @@
+/* Component: Step indicator. data-state sets the line, marker and text; aria-current marks the active step. */
+.ss-steps { --ss-steps-gap:var(--ss-component-stepper-gap); @apply flex; @apply flex-wrap; @apply [align-items:flex-start]; @apply [gap:var(--ss-steps-gap)]; @apply [padding:0]; @apply [margin:0]; @apply [list-style:none]; @apply [min-inline-size:0]; }
+.ss-steps > li { @apply [flex:1_1_8rem]; @apply [min-inline-size:min(8rem,100%)]; @apply [border-block-start:var(--ss-border-strong)_solid_var(--ss-step-accent,var(--ss-color-border))]; @apply [padding-block-start:var(--ss-space-3)]; @apply [overflow-wrap:anywhere]; }
+.ss-steps > li[aria-current="step"] { @apply [color:var(--ss-color-action)]; @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-step { @apply grid; @apply [grid-template-columns:auto_minmax(0,1fr)]; @apply [align-items:start]; @apply [gap:var(--ss-space-3)]; }
+.ss-step[data-state="complete"] { --ss-step-accent:var(--ss-color-success); }
+.ss-step[data-state="current"] { --ss-step-accent:var(--ss-color-action); }
+.ss-step[data-state="upcoming"] { --ss-step-accent:var(--ss-color-border); }
+.ss-step[data-state="error"] { --ss-step-accent:var(--ss-color-danger); }
+.ss-step-marker { @apply inline-flex; @apply items-center; @apply justify-center; @apply [inline-size:var(--ss-stepper-marker-size,2rem)]; @apply [block-size:var(--ss-stepper-marker-size,2rem)]; @apply [flex:none]; @apply [border:var(--ss-border-thin)_solid_transparent]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-step-marker-background,var(--ss-color-surface-subtle))]; @apply [color:var(--ss-step-marker-color,var(--ss-color-text-muted))]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-bold)]; @apply [font-variant-numeric:tabular-nums]; @apply [line-height:1]; }
+.ss-step[data-state="complete"] .ss-step-marker { --ss-step-marker-background:var(--ss-color-success-subtle); --ss-step-marker-color:var(--ss-color-success); }
+.ss-step[data-state="current"] .ss-step-marker { --ss-step-marker-background:var(--ss-color-action); --ss-step-marker-color:var(--ss-color-on-action); }
+.ss-step[data-state="error"] .ss-step-marker { --ss-step-marker-background:var(--ss-color-danger-subtle); --ss-step-marker-color:var(--ss-color-danger); }
+.ss-step-marker svg { @apply [inline-size:1rem]; @apply [block-size:1rem]; @apply [flex:none]; }
+.ss-step-check { @apply hidden; }
+.ss-step[data-state="complete"] .ss-step-check { @apply block; }
+.ss-step[data-state="complete"] .ss-step-number { @apply hidden; }
+.ss-step-body { @apply grid; @apply [gap:var(--ss-space-1)]; @apply [min-inline-size:0]; }
+.ss-step-label { @apply [font-weight:var(--ss-weight-medium)]; @apply [color:var(--ss-color-text)]; }
+.ss-step-note { @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-step[data-state="error"] .ss-step-label, .ss-step[data-state="error"] .ss-step-note { @apply [color:var(--ss-color-danger)]; }
+.ss-steps--line > li, .ss-steps[data-variant="line"] > li { @apply [grid-template-columns:minmax(0,1fr)]; }
+.ss-steps--cards, .ss-steps[data-variant="cards"] { @apply grid; @apply [grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))]; @apply [gap:var(--ss-steps-gap)]; }
+.ss-steps--cards > li, .ss-steps[data-variant="cards"] > li { @apply [flex:none]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-block-start:var(--ss-border-strong)_solid_var(--ss-step-accent,var(--ss-color-border))]; @apply [border-radius:var(--ss-radius-control)]; @apply [background:var(--ss-color-surface)]; @apply [padding:var(--ss-space-4)]; }
+.ss-steps--vertical, .ss-steps[data-variant="vertical"] { @apply grid; @apply [gap:var(--ss-steps-gap)]; }
+.ss-steps--vertical > li, .ss-steps[data-variant="vertical"] > li { @apply [flex:none]; @apply [border-block-start:0]; @apply [border-inline-start:var(--ss-border-strong)_solid_var(--ss-step-accent,var(--ss-color-border))]; @apply [border-radius:0]; @apply [padding-block-start:0]; @apply [padding-inline-start:var(--ss-space-4)]; }
+.ss-steps-progress-label { @apply [margin:0_0_var(--ss-space-2)]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-steps--progress, .ss-steps[data-variant="progress"] { @apply grid; @apply [grid-template-columns:repeat(auto-fit,minmax(min(3.5rem,100%),1fr))]; @apply [gap:var(--ss-steps-gap)]; }
+.ss-steps--progress > li, .ss-steps[data-variant="progress"] > li { @apply [flex:none]; @apply [border-block-start:0]; @apply [padding-block-start:0]; }
+.ss-steps--progress .ss-step, .ss-steps[data-variant="progress"] .ss-step { @apply [grid-template-columns:minmax(0,1fr)]; @apply [gap:0]; }
+.ss-steps--progress .ss-step-marker, .ss-steps[data-variant="progress"] .ss-step-marker { @apply [inline-size:100%]; @apply [min-inline-size:0]; @apply [block-size:var(--ss-stepper-progress-height,.375rem)]; @apply [border:0]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-step-accent,var(--ss-color-border))]; }
+.ss-steps--progress .ss-step-number, .ss-steps--progress .ss-step-check, .ss-steps[data-variant="progress"] .ss-step-number, .ss-steps[data-variant="progress"] .ss-step-check { @apply hidden; }
+.ss-steps--progress .ss-step-body, .ss-steps[data-variant="progress"] .ss-step-body { @apply [margin-block-start:var(--ss-space-2)]; }
+.ss-steps--progress .ss-step-label, .ss-steps[data-variant="progress"] .ss-step-label { @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-medium)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-steps--progress > li[aria-current="step"] .ss-step-label, .ss-steps[data-variant="progress"] > li[aria-current="step"] .ss-step-label { @apply [color:var(--ss-color-text)]; @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-steps--progress .ss-step-note, .ss-steps[data-variant="progress"] .ss-step-note { @apply hidden; }
+.ss-steps[data-size="compact"], .ss-steps--compact { --ss-steps-gap:var(--ss-stepper-gap-compact,var(--ss-space-2)); --ss-stepper-marker-size:var(--ss-stepper-marker-size-compact,1.5rem); @apply [font-size:var(--ss-type-small)]; }
+.ss-steps[data-size="compact"] .ss-step-body, .ss-steps--compact .ss-step-body { @apply [gap:0]; }

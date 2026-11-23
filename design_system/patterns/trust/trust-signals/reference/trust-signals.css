@@ -1,0 +1,8 @@
+/* Pattern: Trust signals. A compact, wrapping service band; claims must match real policy. */
+.ss-trust-signals { @apply grid; @apply [gap:var(--ss-space-4)]; @apply [padding:var(--ss-space-5)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-radius-card)]; @apply [background:var(--ss-color-surface-subtle)]; @apply [min-inline-size:0]; }
+.ss-trust-signals-title { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [letter-spacing:.08em]; @apply uppercase; @apply [color:var(--ss-color-text-muted)]; }
+.ss-trust-signals-list { @apply grid; @apply [grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))]; @apply [gap:var(--ss-space-4)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-trust-signal { @apply flex; @apply [align-items:flex-start]; @apply [gap:var(--ss-space-3)]; @apply [min-inline-size:0]; }
+.ss-trust-signal-icon { @apply [margin-block-start:.15em]; @apply [color:var(--ss-color-action)]; @apply [inline-size:1.25rem]; @apply [block-size:1.25rem]; }
+.ss-trust-signal-title { @apply [margin:0]; @apply [font-weight:var(--ss-weight-strong)]; @apply [line-height:var(--ss-leading-control)]; }
+.ss-trust-signal-copy { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; @apply [overflow-wrap:anywhere]; }

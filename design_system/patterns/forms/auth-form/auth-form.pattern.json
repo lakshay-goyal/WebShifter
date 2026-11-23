@@ -1,0 +1,29 @@
+{
+  "id": "auth-form",
+  "title": "Authentication form",
+  "kind": "pattern",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/forms/auth-form/Authentication Form - Pattern.md",
+  "html": "patterns/forms/auth-form/reference/auth-form-reference.html",
+  "css": "patterns/forms/auth-form/reference/auth-form.css",
+  "dependencies": [
+    "field",
+    "button"
+  ],
+  "js": "patterns/forms/auth-form/reference/auth-form.js",
+  "metadata": "patterns/forms/auth-form/auth-form.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2720",
+    "referenceNodeId": "5:2720",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 58,
+  "aliases": [],
+  "summary": "Compose familiar credential fields while leaving authentication to a real provider."
+}

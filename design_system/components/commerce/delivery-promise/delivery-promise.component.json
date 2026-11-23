@@ -1,0 +1,157 @@
+{
+  "id": "delivery-promise",
+  "title": "Delivery promise",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/commerce/delivery-promise/Delivery Promise - Component.md",
+  "html": "components/commerce/delivery-promise/reference/delivery-promise-reference.html",
+  "css": "components/commerce/delivery-promise/reference/delivery-promise.css",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "panel",
+      "values": [
+        "panel",
+        "soft",
+        "inline",
+        "compact",
+        "pincode"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-delivery-promise--{value}",
+      "note": "compact is a single meta line for product cards; pincode is a labelled postcode check form with a status result."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "unknown",
+        "free-shipping",
+        "made-to-order",
+        "unavailable"
+      ],
+      "attribute": "data-state",
+      "classPattern": "ss-delivery-promise--{value}"
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "default": false,
+      "attribute": "aria-busy",
+      "affects": "keeps the last confirmed facts visible while the adapter runs the lookup"
+    },
+    {
+      "name": "copy",
+      "type": "string",
+      "default": "",
+      "affects": "honest copy patterns: Free delivery over USD 50, Arrives Tue 27 Oct, Order within 2 h 14 m, Made to order - ships in 5 days, Enter a PIN code"
+    }
+  ],
+  "states": [
+    "known-window",
+    "unknown-destination",
+    "made-to-order",
+    "unavailable-destination",
+    "free-shipping",
+    "pending"
+  ],
+  "slots": [
+    "title",
+    "row",
+    "icon",
+    "label",
+    "value",
+    "emphasis",
+    "action",
+    "form",
+    "input",
+    "submit",
+    "result",
+    "note"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-delivery-promise-padding",
+      "default": "--ss-component-delivery-promise-padding",
+      "affects": "panel and soft inner spacing; soft falls back to --ss-space-4"
+    },
+    {
+      "variable": "--ss-delivery-promise-radius",
+      "default": "--ss-component-delivery-promise-border-radius",
+      "affects": "panel and soft corner radius"
+    },
+    {
+      "variable": "--ss-delivery-promise-background",
+      "default": "--ss-color-surface",
+      "affects": "panel fill; soft uses --ss-component-delivery-promise-background"
+    },
+    {
+      "variable": "--ss-delivery-promise-border-color",
+      "default": "transparent",
+      "affects": "frame border; panel uses --ss-color-border, unknown dashes it and unavailable paints it danger"
+    },
+    {
+      "variable": "--ss-delivery-promise-icon-color",
+      "default": "--ss-color-action",
+      "affects": "leading row icons; compact uses currentColor and states replace the tone"
+    },
+    {
+      "variable": "--ss-delivery-promise-accent-color",
+      "default": "--ss-color-text",
+      "affects": "emphasis inside a value; free-shipping sets success and unavailable danger"
+    },
+    {
+      "variable": "--ss-delivery-promise-note-color",
+      "default": "--ss-color-text-muted",
+      "affects": "small caveat line under the rows"
+    },
+    {
+      "variable": "--ss-delivery-promise-result-color",
+      "default": "--ss-color-text-muted",
+      "affects": "postcode result line; unavailable sets the danger tone"
+    },
+    {
+      "variable": "--ss-delivery-promise-title-size",
+      "default": "--ss-type-lead",
+      "affects": "optional heading size"
+    },
+    {
+      "variable": "--ss-delivery-promise-gap",
+      "default": "--ss-space-3",
+      "affects": "gap between title, rows, form and note"
+    }
+  ],
+  "commerceUse": [
+    "product detail delivery and returns block",
+    "product card meta line through the compact variant",
+    "cart and checkout delivery summary",
+    "made-to-order production and shipping schedule",
+    "pincode or destination lookup form with a result line"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/delivery-promise/delivery-promise.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.delivery-promise.padding",
+    "semantic.component.delivery-promise.border-radius",
+    "semantic.component.delivery-promise.background"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2162",
+    "referenceNodeId": "5:2162",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 71,
+  "aliases": [
+    "delivery estimate"
+  ],
+  "summary": "Show fulfilment uncertainty honestly beside a buying decision. A location-free promise must not imply serviceability. The sample is the unknown-destination state; location selection is an application action."
+}

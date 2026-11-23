@@ -1,0 +1,13 @@
+/* Pattern: Product grid. Responsive card grid with an optional scroll-snap recommendation rail. */
+.ss-product-grid-section { @apply grid; @apply [gap:var(--ss-space-6)]; @apply [min-inline-size:0]; }
+.ss-product-grid-head { @apply flex; @apply [align-items:flex-end]; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-4)]; @apply [flex-wrap:wrap]; }
+.ss-product-grid-copy { @apply grid; @apply [gap:var(--ss-space-2)]; @apply [min-inline-size:0]; }
+.ss-product-grid-eyebrow { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [letter-spacing:.08em]; @apply uppercase; @apply [color:var(--ss-color-text-muted)]; }
+.ss-product-grid-title { @apply [margin:0]; @apply [font-size:var(--ss-type-h2)]; @apply [line-height:var(--ss-leading-heading)]; @apply [letter-spacing:-.01em]; }
+.ss-product-grid-description { @apply [margin:0]; @apply [max-inline-size:42rem]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-product-grid { @apply grid; @apply [grid-template-columns:repeat(auto-fill,minmax(min(14rem,100%),1fr))]; @apply [gap:var(--ss-space-4)]; @apply [min-inline-size:0]; }
+.ss-product-grid--rail { @apply [grid-template-columns:none]; @apply [grid-auto-flow:column]; @apply [grid-auto-columns:minmax(14rem,38%)]; @apply [overflow-x:auto]; @apply [scroll-snap-type:x_mandatory]; @apply [padding-block-end:var(--ss-space-2)]; @apply [scrollbar-width:thin]; }
+.ss-product-grid--rail > * { @apply [scroll-snap-align:start]; }
+@media (max-width:48rem) {
+  .ss-product-grid--rail { @apply [grid-auto-columns:minmax(12rem,72%)]; }
+}

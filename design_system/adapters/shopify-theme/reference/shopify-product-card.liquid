@@ -1,0 +1,16 @@
+{% comment %}
+Illustrative snippet: render 'ss-product-card', product: product.
+Requires selected card, product-card, price and badge CSS. Test in the actual theme.
+{% endcomment %}
+{% if product != blank %}
+  <article class="ss-card ss-product-card">
+    <a class="ss-product-card-link" href="{{ product.url | escape }}">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '320, 480, 640, 800', sizes: '(min-width: 990px) 25vw, (min-width: 600px) 50vw, 100vw', alt: '' }}
+      {% endif %}
+      <h2>{{ product.title | escape }}</h2>
+    </a>
+    <p class="ss-price">{% if product.price_varies %}{{ from_label | escape }} {{ product.price_min | money_with_currency }} – {{ product.price_max | money_with_currency }}{% else %}{{ product.price | money_with_currency }}{% endif %}</p>
+    {% unless product.available %}<span class="ss-badge">Sold out</span>{% endunless %}
+  </article>
+{% endif %}

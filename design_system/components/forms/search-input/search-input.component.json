@@ -1,0 +1,116 @@
+{
+  "id": "search-input",
+  "title": "Search input",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/forms/search-input/Search Input - Component.md",
+  "html": "components/forms/search-input/reference/search-input-reference.html",
+  "css": "components/forms/search-input/reference/search-input.css",
+  "js": "components/forms/search-input/reference/search-input.js",
+  "dependencies": [
+    "field",
+    "button"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "bar",
+      "values": [
+        "bar",
+        "pill",
+        "minimal"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-search--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "md",
+        "lg"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-input--{value}"
+    },
+    {
+      "name": "position",
+      "type": "string",
+      "default": "static",
+      "values": [
+        "static",
+        "overlay"
+      ],
+      "attribute": "data-position on .ss-search-suggestions",
+      "note": "Static keeps the panel in flow for the reference and the no-JS fallback; overlay floats it under the field for the live autocomplete. The adapter owns open, close, Escape and blur."
+    }
+  ],
+  "states": [
+    "empty",
+    "filled",
+    "focus-within",
+    "pending",
+    "submitted",
+    "suggestions"
+  ],
+  "slots": [
+    "label",
+    "icon",
+    "input",
+    "action",
+    "status",
+    "suggestions-panel",
+    "suggestion",
+    "suggestion-thumbnail",
+    "recent-search-chips"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-search-radius",
+      "default": "--ss-radius-control",
+      "affects": "input and submit button radius"
+    },
+    {
+      "variable": "--ss-search-background",
+      "default": "--ss-color-surface",
+      "affects": "search field fill"
+    },
+    {
+      "variable": "--ss-search-suggestions-radius",
+      "default": "--ss-radius-control",
+      "affects": "suggestions panel corner radius"
+    },
+    {
+      "variable": "--ss-search-suggestions-max-height",
+      "default": "21rem",
+      "affects": "suggestions panel maximum height before the list scrolls"
+    }
+  ],
+  "commerceUse": [
+    "storefront header search",
+    "site-wide autocomplete with product suggestions and recent-search chips",
+    "search results page and empty-results recovery",
+    "order or product lookup in account pages",
+    "collection search filtered to one category"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/search-input/search-input.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1140",
+    "referenceNodeId": "5:1140",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 13,
+  "aliases": [
+    "search"
+  ],
+  "summary": "Enter and submit a query with a clear accessible name."
+}

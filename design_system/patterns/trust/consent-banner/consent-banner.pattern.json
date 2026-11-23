@@ -1,0 +1,32 @@
+{
+  "id": "consent-banner",
+  "title": "Preference banner",
+  "kind": "pattern",
+  "category": "trust",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/trust/consent-banner/Preference Banner - Pattern.md",
+  "html": "patterns/trust/consent-banner/reference/consent-banner-reference.html",
+  "css": "patterns/trust/consent-banner/reference/consent-banner.css",
+  "dependencies": [
+    "alert",
+    "button",
+    "cluster"
+  ],
+  "js": "patterns/trust/consent-banner/reference/consent-banner.js",
+  "metadata": "patterns/trust/consent-banner/consent-banner.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2890",
+    "referenceNodeId": "5:2890",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 60,
+  "aliases": [
+    "cookie preferences"
+  ],
+  "summary": "Expose equal, understandable preference choices where the project requires them."
+}

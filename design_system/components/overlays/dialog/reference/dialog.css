@@ -1,0 +1,36 @@
+/* Component: Dialog. Native <dialog> for top-layer behavior; .ss-dialog-preview styles static examples. Variant and size rules set --ss-dialog-* hooks; the base rule reads them. */
+.ss-dialog, .ss-dialog--standard, .ss-dialog[data-variant="standard"] { @apply [margin:auto]; @apply [inline-size:min(var(--ss-dialog-width,var(--ss-overlay-width)),calc(100%_-_var(--ss-space-8)))]; @apply [max-block-size:var(--ss-dialog-max-block-size,calc(100dvh_-_var(--ss-space-8)))]; @apply [overflow:auto]; @apply [padding:var(--ss-dialog-padding,var(--ss-component-dialog-padding))]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-dialog-radius,var(--ss-component-dialog-border-radius))]; @apply [background:var(--ss-component-dialog-background)]; @apply [color:var(--ss-component-dialog-color)]; @apply [box-shadow:var(--ss-component-dialog-box-shadow)]; }
+.ss-dialog::backdrop { background: var(--ss-dialog-backdrop, color-mix(in srgb, var(--ss-color-text) 55%, transparent)); }
+.ss-dialog[open] { @apply [transition:opacity_var(--ss-duration-normal)_var(--ss-ease-standard),transform_var(--ss-duration-normal)_var(--ss-ease-standard)]; }
+@starting-style { .ss-dialog[open] { opacity:0; transform:translateY(var(--ss-space-2)); } }
+/* Appearances. Each variant sets geometry hooks; paint comes from the shared component tokens. */
+.ss-dialog--compact, .ss-dialog[data-variant="compact"] { --ss-dialog-width:26rem; --ss-dialog-padding:var(--ss-space-5); }
+.ss-dialog--wide, .ss-dialog[data-variant="wide"] { --ss-dialog-width:46rem; }
+.ss-dialog--confirm, .ss-dialog[data-variant="confirm"] { --ss-dialog-width:28rem; --ss-dialog-padding:var(--ss-space-5); }
+.ss-dialog--media, .ss-dialog[data-variant="media"] { --ss-dialog-width:56rem; --ss-dialog-padding:0; }
+.ss-dialog-media { @apply grid; @apply [align-items:stretch]; }
+@media (min-width:40rem) { .ss-dialog-media { @apply [grid-template-columns:minmax(0,1fr)_minmax(0,1fr)]; } }
+.ss-dialog-media-visual { @apply [aspect-ratio:4_/_3]; @apply [overflow:hidden]; @apply [background:var(--ss-color-surface-subtle)]; @apply [border-start-start-radius:var(--ss-dialog-radius,var(--ss-component-dialog-border-radius))]; @apply [border-start-end-radius:var(--ss-dialog-radius,var(--ss-component-dialog-border-radius))]; }
+.ss-dialog-media-visual img, .ss-dialog-media-visual svg { @apply block; @apply w-full; @apply [block-size:100%]; @apply [object-fit:cover]; }
+.ss-dialog-media-content { @apply [padding:var(--ss-dialog-media-padding,var(--ss-component-dialog-padding))]; }
+@media (min-width:40rem) { .ss-dialog-media-visual { @apply [aspect-ratio:auto]; @apply [border-start-end-radius:0]; @apply [border-end-start-radius:var(--ss-dialog-radius,var(--ss-component-dialog-border-radius))]; } }
+/* Sizes. Applied after the appearance rules so data-size wins the width; each appearance keeps its own padding. */
+.ss-dialog--sm, .ss-dialog[data-size="sm"], .ss-dialog[data-size="small"] { --ss-dialog-width:26rem; }
+.ss-dialog--md, .ss-dialog[data-size="md"], .ss-dialog[data-size="medium"] { --ss-dialog-width:var(--ss-overlay-width); }
+.ss-dialog--lg, .ss-dialog[data-size="lg"], .ss-dialog[data-size="large"] { --ss-dialog-width:46rem; }
+.ss-dialog-preview { @apply [position:static]; @apply [inline-size:100%]; @apply [max-block-size:none]; @apply [margin:0]; }
+.ss-dialog-header { @apply flex; @apply [align-items:flex-start]; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-4)]; }
+.ss-dialog-title { @apply [font-size:var(--ss-type-lead)]; @apply [margin:0]; }
+.ss-dialog-eyebrow { @apply [margin:0_0_var(--ss-space-1)]; @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [letter-spacing:var(--ss-tracking-heading)]; @apply uppercase; }
+.ss-dialog-description { @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; @apply [margin:var(--ss-space-2)_0_0]; }
+.ss-dialog-body { @apply [margin-block-start:var(--ss-space-4)]; }
+.ss-dialog-meta { @apply [margin:var(--ss-space-2)_0_0]; @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; }
+.ss-dialog-price { @apply [margin:var(--ss-space-4)_0_0]; @apply [font-size:var(--ss-type-lead)]; @apply [font-weight:var(--ss-weight-bold)]; @apply [font-variant-numeric:tabular-nums]; }
+.ss-dialog-price del { @apply [margin-inline-start:var(--ss-space-2)]; @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-normal)]; }
+.ss-dialog-icon { @apply inline-flex; @apply items-center; @apply justify-center; @apply [inline-size:var(--ss-dialog-icon-size,2.5rem)]; @apply [block-size:var(--ss-dialog-icon-size,2.5rem)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:color-mix(in_srgb,var(--ss-dialog-icon-color,var(--ss-color-danger))_14%,var(--ss-color-surface))]; @apply [color:var(--ss-dialog-icon-color,var(--ss-color-danger))]; @apply [margin-block-end:var(--ss-space-3)]; }
+.ss-dialog-icon svg { @apply [inline-size:1.25rem]; @apply [block-size:1.25rem]; }
+.ss-dialog-footer { @apply flex; @apply flex-wrap; @apply [justify-content:flex-end]; @apply [gap:var(--ss-space-3)]; @apply [margin-block-start:var(--ss-space-6)]; }
+@media (max-width:30rem) { .ss-dialog-footer { @apply [justify-content:stretch]; } .ss-dialog-footer .ss-button { @apply [flex:1_1_auto]; } }
+.ss-dialog-close { @apply inline-flex; @apply items-center; @apply justify-center; @apply [inline-size:2.25rem]; @apply [block-size:2.25rem]; @apply [padding:0]; @apply [border:0]; @apply [border-radius:var(--ss-radius-control)]; @apply [background:transparent]; @apply [color:var(--ss-color-text-muted)]; @apply cursor-pointer; @apply [flex:none]; }
+.ss-dialog-close:hover { @apply [background:var(--ss-color-surface-subtle)]; @apply [color:var(--ss-color-text)]; }
+.ss-dialog-close svg { @apply [inline-size:1.25rem]; @apply [block-size:1.25rem]; }

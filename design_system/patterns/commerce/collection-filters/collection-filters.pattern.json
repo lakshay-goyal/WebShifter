@@ -1,0 +1,37 @@
+{
+  "id": "collection-filters",
+  "title": "Collection filters",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/commerce/collection-filters/Collection Filters - Pattern.md",
+  "html": "patterns/commerce/collection-filters/reference/collection-filters-reference.html",
+  "css": "patterns/commerce/collection-filters/reference/collection-filters.css",
+  "dependencies": [
+    "checkbox",
+    "select",
+    "button",
+    "grid",
+    "product-card",
+    "pagination",
+    "rating",
+    "badge",
+    "price",
+    "field"
+  ],
+  "js": "patterns/commerce/collection-filters/reference/collection-filters.js",
+  "metadata": "patterns/commerce/collection-filters/collection-filters.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2422",
+    "referenceNodeId": "5:2422",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 55,
+  "aliases": [],
+  "summary": "Keep filtering, sort and result status consistent with addressable catalog state."
+}

@@ -1,0 +1,22 @@
+/* Component: Progress. Variants declare --ss-progress-height; tones and the complete state set --ss-progress-accent; the unknown-duration sliver stays neutral on purpose. */
+.ss-progress { @apply block; @apply [inline-size:100%]; @apply [block-size:var(--ss-progress-height,.75rem)]; @apply [border:0]; @apply [border-radius:var(--ss-progress-radius,var(--ss-radius-pill))]; @apply [background:var(--ss-progress-track,var(--ss-color-surface-subtle))]; @apply [accent-color:var(--ss-progress-accent,var(--ss-component-progress-accent-color))]; @apply appearance-none; @apply overflow-hidden; }
+.ss-progress::-webkit-progress-bar { @apply [background:var(--ss-progress-track,var(--ss-color-surface-subtle))]; @apply [border-radius:inherit]; }
+.ss-progress::-webkit-progress-value { @apply [background:var(--ss-progress-accent,var(--ss-component-progress-accent-color))]; @apply [border-radius:inherit]; @apply [transition:inline-size_var(--ss-duration-normal)_var(--ss-ease-standard)]; }
+.ss-progress::-moz-progress-bar { @apply [background:var(--ss-progress-accent,var(--ss-component-progress-accent-color))]; @apply [border-radius:inherit]; }
+.ss-progress-label { @apply flex; @apply flex-wrap; @apply [align-items:baseline]; @apply [justify-content:space-between]; @apply [gap:var(--ss-progress-label-gap,var(--ss-space-2))]; @apply [margin-block-end:var(--ss-progress-label-margin,var(--ss-space-2))]; @apply [font-size:var(--ss-type-small)]; }
+.ss-progress-value { @apply [font-variant-numeric:tabular-nums]; @apply [font-weight:var(--ss-weight-strong)]; @apply [color:var(--ss-progress-value-color,inherit)]; }
+.ss-progress-value[data-state="complete"], .ss-progress-label[data-state="complete"] .ss-progress-value { @apply [color:var(--ss-progress-value-complete-color,var(--ss-color-success))]; }
+.ss-progress-message { @apply [margin:0]; @apply [margin-block-start:var(--ss-progress-message-margin,var(--ss-space-2))]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-progress-message-color,var(--ss-color-text-muted))]; }
+.ss-progress-message[data-state="complete"] { @apply [color:var(--ss-progress-message-complete-color,var(--ss-color-success))]; }
+.ss-progress--standard, .ss-progress[data-variant="standard"] { --ss-progress-height:var(--ss-progress-standard-height,.75rem); }
+.ss-progress--slim, .ss-progress[data-variant="slim"] { --ss-progress-height:var(--ss-progress-slim-height,.25rem); }
+.ss-progress--strong, .ss-progress[data-variant="strong"] { --ss-progress-height:var(--ss-progress-strong-height,1.25rem); }
+.ss-progress--action, .ss-progress[data-tone="action"] { --ss-progress-accent:var(--ss-color-action); }
+.ss-progress--success, .ss-progress[data-tone="success"] { --ss-progress-accent:var(--ss-color-success); }
+.ss-progress--danger, .ss-progress[data-tone="danger"] { --ss-progress-accent:var(--ss-color-danger); }
+.ss-progress--sale, .ss-progress[data-tone="sale"] { --ss-progress-accent:var(--ss-color-sale); }
+.ss-progress[data-state="complete"] { --ss-progress-accent:var(--ss-color-success); }
+.ss-progress:indeterminate { @apply [background-image:linear-gradient(90deg,transparent_0%,var(--ss-color-text-muted)_50%,transparent_100%)]; @apply [background-size:60%_100%]; @apply [background-repeat:no-repeat]; }
+.ss-progress:indeterminate::-webkit-progress-value, .ss-progress:indeterminate::-moz-progress-bar { @apply [background:transparent]; }
+@media (prefers-reduced-motion: no-preference) { .ss-progress:indeterminate { @apply [background-size:200%_100%]; @apply [animation:ss-progress-sweep_1.6s_var(--ss-ease-standard)_infinite]; } }
+@keyframes ss-progress-sweep { from { background-position:0% 0; } to { background-position:100% 0; } }

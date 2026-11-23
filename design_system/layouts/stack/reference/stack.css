@@ -1,0 +1,1 @@
+.ss-stack { @apply flex; @apply flex-col; @apply [gap:var(--ss-stack-gap,var(--ss-layout-gap))]; @apply [min-inline-size:0]; }.ss-stack > * { @apply [margin-block:0]; }

@@ -1,0 +1,131 @@
+{
+  "id": "drawer",
+  "title": "Drawer",
+  "kind": "component",
+  "category": "overlays",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/overlays/drawer/Drawer - Component.md",
+  "html": "components/overlays/drawer/reference/drawer-reference.html",
+  "css": "components/overlays/drawer/reference/drawer.css",
+  "dependencies": [
+    "dialog"
+  ],
+  "js": "components/overlays/drawer/reference/drawer.js",
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "end",
+      "values": [
+        "end",
+        "start",
+        "bottom",
+        "filter",
+        "cart",
+        "full"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-drawer--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "aliases": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-drawer--{value}",
+      "note": "Width 20/26/32rem and bottom height cap 60/80/92dvh; full overrides it."
+    },
+    {
+      "name": "openDialog",
+      "type": "string",
+      "default": "none",
+      "attribute": "data-open-dialog",
+      "note": "Trigger attribute consumed by drawer.js; matches the drawer id. The drawer is a flex column, so header and footer stay visible while .ss-drawer-body scrolls."
+    }
+  ],
+  "states": [
+    "open",
+    "closed"
+  ],
+  "slots": [
+    "trigger",
+    "handle",
+    "title",
+    "description",
+    "body",
+    "footer",
+    "close",
+    "item",
+    "item-media",
+    "item-price",
+    "summary-row",
+    "note",
+    "nav"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-drawer-width",
+      "default": "26rem",
+      "affects": "inline size of end, start, filter and cart drawers; variants and sizes set it"
+    },
+    {
+      "variable": "--ss-drawer-max-block-size",
+      "default": "80dvh",
+      "affects": "height cap of the bottom sheet"
+    },
+    {
+      "variable": "--ss-drawer-radius",
+      "default": "0",
+      "affects": "edge corner radius; the bottom sheet uses it for its top corners"
+    },
+    {
+      "variable": "--ss-drawer-safe-area",
+      "default": "env(safe-area-inset-bottom)",
+      "affects": "bottom padding floor for bottom, cart and filter variants"
+    },
+    {
+      "variable": "--ss-drawer-backdrop",
+      "default": "color-mix(in srgb, var(--ss-color-text) 55%, transparent)",
+      "affects": "backdrop scrim color"
+    },
+    {
+      "variable": "--ss-dialog-padding",
+      "default": "--ss-component-dialog-padding",
+      "affects": "inner spacing, shared with the dialog component"
+    }
+  ],
+  "commerceUse": [
+    "mini-cart drawer with line items and a pinned subtotal",
+    "mobile filter and sort sheets with batch Apply and Reset",
+    "category navigation panel and full-screen mobile menu",
+    "saved-items and quick-view drawer on desktop",
+    "delivery or gift-option sheet on the product page"
+  ],
+  "interactionSource": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog",
+  "metadata": "components/overlays/drawer/drawer.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1896",
+    "referenceNodeId": "5:1896",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 36,
+  "aliases": [
+    "side panel"
+  ],
+  "summary": "Use a side-aligned modal for a short contextual task."
+}

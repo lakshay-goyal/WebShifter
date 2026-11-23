@@ -1,0 +1,31 @@
+{
+  "id": "order-confirmation-page",
+  "title": "Order confirmation page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "templates/order-confirmation-page/Order Confirmation Page - Page Recipe.md",
+  "html": "templates/order-confirmation-page/reference/order-confirmation-page-reference.html",
+  "css": "templates/order-confirmation-page/reference/order-confirmation-page.css",
+  "dependencies": [
+    "stepper",
+    "cart-item",
+    "price",
+    "card",
+    "badge",
+    "cart-summary",
+    "button"
+  ],
+  "metadata": "templates/order-confirmation-page/order-confirmation-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "schemaVersion": 1,
+  "order": 78,
+  "aliases": [
+    "order success",
+    "thank you page",
+    "confirmation"
+  ],
+  "summary": "Confirmed state, progress, items and authoritative totals with the next supported action."
+}

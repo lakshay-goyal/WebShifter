@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "project": "example-storefront-replace-me",
+  "designSystem": "starter-shifter",
+  "designSystemVersion": "0.5.0",
+  "platform": "shopify",
+  "surface": "online-store-theme",
+  "platformVersion": "REQUIRED: actual theme/API versions",
+  "platformVault": {
+    "path": "REQUIRED: path in your workspace",
+    "notes": [
+      "REPLACE: theme architecture",
+      "REPLACE: product and cart APIs"
+    ]
+  },
+  "theme": {
+    "brand": "agency-default",
+    "mode": "light",
+    "density": "comfortable",
+    "projectOverrides": "REPLACE: client theme source file"
+  },
+  "locales": [
+    "en"
+  ],
+  "layouts": [
+    "container",
+    "grid",
+    "stack"
+  ],
+  "components": [
+    "button",
+    "product-card",
+    "breadcrumbs"
+  ],
+  "patterns": [
+    "purchase-panel",
+    "collection-filters",
+    "cart-summary"
+  ],
+  "localCustomizations": [],
+  "acceptance": {
+    "status": "pending",
+    "record": "REPLACE: project acceptance note"
+  },
+  "tenant": {
+    "id": "REPLACE: verified client ID",
+    "resolution": "verified host or store installation",
+    "isolationAcceptance": "REQUIRED: project evidence"
+  },
+  "templates": []
+}

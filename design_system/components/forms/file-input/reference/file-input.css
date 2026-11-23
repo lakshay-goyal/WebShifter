@@ -1,0 +1,38 @@
+/* Component: File input. Native picker, panel (drop-zone label) and bare-link appearances. */
+.ss-file-field, .ss-file-panel { @apply grid; @apply [gap:var(--ss-file-gap,var(--ss-space-3))]; @apply [min-inline-size:0]; }
+.ss-file-field > label { @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-file-help { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-file { @apply [min-inline-size:0]; @apply [overflow-wrap:anywhere]; }
+.ss-file::file-selector-button { @apply [padding:var(--ss-space-2)_var(--ss-space-3)]; @apply [margin-inline-end:var(--ss-space-3)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-radius-control)]; @apply [background:var(--ss-color-surface-subtle)]; @apply [color:var(--ss-color-text)]; @apply [font:inherit]; @apply [font-weight:var(--ss-weight-strong)]; @apply cursor-pointer; @apply [transition:background_var(--ss-duration-fast)_var(--ss-ease-standard),border-color_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-file:hover:not(:disabled)::file-selector-button { @apply [background:var(--ss-color-surface)]; @apply [border-color:var(--ss-color-text-muted)]; }
+.ss-file:disabled { @apply [opacity:.6]; @apply cursor-not-allowed; }
+.ss-file--minimal, .ss-file[data-variant="minimal"] { @apply [border:0]; @apply [background:transparent]; @apply [padding:0]; }
+.ss-file--minimal::file-selector-button, .ss-file[data-variant="minimal"]::file-selector-button { @apply [margin-inline-end:var(--ss-space-2)]; @apply [padding:0]; @apply [border:0]; @apply [background:transparent]; @apply [color:var(--ss-color-action)]; @apply underline; @apply [text-underline-offset:.2em]; }
+.ss-file--minimal:hover:not(:disabled)::file-selector-button, .ss-file[data-variant="minimal"]:hover:not(:disabled)::file-selector-button { @apply [color:var(--ss-color-action-hover)]; @apply [background:transparent]; }
+.ss-file-drop { @apply grid; @apply [justify-items:center]; @apply [gap:var(--ss-space-2)]; @apply [padding:var(--ss-space-6)_var(--ss-space-4)]; @apply [border:var(--ss-border-thin)_dashed_var(--ss-file-border-color,var(--ss-color-border))]; @apply [border-radius:var(--ss-file-radius,var(--ss-radius-control))]; @apply [background:var(--ss-file-background,var(--ss-color-surface-subtle))]; @apply text-center; @apply cursor-pointer; @apply [transition:background_var(--ss-duration-fast)_var(--ss-ease-standard),border-color_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-file-drop:hover { @apply [background:var(--ss-color-surface)]; @apply [border-color:var(--ss-color-text-muted)]; }
+.ss-file-drop:focus-within { outline:var(--ss-focus-width) solid var(--ss-color-focus); outline-offset:var(--ss-focus-offset); }
+.ss-file-drop:has(input:disabled) { @apply [opacity:.6]; @apply cursor-not-allowed; }
+.ss-file-drop:has(input[aria-invalid="true"]) { @apply [border-color:var(--ss-color-danger)]; }
+.ss-file-drop-icon { @apply [inline-size:1.5rem]; @apply [block-size:1.5rem]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-file-drop-title { @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-file-drop-hint { @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+/* There is no native :drag-over pseudo-class; the adapter toggles data-dragover on dragenter/dragleave/drop. */
+.ss-file-drop[data-dragover] { @apply [border-color:var(--ss-color-action)]; @apply [background:var(--ss-color-accent-subtle)]; }
+/* Upload list: the print-on-demand artwork and return-evidence rows shown after selection. */
+.ss-file-input-list { @apply grid; @apply [gap:var(--ss-space-2)]; @apply [margin:var(--ss-space-3)_0_0]; @apply [padding:0]; @apply [list-style:none]; @apply [min-inline-size:0]; }
+.ss-file-input-item { @apply grid; @apply [grid-template-columns:auto_minmax(0,1fr)_auto]; @apply [align-items:center]; @apply [gap:var(--ss-space-1)_var(--ss-space-3)]; @apply [padding:var(--ss-space-2)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-file-radius,var(--ss-radius-control))]; @apply [background:var(--ss-color-surface)]; @apply [min-inline-size:0]; }
+.ss-file-input-preview { @apply [inline-size:2.5rem]; @apply [block-size:2.5rem]; @apply [flex:none]; @apply [border-radius:var(--ss-radius-small)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [background:var(--ss-color-surface-subtle)]; @apply [object-fit:cover]; }
+.ss-file-input-meta { @apply [min-inline-size:0]; @apply [overflow-wrap:anywhere]; }
+.ss-file-input-name { @apply block; @apply [font-weight:var(--ss-weight-medium)]; @apply [overflow-wrap:anywhere]; }
+.ss-file-input-size { @apply block; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; @apply [font-variant-numeric:tabular-nums]; @apply [overflow-wrap:anywhere]; }
+.ss-file-input-remove { @apply inline-flex; @apply items-center; @apply justify-center; @apply [inline-size:2.75rem]; @apply [block-size:2.75rem]; @apply [flex:none]; @apply [padding:0]; @apply [border:0]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:transparent]; @apply [color:var(--ss-color-text-muted)]; @apply cursor-pointer; @apply [transition:background_var(--ss-duration-fast)_var(--ss-ease-standard),color_var(--ss-duration-fast)_var(--ss-ease-standard)]; }
+.ss-file-input-remove:hover { @apply [background:var(--ss-color-surface-subtle)]; @apply [color:var(--ss-color-danger)]; }
+.ss-file-input-remove svg { @apply [inline-size:1.125rem]; @apply [block-size:1.125rem]; @apply [flex:none]; }
+.ss-file-input-progress { @apply [grid-column:1_/_-1]; @apply [block-size:.25rem]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-color-surface-subtle)]; @apply overflow-hidden; }
+.ss-file-input-progress-fill { @apply block; @apply [block-size:100%]; @apply [inline-size:var(--ss-file-input-progress,40%)]; @apply [background:var(--ss-color-action)]; }
+.ss-file-input-item[data-state="uploading"] .ss-file-input-preview { @apply [opacity:.6]; }
+.ss-file-input-item[aria-busy="true"], .ss-file-drop[aria-busy="true"] { @apply cursor-progress; }
+.ss-file-input-item[data-state="rejected"] { @apply [border-color:var(--ss-color-danger)]; @apply [background:var(--ss-color-danger-subtle)]; }
+.ss-file-input-item[data-state="rejected"] .ss-file-input-size { @apply [color:var(--ss-color-danger)]; }
+@media (pointer: coarse) { .ss-input.ss-file { @apply [min-block-size:3rem]; } }

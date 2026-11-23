@@ -1,0 +1,22 @@
+{
+  "tenant": "cedar",
+  "theme": {
+    "brand": "agency-default",
+    "mode": "light",
+    "density": "comfortable"
+  },
+  "tokenOverrides": {
+    "semantic.radius.control": {
+      "value": 6,
+      "unit": "px"
+    },
+    "semantic.radius.card": {
+      "value": 16,
+      "unit": "px"
+    },
+    "semantic.component.card.padding": {
+      "value": 20,
+      "unit": "px"
+    }
+  }
+}

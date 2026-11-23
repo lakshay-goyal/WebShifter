@@ -1,0 +1,27 @@
+/* Pattern: Product purchase panel. The buy box reads like a storefront panel: identity, score, price, options, quantity, actions, delivery. */
+.ss-purchase-panel { @apply grid; @apply [gap:var(--ss-purchase-panel-gap,var(--ss-space-5))]; @apply [max-inline-size:var(--ss-purchase-panel-max-inline-size,34rem)]; @apply [min-inline-size:0]; }
+.ss-purchase-heading { @apply grid; @apply [gap:var(--ss-space-2)]; }
+.ss-purchase-eyebrow { @apply [margin:0]; @apply [font-size:.6875rem]; @apply [font-weight:var(--ss-weight-bold)]; @apply [letter-spacing:.12em]; @apply [text-transform:uppercase]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-purchase-title { @apply [margin:0]; @apply [font-size:var(--ss-type-h3)]; @apply [font-weight:var(--ss-weight-bold)]; @apply [line-height:var(--ss-leading-heading)]; }
+.ss-purchase-rating { @apply [margin:0]; }
+.ss-purchase-panel .ss-price { @apply [font-size:var(--ss-type-lead)]; }
+.ss-purchase-panel .ss-price-current, .ss-purchase-panel .ss-price strong { @apply [font-size:var(--ss-type-h3)]; @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-purchase-option { @apply grid; @apply [gap:var(--ss-space-2)]; @apply [margin:0]; @apply [padding:0]; @apply [border:0]; @apply [min-inline-size:0]; }
+.ss-purchase-option > legend { @apply [padding:0]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-purchase-option-value { @apply [margin-inline-start:var(--ss-space-2)]; @apply [font-weight:var(--ss-weight-normal)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-purchase-option .ss-variant-options { @apply [gap:var(--ss-space-2)]; }
+.ss-purchase-option .ss-choice { @apply [min-inline-size:3rem]; }
+.ss-purchase-quantity { @apply flex; @apply flex-wrap; @apply [align-items:end]; @apply [gap:var(--ss-space-3)]; }
+.ss-purchase-quantity .ss-field { @apply grid; @apply [gap:var(--ss-space-2)]; @apply [flex:0_0_auto]; }
+.ss-purchase-quantity .ss-quantity { @apply [width:fit-content]; }
+.ss-purchase-actions { @apply grid; @apply [gap:var(--ss-space-2)]; @apply [flex:1_1_14rem]; @apply [align-self:end]; @apply [min-inline-size:0]; }
+.ss-purchase-actions .ss-button { @apply [min-block-size:var(--ss-control-height)]; }
+.ss-purchase-secondary { @apply [margin:0]; }
+.ss-purchase-secondary .ss-button { @apply w-full; }
+.ss-purchase-note { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-purchase-panel .ss-delivery-promise { @apply [border-block-start:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [padding-block-start:var(--ss-space-4)]; }
+.ss-purchase-panel .ss-accordion { @apply [border-block-start:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [padding-block-start:var(--ss-space-2)]; }
+.ss-purchase-panel [role="status"] { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-purchase-action { @apply grid; @apply [gap:var(--ss-space-2)]; }
+.ss-purchase-action .ss-button { @apply [inline-size:100%]; }
+@media (max-width: 30rem) { .ss-purchase-panel { @apply [gap:var(--ss-space-4)]; } .ss-purchase-quantity { @apply [align-items:stretch]; } .ss-purchase-quantity .ss-field { @apply [flex:1_1_100%]; } .ss-purchase-actions { @apply [flex-basis:100%]; } }

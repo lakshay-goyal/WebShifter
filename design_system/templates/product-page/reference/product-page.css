@@ -1,0 +1,14 @@
+/* Page recipe: Product detail page. A two-column gallery + buy box, supporting details, then related products. */
+.ss-pdp { @apply grid; @apply [gap:var(--ss-space-8)]; @apply [min-inline-size:0]; }
+.ss-pdp-main { @apply grid; @apply [grid-template-columns:minmax(0,1.1fr)_minmax(20rem,.9fr)]; @apply [align-items:start]; @apply [gap:var(--ss-space-8)]; @apply [min-inline-size:0]; }
+.ss-pdp-buy { @apply [min-inline-size:0]; }
+.ss-pdp-buy .ss-purchase-panel { @apply [max-inline-size:none]; }
+.ss-pdp-support { @apply grid; @apply [grid-template-columns:minmax(0,1fr)_minmax(0,1fr)]; @apply [align-items:start]; @apply [gap:var(--ss-space-6)]; @apply [border-block-start:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [padding-block-start:var(--ss-space-6)]; }
+.ss-pdp-section-title { @apply [margin:0_0_var(--ss-space-3)]; @apply [font-size:var(--ss-type-lead)]; @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-pdp-copy { @apply [margin:0]; @apply [color:var(--ss-color-text-muted)]; @apply [max-inline-size:var(--ss-layout-reading)]; }
+.ss-pdp-related { @apply grid; @apply [gap:var(--ss-space-4)]; }
+.ss-pdp-related-head { @apply flex; @apply flex-wrap; @apply [align-items:end]; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-2)]; }
+.ss-pdp-related-grid { @apply grid; @apply [grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))]; @apply [gap:var(--ss-space-4)]; }
+.ss-pdp .ss-breadcrumbs { @apply [margin:0]; }
+@media (max-width:56rem) { .ss-pdp-main { @apply [grid-template-columns:minmax(0,1fr)]; } .ss-pdp-support { @apply [grid-template-columns:minmax(0,1fr)]; } }
+@media (max-width:30rem) { .ss-pdp { @apply [gap:var(--ss-space-6)]; } }

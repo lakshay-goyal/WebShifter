@@ -1,0 +1,43 @@
+/* Component: Rating. Stars are decorative layers; the wrapper or the visible text carries the score. */
+.ss-rating { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; @apply [margin:0]; @apply [min-inline-size:0]; @apply [font-size:var(--ss-rating-size,var(--ss-type-body))]; @apply [line-height:var(--ss-leading-body)]; @apply [overflow-wrap:anywhere]; }
+.ss-rating-stars { @apply relative; @apply inline-block; @apply [flex:none]; @apply [line-height:1]; @apply [letter-spacing:.08em]; }
+.ss-rating-stars-empty { @apply [color:var(--ss-rating-empty-color,var(--ss-color-text-muted))]; }
+.ss-rating-stars-fill { @apply absolute; @apply [inset-block-start:0]; @apply [inset-inline-start:0]; @apply [inline-size:var(--ss-rating-value,100%)]; @apply overflow-hidden; @apply [white-space:nowrap]; @apply [color:var(--ss-rating-star-color,var(--ss-color-rating-star))]; }
+.ss-rating-text { @apply [font-weight:var(--ss-weight-medium)]; @apply [color:var(--ss-color-text)]; }
+.ss-rating-count { @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-rating-group { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-3)]; @apply [min-inline-size:0]; }
+.ss-rating--stars, .ss-rating[data-variant="stars"] { @apply [flex-wrap:wrap]; @apply [align-items:center]; }
+.ss-rating--xs, .ss-rating[data-size="xs"] { --ss-rating-size:.75rem; --ss-rating-star-size:.75rem; }
+.ss-rating--sm, .ss-rating[data-size="sm"] { --ss-rating-size:var(--ss-type-small); --ss-rating-star-size:.875rem; }
+.ss-rating--lg, .ss-rating[data-size="lg"] { --ss-rating-size:var(--ss-type-lead); --ss-rating-star-size:1.25rem; }
+.ss-rating-stars { @apply [font-size:var(--ss-rating-star-size,1rem)]; }
+.ss-rating--compact, .ss-rating[data-variant="compact"] { @apply [gap:var(--ss-space-1)]; @apply [font-size:var(--ss-rating-size,var(--ss-type-small))]; }
+.ss-rating--chip, .ss-rating[data-variant="chip"] { @apply inline-flex; @apply [flex-wrap:nowrap]; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; @apply [padding:var(--ss-space-0)_var(--ss-space-2)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-rating-chip-background,var(--ss-color-success))]; @apply [color:var(--ss-rating-chip-color,var(--ss-color-surface))]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [line-height:var(--ss-leading-control)]; @apply [font-variant-numeric:tabular-nums]; @apply [white-space:nowrap]; }
+.ss-rating[data-variant="chip"][data-tone="rating"], .ss-rating--chip.ss-rating--rating { --ss-rating-chip-background:var(--ss-color-rating); }
+.ss-rating-chip-score { @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-rating-chip-star { @apply [opacity:.9]; }
+.ss-rating-chip-count { @apply [padding-inline-start:var(--ss-space-2)]; border-inline-start:var(--ss-border-thin) solid currentColor; }
+.ss-rating--empty, .ss-rating[data-state="empty"], .ss-rating--empty .ss-rating-text, .ss-rating[data-state="empty"] .ss-rating-text { @apply [color:var(--ss-color-text-muted)]; @apply [font-weight:var(--ss-weight-normal)]; }
+.ss-rating--panel, .ss-rating[data-variant="panel"] { @apply grid; @apply [gap:var(--ss-space-3)]; @apply [align-items:start]; @apply [inline-size:100%]; }
+.ss-rating-panel-heading, .ss-rating-panel-score, .ss-rating-panel-meta { @apply [margin:0]; }
+.ss-rating-panel-heading { @apply [font-size:var(--ss-type-lead)]; }
+.ss-rating-panel-summary { @apply flex; @apply flex-wrap; @apply [align-items:baseline]; @apply [gap:var(--ss-space-2)]; }
+.ss-rating-panel-score { @apply [font-size:var(--ss-type-h2)]; @apply [font-weight:var(--ss-weight-bold)]; @apply [line-height:var(--ss-leading-heading)]; @apply [font-variant-numeric:tabular-nums]; }
+.ss-rating-panel-meta { @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-rating-bars { @apply grid; @apply [gap:var(--ss-space-1)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-rating-bar-row { @apply [font-size:var(--ss-type-small)]; }
+.ss-rating-bar-label, .ss-rating-bar-count { @apply [color:var(--ss-color-text-muted)]; @apply [font-variant-numeric:tabular-nums]; }
+.ss-rating-bar-count { @apply [text-align:end]; }
+.ss-rating-bar-track { @apply [block-size:.5rem]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-color-surface-subtle)]; @apply overflow-hidden; }
+.ss-rating-bar-fill { @apply block; @apply [inline-size:var(--ss-rating-value,100%)]; @apply [block-size:100%]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-rating-star-color,var(--ss-color-rating-star))]; }
+.ss-rating-bar-link { @apply grid; @apply [grid-template-columns:1.75rem_minmax(0,1fr)_2.5rem]; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; @apply [color:inherit]; @apply no-underline; @apply [border-radius:var(--ss-radius-small)]; }
+.ss-rating-bar-link:hover .ss-rating-bar-count, .ss-rating-bar-link:hover .ss-rating-bar-label { @apply [color:var(--ss-color-text)]; @apply underline; }
+.ss-rating--input, .ss-rating[data-variant="input"] { @apply grid; @apply [gap:var(--ss-space-2)]; @apply [border:0]; @apply [padding:0]; @apply [margin:0]; @apply [min-inline-size:0]; }
+.ss-rating--input > legend, .ss-rating[data-variant="input"] > legend { @apply [padding:0]; @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-rating-input-stars { @apply flex; @apply [gap:var(--ss-space-1)]; }
+.ss-rating-input-label { @apply inline-flex; @apply items-center; @apply justify-center; @apply [min-inline-size:1.75rem]; @apply [min-block-size:1.75rem]; @apply [color:var(--ss-color-text-muted)]; @apply cursor-pointer; @apply [border-radius:var(--ss-radius-small)]; @apply [line-height:1]; }
+.ss-rating-input-radio { @apply absolute; @apply [inline-size:1px]; @apply [block-size:1px]; @apply [margin:0]; @apply [opacity:0]; @apply [clip-path:inset(50%)]; }
+.ss-rating-input-star { @apply block; @apply [font-size:var(--ss-type-h3)]; @apply [line-height:1]; }
+.ss-rating-input-label:has(input:focus-visible) { @apply [outline:var(--ss-focus-width)_solid_var(--ss-color-focus)]; @apply [outline-offset:var(--ss-focus-offset)]; }
+.ss-rating-input-label:has(input:checked), .ss-rating-input-label:has(~ .ss-rating-input-label input:checked) { @apply [color:var(--ss-color-rating-star)]; }
+.ss-rating-input-label:hover .ss-rating-input-star { @apply [color:var(--ss-color-rating-star)]; @apply [filter:brightness(.94)]; }

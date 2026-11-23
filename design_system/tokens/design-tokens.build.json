@@ -1,0 +1,26 @@
+{
+  "format": "DTCG-2025.10-subset",
+  "prefix": "ss",
+  "base": [
+    "tokens/primitive-design.tokens.json",
+    "tokens/semantic-design.tokens.json",
+    "tokens/component-design.tokens.json"
+  ],
+  "themes": {
+    "agency-default": {
+      "light": "themes/agency-default/agency-default-light.tokens.json",
+      "dark": "themes/agency-default/agency-default-dark.tokens.json"
+    },
+    "editorial": {
+      "light": "themes/editorial/editorial-light.tokens.json",
+      "dark": "themes/editorial/editorial-dark.tokens.json"
+    }
+  },
+  "densities": {
+    "compact": "themes/density/compact-density.tokens.json"
+  },
+  "breakpoints": {
+    "content-split": "48rem"
+  },
+  "note": "Breakpoints are build metadata, not custom properties usable inside media queries."
+}

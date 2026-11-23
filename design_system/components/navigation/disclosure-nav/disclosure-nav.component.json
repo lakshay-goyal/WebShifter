@@ -1,0 +1,138 @@
+{
+  "id": "disclosure-nav",
+  "title": "Disclosure navigation",
+  "kind": "component",
+  "category": "navigation",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/navigation/disclosure-nav/Disclosure Navigation - Component.md",
+  "html": "components/navigation/disclosure-nav/reference/disclosure-nav-reference.html",
+  "css": "components/navigation/disclosure-nav/reference/disclosure-nav.css",
+  "js": "components/navigation/disclosure-nav/reference/disclosure-nav.js",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "bordered",
+      "values": [
+        "bordered",
+        "soft",
+        "rail",
+        "columns"
+      ],
+      "aliases": [],
+      "attribute": "data-variant",
+      "classPattern": "ss-disclosure--{value}",
+      "note": "columns lays the panel link list out in as many ~9rem columns as fit for mobile nav panels."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "attribute": "open"
+    },
+    {
+      "name": "openPreview",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-open",
+      "note": "Appearance-only hook for static previews and server-rendered closed states; the live component uses the native open attribute."
+    },
+    {
+      "name": "set",
+      "type": "boolean",
+      "default": false,
+      "classPattern": "ss-disclosure-set",
+      "note": "Stacks several disclosures in one panel with the standard gap; the mobile nav composition."
+    }
+  ],
+  "states": [
+    "closed",
+    "open",
+    "hover",
+    "focus-visible"
+  ],
+  "slots": [
+    "summary",
+    "panel",
+    "links",
+    "static-head",
+    "group-set"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-disclosure-padding",
+      "default": "--ss-space-4",
+      "affects": "padding inside every variant; the columns variant sets 0"
+    },
+    {
+      "variable": "--ss-disclosure-radius",
+      "default": "--ss-component-disclosure-nav-border-radius",
+      "affects": "corner radius; the rail and columns variants set 0"
+    },
+    {
+      "variable": "--ss-disclosure-background",
+      "default": "transparent",
+      "affects": "root fill; the soft variant uses the subtle surface"
+    },
+    {
+      "variable": "--ss-disclosure-border-color",
+      "default": "--ss-color-border",
+      "affects": "outer edge; transparent for soft, rail and columns"
+    },
+    {
+      "variable": "--ss-disclosure-divider-color",
+      "default": "--ss-color-border",
+      "affects": "rule between the summary and the link list; columns derives a softer line"
+    },
+    {
+      "variable": "--ss-disclosure-head-color",
+      "default": "--ss-color-text",
+      "affects": "summary text color"
+    },
+    {
+      "variable": "--ss-disclosure-head-color-hover",
+      "default": "--ss-color-action",
+      "affects": "summary hover color"
+    },
+    {
+      "variable": "--ss-disclosure-open-color",
+      "default": "--ss-color-action",
+      "affects": "summary color while open"
+    },
+    {
+      "variable": "--ss-disclosure-link-radius",
+      "default": "--ss-radius-small",
+      "affects": "link row radius"
+    },
+    {
+      "variable": "--ss-disclosure-link-background-hover",
+      "default": "--ss-color-surface-subtle",
+      "affects": "link row hover fill; the soft variant lifts it to the surface"
+    }
+  ],
+  "commerceUse": [
+    "footer and sidebar category indexes",
+    "mobile menu groups inside a drawer",
+    "help and policy link groups on product pages",
+    "account settings navigation",
+    "columns panel for a long mobile category list"
+  ],
+  "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+  "metadata": "components/navigation/disclosure-nav/disclosure-nav.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.disclosure-nav.border-radius"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1290",
+    "referenceNodeId": "5:1290",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 18,
+  "aliases": [],
+  "summary": "Reveal a small group of navigation links."
+}

@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+.obsidian/workspace*.json
+previews/qa/*.png
+test-results/
+__pycache__/
+figma/import-ledger.json

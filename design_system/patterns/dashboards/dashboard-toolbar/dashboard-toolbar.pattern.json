@@ -1,0 +1,29 @@
+{
+  "id": "dashboard-toolbar",
+  "title": "Dashboard toolbar",
+  "kind": "pattern",
+  "category": "dashboards",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/dashboards/dashboard-toolbar/Dashboard Toolbar - Pattern.md",
+  "html": "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar-reference.html",
+  "css": "patterns/dashboards/dashboard-toolbar/reference/dashboard-toolbar.css",
+  "dependencies": [
+    "search-input",
+    "table",
+    "cluster"
+  ],
+  "metadata": "patterns/dashboards/dashboard-toolbar/dashboard-toolbar.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2778",
+    "referenceNodeId": "5:2778",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 59,
+  "aliases": [],
+  "summary": "Group a page title, record search and task actions above a data region."
+}

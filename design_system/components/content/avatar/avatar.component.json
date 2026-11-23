@@ -1,0 +1,164 @@
+{
+  "id": "avatar",
+  "title": "Avatar",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/content/avatar/Avatar - Component.md",
+  "html": "components/content/avatar/reference/avatar-reference.html",
+  "css": "components/content/avatar/reference/avatar.css",
+  "dependencies": [
+    "cluster"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "circle",
+      "values": [
+        "circle",
+        "square",
+        "group"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-avatar--{value}",
+      "note": "group is the stacked composition on .ss-avatar-stack (alias ss-avatar--group); apply it to the container, not to a single avatar."
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "attribute": "data-size"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "default": null,
+      "values": [
+        "online",
+        "away",
+        "busy",
+        "offline"
+      ],
+      "attribute": "data-status"
+    },
+    {
+      "name": "stack",
+      "type": "string",
+      "default": null,
+      "values": [
+        "ss-avatar-stack"
+      ],
+      "classPattern": "ss-avatar-stack",
+      "note": "Group container; direct children overlap and the .ss-avatar-more chip closes the row."
+    }
+  ],
+  "states": [
+    "image",
+    "initials-fallback",
+    "with-status-dot",
+    "stacked-group",
+    "more-chip"
+  ],
+  "slots": [
+    "initials",
+    "image",
+    "status-dot",
+    "more-chip"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-avatar-size",
+      "default": "3rem",
+      "affects": "width and height; each data-size sets its own step (xs 1.5rem, sm 2rem, md 3rem, lg 4rem, xl 5rem)"
+    },
+    {
+      "variable": "--ss-avatar-radius",
+      "default": "--ss-radius-pill",
+      "affects": "circle radius; the square variant sets --ss-radius-control"
+    },
+    {
+      "variable": "--ss-avatar-background",
+      "default": "--ss-component-avatar-background",
+      "affects": "initials fill"
+    },
+    {
+      "variable": "--ss-avatar-color",
+      "default": "--ss-component-avatar-color",
+      "affects": "initials color"
+    },
+    {
+      "variable": "--ss-avatar-font-size",
+      "default": "--ss-type-small",
+      "affects": "initials size; each size step sets its own"
+    },
+    {
+      "variable": "--ss-avatar-status-color",
+      "default": "--ss-color-text-muted",
+      "affects": "status dot; each data-status value sets its own"
+    },
+    {
+      "variable": "--ss-avatar-status-size",
+      "default": ".625rem",
+      "affects": "status dot diameter; each size step sets its own"
+    },
+    {
+      "variable": "--ss-avatar-status-ring-color",
+      "default": "--ss-color-surface",
+      "affects": "ring around the status dot"
+    },
+    {
+      "variable": "--ss-avatar-stack-overlap",
+      "default": "-25% of the avatar size",
+      "affects": "inline overlap between stacked avatars"
+    },
+    {
+      "variable": "--ss-avatar-ring",
+      "default": "--ss-border-strong",
+      "affects": "width of the separation ring on stacked avatars; --ss-avatar-ring-color for its paint"
+    },
+    {
+      "variable": "--ss-avatar-more-background",
+      "default": "--ss-color-surface-subtle",
+      "affects": "the +N chip fill; --ss-avatar-more-color for its label"
+    },
+    {
+      "variable": "--ss-avatar-more-font-size",
+      "default": "--ss-avatar-font-size",
+      "affects": "the +N chip label size"
+    }
+  ],
+  "commerceUse": [
+    "review author rows on product pages",
+    "customer-proof stacks with a real +N count",
+    "account menu and header trigger",
+    "saved address book entries",
+    "support and account team lists"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/avatar/avatar.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.avatar.background",
+    "semantic.component.avatar.color",
+    "semantic.component.avatar.font-weight"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1552",
+    "referenceNodeId": "5:1552",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 26,
+  "aliases": [],
+  "summary": "Represent a person or organization near their identity."
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "sourceRoots": [
+    "components",
+    "layouts",
+    "patterns",
+    "templates",
+    "tokens",
+    "themes",
+    "guides",
+    "adapters",
+    "governance",
+    "assets",
+    "foundations",
+    "tools",
+    "projects",
+    "previews"
+  ],
+  "exclude": [
+    "**/*.generated.*",
+    "design-system.catalog.json",
+    "registry/*.json",
+    "previews/qa/**",
+    "governance/migrations/**",
+    "benchmarks/results/**",
+    "figma/import-library.js",
+    "figma/reference-snapshot.generated.json"
+  ],
+  "explicitModes": {
+    "qa": [
+      "previews/qa/**",
+      "benchmarks/results/**"
+    ],
+    "export": [
+      "registry/**",
+      "design-system.catalog.json",
+      "assets/*.generated.css",
+      "tokens/resolved-design-tokens.generated.json",
+      "previews/*.generated.*"
+    ],
+    "figma": [
+      "figma/**"
+    ],
+    "history": [
+      "governance/migrations/**",
+      "releases/**"
+    ]
+  },
+  "discovery": [
+    "agent-index.json",
+    "Vault Map - Navigation.md",
+    "navigation/*.md"
+  ],
+  "styleAliases": {
+    "action color": "semantic.color.action",
+    "control radius": "semantic.radius.control",
+    "card padding": "semantic.card.padding",
+    "responsive grid": "grid"
+  },
+  "note": "Enforced by tools/find.py and tools/context.py. This is not a claim that Codex or every external search engine honors an .agentignore file."
+}

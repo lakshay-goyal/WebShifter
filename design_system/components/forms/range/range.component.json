@@ -1,0 +1,160 @@
+{
+  "id": "range",
+  "title": "Range slider",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/forms/range/Range Slider - Component.md",
+  "html": "components/forms/range/reference/range-reference.html",
+  "css": "components/forms/range/reference/range.css",
+  "js": "components/forms/range/reference/range.js",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "standard",
+      "values": [
+        "standard",
+        "panel",
+        "minimal",
+        "dual"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-range--{value}",
+      "note": "minimal applies to the input; panel is the wrapper class ss-range-panel; dual sits on the ss-range-field wrapper."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "attribute": "min"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "attribute": "max"
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "attribute": "step"
+    },
+    {
+      "name": "output",
+      "type": "string",
+      "default": "\u2014",
+      "attribute": "data-range-output",
+      "note": "Reference demo hook: names the output element that mirrors the value."
+    },
+    {
+      "name": "updating",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-state=\"updating\" / aria-busy",
+      "note": "Set by the adapter while a debounced request is in flight."
+    }
+  ],
+  "states": [
+    "focus-visible",
+    "disabled",
+    "updating"
+  ],
+  "slots": [
+    "label",
+    "output",
+    "track",
+    "min-input",
+    "max-input",
+    "chip"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-range-accent",
+      "default": "--ss-component-range-accent-color",
+      "affects": "thumb fill, focus ring, native accent colour and the dual rail fill"
+    },
+    {
+      "variable": "--ss-range-thickness",
+      "default": ".375rem",
+      "affects": "track and dual rail thickness"
+    },
+    {
+      "variable": "--ss-range-thumb-size",
+      "default": "1.25rem",
+      "affects": "thumb size; the control keeps the 44px minimum touch height"
+    },
+    {
+      "variable": "--ss-range-track",
+      "default": "--ss-color-surface-subtle",
+      "affects": "track and rail fill"
+    },
+    {
+      "variable": "--ss-range-thumb-ring",
+      "default": "--ss-color-surface",
+      "affects": "ring that separates the thumb from the track"
+    },
+    {
+      "variable": "--ss-range-radius",
+      "default": "--ss-radius-control",
+      "affects": "panel corner radius"
+    },
+    {
+      "variable": "--ss-range-gap",
+      "default": "--ss-space-2",
+      "affects": "space between label row, control and output; dual uses --ss-space-3"
+    },
+    {
+      "variable": "--ss-range-output-color",
+      "default": "--ss-color-text",
+      "affects": "value output colour"
+    },
+    {
+      "variable": "--ss-range-chip-background",
+      "default": "--ss-color-surface-subtle",
+      "affects": "value chip fill"
+    },
+    {
+      "variable": "--ss-range-chip-border",
+      "default": "--ss-color-border",
+      "affects": "value chip border"
+    },
+    {
+      "variable": "--ss-range-dual-start",
+      "default": "0%",
+      "affects": "dual rail fill start; the adapter updates it"
+    },
+    {
+      "variable": "--ss-range-dual-end",
+      "default": "100%",
+      "affects": "dual rail fill end; the adapter updates it"
+    }
+  ],
+  "commerceUse": [
+    "collection price filter with two visible inputs (USD 20.00 \u2013 USD 80.00)",
+    "discount-depth and threshold filters in the sidebar or drawer",
+    "product gallery zoom on the detail page",
+    "made-to-order scale and size options",
+    "storefront display density in the theme editor"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/range/range.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.range.min-block-size",
+    "semantic.component.range.accent-color"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1088",
+    "referenceNodeId": "5:1088",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 11,
+  "aliases": [],
+  "summary": "Choose an approximate bounded numeric value."
+}

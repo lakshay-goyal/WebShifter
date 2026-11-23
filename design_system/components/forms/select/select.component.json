@@ -1,0 +1,135 @@
+{
+  "id": "select",
+  "title": "Select",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/forms/select/Select - Component.md",
+  "html": "components/forms/select/reference/select-reference.html",
+  "css": "components/forms/select/reference/select.css",
+  "dependencies": [
+    "text-input"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "filled",
+        "underline"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-input--{value}"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "attribute": "data-size",
+      "classPattern": "ss-select--{value}",
+      "note": "The shared ss-input--sm|lg classes set the same geometry and remain accepted."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": false,
+      "attribute": "multiple"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "attribute": "required"
+    },
+    {
+      "name": "empty",
+      "type": "boolean",
+      "default": false,
+      "attribute": "option value=\"\"",
+      "note": "A placeholder option with value=\"\" reads muted while chosen, where the engine supports :has()."
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-state",
+      "values": [
+        "success"
+      ],
+      "note": "Shared text-input success hook for a confirmed choice, for example a shipping zone."
+    }
+  ],
+  "states": [
+    "empty",
+    "chosen",
+    "hover",
+    "focus-visible",
+    "disabled",
+    "invalid",
+    "success"
+  ],
+  "slots": [
+    "label",
+    "options",
+    "optgroup",
+    "help",
+    "message",
+    "success-message"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-select-padding-end",
+      "default": "--ss-space-10",
+      "affects": "space reserved for the chevron"
+    },
+    {
+      "variable": "--ss-select-chevron",
+      "default": "inline SVG data URI",
+      "affects": "chevron image of a single select"
+    },
+    {
+      "variable": "--ss-select-chevron-size",
+      "default": ".75rem",
+      "affects": "chevron width; height follows the image ratio"
+    },
+    {
+      "variable": "--ss-select-gap",
+      "default": "--ss-space-2",
+      "affects": "space between label, control and help text"
+    },
+    {
+      "variable": "--ss-select-placeholder-color",
+      "default": "--ss-color-text-muted",
+      "affects": "closed select while the placeholder option is chosen"
+    }
+  ],
+  "commerceUse": [
+    "collection sort and result filters",
+    "ship-to country and region fields",
+    "checkout shipping speed picker",
+    "cart gift wrap and delivery options",
+    "seller status and reason pickers"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/select/select.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:912",
+    "referenceNodeId": "5:912",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 6,
+  "aliases": [],
+  "summary": "Choose one item from a native option list."
+}

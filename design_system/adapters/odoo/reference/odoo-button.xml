@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- Illustrative server-side QWeb view inside an existing addon. -->
+  <template id="ss_button" name="Starter Shifter action button">
+    <button class="ss-button" type="button"><t t-out="label"/></button>
+  </template>
+</odoo>

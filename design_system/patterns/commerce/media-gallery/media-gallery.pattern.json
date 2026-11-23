@@ -1,0 +1,30 @@
+{
+  "id": "media-gallery",
+  "title": "Product media gallery",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/commerce/media-gallery/Product Media Gallery - Pattern.md",
+  "html": "patterns/commerce/media-gallery/reference/media-gallery-reference.html",
+  "css": "patterns/commerce/media-gallery/reference/media-gallery.css",
+  "dependencies": [
+    "image",
+    "button",
+    "cluster"
+  ],
+  "js": "patterns/commerce/media-gallery/reference/media-gallery.js",
+  "metadata": "patterns/commerce/media-gallery/media-gallery.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2928",
+    "referenceNodeId": "5:2928",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 61,
+  "aliases": [],
+  "summary": "Allow deliberate selection among product images without autoplay."
+}

@@ -1,0 +1,158 @@
+{
+  "id": "progress",
+  "title": "Progress indicator",
+  "kind": "component",
+  "category": "feedback",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/feedback/progress/Progress Indicator - Component.md",
+  "html": "components/feedback/progress/reference/progress-reference.html",
+  "css": "components/feedback/progress/reference/progress.css",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "standard",
+      "values": [
+        "standard",
+        "slim",
+        "strong"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-progress--{value}",
+      "note": "thickness only; each variant declares its own --ss-progress-*-height hook"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "default": "action",
+      "values": [
+        "action",
+        "success",
+        "danger",
+        "sale"
+      ],
+      "attribute": "data-tone",
+      "classPattern": "ss-progress--{value}",
+      "note": "action is the default paint from --ss-component-progress-accent-color; every tone also has a class hook"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "determinate",
+      "values": [
+        "determinate",
+        "complete",
+        "indeterminate"
+      ],
+      "attribute": "data-state",
+      "note": "indeterminate is a native <progress> without a value attribute; complete sets the success accent and can be added to the label row so .ss-progress-value turns success too"
+    }
+  ],
+  "states": [
+    "determinate",
+    "complete",
+    "indeterminate"
+  ],
+  "slots": [
+    "label",
+    "value",
+    "message"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-progress-height",
+      "default": "0.75rem",
+      "affects": "bar thickness; each variant declares its own"
+    },
+    {
+      "variable": "--ss-progress-standard-height",
+      "default": "0.75rem",
+      "affects": "thickness of the standard variant"
+    },
+    {
+      "variable": "--ss-progress-slim-height",
+      "default": "0.25rem",
+      "affects": "thickness of the slim variant"
+    },
+    {
+      "variable": "--ss-progress-strong-height",
+      "default": "1.25rem",
+      "affects": "thickness of the strong variant"
+    },
+    {
+      "variable": "--ss-progress-accent",
+      "default": "--ss-color-action",
+      "affects": "fill colour, overrides every tone"
+    },
+    {
+      "variable": "--ss-progress-track",
+      "default": "--ss-color-surface-subtle",
+      "affects": "track behind the fill"
+    },
+    {
+      "variable": "--ss-progress-radius",
+      "default": "--ss-radius-pill",
+      "affects": "corner radius of track and fill"
+    },
+    {
+      "variable": "--ss-progress-label-gap",
+      "default": "--ss-space-2",
+      "affects": "space between the label text and the numeric value"
+    },
+    {
+      "variable": "--ss-progress-label-margin",
+      "default": "--ss-space-2",
+      "affects": "space below the label row"
+    },
+    {
+      "variable": "--ss-progress-value-color",
+      "default": "inherit",
+      "affects": "numeric output colour"
+    },
+    {
+      "variable": "--ss-progress-value-complete-color",
+      "default": "--ss-color-success",
+      "affects": "numeric output colour in the complete state (data-state=\"complete\" on the value or the label row)"
+    },
+    {
+      "variable": "--ss-progress-message-color",
+      "default": "--ss-color-text-muted",
+      "affects": "sentence under the bar"
+    },
+    {
+      "variable": "--ss-progress-message-margin",
+      "default": "--ss-space-2",
+      "affects": "space above the sentence"
+    },
+    {
+      "variable": "--ss-progress-message-complete-color",
+      "default": "--ss-color-success",
+      "affects": "sentence colour in the complete state"
+    }
+  ],
+  "commerceUse": [
+    "free-delivery threshold on the cart and product page, with an 'Add $12 more' sentence",
+    "checkout step progress",
+    "loyalty tier progress in the account area",
+    "campaign and referral meters",
+    "store-owner product import and stock sync"
+  ],
+  "interactionSource": null,
+  "metadata": "components/feedback/progress/progress.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.progress.accent-color"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1432",
+    "referenceNodeId": "5:1432",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 22,
+  "aliases": [],
+  "summary": "Show measurable task progress or an explicitly unknown duration."
+}

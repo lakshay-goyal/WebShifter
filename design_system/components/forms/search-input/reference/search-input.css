@@ -1,0 +1,29 @@
+/* Component: Search input. Bar, pill and minimal presentations around the shared input and button, plus the suggestions panel and recent-search chips. */
+.ss-search { @apply flex; @apply flex-wrap; @apply [align-items:end]; @apply [gap:var(--ss-space-3)]; @apply [min-inline-size:0]; }
+.ss-search .ss-field { @apply [flex:1_1_14rem]; }
+.ss-search [role="status"] { @apply [flex-basis:100%]; @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-search .ss-input { @apply [border-radius:var(--ss-search-radius,var(--ss-input-radius,var(--ss-radius-control)))]; @apply [background:var(--ss-search-background,var(--ss-input-background,var(--ss-color-surface)))]; }
+.ss-search--pill, .ss-search[data-variant="pill"] { --ss-search-radius:var(--ss-radius-pill); }
+.ss-search--pill .ss-button, .ss-search[data-variant="pill"] .ss-button { @apply [border-radius:var(--ss-radius-pill)]; }
+.ss-search--minimal, .ss-search[data-variant="minimal"] { --ss-search-radius:0; --ss-search-background:transparent; }
+.ss-search--minimal .ss-input, .ss-search[data-variant="minimal"] .ss-input { @apply [border-width:0]; @apply [border-block-end-width:var(--ss-border-thin)]; @apply [border-block-end-style:solid]; }
+.ss-search[aria-busy="true"] .ss-input { @apply cursor-progress; }
+/* Suggestions panel: static in flow by default so the reference and no-JS fallback stay usable; the adapter floats it with data-position="overlay". */
+.ss-search-suggestions { @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-search-suggestions-radius,var(--ss-radius-control))]; @apply [background:var(--ss-color-surface)]; @apply [box-shadow:var(--ss-shadow-subtle)]; @apply [padding:var(--ss-space-2)]; @apply [max-block-size:var(--ss-search-suggestions-max-height,21rem)]; @apply overflow-auto; @apply [min-inline-size:0]; }
+.ss-search-suggestions[data-position="overlay"] { @apply absolute; @apply [inset-block-start:calc(100%_+_var(--ss-space-1))]; @apply [inset-inline:0]; @apply [z-index:var(--ss-layer-popover)]; }
+.ss-search .ss-field:has(> .ss-search-suggestions[data-position="overlay"]), .ss-input-group:has(> .ss-search-suggestions[data-position="overlay"]) { @apply relative; }
+.ss-search-suggestions-heading { @apply [margin:var(--ss-space-2)_var(--ss-space-2)_var(--ss-space-1)]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [color:var(--ss-color-text-muted)]; @apply [text-transform:uppercase]; @apply [letter-spacing:.06em]; }
+.ss-search-suggestions-list { @apply grid; @apply [gap:var(--ss-space-1)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-search-suggestion { @apply flex; @apply [align-items:center]; @apply [gap:var(--ss-space-3)]; @apply [min-block-size:2.75rem]; @apply [padding:var(--ss-space-2)]; @apply [border-radius:var(--ss-radius-small)]; @apply [color:var(--ss-color-text)]; @apply no-underline; @apply [min-inline-size:0]; }
+.ss-search-suggestion:hover { @apply [background:var(--ss-color-surface-subtle)]; }
+.ss-search-suggestion-thumb { @apply [inline-size:2.5rem]; @apply [block-size:2.5rem]; @apply [flex:none]; @apply [border-radius:var(--ss-radius-small)]; @apply [background:var(--ss-color-surface-subtle)]; @apply overflow-hidden; }
+.ss-search-suggestion-thumb img { @apply [inline-size:100%]; @apply [block-size:100%]; @apply [object-fit:cover]; }
+.ss-search-suggestion-body { @apply grid; @apply [gap:0]; @apply [min-inline-size:0]; }
+.ss-search-suggestion-label { @apply [font-weight:var(--ss-weight-strong)]; @apply [overflow:hidden]; @apply [text-overflow:ellipsis]; @apply [white-space:nowrap]; }
+.ss-search-suggestion-meta { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; @apply [overflow:hidden]; @apply [text-overflow:ellipsis]; @apply [white-space:nowrap]; }
+.ss-search-suggestion-price { @apply [margin-inline-start:auto]; @apply [white-space:nowrap]; @apply [font-weight:var(--ss-weight-strong)]; }
+/* Recent searches: chips for the empty-focus state of the autocomplete. */
+.ss-search-recent { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-search-recent-chip { @apply inline-flex; @apply [align-items:center]; @apply [gap:var(--ss-space-1)]; @apply [min-block-size:2rem]; @apply [padding-inline:var(--ss-space-3)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-color-surface)]; @apply [color:var(--ss-color-text)]; @apply [font-size:var(--ss-type-small)]; @apply no-underline; @apply [white-space:nowrap]; }
+.ss-search-recent-chip:hover { @apply [background:var(--ss-color-surface-subtle)]; @apply [border-color:var(--ss-color-text-muted)]; }
+@media (pointer: coarse) { .ss-search-recent-chip { @apply [min-block-size:2.75rem]; } }

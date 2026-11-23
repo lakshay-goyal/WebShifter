@@ -1,0 +1,140 @@
+{
+  "id": "accordion",
+  "title": "Accordion",
+  "kind": "component",
+  "category": "content",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/content/accordion/Accordion - Component.md",
+  "html": "components/content/accordion/reference/accordion-reference.html",
+  "css": "components/content/accordion/reference/accordion.css",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "divided",
+      "values": [
+        "divided",
+        "boxed",
+        "soft",
+        "plain"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-accordion--{value}"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "attribute": "open",
+      "affects": "per details element; panels are independent and multiple may be open"
+    },
+    {
+      "name": "sign",
+      "type": "string",
+      "default": null,
+      "values": [
+        "default",
+        "chevron",
+        "plus"
+      ],
+      "attribute": "data-sign",
+      "classPattern": "ss-accordion-sign--{value}",
+      "note": "Decorative ss-accordion-sign child inside the summary; it replaces the CSS marker and is aria-hidden."
+    }
+  ],
+  "states": [
+    "open",
+    "closed",
+    "hover",
+    "focus-visible"
+  ],
+  "slots": [
+    "summary",
+    "sign",
+    "content"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-accordion-padding",
+      "default": "--ss-space-4",
+      "affects": "block padding in the divided rhythm, full padding when boxed or soft, --ss-space-2 when plain"
+    },
+    {
+      "variable": "--ss-accordion-radius",
+      "default": "--ss-radius-control",
+      "affects": "corner radius of boxed and soft panels"
+    },
+    {
+      "variable": "--ss-accordion-border-color",
+      "default": "--ss-color-border",
+      "affects": "separator and panel border colour; plain sets it transparent"
+    },
+    {
+      "variable": "--ss-accordion-background",
+      "default": "--ss-color-surface-subtle",
+      "affects": "fill of soft panels"
+    },
+    {
+      "variable": "--ss-accordion-summary-gap",
+      "default": "--ss-space-4",
+      "affects": "space between the summary text and the sign"
+    },
+    {
+      "variable": "--ss-accordion-summary-font-size",
+      "default": "inherit",
+      "affects": "summary label size"
+    },
+    {
+      "variable": "--ss-accordion-summary-font-weight",
+      "default": "--ss-weight-strong",
+      "affects": "summary label weight"
+    },
+    {
+      "variable": "--ss-accordion-sign-size",
+      "default": "1.5rem",
+      "affects": "sign barrel size; --ss-accordion-sign-icon-size sets the glyph inside it"
+    },
+    {
+      "variable": "--ss-accordion-sign-color",
+      "default": "--ss-color-text-muted",
+      "affects": "sign ink at rest; --ss-accordion-sign-color-hover for summary hover"
+    },
+    {
+      "variable": "--ss-accordion-sign-background",
+      "default": "transparent",
+      "affects": "sign barrel fill; --ss-accordion-sign-background-hover defaults to a 12% action wash on summary hover"
+    },
+    {
+      "variable": "--ss-accordion-sign-bar",
+      "default": "0.75rem",
+      "affects": "plus sign bar length; --ss-accordion-sign-bar-thickness sets the weight"
+    },
+    {
+      "variable": "--ss-accordion-sign-stroke",
+      "default": "2",
+      "affects": "SVG stroke width inside a sign"
+    }
+  ],
+  "commerceUse": [
+    "product detail description, size and fit, returns panels",
+    "FAQ and returns policy groups",
+    "delivery and payment option explanations",
+    "checkout policy notes and account settings groups"
+  ],
+  "interactionSource": null,
+  "metadata": "components/content/accordion/accordion.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1650",
+    "referenceNodeId": "5:1650",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 30,
+  "aliases": [],
+  "summary": "Group optional supporting content into native disclosures."
+}

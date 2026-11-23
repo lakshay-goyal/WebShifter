@@ -1,0 +1,10 @@
+/* Pattern: FAQ section. Intro copy beside a native disclosure group; required commerce facts stay outside. */
+.ss-faq { @apply [min-inline-size:0]; }
+.ss-faq-layout { @apply grid; @apply [gap:var(--ss-space-6)]; @apply [align-items:start]; }
+.ss-faq-intro { @apply grid; @apply [gap:var(--ss-space-3)]; @apply [justify-items:start]; @apply [min-inline-size:0]; }
+.ss-faq-eyebrow { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [letter-spacing:.08em]; @apply uppercase; @apply [color:var(--ss-color-text-muted)]; }
+.ss-faq-title { @apply [margin:0]; @apply [font-size:var(--ss-type-h2)]; @apply [line-height:var(--ss-leading-heading)]; @apply [letter-spacing:-.01em]; }
+.ss-faq-description { @apply [margin:0]; @apply [max-inline-size:36rem]; @apply [color:var(--ss-color-text-muted)]; }
+@media (min-width:48rem) {
+  .ss-faq-layout { @apply [grid-template-columns:minmax(0,.8fr)_minmax(0,1.2fr)]; @apply [gap:var(--ss-space-8)]; }
+}

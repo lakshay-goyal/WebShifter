@@ -1,0 +1,105 @@
+{
+  "semantic": {
+    "color": {
+      "canvas": {
+        "$value": "{palette.rose-night}"
+      },
+      "surface": {
+        "$value": "{palette.rose-surface}"
+      },
+      "action": {
+        "$value": "{palette.rose-action}"
+      },
+      "action-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.95294118,
+            0.83137255,
+            0.95686275
+          ],
+          "alpha": 1
+        }
+      },
+      "on-action": {
+        "$value": "{palette.rose-night}"
+      },
+      "focus": {
+        "$value": "{palette.rose-action}"
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.29803922,
+            0.20392157,
+            0.32156863
+          ],
+          "alpha": 1
+        }
+      },
+      "surface-subtle": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.26666667,
+            0.18823529,
+            0.28627451
+          ],
+          "alpha": 1
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.67058824,
+            0.56078431,
+            0.67843137
+          ],
+          "alpha": 1
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.78823529,
+            0.72156863,
+            0.79607843
+          ],
+          "alpha": 1
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.97254902,
+            0.9372549,
+            0.96862745
+          ],
+          "alpha": 1
+        }
+      },
+      "sale": {
+        "$value": "{palette.flare-bright}"
+      },
+      "sale-subtle": {
+        "$value": "{palette.flare-night-soft}"
+      },
+      "rating": {
+        "$value": "{palette.gold-bright}"
+      },
+      "rating-subtle": {
+        "$value": "{palette.gold-night-soft}"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+/* Pattern: Collection filters. A filter rail beside a result preview; the adapter owns URL state and counts. */
+.ss-filters-layout { @apply grid; @apply [grid-template-columns:minmax(15rem,17rem)_minmax(0,22rem)]; @apply [max-inline-size:50rem]; @apply [margin-inline:auto]; @apply [align-items:start]; @apply [gap:var(--ss-space-8)]; }
+.ss-filters-panel { @apply grid; @apply [gap:var(--ss-space-4)]; @apply [min-inline-size:0]; }
+.ss-filters-panel > fieldset { @apply [padding:0]; @apply [border:0]; @apply [margin:0]; }
+.ss-filters-panel > fieldset > legend { @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-bold)]; @apply [margin-block-end:var(--ss-space-2)]; }
+.ss-filters-panel .ss-choice { @apply [padding-block:var(--ss-space-1)]; @apply [font-size:var(--ss-type-small)]; }
+.ss-filters-panel > label { @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-filters-panel .ss-select { @apply [min-block-size:2.5rem]; @apply [font-size:var(--ss-type-small)]; }
+.ss-filters-panel .ss-cluster { @apply [gap:var(--ss-space-2)]; }
+.ss-filters-active { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-1)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-filters-result { @apply grid; @apply [gap:var(--ss-space-3)]; @apply [min-inline-size:0]; }
+.ss-filters-result-head { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-2)]; @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-filters-result .ss-product-card { @apply [max-inline-size:22rem]; }
+@media (max-width:48rem) { .ss-filters-layout { @apply [grid-template-columns:minmax(0,1fr)]; } }

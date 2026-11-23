@@ -1,0 +1,28 @@
+{
+  "id": "feature-grid",
+  "title": "Feature grid",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/marketing/feature-grid/Feature Grid - Pattern.md",
+  "html": "patterns/marketing/feature-grid/reference/feature-grid-reference.html",
+  "css": "patterns/marketing/feature-grid/reference/feature-grid.css",
+  "dependencies": [
+    "grid",
+    "card"
+  ],
+  "metadata": "patterns/marketing/feature-grid/feature-grid.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1729",
+    "referenceNodeId": "4:1729",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 51,
+  "aliases": [],
+  "summary": "Explain a short set of benefits without repeating bespoke card styles."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "onboarding-page",
+  "title": "Onboarding page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "templates/onboarding-page/Onboarding Page - Page Recipe.md",
+  "html": "templates/onboarding-page/reference/onboarding-page-reference.html",
+  "dependencies": [
+    "stepper",
+    "form-validation"
+  ],
+  "metadata": "templates/onboarding-page/onboarding-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "7:1964",
+    "referenceNodeId": "7:1964",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 69,
+  "aliases": [],
+  "summary": "Task introduction \u2192 progress \u2192 current fields \u2192 review and confirmation."
+}

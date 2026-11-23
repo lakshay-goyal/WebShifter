@@ -1,0 +1,137 @@
+{
+  "id": "textarea",
+  "title": "Textarea",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/forms/textarea/Textarea - Component.md",
+  "html": "components/forms/textarea/reference/textarea-reference.html",
+  "css": "components/forms/textarea/reference/textarea.css",
+  "dependencies": [
+    "text-input"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "filled",
+        "underline"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-textarea--{value}"
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 4,
+      "attribute": "rows"
+    },
+    {
+      "name": "maxlength",
+      "type": "number",
+      "default": null,
+      "attribute": "maxlength"
+    },
+    {
+      "name": "resize",
+      "type": "string",
+      "default": "vertical",
+      "values": [
+        "none",
+        "vertical",
+        "auto"
+      ],
+      "attribute": "data-resize",
+      "classPattern": "ss-textarea--{value}",
+      "note": "CSS ships none and vertical only; auto is adapter-guided growth, with field-sizing: content applied where the browser supports it."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "success"
+      ],
+      "attribute": "data-state",
+      "note": "Via the shared text-input state hook; invalid stays aria-invalid=\"true\"."
+    },
+    {
+      "name": "counterState",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "limit"
+      ],
+      "attribute": "data-state on .ss-textarea-meta-count",
+      "classPattern": "ss-textarea-meta-count--limit",
+      "note": "Marks the character counter when the documented limit is reached."
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-visible",
+    "invalid",
+    "disabled",
+    "readonly",
+    "success"
+  ],
+  "slots": [
+    "label",
+    "value",
+    "help",
+    "count-row",
+    "message",
+    "success-message"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-textarea-min-height",
+      "default": "8rem",
+      "affects": "minimum height before the user resizes"
+    },
+    {
+      "variable": "--ss-textarea-max-height",
+      "default": "none",
+      "affects": "growth cap for the resize handle and for field-sizing growth"
+    },
+    {
+      "variable": "--ss-textarea-meta-color",
+      "default": "--ss-color-text-muted",
+      "affects": "hint and character-count row"
+    },
+    {
+      "variable": "--ss-textarea-meta-limit-color",
+      "default": "--ss-color-danger",
+      "affects": "counter once data-state=\"limit\" is set"
+    }
+  ],
+  "commerceUse": [
+    "order and delivery notes at checkout",
+    "delivery instructions and courier notes",
+    "gift message on a product or cart",
+    "product personalisation and engraving requests",
+    "return reason and support messages"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/textarea/textarea.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.textarea.line-height"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:892",
+    "referenceNodeId": "5:892",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 5,
+  "aliases": [],
+  "summary": "Capture multiline plain text."
+}

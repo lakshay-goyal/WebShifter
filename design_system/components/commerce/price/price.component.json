@@ -1,0 +1,146 @@
+{
+  "id": "price",
+  "title": "Price",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/commerce/price/Price - Component.md",
+  "html": "components/commerce/price/reference/price-reference.html",
+  "css": "components/commerce/price/reference/price.css",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "standard",
+      "values": [
+        "standard",
+        "compact",
+        "inline",
+        "hero",
+        "deal"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-price--{value}"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "unavailable"
+      ],
+      "attribute": "data-state",
+      "note": "Sale, range, emi and free are compositions of the documented subparts, not separate states."
+    }
+  ],
+  "states": [
+    "default",
+    "sale",
+    "range",
+    "unit-price",
+    "emi",
+    "free",
+    "unavailable"
+  ],
+  "slots": [
+    "current",
+    "compare",
+    "off",
+    "save",
+    "emi",
+    "free",
+    "note"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-price-size",
+      "default": "--ss-type-lead",
+      "affects": "current amount size; each variant sets its own"
+    },
+    {
+      "variable": "--ss-price-color",
+      "default": "--ss-color-text",
+      "affects": "whole-line ink; the deal variant uses the sale token"
+    },
+    {
+      "variable": "--ss-price-gap",
+      "default": "--ss-space-2",
+      "affects": "space between amount, compare and off pill"
+    },
+    {
+      "variable": "--ss-price-current-weight",
+      "default": "--ss-weight-bold",
+      "affects": "current amount weight"
+    },
+    {
+      "variable": "--ss-price-compare-size",
+      "default": "--ss-type-body",
+      "affects": "struck reference amount size"
+    },
+    {
+      "variable": "--ss-price-compare-color",
+      "default": "--ss-color-text-muted",
+      "affects": "struck reference amount color"
+    },
+    {
+      "variable": "--ss-price-off-background",
+      "default": "--ss-color-sale-subtle",
+      "affects": "discount pill fill"
+    },
+    {
+      "variable": "--ss-price-off-color",
+      "default": "--ss-color-sale",
+      "affects": "discount pill ink"
+    },
+    {
+      "variable": "--ss-price-save-color",
+      "default": "--ss-color-sale",
+      "affects": "you-save line ink"
+    },
+    {
+      "variable": "--ss-price-emi-color",
+      "default": "--ss-color-text-muted",
+      "affects": "financing line ink"
+    },
+    {
+      "variable": "--ss-price-free-color",
+      "default": "--ss-color-success",
+      "affects": "zero-cost amount ink"
+    },
+    {
+      "variable": "--ss-price-note-color",
+      "default": "--ss-component-price-color",
+      "affects": "note and tax line ink"
+    }
+  ],
+  "commerceUse": [
+    "product card sale line with compare-at and discount pill",
+    "product detail buy-box amount with tax note",
+    "cart and order summary rows",
+    "financing and unit-price context",
+    "free delivery and gift lines"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/price/price.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.price.font-size",
+    "semantic.component.price.color"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1938",
+    "referenceNodeId": "5:1938",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 38,
+  "aliases": [
+    "pricing",
+    "amount"
+  ],
+  "summary": "Present currency amounts, discounts and pricing context consistently."
+}

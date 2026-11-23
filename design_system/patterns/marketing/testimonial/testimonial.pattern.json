@@ -1,0 +1,29 @@
+{
+  "id": "testimonial",
+  "title": "Testimonial section",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/marketing/testimonial/Testimonial Section - Pattern.md",
+  "html": "patterns/marketing/testimonial/reference/testimonial-reference.html",
+  "css": "patterns/marketing/testimonial/reference/testimonial.css",
+  "dependencies": [
+    "card",
+    "avatar",
+    "stack"
+  ],
+  "metadata": "patterns/marketing/testimonial/testimonial.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2974",
+    "referenceNodeId": "5:2974",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 70,
+  "aliases": [],
+  "summary": "Present genuine attributed feedback with permission and context."
+}

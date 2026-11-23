@@ -1,0 +1,29 @@
+/* Component: Range. Native input[type=range] with a token-driven track, thumb and value output. */
+.ss-range-field { @apply grid; @apply [gap:var(--ss-range-gap,var(--ss-space-2))]; @apply [min-inline-size:0]; }
+.ss-range-row { @apply flex; @apply flex-wrap; @apply items-center; @apply justify-between; @apply [gap:var(--ss-space-2)]; @apply [min-inline-size:0]; }
+.ss-range-row > label { @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-range-output { @apply [font-variant-numeric:tabular-nums]; @apply [font-weight:var(--ss-weight-strong)]; @apply [color:var(--ss-range-output-color,var(--ss-color-text))]; @apply [text-align:end]; }
+.ss-range { @apply block; @apply [inline-size:100%]; @apply [min-inline-size:0]; @apply [min-block-size:var(--ss-component-range-min-block-size)]; @apply [background:transparent]; @apply [accent-color:var(--ss-range-accent,var(--ss-component-range-accent-color))]; @apply cursor-pointer; -webkit-appearance:none; appearance:none; }
+.ss-range:disabled { @apply cursor-not-allowed; @apply [opacity:.6]; }
+/* WebKit lays the track out at the top of the control, so the track is moved to the centre and the thumb is centred on the track. */
+.ss-range::-webkit-slider-runnable-track { @apply [block-size:var(--ss-range-thickness,.375rem)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-range-track,var(--ss-color-surface-subtle))]; @apply [margin-block-start:calc((var(--ss-component-range-min-block-size)_-_var(--ss-range-thickness,.375rem))_*_0.5)]; }
+.ss-range::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; @apply [inline-size:var(--ss-range-thumb-size,1.25rem)]; @apply [block-size:var(--ss-range-thumb-size,1.25rem)]; @apply [border:0]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-range-accent,var(--ss-component-range-accent-color))]; @apply [box-shadow:0_0_0_2px_var(--ss-range-thumb-ring,var(--ss-color-surface))]; @apply [margin-block-start:calc((var(--ss-range-thickness,.375rem)_-_var(--ss-range-thumb-size,1.25rem))_*_0.5)]; }
+.ss-range::-moz-range-track { @apply [block-size:var(--ss-range-thickness,.375rem)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-range-track,var(--ss-color-surface-subtle))]; }
+.ss-range::-moz-range-thumb { @apply [inline-size:var(--ss-range-thumb-size,1.25rem)]; @apply [block-size:var(--ss-range-thumb-size,1.25rem)]; @apply [border:0]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-range-accent,var(--ss-component-range-accent-color))]; @apply [box-shadow:0_0_0_2px_var(--ss-range-thumb-ring,var(--ss-color-surface))]; }
+.ss-range:focus-visible::-webkit-slider-thumb { @apply [box-shadow:0_0_0_2px_var(--ss-range-thumb-ring,var(--ss-color-surface)),0_0_0_var(--ss-focus-width)_var(--ss-color-focus)]; }
+.ss-range:focus-visible::-moz-range-thumb { @apply [box-shadow:0_0_0_2px_var(--ss-range-thumb-ring,var(--ss-color-surface)),0_0_0_var(--ss-focus-width)_var(--ss-color-focus)]; }
+.ss-range-panel { @apply grid; @apply [gap:var(--ss-range-gap,var(--ss-space-3))]; @apply [padding:var(--ss-space-4)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-range-radius,var(--ss-radius-control))]; @apply [background:var(--ss-color-surface-subtle)]; @apply [min-inline-size:0]; }
+.ss-range-panel .ss-range { --ss-range-track:var(--ss-color-surface); --ss-range-thumb-ring:var(--ss-color-surface-subtle); }
+.ss-range--minimal, .ss-range[data-variant="minimal"] { --ss-range-thickness:.25rem; --ss-range-thumb-size:1rem; --ss-range-thumb-ring:transparent; }
+/* Value display: the chip presentation for filters where the value sits beside a clear or reset control. */
+.ss-range-output--chip, .ss-range-output[data-variant="chip"] { @apply inline-flex; @apply [align-items:center]; @apply [padding:var(--ss-space-1)_var(--ss-space-2)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-range-chip-border,var(--ss-color-border))]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-range-chip-background,var(--ss-color-surface-subtle))]; }
+/* Updating: the adapter sets data-state="updating" (or aria-busy) on the field while a debounced request is in flight. */
+.ss-range-field[data-state="updating"] .ss-range-output, .ss-range-field[aria-busy="true"] .ss-range-output { @apply [color:var(--ss-color-text-muted)]; }
+.ss-range[aria-busy="true"] { @apply cursor-progress; }
+/* Dual: a presentational rail plus two visible number inputs. The adapter wires and clamps the pair; the component ships no script. */
+.ss-range--dual, .ss-range-field[data-variant="dual"] { @apply [gap:var(--ss-range-gap,var(--ss-space-3))]; }
+.ss-range-dual-title { @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-range-dual-track { @apply [block-size:var(--ss-range-thickness,.375rem)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:linear-gradient(to_right,var(--ss-range-track,var(--ss-color-surface-subtle))_0_var(--ss-range-dual-start,0%),var(--ss-range-accent,var(--ss-component-range-accent-color))_var(--ss-range-dual-start,0%)_var(--ss-range-dual-end,100%),var(--ss-range-track,var(--ss-color-surface-subtle))_var(--ss-range-dual-end,100%))]; }
+.ss-range-dual-inputs { @apply grid; @apply [grid-template-columns:repeat(2,minmax(0,1fr))]; @apply [gap:var(--ss-space-3)]; @apply [min-inline-size:0]; }
+.ss-range-dual-inputs > label { @apply grid; @apply [gap:var(--ss-space-1)]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; @apply [min-inline-size:0]; }
+.ss-range-dual-input { @apply [font-size:var(--ss-type-body)]; @apply [font-variant-numeric:tabular-nums]; }

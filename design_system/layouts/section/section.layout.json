@@ -1,0 +1,37 @@
+{
+  "id": "section",
+  "title": "Page section",
+  "kind": "layout",
+  "category": "layouts",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "layouts/section/Page Section - Layout.md",
+  "html": "layouts/section/reference/section-reference.html",
+  "css": "layouts/section/reference/section.css",
+  "dependencies": [
+    "container",
+    "stack"
+  ],
+  "inputs": [
+    "heading",
+    "spacing"
+  ],
+  "customization": [
+    "--ss-section-padding",
+    "--ss-section-background"
+  ],
+  "interactionSource": null,
+  "metadata": "layouts/section/section.layout.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "4:1647",
+    "referenceNodeId": "4:1647",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 49,
+  "aliases": [],
+  "summary": "Give a composed section consistent vertical rhythm and a clear heading."
+}

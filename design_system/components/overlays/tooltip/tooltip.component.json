@@ -1,0 +1,132 @@
+{
+  "id": "tooltip",
+  "title": "Tooltip",
+  "kind": "component",
+  "category": "overlays",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/overlays/tooltip/Tooltip - Component.md",
+  "html": "components/overlays/tooltip/reference/tooltip-reference.html",
+  "css": "components/overlays/tooltip/reference/tooltip.css",
+  "dependencies": [
+    "button"
+  ],
+  "js": "components/overlays/tooltip/reference/tooltip.js",
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "surface",
+      "values": [
+        "surface",
+        "contrast",
+        "compact"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-tooltip--{value}"
+    },
+    {
+      "name": "placement",
+      "type": "string",
+      "default": "bottom",
+      "values": [
+        "top",
+        "bottom",
+        "start",
+        "end"
+      ],
+      "aliases": [
+        "above",
+        "below",
+        "left",
+        "right"
+      ],
+      "attribute": "data-placement",
+      "classPattern": "ss-tooltip--{value}",
+      "note": "Logical inline positions: start and end follow the writing direction."
+    }
+  ],
+  "states": [
+    "hidden",
+    "visible"
+  ],
+  "slots": [
+    "trigger",
+    "description"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-tooltip-width",
+      "default": "18rem",
+      "affects": "maximum inline size; compact sets 14rem; still capped at 65vw"
+    },
+    {
+      "variable": "--ss-tooltip-padding",
+      "default": "--ss-component-tooltip-padding",
+      "affects": "inner spacing"
+    },
+    {
+      "variable": "--ss-tooltip-radius",
+      "default": "--ss-component-tooltip-border-radius",
+      "affects": "corner radius"
+    },
+    {
+      "variable": "--ss-tooltip-background",
+      "default": "--ss-component-tooltip-background",
+      "affects": "bubble fill; contrast sets the text color"
+    },
+    {
+      "variable": "--ss-tooltip-color",
+      "default": "--ss-component-tooltip-color",
+      "affects": "bubble text"
+    },
+    {
+      "variable": "--ss-tooltip-border-color",
+      "default": "--ss-color-border",
+      "affects": "bubble border; contrast sets it transparent"
+    },
+    {
+      "variable": "--ss-tooltip-shadow",
+      "default": "--ss-component-tooltip-box-shadow",
+      "affects": "bubble elevation"
+    },
+    {
+      "variable": "--ss-tooltip-font-size",
+      "default": "--ss-type-small",
+      "affects": "bubble typography"
+    },
+    {
+      "variable": "--ss-tooltip-z-index",
+      "default": "--ss-component-tooltip-z-index",
+      "affects": "stacking above nearby content"
+    }
+  ],
+  "commerceUse": [
+    "explain a shipping or delivery estimate",
+    "clarify a fee or import-fee line in the summary",
+    "define a stock or warehouse note",
+    "explain why an action is unavailable (choose a size first)",
+    "supplement an icon control in the product toolbar"
+  ],
+  "interactionSource": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
+  "metadata": "components/overlays/tooltip/tooltip.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.tooltip.padding",
+    "semantic.component.tooltip.border-radius",
+    "semantic.component.tooltip.background",
+    "semantic.component.tooltip.color",
+    "semantic.component.tooltip.box-shadow",
+    "semantic.component.tooltip.z-index"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1920",
+    "referenceNodeId": "5:1920",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 37,
+  "aliases": [],
+  "summary": "Offer brief supplemental text for an already named control."
+}

@@ -1,0 +1,11 @@
+{
+  "replacedParagraphOccurrences": [
+    50,
+    50,
+    41,
+    13
+  ],
+  "removedExtraOccurrences": 150,
+  "method": "Exact repeated universal paragraphs only; unique component requirements and all paths retained.",
+  "obsoleteFullCatalogInstructionsRemoved": 13
+}

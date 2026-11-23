@@ -1,0 +1,27 @@
+{
+  "id": "dashboard-page",
+  "title": "Dashboard page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "templates/dashboard-page/Dashboard Page - Page Recipe.md",
+  "html": "templates/dashboard-page/reference/dashboard-page-reference.html",
+  "dependencies": [
+    "stat",
+    "dashboard-toolbar"
+  ],
+  "metadata": "templates/dashboard-page/dashboard-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "7:968",
+    "referenceNodeId": "7:968",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 66,
+  "aliases": [],
+  "summary": "Page context \u2192 useful metric summaries \u2192 search/filter \u2192 records and actions."
+}

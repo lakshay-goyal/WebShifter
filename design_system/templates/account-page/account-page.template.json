@@ -1,0 +1,29 @@
+{
+  "id": "account-page",
+  "title": "Account page",
+  "kind": "template",
+  "category": "pages",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "templates/account-page/Account Page - Page Recipe.md",
+  "html": "templates/account-page/reference/account-page-reference.html",
+  "css": "templates/account-page/reference/account-page.css",
+  "dependencies": [
+    "sidebar",
+    "card",
+    "button",
+    "badge",
+    "empty-state",
+    "link"
+  ],
+  "metadata": "templates/account-page/account-page.template.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "schemaVersion": 1,
+  "order": 77,
+  "aliases": [
+    "customer account",
+    "my account"
+  ],
+  "summary": "Section navigation beside profile, recent orders, addresses and saved items with explicit empty and restricted states."
+}

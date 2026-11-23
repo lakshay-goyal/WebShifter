@@ -1,0 +1,21 @@
+/* Component: Image. Ratio, fit, radius, zoom and placeholder fill come from hooks; the wrapper reserves space. */
+.ss-image { @apply block; @apply [inline-size:100%]; @apply [aspect-ratio:var(--ss-image-ratio,4_/_5)]; @apply [border-radius:var(--ss-image-radius,var(--ss-radius-card))]; @apply [background:var(--ss-image-background,var(--ss-color-surface-subtle))]; @apply [overflow:hidden]; }
+.ss-image > img { @apply [display:block]; @apply [inline-size:100%]; @apply [block-size:100%]; @apply [object-fit:var(--ss-image-fit,cover)]; @apply [object-position:var(--ss-image-position,center)]; }
+img.ss-image { @apply [block-size:auto]; @apply [object-fit:var(--ss-image-fit,cover)]; @apply [object-position:var(--ss-image-position,center)]; }
+.ss-image[data-ratio="product"], .ss-image.ss-image--product { --ss-image-ratio:var(--ss-image-ratio-product,4 / 5); }
+.ss-image[data-ratio="square"], .ss-image.ss-image--square { --ss-image-ratio:var(--ss-image-ratio-square,1 / 1); }
+.ss-image[data-ratio="portrait"], .ss-image.ss-image--portrait { --ss-image-ratio:var(--ss-image-ratio-portrait,4 / 5); }
+.ss-image[data-ratio="wide"], .ss-image.ss-image--wide { --ss-image-ratio:var(--ss-image-ratio-wide,16 / 9); }
+.ss-image[data-ratio="video"], .ss-image.ss-image--video { --ss-image-ratio:var(--ss-image-ratio-video,16 / 9); }
+.ss-image[data-ratio="free"], .ss-image.ss-image--free { --ss-image-ratio:auto; }
+.ss-image[data-ratio="free"] > img, .ss-image.ss-image--free > img { @apply [block-size:auto]; }
+.ss-image[data-fit="contain"], .ss-image.ss-image--contain { --ss-image-fit:contain; }
+.ss-image[data-radius="none"], .ss-image.ss-image--radius-none { --ss-image-radius:var(--ss-image-radius-none,var(--ss-radius-none)); }
+.ss-image[data-radius="sm"], .ss-image.ss-image--radius-sm { --ss-image-radius:var(--ss-image-radius-sm,var(--ss-radius-small)); }
+.ss-image[data-radius="md"], .ss-image.ss-image--radius-md { --ss-image-radius:var(--ss-image-radius-md,var(--ss-radius-control)); }
+.ss-image[data-radius="lg"], .ss-image.ss-image--radius-lg { --ss-image-radius:var(--ss-image-radius-lg,var(--ss-radius-card)); }
+.ss-image[data-zoom] > img, .ss-image.ss-image--zoom > img { @apply [transition:transform_var(--ss-image-zoom-duration,var(--ss-duration-normal))_var(--ss-ease-standard)]; }
+.ss-image[data-zoom]:hover > img, .ss-image.ss-image--zoom:hover > img, .ss-image[data-zoom]:focus-within > img, .ss-image.ss-image--zoom:focus-within > img { @apply [transform:scale(var(--ss-image-zoom-scale,1.06))]; }
+.ss-image-placeholder, .ss-image-missing { @apply grid; @apply [place-items:center]; @apply [gap:var(--ss-space-2)]; @apply [block-size:100%]; @apply [inline-size:100%]; @apply [min-block-size:8rem]; @apply [padding:var(--ss-space-4)]; @apply [background:var(--ss-image-background,var(--ss-color-surface-subtle))]; @apply [color:var(--ss-color-text-muted)]; @apply [font-size:var(--ss-type-small)]; @apply [text-align:center]; @apply [overflow-wrap:anywhere]; }
+.ss-image-missing { @apply [border:var(--ss-border-thin)_dashed_var(--ss-image-missing-border-color,var(--ss-color-border))]; @apply [border-radius:inherit]; }
+.ss-image-missing-icon { @apply [inline-size:1.5rem]; @apply [block-size:1.5rem]; @apply [fill:none]; @apply [stroke:currentColor]; @apply [stroke-width:1.5]; @apply [stroke-linecap:round]; @apply [stroke-linejoin:round]; @apply [flex:none]; }

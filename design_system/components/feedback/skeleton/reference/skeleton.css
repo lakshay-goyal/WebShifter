@@ -1,0 +1,24 @@
+/* Component: Skeleton. The fill is a derived colour; the shimmer only exists when motion is allowed, so the static state stays a flat placeholder and nothing shifts when it stops. */
+.ss-skeleton { @apply grid; @apply [inline-size:100%]; @apply [gap:var(--ss-skeleton-gap,var(--ss-component-skeleton-gap))]; }
+.ss-skeleton-media, .ss-skeleton-line, .ss-skeleton-block { --ss-skeleton-fill:var(--ss-skeleton-background,color-mix(in srgb, var(--ss-color-surface-subtle) 70%, var(--ss-color-border))); --ss-skeleton-shine:var(--ss-skeleton-highlight,rgb(255 255 255 / .35)); @apply [border-radius:var(--ss-skeleton-radius,var(--ss-radius-control))]; @apply [background-color:var(--ss-skeleton-fill)]; }
+.ss-skeleton-media { @apply [aspect-ratio:var(--ss-skeleton-media-aspect,4/3)]; @apply [border-radius:var(--ss-skeleton-media-radius,var(--ss-radius-card))]; }
+.ss-skeleton-line { @apply [block-size:var(--ss-skeleton-line-height,.9rem)]; @apply [inline-size:var(--ss-skeleton-item-inline-size,60%)]; }
+.ss-skeleton-block { @apply [block-size:var(--ss-skeleton-block-height,var(--ss-control-height))]; @apply [inline-size:var(--ss-skeleton-item-inline-size,100%)]; }
+.ss-skeleton-lines { @apply grid; @apply [inline-size:100%]; @apply [min-inline-size:0]; @apply [gap:var(--ss-skeleton-lines-gap,var(--ss-space-2))]; }
+.ss-skeleton-line--heading, .ss-skeleton-line[data-size="heading"] { @apply [block-size:var(--ss-skeleton-heading-height,1.5rem)]; }
+.ss-skeleton-line--text, .ss-skeleton-line[data-size="text"] { @apply [block-size:var(--ss-skeleton-line-height,.9rem)]; }
+.ss-skeleton-line[data-width="full"], .ss-skeleton-block[data-width="full"] { --ss-skeleton-item-inline-size:100%; }
+.ss-skeleton-line[data-width="long"], .ss-skeleton-block[data-width="long"] { --ss-skeleton-item-inline-size:85%; }
+.ss-skeleton-line[data-width="medium"], .ss-skeleton-block[data-width="medium"] { --ss-skeleton-item-inline-size:60%; }
+.ss-skeleton-line[data-width="short"], .ss-skeleton-block[data-width="short"] { --ss-skeleton-item-inline-size:40%; }
+.ss-skeleton-line[data-width="tiny"], .ss-skeleton-block[data-width="tiny"] { --ss-skeleton-item-inline-size:25%; }
+.ss-skeleton--text, .ss-skeleton[data-variant="text"] { @apply [gap:var(--ss-skeleton-text-gap,var(--ss-space-2))]; }
+.ss-skeleton--product .ss-skeleton-media, .ss-skeleton[data-variant="product"] .ss-skeleton-media { @apply [aspect-ratio:var(--ss-skeleton-product-aspect,4/5)]; }
+.ss-skeleton--row, .ss-skeleton[data-variant="row"] { @apply [grid-template-columns:auto_1fr]; @apply [grid-template-rows:auto_auto]; @apply [align-items:center]; }
+.ss-skeleton--row .ss-skeleton-media, .ss-skeleton[data-variant="row"] .ss-skeleton-media { @apply [grid-column:1]; @apply [grid-row:span_2]; @apply [inline-size:2.75rem]; @apply [block-size:2.75rem]; @apply [aspect-ratio:1]; @apply [border-radius:var(--ss-radius-pill)]; }
+.ss-skeleton--row .ss-skeleton-line, .ss-skeleton[data-variant="row"] .ss-skeleton-line { @apply [grid-column:2]; }
+.ss-skeleton--detail .ss-skeleton-media, .ss-skeleton[data-variant="detail"] .ss-skeleton-media { @apply [aspect-ratio:var(--ss-skeleton-detail-aspect,16/9)]; }
+.ss-skeleton--media, .ss-skeleton[data-variant="media"] { @apply [gap:0]; }
+.ss-skeleton--media .ss-skeleton-media, .ss-skeleton[data-variant="media"] .ss-skeleton-media { @apply [inline-size:100%]; @apply [aspect-ratio:var(--ss-skeleton-media-aspect,16/9)]; }
+@media (prefers-reduced-motion: no-preference) { .ss-skeleton-media, .ss-skeleton-line, .ss-skeleton-block { @apply [background-image:linear-gradient(100deg,transparent_30%,var(--ss-skeleton-shine)_50%,transparent_70%)]; @apply [background-size:220%_100%]; @apply [background-repeat:no-repeat]; @apply [animation:ss-skeleton-shimmer_1.6s_linear_infinite]; } }
+@keyframes ss-skeleton-shimmer { from { background-position:150% 0; } to { background-position:-50% 0; } }

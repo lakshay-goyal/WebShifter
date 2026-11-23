@@ -1,0 +1,203 @@
+{
+  "id": "quantity-selector",
+  "title": "Quantity selector",
+  "kind": "component",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/commerce/quantity-selector/Quantity Selector - Component.md",
+  "html": "components/commerce/quantity-selector/reference/quantity-selector-reference.html",
+  "css": "components/commerce/quantity-selector/reference/quantity-selector.css",
+  "dependencies": [
+    "field",
+    "button"
+  ],
+  "js": "components/commerce/quantity-selector/reference/quantity-selector.js",
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "soft",
+        "separated",
+        "inline",
+        "pill",
+        "select"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-quantity--{value}",
+      "note": "inline is borderless for cart rows; select is a native <select> for 10+ options and needs no script."
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "md",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "aliases": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "attribute": "data-size"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "invalid",
+        "at-min",
+        "at-max"
+      ],
+      "attribute": "data-state",
+      "classPattern": "ss-quantity--{value}",
+      "affects": "root danger border for adapters that mark the field invalid without a real input attribute, or dim the bound step"
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": 1,
+      "affects": "disables the decrease step at the bound"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 10,
+      "affects": "disables the increase step at the bound"
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": 1,
+      "affects": "amount added or removed per click"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": 1,
+      "affects": "current quantity; invalid typed values are preserved"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "quantity",
+      "affects": "submitted field key"
+    }
+  ],
+  "states": [
+    "default",
+    "at-min",
+    "at-max",
+    "invalid (aria-invalid)",
+    "updating (aria-busy)",
+    "disabled"
+  ],
+  "slots": [
+    "label",
+    "input",
+    "select",
+    "step-down",
+    "step-up",
+    "help",
+    "error"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-quantity-selector-width",
+      "default": "3.5rem",
+      "affects": "width of the numeric input; sm sets 3rem and lg 4rem"
+    },
+    {
+      "variable": "--ss-quantity-selector-radius",
+      "default": "--ss-radius-control",
+      "affects": "corner radius of the group, separated cells and select"
+    },
+    {
+      "variable": "--ss-quantity-selector-background",
+      "default": "--ss-color-surface",
+      "affects": "group fill; soft sets --ss-color-surface-subtle"
+    },
+    {
+      "variable": "--ss-quantity-selector-border-color",
+      "default": "--ss-color-border",
+      "affects": "frame, input divider and select border"
+    },
+    {
+      "variable": "--ss-quantity-selector-border-width",
+      "default": "--ss-border-thin",
+      "affects": "frame and divider width; invalid uses --ss-border-strong"
+    },
+    {
+      "variable": "--ss-quantity-selector-color",
+      "default": "--ss-color-text",
+      "affects": "value and select text colour"
+    },
+    {
+      "variable": "--ss-quantity-selector-button-size",
+      "default": "--ss-control-height",
+      "affects": "step button square and select minimum height"
+    },
+    {
+      "variable": "--ss-quantity-selector-button-color",
+      "default": "--ss-color-text",
+      "affects": "step glyph colour"
+    },
+    {
+      "variable": "--ss-quantity-selector-button-hover-background",
+      "default": "--ss-color-surface-subtle",
+      "affects": "hover fill of a step"
+    },
+    {
+      "variable": "--ss-quantity-selector-glyph-size",
+      "default": "1.25em",
+      "affects": "size of the minus and plus glyphs"
+    },
+    {
+      "variable": "--ss-quantity-selector-gap",
+      "default": "--ss-space-2",
+      "affects": "gap between cells in the separated variant"
+    },
+    {
+      "variable": "--ss-quantity-width",
+      "default": "3.5rem",
+      "affects": "legacy width hook kept as a fallback; prefer --ss-quantity-selector-width"
+    },
+    {
+      "variable": "--ss-quantity-button-size",
+      "default": "--ss-control-height",
+      "affects": "legacy step hook kept as a fallback; prefer --ss-quantity-selector-button-size"
+    }
+  ],
+  "commerceUse": [
+    "product detail purchase panel",
+    "cart line quantity edit with the inline variant",
+    "bundle or kit quantity steps",
+    "quick order and bulk entry forms with the select variant"
+  ],
+  "interactionSource": null,
+  "metadata": "components/commerce/quantity-selector/quantity-selector.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.component.quantity-selector.gap"
+  ],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1964",
+    "referenceNodeId": "5:1964",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 40,
+  "aliases": [
+    "quantity stepper",
+    "quantity"
+  ],
+  "summary": "Choose a valid purchase quantity without losing exact numeric entry."
+}

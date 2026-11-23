@@ -1,0 +1,30 @@
+{
+  "id": "form-validation",
+  "title": "Form validation",
+  "kind": "pattern",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/forms/form-validation/Form Validation - Pattern.md",
+  "html": "patterns/forms/form-validation/reference/form-validation-reference.html",
+  "css": "patterns/forms/form-validation/reference/form-validation.css",
+  "dependencies": [
+    "field",
+    "button",
+    "alert"
+  ],
+  "js": "patterns/forms/form-validation/reference/form-validation.js",
+  "metadata": "patterns/forms/form-validation/form-validation.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:2668",
+    "referenceNodeId": "5:2668",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 57,
+  "aliases": [],
+  "summary": "Make failed submission recoverable without discarding entered values."
+}

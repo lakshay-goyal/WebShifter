@@ -1,0 +1,129 @@
+{
+  "id": "file-input",
+  "title": "File input",
+  "kind": "component",
+  "category": "forms",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/forms/file-input/File Input - Component.md",
+  "html": "components/forms/file-input/reference/file-input-reference.html",
+  "css": "components/forms/file-input/reference/file-input.css",
+  "dependencies": [
+    "text-input"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "outline",
+      "values": [
+        "outline",
+        "panel",
+        "minimal"
+      ],
+      "attribute": "data-variant",
+      "classPattern": "ss-file--{value}",
+      "note": "panel is selected by the ss-file-panel wrapper and ss-file-drop label."
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "default": "\u2014",
+      "attribute": "accept"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": false,
+      "attribute": "multiple"
+    },
+    {
+      "name": "dragover",
+      "type": "boolean",
+      "default": false,
+      "attribute": "data-dragover",
+      "note": "No native :drag-over pseudo-class; the adapter toggles this on dragenter/dragleave/drop/dragend."
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "default": "default",
+      "values": [
+        "default",
+        "uploading",
+        "rejected"
+      ],
+      "attribute": "data-state",
+      "note": "On ss-file-input-item rows; uploading pairs with aria-busy."
+    }
+  ],
+  "states": [
+    "hover",
+    "focus-within",
+    "disabled",
+    "empty",
+    "filled",
+    "dragover",
+    "uploading",
+    "rejected"
+  ],
+  "slots": [
+    "label",
+    "hint",
+    "help",
+    "input",
+    "list",
+    "preview",
+    "name",
+    "size",
+    "remove",
+    "progress"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-file-gap",
+      "default": "--ss-space-3",
+      "affects": "space between label, control, panel and help text"
+    },
+    {
+      "variable": "--ss-file-radius",
+      "default": "--ss-radius-control",
+      "affects": "panel, drop zone and list row corner radius"
+    },
+    {
+      "variable": "--ss-file-background",
+      "default": "--ss-color-surface-subtle",
+      "affects": "panel fill; the drop zone reads the same hook"
+    },
+    {
+      "variable": "--ss-file-border-color",
+      "default": "--ss-color-border",
+      "affects": "panel dashed border"
+    },
+    {
+      "variable": "--ss-file-input-progress",
+      "default": "40%",
+      "affects": "fill width of the uploading progress bar"
+    }
+  ],
+  "commerceUse": [
+    "upload your design for print-on-demand items such as the Everyday canvas tote",
+    "return or repair evidence photos with a per-file list",
+    "bulk CSV import for sellers with row-level results",
+    "gift message and instruction attachments at checkout"
+  ],
+  "interactionSource": null,
+  "metadata": "components/forms/file-input/file-input.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [],
+  "figma": {
+    "fileKey": "AExtmMlUIINMerzAK8300z",
+    "nodeId": "5:1062",
+    "referenceNodeId": "5:1062",
+    "coverage": "reference states"
+  },
+  "schemaVersion": 1,
+  "order": 10,
+  "aliases": [],
+  "summary": "Let people choose files through the native file picker."
+}

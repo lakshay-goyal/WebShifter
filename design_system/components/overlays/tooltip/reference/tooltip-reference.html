@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-brand="agency-default" data-mode="light" data-density="comfortable">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tooltip · Starter Shifter</title><link rel="stylesheet" href="../../../../assets/design-system-bundle.generated.css"><script src="tooltip.js" defer></script></head>
+<body><main class="ss-demo min-w-0"><header><p>Starter Shifter / overlays</p><h1>Tooltip</h1><p>Offer brief supplemental text for an already named control.</p><p><a href="../../../../previews/index.html">Component catalog</a> · <a href="../Tooltip%20-%20Component.md">Contract</a></p></header>
+<section class="ss-demo-stage" aria-label="Tooltip appearances">
+<h2 class="ss-demo-heading">Three surfaces</h2>
+<p class="ss-demo-lead">Static examples below; the live tooltip at the end of the page opens on hover and focus, closes on Escape and reopens on refocus.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Surface — <code>data-variant="surface"</code> (default)</p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--outline" type="button">Shipping estimate</button><span class="ss-tooltip ss-tooltip--surface ss-tooltip-static" aria-hidden="true">Calculated from your delivery address at checkout.</span></div><p class="ss-demo-caption">Standard explanation next to a labelled control.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Contrast — <code>data-variant="contrast"</code></p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--outline" type="button">Stock note</button><span class="ss-tooltip ss-tooltip--contrast ss-tooltip-static" aria-hidden="true">Shows the warehouse that fulfils your order.</span></div><p class="ss-demo-caption">Higher-emphasis hint over busy photography or a tinted panel.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Compact — <code>data-variant="compact"</code></p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--outline ss-button--sm" type="button">Size note</button><span class="ss-tooltip ss-tooltip--compact ss-tooltip-static" aria-hidden="true">Choose a size first.</span></div><p class="ss-demo-caption">Short hint attached to a tight control; caps at 14rem.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Tooltip placement and states">
+<h2 class="ss-demo-heading">Placement and shared states</h2>
+<p class="ss-demo-lead">Set <code>data-placement="top|bottom|start|end"</code> on the bubble (default <code>bottom</code>). Static examples keep the bubble in the flow; the captions name where the live bubble opens.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Top — <code>data-placement="top"</code></p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--outline" type="button">Duties</button><span class="ss-tooltip ss-tooltip-static" data-placement="top" aria-hidden="true">Static example. Live, this opens above the trigger.</span></div><p class="ss-demo-caption">Above the trigger; use when the control sits low in the viewport.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Bottom — <code>data-placement="bottom"</code> (default)</p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--outline" type="button">Duties</button><span class="ss-tooltip ss-tooltip-static" data-placement="bottom" aria-hidden="true">Static example. Live, this opens below the trigger.</span></div><p class="ss-demo-caption">Below the trigger; the default for toolbar and summary controls.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Start — <code>data-placement="start"</code></p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--outline" type="button">Duties</button><span class="ss-tooltip ss-tooltip-static" data-placement="start" aria-hidden="true">Static example. Live, this opens before the trigger.</span></div><p class="ss-demo-caption">Logical inline-start (left in LTR); follows the writing direction.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">End — <code>data-placement="end"</code></p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--outline" type="button">Duties</button><span class="ss-tooltip ss-tooltip-static" data-placement="end" aria-hidden="true">Static example. Live, this opens after the trigger.</span></div><p class="ss-demo-caption">Logical inline-end; keep a viewport-edge check in the adapter.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Shared states — hidden and visible</p><div class="ss-tooltip-wrap"><span class="ss-tooltip ss-tooltip-static"><strong>Visible</strong> on hover and focus; <strong>hidden</strong> on leave, blur or Escape, and it reopens on refocus. Focus never moves into the bubble.</span></div><p class="ss-demo-caption">One sentence per bubble; interactive content belongs in a dialog or inline helper text.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Tooltip commerce compositions">
+<h2 class="ss-demo-heading">Commerce compositions</h2>
+<p class="ss-demo-lead">The three explanations shoppers ask for at the point of decision: delivery timing, fee lines and stock sourcing. Sample copy; real values come from the platform.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Delivery estimate in the buy box</p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--ghost" type="button">Delivery estimate</button><span class="ss-tooltip ss-tooltip-static" aria-hidden="true">Standard delivery in 3–5 business days; the exact date is confirmed at checkout.</span></div><p class="ss-demo-caption">Explains the estimate without pushing the title or price aside.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Fee line in the summary</p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--ghost ss-button--sm" type="button">Import fees</button><span class="ss-tooltip ss-tooltip--compact ss-tooltip-static" aria-hidden="true">Included in the total shown. Sample copy.</span></div><p class="ss-demo-caption">Clarifies a row without starting a new page; keep fee wording exact.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Stock and sourcing note</p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--ghost ss-button--sm" type="button">Stock note</button><span class="ss-tooltip ss-tooltip--contrast ss-tooltip-static" aria-hidden="true">Ships from the warehouse that has your size.</span></div><p class="ss-demo-caption">Only present a warehouse or stock claim the platform can back.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Tooltip customization">
+<h2 class="ss-demo-heading">Tweak every value</h2>
+<p class="ss-demo-lead">Set the documented <code>--ss-tooltip-*</code> variables on the bubble or a wrapper. No component source edit is needed.</p>
+<div class="ss-demo-variants">
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Wider, roomier, sharper corners</p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--outline" type="button">Delivery estimate</button><span class="ss-tooltip ss-tooltip-static" style="--ss-tooltip-width:20rem;--ss-tooltip-padding:var(--ss-space-4);--ss-tooltip-radius:var(--ss-radius-small)" aria-hidden="true">Width, padding and corner radius are independent variables.</span></div><p class="ss-demo-caption">Compose with any appearance; the 65vw cap still protects narrow screens.</p></div>
+<div class="ss-demo-variant"><p class="ss-demo-variant-name">Inverted paint by variable</p><div class="ss-tooltip-wrap"><button class="ss-button ss-button--outline" type="button">Stock note</button><span class="ss-tooltip ss-tooltip-static" style="--ss-tooltip-background:var(--ss-color-text);--ss-tooltip-color:var(--ss-color-surface);--ss-tooltip-border-color:transparent" aria-hidden="true">The contrast variant sets the same three variables.</span></div><p class="ss-demo-caption">Project themes override semantic tokens; per-instance paint is for one-off campaigns.</p></div>
+</div>
+</section>
+<section class="ss-demo-stage" aria-label="Tooltip reference" data-reference>
+<span class="ss-tooltip-wrap" data-tooltip><button class="ss-button" type="button" aria-describedby="tip-description">Shipping estimate</button><span class="ss-tooltip" id="tip-description" data-placement="bottom" role="tooltip" hidden>Calculated from your delivery address.</span></span>
+</section><p class="ss-demo-note">Reference content. Application data and server actions belong to the platform adapter. Change theme from the catalog.</p></main><script src="../../../../previews/reference-theme-bridge.js" defer></script></body></html>
