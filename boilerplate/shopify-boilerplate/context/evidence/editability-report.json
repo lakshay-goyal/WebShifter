@@ -1,0 +1,6014 @@
+{
+  "layers": {
+    "admin_roundtrip": {
+      "errors": [
+        "no fields declared"
+      ],
+      "outcome": "blocked"
+    },
+    "contract": {
+      "errors": [
+        "editability fields must be nonempty",
+        "unreviewed literal candidates require removal or precise engineering-invariant exceptions"
+      ],
+      "findings": [
+        {
+          "line": 9,
+          "path": "apps/admin/app/root.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 12,
+          "path": "apps/admin/app/root.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 31,
+          "path": "apps/admin/app/routes/_index/route.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 42,
+          "path": "apps/admin/app/routes/_index/route.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 46,
+          "path": "apps/admin/app/routes/_index/route.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 50,
+          "path": "apps/admin/app/routes/_index/route.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 113,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 119,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 122,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 135,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 177,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 196,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 203,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 212,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 220,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 231,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 240,
+          "path": "apps/admin/app/routes/app._index.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 9,
+          "path": "apps/admin/app/routes/app.additional.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "apps/admin/app/routes/app.additional.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 21,
+          "path": "apps/admin/app/routes/app.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 22,
+          "path": "apps/admin/app/routes/app.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 30,
+          "path": "apps/admin/app/routes/auth.login/route.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 43,
+          "path": "apps/admin/app/routes/auth.login/route.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 16,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 21,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 46,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 62,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 68,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 69,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 71,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 104,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 110,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 121,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 123,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 189,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 190,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 193,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 211,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 213,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 214,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 297,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 333,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 334,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 367,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 384,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 391,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 471,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 482,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 489,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 491,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 492,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 498,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 513,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 524,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 534,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 545,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 547,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 548,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 559,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1084,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1425,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1452,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1480,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1487,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1489,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1490,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1500,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1509,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1518,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1535,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1584,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1586,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1587,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1647,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1682,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1684,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1685,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1734,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1831,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1838,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1850,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2159,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2182,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2191,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2200,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2210,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2219,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2228,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2365,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2367,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2368,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2452,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2453,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2454,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2463,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2465,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2466,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2479,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2480,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2481,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2512,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2519,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2521,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2522,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2530,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2536,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2593,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2667,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2670,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2688,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2713,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2715,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2716,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2723,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2739,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2742,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2751,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2754,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2763,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2766,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2775,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2778,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2787,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2790,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2805,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2830,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2832,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2833,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2853,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2917,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2919,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2920,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2980,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2986,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2990,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2992,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2993,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3007,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3017,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3028,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3030,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3031,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3048,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3050,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3051,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3072,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3085,
+          "path": "apps/admin/extensions/cart-validation/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 16,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 21,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 46,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 62,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 96,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 102,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 113,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 115,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 154,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 155,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 158,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 176,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 178,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 179,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 262,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 298,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 299,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 326,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 344,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 361,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 368,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 430,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 441,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 448,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 450,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 451,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 457,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 472,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 483,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 493,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 504,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 506,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 507,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 518,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1043,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1384,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1411,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1439,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1446,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1448,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1449,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1459,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1468,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1477,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1494,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1516,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1518,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1519,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1558,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1584,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1595,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1627,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1629,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1630,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1691,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1703,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1711,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1713,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1714,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1755,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1757,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1765,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1777,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2080,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2103,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2112,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2121,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2131,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2140,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2149,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2286,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2288,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2289,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2373,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2374,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2375,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2384,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2386,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2387,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2400,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2401,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2402,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2433,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2440,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2442,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2443,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2451,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2457,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2514,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2524,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2567,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2575,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2602,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2605,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2623,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2648,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2650,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2651,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2658,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2674,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2677,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2686,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2689,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2698,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2701,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2710,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2713,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2722,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2725,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2740,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2765,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2767,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2768,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2788,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2867,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2869,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2870,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2930,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2936,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2940,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2942,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2943,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2957,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2967,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2978,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2980,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2981,
+          "path": "apps/admin/extensions/delivery-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 16,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 21,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 46,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 62,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 68,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 69,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 71,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 110,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 116,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 127,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 129,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 168,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 169,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 172,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 190,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 192,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 193,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 276,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 312,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 313,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 334,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 361,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 378,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 385,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 493,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 535,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 546,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 553,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 555,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 556,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 562,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 577,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 588,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 598,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 609,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 611,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 612,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 623,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1157,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1498,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1525,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1553,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1560,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1562,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1563,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1573,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1582,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1591,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1608,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1760,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1763,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1766,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1768,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1769,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1776,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1797,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1799,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1800,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1853,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1859,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1865,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1871,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1927,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1929,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1930,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1979,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2060,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2074,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2084,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2096,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2100,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2405,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2428,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2437,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2446,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2456,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2465,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2474,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2611,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2613,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2614,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2698,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2699,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2700,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2709,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2711,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2712,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2725,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2726,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2727,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2758,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2765,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2767,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2768,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2776,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2782,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2839,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2980,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2983,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3001,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3026,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3028,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3029,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3036,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3052,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3055,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3064,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3067,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3076,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3079,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3088,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3091,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3100,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3103,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3137,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3143,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3185,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3218,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3243,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3245,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3246,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3266,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3336,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3338,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3339,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3399,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3405,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3409,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3411,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3412,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3426,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3436,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3447,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3449,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3450,
+          "path": "apps/admin/extensions/discount-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 14,
+          "path": "apps/admin/extensions/merchant-tools/src/ActionExtension.jsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 50,
+          "path": "apps/admin/extensions/merchant-tools/src/ActionExtension.jsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 54,
+          "path": "apps/admin/extensions/merchant-tools/src/ActionExtension.jsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 16,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 21,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 46,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 62,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 96,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 102,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 113,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 115,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 154,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 155,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 158,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 176,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 178,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 179,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 262,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 298,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 299,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 332,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 349,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 356,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 427,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 438,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 445,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 447,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 448,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 454,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 469,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 480,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 490,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 501,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 503,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 504,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 515,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1040,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1381,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1408,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1436,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1443,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1445,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1446,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1456,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1465,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1474,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1491,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1596,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1598,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1599,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1686,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1688,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1689,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1749,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1754,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1769,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2072,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2095,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2104,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2113,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2123,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2132,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2141,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2278,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2280,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2281,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2365,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2366,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2367,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2376,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2378,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2379,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2392,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2393,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2394,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2425,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2432,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2434,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2435,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2443,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2449,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2506,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2654,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2656,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2657,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2794,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2797,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2815,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2840,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2842,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2843,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2850,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2866,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2869,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2878,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2881,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2890,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2893,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2902,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2905,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2914,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2917,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2932,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2957,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2959,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2960,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 2980,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3061,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3063,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3064,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3124,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3130,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3134,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3136,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3137,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3151,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3161,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3172,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3174,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 3175,
+          "path": "apps/admin/extensions/payment-rules/generated/api.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 83,
+          "path": "apps/admin/extensions/post-purchase/src/index.jsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 5,
+          "path": "apps/admin/vite.config.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 18,
+          "path": "apps/admin/vite.config.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 47,
+          "path": "apps/admin/vite.config.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 20,
+          "path": "apps/agent-service/src/server.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 139,
+          "path": "apps/mobile/App.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 148,
+          "path": "apps/storefront/app/design-system/actions.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 160,
+          "path": "apps/storefront/app/design-system/actions.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 166,
+          "path": "apps/storefront/app/design-system/actions.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 167,
+          "path": "apps/storefront/app/design-system/actions.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 168,
+          "path": "apps/storefront/app/design-system/actions.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 172,
+          "path": "apps/storefront/app/design-system/actions.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 173,
+          "path": "apps/storefront/app/design-system/actions.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 186,
+          "path": "apps/storefront/app/design-system/actions.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 215,
+          "path": "apps/storefront/app/design-system/actions.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 94,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 324,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 325,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 326,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 327,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 339,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 411,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 428,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 463,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 495,
+          "path": "apps/storefront/app/design-system/commerce.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 70,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 73,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 74,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 75,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 76,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 111,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 112,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 115,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 118,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 171,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 172,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 346,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 347,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 350,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 351,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 360,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 366,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 381,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 387,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 398,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 399,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 402,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 403,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 411,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 412,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 415,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 416,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 424,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 425,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 445,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 447,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 449,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 505,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 506,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 509,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 510,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 518,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 522,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 523,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 532,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 533,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 536,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 537,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 542,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 543,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 546,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 547,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 556,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 560,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 564,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 565,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 572,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 574,
+          "path": "apps/storefront/app/design-system/content.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 36,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 39,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 105,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 106,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 107,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 140,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 152,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 163,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 172,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 272,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 273,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 274,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 300,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 302,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 303,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 310,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 312,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 313,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 320,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 322,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 323,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 330,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 332,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 333,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 334,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 335,
+          "path": "apps/storefront/app/design-system/navigation.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 46,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 49,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 63,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 71,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 74,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 80,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 88,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 91,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 110,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 113,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 127,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 135,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 143,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 149,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 162,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 165,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 171,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 179,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 182,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 188,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 196,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 199,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 205,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 213,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 216,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 218,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 220,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 228,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 231,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 237,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 245,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 248,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 254,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 274,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 280,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 286,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 297,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 303,
+          "path": "apps/storefront/app/design-system/overlays.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 336,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 337,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 338,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 570,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 667,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 668,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 690,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 708,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 731,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 744,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 756,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 941,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 977,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 1237,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 1238,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 1307,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 1308,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 1336,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 1354,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 1420,
+          "path": "apps/storefront/app/design-system/patterns.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 5,
+          "path": "apps/storefront/app/lib/payment-icons.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 6,
+          "path": "apps/storefront/app/lib/payment-icons.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 12,
+          "path": "apps/storefront/app/lib/payment-icons.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 13,
+          "path": "apps/storefront/app/lib/shop.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 43,
+          "path": "apps/storefront/app/lib/shop.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 102,
+          "path": "apps/storefront/app/routes/account.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 145,
+          "path": "apps/storefront/app/routes/account.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 89,
+          "path": "apps/storefront/app/routes/cart.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 65,
+          "path": "apps/storefront/app/routes/collection.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 183,
+          "path": "apps/storefront/app/routes/collection.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 31,
+          "path": "apps/storefront/app/routes/collections.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 65,
+          "path": "apps/storefront/app/routes/collections.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 88,
+          "path": "apps/storefront/app/routes/collections.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 79,
+          "path": "apps/storefront/app/routes/design-system.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 80,
+          "path": "apps/storefront/app/routes/design-system.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 89,
+          "path": "apps/storefront/app/routes/design-system.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 90,
+          "path": "apps/storefront/app/routes/design-system.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 93,
+          "path": "apps/storefront/app/routes/design-system.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 97,
+          "path": "apps/storefront/app/routes/design-system.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 98,
+          "path": "apps/storefront/app/routes/design-system.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 112,
+          "path": "apps/storefront/app/routes/design-system.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 692,
+          "path": "apps/storefront/app/routes/product.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 695,
+          "path": "apps/storefront/app/routes/product.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 80,
+          "path": "apps/storefront/app/routes/search.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 106,
+          "path": "apps/storefront/app/routes/search.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 196,
+          "path": "apps/storefront/app/routes/search.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 216,
+          "path": "apps/storefront/app/routes/search.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 325,
+          "path": "apps/storefront/app/routes/sections.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 330,
+          "path": "apps/storefront/app/routes/sections.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 2,
+          "path": "apps/storefront/app/standard-actions.d.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 48,
+          "path": "apps/storefront/app/standard-actions.d.ts",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 50,
+          "path": "apps/storefront/app/standard-actions.d.ts",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 13,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 14,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 15,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 16,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 17,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 18,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 22,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 33,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 41,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 64,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 65,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 68,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 72,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 73,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 74,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 77,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 78,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 79,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 82,
+          "path": "apps/storefront/app/tokens.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 41,
+          "path": "apps/storefront/vite.config.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 19,
+          "path": "packages/commerce/src/index.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 110,
+          "path": "packages/commerce-core/src/checkout.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 16,
+          "path": "packages/commerce-core/src/seo.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 62,
+          "path": "packages/commerce-core/src/seo.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 63,
+          "path": "packages/commerce-core/src/seo.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 64,
+          "path": "packages/commerce-core/src/seo.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 69,
+          "path": "packages/commerce-core/src/seo.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 139,
+          "path": "packages/commerce-core/src/seo.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 155,
+          "path": "packages/commerce-core/src/seo.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 6,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 8,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 21,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 27,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 28,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 43,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 46,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 47,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 49,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 50,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 51,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 52,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 56,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 57,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 58,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 60,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 67,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 70,
+          "path": "packages/components/scripts/smoke.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 13,
+          "path": "packages/components/src/actions/link.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 16,
+          "path": "packages/components/src/icons.tsx",
+          "reasons": [
+            "literal URL"
+          ]
+        },
+        {
+          "line": 101,
+          "path": "packages/components/src/navigation/tabs.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 67,
+          "path": "packages/components/src/overlays/dialog.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 77,
+          "path": "packages/components/src/overlays/drawer.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 58,
+          "path": "packages/components/src/overlays/tooltip.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 328,
+          "path": "packages/components/src/patterns/order-status.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 233,
+          "path": "packages/components/src/patterns/pricing-comparison.tsx",
+          "reasons": [
+            "literal presentation text"
+          ]
+        },
+        {
+          "line": 40,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 41,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 42,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 43,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 44,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 45,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 46,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 47,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 48,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 52,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 61,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 70,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 72,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 73,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 75,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 76,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 78,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 79,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 81,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 82,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 84,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 87,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 88,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 89,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 91,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 93,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 96,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 142,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 143,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 144,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 145,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 146,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 147,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 148,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 149,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 150,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 151,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 152,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 153,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 154,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 155,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 156,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 157,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 159,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 160,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 161,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 162,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 163,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 164,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 165,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 166,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 167,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 196,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 197,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 198,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 199,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 200,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 211,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 212,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 213,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 222,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 223,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 224,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 225,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 226,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 227,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 235,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 236,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 237,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 238,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 239,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 240,
+          "path": "packages/components/src/styles.css",
+          "reasons": [
+            "literal color"
+          ]
+        },
+        {
+          "line": 5,
+          "path": "packages/ucp/src/index.ts",
+          "reasons": [
+            "literal URL"
+          ]
+        }
+      ],
+      "outcome": "failed"
+    },
+    "visual_regression": {
+      "errors": [
+        "no fields declared"
+      ],
+      "outcome": "blocked"
+    }
+  },
+  "limitation": "Static matching is heuristic; real admin-save/publish, reload/cache invalidation and cross-device evidence must be recorded by the executing agent.",
+  "outcome": "blocked",
+  "schema_version": 1,
+  "source_fingerprint": "367c173fd3362fccb010d1c33d0ad0e00d6ff7820c60acec7c51c58d557243dd"
+}

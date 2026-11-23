@@ -1,0 +1,80 @@
+---
+name: ecom-design
+description: Create a responsive Shopify art direction and parametric page composition from client facts, moodboard and reusable components.
+---
+
+# ecom-design — Shopify
+
+Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Read only the relevant records from `context/knowledge/` before opening source.
+
+Follow [URL reference research](../../harness/REFERENCE-RESEARCH.md) first. Read
+`context/assets/moodboard/references/urls.json` and visit every website/citation with
+available browsing tools. Inspect desktop/mobile home, listing/product pages and
+public shopping states; retain dated HTML, accessible CSS and rendered screenshots
+under `context/design/reference-research/`. Compile `reference-research.json` and
+`reference-design-system.html` with linked sources, observed tokens/components,
+responsive/state behavior, implementation mappings and maintenance findings or
+explicit unknowns. A blocked URL remains unresolved; never invent a crawl. Use
+these findings to derive the client's design. Optional supplied moodboard images
+still need exact path/hash observations in `reference-observations.json` under
+DESIGN.md. Research captures stay outside the input moodboard. Reference artwork
+is study material; do not copy or publish third-party art, branding or code.
+
+Select one primary art direction from audience/genre, catalog and requirements; never average the references into a generic reskin. Name the primary reference/rationale and use secondary references only for documented compatible gaps. Choose distinct composition, typography, imagery, density and motion decisions—not merely new colors—with concrete responsive and reduced-motion behavior. Combine these choices with approved brand assets and actual catalog imagery. Read context/knowledge component/section entries and source; choose reuse before extension before new implementation.
+
+Write context/design/brief.md, tokens.json, page-map.json, component-map.json and state-matrix.md. Map each composition to real Hydrogen/React variants, props, slots and semantic tokens; do not invent API names or assume web props work in Expo native adapters. Cover all selected web/admin/mobile surfaces with responsive layouts, keyboard/touch use, zoom, long content and loading/empty/error/stock/variant states. Define client-editable typography, colors, spacing/density, images, labels, section order/visibility and merchandising through ecom-admin-model. Do not bake moodboard pixels or client copy into JSX/CSS. Tokens in files are design specifications, not a substitute for dashboard-editable runtime values. If the library cannot carry the direction, specify a bounded parametric extension rather than reverting to the starter look.
+
+Before generating the full page set, produce concrete desktop and mobile hero previews plus representative product and collection grid previews using the selected real variants, slots, tokens and client imagery. Obtain dated human approval of those key compositions and the primary direction before generating every remaining page; record exceptions and reapproval after direction changes. Do not self-certify approval. Preserve unresolved choices and evidence with the design artifacts. Figma is optional unless requested.
+
+## Packaging and completion
+
+Complexity: **complex**. Suggested supporting subfolders: **2–3 (up to 4 only when each has a concrete use)**. Apply the shared folder/worker guidance in WORKFLOW.md.
+
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
+
+Client design requirement: follow [DESIGN.md](../../harness/DESIGN.md).
+Capture audience and product genre separately from evidence-based gender relevance;
+justify brand choices beyond color and use real component parameters/tokens/slots.
+Preserve the approved direction through implementation; review actual responsive
+UI and states using the named evidence checks before delivery.
+
+## Assets and client-specific composition
+
+Follow [THREE-INPUTS.md](../../harness/THREE-INPUTS.md) and compile
+`context/design/build-readiness.json` plus `asset-plan.md` from the three inputs.
+Run `bun run harness:readiness` and report its launch blockers. Missing media permits
+labeled structural previews; it does not establish final art direction fidelity.
+Specify original scene layers, mobile crops, font licenses, product truth, generation
+permission and a production owner per asset. Generate authorized decorative assets
+only with available tools; record unavailable dependencies. Use the guidelines'
+customer task to choose hierarchy, type, rhythm and imagery; recipes are candidates,
+not niche presets. Map unsupported signature work to bounded custom compositions
+and real admin fields. Include a representative PDP/purchase state and signature
+scene alongside the required hero/grid previews; identify provisional media and
+required final-media review. Never invent photos, product details or client approval.
+
+## Commit suggestion
+
+End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.
+Derive the message from files actually changed in this step:
+
+```sh
+git commit -m "ecom-design: <short imperative summary>"
+```
+
+Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Create context/design/quality-plan.json before full-page generation: industry/audience-driven semantic colors, font roles/license/language/fallback plan, spacing/control sizes, image roles/crops, source-backed reference principles, exact route anatomy/content/state assertions and valid parameter contracts. Render actual mobile/desktop composition sheets using real content and media. Run `bun run harness:quality:plan`. A passed design checkpoint requires real dated human approval of the exact plan/previews; authorized reversible prototype work can continue with approval visibly pending.
+
+For a redesign prompted by an existing benchmark or user correction, first map each
+reported defect to a route, viewport and observable acceptance check. Measure the
+current screen, then decide whether the cause is data, composition, interaction,
+media framing or styling. Preserve the client's requested scope; a palette change
+alone does not close alignment, density, filtering or purchase-flow findings.

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "client_id": "REPLACE_WITH_CLIENT_ID",
+  "recorded_at": "REPLACE_WITH_ISO_TIMEZONE_TIMESTAMP",
+  "plan_sha256": "REPLACE_WITH_ACTUAL_HASH",
+  "observations_sha256": "REPLACE_WITH_ACTUAL_HASH",
+  "source_fingerprint": "REPLACE_WITH_CURRENT_FINGERPRINT",
+  "input_fingerprint": "REPLACE_WITH_CURRENT_FINGERPRINT",
+  "independent": true,
+  "reviewer": "REPLACE_WITH_ACTUAL_INDEPENDENT_REVIEWER",
+  "outcome": "pending",
+  "open_blockers": [
+    "REPLACE with unresolved issues; empty only after verified resolution"
+  ],
+  "scores": [
+    {
+      "category": "references",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    },
+    {
+      "category": "brand",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    },
+    {
+      "category": "home",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    },
+    {
+      "category": "discovery",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    },
+    {
+      "category": "product",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    },
+    {
+      "category": "media",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    },
+    {
+      "category": "content",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    },
+    {
+      "category": "responsive",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    },
+    {
+      "category": "behavior",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    },
+    {
+      "category": "editability",
+      "score": 0,
+      "rationale": "REPLACE with evidence-backed assessment",
+      "evidence": [
+        {
+          "path": "context/evidence/quality/observations.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "reference_match": {
+      "outcome": "pending",
+      "evidence": []
+    },
+    "content_completeness": {
+      "outcome": "pending",
+      "evidence": []
+    },
+    "keyboard_focus_zoom": {
+      "outcome": "pending",
+      "evidence": []
+    },
+    "media_accuracy": {
+      "outcome": "pending",
+      "evidence": []
+    },
+    "adapter_parity": {
+      "outcome": "pending",
+      "evidence": []
+    },
+    "admin_propagation": {
+      "outcome": "pending",
+      "evidence": []
+    }
+  }
+}

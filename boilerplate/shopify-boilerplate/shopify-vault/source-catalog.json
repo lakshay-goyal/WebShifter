@@ -1,0 +1,618 @@
+[
+  {
+    "id": "docs-home",
+    "url": "https://shopify.dev/docs"
+  },
+  {
+    "id": "apps-overview",
+    "url": "https://shopify.dev/docs/apps/build"
+  },
+  {
+    "id": "storefronts-overview",
+    "url": "https://shopify.dev/docs/storefronts"
+  },
+  {
+    "id": "agents-overview",
+    "url": "https://shopify.dev/docs/agents"
+  },
+  {
+    "id": "api-overview",
+    "url": "https://shopify.dev/docs/api"
+  },
+  {
+    "id": "versioning",
+    "url": "https://shopify.dev/docs/api/usage/versioning"
+  },
+  {
+    "id": "limits",
+    "url": "https://shopify.dev/docs/api/usage/limits"
+  },
+  {
+    "id": "auth-overview",
+    "url": "https://shopify.dev/docs/api/usage/authentication"
+  },
+  {
+    "id": "scopes",
+    "url": "https://shopify.dev/docs/api/usage/access-scopes"
+  },
+  {
+    "id": "pagination",
+    "url": "https://shopify.dev/docs/api/usage/pagination-graphql"
+  },
+  {
+    "id": "search-syntax",
+    "url": "https://shopify.dev/docs/api/usage/search-syntax"
+  },
+  {
+    "id": "gids",
+    "url": "https://shopify.dev/docs/api/usage/gids"
+  },
+  {
+    "id": "response-codes",
+    "url": "https://shopify.dev/docs/api/usage/response-codes"
+  },
+  {
+    "id": "idempotency",
+    "url": "https://shopify.dev/docs/api/usage/idempotent-requests"
+  },
+  {
+    "id": "admin-api",
+    "url": "https://shopify.dev/docs/api/admin-graphql/2026-10"
+  },
+  {
+    "id": "storefront-api",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10"
+  },
+  {
+    "id": "customer-api",
+    "url": "https://shopify.dev/docs/api/customer/2026-10"
+  },
+  {
+    "id": "hydrogen-overview",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen"
+  },
+  {
+    "id": "hydrogen-data",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/data-fetching"
+  },
+  {
+    "id": "hydrogen-handlers",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/request-handlers"
+  },
+  {
+    "id": "hydrogen-products",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/products"
+  },
+  {
+    "id": "hydrogen-collections",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/collections-search"
+  },
+  {
+    "id": "hydrogen-cart",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/cart"
+  },
+  {
+    "id": "hydrogen-drawer",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/cart/cart-drawer"
+  },
+  {
+    "id": "hydrogen-account",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/customer-accounts"
+  },
+  {
+    "id": "hydrogen-markets",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/markets"
+  },
+  {
+    "id": "hydrogen-analytics",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/analytics"
+  },
+  {
+    "id": "hydrogen-shoppay",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/shop-pay"
+  },
+  {
+    "id": "hydrogen-deploy",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/deploy"
+  },
+  {
+    "id": "hydrogen-migrate",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/migrate"
+  },
+  {
+    "id": "hydrogen-api",
+    "url": "https://shopify.dev/docs/api/hydrogen/2026-10"
+  },
+  {
+    "id": "headless-overview",
+    "url": "https://shopify.dev/docs/storefronts/headless/overview"
+  },
+  {
+    "id": "mock-shop",
+    "url": "https://shopify.dev/docs/storefronts/headless/mock-shop"
+  },
+  {
+    "id": "oxygen",
+    "url": "https://shopify.dev/docs/storefronts/headless/hydrogen/deployments/oxygen-runtime"
+  },
+  {
+    "id": "storefront-auth",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10#authentication"
+  },
+  {
+    "id": "storefront-cart-create",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/mutations/cartCreate"
+  },
+  {
+    "id": "storefront-cart-lines",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/mutations/cartLinesAdd"
+  },
+  {
+    "id": "storefront-buyer",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/mutations/cartBuyerIdentityUpdate"
+  },
+  {
+    "id": "storefront-product",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/objects/Product"
+  },
+  {
+    "id": "storefront-variant",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/objects/ProductVariant"
+  },
+  {
+    "id": "storefront-image",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/objects/Image"
+  },
+  {
+    "id": "storefront-menu",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/queries/menu"
+  },
+  {
+    "id": "storefront-pages",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/objects/Page"
+  },
+  {
+    "id": "storefront-search",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/queries/search"
+  },
+  {
+    "id": "storefront-predictive",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/queries/predictiveSearch"
+  },
+  {
+    "id": "storefront-localization",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/queries/localization"
+  },
+  {
+    "id": "storefront-events",
+    "url": "https://shopify.dev/docs/api/storefront-events-and-actions"
+  },
+  {
+    "id": "web-components",
+    "url": "https://shopify.dev/docs/api/storefront-web-components"
+  },
+  {
+    "id": "customer-privacy",
+    "url": "https://shopify.dev/docs/api/customer-privacy"
+  },
+  {
+    "id": "customer-headless",
+    "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api"
+  },
+  {
+    "id": "mobile-overview",
+    "url": "https://shopify.dev/docs/storefronts/mobile"
+  },
+  {
+    "id": "checkout-kit",
+    "url": "https://shopify.dev/docs/storefronts/mobile/checkout-kit"
+  },
+  {
+    "id": "checkout-kit-lifecycle",
+    "url": "https://shopify.dev/docs/storefronts/mobile/checkout-kit/monitor-checkout-lifecycle"
+  },
+  {
+    "id": "checkout-kit-auth",
+    "url": "https://shopify.dev/docs/storefronts/mobile/checkout-kit/authenticate-checkouts"
+  },
+  {
+    "id": "checkout-kit-preload",
+    "url": "https://shopify.dev/docs/storefronts/mobile/checkout-kit/preloading"
+  },
+  {
+    "id": "checkout-kit-payments",
+    "url": "https://shopify.dev/docs/storefronts/mobile-next/checkout-kit/offsite-payments"
+  },
+  {
+    "id": "app-router",
+    "url": "https://shopify.dev/docs/api/shopify-app-react-router"
+  },
+  {
+    "id": "app-auth",
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization"
+  },
+  {
+    "id": "session-tokens",
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/session-tokens"
+  },
+  {
+    "id": "access-tokens",
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens"
+  },
+  {
+    "id": "app-config",
+    "url": "https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration"
+  },
+  {
+    "id": "app-deploy",
+    "url": "https://shopify.dev/docs/apps/launch/deployment"
+  },
+  {
+    "id": "app-distribution",
+    "url": "https://shopify.dev/docs/apps/launch/distribution"
+  },
+  {
+    "id": "app-home",
+    "url": "https://shopify.dev/docs/apps/build/app-home"
+  },
+  {
+    "id": "polaris",
+    "url": "https://shopify.dev/docs/api/polaris"
+  },
+  {
+    "id": "app-bridge",
+    "url": "https://shopify.dev/docs/api/app-bridge-library"
+  },
+  {
+    "id": "app-security",
+    "url": "https://shopify.dev/docs/apps/build/security"
+  },
+  {
+    "id": "app-performance",
+    "url": "https://shopify.dev/docs/apps/build/app-quality"
+  },
+  {
+    "id": "app-privacy",
+    "url": "https://shopify.dev/docs/apps/build/privacy-law-compliance"
+  },
+  {
+    "id": "protected-data",
+    "url": "https://shopify.dev/docs/apps/launch/protected-customer-data"
+  },
+  {
+    "id": "app-billing",
+    "url": "https://shopify.dev/docs/apps/launch/billing"
+  },
+  {
+    "id": "app-review",
+    "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements"
+  },
+  {
+    "id": "webhooks",
+    "url": "https://shopify.dev/docs/apps/build/webhooks"
+  },
+  {
+    "id": "webhooks-https",
+    "url": "https://shopify.dev/docs/apps/build/webhooks/subscribe/https"
+  },
+  {
+    "id": "webhooks-best-practices",
+    "url": "https://shopify.dev/docs/apps/build/webhooks/best-practices"
+  },
+  {
+    "id": "events",
+    "url": "https://shopify.dev/docs/apps/build/events-webhooks"
+  },
+  {
+    "id": "metafields",
+    "url": "https://shopify.dev/docs/apps/build/custom-data/metafields"
+  },
+  {
+    "id": "metaobjects",
+    "url": "https://shopify.dev/docs/apps/build/custom-data/metaobjects"
+  },
+  {
+    "id": "custom-data",
+    "url": "https://shopify.dev/docs/apps/build/custom-data"
+  },
+  {
+    "id": "metafields-set",
+    "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/metafieldsSet"
+  },
+  {
+    "id": "bulk-queries",
+    "url": "https://shopify.dev/docs/api/usage/bulk-operations/queries"
+  },
+  {
+    "id": "bulk-imports",
+    "url": "https://shopify.dev/docs/api/usage/bulk-operations/imports"
+  },
+  {
+    "id": "products",
+    "url": "https://shopify.dev/docs/apps/build/products-and-pricing"
+  },
+  {
+    "id": "inventory",
+    "url": "https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps"
+  },
+  {
+    "id": "orders",
+    "url": "https://shopify.dev/docs/apps/build/orders-fulfillment"
+  },
+  {
+    "id": "fulfillment",
+    "url": "https://shopify.dev/docs/apps/build/orders-fulfillment/order-management-apps"
+  },
+  {
+    "id": "markets",
+    "url": "https://shopify.dev/docs/apps/build/markets"
+  },
+  {
+    "id": "b2b",
+    "url": "https://shopify.dev/docs/apps/build/b2b"
+  },
+  {
+    "id": "subscriptions",
+    "url": "https://shopify.dev/docs/apps/build/purchase-options/subscriptions"
+  },
+  {
+    "id": "bundles",
+    "url": "https://shopify.dev/docs/apps/build/product-merchandising/bundles"
+  },
+  {
+    "id": "discounts",
+    "url": "https://shopify.dev/docs/apps/build/discounts"
+  },
+  {
+    "id": "payments",
+    "url": "https://shopify.dev/docs/apps/build/payments"
+  },
+  {
+    "id": "shipping",
+    "url": "https://shopify.dev/docs/apps/build/checkout/delivery-shipping"
+  },
+  {
+    "id": "selling-plans",
+    "url": "https://shopify.dev/docs/api/storefront/2026-10/objects/SellingPlan"
+  },
+  {
+    "id": "functions",
+    "url": "https://shopify.dev/docs/apps/build/functions"
+  },
+  {
+    "id": "functions-api",
+    "url": "https://shopify.dev/docs/api/functions/latest"
+  },
+  {
+    "id": "function-discounts",
+    "url": "https://shopify.dev/docs/api/functions/2026-07/discount"
+  },
+  {
+    "id": "function-delivery",
+    "url": "https://shopify.dev/docs/api/functions/2026-07/delivery-customization"
+  },
+  {
+    "id": "function-payment",
+    "url": "https://shopify.dev/docs/api/functions/2026-07/payment-customization"
+  },
+  {
+    "id": "function-validation",
+    "url": "https://shopify.dev/docs/api/functions/2026-07/cart-and-checkout-validation"
+  },
+  {
+    "id": "activate-discount",
+    "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/discountAutomaticAppCreate"
+  },
+  {
+    "id": "activate-delivery",
+    "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/deliveryCustomizationCreate"
+  },
+  {
+    "id": "activate-payment",
+    "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/paymentCustomizationCreate"
+  },
+  {
+    "id": "activate-validation",
+    "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/validationCreate"
+  },
+  {
+    "id": "admin-extensions",
+    "url": "https://shopify.dev/docs/api/admin-extensions/2026-07"
+  },
+  {
+    "id": "checkout-extensions",
+    "url": "https://shopify.dev/docs/api/checkout-ui-extensions/2026-10"
+  },
+  {
+    "id": "account-extensions",
+    "url": "https://shopify.dev/docs/api/customer-account-ui-extensions/2026-10"
+  },
+  {
+    "id": "pos-extensions",
+    "url": "https://shopify.dev/docs/api/pos-ui-extensions/2026-10"
+  },
+  {
+    "id": "checkout-capabilities",
+    "url": "https://shopify.dev/docs/api/checkout-ui-extensions/2026-10/configuration"
+  },
+  {
+    "id": "post-purchase",
+    "url": "https://shopify.dev/docs/api/checkout-extensions/post-purchase"
+  },
+  {
+    "id": "pixels",
+    "url": "https://shopify.dev/docs/apps/build/marketing-analytics/pixels"
+  },
+  {
+    "id": "pixel-api",
+    "url": "https://shopify.dev/docs/api/web-pixels-api"
+  },
+  {
+    "id": "pixel-create",
+    "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/webPixelCreate"
+  },
+  {
+    "id": "flow",
+    "url": "https://shopify.dev/docs/apps/build/flow"
+  },
+  {
+    "id": "flow-actions",
+    "url": "https://shopify.dev/docs/apps/build/flow/actions"
+  },
+  {
+    "id": "flow-triggers",
+    "url": "https://shopify.dev/docs/apps/build/flow/triggers"
+  },
+  {
+    "id": "flow-auth",
+    "url": "https://shopify.dev/docs/apps/build/flow/actions/endpoints"
+  },
+  {
+    "id": "sidekick",
+    "url": "https://shopify.dev/docs/apps/build/sidekick"
+  },
+  {
+    "id": "ai-overview",
+    "url": "https://shopify.dev/docs/apps/build/ai"
+  },
+  {
+    "id": "ai-toolkit",
+    "url": "https://shopify.dev/docs/apps/build/ai-toolkit"
+  },
+  {
+    "id": "agent-profile",
+    "url": "https://shopify.dev/docs/agents/profiles"
+  },
+  {
+    "id": "agent-auth",
+    "url": "https://shopify.dev/docs/agents/profiles/auth-and-rate-limiting"
+  },
+  {
+    "id": "agent-global-catalog",
+    "url": "https://shopify.dev/docs/agents/catalog/global-catalog"
+  },
+  {
+    "id": "agent-storefront-catalog",
+    "url": "https://shopify.dev/docs/agents/catalog/storefront-catalog"
+  },
+  {
+    "id": "agent-cart",
+    "url": "https://shopify.dev/docs/agents/carts-and-checkout/cart-mcp"
+  },
+  {
+    "id": "agent-checkout",
+    "url": "https://shopify.dev/docs/agents/carts-and-checkout/checkout-mcp"
+  },
+  {
+    "id": "agent-orders",
+    "url": "https://shopify.dev/docs/agents/orders/order-mcp"
+  },
+  {
+    "id": "agent-order-webhooks",
+    "url": "https://shopify.dev/docs/agents/orders/order-webhooks"
+  },
+  {
+    "id": "agent-quickstart",
+    "url": "https://shopify.dev/docs/agents/get-started/quickstart"
+  },
+  {
+    "id": "themes",
+    "url": "https://shopify.dev/docs/storefronts/themes"
+  },
+  {
+    "id": "theme-architecture",
+    "url": "https://shopify.dev/docs/storefronts/themes/architecture"
+  },
+  {
+    "id": "theme-extensions",
+    "url": "https://shopify.dev/docs/apps/build/online-store/theme-app-extensions"
+  },
+  {
+    "id": "liquid",
+    "url": "https://shopify.dev/docs/api/liquid"
+  },
+  {
+    "id": "ajax-api",
+    "url": "https://shopify.dev/docs/api/ajax"
+  },
+  {
+    "id": "shopify-cli",
+    "url": "https://shopify.dev/docs/api/shopify-cli"
+  },
+  {
+    "id": "hydrogen-cache",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/data-fetching/caching"
+  },
+  {
+    "id": "hydrogen-types",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/data-fetching/typed-queries"
+  },
+  {
+    "id": "hydrogen-oxygen",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/deploy/oxygen"
+  },
+  {
+    "id": "hydrogen-production",
+    "url": "https://shopify.dev/docs/storefronts/hydrogen/production-checklist"
+  },
+  {
+    "id": "admin-rate-limits",
+    "url": "https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits"
+  },
+  {
+    "id": "webhook-delivery",
+    "url": "https://shopify.dev/docs/apps/build/webhooks/delivery-structure"
+  },
+  {
+    "id": "webhook-filtering",
+    "url": "https://shopify.dev/docs/apps/build/webhooks/delivery-filtering"
+  },
+  {
+    "id": "events-guide",
+    "url": "https://shopify.dev/docs/apps/build/events/get-started"
+  },
+  {
+    "id": "sidekick-data-guide",
+    "url": "https://shopify.dev/docs/apps/build/sidekick/build-app-data"
+  },
+  {
+    "id": "sidekick-actions-guide",
+    "url": "https://shopify.dev/docs/apps/build/sidekick/build-app-actions"
+  },
+  {
+    "id": "extension-performance",
+    "url": "https://shopify.dev/docs/apps/build/app-extensions/optimize-bundle-size"
+  },
+  {
+    "id": "functions-network",
+    "url": "https://shopify.dev/docs/apps/build/functions/network-access"
+  },
+  {
+    "id": "checkout-kit-upgrade",
+    "url": "https://shopify.dev/docs/storefronts/mobile-next/checkout-kit/upgrade-to-v4"
+  },
+  {
+    "id": "checkout-kit-privacy",
+    "url": "https://shopify.dev/docs/storefronts/mobile/checkout-kit/privacy-compliance"
+  },
+  {
+    "id": "refund-create",
+    "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/refundCreate"
+  },
+  {
+    "id": "inventory-set",
+    "url": "https://shopify.dev/docs/api/admin-graphql/2026-10/mutations/inventorySetQuantities"
+  },
+  {
+    "id": "cart-transform",
+    "url": "https://shopify.dev/docs/api/functions/2026-07/cart-transform"
+  },
+  {
+    "id": "payment-apps",
+    "url": "https://shopify.dev/docs/api/payments-apps"
+  },
+  {
+    "id": "shopifyql",
+    "url": "https://shopify.dev/docs/api/shopifyql"
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "client_id": "REPLACE_WITH_CLIENT_ID",
+  "target": "prototype",
+  "implementation": "hydrogen_typescript",
+  "inputs": {
+    "business": [
+      {
+        "path": "context/intake/business.md",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "guidelines": {
+      "path": "context/intake/guidelines.md",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "assets": [
+    {
+      "id": "hero-product-cutout",
+      "purpose": "Original hero product media; desktop and mobile crops defined in the asset plan",
+      "kind": "product",
+      "status": "missing",
+      "rights": "unknown",
+      "generation": "forbidden",
+      "blocks_launch": true
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "access",
+      "status": "missing",
+      "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+      "blocks_launch": true
+    },
+    {
+      "id": "catalog",
+      "status": "missing",
+      "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+      "blocks_launch": true
+    },
+    {
+      "id": "delivery",
+      "status": "missing",
+      "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+      "blocks_launch": true
+    },
+    {
+      "id": "integrations",
+      "status": "missing",
+      "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+      "blocks_launch": true
+    },
+    {
+      "id": "payments",
+      "status": "missing",
+      "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+      "blocks_launch": true
+    },
+    {
+      "id": "policies",
+      "status": "missing",
+      "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+      "blocks_launch": true
+    },
+    {
+      "id": "tax",
+      "status": "missing",
+      "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+      "blocks_launch": true
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "launch-model",
+      "statement": "Confirm direct purchase versus quote/deposit workflow",
+      "status": "proposed",
+      "basis": "Unanswered business workflow; link a stable question ID",
+      "blocks_launch": true
+    }
+  ]
+}

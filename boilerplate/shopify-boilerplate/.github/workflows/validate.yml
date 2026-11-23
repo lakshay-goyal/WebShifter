@@ -1,0 +1,39 @@
+name: Validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Read pinned Bun version
+        id: bun
+        run: echo "version=$(node -p 'require("./package.json").packageManager.split("@")[1]')" >> "$GITHUB_OUTPUT"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ steps.bun.outputs.version }}
+      - run: bun install --frozen-lockfile
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun run harness:check
+      - run: bun run harness:test
+      - run: bun run check:design-system
+      - run: bun run harness validate
+      - run: python3 .agents/harness/inventory.py --check
+      - run: bun run --cwd apps/admin prisma generate
+      - run: bun test tests/client-readiness
+      - run: python3 tests/client-readiness/test_admin_database.py
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+      - name: Build app extensions
+        working-directory: apps/admin
+        run: bunx shopify app build --skip-dependencies-installation

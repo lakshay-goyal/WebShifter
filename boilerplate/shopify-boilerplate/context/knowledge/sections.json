@@ -1,0 +1,584 @@
+{
+  "count": 26,
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "shopify",
+  "schema_version": 1,
+  "section_types": [
+    {
+      "component": "HeroSection",
+      "description": "Split, overlay, centered, compact or minimal hero with image and actions.",
+      "id": "hero",
+      "source": "apps/storefront/app/components/sections/hero-section.tsx"
+    },
+    {
+      "component": "ProductGridSection",
+      "description": "Responsive product grid with heading, action, priority cards and empty state.",
+      "id": "product-grid",
+      "source": "apps/storefront/app/components/sections/product-grid-section.tsx"
+    },
+    {
+      "component": "CollectionGridSection",
+      "description": "Collection tile grid with configurable columns and card renderer.",
+      "id": "collection-grid",
+      "source": "apps/storefront/app/components/sections/collection-grid-section.tsx"
+    },
+    {
+      "component": "ProductDetailsSection",
+      "description": "PDP layout with media/info slots, sticky info, details and related content.",
+      "id": "product-details",
+      "source": "apps/storefront/app/components/sections/product-details-section.tsx"
+    },
+    {
+      "component": "ProductGallerySection",
+      "description": "Product media gallery with thumbnails, carousel, stacked or bottom variants.",
+      "id": "product-gallery",
+      "source": "apps/storefront/app/components/sections/product-gallery-section.tsx"
+    },
+    {
+      "component": "ProductAccordionSection",
+      "description": "Description, shipping, returns, size-guide and care accordions.",
+      "id": "product-accordion",
+      "source": "apps/storefront/app/components/sections/product-details-section.tsx"
+    },
+    {
+      "component": "FilterSection",
+      "description": "Sidebar + drawer + toolbar + active chips around Hydrogen collection filters.",
+      "id": "filters",
+      "source": "apps/storefront/app/components/sections/filter-section.tsx"
+    },
+    {
+      "component": "BreadcrumbsSection",
+      "description": "Accessible breadcrumb navigation with optional JSON-LD.",
+      "id": "breadcrumbs",
+      "source": "apps/storefront/app/components/sections/breadcrumbs-section.tsx"
+    },
+    {
+      "component": "FaqSection",
+      "description": "FAQ accordion with configurable variant, sign and open state.",
+      "id": "faq",
+      "source": "apps/storefront/app/components/sections/faq-section.tsx"
+    },
+    {
+      "component": "NewsletterSection",
+      "description": "Configurable signup form endpoint, hidden fields and status states.",
+      "id": "newsletter",
+      "source": "apps/storefront/app/components/sections/newsletter-section.tsx"
+    },
+    {
+      "component": "FooterSection",
+      "description": "Store-identity footer with link groups, socials, newsletter and payment marks.",
+      "id": "footer",
+      "source": "apps/storefront/app/components/sections/footer-section.tsx"
+    },
+    {
+      "component": "PromoBannerSection",
+      "description": "Announcement/promo bar with tone, links and optional persisted dismissal.",
+      "id": "promo-banner",
+      "source": "apps/storefront/app/components/sections/promo-banner-section.tsx"
+    },
+    {
+      "component": "RecentlyViewedSection",
+      "description": "Storage-backed recently viewed products with configurable limit/key.",
+      "id": "recently-viewed",
+      "source": "apps/storefront/app/components/sections/recently-viewed-section.tsx"
+    },
+    {
+      "component": "WishlistSection",
+      "description": "Storage-backed wishlist grid plus an accessible wishlist toggle.",
+      "id": "wishlist",
+      "source": "apps/storefront/app/components/sections/wishlist-section.tsx"
+    },
+    {
+      "component": "FreeShippingProgress",
+      "description": "Cart progress toward a caller-owned free-shipping threshold.",
+      "id": "free-shipping",
+      "source": "apps/storefront/app/components/sections/free-shipping-progress.tsx"
+    },
+    {
+      "component": "CartSummarySection",
+      "description": "Normalized cart lines, totals and free-shipping progress.",
+      "id": "cart-summary",
+      "source": "apps/storefront/app/components/sections/cart-summary-section.tsx"
+    },
+    {
+      "component": "ValuePropsSection",
+      "description": "Benefits/features strip backed by the FeatureGrid pattern.",
+      "id": "value-props",
+      "source": "apps/storefront/app/components/sections/content-sections.tsx"
+    },
+    {
+      "component": "TestimonialsSection",
+      "description": "Testimonial wall with quote/card/grid variants.",
+      "id": "testimonials",
+      "source": "apps/storefront/app/components/sections/content-sections.tsx"
+    },
+    {
+      "component": "RichTextSection",
+      "description": "CMS HTML or React content with section heading and action.",
+      "id": "rich-text",
+      "source": "apps/storefront/app/components/sections/content-sections.tsx"
+    },
+    {
+      "component": "ProductReviewsSection",
+      "description": "Average rating, distribution bars and review cards from real review data.",
+      "id": "product-reviews",
+      "source": "apps/storefront/app/components/sections/product-reviews-section.tsx"
+    },
+    {
+      "component": "HomeSections",
+      "description": "Versioned repeatable landing sections with validated content, variants and stable IDs.",
+      "id": "home-layout",
+      "source": "apps/storefront/app/components/sections/home-sections.tsx"
+    },
+    {
+      "component": "PromoShowcase",
+      "description": "Split, overlay or banner campaign with verified offer copy, media and actions.",
+      "id": "campaign",
+      "source": "apps/storefront/app/components/sections/index.ts"
+    },
+    {
+      "component": "EditorialStory",
+      "description": "Alternating, stacked or editorial media and story blocks.",
+      "id": "editorial-story",
+      "source": "apps/storefront/app/components/sections/index.ts"
+    },
+    {
+      "component": "ProductSpotlight",
+      "description": "Split, stacked or editorial product feature with facts and caller-owned actions.",
+      "id": "product-spotlight",
+      "source": "apps/storefront/app/components/sections/index.ts"
+    },
+    {
+      "component": "ProductComparison",
+      "description": "Accessible table/cards for two to four products with explicit unknown facts.",
+      "id": "product-comparison",
+      "source": "apps/storefront/app/components/sections/index.ts"
+    },
+    {
+      "component": "PurchaseOptions",
+      "description": "Caller-backed purchase choices with native radios and no implied billing behavior.",
+      "id": "purchase-options",
+      "source": "apps/storefront/app/components/sections/index.ts"
+    }
+  ],
+  "sections": [
+    {
+      "exports": [
+        "BreadcrumbItem",
+        "BreadcrumbsSection",
+        "BreadcrumbsSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/breadcrumbs-section.tsx",
+      "name": "breadcrumbs-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "items: readonly BreadcrumbItem[];\n  /** Absolute store origin, used only for structured data. */\n  origin?: string;\n  currentPath?: string;\n  includeJsonLd?: boolean;\n  ariaLabel?: string;\n  className?: string;",
+          "name": "BreadcrumbsSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "34f7a632b3ea28262bfcc2b2eebc885660cadaf9566c3f7430e40b49c48de5b5",
+      "source": "apps/storefront/app/components/sections/breadcrumbs-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "CartSummarySection",
+        "CartSummarySectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/cart-summary-section.tsx",
+      "name": "cart-summary-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "cart: CartLike;\n  variant?: \"panel\" | \"inline\" | \"drawer\";\n  heading?: ReactNode;\n  headingAs?: \"h2\" | \"h3\";\n  checkoutHref?: string | null;\n  checkoutLabel?: ReactNode;\n  checkoutAction?: ReactNode;\n  note?: ReactNode;\n  emptyState?: ReactNode;\n  loading?: boolean;\n  pending?: boolean;\n  freeShippingThreshold?: { amount: string; currencyCode: string",
+          "name": "CartSummarySectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "6411a6ac5e130facef2ab65ff9090000867ed569e258cdac54e01c7382ac6729",
+      "source": "apps/storefront/app/components/sections/cart-summary-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "CollectionGridSection",
+        "CollectionGridSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/collection-grid-section.tsx",
+      "name": "collection-grid-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "id?: string;\n  collections: readonly CollectionCardData[];\n  heading: ReactNode;\n  eyebrow?: ReactNode;\n  description?: ReactNode;\n  action?: SectionAction | null;\n  columns?: 2 | 3 | 4;\n  priorityCount?: number;\n  renderCollection?: (collection: CollectionCardData, index: number) => ReactNode;\n  emptyTitle?: ReactNode;\n  emptyDescription?: ReactNode;\n  emptyAction?: ReactNode;\n  tone?: SectionTone;\n  spacing?: SectionSpacing;\n  container?: ContainerMax;\n  className?: string;",
+          "name": "CollectionGridSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "f16f1e9500208d31914c2eaaabae8060f44371dd99449d43d633ff92bd899525",
+      "source": "apps/storefront/app/components/sections/collection-grid-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "RichTextSection",
+        "RichTextSectionProps",
+        "TestimonialsSection",
+        "ValuePropsSection"
+      ],
+      "id": "apps/storefront/app/components/sections/content-sections.tsx",
+      "name": "content-sections",
+      "props_type_excerpts": [
+        {
+          "declaration": "id?: string;\n  heading: ReactNode;\n  eyebrow?: ReactNode;\n  description?: ReactNode;\n  action?: SectionAction | null;\n  /** Trusted CMS HTML when supplied; `children` wins when both are present. */\n  html?: string;\n  children?: ReactNode;\n  tone?: SectionTone;\n  spacing?: SectionSpacing;\n  align?: \"start\" | \"center\";\n  className?: string;",
+          "name": "RichTextSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "560d381ebdb173b339e811aee99408a8b9938448bcbbc04835483a7710c4767f",
+      "source": "apps/storefront/app/components/sections/content-sections.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "FaqItem",
+        "FaqSection",
+        "FaqSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/faq-section.tsx",
+      "name": "faq-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "id?: string;\n  items: readonly FaqItem[];\n  heading: ReactNode;\n  eyebrow?: ReactNode;\n  description?: ReactNode;\n  action?: SectionAction | null;\n  variant?: \"divided\" | \"boxed\" | \"soft\" | \"plain\";\n  sign?: \"default\" | \"chevron\" | \"plus\";\n  allowMultiple?: boolean;\n  defaultOpen?: string | string[] | null;\n  tone?: SectionTone;\n  spacing?: SectionSpacing;\n  className?: string;",
+          "name": "FaqSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ac3e91dea14a316cb93bcc0d6be1cb64ab8a7269e60d6313a16fcbc37bf54b23",
+      "source": "apps/storefront/app/components/sections/faq-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "FilterSection",
+        "FilterSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/filter-section.tsx",
+      "name": "filter-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "availableFilters: readonly BrowseFilter[];\n  currencyCode: string;\n  children: ReactNode;\n  /** Show the sort/result toolbar above the grid. */\n  showToolbar?: boolean;\n  countText?: string;\n  sortOptions?: readonly SortOption[];\n  defaultSortValue?: string;\n  /** Needed by the toolbar and active chips. */\n  basePath?: string;\n  clearAllTo?: string;\n  showActiveChips?: boolean;\n  showSidebar?: boolean;\n  showDrawer?: boolean;\n  drawerId?: string;\n  heading?: ReactNode;\n  extraHiddenInputs?: ReactNode;\n  resultsClassName?: string;\n  className?: string;",
+          "name": "FilterSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "66eda5a565882b595a1972f48b78f5a2f29a09ec179fc42af4dd9ed9560d4727",
+      "source": "apps/storefront/app/components/sections/filter-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "FooterSection",
+        "FooterSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/footer-section.tsx",
+      "name": "footer-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "shopInfo: StorefrontShop;\n  variant?: SiteFooterVariant;\n  groups?: readonly SiteFooterGroup[];\n  legalLinks?: readonly SiteFooterLink[];\n  social?: readonly SiteFooterSocial[];\n  contact?: SiteFooterContact;\n  newsletter?: ReactNode;\n  copyright?: ReactNode;\n  brandDescription?: ReactNode;\n  brandHref?: string;\n  showPaymentMethods?: boolean;\n  paymentsLabel?: string;\n  socialLabel?: string;\n  legalLabel?: string;\n  className?: string;\n  containerClassName?: string;",
+          "name": "FooterSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "372593e39392bb02fdd3f7c21e6b8066b58a9adc19eb2f27d6b97bfe13c3fc7b",
+      "source": "apps/storefront/app/components/sections/footer-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "FreeShippingProgress",
+        "FreeShippingProgressProps"
+      ],
+      "id": "apps/storefront/app/components/sections/free-shipping-progress.tsx",
+      "name": "free-shipping-progress",
+      "props_type_excerpts": [
+        {
+          "declaration": "subtotal: Money;\n  threshold: Money;\n  qualifiedLabel?: ReactNode;\n  remainingLabel?: (remaining: string) => ReactNode;\n  label?: ReactNode;\n  locale?: string | readonly string[];\n  className?: string;",
+          "name": "FreeShippingProgressProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "2de504b33dccceb20951d9dd35f27e7e09dc51373c37e6e6669d9bb5befb427d",
+      "source": "apps/storefront/app/components/sections/free-shipping-progress.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "HeroImage",
+        "HeroSection",
+        "HeroSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/hero-section.tsx",
+      "name": "hero-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "id?: string;\n  eyebrow?: ReactNode;\n  title: ReactNode;\n  description?: ReactNode;\n  image?: HeroImage | null;\n  actions?: readonly SectionAction[];\n  badges?: ReactNode;\n  variant?: HeroVariant;\n  tone?: HeroTone;\n  align?: HeroAlign;\n  mediaPosition?: HeroMediaPosition;\n  titleAs?: \"h1\" | \"h2\" | \"h3\";\n  priority?: boolean;\n  className?: string;",
+          "name": "HeroSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ebf394d75b6a5e3eb16e9aeba75879357dd8bcea15123616877a3b7e949f15e5",
+      "source": "apps/storefront/app/components/sections/hero-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "apps/storefront/app/components/sections/home-sections.test.tsx",
+      "name": "home-sections.test",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "b79436e9d8a968cfffab08a9588e15fffb2ebf98676f3986c6a8d0a2f8cdf897",
+      "source": "apps/storefront/app/components/sections/home-sections.test.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "HomeSections",
+        "HomeSectionsProps"
+      ],
+      "id": "apps/storefront/app/components/sections/home-sections.tsx",
+      "name": "home-sections",
+      "props_type_excerpts": [
+        {
+          "declaration": "settings: StoreSettings;\n  products: readonly ProductCardData[];\n  collections: readonly CollectionCardData[];\n  fallbackHero: ReturnType<typeof selectHomeHero>;",
+          "name": "HomeSectionsProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "285cf19663659b6eb0f5bd29043b380dde7007420882ce6483b5db2d95c87f6d",
+      "source": "apps/storefront/app/components/sections/home-sections.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "NewsletterSection",
+        "NewsletterSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/newsletter-section.tsx",
+      "name": "newsletter-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "id?: string;\n  heading: ReactNode;\n  eyebrow?: ReactNode;\n  description?: ReactNode;\n  action?: SectionAction | null;\n  /** Real endpoint owned by the client. Omit to handle submission in `onSubmit`. */\n  actionPath?: string;\n  method?: \"get\" | \"post\";\n  emailName?: string;\n  emailLabel?: string;\n  placeholder?: string;\n  submitLabel?: ReactNode;\n  hiddenFields?: Readonly<Record<string, string>>;\n  privacyNote?: ReactNode;\n  pending?: boolean;\n  status?: { tone: \"success\" | \"error\"; message: ReactNode",
+          "name": "NewsletterSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "c42151ed0350cdb83fee1ef88f5a16764bf8a14db919e63c95f72fdb44bfdfc0",
+      "source": "apps/storefront/app/components/sections/newsletter-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "ProductAccordionItem",
+        "ProductAccordionSection",
+        "ProductAccordionSectionProps",
+        "ProductDetailsSection",
+        "ProductDetailsSectionProps",
+        "TrustBadgeItem",
+        "TrustBadgesSection",
+        "TrustBadgesSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/product-details-section.tsx",
+      "name": "product-details-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "id?: string;\n  breadcrumbs?: ReactNode;\n  media: ReactNode;\n  info: ReactNode;\n  details?: ReactNode;\n  related?: ReactNode;\n  layout?: \"media-start\" | \"media-end\";\n  stickyInfo?: boolean;\n  container?: ContainerMax;\n  className?: string;",
+          "name": "ProductDetailsSectionProps"
+        },
+        {
+          "declaration": "items: readonly ProductAccordionItem[];\n  variant?: \"divided\" | \"boxed\" | \"soft\" | \"plain\";\n  sign?: \"default\" | \"chevron\" | \"plus\";\n  allowMultiple?: boolean;\n  defaultOpen?: string | string[] | null;\n  heading?: ReactNode;\n  className?: string;",
+          "name": "ProductAccordionSectionProps"
+        },
+        {
+          "declaration": "items: readonly TrustBadgeItem[];\n  columns?: 2 | 3 | 4;\n  className?: string;",
+          "name": "TrustBadgesSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "940506398b22839f6bc0f29373a41c9a9dc9534f38a0bc4f9c90ff32b00c75fa",
+      "source": "apps/storefront/app/components/sections/product-details-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "ProductGalleryImage",
+        "ProductGallerySection",
+        "ProductGallerySectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/product-gallery-section.tsx",
+      "name": "product-gallery-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "images: readonly ProductGalleryImage[];\n  variant?: MediaGalleryVariant;\n  ratio?: MediaGalleryRatio;\n  previousLabel?: string;\n  nextLabel?: string;\n  thumbnailsLabel?: string;\n  emptyState?: ReactNode;\n  className?: string;",
+          "name": "ProductGallerySectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "c3b91105cf5f29d55b22f0b93d32f91af37091c62ffc0c2d7366395e78db508a",
+      "source": "apps/storefront/app/components/sections/product-gallery-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "ProductGridSection",
+        "ProductGridSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/product-grid-section.tsx",
+      "name": "product-grid-section",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "18e0867b30684a81079026b9a1d0c69297caa61011809d958eeae9bf48b34470",
+      "source": "apps/storefront/app/components/sections/product-grid-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "ProductReview",
+        "ProductReviewsSection",
+        "ProductReviewsSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/product-reviews-section.tsx",
+      "name": "product-reviews-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "id?: string;\n  heading: ReactNode;\n  eyebrow?: ReactNode;\n  description?: ReactNode;\n  action?: SectionAction | null;\n  /** Real aggregate values from the review provider. */\n  averageRating: number;\n  totalCount: number;\n  /** Count per star, keyed 1\u20135. */\n  distribution?: Readonly<Record<1 | 2 | 3 | 4 | 5, number>>;\n  reviews: readonly ProductReview[];\n  columns?: 1 | 2 | 3;\n  ratingLabel?: string;\n  reviewCountLabel?: (count: number) => ReactNode;\n  verifiedLabel?: ReactNode;\n  emptyState?: ReactNode;\n  tone?: SectionTone;\n  spacing?: SectionSpacing;\n  className?: string;",
+          "name": "ProductReviewsSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "e41d8f516cdbc161a5c209372ae00518c2f254a18253b00dd9f38d7a9b5b5d03",
+      "source": "apps/storefront/app/components/sections/product-reviews-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "PromoBannerSection",
+        "PromoBannerSectionProps",
+        "PromoMessage",
+        "PromoTone"
+      ],
+      "id": "apps/storefront/app/components/sections/promo-banner-section.tsx",
+      "name": "promo-banner-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "messages: readonly PromoMessage[];\n  tone?: PromoTone;\n  dismissible?: boolean;\n  /** Persist dismissal across visits. Omit to keep dismissal session-only. */\n  storageKey?: string;\n  ariaLabel?: string;\n  className?: string;",
+          "name": "PromoBannerSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "eb77101fdcc3b3b37216ef21242478e47b882c99996e105abd10814266ec8232",
+      "source": "apps/storefront/app/components/sections/promo-banner-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "RecentlyViewedSection",
+        "RecentlyViewedSectionProps",
+        "RecentlyViewedTracker"
+      ],
+      "id": "apps/storefront/app/components/sections/recently-viewed-section.tsx",
+      "name": "recently-viewed-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Candidate products the section may show. Ordering comes from storage. */\n  products: readonly ProductCardData[];\n  heading?: ReactNode;\n  /** Hide the section entirely when no history exists (default true). */\n  hideWhenEmpty?: boolean;\n  empty?: ReactNode;\n  storageKey?: string;\n  limit?: number;",
+          "name": "RecentlyViewedSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "2a59f57e85e4c391a8816265330756d44bb224da79a7e2e379f452975b553d3a",
+      "source": "apps/storefront/app/components/sections/recently-viewed-section.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "SectionAction",
+        "SectionActionLink",
+        "SectionAlign",
+        "SectionHeadingTag",
+        "SectionIntro",
+        "SectionIntroProps",
+        "useSectionHeadingId"
+      ],
+      "id": "apps/storefront/app/components/sections/section-intro.tsx",
+      "name": "section-intro",
+      "props_type_excerpts": [
+        {
+          "declaration": "id?: string;\n  eyebrow?: ReactNode;\n  title: ReactNode;\n  description?: ReactNode;\n  action?: SectionAction | null;\n  align?: SectionAlign;\n  titleAs?: SectionHeadingTag;\n  className?: string;",
+          "name": "SectionIntroProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "0db7ccc8b33f0264a61510338d0eaec42e9607bda2b10beb2b0be251106c319a",
+      "source": "apps/storefront/app/components/sections/section-intro.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "WishlistButton",
+        "WishlistButtonProps"
+      ],
+      "id": "apps/storefront/app/components/sections/wishlist-button.tsx",
+      "name": "wishlist-button",
+      "props_type_excerpts": [
+        {
+          "declaration": "handle: string;\n  label?: string;\n  removeLabel?: string;\n  storageKey?: string;\n  className?: string;\n  /** Called after the local state changes; useful for analytics. */\n  onToggle?: (wishlisted: boolean) => void;",
+          "name": "WishlistButtonProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "cbb96ccde4daa978fe82f9c67a8c5ea81522bd2b69aa1a53eaf8f278c5ffea89",
+      "source": "apps/storefront/app/components/sections/wishlist-button.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
+        "WishlistSection",
+        "WishlistSectionProps"
+      ],
+      "id": "apps/storefront/app/components/sections/wishlist-section.tsx",
+      "name": "wishlist-section",
+      "props_type_excerpts": [
+        {
+          "declaration": "products: readonly ProductCardData[];\n  heading?: ReactNode;\n  hideWhenEmpty?: boolean;\n  emptyTitle?: ReactNode;\n  emptyDescription?: ReactNode;\n  storageKey?: string;\n  limit?: number;",
+          "name": "WishlistSectionProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "1bc4e938cd994f6940a52e2d69795dfe388296282b3d7e57151f8742882115a8",
+      "source": "apps/storefront/app/components/sections/wishlist-section.tsx",
+      "verified": false
+    }
+  ],
+  "source_file_count": 21,
+  "source_fingerprint": "5bcba0e8dd817aadd89cafc44ec9d03ac34f9f1a535600bb7d7ee0d38b187ad0"
+}

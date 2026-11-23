@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "images"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "observations",
+          "intended_use",
+          "rights_status",
+          "provenance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "observations": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "intended_use": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "rights_status": {
+            "enum": [
+              "client_owned",
+              "licensed",
+              "reference_only",
+              "permission_pending",
+              "unknown"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Moodboard reference observations and provenance"
+}

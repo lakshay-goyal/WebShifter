@@ -1,0 +1,37 @@
+{
+  "version": "2.5.1",
+  "minimum_python": "3.10",
+  "supported_os": [
+    "macOS",
+    "Linux"
+  ],
+  "shared_files": [
+    "cli.py",
+    "inventory.py",
+    "export_policy.py",
+    "install_skills.py",
+    "runtime_pack.py",
+    "validate_pack.py",
+    "schemas/editability.schema.json",
+    "schemas/evidence.schema.json",
+    "schemas/product.schema.json",
+    "schemas/requirements.schema.json",
+    "schemas/tasks.schema.json",
+    "schemas/client-design.schema.json",
+    "schemas/reference-observations.schema.json",
+    "readiness.py",
+    "schemas/build-readiness.schema.json",
+    "templates/guidelines.md",
+    "THREE-INPUTS.md",
+    "reference_research.py",
+    "REFERENCE-RESEARCH.md",
+    "schemas/reference-urls.schema.json",
+    "schemas/reference-research.schema.json",
+    "templates/reference-urls.example.json",
+    "quality.py",
+    "QUALITY.md",
+    "browser_observer.js",
+    "templates/quality-plan.example.json",
+    "templates/quality-review.example.json"
+  ]
+}

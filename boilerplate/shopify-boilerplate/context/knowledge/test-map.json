@@ -1,0 +1,315 @@
+{
+  "generation": "deterministic-static-extraction",
+  "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
+  "platform": "shopify",
+  "schema_version": 1,
+  "source_fingerprint": "5bcba0e8dd817aadd89cafc44ec9d03ac34f9f1a535600bb7d7ee0d38b187ad0",
+  "tests": [
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/__init__.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": ".agents/harness/tests/__init__.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/fixtures/quality-browser/bad.html",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "8c397f94fd3cf7f4d62ab2e6e548984114f9d307b95a3741a00c48095c77af12",
+      "source": ".agents/harness/tests/fixtures/quality-browser/bad.html",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/fixtures/quality-browser/good.html",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "d84f5b9b7598cd00b129b3e368c8e3a1787638d4e211d16d88b08d47e08d5a6f",
+      "source": ".agents/harness/tests/fixtures/quality-browser/good.html",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/quality_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "7e12b6c9ba09b3c0626dabe9e7fe9851d7e4faa3e23c815fbf718625de4b7a82",
+      "source": ".agents/harness/tests/quality_fixture.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/readiness_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e95e0a6650b7cb1363fc2f1e8f3be23ad3c605b3afdb24118eb973477701d837",
+      "source": ".agents/harness/tests/readiness_fixture.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/test_cli.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e0be5507195883a1a5340ee45cf55aa4cc8aa5ae40a87f46d41a57a69bcbe347",
+      "source": ".agents/harness/tests/test_cli.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/test_review_regressions.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "6ebf23991afab2c61df1fe328564ea0fd0687fa8b16c5fb8a2700fd772f31cb4",
+      "source": ".agents/harness/tests/test_review_regressions.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/cart-validation/tests/default.test.js",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "a9e34c0c02ec9ae1376d10e6bf338b8fa96620eb2cfe18c5ea79f58142092875",
+      "source": "apps/admin/extensions/cart-validation/tests/default.test.js",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/cart-validation/tests/fixtures/quantity-exceeds-one.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "9e9887850f926fc29102855e45518dadf9d737caea59143f5cd2363178cfc6a7",
+      "source": "apps/admin/extensions/cart-validation/tests/fixtures/quantity-exceeds-one.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/cart-validation/tests/fixtures/quantity-is-one.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "7c633fa200d4aa8859bdee6d3e18b6679a4fe9ca85cd93c2e9437a0e11a0097e",
+      "source": "apps/admin/extensions/cart-validation/tests/fixtures/quantity-is-one.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/delivery-rules/tests/default.test.js",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "a9e34c0c02ec9ae1376d10e6bf338b8fa96620eb2cfe18c5ea79f58142092875",
+      "source": "apps/admin/extensions/delivery-rules/tests/default.test.js",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/delivery-rules/tests/fixtures/no-operations.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "cabbcd863ea870216480941daaa46232caa058c6c31c4d47e9325c9d0d71fd4a",
+      "source": "apps/admin/extensions/delivery-rules/tests/fixtures/no-operations.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/discount-rules/tests/default.test.js",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "a9e34c0c02ec9ae1376d10e6bf338b8fa96620eb2cfe18c5ea79f58142092875",
+      "source": "apps/admin/extensions/discount-rules/tests/default.test.js",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-both-discounts.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "72b775024c748cd8d2632e6359118657d895bd65bac3bc0a364629697ad54e31",
+      "source": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-both-discounts.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-no-discounts.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "85a485c6bda52dafe934e55b7359cb7f65e7c0b8bc550a774151b204d63c0323",
+      "source": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-no-discounts.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-no-lines.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "fc616ae59c884000b87e768641e96019838101ba47926748603d86faa07dfa86",
+      "source": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-no-lines.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-order-only.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "8a8df77afc4a9f033274c1b6bdc661ca2b00105396bea3ee277397ffe4a36be6",
+      "source": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-order-only.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-product-only.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "9ad2fade41f00f5aa13c9f5d4dc7106afc20c5e152d23ca7443a6415042025d1",
+      "source": "apps/admin/extensions/discount-rules/tests/fixtures/cart-lines-product-only.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/discount-rules/tests/fixtures/delivery-options-no-delivery-groups.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "7169ff45d1d9043934455adc66e05cca48251ee1d8e87354b32fdb82b5f5a747",
+      "source": "apps/admin/extensions/discount-rules/tests/fixtures/delivery-options-no-delivery-groups.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/discount-rules/tests/fixtures/delivery-options-no-discounts.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "c53a1ebd0f36f90c791724f969bada8b3b511993fcecfba122d8f1d8bba258a5",
+      "source": "apps/admin/extensions/discount-rules/tests/fixtures/delivery-options-no-discounts.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/discount-rules/tests/fixtures/delivery-options-shipping-discount.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "68cf77593732b99a352c030edf96c3cee561ee3a8e71759b498c5eb97f1f9d0e",
+      "source": "apps/admin/extensions/discount-rules/tests/fixtures/delivery-options-shipping-discount.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/payment-rules/tests/default.test.js",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "428497151736f5af4b8697df48a962a354ae0f5075152411c2c2a090d322dae4",
+      "source": "apps/admin/extensions/payment-rules/tests/default.test.js",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/admin/extensions/payment-rules/tests/fixtures/no-operations.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "38c9aac069319acdcd99e2e0119bf1d0be86572589116539cefa2be9581fe7ae",
+      "source": "apps/admin/extensions/payment-rules/tests/fixtures/no-operations.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/storefront/app/components/sections/home-sections.test.tsx",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "b79436e9d8a968cfffab08a9588e15fffb2ebf98676f3986c6a8d0a2f8cdf897",
+      "source": "apps/storefront/app/components/sections/home-sections.test.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "packages/commerce/client.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "7d6ccfde038bd8fa4ef3969230fb40d77c9aff4f08011ee74589a5e347330de1",
+      "source": "packages/commerce/client.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "packages/commerce-core/src/home-layout.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "964afa035bb1de5c0c858ddc63cd2078680376d8ba15379f2c35bf32eeaf4bf1",
+      "source": "packages/commerce-core/src/home-layout.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "packages/commerce-core/src/index.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "1f10fb899c313259463ffe29a5ef7b50e66add842b1540212f21c85a3672c9f4",
+      "source": "packages/commerce-core/src/index.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "packages/commerce-core/src/settings.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "757d7e9c42176688912ba87b6613fdcccad794171b01265a2701db5898d1ca59",
+      "source": "packages/commerce-core/src/settings.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "packages/components/scripts/smoke.tsx",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "9b858dc80f7808f0ca98995e16cd9e0081dc608f1ddaf5b94911b3da03380db2",
+      "source": "packages/components/scripts/smoke.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "scripts/storefront-smoke.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e8b32f79243761009fc6f20316f1a46c6fa2692a25abcb743223c784c8f0302e",
+      "source": "scripts/storefront-smoke.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/client-readiness/cart-session.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "f4a1cb3e69b3a84b7487dbabadf3da584f21febdb5c6b5c6ecdcefd63e2463a3",
+      "source": "tests/client-readiness/cart-session.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/client-readiness/runtime.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "6c58bc644ba2c092a81b0e41882762378ded9e97b6fa1acc3a1fd45242134c71",
+      "source": "tests/client-readiness/runtime.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/client-readiness/settings-lock.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "ad6454015dd1abc18c4a215847030ca348bb2d7cca1d9b2f8196be472dcc89a4",
+      "source": "tests/client-readiness/settings-lock.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/client-readiness/settings-persistence.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e684cc39083270aeb74a86c54af40d07d991e27e6ff05a71d98b27a363759271",
+      "source": "tests/client-readiness/settings-persistence.test.ts",
+      "verified": false
+    }
+  ]
+}

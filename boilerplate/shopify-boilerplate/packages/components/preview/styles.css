@@ -1,0 +1,29 @@
+@import "../../../apps/storefront/node_modules/tailwindcss/index.css";
+@import "../src/styles.css";
+@source "../src";
+@source "./main.tsx";
+@source "./expansion.tsx";
+body { margin: 0; font-family: system-ui; background: #f7f7f5; color: #17231d; }
+.preview-controls { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; }
+.preview-controls label { display: grid; gap: .25rem; }
+.preview-scope { margin: 1rem; padding: 1rem; background: var(--ui-background); color: var(--ui-foreground); }
+.preview-scope > section { margin-block-end: 2rem; }
+.expansion-preview { display: grid; gap: 2rem; margin: 1rem; }
+.expansion-preview > [data-composition] { display: grid; gap: 2rem; min-width: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--ui-canvas); color: var(--ui-foreground); }
+.expansion-preview > [data-composition] > h2,
+.expansion-preview > [data-composition] > p { margin: 0; max-width: 70ch; }
+.expansion-preview [data-composition="playful"] {
+  --ui-primary: #6b2780;
+  --ui-primary-foreground: #fff;
+  --ui-accent: #f7d4ed;
+  --ui-accent-foreground: #52175f;
+  --ui-radius: 1rem;
+  --ui-radius-card: 1.5rem;
+  --ui-radius-xl: 2rem;
+  --ui-font-heading: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --ui-section-space: 3rem;
+}
+.expansion-preview [data-composition="editorial"] {
+  --ui-section-space: 4rem;
+}
+.expansion-preview form > label > input { min-height: 44px; border-color: var(--ui-input); background: var(--ui-background); color: var(--ui-foreground); }

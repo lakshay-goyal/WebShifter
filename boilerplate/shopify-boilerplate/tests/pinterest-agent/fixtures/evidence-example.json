@@ -1,0 +1,16 @@
+{
+  "product_evidence": {
+    "PRODUCT_ID": {
+      "image_rights_verified": false,
+      "landing_page_verified_at": null
+    }
+  },
+  "board_ids_by_category": {},
+  "launch_setup_evidence": [],
+  "setup_evidence": {},
+  "launch_research": [],
+  "keywords": [],
+  "performance": [],
+  "orders": [],
+  "orders_coverage_complete": false
+}

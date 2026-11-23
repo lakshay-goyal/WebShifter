@@ -1,0 +1,21 @@
+[[extensions]]
+name = "Workflow Action"
+handle = "workflow-action"
+type = "flow_action"
+
+description = "Unconfigured service scaffold. Configuration is rejected until a client service is implemented."
+runtime_url = "/api/flow-action"
+validation_url = "/api/flow-action"
+
+[settings]
+
+  [[settings.fields]]
+  type = "customer_reference"
+  required = true
+
+  [[settings.fields]]
+  type = "single_line_text_field"
+  key = "your-field-key"
+  name = "Display name"
+  description = "A description of my field"
+  required = true

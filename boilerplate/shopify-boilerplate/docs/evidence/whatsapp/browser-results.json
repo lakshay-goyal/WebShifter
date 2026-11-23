@@ -1,0 +1,10 @@
+{
+  "component": "actual Shopify route markup and shared editor",
+  "authentication": "mocked local boundary; not a Shopify installation",
+  "persistence": "real SQLite and production draft/publish service",
+  "bodySaveReload": true,
+  "routingSaveReload": true,
+  "publishedPreviewUsesEditedRoute": true,
+  "mobileOverflow": false,
+  "pageErrors": []
+}

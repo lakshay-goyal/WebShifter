@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness editability",
+  "type": "object",
+  "required": [
+    "fields"
+  ],
+  "properties": {
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "requirement_id",
+          "source_of_truth",
+          "admin_surface",
+          "read_paths",
+          "kind",
+          "surfaces"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_of_truth": {
+            "type": "string",
+            "minLength": 1
+          },
+          "admin_surface": {
+            "type": "string",
+            "minLength": 1
+          },
+          "read_paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "kind": {
+            "enum": [
+              "content",
+              "design",
+              "asset",
+              "commerce",
+              "service",
+              "navigation",
+              "localization"
+            ]
+          },
+          "verification": {
+            "type": "object",
+            "properties": {
+              "admin_roundtrip": {
+                "type": "string",
+                "minLength": 1
+              },
+              "visual_regression": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "surfaces": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "web",
+                "admin",
+                "ios",
+                "android",
+                "api",
+                "background",
+                "external"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "forbidden_literals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "line",
+          "category",
+          "reason",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "category": {
+            "const": "engineering-invariant"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Your checkout is waiting: {{ checkout.recovery_url | url }}
+Unsubscribe: {{ unsubscribe_url | url }}

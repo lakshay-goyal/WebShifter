@@ -1,0 +1,295 @@
+import { recordAuthenticatedCartEvent, type EmailCart } from "~/lib/email-automation";
+import { parseStoreSettings, settingsCss } from "@agency/commerce-core";
+import type { I18nConfig } from "@shopify/hydrogen";
+import { loadStoreSettings, settingsContext } from "~/lib/settings";
+import { handleShopifyRedirects, handleShopifyRoutes } from "@shopify/hydrogen";
+import { ShopifyScripts } from "@shopify/hydrogen/react";
+import type { ReactNode } from "react";
+import {
+  isRouteErrorResponse,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useNavigate,
+  useRouteLoaderData,
+} from "react-router";
+
+import {
+  CartAnalyticsTracker,
+  PageViewedTracker,
+} from "~/components/AnalyticsTrackers";
+import { AnnouncementBar } from "~/components/AnnouncementBar";
+import { CartDrawer } from "~/components/CartDrawer";
+import { Footer } from "~/components/Footer";
+import { Header } from "~/components/Header";
+import { SearchDrawer } from "~/components/SearchDrawer";
+import { PageContainer } from "~/components/ui";
+import { CartProvider } from "~/lib/cart";
+import { cartHandlers, cartReaderContext } from "~/lib/cart-handlers";
+import { parseMoneyAmount } from "~/lib/checkout";
+import {
+  createRequestCustomerAccount,
+  customerAccountContext,
+} from "~/lib/customer-account";
+import { envContext } from "~/lib/env";
+import { predictiveSearchHandlers } from "~/lib/predictive-search-handlers";
+import { loadRootLayout } from "~/lib/root-layout";
+import { routeTemplates } from "~/lib/route-templates";
+import { createEphemeralSessionManager } from "~/lib/session";
+import {
+  analyticsConsent,
+  resolveShopIdentity,
+  storefrontConfig,
+  shouldUseMockShop,
+} from "~/lib/shop";
+import {
+  createRequestStorefrontClient,
+  storefrontClientContext,
+  storefrontRequestContext,
+} from "~/lib/storefront";
+
+import type { Route } from "./+types/root";
+
+import appStylesHref from "./app.css?url";
+
+export const links: Route.LinksFunction = () => [
+  { rel: "stylesheet", href: appStylesHref },
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+];
+
+export const middleware: Route.MiddlewareFunction[] = [
+  async ({ context, request }, next) => {
+    const env = context.get(envContext);
+    let storefrontClient = createRequestStorefrontClient(
+      request,
+      env,
+      context.cache,
+      context.waitUntil,
+    );
+    const settings = shouldUseMockShop(env)
+      ? parseStoreSettings({})
+      : await loadStoreSettings(storefrontClient);
+    const i18n = {
+      country: settings.country,
+      language: settings.language,
+    } as I18nConfig;
+    storefrontClient = createRequestStorefrontClient(
+      request,
+      env,
+      context.cache,
+      context.waitUntil,
+      i18n,
+    );
+    context.set(settingsContext, settings);
+    const requestContext = storefrontClient.requestContext;
+    const customerAccount = await createRequestCustomerAccount(
+      request,
+      env,
+      requestContext,
+    );
+    const sessionManager =
+      customerAccount?.customerAccount.sessionManager ??
+      createEphemeralSessionManager(request);
+
+    const selectedCartHandlers = customerAccount?.cartHandlers ?? cartHandlers;
+    context.set(cartReaderContext, () => selectedCartHandlers.get({
+      storefrontClient,
+      request,
+      ...{sessionManager, requestContext},
+    }));
+
+    const shopifyRoute = handleShopifyRoutes({
+      request,
+      requestContext,
+      sessionManager,
+      storefrontClient,
+      routeTemplates,
+      handlers: customerAccount
+        ? [
+            customerAccount.cartHandlers,
+            predictiveSearchHandlers,
+            customerAccount.handlers,
+          ]
+        : [cartHandlers, predictiveSearchHandlers],
+    });
+
+    if (shopifyRoute) {
+      const response = await shopifyRoute;
+      // Hydrogen owns cart validation and mutation results. Observe successful JSON responses only.
+      if (env.EMAIL_AUTOMATION_APP_URL && request.method === "POST" && new URL(request.url).pathname === "/api/cart" && response.ok && response.headers.get("content-type")?.includes("application/json")) {
+        context.waitUntil((async () => {
+          const result = await response.clone().json() as { cart?: EmailCart; userErrors?: unknown[]; errors?: unknown[] };
+          if (result.cart && !result.userErrors?.length && !result.errors?.length) await recordAuthenticatedCartEvent(env, request, customerAccount?.customerAccount || null, result.cart, "cart.updated");
+        })().catch(() => console.error("Email cart event was not recorded")));
+      }
+      return response;
+    }
+
+    context.set(storefrontClientContext, storefrontClient);
+    context.set(storefrontRequestContext, requestContext);
+    context.set(
+      customerAccountContext,
+      customerAccount?.customerAccount ?? null,
+    );
+
+    const response = await next();
+    const sessionHeaders = new Headers(
+      (await sessionManager.commit?.()) ?? undefined,
+    );
+    for (const [name, value] of sessionHeaders)
+      response.headers.append(name, value);
+    if (response.status === 404) {
+      const redirect = await handleShopifyRedirects({
+        request,
+        storefrontClient,
+        routeTemplates,
+      });
+
+      if (redirect) return redirect;
+    }
+
+    requestContext.applyResponseHeaders(response.headers);
+    response.headers.set("Cache-Control", "no-store");
+    return response;
+  },
+];
+
+export async function loader({ context, request }: Route.LoaderArgs) {
+  const env = context.get(envContext);
+  const storefrontClient = context.get(storefrontClientContext);
+  const settings = context.get(settingsContext);
+  const [cartResult, layout] = await Promise.all([
+    context.get(cartReaderContext)(),
+    loadRootLayout(storefrontClient, {
+      mainMenu: settings.main_menu,
+      footerMenu: settings.footer_menu,
+    }),
+  ]);
+
+  return {
+    settings,
+    cartData: cartResult.data,
+    navigation: layout.navigation,
+    footerNavigation: layout.footerNavigation,
+    shopInfo: settings.logo_url
+      ? {
+          ...layout.shopInfo,
+          logo: {
+            url: settings.logo_url,
+            altText: settings.logo_alt,
+            width: null,
+            height: null,
+          },
+        }
+      : layout.shopInfo,
+    shopIdentity: resolveShopIdentity(env, layout.shopId),
+    currency: layout.currency,
+    freeShippingThreshold: parseMoneyAmount(
+      settings.free_shipping_threshold,
+      layout.currency,
+    ),
+  };
+}
+
+export function Layout({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
+  // Absent when the root loader failed (error page only).
+  const rootData = useRouteLoaderData<typeof loader>("root");
+
+  return (
+    <html
+      lang={rootData?.settings.language.toLowerCase() ?? "en"}
+      style={rootData ? settingsCss(rootData.settings) : undefined}
+    >
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {rootData ? (
+          <ShopifyScripts
+            i18n={
+              {
+                country: rootData.settings.country,
+                language: rootData.settings.language,
+                currency: rootData.currency,
+              } as I18nConfig & { currency: string }
+            }
+            shop={rootData.shopIdentity.scriptShop}
+            analytics={{ channel: rootData.shopIdentity.analyticsShop.channel }}
+            shopifyAnalytics={rootData.shopIdentity.shopifyAnalytics}
+            consent={analyticsConsent}
+            navigate={navigate}
+            routes={routeTemplates}
+          />
+        ) : null}
+        <Meta />
+        <Links />
+      </head>
+      <body className="bg-canvas text-on-surface font-body flex min-h-svh flex-col antialiased">
+        <a
+          href="#main-content"
+          className="focus-visible:bg-interactive focus-visible:text-interactive-text sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:start-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded focus-visible:px-4 focus-visible:py-2"
+        >
+          Skip to content
+        </a>
+        {children}
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App({ loaderData }: Route.ComponentProps) {
+  return (
+    <CartProvider initialData={loaderData.cartData}>
+      <PageViewedTracker />
+      <CartAnalyticsTracker />
+      <AnnouncementBar text={loaderData.settings.announcement} />
+      <Header
+        shopInfo={loaderData.shopInfo}
+        navigation={loaderData.navigation}
+      />
+      <Outlet />
+      <Footer
+        shopInfo={loaderData.shopInfo}
+        settings={loaderData.settings}
+        navigation={loaderData.footerNavigation}
+      />
+      <CartDrawer freeShippingThreshold={loaderData.freeShippingThreshold} />
+      <SearchDrawer />
+    </CartProvider>
+  );
+}
+
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  let message = "Oops!";
+  let details = "An unexpected error occurred.";
+  let stack: string | undefined;
+
+  if (isRouteErrorResponse(error)) {
+    message = error.status === 404 ? "404" : "Error";
+    details =
+      error.status === 404
+        ? "The requested page could not be found."
+        : error.statusText || details;
+  } else if (import.meta.env.DEV && error && error instanceof Error) {
+    details = error.message;
+    stack = error.stack;
+  }
+
+  return (
+    <main id="main-content" tabIndex={-1} className="flex-1">
+      <PageContainer className="py-12">
+        <h1 className="type-display text-on-surface">{message}</h1>
+        <p className="text-on-surface-secondary mt-4">{details}</p>
+        {stack ? (
+          <pre className="border-border mt-6 w-full overflow-x-auto rounded border p-4 text-sm">
+            <code>{stack}</code>
+          </pre>
+        ) : null}
+      </PageContainer>
+    </main>
+  );
+}

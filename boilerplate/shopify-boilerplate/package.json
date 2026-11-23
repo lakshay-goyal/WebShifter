@@ -1,0 +1,42 @@
+{
+  "name": "shopify-agency-starter",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "apps/admin/extensions/*"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check:design-system": "node scripts/check-design-system-parity.mjs && bun run --cwd packages/components test:contracts",
+    "harness": "python3 .agents/harness/cli.py",
+    "harness:scan": "python3 .agents/harness/cli.py scan",
+    "harness:find": "python3 .agents/harness/inventory.py --find",
+    "harness:check": "python3 .agents/harness/validate_pack.py",
+    "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
+    "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
+    "test:client-readiness": "bun test tests/client-readiness && python3 tests/client-readiness/test_admin_database.py",
+    "harness:design": "python3 .agents/harness/cli.py validate-design",
+    "harness:readiness": "python3 .agents/harness/cli.py validate-readiness",
+    "harness:content": "python3 .agents/harness/cli.py inventory-content",
+    "harness:quality": "python3 .agents/harness/cli.py validate-quality",
+    "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design",
+    "code:map": "node scripts/show-repository-code-map.mjs",
+    "code:find": "node scripts/show-repository-code-map.mjs --find",
+    "preview:dashboard": "bun scripts/dashboard-preview/server.ts"
+  },
+  "devDependencies": {
+    "@shopify/cli": "5.0.1",
+    "@types/node": "26.6.6",
+    "turbo": "2.11.10",
+    "typescript": "7.0.2"
+  }
+}

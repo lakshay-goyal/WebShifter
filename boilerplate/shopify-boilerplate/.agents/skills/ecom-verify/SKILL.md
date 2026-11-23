@@ -1,0 +1,57 @@
+---
+name: ecom-verify
+description: Verify Shopify customer journeys, selected services, responsive/native surfaces and dashboard-driven changes.
+---
+
+# ecom-verify — Shopify
+
+Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Read only the relevant records from `context/knowledge/` before opening source.
+
+Create context/verification.json mapping each selected requirement to current evidence. Run applicable platform checks, then browser catalog/search -> product/variant -> cart -> test checkout -> persisted order and selected account/notification flows. Verify failure paths, stock, discounts, locale/currency, guest/authenticated isolation and provider callbacks where scoped.
+
+Verify every selected non-commerce service through its real boundary: actual email arrival, CRM receipt, automation effect, consent/network behavior, webhook duplicate/retry, reporting, or other PRD criteria. For each editability binding require source/manifest review, integration mutation/readback and dashboard edit/publish/refresh/revert without deploy; cover brand tokens, media and layout as well as text. Include representative mobile/tablet/desktop and native device evidence when selected.
+
+Store sanitized commands, screenshots, logs, versions and fingerprints in context/evidence. Distinguish passed/failed/blocked/skipped/not_applicable. Mock checkout cannot prove a real order; hidden external design-system skip cannot count as parity. Missing provider/device evidence blocks affected readiness.
+
+## Packaging and completion
+
+Complexity: **complex**. Suggested supporting subfolders: **2–3 (up to 4 only when each has a concrete use)**. Apply the shared folder/worker guidance in WORKFLOW.md.
+
+
+Execution protocol: read [workflow v2](../../harness/WORKFLOW.md) for exact output contracts and evidence commands. Use task-scoped slice history, preserve answers and immutable proof, and refresh current acceptance after integration.
+Write `context/acceptance.json` listing every selected requirement, surface and service plus current task acceptance_evidence. Historical red logs remain at their original revision.
+
+Client design requirement: follow [DESIGN.md](../../harness/DESIGN.md).
+Capture audience and product genre separately from evidence-based gender relevance;
+justify brand choices beyond color and use real component parameters/tokens/slots.
+Preserve the approved direction through implementation; review actual responsive
+UI and states using the named evidence checks before delivery.
+
+## Launch input and final-media acceptance
+
+Run `bun run harness:readiness --launch` as well as the existing evidence gates;
+prototype targets and unresolved declared essentials cannot pass final acceptance.
+Review completeness against all selected requirements: `blocks_launch: false` is
+not a way to waive an essential. Recheck rendered crops, type, layouts and loading
+behavior after replacing provisional media. The record validator establishes source
+integrity and declared readiness only; inspect actual assets, approvals and provider
+results before accepting their claims.
+
+## Commit suggestion
+
+End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.
+Derive the message from files actually changed in this step:
+
+```sh
+git commit -m "ecom-verify: <short imperative summary>"
+```
+
+Keep it to one line, imperative mood, skill-scoped. Mention the key changed paths just above the block when helpful.
+
+
+## Generated output quality
+
+Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
+contracts, evidence formats, platform-neutral rubric and current limitations.
+
+Run `bun run harness:quality --phase implementation` and `--phase review` as well as existing platform/editability/launch checks. Exercise exact route × viewport × state coverage, long/empty/error cases, filter reset/back, full rich content, product data/media projection, control geometry, computed fonts/contrast, keyboard/focus/zoom, crops and real admin propagation. Unit tests and screenshot hashes are separate from actual visual review; missing browser/provider evidence cannot become passed.

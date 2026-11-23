@@ -1,0 +1,17 @@
+{
+  "apps/admin/app/lib/email-delivery-settings.ts": "237b95ebf9bb40769e06367f2cb66d356fae1f3d2e4fa4f6336f9297f0d3caf9",
+  "apps/admin/app/lib/email-editor-model.ts": "d4ca1b854a34cac98ee55277121e2242b214baf7659eda31786c776ef14afae0",
+  "apps/admin/app/lib/email-editor-store.server.ts": "8f00dc2f321538cdb1e51aa77b79f85427b0595b61f3e494aa875995c1f03f66",
+  "apps/admin/app/lib/email-editor/ui.d.mts": "98c2a2c65be11716d64d22e5e1fbff9453d0e72c81d5a3194f7e28957c956ee4",
+  "apps/admin/app/lib/email-editor/ui.mjs": "a12f1ad09e2ccec9d1c212b9833b07a1ea4110248d988937dd4ccddd3a8ffe1c",
+  "apps/admin/app/routes/app.email-editor.tsx": "29cd1fdda5e5a4cae014ead8f16c82aa8051ad68725b35ead605eac8690a2433",
+  "apps/admin/prisma/migrations/20261122000000_email_editor/migration.sql": "5b50223c7e91328b3f5078e2ebd319cdf4d386d425ed9b61c2528fb68bba0415",
+  "tests/email-automation/email-editor-model.test.ts": "778e2c1cc728c58ba67527d1101e7eb9bd466d55aae090cedfd28d80c4b9ddd4",
+  "apps/admin/app/lib/email-automation-package.ts": "05c7e64933f02472f28c9aa15a821fabd2f74f16c8888f1cb4ee0656d76d175a",
+  "apps/admin/app/lib/email-automation.server.ts": "c8baf68ae31f0f66ba2a5c627d97430f5e59ddaf5e89211d92f40dade7883101",
+  "apps/admin/app/routes/app.email-automation.tsx": "b9fa7a9a05c1884000d6558e68ec6df38c3d6628d5b6cf2df2be3700dfa2517e",
+  "apps/admin/app/routes/app.tsx": "79070552b10d8eed8ea5d55b7b1e907de0bf7005fafd96c0c09be2d9a4f3c542",
+  "apps/admin/app/routes/webhooks.shop.redact.tsx": "0625fa5d9d2db0c553ae143fb963e6d9d9392184a015a2b900e199e55e48dd3e",
+  "apps/admin/prisma/schema.prisma": "1b33b1b715035b6422fce69dea7adb50486f080c5cb010236d8a49f907871ab4",
+  "tests/email-automation/email-automation-runtime.test.ts": "df16d6ff0cbdf1b228ce3d182bdbedd98467e1fda220c23580816a0b6ba1cd6d"
+}

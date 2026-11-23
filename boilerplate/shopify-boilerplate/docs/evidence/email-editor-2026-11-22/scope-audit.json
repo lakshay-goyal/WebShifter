@@ -1,0 +1,21 @@
+{
+  "baseline": "Working tree at start of email-editor task",
+  "changedExistingFiles": [
+    "AGENTS.md",
+    "apps/admin/app/lib/email-automation-package.ts",
+    "apps/admin/app/lib/email-automation.server.ts",
+    "apps/admin/app/routes/app.email-automation.tsx",
+    "apps/admin/app/routes/app.tsx",
+    "apps/admin/app/routes/webhooks.shop.redact.tsx",
+    "apps/admin/prisma/schema.prisma",
+    "docs/email-automation.md",
+    "docs/email-runtime-profile.md",
+    "shopify-vault/01-Repository/Capability Matrix.md",
+    "shopify-vault/01-Repository/Email Automation Runtime.md",
+    "shopify-vault/index.md",
+    "shopify-vault/log.md",
+    "tests/email-automation/email-automation-runtime.test.ts"
+  ],
+  "sourceHashes": "source-hashes.json",
+  "unrelatedBaselineFilesOverwritten": false
+}
