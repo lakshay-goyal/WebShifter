@@ -10,3 +10,6 @@
 /boilerplate/*
 !/boilerplate/wordpress-boilerplate/
 !/boilerplate/shopify-boilerplate/
+!/boilerplate/usage.md
+!/boilerplate/create-client.sh
+!/boilerplate/tests/
