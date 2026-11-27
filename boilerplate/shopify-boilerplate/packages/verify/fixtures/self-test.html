@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify toolchain self-test</title>
+<style>
+  body{margin:0;font-family:Georgia,serif;color:#1d1a16;background:#f4efe6}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#1d1a16;color:#f4efe6}
+  header button{font:inherit;background:none;color:inherit;border:1px solid currentColor;padding:8px 12px}
+  header button:focus-visible{outline:3px solid #e0a33b;outline-offset:2px}
+  .hero{min-height:420px;display:grid;place-items:end start;padding:32px;background:linear-gradient(135deg,#7a3e1d,#e0a33b 45%,#2f5d50);color:#fff}
+  .hero h1{font-size:clamp(40px,8vw,96px);line-height:.95;margin:0;max-width:12ch}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;padding:24px}
+  .tile{height:200px;border-radius:4px}
+  .tile:nth-child(1){background:radial-gradient(circle at 30% 30%,#f7d9a8,#7a3e1d)}
+  .tile:nth-child(2){background:repeating-linear-gradient(45deg,#2f5d50 0 12px,#3f7a69 12px 24px)}
+  .tile:nth-child(3){background:conic-gradient(from 90deg,#e0a33b,#7a3e1d,#2f5d50,#e0a33b)}
+  footer{padding:24px;background:#2f5d50;color:#f4efe6}
+</style>
+<header><strong>Self-test atelier</strong><button aria-expanded="false" aria-controls="menu" data-quality-action="menu" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')">Menu</button></header>
+<main>
+  <section class="hero" data-section="hero"><h1>Hand-thrown stoneware for slow mornings</h1></section>
+  <section class="grid" data-section="collection"><div class="tile"></div><div class="tile"></div><div class="tile"></div></section>
+</main>
+<footer>Synthetic toolchain fixture; not client content.</footer>
+</html>

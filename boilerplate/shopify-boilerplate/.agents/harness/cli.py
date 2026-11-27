@@ -425,6 +425,52 @@ def validate_quality(root,phase='design',approved=False):
     try:return quality_module().validate(root,phase,source_fingerprint=fingerprint(root),input_fingerprint=input_fingerprint(root),approved=approved)
     except (ValueError,OSError,KeyError,TypeError,AttributeError) as exc:raise HarnessError('quality acceptance: '+str(exc)) from exc
 
+def approval_token(prompt='Approval token: '):
+    """The approver's secret comes from outside the agent run: a TTY prompt or AGENCY_APPROVAL_TOKEN (CI secret)."""
+    token=os.environ.get('AGENCY_APPROVAL_TOKEN','')
+    if token: return token,'env'
+    if not sys.stdin.isatty(): raise HarnessError('human approval needs a TTY prompt or AGENCY_APPROVAL_TOKEN; an agent cannot type approval into JSON')
+    import getpass
+    return getpass.getpass(prompt),'tty'
+
+def record_approval(root,reviewer,subjects,out):
+    q=quality_module();root=Path(root);target=inside(root,out)
+    if not target.is_relative_to((root/'context/evidence').resolve()): raise HarnessError('approval records live under context/evidence')
+    if not reviewer or not reviewer.strip() or not subjects: raise HarnessError('approval needs --reviewer and at least one subject hash')
+    token,method=approval_token()
+    if len(token)<12: raise HarnessError('approval token must be at least 12 characters')
+    try:
+        token_sha=digest(token.encode())
+        if token_sha not in q.approver_hashes(root): raise HarnessError('approval token is not registered; the approver runs register-approver once (or CI sets AGENCY_APPROVER_SHA256)')
+        record=q.sign_record({'schema_version':1,'client_id':read_json(root/'context/project.json')['client_id'],'recorded_at':now(),'actor_kind':'human','reviewer':reviewer.strip(),'status':'approved','subject_hashes':sorted(set(subjects)),'approval_token_sha256':token_sha,'method':method},q.runner_key(root),'approval')
+    except ValueError as exc: raise HarnessError(str(exc)) from exc
+    atomic_json(target,record);return {'outcome':'approved','path':out,'subjects':record['subject_hashes'],'method':method}
+
+def register_approver(root,name):
+    q=quality_module()
+    if not sys.stdin.isatty(): raise HarnessError('register-approver is interactive only; in CI set AGENCY_APPROVER_SHA256 to the token hash instead')
+    token,_=approval_token('New approval token: ')
+    if os.environ.get('AGENCY_APPROVAL_TOKEN'): raise HarnessError('unset AGENCY_APPROVAL_TOKEN before registering an approver')
+    import getpass
+    if len(token)<12 or getpass.getpass('Repeat token: ')!=token: raise HarnessError('tokens differ or are shorter than 12 characters')
+    path=Path(os.environ.get(q.APPROVERS_FILE_ENV) or q.config_dir()/'approvers.json').expanduser()
+    if path.resolve().is_relative_to(Path(root).resolve()): raise HarnessError('approver registry must live outside the client repository')
+    data=read_json(path) if path.is_file() else {'approvers':[]}
+    data['approvers'].append({'name':name,'token_sha256':digest(token.encode()),'registered_at':now()})
+    atomic_json(path,data);os.chmod(path,0o600)
+    return {'outcome':'registered','registry':str(path),'token_sha256':data['approvers'][-1]['token_sha256']}
+
+def init_runner_key(root):
+    import secrets
+    q=quality_module();path=Path(os.environ.get(q.RUNNER_KEY_FILE_ENV) or q.config_dir()/'runner.key').expanduser()
+    if path.resolve().is_relative_to(Path(root).resolve()): raise HarnessError('runner key must live outside the client repository')
+    if path.exists(): raise HarnessError('runner key already exists: '+str(path))
+    path.parent.mkdir(parents=True,exist_ok=True)
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+    key=secrets.token_hex(32).encode()
+    with os.fdopen(fd,'wb') as stream: stream.write(key+b'\n')
+    return {'outcome':'created','path':str(path),'key_id':q.key_id(key)}
+
 def validate_design_contract(root, implemented=False):
     """Validate design accountability, not visual quality; evidence review supplies that."""
     root=Path(root)
@@ -883,6 +929,11 @@ def main(argv=None):
     quality=sub.add_parser('validate-quality')
     quality.add_argument('--phase',choices=['catalog','design','implementation','review'],default='implementation')
     quality.add_argument('--approved',action='store_true',help='Require actual human design approval; passed design checkpoints always require it')
+    p=sub.add_parser('approve',help='Record a token-backed human approval (TTY prompt or AGENCY_APPROVAL_TOKEN)')
+    p.add_argument('--reviewer',required=True);p.add_argument('--design',action='store_true',help='Approve the current quality-plan.json hash')
+    p.add_argument('--subject-hash',action='append',default=[]);p.add_argument('--out')
+    p=sub.add_parser('register-approver',help='Interactively register an approver token hash outside the repository');p.add_argument('--name',required=True)
+    p=sub.add_parser('runner-key',help='Create the capture/judge runner signing key outside the repository');p.add_argument('--init',action='store_true',required=True)
     content=sub.add_parser('inventory-content')
     content.add_argument('--refresh',action='store_true',help='Preserve unchanged dispositions, archive prior ledger and reset changed inputs to pending')
     p=sub.add_parser('audit-editability');p.add_argument('--strict',action='store_true')
@@ -902,6 +953,14 @@ def main(argv=None):
             path=Path(__file__).with_name('inventory.py');spec=importlib.util.spec_from_file_location('harness_inventory',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             with state_lock(root): result=module.scan(root)
         elif args.command=='validate-quality':result=validate_quality(root,args.phase,approved=args.approved)
+        elif args.command=='approve':
+            subjects=list(args.subject_hash)
+            if args.design: subjects.append(digest((root/quality_module().PLAN).read_bytes()))
+            out=args.out or ('context/evidence/quality/design-approval.json' if args.design else None)
+            if not out: raise HarnessError('approve needs --out unless --design is used')
+            result=record_approval(root,args.reviewer,subjects,out)
+        elif args.command=='register-approver': result=register_approver(root,args.name)
+        elif args.command=='runner-key': result=init_runner_key(root)
         elif args.command=='inventory-content':
             with state_lock(root):
                 q=quality_module();dest=inside(root,q.COVERAGE)

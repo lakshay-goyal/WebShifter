@@ -1,19 +1,37 @@
 """Source-to-screen and design acceptance. Validates evidence; never invents approval or runs a browser."""
 from pathlib import Path
+from collections import Counter
 import copy
 import datetime as dt
 import hashlib
+import hmac
+from itertools import accumulate
 import json
 import math
+import os
 import re
+import struct
+import zlib
 from urllib.parse import urlparse
 
 PLAN = 'context/design/quality-plan.json'
 COVERAGE = 'context/catalog/coverage.json'
 OBSERVATIONS = 'context/evidence/quality/observations.json'
 REVIEW = 'context/evidence/quality/review.json'
-WEIGHTS = {'references':15,'brand':10,'home':10,'discovery':10,'product':20,'media':10,'content':10,'responsive':5,'behavior':5,'editability':5}
-CRITICAL = {'references','product','media','content'}
+JUDGE = 'context/evidence/quality/judge.json'
+SIMILARITY = 'context/evidence/quality/starter-similarity.json'
+WEIGHTS = {'art_direction':15,'distinctiveness':10,'references':10,'brand':5,'home':5,'discovery':5,'product':15,'media':10,'content':10,'responsive':5,'behavior':5,'editability':5}
+CRITICAL = {'art_direction','distinctiveness','references','product','media','content'}
+# Visual categories come only from the signed, context-free visual judge (packages/verify/visual-judge.mjs).
+JUDGE_OWNED = {'art_direction','distinctiveness','references','brand'}
+JUDGE_CATEGORIES = ('distinctiveness','industry_fit','reference_translation','typography','imagery','rhythm')
+TEMPLATE_SIGNS = ('starter_hero_composition','starter_section_order','default_palette','default_typography','placeholder_or_stock_imagery','generic_copy','uniform_card_grid','unchanged_header_footer','default_spacing_rhythm','no_signature_moment')
+SIMILARITY_POLICY = {'visual_max':0.9,'structure_max':0.92}
+MIN_CAPTURE = (360, 300)
+MAX_CAPTURE_PIXELS = 60_000_000
+DECODE_BUDGET = 6_000_000
+RUNNER_KEY_ENV, RUNNER_KEY_FILE_ENV = 'AGENCY_RUNNER_KEY', 'AGENCY_RUNNER_KEY_FILE'
+APPROVER_ENV, APPROVERS_FILE_ENV = 'AGENCY_APPROVER_SHA256', 'AGENCY_APPROVERS_FILE'
 ROLES = {'home':{'hero','discovery','next_action'}, 'listing':{'results','filters','sort','empty'},
          'product':{'media','summary','details','next_action'}, 'article':{'introduction','sections','next_action'},
          'form':{'introduction','form','feedback'}, 'cart':{'lines','summary','empty'},
@@ -150,8 +168,48 @@ def validate_coverage(root, implemented=False):
 def approval(root,ref,subjects):
     record=read(artifact(root,ref,prefix='context/evidence/',suffixes={'.json'}));identity(root,record);stamp(record)
     need(record.get('status')=='approved' and record.get('actor_kind')=='human' and text(record.get('reviewer')),'actual dated human approval record required')
+    # A typed actor_kind is paperwork. The record must come from `cli.py approve`, which takes a token
+    # from outside the run (TTY prompt or AGENCY_APPROVAL_TOKEN) and is signed with the runner key.
+    token=record.get('approval_token_sha256')
+    need(isinstance(token,str) and re.fullmatch(r'[0-9a-f]{64}',token) is not None,'human approval needs an out-of-band approval token; run cli.py approve (TTY prompt or AGENCY_APPROVAL_TOKEN)')
+    need(token in approver_hashes(root),'approval token is not a registered approver token ('+APPROVER_ENV+' or approvers file)')
+    verify_signature(root,record,{'approval'},'human approval')
     need(set(subjects)<=set(record.get('subject_hashes',[])),'approval does not cover current design/value/asset')
     return record
+
+# ---- Runner signatures: evidence an agent can type is not evidence. ----
+def canonical(value):return json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
+def config_dir():return Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'agency'
+def outside_repo(root,path,label):
+    need(not Path(path).expanduser().resolve().is_relative_to(Path(root).resolve()),label+' must live outside the client repository')
+def runner_key(root):
+    """HMAC key shared by the capture/judge/similarity runners: env var (CI secret) or a key file outside the repo."""
+    raw=os.environ.get(RUNNER_KEY_ENV,'').strip()
+    if raw:
+        need(len(raw)>=32,RUNNER_KEY_ENV+' must be at least 32 characters');return raw.encode()
+    path=Path(os.environ.get(RUNNER_KEY_FILE_ENV) or config_dir()/'runner.key').expanduser()
+    need(path.is_file(),'runner signing key unavailable; set '+RUNNER_KEY_ENV+' or run cli.py runner-key --init (the key never lives in context/)')
+    outside_repo(root,path,'runner key file')
+    key=path.read_bytes().strip();need(len(key)>=32,'runner key file must hold at least 32 bytes');return key
+def key_id(key):return digest(b'agency-runner-key:'+key)[:16]
+def mac(key,signer,record):
+    payload={k:v for k,v in record.items() if k!='signature'}
+    return hmac.new(key,canonical({'signer':signer,'record':payload}),hashlib.sha256).hexdigest()
+def sign_record(record,key,signer):
+    record={k:v for k,v in record.items() if k!='signature'}
+    record['signature']={'alg':'hmac-sha256','signer':signer,'key_id':key_id(key),'mac':mac(key,signer,record)};return record
+def verify_signature(root,record,signers,label):
+    sig=record.get('signature')
+    need(isinstance(sig,dict) and sig.get('alg')=='hmac-sha256' and sig.get('signer') in signers,label+' is not runner-signed; hand-written evidence is not accepted (see packages/verify/README.md)')
+    key=runner_key(root);need(sig.get('key_id')==key_id(key),label+' was signed with a different runner key')
+    need(isinstance(sig.get('mac'),str) and hmac.compare_digest(sig['mac'],mac(key,sig['signer'],record)),label+' runner signature mismatch; evidence was edited after it was signed')
+def approver_hashes(root):
+    found={x.strip().lower() for x in os.environ.get(APPROVER_ENV,'').split(',') if x.strip()}
+    path=Path(os.environ.get(APPROVERS_FILE_ENV) or config_dir()/'approvers.json').expanduser()
+    if path.is_file():
+        outside_repo(root,path,'approver registry')
+        found|={str(a.get('token_sha256','')).lower() for a in read(path).get('approvers',[]) if isinstance(a,dict)}
+    return {x for x in found if re.fullmatch(r'[0-9a-f]{64}',x)}
 
 def normalize(v):return ' '.join(str(v).split()).casefold()
 def schema_check(value,schema,path='parameters'):
@@ -194,7 +252,7 @@ def validate_plan(root,implemented=False,approved=False):
         for size in ['mobile','desktop']:need(number(font.get(size)) and font[size]>0,'missing typography size: '+role+' '+size)
     spacing=pre.get('spacing',[]);need(isinstance(spacing,list) and len(spacing)>=3 and all(number(x) and x>0 for x in spacing) and spacing==sorted(set(spacing)),'preflight needs ordered positive spacing scale')
     views=plan.get('viewports',[]);need(isinstance(views,list) and len(views)>=2 and len(views)==len({v.get('width') for v in views}),'unique quality viewports required')
-    need(all(isinstance(v,dict) and type(v.get('width')) is int and type(v.get('height')) is int and 240<=v['width']<=4000 and 240<=v['height']<=4000 for v in views),'invalid quality viewport')
+    need(all(isinstance(v,dict) and type(v.get('width')) is int and type(v.get('height')) is int and MIN_CAPTURE[0]<=v['width']<=4000 and MIN_CAPTURE[1]<=v['height']<=4000 for v in views),'invalid quality viewport (minimum %dx%d)'%MIN_CAPTURE)
     need(any(v['width']<=400 for v in views) and any(v['width']>=1280 for v in views),'quality plan needs narrow mobile and desktop views')
     for k in ['control_height','control_tolerance','normal_text_contrast','large_text_contrast']:
         need(number(pre.get(k)) and pre[k]>0,'preflight needs '+k)
@@ -255,7 +313,7 @@ def validate_plan(root,implemented=False,approved=False):
     if any(p['kind']=='product' for p in pages):need(all(categories[k]['applicable'] for k in ['product','media']),'selected product pages cannot waive product/media quality')
     if references.exists():need(categories['references']['applicable'],'reference inputs cannot waive reference quality')
     if any(p['kind']=='article' for p in pages):need(categories['content']['applicable'],'selected articles cannot waive content quality')
-    need(all(categories[k]['applicable'] for k in ['brand','content','responsive','behavior']),'web quality cannot waive brand/content/responsive/behavior')
+    need(all(categories[k]['applicable'] for k in ['brand','content','responsive','behavior','art_direction','distinctiveness']),'web quality cannot waive brand/content/responsive/behavior/art direction/starter distinctiveness')
     for kind,category in [('home','home'),('listing','discovery')]:
         if any(p['kind']==kind for p in pages):need(categories[category]['applicable'],'selected page category cannot be waived: '+category)
     editability=Path(root)/'context/design/editability.json'
@@ -270,10 +328,78 @@ def validate_plan(root,implemented=False,approved=False):
     return plan
 
 
+_IMAGES={}
+_MASKS={}
+def _add(a,b):
+    """Bytewise (a+b) mod 256 via big-int arithmetic (PNG Up filter) without a per-byte Python loop."""
+    n=len(a)
+    if n not in _MASKS:_MASKS[n]=(int.from_bytes(b'\x7f'*n,'big'),int.from_bytes(b'\x80'*n,'big'))
+    lo,hi=_MASKS[n];x=int.from_bytes(a,'big');y=int.from_bytes(b,'big')
+    return bytearray((((x&lo)+(y&lo))^((x^y)&hi)).to_bytes(n,'big'))
+def decode_png(data):
+    """Stdlib PNG decoder: chunk CRCs, full IDAT inflate, filter reconstruction and a colour census.
+    Every row's inflated length and filter byte is checked; pixels are reconstructed for the first
+    DECODE_BUDGET bytes of scanlines (the above-the-fold region of a page capture)."""
+    need(data.startswith(b'\x89PNG\r\n\x1a\n'),'capture is not a PNG (page captures and previews must be PNG)')
+    pos=8;ihdr=None;idat=[];palette=None;ended=False
+    while pos<len(data) and not ended:
+        need(pos+12<=len(data),'truncated PNG chunk')
+        length=int.from_bytes(data[pos:pos+4],'big');kind=data[pos+4:pos+8];end=pos+12+length
+        need(length<2**31 and end<=len(data),'truncated PNG chunk')
+        body=data[pos+8:pos+8+length]
+        need(zlib.crc32(kind+body)&0xffffffff==int.from_bytes(data[end-4:end],'big'),'PNG chunk CRC mismatch')
+        need(ihdr is not None or (kind==b'IHDR' and length==13),'PNG must start with IHDR')
+        if kind==b'IHDR':ihdr=struct.unpack('>IIBBBBB',body)
+        elif kind==b'PLTE':palette=body
+        elif kind==b'IDAT':idat.append(body)
+        elif kind==b'IEND':ended=True
+        pos=end
+    need(ended and pos==len(data),'PNG is truncated or has trailing data')
+    width,height,depth,ctype,comp,filt,interlace=ihdr
+    need(width>0 and height>0 and width*height<=MAX_CAPTURE_PIXELS and comp==0 and filt==0,'invalid PNG header')
+    need(interlace==0,'interlaced PNG captures are not accepted')
+    channels={0:1,2:3,3:1,4:2,6:4}.get(ctype);need(channels is not None,'unsupported PNG colour type')
+    need(depth==8 or (depth==16 and ctype!=3),'PNG captures must use 8- or 16-bit samples')
+    need(ctype!=3 or (palette is not None and len(palette)%3==0),'palette PNG lacks PLTE')
+    need(idat,'PNG has no image data')
+    bpp=channels*depth//8;stride=width*bpp;expected=height*(stride+1)
+    inflater=zlib.decompressobj()
+    try:raw=inflater.decompress(b''.join(idat),expected+1)
+    except zlib.error as exc:raise ValueError('PNG image data does not inflate: '+str(exc))
+    need(len(raw)==expected and inflater.eof and not inflater.unconsumed_tail,'PNG image data length mismatch')
+    need(max(raw[0::stride+1])<=4,'invalid PNG filter type')
+    rows=min(height,max(1,DECODE_BUDGET//stride));step=1 if rows<=600 else 2
+    prev=bytearray(stride);colors=Counter();counted=0
+    alpha=ctype in {4,6};k=channels-(1 if alpha else 0)
+    for y in range(rows):
+        start=y*(stride+1)+1;f=raw[start-1];line=bytearray(raw[start:start+stride])
+        if f==1:
+            for c in range(bpp):line[c::bpp]=bytes(map((255).__and__,accumulate(line[c::bpp])))
+        elif f==2:line=_add(line,prev)
+        elif f==3:
+            for i in range(stride):line[i]=(line[i]+(((line[i-bpp] if i>=bpp else 0)+prev[i])>>1))&255
+        elif f==4:
+            for i in range(stride):
+                a=line[i-bpp] if i>=bpp else 0;b=prev[i];c=prev[i-bpp] if i>=bpp else 0
+                p=a+b-c;pa=abs(p-a);pb=abs(p-b);pc=abs(p-c)
+                line[i]=(line[i]+(a if pa<=pb and pa<=pc else b if pb<=pc else c))&255
+        prev=line
+        if y%step:continue
+        samples=line[0::2] if depth==16 else line
+        colors.update(zip(*(samples[c::channels] for c in range(k))) if k>1 else samples)
+        counted+=width
+    dominant=max(colors.values())/counted
+    return {'width':width,'height':height,'colors':len(colors),'dominant_share':round(dominant,4),'decoded_rows':rows}
+def image_info(data):
+    key=digest(data)
+    if key not in _IMAGES:_IMAGES[key]=decode_png(data)
+    return _IMAGES[key]
 def screenshot(root,ref,width):
-    p=artifact(root,ref,prefix='context/evidence/',suffixes={'.png','.jpg','.jpeg','.webp'});data=p.read_bytes()
-    need(data.startswith(b'\x89PNG\r\n\x1a\n') or data.startswith(b'\xff\xd8\xff') or data[:4]==b'RIFF' and data[8:12]==b'WEBP','screenshot is not an image: '+ref['path'])
-    if data.startswith(b'\x89PNG'):need(len(data)>=24 and int.from_bytes(data[16:20],'big')==width,'screenshot viewport width mismatch')
+    p=artifact(root,ref,prefix='context/evidence/',suffixes={'.png'});info=image_info(p.read_bytes())
+    need(info['width']==width,'screenshot viewport width mismatch: '+ref['path'])
+    need(info['width']>=MIN_CAPTURE[0] and info['height']>=MIN_CAPTURE[1],'screenshot below minimum page-capture size %dx%d: %s'%(*MIN_CAPTURE,ref['path']))
+    need(info['dominant_share']<0.98 and info['colors']>=8,'screenshot is blank or near-uniform (one colour covers ~98%% or too few colours): '+ref['path'])
+    return info
 
 def route_matches(template,url):
     # Route templates are explicit inputs, not regex; support /products/:handle and terminal *.
@@ -292,6 +418,8 @@ def contrast(a,b):
 def validate_observations(root,plan,source_fingerprint,input_fingerprint):
     path=Path(root)/OBSERVATIONS;need(path.is_file(),'quality browser observations required')
     record=read(path);identity(root,record);stamp(record)
+    # Only packages/verify/capture.mjs (which drives a real browser) holds the runner key.
+    verify_signature(root,record,{'capture'},'browser observations')
     need(record.get('plan_sha256')==digest((Path(root)/PLAN).read_bytes()),'browser quality plan hash is stale')
     need(record.get('source_fingerprint')==source_fingerprint and record.get('input_fingerprint')==input_fingerprint,'browser quality source/input fingerprint is stale')
     entries=record.get('entries',[]);keys=[(e.get('page'),e.get('width'),e.get('state')) for e in entries]
@@ -345,12 +473,17 @@ def validate_review(root,plan,source_fingerprint,input_fingerprint):
     need(record.get('independent') is True and text(record.get('reviewer')),'independent quality reviewer required')
     need(record.get('outcome')=='passed' and record.get('open_blockers')==[],'quality review has unresolved blockers')
     categories={k for k,v in plan['categories'].items() if v['applicable']};scores=record.get('scores',[])
-    need(len(scores)==len(categories) and {s.get('category') for s in scores}==categories,'quality review category coverage mismatch')
+    for s in scores:need(s.get('category') not in JUDGE_OWNED,'judge-owned category cannot be self-scored in review.json: '+str(s.get('category')))
+    need(len(scores)==len(categories-JUDGE_OWNED) and {s.get('category') for s in scores}==categories-JUDGE_OWNED,'quality review category coverage mismatch')
+    judged=validate_judge(root,source_fingerprint,input_fingerprint)
+    validate_similarity(root,plan,source_fingerprint,input_fingerprint)
+    scores=scores+[{'category':k,'score':judged[k]} for k in sorted(categories&JUDGE_OWNED)]
     points=0;denominator=sum(WEIGHTS[k] for k in categories)
     for s in scores:
         score=s.get('score');need(number(score) and 0<=score<=4 and float(score*2).is_integer(),'quality score must be 0..4 in half points')
-        need(text(s.get('rationale')) and s.get('evidence'),'quality score needs rationale and real evidence')
-        for ref in s['evidence']:artifact(root,ref,prefix='context/evidence/')
+        if s['category'] not in JUDGE_OWNED:
+            need(text(s.get('rationale')) and s.get('evidence'),'quality score needs rationale and real evidence')
+            for ref in s['evidence']:artifact(root,ref,prefix='context/evidence/')
         minimum=3 if s['category'] in CRITICAL else 2.5;need(score>=minimum,'quality category below acceptance floor: '+s['category'])
         points+=WEIGHTS[s['category']]*score/4
     score=points/denominator*100;need(score>=80,'quality score below 80/100')
@@ -370,7 +503,56 @@ def validate_review(root,plan,source_fingerprint,input_fingerprint):
         else:
             need(row.get('evidence'),'hard check needs evidence: '+check)
             for ref in row['evidence']:artifact(root,ref,prefix='context/evidence/')
-    return {'outcome':'passed','score':round(score,3),'applicable_categories':sorted(categories),'limitation':'Integrity and declared observations are validated. Genuine browser execution, visual judgment and human identity still require independent review.'}
+    return {'outcome':'passed','score':round(score,3),'applicable_categories':sorted(categories),'judge':{k:judged[k] for k in sorted(JUDGE_OWNED)},'limitation':'Runner signatures bind captures, judge and similarity records to a key held outside context/. Anyone holding that key or an approver token can still forge them; keep both in CI secrets or the operator keychain.'}
+
+def half_floor(v):return math.floor(v*2)/2
+def median(values):
+    ordered=sorted(values);n=len(ordered)
+    return ordered[n//2] if n%2 else (ordered[n//2-1]+ordered[n//2])/2
+
+def bound_capture(root,record,label,source_fingerprint,input_fingerprint):
+    need(record.get('observations_sha256')==digest((Path(root)/OBSERVATIONS).read_bytes()),label+' does not describe the current signed captures')
+    need(record.get('source_fingerprint')==source_fingerprint and record.get('input_fingerprint')==input_fingerprint,label+' source/input fingerprint is stale')
+
+def validate_judge(root,source_fingerprint,input_fingerprint):
+    """Visual scores come from a separate vision-model session (packages/verify/visual-judge.mjs), never review.json."""
+    path=Path(root)/JUDGE;need(path.is_file(),'signed visual judge record required; run packages/verify/visual-judge.mjs')
+    record=read(path);identity(root,record);stamp(record)
+    verify_signature(root,record,{'visual-judge'},'visual judge record')
+    bound_capture(root,record,'visual judge record',source_fingerprint,input_fingerprint)
+    need(text(record.get('model')) and record.get('builder_context') is False,'visual judge must name its model and run without builder context')
+    sheets=record.get('contact_sheets');need(isinstance(sheets,list) and sheets,'visual judge needs build/reference contact sheets')
+    for ref in sheets:artifact(root,ref,prefix='context/evidence/')
+    runs=record.get('runs');need(isinstance(runs,list) and len(runs)>=3 and len(runs)%2==1,'visual judge needs an odd number (>=3) of independent runs')
+    for run in runs:
+        need(isinstance(run,dict) and set(run.get('scores',{}))==set(JUDGE_CATEGORIES),'judge run must score every visual category')
+        for v in run['scores'].values():need(number(v) and 0<=v<=4 and float(v*2).is_integer(),'judge score must be 0..4 in half points')
+        need(isinstance(run.get('template_signs'),dict) and set(run['template_signs'])==set(TEMPLATE_SIGNS) and all(type(x) is bool for x in run['template_signs'].values()),'judge run must answer every starter-template sign')
+    med={k:median([r['scores'][k] for r in runs]) for k in JUDGE_CATEGORIES}
+    need(record.get('median')==med,'visual judge median does not match its runs')
+    signs=sorted(s for s in TEMPLATE_SIGNS if sum(r['template_signs'][s] for r in runs)*2>len(runs))
+    need(record.get('template_signs_present')==signs,'visual judge template-sign majority does not match its runs')
+    distinct=min(med['distinctiveness'],2.0) if signs else med['distinctiveness']
+    return {'distinctiveness':distinct,'art_direction':half_floor((med['typography']+med['imagery']+med['rhythm'])/3),
+            'references':med['reference_translation'],'brand':med['industry_fit'],'template_signs':signs}
+
+def validate_similarity(root,plan,source_fingerprint,input_fingerprint):
+    """Fail output that is still the starter: perceptual hash + DOM section sequence vs the unmodified boilerplate."""
+    path=Path(root)/SIMILARITY;need(path.is_file(),'signed starter-similarity record required; run packages/verify/starter-similarity.mjs')
+    record=read(path);identity(root,record);stamp(record)
+    verify_signature(root,record,{'starter-similarity'},'starter-similarity record')
+    bound_capture(root,record,'starter-similarity record',source_fingerprint,input_fingerprint)
+    artifact(root,record.get('baseline'),prefix='packages/verify/baselines/',suffixes={'.json'})
+    limits=record.get('thresholds',{})
+    for k,ceiling in SIMILARITY_POLICY.items():need(number(limits.get(k)) and 0<limits[k]<=ceiling,'starter-similarity threshold '+k+' missing or looser than policy '+str(ceiling))
+    rows=record.get('comparisons');need(isinstance(rows,list) and rows,'starter-similarity needs page comparisons')
+    planned={(p['path'],v['width']) for p in plan['pages'] for v in plan['viewports']}
+    need({(r.get('page'),r.get('width')) for r in rows}==planned and len(rows)==len(planned),'starter-similarity must compare every planned page and viewport')
+    for r in rows:
+        for k in ['visual_similarity','structure_similarity']:need(number(r.get(k)) and 0<=r[k]<=1,'starter-similarity '+k+' must be 0..1')
+        need(r['visual_similarity']<limits['visual_max'] and r['structure_similarity']<limits['structure_max'],'output is too similar to the unmodified starter: %s @%s (visual %.3f, structure %.3f)'%(r['page'],r['width'],r['visual_similarity'],r['structure_similarity']))
+    need(record.get('outcome')=='passed','starter-similarity outcome is not passed')
+    return record
 
 def validate(root,phase,source_fingerprint=None,input_fingerprint=None,approved=False):
     need(phase in {'catalog','design','implementation','review'},'invalid quality phase')

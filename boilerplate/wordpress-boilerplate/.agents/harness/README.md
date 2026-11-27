@@ -71,6 +71,7 @@ The supplied template context is an unstarted baseline, not a pretend client. In
 | plan | ecom-plan | Vertical slices, ownership and complete scenario plan | 1–2 |
 | test | ecom-test | Expected red tests for the next slice | 1–2 |
 | implement | ecom-implement | Reused components, wired services, green tests | 2–3 |
+| implement → verify | ecom-visual-qa | Signed browser capture, reference contact sheets, independent vision judge, starter-similarity check; up to 3 fix rounds | 1–2 |
 | review | ecom-review | Independent requirement/design/code review | 1–2 |
 | verify | ecom-verify | Integrated customer/service/admin/mobile proofs | 2–3 |
 | release | ecom-release | Authorized release, activation, rollback and handoff | 2–3 |

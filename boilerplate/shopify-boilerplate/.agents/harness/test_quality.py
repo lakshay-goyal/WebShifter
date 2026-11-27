@@ -19,8 +19,10 @@ class QualityTests(unittest.TestCase):
     def ref(self,path):return {'path':path,'sha256':h.digest((self.root/path).read_bytes())}
     def save_plan(self):self.put(self.q.PLAN,self.plan)
     def implemented(self):return h.validate_quality(self.root,'implementation')
+    def sign(self,path,record,signer):h.atomic_json(self.root/path,self.q.sign_record(record,self.q.runner_key(self.root),signer))
     def mutate_dom(self,change):
-        record=self.q.read(self.root/self.q.OBSERVATIONS);entry=record['entries'][0];path=entry['dom']['path'];d=self.q.read(self.root/path);change(d);entry['dom']=self.put(path,d);self.put(self.q.OBSERVATIONS,record)
+        # Simulates the signed runner capturing a defective page; the defect itself must still fail.
+        record=self.q.read(self.root/self.q.OBSERVATIONS);entry=record['entries'][0];path=entry['dom']['path'];d=self.q.read(self.root/path);change(d);entry['dom']=self.put(path,d);self.sign(self.q.OBSERVATIONS,record,'capture')
     def product(self,id='item',attributes=None):
         path='context/data/products/'+id+'/metadata.json';folder=self.root/Path(path).parent;folder.mkdir(parents=True,exist_ok=True)
         (folder/'detail.png').write_bytes(b'Synthetic product media, never published')
@@ -41,7 +43,10 @@ class QualityTests(unittest.TestCase):
     def test_complete_synthetic_plan_and_review(self):
         self.assertEqual(h.validate_quality(self.root,'design',approved=True)['outcome'],'passed')
         self.assertEqual(self.implemented()['outcome'],'passed')
-        self.assertEqual(h.validate_quality(self.root,'review')['score'],87.5)
+        result=h.validate_quality(self.root,'review')
+        # brand/art_direction/distinctiveness come from the signed judge record, not review.json.
+        self.assertEqual(result['judge'],{'art_direction':3.0,'brand':3.5,'distinctiveness':3.5,'references':3})
+        self.assertEqual(result['score'],84.091)
     def test_four_industries_preserve_category_specific_unknown_attributes(self):
         fixtures={'seating':{'capacity':'120 kg (Estimated)','height':'44 cm'},'apparel':{'size_chart':{'M':'96 cm'},'fabric':'Cotton'},'skincare':{'ingredients':['Water','Glycerin'],'volume':'50 ml'},'parts':{'thread':'M8','compatibility':['Series A','Series B']}}
         for industry,attributes in fixtures.items():
@@ -116,7 +121,7 @@ class QualityTests(unittest.TestCase):
         self.mutate_dom(lambda d:d.update(headings=[]))
         with self.assertRaisesRegex(h.HarnessError,'rendered content missing'):self.implemented()
     def test_missing_state_viewport_or_duplicate_browser_entry_fails(self):
-        record=self.q.read(self.root/self.q.OBSERVATIONS);record['entries'].pop();self.put(self.q.OBSERVATIONS,record)
+        record=self.q.read(self.root/self.q.OBSERVATIONS);record['entries'].pop();self.sign(self.q.OBSERVATIONS,record,'capture')
         with self.assertRaisesRegex(h.HarnessError,'coverage mismatch'):self.implemented()
     def test_current_source_binding_is_required(self):
         (self.root/'apps/new.ts').write_text('export const x=1')

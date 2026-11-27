@@ -14,28 +14,6 @@
   ],
   "scores": [
     {
-      "category": "references",
-      "score": 0,
-      "rationale": "REPLACE with evidence-backed assessment",
-      "evidence": [
-        {
-          "path": "context/evidence/quality/observations.json",
-          "sha256": "REPLACE_WITH_ACTUAL_HASH"
-        }
-      ]
-    },
-    {
-      "category": "brand",
-      "score": 0,
-      "rationale": "REPLACE with evidence-backed assessment",
-      "evidence": [
-        {
-          "path": "context/evidence/quality/observations.json",
-          "sha256": "REPLACE_WITH_ACTUAL_HASH"
-        }
-      ]
-    },
-    {
       "category": "home",
       "score": 0,
       "rationale": "REPLACE with evidence-backed assessment",

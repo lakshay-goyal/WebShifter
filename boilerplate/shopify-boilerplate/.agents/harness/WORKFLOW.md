@@ -10,7 +10,7 @@ Use Python 3.10+ on macOS/Linux. Canonical skills remain in `.agents/skills`; al
 1. Bootstrap: export a clean isolated client, allocate runtime identity, install its locked dependencies, validate and boot it. Record `context/bootstrap.json` with template/export provenance and checks. Then explore/reconcile its inventory.
 2. Intake/scope: read every document and image; preserve questions/answers; validate catalog, classify all requirements and evaluate official marketplace/native/custom choices. Unanswered facts block only dependent work. Do not drop a named provider.
 3. Editable solution: create responsive design and a complete client-field model with editors, persisted keys, consumers, permissions, publication and cache behavior. Plan all selected services and web/native surfaces.
-4. Slices: execute task test → implement → independent review. Use `slice` for immutable per-task history; global test/implement/review checkpoints describe the final integrated candidate. Workers need disjoint owned paths and one coordinator.
+4. Slices: execute task test → implement → independent review. Use `slice` for immutable per-task history; global test/implement/review checkpoints describe the final integrated candidate. Workers need disjoint owned paths and one coordinator. After the integrated implement checkpoint, run `ecom-visual-qa` (capture → reference-diff → judge → starter-similarity → fix, at most 3 rounds) before `verify`.
 5. Staging acceptance: current evidence for every selected task/service/surface, complete admin save/reload/denied-role/invalid-value and render/cache/revert checks; resolve blocking review findings.
 6. Authorized release: deploy the tested candidate, verify target identity and post-deploy behavior, demonstrate rollback/restore and operational handoff. Staging readiness is not `released`.
 
@@ -77,6 +77,16 @@ coverage, hashes and safe paths; reviewers judge observation/provenance truth an
 human approval. Verification and release must prove the implementation matches the
 approved primary direction and responsive/state rules.
 
+
+## Browser-based visual and performance gates
+
+`ecom-visual-qa` sits between implement and verify. `packages/verify/capture.mjs` drives the real
+storefront in Chromium and signs `observations.json` with the runner key (kept outside `context/`).
+`visual-judge.mjs` scores art direction and distinctiveness in a separate vision-model session,
+and `starter-similarity.mjs` fails pages that still match the unmodified boilerplate. The review
+gate reads those signed records, not agent-typed scores. Design approval is recorded only through
+`cli.py approve`, using a token from outside the run. `ecom-verify` also runs the Lighthouse CI
+budgets in `packages/verify/lighthouserc.json`. See [QUALITY.md](QUALITY.md) sections 4 to 6.
 
 ## Output quality acceptance (2.5)
 

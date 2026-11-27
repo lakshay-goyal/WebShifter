@@ -26,3 +26,6 @@ context/state/inventory.lock
 
 # Isolated local dashboard preview storage
 .local/
+
+# Lighthouse CI scratch output (reports are copied to context/evidence/quality/lighthouse)
+.lighthouseci/

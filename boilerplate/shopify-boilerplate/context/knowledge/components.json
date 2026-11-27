@@ -46,7 +46,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "9bda8fed085b33fbd292b2470144597e296f12354c2b753e530b939944378885",
+      "sha256": "4fde1a3eabb7f7e9f44aca6b1e6dd4d3b67fcec7cee8daf9dbfe24975427cbf2",
       "source": "apps/storefront/app/components/CartDrawer.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
@@ -2534,5 +2534,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "5bcba0e8dd817aadd89cafc44ec9d03ac34f9f1a535600bb7d7ee0d38b187ad0"
+  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e"
 }

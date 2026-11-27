@@ -105,6 +105,12 @@
   ],
   "reference_principles": [],
   "categories": {
+    "art_direction": {
+      "applicable": true
+    },
+    "distinctiveness": {
+      "applicable": true
+    },
     "references": {
       "applicable": true
     },
