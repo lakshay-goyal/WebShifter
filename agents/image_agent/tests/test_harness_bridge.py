@@ -96,8 +96,15 @@ def test_brief_to_jobs_to_manifest(st, client, monkeypatch):
     monkeypatch.setattr(shutil, "which", lambda name: None)
     assert "tesseract is not installed" in str(pytest.raises(SystemExit, run, st, "qa-text", root).value)
     assert "no text-scan.json" in str(pytest.raises(SystemExit, run, st, "collect", root).value)
-    scan = run(st, "qa-text", root, "--reviewed-by", "test reviewer")
-    assert scan["checked"] == 3 and scan["detected"] == []
+    # Without OCR an image with no `--seen` entry is never assumed text-free.
+    err = str(pytest.raises(SystemExit, run, st, "qa-text", root, "--reviewed-by", "test reviewer").value)
+    assert "every image needs a recorded review" in err and "01-front.png" in err
+    assert not (root / "context/media/jobs/text-scan.json").exists()
+    images = reviewed_images(st, job)
+    err = str(pytest.raises(SystemExit, run, st, "qa-text", root, "--reviewed-by", "test reviewer", *seen_args(images[:-1])).value)
+    assert "Missing: " + str(images[-1]) in err
+    scan = run(st, "qa-text", root, "--reviewed-by", "test reviewer", *seen_args(images))
+    assert scan["checked"] == 3 and scan["detected"] == [] and scan["method"] == "visual_review"
 
     result = run(st, "collect", root)
     assert (result["factual"], result["art_directed"]) == (1, 2)
@@ -136,9 +143,68 @@ def test_baked_in_label_blocks_collect(st, client, monkeypatch):
     produce(st, job)
     hero = next(i for i in st.read(f"output/{job.name}/final/listing.json")["images"] if i["shot"] == "hero")
     monkeypatch.setattr(shutil, "which", lambda name: None)
-    scan = run(st, "qa-text", root, "--reviewed-by", "test reviewer", "--seen", f"{paths.p(hero['file']).name}=1 Hero")
+    others = [i for i in reviewed_images(st, job) if i.name != paths.p(hero["file"]).name]
+    scan = run(st, "qa-text", root, "--reviewed-by", "test reviewer", "--seen", f"{paths.p(hero['file']).name}=1 Hero", *seen_args(others))
     assert [d["flagged"] for d in scan["detected"]] == [["1 Hero"]]
     assert "baked-in text detected (1 Hero)" in str(pytest.raises(SystemExit, run, st, "collect", root).value)
+
+
+def reviewed_images(st, job):
+    """Every image qa-text checks for one job: the factual job copy, then the exported images."""
+    listing = st.read(f"output/{job.name}/final/listing.json")
+    return [job / "01-front.png", *(paths.p(i["file"]) for i in listing["images"])]
+
+
+def seen_args(images, text=""):
+    return [x for i in images for x in ("--seen", f"{i.name}={text}")]
+
+
+def test_ocr_runs_when_tesseract_is_installed_even_with_a_reviewer(st, client, monkeypatch):
+    root, _ = client
+    run(st, "prepare", root)
+    job = root / "context/media/jobs/heeman-hf-001"
+    produce(st, job)
+    monkeypatch.setattr(shutil, "which", lambda name: "/usr/bin/tesseract" if name == "tesseract" else None)
+    calls = []
+    monkeypatch.setattr(bridge, "ocr_tokens", lambda image: calls.append(image.name) or (["SALE"] if image.name != "01-front.png" else []))
+    scan = run(st, "qa-text", root, "--reviewed-by", "test reviewer")
+    assert scan["method"] == "ocr" and len(calls) == 3
+    assert [d["flagged"] for d in scan["detected"]] == [["SALE"], ["SALE"]]
+    entry = next(iter(json.loads((root / "context/media/jobs/text-scan.json").read_text()).values()))
+    assert entry["method"] == "ocr" and entry["checked_by"] == "harness_bridge qa-text (tesseract)"
+
+
+def test_review_entries_must_name_checked_images(st, client, monkeypatch):
+    root, _ = client
+    run(st, "prepare", root)
+    job = root / "context/media/jobs/heeman-hf-001"
+    produce(st, job)
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+    images = reviewed_images(st, job)
+    err = str(pytest.raises(SystemExit, run, st, "qa-text", root, "--reviewed-by", "r", "--seen", "typo.png=", *seen_args(images)).value)
+    assert "typo.png: not one of the images" in err
+    err = str(pytest.raises(SystemExit, run, st, "qa-text", root, "--reviewed-by", "r", "--seen", images[0].name, *seen_args(images)).value)
+    assert "--seen needs FILE=TEXT" in err
+    # A root-relative path works too (the factual job copy lives in the client repo; exports in the studio).
+    rel = ["--seen", images[0].relative_to(root).as_posix() + "=", *seen_args(images[1:])]
+    assert run(st, "qa-text", root, "--reviewed-by", "r", *rel)["detected"] == []
+
+
+def test_collect_target_must_resolve_inside_context_media(st, client, monkeypatch):
+    root, _ = client
+    run(st, "prepare", root)
+    job = root / "context/media/jobs/heeman-hf-001"
+    produce(st, job)
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+    run(st, "qa-text", root, "--reviewed-by", "r", *seen_args(reviewed_images(st, job)))
+    for target in ("context/media/../data/products", "context/media", "context/design/art"):
+        err = str(pytest.raises(SystemExit, run, st, "collect", root, "--target", target).value)
+        assert "resolves outside context/media/" in err, target
+    (root / "context/media/link").symlink_to(root / "context/data", target_is_directory=True)
+    err = str(pytest.raises(SystemExit, run, st, "collect", root, "--target", "context/media/link/out").value)
+    assert "resolves outside context/media/" in err
+    assert not (root / "context/data/HF-001").exists() and not (root / "context/data/out").exists()
+    assert "escapes the client repository" in str(pytest.raises(SystemExit, run, st, "collect", root, "--target", "../elsewhere").value)
 
 
 def test_text_verdict_flags_labels_and_new_text_only():

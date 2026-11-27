@@ -292,22 +292,55 @@ def text_verdict(tokens: list[str], source_tokens: list[str] | None) -> tuple[st
     return ("detected" if labels or new else "none"), labels + [t for t in new if t not in labels]
 
 
+def review_entries(seen_args: list[str] | None, images: list[Path], root: Path) -> dict[Path, list[str]]:
+    """Without OCR every checked image needs its own `--seen FILE=TEXT` entry; `FILE=` records "no text seen".
+
+    FILE is the image's path relative to the client root or, when no other checked image shares it, its file name.
+    Nothing defaults to "no text": an image without an entry stops the run."""
+    by_name: dict[str, list[Path]] = {}
+    for image in images:
+        by_name.setdefault(image.name, []).append(image)
+    seen: dict[Path, list[str]] = {}
+    for item in seen_args or []:
+        name, sep, text = item.partition("=")
+        if not sep or not name:
+            die(f"--seen needs FILE=TEXT (or FILE= when the image has no text): {item!r}")
+        rel_match = [i for i in images if i.is_relative_to(root) and i.relative_to(root).as_posix() == name]
+        match = rel_match or by_name.get(name, [])
+        if not match:
+            die(f"--seen {name}: not one of the images qa-text checks")
+        if len(match) > 1:
+            die(f"--seen {name}: several checked images share that name; give the path relative to the client root")
+        tokens = seen.setdefault(match[0], [])
+        if text.strip():
+            tokens.append(text.strip())
+    missing = [i for i in images if i not in seen]
+    if missing:
+        die("tesseract is not installed, so every image needs a recorded review. Open each image and add "
+            "--seen FILE=TEXT for the text you saw, or --seen FILE= when it has none. Missing: "
+            + ", ".join(i.relative_to(root).as_posix() if i.is_relative_to(root) else str(i) for i in missing))
+    return seen
+
+
 def cmd_qa_text(a):
     root = Path(a.client_root).resolve()
     record, jobs_dir = load_jobs(root, a.jobs_dir)
-    use_ocr = shutil.which("tesseract") is not None and not a.reviewed_by
+    # OCR whenever tesseract exists; a reviewer's name never switches it off.
+    use_ocr = shutil.which("tesseract") is not None
     if not use_ocr and not a.reviewed_by:
         die("tesseract is not installed: open every image and record a review with --reviewed-by WHO "
-            "(and --seen FILE=TEXT for any text you saw, e.g. --seen hero-01.png='1 Hero')")
-    seen: dict[str, list[str]] = {}
-    for item in a.seen or []:
-        name, _, text = item.partition("=")
-        seen.setdefault(name, []).append(text)
+            "and one --seen FILE=TEXT per image (FILE= when it has no text), e.g. --seen hero-01.png='1 Hero'")
+    plan = []  # per job: (factual job copies, exported listing images)
+    for job in record["jobs"]:
+        _, listing = final_images(job)
+        plan.append(([Path(c["job_copy"]) for c in job["factual_images"]], [paths.p(i["file"]) for i in listing["images"]]))
+    images = [i for factual, exported in plan for i in factual + exported]
+    seen = {} if use_ocr else review_entries(a.seen, images, root)
     scan_file = jobs_dir / "text-scan.json"
     scans = paths.read_json(scan_file, {})
 
     def check(image: Path, source_tokens):
-        tokens = ocr_tokens(image) if use_ocr else seen.get(image.name, [])
+        tokens = ocr_tokens(image) if use_ocr else seen[image]
         result, flagged = text_verdict(tokens, source_tokens)
         entry = {"file": str(image), "sha256": paths.sha256_file(image), "method": "ocr" if use_ocr else "visual_review",
                  "checked_by": "harness_bridge qa-text (tesseract)" if use_ocr else a.reviewed_by,
@@ -316,15 +349,14 @@ def cmd_qa_text(a):
         return entry
 
     summary = []
-    for job in record["jobs"]:
+    for factual, exported in plan:
         primary = None
-        for copy in job["factual_images"]:
-            e = check(Path(copy["job_copy"]), None)
+        for image in factual:
+            e = check(image, None)
             primary = primary or e
             summary.append({k: e[k] for k in ("file", "result", "flagged")})
-        _, listing = final_images(job)
-        for img in listing["images"]:
-            e = check(paths.p(img["file"]), primary["tokens"])
+        for image in exported:
+            e = check(image, primary["tokens"])
             summary.append({k: e[k] for k in ("file", "result", "flagged")})
     paths.write_json(scan_file, scans)
     detected = [s for s in summary if s["result"] != "none"]
@@ -341,8 +373,10 @@ def cmd_collect(a):
     scans = paths.read_json(jobs_dir / "text-scan.json") or die("no text-scan.json — run `qa-text` first")
     products = {p["id"]: p for p in brief["products"]}
     target_root = client_path(root, a.target)
-    if not a.target.startswith("context/media/"):
-        die("art-directed outputs belong under context/media/ (outside the product input folders)")
+    media_root = (root / "context" / "media").resolve()
+    if not target_root.is_relative_to(media_root) or target_root == media_root:
+        die(f"--target {a.target} resolves outside context/media/; art-directed outputs belong in a folder under "
+            "context/media/ (outside the product input folders)")
     admin_field = ADMIN_FIELD.get(brief["platform"], "admin media metadata")
 
     def baked(sha: str, label: str) -> dict:
@@ -427,8 +461,8 @@ def main(argv=None):
 
     cmd("prepare", cmd_prepare, "asset brief -> one Product Studio job per product (design system, design.json, brief.md)")
     s = cmd("qa-text", cmd_qa_text, "check factual photos and exported images for baked-in text (OCR, else a recorded review)")
-    s.add_argument("--reviewed-by", help="who looked at every image (required without tesseract)")
-    s.add_argument("--seen", action="append", help="FILE=TEXT the reviewer saw in an image; repeatable")
+    s.add_argument("--reviewed-by", help="who looked at every image (required without tesseract; OCR still runs when it is installed)")
+    s.add_argument("--seen", action="append", help="without tesseract, one per image: FILE=TEXT the reviewer saw, or FILE= for no text; repeatable")
     s = cmd("collect", cmd_collect, "approved exports -> client context/media/art-directed + asset-manifest.json")
     s.add_argument("--target", default=TARGET)
     s.add_argument("--manifest", default=MANIFEST)

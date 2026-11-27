@@ -150,7 +150,7 @@ repository from its approved design direction. `scripts/harness_bridge.py` conne
 ```bash
 uv run scripts/harness_bridge.py prepare <client-root>   # brief -> context/media/jobs/<client>-<product>/ (photos, brief.md, design.json) + an image_agent global design
 /product-studio <client-root>/context/media/jobs/<client>-<product> autopilot, no research   # one job per session
-uv run scripts/harness_bridge.py qa-text <client-root>   # baked-in text: tesseract OCR, else --reviewed-by WHO [--seen FILE=TEXT]
+uv run scripts/harness_bridge.py qa-text <client-root>   # baked-in text: tesseract OCR whenever installed, else --reviewed-by WHO plus one --seen FILE=TEXT per image (FILE= for none)
 uv run scripts/harness_bridge.py collect <client-root>   # approved exports -> context/media/art-directed/ + context/media/asset-manifest.json
 ```
 
