@@ -204,8 +204,9 @@ Every section also accepts these optional, strictly validated properties:
 
 - `background.kind`: `tone` (same as `tone`), `color-block` (`color`),
   `gradient` (`from`, `to`, optional `angle`) or `image` (HTTPS `image`,
-  `imageAlt`, scrim `overlay` 20–85). A supplied `foreground` must reach 4.5:1
-  against the colours; otherwise near-black or white is chosen automatically.
+  `imageAlt`, black scrim `overlay` 45–85, default 45). A supplied `foreground`
+  must reach 4.5:1 against the colours (for images, against the black scrim);
+  otherwise near-black or white is chosen automatically.
 - `divider.top` / `divider.bottom`: `none`, `wave`, `drip`, `blob`, `zigzag`,
   `curve`. Edges are inline SVG painted in the neighbouring section's colour.
 - `decorations` (max 6): `sticker` / `badge` need `text` (≤40 chars), `motif`
@@ -214,7 +215,8 @@ Every section also accepts these optional, strictly validated properties:
   `rotate` −45…45. Text that asserts ratings, review counts or urgency
   ("4.9 stars", "1,200 reviews", "ends tonight") is rejected: render real data.
 - `cardTones` (products only, 1–8 `#rrggbb`): colour-blocked product cards,
-  cycled in order, with contained cutouts and derived readable text.
+  cycled in order, with contained cutouts and derived readable text. Each tone
+  must reach 4.5:1 with near-black or white text, so mid greys are rejected.
 
 All decorative layers are `aria-hidden`; motion (sticker wobble, motif float,
 layered product float) stops under `prefers-reduced-motion`. The first enabled
@@ -233,7 +235,10 @@ pill), `purchase`, `details`, `dimensions`, `bulk-quote` (`title`,
 `actionLabel`, local `actionUrl`), and full-width modules `specs`, `room-scene`
 (`image`, `imageAlt`), `lookbook` (`images[]` with alt), `reviews`, `related`
 (`limit` 1–8). `gallery`, `summary` and `purchase` are required; `options` must
-precede `purchase`. `dimensions`, `specs` and `reviews` read Storefront-visible
+precede `purchase`. When `options` is omitted and the product has more than one
+variant, the PDP renders options (auto swatches) inside the purchase form.
+`swatches: "pill"` shows text pills even when the store has swatch colours or
+images; `auto` uses swatches whenever the option values carry them. `dimensions`, `specs` and `reviews` read Storefront-visible
 metafields (`custom.dimensions`, `custom.specifications`, `reviews.rating`,
 `reviews.rating_count`) and render nothing when the data is absent.
 

@@ -50,9 +50,11 @@ test("default fonts emit no inline override so the token Inter stack applies", (
   const displayOnly = settingsCss(parseStoreSettings({ font_display: "shrikhand" }));
   expect(displayOnly["--font-body"]).toBeUndefined();
   expect(displayOnly["--font-heading"]).toStartWith('"Shrikhand"');
-  // A new body font pins the heading, which the token chain would otherwise inherit.
+  // A new body font alone never pins the heading: an inline --font-heading on
+  // <html> would override the client's signature heading face.
   const bodyOnly = settingsCss(parseStoreSettings({ font_body: "fraunces" }));
-  expect(bodyOnly["--font-heading"]).toStartWith('"Inter"');
+  expect(bodyOnly["--font-body"]).toStartWith('"Fraunces"');
+  expect(bodyOnly["--font-heading"]).toBeUndefined();
 });
 
 test("the retired font key migrates without being re-emitted", () => {

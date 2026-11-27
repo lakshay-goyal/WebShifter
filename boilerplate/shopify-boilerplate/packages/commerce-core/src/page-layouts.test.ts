@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import {
   DEFAULT_COLLECTION_LAYOUT,
+  collectionGridPriorityCount,
+  COLLECTION_PRIORITY_CARDS,
   parseCollectionLayout,
 } from "./collection-layout";
 import {
@@ -9,6 +11,7 @@ import {
   parseReviewSummary,
   productFullWidthModules,
   productInfoModules,
+  withVariantOptions,
 } from "./product-layout";
 import { parseStoreSettings } from "./settings";
 
@@ -58,6 +61,30 @@ describe("product layout", () => {
       "related",
     ]);
     expect(() => parseStoreSettings({ product_layout: doc(layout.modules) })).not.toThrow();
+  });
+
+  test("a layout without options still offers variant selection when the product has a choice", () => {
+    const layout = parseProductLayout(doc([
+      { type: "gallery" },
+      { type: "summary" },
+      { type: "purchase" },
+      { type: "details" },
+    ]));
+    const modules = productInfoModules(layout);
+    expect(withVariantOptions(modules, true)).toEqual([
+      { type: "summary" },
+      { type: "options", swatches: "auto" },
+      { type: "purchase" },
+      { type: "details" },
+    ]);
+    expect(withVariantOptions(modules, false)).toBe(modules);
+    const explicit = productInfoModules(parseProductLayout(doc([
+      { type: "gallery" },
+      { type: "summary" },
+      { type: "options", swatches: "pill" },
+      { type: "purchase" },
+    ])));
+    expect(withVariantOptions(explicit, true)).toBe(explicit);
   });
 
   test.each([
@@ -112,7 +139,16 @@ describe("collection layout", () => {
     [doc([{ type: "header" }, { type: "products" }, { type: "products" }]), /only once/],
     [doc([{ type: "header" }, { type: "products" }, { type: "story", title: "T", actionLabel: "Go" }]), /go together/],
     [doc([{ type: "header" }, { type: "products" }, { type: "story", title: "T", image: "https://cdn.shopify.com/a.jpg" }]), /imageAlt/],
+    [doc([{ type: "header" }, { type: "products", cardTones: ["#ffe08a", "#777777"] }]), /cardTones\[1\].*4\.5:1/],
   ])("rejects invalid collection layouts %#", (input, message) => {
     expect(() => parseCollectionLayout(input)).toThrow(message);
+  });
+
+  test("only the banner image is high priority when a banner header leads the page", () => {
+    const banner = parseCollectionLayout(doc([{ type: "header", style: "banner" }, { type: "products" }]));
+    expect(collectionGridPriorityCount(banner, true)).toBe(0);
+    // No image: the banner falls back to the split header, so the grid leads.
+    expect(collectionGridPriorityCount(banner, false)).toBe(COLLECTION_PRIORITY_CARDS);
+    expect(collectionGridPriorityCount(DEFAULT_COLLECTION_LAYOUT, true)).toBe(COLLECTION_PRIORITY_CARDS);
   });
 });

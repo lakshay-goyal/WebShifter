@@ -70,6 +70,27 @@ type ProductCardProps = {
   sizes?: string;
 };
 
+/**
+ * Colour-block card style. Components read `--ui-*` ink tokens (Price uses
+ * `--ui-foreground` / `--ui-muted-foreground`), so setting `color` alone leaves
+ * the price in the page ink, unreadable on dark tones. Re-point every ink token
+ * at the readable foreground, as the components-package ProductCard does. Muted
+ * ink uses the full foreground (not a 78% mix) so compare-at prices keep the
+ * 4.5:1 contrast the home-layout parser guarantees for `cardTones`.
+ */
+export function productCardToneStyle(tone: string): CSSProperties {
+  const foreground = readableForeground(tone);
+  return {
+    "--ui-card": tone,
+    "--ui-muted": tone,
+    "--ui-foreground": foreground,
+    "--ui-card-foreground": foreground,
+    "--ui-muted-foreground": foreground,
+    background: tone,
+    color: foreground,
+  } as CSSProperties;
+}
+
 const DEFAULT_CARD_SIZES = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw";
 
 export function ProductCard({
@@ -85,13 +106,7 @@ export function ProductCard({
   const onSale = compareMoney(compareAt, price) > 0;
   const badge = !product.availableForSale ? "Sold out" : onSale ? "Sale" : null;
   const fit = tone ? "object-contain p-[8%]" : "object-cover";
-  const toneStyle = tone
-    ? ({
-        "--ui-muted": tone,
-        background: tone,
-        color: readableForeground(tone),
-      } as CSSProperties)
-    : undefined;
+  const toneStyle = tone ? productCardToneStyle(tone) : undefined;
 
   return (
     <Card

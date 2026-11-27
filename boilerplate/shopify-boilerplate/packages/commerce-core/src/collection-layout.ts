@@ -6,6 +6,7 @@
  * stores can switch to an oversized display header, colour-blocked cards and
  * editorial bands (story, lookbook) between the header and the grid.
  */
+import { contrastRatio, readableForeground } from "./home-layout";
 import {
   layoutChoice,
   layoutFail,
@@ -122,10 +123,33 @@ function parseModule(value: unknown, index: number): CollectionModule {
         type,
         columns: (layoutInteger(SCOPE, input.columns, `${path}.columns`, 2, 4) ?? 3) as 2 | 3 | 4,
         filters: input.filters !== false,
-        cardTones: layoutHexList(SCOPE, input.cardTones, `${path}.cardTones`),
+        cardTones: readableCardTones(layoutHexList(SCOPE, input.cardTones, `${path}.cardTones`), `${path}.cardTones`),
       };
     }
   }
+}
+
+/** Card text is drawn in readableForeground(tone), so each tone must reach 4.5:1 with it. */
+function readableCardTones(tones: string[] | undefined, path: string): string[] | undefined {
+  tones?.forEach((tone, index) => {
+    if (contrastRatio(tone, readableForeground(tone)) < 4.5) {
+      fail(`${path}[${index}] ${tone} cannot reach 4.5:1 contrast with black or white text; pick a lighter or darker tone`);
+    }
+  });
+  return tones;
+}
+
+/** Product cards that load eagerly at high priority when nothing above them is the LCP image. */
+export const COLLECTION_PRIORITY_CARDS = 3;
+
+/**
+ * How many leading grid cards get `fetchpriority=high`. A banner header with an
+ * image is the LCP candidate, so the grid below it yields priority to it
+ * instead of competing with it.
+ */
+export function collectionGridPriorityCount(layout: CollectionLayout, hasCollectionImage: boolean): number {
+  const banner = layout.modules.some((module) => module.type === "header" && module.style === "banner");
+  return banner && hasCollectionImage ? 0 : COLLECTION_PRIORITY_CARDS;
 }
 
 export function parseCollectionLayout(value: string): CollectionLayout {

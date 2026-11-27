@@ -7,6 +7,7 @@ import {
   type StickerShape,
 } from "@agency/components";
 import {
+  MIN_IMAGE_OVERLAY,
   readableForeground,
   type HomeLayoutSection,
   type SectionDecoration,
@@ -182,7 +183,7 @@ export function SectionArt({ section, previous, next, priority = false, children
           <span
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-black"
-            style={{ opacity: (background.overlay ?? 45) / 100 }}
+            style={{ opacity: Math.max(background.overlay ?? MIN_IMAGE_OVERLAY, MIN_IMAGE_OVERLAY) / 100 }}
           />
         </>
       ) : null}

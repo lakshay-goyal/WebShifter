@@ -3,6 +3,7 @@ import {
   parseReviewSummary,
   productFullWidthModules,
   productInfoModules,
+  withVariantOptions,
   readGraphqlData,
   type ProductModule,
 } from "@agency/commerce-core";
@@ -463,7 +464,14 @@ function isPlainActivation(event: MouseEvent<HTMLAnchorElement>) {
   );
 }
 
-function VariantOptions({ product }: { product: ProductData }) {
+function VariantOptions({
+  product,
+  swatches: swatchMode = "auto",
+}: {
+  product: ProductData;
+  /** `auto` draws swatches when option values carry them; `pill` always uses text pills. */
+  swatches?: "auto" | "pill";
+}) {
   const { options, register } = useProductForm();
   const swatches = useMemo(() => buildSwatchLookup(product), [product]);
   const location = useLocation();
@@ -473,7 +481,7 @@ function VariantOptions({ product }: { product: ProductData }) {
     <div className="swatch-buttons space-y-4">
       {options.map((option) => {
         const selectedValue = option.values.find((value) => value.selected)?.name;
-        const renderSwatches = hasSwatchData(product, option.name);
+        const renderSwatches = swatchMode === "auto" && hasSwatchData(product, option.name);
         const isColorOption = option.name.toLowerCase().includes("color");
 
         return (
@@ -811,7 +819,7 @@ function ProductInfo({
       case "options":
         return (
           <div key="options" data-product-options>
-            <VariantOptions product={product} />
+            <VariantOptions product={product} swatches={module.swatches} />
           </div>
         );
       case "purchase":
@@ -862,7 +870,10 @@ function ProductInfo({
         Array.isArray(group) ? (
           <div key="form" data-product-form>
             <span className="sr-only" aria-live="polite" data-add-to-cart-status />
-            <VariantOptions product={product} />
+            <VariantOptions
+              product={product}
+              swatches={group[0]!.type === "options" ? group[0]!.swatches : "auto"}
+            />
             {purchase}
           </div>
         ) : (
@@ -894,7 +905,10 @@ function ProductPageContent({
         <ProductInfo
           product={product}
           selectedVariant={selectedVariant}
-          modules={productInfoModules(layout)}
+          modules={withVariantOptions(
+            productInfoModules(layout),
+            product.options.some((option) => option.optionValues.length > 1),
+          )}
         />
       </div>
     </PageContainer>

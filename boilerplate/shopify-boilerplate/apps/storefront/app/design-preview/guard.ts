@@ -1,8 +1,10 @@
 /**
  * The `/design-preview` route is a design-approval surface, never a shopper page.
- * It is available in development and `vite preview`, and returns 404 in a
- * production build unless `DESIGN_PREVIEW=1` is set (for a private staging
- * review). `DESIGN_PREVIEW=0` disables it everywhere.
+ * It is available in development (`vite dev`) only. Every production build,
+ * including `bun run preview` / `vite preview`, returns 404 unless
+ * `DESIGN_PREVIEW=1` is set in the environment (`.env` locally, or the Oxygen
+ * environment for a private staging review). `DESIGN_PREVIEW=0` disables it
+ * everywhere.
  */
 export type DesignPreviewEnv = { DESIGN_PREVIEW?: string };
 

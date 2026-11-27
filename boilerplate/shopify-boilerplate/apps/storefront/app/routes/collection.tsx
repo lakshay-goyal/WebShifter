@@ -1,4 +1,5 @@
 import {
+  collectionGridPriorityCount,
   parseCollectionLayout,
   type CollectionModule,
 } from "@agency/commerce-core";
@@ -185,10 +186,13 @@ function ProductGrid({
   products,
   columns = 3,
   cardTones,
+  priorityCount,
 }: {
   products: readonly ProductNode[];
   columns?: ProductsModule["columns"];
   cardTones?: string[];
+  /** Leading cards loaded eagerly at high priority (0 under a banner header). */
+  priorityCount: number;
 }) {
   if (products.length === 0) return null;
 
@@ -207,7 +211,7 @@ function ProductGrid({
           <li key={`${product.handle}-${index}`}>
             <ProductCard
               product={product}
-              priority={index < 3}
+              priority={index < priorityCount}
               tone={cardTones?.[index % cardTones.length]}
               sizes={GRID_SIZES[columns]}
             />
@@ -273,7 +277,12 @@ function CollectionResults({
         className={`motion-safe:transition-opacity motion-safe:duration-150 ${isUpdating ? "opacity-60" : "opacity-100"}`}
       >
         {nodes.length > 0 ? (
-          <ProductGrid products={nodes} columns={module.columns} cardTones={module.cardTones} />
+          <ProductGrid
+            products={nodes}
+            columns={module.columns}
+            cardTones={module.cardTones}
+            priorityCount={collectionGridPriorityCount(loaderData.layout, Boolean(loaderData.collection.image))}
+          />
         ) : (
           <EmptyStateBlock collectionPath={collectionPath} />
         )}

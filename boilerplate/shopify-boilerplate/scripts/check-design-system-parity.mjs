@@ -126,9 +126,15 @@ function compare(expectedMap, actualMap, label) {
   for (const [role, property] of Object.entries(MAP)) {
     const expected = expectedMap(role, property);
     const actual = actualMap.get(property);
-    if (expected === undefined || actual === undefined) continue;
+    // A role the reference side does not define has nothing to check. A role it
+    // DOES define but the checked side lacks is drift, not a pass.
+    if (expected === undefined) continue;
     checked += 1;
-    if (comparable(expected) !== comparable(actual)) mismatches.push({ role, property, expected: String(expected), actual, label });
+    if (actual === undefined) {
+      mismatches.push({ role, property, expected: String(expected), actual: "(missing)", label });
+    } else if (comparable(expected) !== comparable(actual)) {
+      mismatches.push({ role, property, expected: String(expected), actual, label });
+    }
   }
   return { mismatches, checked };
 }

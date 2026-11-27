@@ -172,6 +172,21 @@ export function productInfoModules(layout: ProductLayout): ProductModule[] {
   return layout.modules.filter((module) => PRODUCT_INFO_MODULES.includes(module.type));
 }
 
+/**
+ * Info modules with variant selection guaranteed. A layout may leave `options`
+ * out (it is optional for single-variant catalogues), but a product with a
+ * real choice must never render `purchase` without a way to choose: in that
+ * case an `options` module (auto swatches) is placed directly before
+ * `purchase`, where the PDP groups both into one form. Done at render time so
+ * layouts saved before this rule still sell multi-variant products.
+ */
+export function withVariantOptions(modules: ProductModule[], hasVariantChoice: boolean): ProductModule[] {
+  if (!hasVariantChoice || modules.some((module) => module.type === "options")) return modules;
+  const purchase = modules.findIndex((module) => module.type === "purchase");
+  if (purchase < 0) return modules;
+  return [...modules.slice(0, purchase), { type: "options", swatches: "auto" }, ...modules.slice(purchase)];
+}
+
 export function productFullWidthModules(layout: ProductLayout): ProductModule[] {
   return layout.modules.filter(
     (module) => module.type !== "gallery" && !PRODUCT_INFO_MODULES.includes(module.type),

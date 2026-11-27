@@ -140,14 +140,16 @@ export function settingsCss(settings: StoreSettings): Record<string, string> {
 }
 /**
  * Font overrides only when they differ from the token defaults, so a default
- * store keeps the core Inter-first stack. The heading is pinned whenever the
- * body changes because the token chain derives --font-heading from --font-body.
+ * store keeps the core Inter-first stack. The heading is emitted ONLY when a
+ * display font was chosen: these declarations are inline on <html>, so they
+ * beat a client's signature heading face in client-theme.css/signature.css.
+ * With only a new body font, --font-heading stays with the theme (the client
+ * face, or the token chain's var(--font-body)).
  */
 function fontCss(settings: StoreSettings): Record<string, string> {
   const css: Record<string, string> = {};
-  const bodyChanged = settings.font_body !== DEFAULT_FONT_BODY;
-  if (bodyChanged) css["--font-body"] = fontStack(settings.font_body);
-  if (bodyChanged || settings.font_display !== DEFAULT_FONT_DISPLAY)
+  if (settings.font_body !== DEFAULT_FONT_BODY) css["--font-body"] = fontStack(settings.font_body);
+  if (settings.font_display !== DEFAULT_FONT_DISPLAY)
     css["--font-heading"] = fontStack(settings.font_display);
   return css;
 }

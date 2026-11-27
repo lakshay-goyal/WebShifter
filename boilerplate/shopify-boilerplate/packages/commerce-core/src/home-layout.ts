@@ -328,6 +328,9 @@ const BACKGROUND_KEYS: Record<SectionBackground["kind"], string[]> = {
   gradient: ["kind", "from", "to", "angle", "foreground"],
 };
 
+/** Minimum scrim opacity (percent) behind text on an image background. */
+export const MIN_IMAGE_OVERLAY = 45;
+
 function parseBackground(value: unknown, path: string): SectionBackground | undefined {
   if (value === undefined) return undefined;
   const input = object(value, path);
@@ -354,12 +357,15 @@ function parseBackground(value: unknown, path: string): SectionBackground | unde
     }
     case "image": {
       const image = mediaUrl(input.image, `${path}.image`) ?? fail(`${path}.image is required`);
+      // Every section draws text over its background, on a black scrim of this
+      // opacity (percent). Below 45% white text over a light photo fails
+      // contrast, so 45 is the floor (and the renderers' default).
+      requireContrast("the black image scrim", "#000000");
       return {
         kind,
         image,
         imageAlt: text(input.imageAlt, `${path}.imageAlt`, 300),
-        // Text sits on a scrim of this opacity (percent); renderers default to 45.
-        overlay: integer(input.overlay, `${path}.overlay`, 20, 85),
+        overlay: integer(input.overlay, `${path}.overlay`, MIN_IMAGE_OVERLAY, 85),
         foreground,
       };
     }
@@ -442,7 +448,14 @@ function parseCardTones(value: unknown, path: string): string[] | undefined {
   if (!Array.isArray(value) || value.length < 1 || value.length > 8) {
     fail(`${path} must list 1–8 colours`);
   }
-  return value.map((color, index) => hex(color, `${path}[${index}]`)!);
+  return value.map((color, index) => {
+    const tone = hex(color, `${path}[${index}]`)!;
+    // Card text (title, price) is drawn in readableForeground(tone).
+    if (contrastRatio(tone, readableForeground(tone)) < 4.5) {
+      fail(`${path}[${index}] ${tone} cannot reach 4.5:1 contrast with black or white text; pick a lighter or darker tone`);
+    }
+    return tone;
+  });
 }
 
 function parseSignature(

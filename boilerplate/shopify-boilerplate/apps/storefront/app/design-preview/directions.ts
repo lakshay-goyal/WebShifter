@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 
+import { DERIVED_TOKENS } from "./derived-tokens";
+
 /**
  * Concept directions rendered as switchable variants of `/design-preview`
  * (`?direction=<id>&page=home|pdp`). `ecom-concept` replaces the starter entry
@@ -67,6 +69,35 @@ export function resolveDirection(
   return directions.find((direction) => direction.id === id) ?? directions[0]!;
 }
 
+const TOKEN_REFERENCE = /var\(\s*(--[a-z0-9-]+)/gi;
+
+function references(value: string): string[] {
+  return [...value.matchAll(TOKEN_REFERENCE)].map((match) => match[1]!);
+}
+
+/**
+ * Inline style for the preview subtree: the direction's own tokens plus a
+ * re-declaration of every derived token that depends (directly or through
+ * another derived token) on one the direction overrides. Without it,
+ * `--ui-primary: var(--color-primary)` keeps the value it resolved to on
+ * `:root`, and the components ignore the direction. Derived tokens the
+ * direction does not touch are left alone, so client-theme.css overrides of
+ * them still apply in the preview.
+ */
 export function directionStyle(direction: DesignDirection): CSSProperties {
-  return direction.tokens as CSSProperties;
+  const overridden = new Set<string>(Object.keys(direction.tokens));
+  const derived: Record<string, string> = {};
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [name, value] of Object.entries(DERIVED_TOKENS)) {
+      if (overridden.has(name)) continue;
+      if (references(value).some((token) => overridden.has(token))) {
+        derived[name] = value;
+        overridden.add(name);
+        changed = true;
+      }
+    }
+  }
+  return { ...derived, ...direction.tokens } as CSSProperties;
 }

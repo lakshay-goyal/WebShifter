@@ -33,7 +33,7 @@ import { Header } from "~/components/Header";
 import { SearchDrawer } from "~/components/SearchDrawer";
 import { PageContainer } from "~/components/ui";
 import { CartProvider } from "~/lib/cart";
-import { pageCacheControl } from "~/lib/cache-policy";
+import { applyPageCacheHeaders } from "~/lib/cache-policy";
 import { cartHandlers, cartReaderContext } from "~/lib/cart-handlers";
 import { parseMoneyAmount } from "~/lib/checkout";
 import {
@@ -101,11 +101,18 @@ export const middleware: Route.MiddlewareFunction[] = [
       createEphemeralSessionManager(request);
 
     const selectedCartHandlers = customerAccount?.cartHandlers ?? cartHandlers;
-    context.set(cartReaderContext, () => selectedCartHandlers.get({
-      storefrontClient,
-      request,
-      ...{sessionManager, requestContext},
-    }));
+    // Record whether this request rendered a cart: Hydrogen also reads a
+    // `cartId` query parameter, so a cookie-less request can still be personal.
+    let cartRendered = false;
+    context.set(cartReaderContext, async () => {
+      const result = await selectedCartHandlers.get({
+        storefrontClient,
+        request,
+        ...{sessionManager, requestContext},
+      });
+      if (result.data) cartRendered = true;
+      return result;
+    });
 
     const shopifyRoute = handleShopifyRoutes({
       request,
@@ -158,9 +165,10 @@ export const middleware: Route.MiddlewareFunction[] = [
     }
 
     requestContext.applyResponseHeaders(response.headers);
-    // Anonymous catalogue pages: short shared cache + stale-while-revalidate.
-    // Account, cart, mutations and cookie-bearing requests stay no-store.
-    response.headers.set("Cache-Control", pageCacheControl(request, response));
+    // Anonymous catalogue pages: short shared cache + stale-while-revalidate,
+    // varying on Cookie. Account, cart, mutations, cookie-bearing or
+    // `cartId` requests, and any page that rendered a cart stay no-store.
+    applyPageCacheHeaders(request, response, { cartRendered });
     return response;
   },
 ];

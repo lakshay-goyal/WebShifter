@@ -38,7 +38,8 @@ import type { Route } from "./+types/design-preview";
 
 /**
  * Design approval surface: real theme tokens and components with SAMPLE data.
- * Dev/preview only; 404 in production unless DESIGN_PREVIEW=1; always noindex.
+ * Dev server only; every production build (including `vite preview`) 404s
+ * unless DESIGN_PREVIEW=1 is set in the environment; always noindex.
  * Concept directions switch with ?direction=<id>; ?page=home|pdp narrows the view.
  * `cli.py stamp-design` hashes this route and app/design-preview/ for approval.
  */
