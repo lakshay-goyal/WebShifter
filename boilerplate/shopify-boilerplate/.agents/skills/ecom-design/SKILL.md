@@ -7,14 +7,18 @@ description: Create a responsive Shopify art direction and parametric page compo
 
 Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Read only the relevant records from `context/knowledge/` before opening source.
 
-Follow [URL reference research](../../harness/REFERENCE-RESEARCH.md) first. Read
-`context/assets/moodboard/references/urls.json` and visit every website/citation with
-available browsing tools. Inspect desktop/mobile home, listing/product pages and
-public shopping states; retain dated HTML, accessible CSS and rendered screenshots
+Start from [ecom-research](../ecom-research/SKILL.md) outputs in `context/research/`
+(company, competitors, category conventions, brand sprint). `bun run harness:research`
+must pass, and the design checkpoint enforces it. When a brand sprint exists, design
+from its proposal. Do not fall back to a neutral palette or type. Follow
+[URL reference research](../../harness/REFERENCE-RESEARCH.md). Read
+`context/assets/moodboard/references/urls.json` and crawl every storefront with
+`bun run crawl:references`. Capture every discovered page type at 390 and 1440 px
+and use the Playwright MCP server for public shopping states; retain dated HTML, accessible CSS and rendered screenshots
 under `context/design/reference-research/`. Compile `reference-research.json` and
 `reference-design-system.html` with linked sources, observed tokens/components,
 responsive/state behavior, implementation mappings and maintenance findings or
-explicit unknowns. A blocked URL remains unresolved; never invent a crawl. Use
+explicit unknowns. A blocked site fails design until it is captured (`--headed`) or a named human records a waiver; never invent a crawl or a waiver. Use
 these findings to derive the client's design. Optional supplied moodboard images
 still need exact path/hash observations in `reference-observations.json` under
 DESIGN.md. Research captures stay outside the input moodboard. Reference artwork

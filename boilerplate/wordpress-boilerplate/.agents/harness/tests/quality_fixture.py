@@ -2,8 +2,11 @@
 import json
 from pathlib import Path
 
+from tests.research_fixture import seed_research
+
 
 def seed_quality(root,h,complete=True):
+    seed_research(root)
     q=h.quality_module();client=h.read_json(root/'context/project.json')['client_id']
     def put(path,value):h.atomic_json(root/path,value);return {'path':path,'sha256':h.digest((root/path).read_bytes())}
     def ref(path):return {'path':path,'sha256':h.digest((root/path).read_bytes())}

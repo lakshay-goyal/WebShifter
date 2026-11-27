@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "researched_at": "2026-01-01",
+  "search_queries": [
+    "Replace with the category + market query actually searched",
+    "Replace with a price-band or 'best <category> brand <country>' query",
+    "Replace with a marketplace/review-site query"
+  ],
+  "competitors": [
+    {
+      "id": "named-rival",
+      "name": "Replace with competitor named in intake",
+      "url": "https://example.com/",
+      "tier": "direct",
+      "source": "intake",
+      "positioning": "Replace with who they sell to and the promise they lead with",
+      "price_band": {"label": "mid", "basis": "Replace with observed PDP prices and dates", "currency": "INR", "min": 0, "max": 0},
+      "page_types_captured": ["home", "collection", "product", "cart"],
+      "signature_moves": ["Replace with a distinctive layout/content/merchandising move", "Replace with a second move"],
+      "ux_patterns_to_adopt": ["Replace with a pattern worth adapting and why"],
+      "gaps_to_exploit": ["Replace with a weakness the client can beat, with evidence"],
+      "evidence": [{"url": "https://example.com/", "accessed_at": "2026-01-01", "note": "Replace with what this source shows"}]
+    },
+    {
+      "id": "category-leader",
+      "name": "Replace with an aspirational brand (category leader or adjacent premium brand)",
+      "url": "https://example.org/",
+      "tier": "aspirational",
+      "source": "research",
+      "positioning": "Replace with positioning",
+      "price_band": {"label": "premium", "basis": "Replace with observed prices"},
+      "page_types_captured": ["home", "collection", "product", "about"],
+      "signature_moves": ["Replace with move", "Replace with move"],
+      "ux_patterns_to_adopt": ["Replace with pattern"],
+      "gaps_to_exploit": ["Replace with gap"],
+      "evidence": [{"url": "https://example.org/", "accessed_at": "2026-01-01"}]
+    }
+  ]
+}

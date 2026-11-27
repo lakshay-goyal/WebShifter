@@ -1,8 +1,16 @@
 """Validate agent-produced live reference research. Does not fetch or run a browser."""
 import datetime as dt
+import importlib.util
 import ipaddress
 from pathlib import Path
 from urllib.parse import urlsplit
+
+
+def crawl_module():
+    spec = importlib.util.spec_from_file_location('harness_crawl_manifest', Path(__file__).with_name('crawl_manifest.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def public_url(value):
@@ -75,6 +83,19 @@ def validate(root, read_json, schema_errors, digest):
 
     by_id = {item['id']: item for item in references}
     blocked = []
+    # Storefronts need crawler output (every discovered page type at 390 + 1440 px);
+    # an uncaptured site or view fails unless a named human recorded a waiver.
+    crawl = crawl_module()
+    waivers = crawl.load_waivers(root, read_json, schema_errors)
+    crawl_sites = crawl.load_manifest(root, read_json, schema_errors) or {}
+
+    def crawl_site(entry_id, url):
+        site = crawl_sites.get(entry_id)
+        if site is None:
+            raise ValueError('storefront reference has no crawler output; run `bun run crawl:references` (' + crawl.MANIFEST + '): ' + entry_id)
+        crawl.check_site(root, site, waivers, digest, url=url)
+        return site
+
     for entry in entries:
         item = by_id[entry['id']]
         if entry['url'] != item['url']:
@@ -83,16 +104,24 @@ def validate(root, read_json, schema_errors, digest):
             if not entry.get('blocker', '').strip() or not entry.get('attempt_evidence'):
                 raise ValueError('blocked reference requires reason and attempt evidence: ' + entry['id'])
             artifact(entry['attempt_evidence'], {'.txt', '.json', '.html', '.png', '.webp'})
-            blocked.append(entry['id'])
+            if item['kind'] == 'storefront' and entry['id'] not in crawl_sites:
+                raise ValueError('blocked storefront needs recorded crawler attempts; run `bun run crawl:references`: ' + entry['id'])
+            if not crawl.waived(waivers, entry['id'])[0]:
+                blocked.append(entry['id'])
             continue
         pages = entry['pages']
         if item['kind'] == 'storefront':
-            required = {('home', 'desktop'), ('home', 'mobile'), ('collection', 'desktop'), ('product', 'desktop')}
+            site = crawl_site(entry['id'], item['url'])
+            waived_types = crawl.waived(waivers, entry['id'])[1]
+            required = {view for view in crawl.required_views(site) if view[0] not in waived_types}
+            pages_at_width = [page for page in pages if page['width'] == crawl.WIDTHS[page['viewport']]]
         else:
             required = {('article', 'desktop')}
-        observed = {(page['page_type'], page['viewport']) for page in pages}
+            pages_at_width = pages
+        observed = {(page['page_type'], page['viewport']) for page in pages_at_width}
         if not required <= observed:
-            raise ValueError('reference research missing required page/viewport coverage: ' + entry['id'])
+            raise ValueError('reference research missing required page/viewport coverage (390/1440 px): ' + entry['id'] + ': '
+                             + ', '.join(sorted(t + '@' + v for t, v in required - observed)))
         for page in pages:
             public_url(page['url'])
             public_url(page['final_url'])
@@ -114,5 +143,6 @@ def validate(root, read_json, schema_errors, digest):
                 artifact(sheet, {'.css'})
     artifact(research['design_system_sheet'], {'.html'})
     if blocked:
-        raise ValueError('reference research blocked; resolve access or explicitly revise input scope: ' + ', '.join(blocked))
+        raise ValueError('reference research blocked; capture with `bun run crawl:references -- --headed`, or record a named human waiver '
+                         'with a reason in context/research/waivers.json: ' + ', '.join(blocked))
     return research

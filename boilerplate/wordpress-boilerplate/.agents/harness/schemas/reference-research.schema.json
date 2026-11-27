@@ -74,6 +74,9 @@
                     "product",
                     "search",
                     "cart",
+                    "about",
+                    "blog",
+                    "other",
                     "article"
                   ]
                 },

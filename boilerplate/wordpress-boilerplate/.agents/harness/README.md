@@ -62,6 +62,7 @@ The supplied template context is an unstarted baseline, not a pretend client. In
 |---|---|---|---|
 | explore | ecom-explode | Source-indexed architecture, components, features, services, tests | 1–2 |
 | intake | ecom-intake | Full-document coverage, requirements and missing questions | 1–2 |
+| (before design) | ecom-research | Company, ≥5 direct + 3 aspirational competitors (crawled), category conventions, brand sprint; `validate-research`, enforced by design | 1–2 |
 | catalog | ecom-catalog | Product/media validation and import plan | 1–2 |
 | scope | ecom-scope | All services mapped to platform capabilities and dependencies | 1–2 |
 | marketplace | ecom-marketplace | Current official options, total cost, fit and selection | 2–3 |

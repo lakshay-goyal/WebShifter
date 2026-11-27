@@ -22,6 +22,6 @@ for p in skills:
 for p in (root/'.agents/harness').rglob('*.json'):
     try: json.loads(p.read_text())
     except ValueError as e: errors.append(str(p)+': '+str(e))
-if len(skills)!=18: errors.append('Expected 18 workflow skills, found '+str(len(skills)))
+if len(skills)!=19: errors.append('Expected 19 workflow skills, found '+str(len(skills)))
 print(json.dumps({'skills':len(skills),'outcome':'failed' if errors else 'passed','errors':errors},indent=2))
 raise SystemExit(bool(errors))

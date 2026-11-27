@@ -47,7 +47,13 @@ Keep it to one line, imperative mood, skill-scoped. Mention the key changed path
 ## Reference URLs
 
 Capture every supplied website and substantive research citation in
-`context/assets/moodboard/references/urls.json` using the harness template. Prefer
+`context/assets/moodboard/references/urls.json` using the harness template. Record
+every competitor the client names (name and URL) as `client-profile.json.competitors`.
+Record the client's own store, social, marketplace and review links as
+`client-profile.json.company_links`. ecom-research must research all of them, and
+`validate-research` also extracts them from intake answers. Record brand inputs that
+are marked missing or "needs help" as such. They trigger ecom-research's brand sprint,
+not a neutral default. Prefer
 canonical source pages over image proxies, favicons and tracking links. Clients
 need not supply screenshots. Preserve each source's study focus and hand live
 inspection to ecom-design under [REFERENCE-RESEARCH.md](../../harness/REFERENCE-RESEARCH.md).
