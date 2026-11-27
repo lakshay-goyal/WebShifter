@@ -26,6 +26,7 @@
 ## Client generation harness
 
 - Start workflow work at `.agents/harness/README.md` and `.agents/harness/CONTRACT.md`; platform-specific skills are `.agents/skills/ecom-*/SKILL.md`.
+- Before design, run `ecom-research`. It researches the company and its competitors online and crawls every competitor and reference with `bun run crawl:references` (Playwright, also available as the `playwright` MCP server). The design checkpoint fails until `bun run harness:research` passes and every site is captured or has a human waiver.
 - Keep all client PRD/toolbook, questions, assets, product data, inventories, decisions and evidence in `context/`. Use a separate client repository; never store another client's private inputs in this template.
 - Query `python3 .agents/harness/inventory.py --find <term> --limit 5` before broad source exploration; scan on source drift. Static extraction is not behavioral proof.
 - Track every PRD service and selected web/native/admin surface, including non-commerce scope. Research current official marketplace options before building equivalent custom functionality.

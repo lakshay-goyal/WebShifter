@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from tests import teardown_fixture
+from tests.research_fixture import crawl_site, write_manifest
 
 HERE = Path(__file__).parent
 spec = importlib.util.spec_from_file_location('url_research_cli', HERE / 'cli.py')
@@ -24,7 +25,7 @@ class ReferenceResearchTests(unittest.TestCase):
             'kind': 'storefront', 'study_focus': 'Synthetic scope', 'priority': 'primary'}]}
         self.save_input()
         pages = []
-        for kind, viewport in [('home', 'desktop'), ('home', 'mobile'), ('collection', 'desktop'), ('product', 'desktop')]:
+        for kind, viewport in [(k, v) for k in ['home', 'collection', 'product'] for v in ['desktop', 'mobile']]:
             stem = 'reference-research/sample/' + kind + '-' + viewport
             pages.append({'page_type': kind, 'viewport': viewport,
                 'width': 390 if viewport == 'mobile' else 1440, 'height': 900,
@@ -42,6 +43,7 @@ class ReferenceResearchTests(unittest.TestCase):
                 'provenance': 'Synthetic fixture, no real crawl'}],
             'design_system_sheet': self.artifact('reference-design-system.html', '<html>Synthetic study</html>')}
         self.save()
+        write_manifest(self.root, [crawl_site(self.root, 'sample', 'https://example.com/')])
 
     def tearDown(self):
         self.temp.cleanup()
@@ -126,7 +128,7 @@ class ReferenceResearchTests(unittest.TestCase):
 
     def test_missing_mobile_or_product_capture_fails(self):
         original = copy.deepcopy(self.research['references'][0]['pages'])
-        for missing in [('home', 'mobile'), ('product', 'desktop')]:
+        for missing in [('home', 'mobile'), ('product', 'desktop'), ('collection', 'mobile'), ('product', 'mobile')]:
             self.research['references'][0]['pages'] = [p for p in original if (p['page_type'], p['viewport']) != missing]
             self.save()
             with self.assertRaisesRegex(h.HarnessError, 'page/viewport coverage'):
@@ -171,7 +173,69 @@ class ReferenceResearchTests(unittest.TestCase):
             self.validate()
         entry['attempt_evidence'] = self.artifact('reference-research/sample/attempt.txt', 'Synthetic HTTP 403')
         self.save()
-        with self.assertRaisesRegex(h.HarnessError, 'research blocked.*sample'):
+        write_manifest(self.root, [crawl_site(self.root, 'sample', 'https://example.com/', outcome='blocked')])
+        with self.assertRaisesRegex(h.HarnessError, 'research blocked.*waiver.*sample'):
+            self.validate()
+        # An agent cannot waive its own failed capture.
+        self.waive({'site_id': 'sample', 'reason': 'Synthetic 403 after headed retry', 'approved_by': 'Claude agent', 'approved_at': '2026-01-01'})
+        with self.assertRaisesRegex(h.HarnessError, 'named human'):
+            self.validate()
+        self.waive({'site_id': 'sample', 'reason': 'Synthetic 403 after headed retry', 'approved_by': 'Synthetic Person', 'approved_at': '2026-01-01'})
+        self.validate()
+
+    def test_blocked_storefront_needs_crawler_attempts(self):
+        entry = self.research['references'][0]
+        entry.update(status='blocked', pages=[], blocker='Synthetic access denied',
+                     attempt_evidence=self.artifact('reference-research/sample/attempt.txt', 'Synthetic HTTP 403'))
+        self.save()
+        (self.root / 'context/design/reference-research/crawl-manifest.json').unlink()
+        with self.assertRaisesRegex(h.HarnessError, 'crawler attempts'):
+            self.validate()
+
+    def waive(self, *waivers):
+        h.atomic_json(self.root / 'context/research/waivers.json', {'schema_version': 1, 'waivers': list(waivers)})
+
+    def test_storefront_requires_crawler_output(self):
+        (self.root / 'context/design/reference-research/crawl-manifest.json').unlink()
+        with self.assertRaisesRegex(h.HarnessError, 'no crawler output'):
+            self.validate()
+
+    def test_every_discovered_page_type_needs_both_widths(self):
+        site = crawl_site(self.root, 'sample', 'https://example.com/', types=('home', 'collection', 'product', 'cart', 'about'))
+        site['pages'] = [p for p in site['pages'] if (p['page_type'], p['viewport']) != ('cart', 'mobile')]
+        write_manifest(self.root, [site])
+        with self.assertRaisesRegex(h.HarnessError, 'missing required captures: cart@mobile'):
+            self.validate()
+        write_manifest(self.root, [crawl_site(self.root, 'sample', 'https://example.com/', types=('home', 'collection', 'product', 'cart', 'about'))])
+        with self.assertRaisesRegex(h.HarnessError, 'page/viewport coverage.*about@desktop.*cart@mobile'):
+            self.validate()
+        self.waive({'site_id': 'sample', 'page_types': ['cart', 'about'], 'reason': 'Synthetic: cart needs login', 'approved_by': 'Synthetic Person', 'approved_at': '2026-01-01'})
+        self.save_teardowns()
+        self.validate()
+
+    def test_core_types_required_even_when_not_discovered(self):
+        site = crawl_site(self.root, 'sample', 'https://example.com/', types=('home',))
+        write_manifest(self.root, [site])
+        with self.assertRaisesRegex(h.HarnessError, 'collection@desktop'):
+            self.validate()
+
+    def test_capture_widths_must_be_390_and_1440(self):
+        page = self.research['references'][0]['pages'][1]
+        self.assertEqual(page['viewport'], 'mobile')
+        page['width'] = 375
+        self.save()
+        with self.assertRaisesRegex(h.HarnessError, 'page/viewport coverage.*home@mobile'):
+            self.validate()
+        site = crawl_site(self.root, 'sample', 'https://example.com/')
+        site['pages'][0]['width'] = 1280
+        write_manifest(self.root, [site])
+        with self.assertRaisesRegex(h.HarnessError, r'must use \d+ px'):
+            self.validate()
+
+    def test_tampered_crawl_capture_fails(self):
+        target = self.root / 'context/design/reference-research/sample/crawl/home-390.png'
+        target.write_bytes(b'tampered')
+        with self.assertRaisesRegex(h.HarnessError, 'crawl artifact hash mismatch'):
             self.validate()
 
     def test_benchmark_needs_article_html_without_shopping_pages(self):

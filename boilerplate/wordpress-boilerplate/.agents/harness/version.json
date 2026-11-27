@@ -38,6 +38,15 @@
     "templates/quality-review.example.json",
     "design_record.py",
     "schemas/design-record.schema.json",
-    "schemas/concept.schema.json"
+    "schemas/concept.schema.json",
+    "research.py",
+    "crawl_manifest.py",
+    "crawl/lib.mjs",
+    "crawl/crawl-references.mjs",
+    "crawl/lib.test.mjs",
+    "schemas/crawl-manifest.schema.json",
+    "schemas/competitors.schema.json",
+    "schemas/research-waivers.schema.json",
+    "templates/competitors.example.json"
   ]
 }

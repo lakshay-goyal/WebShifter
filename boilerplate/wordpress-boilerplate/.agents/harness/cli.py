@@ -119,7 +119,7 @@ def input_domains(root):
     question=root/'context/questions.md'
     if question.exists(): paths.append(question)
     domains={'raw':digest(json.dumps({p.relative_to(root).as_posix():digest(p.read_bytes()) for p in sorted(paths)},sort_keys=True).encode())}
-    for domain,names in {'requirements':['requirements.json'],'tasks':['tasks.json'],'composition':['composition.json'],'design':['design'],'catalog':['catalog/coverage.json'],'solution':['client-profile.json','feature-matrix.json','solution.md','services','catalog/import-plan.json','catalog/normalized.json','catalog/media-manifest.json','decisions'],'plan':['test-plan.md']}.items():
+    for domain,names in {'requirements':['requirements.json'],'tasks':['tasks.json'],'composition':['composition.json'],'design':['design'],'research':['research'],'catalog':['catalog/coverage.json'],'solution':['client-profile.json','feature-matrix.json','solution.md','services','catalog/import-plan.json','catalog/normalized.json','catalog/media-manifest.json','decisions'],'plan':['test-plan.md']}.items():
         records={}
         for name in names:
             target=root/'context'/name
@@ -137,7 +137,7 @@ def input_fingerprint(root):
 def reconcile_checkpoint_inputs(root,state):
     """Invalidate consumers of changed contracts on every checkpoint, not only pass."""
     current=input_domains(root);previous=state.get('input_domains',{})
-    starts={'catalog':'catalog','raw':'intake','requirements':'scope','tasks':'plan','composition':'scaffold','design':'design','solution':'scope','plan':'plan'}
+    starts={'catalog':'catalog','raw':'intake','requirements':'scope','tasks':'plan','composition':'scaffold','design':'design','research':'design','solution':'scope','plan':'plan'}
     changed=[key for key in current if current[key]!=previous.get(key)]
     if changed:
         earliest=min(STAGES.index(starts[key]) for key in changed)
@@ -224,7 +224,7 @@ def initialize(root,client,platform=None):
             old=read_json(project)
             if old.get('client_id')!=client or old.get('platform')!=platform: raise HarnessError('context belongs to a different client/platform')
         else: old=None
-        for name in ['intake','assets/moodboard','assets/brand','data/products','knowledge','state','design','evidence','decisions','services','catalog']:
+        for name in ['intake','assets/moodboard','assets/brand','data/products','knowledge','state','design','research','evidence','decisions','services','catalog']:
             (root/'context'/name).mkdir(parents=True,exist_ok=True)
         data=old or {'schema_version':1,'client_id':client,'platform':platform,'parallelism':{'default_max_workers':5,'absolute_max_workers':10},'created_at':now()}
         if not data.get('project_id'): data['project_id']=str(uuid.uuid4())
@@ -428,6 +428,14 @@ def reference_teardown_module():
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
 
+def validate_research(root):
+    """ecom-research outputs (company, competitors, conventions, brand sprint) gate design."""
+    spec=importlib.util.spec_from_file_location('harness_research',Path(__file__).with_name('research.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    try: return module.validate(root,read_json,schema_errors,digest)
+    except (ValueError,OSError) as exc: raise HarnessError('research: '+str(exc)) from exc
+
+
 def validate_build_readiness(root, launch=False):
     spec=importlib.util.spec_from_file_location('harness_readiness',Path(__file__).with_name('readiness.py'))
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
@@ -588,6 +596,7 @@ def validate_stage_outputs(root,stage,approval=True):
         target=inside(root,'context/'+path)
         if not target.is_file() or not target.stat().st_size: raise HarnessError('stage output missing: context/'+path)
     if stage=='design':
+        validate_research(root)
         validate_design_contract(root)
         validate_quality(root,'design',approved=True)
         validate_design_signature(root,approval_time=approval)
@@ -1019,7 +1028,7 @@ def main(argv=None):
     parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2])
     sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('init');p.add_argument('--client',required=True);p.add_argument('--platform',choices=['shopify','wordpress'])
-    for command in ['scan','status','resume','validate','fingerprint','validate-editability-plan','validate-design']: sub.add_parser(command)
+    for command in ['scan','status','resume','validate','fingerprint','validate-editability-plan','validate-design','validate-research']: sub.add_parser(command)
     readiness=sub.add_parser('validate-readiness')
     readiness.add_argument('--launch',action='store_true',help='Reject prototype targets and unresolved launch inputs')
     assets=sub.add_parser('validate-assets')
@@ -1074,6 +1083,7 @@ def main(argv=None):
                 current=module.read(target) if target.is_file() else None
                 result={'outcome':'passed' if current==manifest else 'failed','path':module.BASELINE,'drift':module.theme_diff(root,name)['changed'] if current else 'missing'}
                 if args.check and result['outcome']!='passed': print(json.dumps(result,indent=2),file=sys.stderr);return 1
+        elif args.command=='validate-research': result=validate_research(root)
         elif args.command=='validate-design':
             validate_stage_outputs(root,'design');result={'outcome':'passed'}
         elif args.command in {'validate','validate-editability-plan'}:

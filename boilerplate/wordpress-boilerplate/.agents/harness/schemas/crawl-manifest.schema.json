@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Crawler output for reference and competitor sites (crawl-references.mjs or an equivalent recorded browser session)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "tool",
+    "sites"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "url",
+          "source",
+          "outcome",
+          "robots",
+          "attempts",
+          "discovered_page_types",
+          "pages"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https?://[^\\s]+$"
+          },
+          "source": {
+            "enum": [
+              "reference",
+              "competitor"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "captured",
+              "partial",
+              "blocked"
+            ]
+          },
+          "robots": {
+            "type": "object",
+            "required": [
+              "url",
+              "http_status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^https?://[^\\s]+$"
+              },
+              "http_status": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "crawl_delay_seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "disallowed_skipped": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "sitemaps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^https?://[^\\s]+$"
+            }
+          },
+          "max_pages": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "attempts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "started_at",
+                "outcome",
+                "http_status"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "headless",
+                    "headed-chrome",
+                    "mcp-browser"
+                  ]
+                },
+                "started_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "finished_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "outcome": {
+                  "enum": [
+                    "captured",
+                    "partial",
+                    "blocked",
+                    "unavailable"
+                  ]
+                },
+                "http_status": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "discovered_page_types": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "home",
+                "collection",
+                "product",
+                "cart",
+                "about",
+                "blog",
+                "search",
+                "other"
+              ]
+            }
+          },
+          "missing_views": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blocker": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "page_type",
+                "viewport",
+                "width",
+                "height",
+                "url",
+                "final_url",
+                "retrieved_at",
+                "html",
+                "screenshot",
+                "computed"
+              ],
+              "properties": {
+                "page_type": {
+                  "enum": [
+                    "home",
+                    "collection",
+                    "product",
+                    "cart",
+                    "about",
+                    "blog",
+                    "search",
+                    "other"
+                  ]
+                },
+                "viewport": {
+                  "enum": [
+                    "mobile",
+                    "desktop"
+                  ]
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^https?://[^\\s]+$"
+                },
+                "final_url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^https?://[^\\s]+$"
+                },
+                "http_status": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "retrieved_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "html": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "screenshot": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "computed": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "image_sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "url",
+                      "role",
+                      "alt"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^https?://[^\\s]+$"
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "alt": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "stylesheet_urls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^https?://[^\\s]+$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

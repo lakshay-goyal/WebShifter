@@ -32,6 +32,9 @@
     "harness:content": "python3 .agents/harness/cli.py inventory-content",
     "harness:quality": "python3 .agents/harness/cli.py validate-quality",
     "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design",
+    "harness:research": "python3 .agents/harness/cli.py validate-research",
+    "crawl:references": "node .agents/harness/crawl/crawl-references.mjs",
+    "test:crawl": "node --test .agents/harness/crawl/lib.test.mjs",
     "code:map": "node scripts/show-repository-code-map.mjs",
     "code:find": "node scripts/show-repository-code-map.mjs --find",
     "preview:dashboard": "bun scripts/dashboard-preview/server.ts"

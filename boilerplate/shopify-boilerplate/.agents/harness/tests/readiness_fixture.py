@@ -2,8 +2,11 @@
 import hashlib
 import json
 
+from tests.research_fixture import seed_research
+
 
 def seed_readiness(root, business='context/intake/business.md'):
+    seed_research(root)
     def put(path, value):
         dest=root/path;dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_text(json.dumps(value))
