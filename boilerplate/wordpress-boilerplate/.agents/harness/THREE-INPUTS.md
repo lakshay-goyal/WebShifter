@@ -62,9 +62,11 @@ A reference image cannot become production art just by changing its status.
 
 When actual images are missing, generate hierarchy, responsive layouts, reusable
 components and labeled previews. State which compositions remain provisional.
-Use a dimensionally correct placeholder or an original neutral decoration;
-never invent a merchant product photo, finish, certification, customer review,
-price, delivery promise or stock quantity. Generate decorative media only when
+Use a dimensionally correct, labeled placeholder that already carries the committed
+signature system from [ART-DIRECTION.md](ART-DIRECTION.md) (palette surface, shape
+language, motif, original authorized decoration), never a grey box. A missing photo
+lowers asset fidelity, not ambition. Never invent a merchant product photo, finish,
+certification, customer review, price, delivery promise or stock quantity. Generate decorative media only when
 authorized and tools are available. Preserve product identity and accuracy when
 editing real product photography. Record unavailable tools or missing licenses
 as dependencies instead of claiming the assets were created.

@@ -23,6 +23,7 @@
     "schemas/build-readiness.schema.json",
     "templates/guidelines.md",
     "THREE-INPUTS.md",
+    "ART-DIRECTION.md",
     "reference_research.py",
     "REFERENCE-RESEARCH.md",
     "schemas/reference-urls.schema.json",

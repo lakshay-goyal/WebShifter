@@ -62,6 +62,47 @@
       }
     ]
   },
+  "signature_system": {
+    "primary_exemplar": "403debe2006672d6f71a4b275a9c394d (product-code pill system, bento product/use pairs) plus the leader-line fact callouts from 801b436f6240869fb6c804178fb7bfb4; see ART-DIRECTION.md",
+    "choices": [
+      {
+        "element": "display_face",
+        "value": "Archivo Expanded 800 at clamp(3rem, 8vw, 7.5rem) for hero and range titles; JetBrains Mono 500 for model codes and specification values",
+        "surfaces": ["home", "collection", "pdp", "404"],
+        "rationale": "Expanded display type reads as engineered; mono codes support exact comparison"
+      },
+      {
+        "element": "palette_roles",
+        "value": "canvas #F2F0EA; ink #111111; signal #FF4F1F full-bleed specification bands and callouts; blueprint #1F3B73 comparison surface; plinth #D9D4C7 product stage",
+        "surfaces": ["global"],
+        "rationale": "One saturated signal colour owns surfaces, not only buttons; blueprint marks comparison zones"
+      },
+      {
+        "element": "shape_language",
+        "value": "4px corners with a 24px 45-degree clipped top-right corner on cards, panels and buttons; 2px ink rules as a specification-sheet grid",
+        "surfaces": ["global"],
+        "rationale": "A technical-drawing silhouette distinguishes the store from rounded starter cards"
+      },
+      {
+        "element": "recurring_motif",
+        "value": "Numbered orange 28px circle callouts with leader lines pointing to real product features",
+        "surfaces": ["home", "collection", "pdp", "about"],
+        "rationale": "Makes the comparison facts buyers need visible as the brand device"
+      },
+      {
+        "element": "card_treatment",
+        "value": "Licensed product cut-out on #D9D4C7 plinth tile with clipped corner, mono model-code chip and three real attributes in a mono strip",
+        "surfaces": ["home", "collection", "search", "cart"],
+        "rationale": "Comparable facts on every card without opening each product"
+      },
+      {
+        "element": "hero_scene",
+        "value": "One product cut-out at 120% scale crossing the expanded headline, with three numbered callouts to real features",
+        "surfaces": ["home"],
+        "rationale": "Leads with the product's evidence instead of a promotional lifestyle photo"
+      }
+    ]
+  },
   "components": [
     {
       "id": "product-card",

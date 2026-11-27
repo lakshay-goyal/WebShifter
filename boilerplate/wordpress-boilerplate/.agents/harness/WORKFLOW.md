@@ -70,6 +70,10 @@ Resume also revalidates passed evidence record/artifact integrity and current re
 
 ## Client-specific parametric design
 
+Read [ART-DIRECTION.md](ART-DIRECTION.md) first. It is the positive quality bar:
+annotated exemplars, a checkable definition of bold, the generic anti-pattern fail
+rule and a required concrete `signature_system` in `client-design.json`.
+
 Follow Follow [the client design contract](DESIGN.md). Design approval requires
 `client-design.json`, component/state mappings, conditional reference observations
 and named design review evidence. `bun run harness:design` enforces exact moodboard
