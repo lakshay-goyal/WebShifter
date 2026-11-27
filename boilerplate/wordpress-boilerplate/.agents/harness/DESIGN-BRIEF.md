@@ -1,8 +1,7 @@
 # Design brief: read this before you design
 
 This brief is the required reading for design work. Read
-[ART-DIRECTION.md](ART-DIRECTION.md) first if this harness version ships it, then
-this page. The provenance, hash and approval rules are in the appendix at the end. The
+[ART-DIRECTION.md](ART-DIRECTION.md) first, then this page. The provenance, hash and approval rules are in the appendix at the end. The
 validators enforce them, so you don't need to memorise them before you start designing.
 
 ## 1. The quality bar
@@ -16,11 +15,13 @@ art-directed and specific to its industry. Correct but generic is a failure.
 - **One primary direction.** Name it and say why it fits this audience, catalog and
   buying task. Choose one primary reference and use secondary references only for
   documented gaps. Never average the references.
-- **A signature system.** Define two or three signature moves that repeat on every
-  page type, not only on the home page. Examples are a type treatment, a crop or grid
-  rule, a material or texture motif, a way of merchandising, or a navigation pattern
-  that belongs to this category. Each move maps to real tokens, props and slots, or to
-  a bounded custom composition.
+- **A signature system.** Commit at least five concrete choices (ART-DIRECTION.md
+  section 4; `validate-design` rejects fewer, and rejects adjectives or placeholders as
+  values). The usual axes are display face, palette roles (at least three colour
+  values), shape language, motif or illustration language, card treatment, hero scene
+  and imagery treatment. The recurring motif repeats on at least three page types, not
+  only on the home page. Each choice maps to real tokens, props and slots, or to a
+  bounded custom composition in the signature layer.
 - **Decisions beyond colour.** Commit to composition, typography, imagery and crops,
   density and rhythm, and motion. A palette or font swap on the starter is not a design.
 - **Real material.** Use the client's actual catalog, imagery and facts. Where
@@ -35,7 +36,7 @@ art-directed and specific to its industry. Correct but generic is a failure.
 
 | Source | Path | How to use it |
 | --- | --- | --- |
-| Client reference sites | `context/assets/moodboard/references/urls.json` | Visit every URL. Study desktop and mobile home, a listing page and a product page. |
+| Client reference sites | `context/assets/moodboard/references/urls.json` | `ecom-research` crawls every URL with `bun run crawl:references` (each discovered page type at 390 and 1440 px). Study the captures. |
 | Optional wireframes and images | `context/assets/moodboard/` | Wireframes fix hierarchy where marked. Images show the qualities the client likes or dislikes. |
 | Approved brand assets | `context/assets/brand/{logos,fonts,images,videos}/` | These are the only brand art you may publish. |
 | Real product media | `context/data/products/<id>/images/` | Product truth. Plan crops and focal points for these files. |
@@ -72,12 +73,15 @@ media. Show the real breakpoints, not a desktop screenshot that has been resized
   `modules/components/` (contracts and recipes in `modules/components/contracts/`).
   WooCommerce cart and checkout stay native.
 - Client token fragments go through `packages/design-tokens` and are passed with
-  `--tokens` to `apply-theme.mjs`. Client-editable values must persist in the Site
-  Editor or a custom settings UI, defined through `ecom-admin-model`.
+  `--tokens` to `apply-theme.mjs`. Merchant content plus a small brand palette must
+  persist in the Site Editor or a custom settings UI, defined through `ecom-admin-model`.
+  Display and text type, motifs and shape language are agency-owned art direction in
+  the signature layer, not merchant settings (see CONTRACT.md).
 - Read `docs/architecture/expressive-commerce.md` before choosing sections. Find
-  existing pieces with `bun run harness:find <term>`, then read the source. Work in
-  this order: reuse, configure, extend, custom. If the library can't carry the
-  direction, plan a bounded parametric extension. Don't fall back to the starter look.
+  existing pieces with `bun run harness:find <term>`, then read the source. Utility
+  regions (cart, checkout, filters, account, forms, legal) reuse or configure library
+  pieces. Signature regions are custom or extend, built in the per-client signature
+  layer. Don't fall back to the starter look.
 
 ## 3. What failing looks like
 
@@ -100,29 +104,33 @@ The work fails if any of these is true:
 
 1. **Inputs.** Read `context/intake/` (questionnaire and `guidelines.md`), the reference
    manifest and the catalog in `context/data/products/`.
-2. **Research.** Visit every reference URL with the browser tools you have. Save dated
-   captures and compile the study sheet. A blocked URL stays blocked; record the
-   attempt and never invent observations.
-3. **Direction.** Write `context/design/brief.md`: the named primary direction, the
-   signature system, the adapt and avoid decisions for each reference, and the
-   gender-relevance decision (relevant, not relevant or unknown, with evidence; never
-   inferred).
-4. **System.** Write `tokens.json`, `page-map.json`, `component-map.json` and
-   `state-matrix.md`, mapped to real variants, props, slots and tokens. Write
-   `client-design.json` from the template.
-5. **Assets.** Write `asset-plan.md` and `build-readiness.json`, covering crops, licences,
-   owners, generation permission and launch blockers.
-6. **Quality plan and previews.** Write the design record's `quality_plan` section and render the key previews
-   with real content.
-7. **Validate.** Run `bun run harness:design`, `bun run harness:readiness` and
-   `bun run harness:quality:plan`. Fix what they report. Open the appendix document a
-   failure names, and only then.
-8. **Approval.** Stop and ask the owner to approve the direction and the key previews
-   before you generate the remaining pages. The owner runs
-   `python3 .agents/harness/cli.py approve --design --reviewer <principal> --key <their ssh key>`;
-   never write or sign an approval yourself. Reversible
-   prototype work can continue while approval is pending, as long as the pending
-   status is visible.
+2. **Research** (`ecom-research`). Research the company, competitors and category
+   conventions; crawl every reference and competitor URL with `bun run crawl:references`
+   and compile the study sheet. A blocked URL stays blocked: record it (or a named human
+   waiver), never invent observations.
+3. **Concept** (`ecom-concept`). Render three directions as home and PDP variants of
+   the design preview. The owner picks one, recorded in `context/design/concept.json`.
+4. **Signature layer and preview in theme code.** Build the picked direction as the
+   per-client signature layer and the design preview, with the key previews above, real
+   content and real breakpoints. Write `context/design/brief.md` (named primary
+   direction, signature system, adapt and avoid decisions per reference, and the
+   gender-relevance decision: relevant, not relevant or unknown, with evidence; never
+   inferred), `tokens.json`, `page-map.json`, `component-map.json` and `state-matrix.md`,
+   mapped to real variants, props, slots and tokens, plus `asset-plan.md`. Fill the
+   `design`, `quality_plan` and `readiness` (crops, licences, owners, generation
+   permission, launch blockers) sections of `context/design/design-record.json` from
+   `templates/design-record.example.json`. Legacy `client-design.json`,
+   `quality-plan.json` and `build-readiness.json` are a deprecated read-only fallback;
+   never write them. Run `bun run harness:design`, `harness:readiness` and
+   `harness:quality:plan`; fix what they report, opening the appendix document a
+   failure names only then.
+5. **Stamp.** Run `python3 .agents/harness/cli.py stamp-design` (hashes, theme signature
+   diff, preview file list, approval command).
+6. **Owner approval.** Stop and ask the owner to review the running preview before you
+   generate the remaining pages. The owner
+   runs `python3 .agents/harness/cli.py approve --design --reviewer <principal> --key <their ssh key>`;
+   never write or sign an approval yourself. Reversible prototype work can continue
+   while approval is pending, as long as the pending status is visible.
 
 These rules hold even if you never open the appendix: preserve every client input,
 keep unknowns marked Unknown, never copy reference artwork, never fake approval or

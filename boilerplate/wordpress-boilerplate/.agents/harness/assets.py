@@ -7,10 +7,13 @@ page. It cannot see pixels: whether a render really preserved the product is the
 fidelity gate (a recorded human/agent judgement), and baked-in text needs OCR or a recorded review.
 """
 import hashlib
+import importlib.util
+import json
 import re
 from pathlib import Path
 
 BRIEF = 'context/media/asset-brief.json'
+DESIGN_RECORD = 'context/design/design-record.json'
 MANIFEST = 'context/media/asset-manifest.json'
 PDP_TRUTH = {'pdp_primary', 'pdp_gallery'}
 FACTUAL_PREFIXES = ('context/data/products/', 'context/assets/brand/')
@@ -95,6 +98,30 @@ def _file(root, inside, ref, prefixes, what):
     return target
 
 
+def _design_record():
+    spec = importlib.util.spec_from_file_location('harness_assets_design_record', Path(__file__).with_name('design_record.py'))
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module); return module
+
+
+def _direction(root, inside, ref):
+    """The approved direction: the design-record `design` section by canonical hash (what
+    `stamp-design` prints as design_section_sha256), or a whole file (legacy client-design.json)."""
+    what = 'approved direction (re-derive the brief after a direction change)'
+    if 'section' not in ref:
+        return _file(root, inside, ref, ('context/design/',), what)
+    if ref['path'] != DESIGN_RECORD:
+        raise ValueError(what + ': section is only valid with path ' + DESIGN_RECORD)
+    target = inside(root, DESIGN_RECORD)
+    if not target.is_file():
+        raise ValueError(what + ' missing: ' + DESIGN_RECORD)
+    value = json.loads(target.read_text()).get(ref['section'])
+    if not isinstance(value, dict):
+        raise ValueError(what + ': ' + DESIGN_RECORD + ' has no ' + ref['section'] + ' section')
+    if _design_record().value_hash(value) != ref['sha256']:
+        raise ValueError(what + ' hash mismatch: ' + DESIGN_RECORD + ' ' + ref['section'] + ' section')
+    return target
+
+
 def validate_brief(root, schema_errors, inside, read_json, project):
     root = Path(root).resolve()
     record = read_json(inside(root, BRIEF))
@@ -105,7 +132,7 @@ def validate_brief(root, schema_errors, inside, read_json, project):
         raise ValueError('asset brief client identity mismatch')
     if record['platform'] != project.get('platform', record['platform']):
         raise ValueError('asset brief platform does not match project platform')
-    _file(root, inside, record['direction']['source'], ('context/design/',), 'approved direction (re-derive the brief after a direction change)')
+    _direction(root, inside, record['direction']['source'])
     ids = [p['id'] for p in record['products']]
     if len(ids) != len(set(ids)):
         raise ValueError('duplicate asset brief product ID')

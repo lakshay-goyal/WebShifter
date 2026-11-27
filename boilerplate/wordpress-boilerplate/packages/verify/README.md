@@ -38,7 +38,7 @@ Human approvals are not runner records. The owner signs them with their own SSH 
 ```sh
 node packages/verify/capture.mjs            # plan pages x viewports x states + key states, axe, signed observations
 node packages/verify/reference-diff.mjs     # references at the same widths -> contact sheets per page type
-node packages/verify/visual-judge.mjs       # 3 independent claude-opus-5-5 runs -> median -> signed judge.json
+node packages/verify/visual-judge.mjs       # 3 independent claude-opus-5-5 runs (+ agency exemplars) -> median -> signed judge.json
 node packages/verify/starter-similarity.mjs # perceptual hash + DOM sections vs the unmodified starter
 python3 .agents/harness/cli.py validate-quality --phase review
 ```
@@ -74,7 +74,7 @@ rejects it.
 
 `visual-judge.mjs` calls the Anthropic Messages API (`claude-opus-5-5`, adaptive thinking,
 structured JSON output, server-side refusal fallback enabled) once per run, in a new
-stateless request each time. It sends only the contact-sheet panels, the client's industry,
+stateless request each time. It sends only the contact-sheet panels, the agency exemplars, the client's industry,
 positioning, locale and audience facts, and `judge-prompt.md`. It sends no plans, code or
 builder transcript. The categories are distinctiveness, industry fit, reference translation,
 typography, imagery and rhythm, plus a checklist of ten starter-template signs. The record
@@ -83,6 +83,19 @@ stores every run, the per-category median and the majority template signs. The g
 - art direction = typography, imagery and rhythm averaged, rounded down to a half point
 - starter distinctiveness = distinctiveness, capped at 2 when any template sign holds
 - reference translation and brand (industry fit), taken directly
+
+### Agency exemplars
+
+Each run also sends the 12 quality-bar exemplars (ART-DIRECTION.md section 2) as a block
+labelled `AGENCY QUALITY BAR EXEMPLARS`, one `EXEMPLAR | <id> | <brand>` image each. They set
+the ambition bar; reference translation is still judged against the client's references only.
+`findExemplars()` (`lib/common.mjs`, same rule as `.agents/harness/exemplars.py`) looks in
+`.agents/harness/exemplars/`, then the boilerplate root's parent (the monorepo `boilerplate/`).
+Override with `--exemplars <dir>`. Exemplars get a reserved 12 images / 3 MB inside a 22 MB raw
+image cap (under the 32 MB request limit); images over 2000 px are downscaled in the runners'
+Playwright Chromium, or skipped and listed without it. `judge.json` records
+`exemplars: {source, dir, files: [{id, file, sha256, ...}], skipped}`. With none found the judge
+warns and runs without them. Private study material: never copy them into `public/` or theme `assets/`.
 
 Exit code 2 means the record was written but the bar (3/4 for art direction, distinctiveness
 and references, 2.5 for brand) was not cleared. Use `--dry-run` to see the request without

@@ -45,4 +45,18 @@ class RuntimePackTests(unittest.TestCase):
             self.assertEqual((client/result['backup']/'.agents/harness/cli.py').read_text(),'old')
             self.assertFalse(pack.upgrade(source,client,False)['changes'])
 
+    def test_upgrade_leaves_client_exemplars_alone(self):
+        # create-client.sh adds .agents/harness/exemplars/ after the export baseline; upgrades never touch it.
+        pack=load()
+        with tempfile.TemporaryDirectory() as d:
+            source=Path(d)/'template';client=Path(d)/'client'
+            for root in [source,client]:put(root,'.agents/harness/version.json','{"version":"2.0.0","shared_files":[]}')
+            put(client,'context/project.json','{"platform":"shopify","client_id":"pilot"}')
+            put(client,'context/template-export.json',json.dumps({'files':{'.agents/harness/version.json':pack.sha(client/'.agents/harness/version.json')}}))
+            put(client,'.agents/harness/exemplars/a.jpg','image');put(client,'.agents/harness/exemplars/README.md','private')
+            put(source,'.agents/harness/exemplars/b.jpg','other')
+            result=pack.upgrade(source,client,True)
+            self.assertFalse(result['conflicts']);self.assertFalse(result['changes'])
+            self.assertTrue((client/'.agents/harness/exemplars/a.jpg').is_file());self.assertFalse((client/'.agents/harness/exemplars/b.jpg').exists())
+
 if __name__=='__main__':unittest.main()

@@ -62,7 +62,7 @@ The supplied template context is an unstarted baseline, not a pretend client. In
 |---|---|---|---|
 | explore | ecom-explode | Source-indexed architecture, components, features, services, tests | 1–2 |
 | intake | ecom-intake | Full-document coverage, requirements and missing questions | 1–2 |
-| (before design) | ecom-research | Company, ≥5 direct + 3 aspirational competitors (crawled), category conventions, brand sprint; `validate-research`, enforced by design | 1–2 |
+| (after intake, before concept) | ecom-research | Company, ≥5 direct + 3 aspirational competitors (crawled), category conventions, brand sprint; `validate-research`, enforced by design | 1–2 |
 | catalog | ecom-catalog | Product/media validation and import plan | 1–2 |
 | scope | ecom-scope | All services mapped to platform capabilities and dependencies | 1–2 |
 | marketplace | ecom-marketplace | Current official options, total cost, fit and selection | 2–3 |
@@ -74,7 +74,7 @@ The supplied template context is an unstarted baseline, not a pretend client. In
 | plan | ecom-plan | Vertical slices, ownership and complete scenario plan | 1–2 |
 | test | ecom-test | Expected red tests for the next slice | 1–2 |
 | implement | ecom-implement | Reused components, wired services, green tests | 2–3 |
-| implement → verify | ecom-visual-qa | Signed browser capture, reference contact sheets, independent vision judge, starter-similarity check; up to 3 fix rounds | 1–2 |
+| (after implement, before review/verify) | ecom-visual-qa | Signed browser capture, reference contact sheets, independent vision judge, starter-similarity check; up to 3 fix rounds | 1–2 |
 | review | ecom-review | Independent requirement/design/code review | 1–2 |
 | verify | ecom-verify | Integrated customer/service/admin/mobile proofs | 2–3 |
 | release | ecom-release | Authorized release, activation, rollback and handoff | 2–3 |
@@ -172,10 +172,11 @@ CI runs pack and harness regression checks. Platform application checks remain i
 
 Read [ART-DIRECTION.md](ART-DIRECTION.md) first. It is the positive quality bar:
 annotated exemplars, a checkable definition of bold, the generic anti-pattern fail
-rule and a required concrete `signature_system` in `client-design.json`.
+rule and a required concrete `signature_system` in `design-record.json` `design`.
 
-Follow [the client design contract](DESIGN.md). Design approval requires
-`client-design.json`, component/state mappings and named design review evidence.
+Follow [the client design contract](DESIGN.md). Design approval requires the stamped
+`design-record.json` (legacy per-section files are a read-only fallback), component/state
+mappings and named design review evidence.
 When the moodboard contains supported images or URL research crawled storefront pages,
 `reference-observations.json` (schema version 2) must cover every image by exact
 path/hash and the step-6 crawled pages with structured teardowns, plus intended use

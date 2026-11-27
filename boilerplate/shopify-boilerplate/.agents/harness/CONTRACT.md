@@ -63,7 +63,7 @@ A skill can have 0–1 subfolders for simple work, 1–2 for moderate work, 2–
 ## Client-specific parametric design
 
 Follow [the client design contract](DESIGN.md). Design approval requires
-`client-design.json`, component/state mappings, conditional reference observations
+the stamped `design-record.json`, component/state mappings, conditional reference observations
 and named design review evidence. Choose one primary art direction, explicitly map
 non-color decisions to real variants/slots/tokens, and preserve human approval of
 desktop/mobile hero and product/collection grid previews before full page generation.

@@ -46,3 +46,4 @@ shopify-vault
 **/.DS_Store
 # Schema migrations are source, not database exports.
 !apps/admin/prisma/migrations/**/migration.sql
+.agents/harness/exemplars

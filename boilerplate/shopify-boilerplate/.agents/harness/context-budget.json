@@ -21,8 +21,8 @@
       "note": "Ceiling = 2026-11-28 measurement (~15114 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 18500->19000 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     },
     "ecom-design": {
-      "budget_tokens": 15000,
-      "note": "Reading list declared. Required: SKILL.md + ART-DIRECTION.md (~8k, the positive quality bar with the 12 annotated exemplars) + DESIGN-BRIEF.md. The provenance/hash docs (~20k before) are appendix-only. Most of this ceiling is art direction by design; trim SKILL.md before raising it."
+      "budget_tokens": 14500,
+      "note": "Reading list declared. Required: SKILL.md + ART-DIRECTION.md (the positive quality bar with the 12 annotated exemplars) + DESIGN-BRIEF.md; the provenance/hash docs are appendix-only. Lowered to 14500 on 2026-11-28: body lines that turned CONTRACT/PLATFORM/WORKFLOW/DESIGN/THREE-INPUTS/REFERENCE-RESEARCH/QUALITY back into required reading were reworded as appendix references and prose duplicated by DESIGN-BRIEF was trimmed (measured ~14948 -> ~14487 tokens, rounded up to the next 500). Trim SKILL.md before raising it."
     },
     "ecom-explode": {
       "budget_tokens": 11000,
@@ -89,16 +89,16 @@
       "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
     },
     "ecom-concept": {
-      "budget_tokens": 16000,
-      "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 11500,
+      "note": "Reading list declared (SKILL.md + ART-DIRECTION.md). Lowered 16000->11500 on 2026-11-28 to the measured size (~11.3k) rounded up to 500, after the exemplar-viewing step was added."
     },
     "ecom-research": {
       "budget_tokens": 9500,
       "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 9000->9500 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     },
     "ecom-visual-qa": {
-      "budget_tokens": 8000,
-      "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 7500->8000 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
+      "budget_tokens": 8500,
+      "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 7500->8000 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens. Raised 8000->8500 on 2026-11-28: packages/verify/README.md now documents the agency exemplar block and the SKILL explains how to reopen a passed design stage (measured ~8.4k)."
     }
   }
 }

@@ -14,15 +14,17 @@ client or for a different industry.
 
 ## 1. How to use this document
 
-1. Read the twelve annotated references in section 2. Each one shows a set of
-   *moves*: techniques you can reuse without copying the artwork.
+1. Open the twelve exemplar images in section 2 with your image-viewing tool
+   and read each annotation beside its image. Each shows a set of *moves*:
+   techniques you can reuse without copying the artwork.
 2. Read the definition of bold and the generic anti-pattern list (section 3).
 3. Pick **one primary exemplar** from section 2 or from the client's own URL
    research that fits the audience and catalog. Borrow at most two compatible
    moves from one supporting exemplar. Name them in `brief.md`. This follows
    the one-primary-direction rule in DESIGN.md and still lets you mix moves.
 4. Commit a signature system of at least five concrete choices. Record it in
-   `context/design/client-design.json` under `signature_system` (section 4).
+   the `design` section of `context/design/design-record.json`, under
+   `signature_system` (section 4).
    `validate-design` / `bun run harness:design` rejects a missing system,
    fewer than five choices, or values that are adjectives or placeholders.
 5. Apply the system to every page type using the industry feel spec
@@ -37,15 +39,17 @@ own licensed assets or from original, authorized decoration.
 
 ## 2. The twelve reference exemplars
 
-The images live in the agency checkout's boilerplate root
-(`boilerplate/<id>.jpg`, plus `boilerplate/videoframe_7767.png`). They are not
-shipped in a client repository, so the descriptions below are written to stand
-on their own. If you copy one into a client's `context/assets/moodboard/`, it
-needs a `reference-observations.json` entry like any other moodboard image.
-The ID is the filename stem. The brand is named only where it is visible in the
-image. It identifies the study and is not a style to imitate.
+Each image is at `.agents/harness/exemplars/<filename>` in a client repository
+(copied by create-client.sh) and at `boilerplate/<filename>` in the agency
+monorepo; `python3 .agents/harness/exemplars.py` resolves either. Look at each one: the annotation names the moves,
+the image shows their scale, density and colour. They are private study material
+with third-party brand imagery: never publish them or copy them into the
+storefront, theme assets, signature layer, `context/media/` or the moodboard.
+The ID is the filename stem; the brand identifies the study, not a style to imitate.
 
 ### 175096ad5abae6faff09ad713beae894: Aura Bora (sparkling water)
+
+Image: `.agents/harness/exemplars/175096ad5abae6faff09ad713beae894.jpg`
 
 - **Motif:** an original illustrated world. The hero is a flat-colour desert
   with pink mesas, green cacti in flower, a lavender sky and a yellow sun disc,
@@ -73,6 +77,8 @@ image. It identifies the study and is not a style to imitate.
 
 ### 1a333639f3cf1025a5e6232813be748d: Krem (cake bakery; Cyrillic Tilda concept)
 
+Image: `.agents/harness/exemplars/1a333639f3cf1025a5e6232813be748d.jpg`
+
 - **Motif:** frosting. Section edges drip and wave like icing. Four-point
   sparkle stars and a hand-drawn squiggle ribbon sit under the header. A small
   cupcake doodle accents the hero.
@@ -98,6 +104,8 @@ image. It identifies the study and is not a style to imitate.
 
 ### 31dd303f593b9ff31a42cf3ef983932e: RoyalPet (pet supplies; Cyrillic)
 
+Image: `.agents/harness/exemplars/31dd303f593b9ff31a42cf3ef983932e.jpg`
+
 - **Motif:** the animal is the hero. Cut-out dogs and cats break the edges of
   rounded panels.
 - **Display type:** a classic high-contrast serif for headlines over a clean
@@ -120,6 +128,8 @@ image. It identifies the study and is not a style to imitate.
   Caution: its trust/values rows are the generic part. Do not copy those.
 
 ### 35da72ac807d04d47c2b35719823d1f1: Milky Mix (milkshake bar)
+
+Image: `.agents/harness/exemplars/35da72ac807d04d47c2b35719823d1f1.jpg`
 
 - **Motif:** milk splash and drip. White droplets fly around the hero product,
   and a milk-drip edge pours the deep-indigo hero into the white page below.
@@ -145,6 +155,8 @@ image. It identifies the study and is not a style to imitate.
 
 ### 403debe2006672d6f71a4b275a9c394d: Seed (probiotics; marketplace brand store)
 
+Image: `.agents/harness/exemplars/403debe2006672d6f71a4b275a9c394d.jpg`
+
 - **Motif:** product codes as a typographic system. "DS-01" and "DM-02" sit in
   outlined pills before each product name. Hands and nature appear in the
   photography.
@@ -167,6 +179,8 @@ image. It identifies the study and is not a style to imitate.
 
 ### 6227e400953ae2a81c259163869547d0: GULP (fresh juice)
 
+Image: `.agents/harness/exemplars/6227e400953ae2a81c259163869547d0.jpg`
+
 - **Motif:** the brand mark as a pattern. The page backdrop is orange, tiled
   with rotated "G" monograms. Wavy, scalloped edges top and bottom a black
   band.
@@ -187,6 +201,8 @@ image. It identifies the study and is not a style to imitate.
   (2) a wavy-edged contrast band; (3) a monogram repeat pattern as a backdrop.
 
 ### 74489bb41d6a31e45a7afaa0398b3f06: NovaTrend (general fashion/electronics marketplace)
+
+Image: `.agents/harness/exemplars/74489bb41d6a31e45a7afaa0398b3f06.jpg`
 
 - **Motif:** a giant red-orange organic shape (like a lounge chair) behind a
   model cut-out. Floating white product chips with thumbnail, name and price
@@ -211,6 +227,8 @@ image. It identifies the study and is not a style to imitate.
 
 ### 7ea431a6a1e927ffd84964d3830370fb: Bored Cow (animal-free milk)
 
+Image: `.agents/harness/exemplars/7ea431a6a1e927ffd84964d3830370fb.jpg`
+
 - **Motif:** a kinetic text ribbon. A pale-blue ribbon of outlined condensed
   caps ("THE FIRST MILK ALTERNATIVE TO DO IT ALL") snakes across the hero
   photo like a banner in the wind. The illustrated cow characters live on the
@@ -233,6 +251,8 @@ image. It identifies the study and is not a style to imitate.
   (3) cardless cut-outs with oversized condensed labels.
 
 ### 801b436f6240869fb6c804178fb7bfb4: Sound, BTR Nation and RUVI (welcome-email set on magenta)
+
+Image: `.agents/harness/exemplars/801b436f6240869fb6c804178fb7bfb4.jpg`
 
 - **Motif:** real nutrition callouts. Circular bubbles ("8G plant protein",
   "0G added sugar") connect to the pack with hand-drawn leader lines. Real
@@ -258,6 +278,8 @@ image. It identifies the study and is not a style to imitate.
 
 ### a37f48869d72926aec60a4316bdd998d: Eco Fruits (juice cans; Cyrillic)
 
+Image: `.agents/harness/exemplars/a37f48869d72926aec60a4316bdd998d.jpg`
+
 - **Motif:** floating ingredients and pill tags. Fruit slices, berries and
   kiwis float around the products. Rotated outlined pill stickers ("B2, B6",
   "Vitamin C", "Mg") are scattered over a bento of colour tiles.
@@ -279,6 +301,8 @@ image. It identifies the study and is not a style to imitate.
 
 ### daade9ae4d8d43900601969e49356704: Mamonde (skincare)
 
+Image: `.agents/harness/exemplars/daade9ae4d8d43900601969e49356704.jpg`
+
 - **Motif:** weightless products and 3D jelly flowers. Bottles tumble through
   a blue sky with clouds, next to glossy, translucent 3D flower shapes taken
   from the brand's own floral mark. The backdrop is a macro of skin with a
@@ -299,6 +323,8 @@ image. It identifies the study and is not a style to imitate.
   derived from the brand's own mark.
 
 ### videoframe_7767: HUSH (bags/fashion; video frame)
+
+Image: `.agents/harness/exemplars/videoframe_7767.png`
 
 - **Motif:** liquid chrome. Chrome blobs, ribbons and mirror-finish mannequin
   heads appear as sculptural props.
@@ -381,16 +407,21 @@ placements. An adjective such as "clean", "modern", "minimal", "neutral",
 
 | Element | A concrete value names… | Example value |
 | --- | --- | --- |
-| `display_face` | Family (licensed or OFL), weight, cut, size clamp, case/tracking, where it is used | "Big Shoulders Display 800, uppercase, -0.01em, clamp(4rem, 11vw, 10rem) for hero and range titles; JetBrains Mono 500 for model codes" |
-| `palette_roles` | At least three colour values with roles, including which ones fill surfaces | "canvas #EDEAE3; ink #141414; signal #E8501E full-bleed ergonomics band and callouts; executive navy #22314F range surface; plinth #C9C3B6 card stage" |
-| `shape_language` | The shape, its dimensions and where it repeats | "48px radius on top corners only (seat-back silhouette) for cards, panels and buttons; straight bottoms; 2px ink rules" |
-| `recurring_motif` | What it is, what it is derived from, and the page types where it recurs (at least three) | "Dashed orange adjustment arcs with arrowheads, drawn from real recline/height ranges, on hero, PDP gallery, collection header and 404" |
-| `card_treatment` | Stage, crop, frame, badge and hover for the product card | "Chair cut-out on #C9C3B6 plinth tile, seat-back top radius, mono model-code chip, one real spec line, hover swaps to the 3/4 view" |
-| `hero_scene` | Subject, layering, crop and type relationship | "One chair cut-out at 130% scale crossing the condensed headline, standing on an orange floor plane, with three leader-line callouts to real mechanisms" |
-| `imagery_treatment` | Photo style, backgrounds, crops and ratios | "Catalog: cut-outs on coloured plinths at 4:5; detail: 1:1 macro of mesh, gas lift and stitching; scenes: one low-angle office shot per range at 16:9 / 4:5 mobile" |
-| `motion_personality` | Easing, duration, what moves, and the reduced-motion equivalent | "Mechanical: 240ms cubic-bezier(.2,.8,.2,1) 3° recline tilt on card hover; arcs draw once on first view; reduced motion shows the final state" |
+| `display_face` | Family (licensed or OFL), weight, cut, size clamp, case/tracking, where it is used | "Bowlby One SC 400, uppercase, -0.02em, clamp(4.5rem, 12vw, 11rem) for hero and heat-level titles; Space Mono 700 for Scoville numbers" |
+| `palette_roles` | At least three colour values with roles, including which ones fill surfaces | "canvas #FFF4E0 masa cream; ink #1B0F0A; habanero #FF5A1F full-bleed hero and heat band; chile verde #2F6B3A recipe band surface; label yellow #FFD23F heat badges" |
+| `shape_language` | The shape, its dimensions and where it repeats | "Flame-tooth edge (14px zigzag, 28px period) on the bottom of every full-bleed band; 999px pill buttons with 3px ink outline and 4px 4px 0 hard shadow; bottle-shoulder arch on card stages" |
+| `recurring_motif` | What it is, what it is derived from, and the page types where it recurs (at least three) | "Five-pepper heat meter filled from each sauce's real Scoville rating, on hero, collection cards, PDP buy box and empty cart" |
+| `card_treatment` | Stage, crop, frame, badge and hover for the product card | "Bottle cut-out on an arch-top tile in its own heat colour, Space Mono Scoville chip, heat meter, hover tilts the bottle 6°" |
+| `hero_scene` | Subject, layering, crop and type relationship | "The flagship bottle at 140% scale crossing the stacked sauce name, standing on a bed of the brand's own dried chiles, a sauce drip running into the flame-tooth edge" |
+| `imagery_treatment` | Photo style, backgrounds, crops and ratios | "Catalog: bottle cut-outs on heat-colour tiles at 4:5; ingredient macros at 1:1 of the real chiles; food scenes: one overhead plate per sauce at 16:9 / 4:5 mobile" |
+| `motion_personality` | Easing, duration, what moves, and the reduced-motion equivalent | "Snappy: 180ms cubic-bezier(.3,1.4,.5,1) overshoot on button press; heat meter fills once on first view; reduced motion shows the final state" |
 
-Record it in `client-design.json`:
+The examples describe a fictional hot-sauce brand: copy their concreteness,
+never their values.
+
+Record it in the `design` section of `context/design/design-record.json` (a
+deprecated `client-design.json` is only read, for one version, until
+`cli.py stamp-design --migrate` merges it):
 
 ```json
 "signature_system": {
@@ -398,9 +429,9 @@ Record it in `client-design.json`:
   "choices": [
     {
       "element": "recurring_motif",
-      "value": "Dashed orange adjustment arcs drawn from real recline/height ranges",
-      "surfaces": ["home", "collection", "pdp", "404"],
-      "rationale": "Buyers compare mechanisms; the motif makes adjustability visible"
+      "value": "Five-pepper heat meter filled from each sauce's real Scoville rating",
+      "surfaces": ["home", "collection", "pdp", "cart"],
+      "rationale": "Buyers choose by heat; the motif makes the heat level visible everywhere"
     }
   ]
 }
@@ -451,17 +482,19 @@ and ghost type. The first office-seating build fell
 into the anti-patterns: paper canvas, olive accent, quiet serif, 46/54 text and
 image hero, studio cards in white. That is G1–G4, a fail.
 
-Example signature system: the eight values in the table in section 4.
+There is deliberately no ready-made furniture signature system: derive it from
+this client's own mechanisms, materials, ranges and exemplar moves, so two
+seating clients never share one look.
 
 | Page | Concrete moves |
 | --- | --- |
-| Home | The condensed range name runs the full width. The chair cut-out crosses it on an orange floor plane, with leader-line callouts to real mechanisms. Below come a navy executive-range band with ghost model codes, a mosaic of three ranges (Task / Executive / Lounge) each on its own surface colour, and a mono model-code marquee. |
-| Collection | A range header band in the range colour with a giant range word and a range scene. Plinth cards carry model-code chips. A real compare toggle and filter chips use the seat-back radius. |
-| PDP | The gallery opens on a cut-out with adjustment arcs built from real ranges. A scale view sets real dimensions against a human silhouette. Mesh and fabric macro swatches follow. The spec table is set in mono. Delivery and assembly appear only when supplied. |
-| Cart | Plinth thumbnails and code chips. The empty cart shows the arc motif around an empty seat outline. |
-| About | A workshop or factory chapter using real photos. Oversized numerals only for verified facts (year founded, models). Navy and orange bands alternate. |
-| Search | Model-code-aware suggestions shown as mono chips. No results shows a chair silhouette with arcs and the three range links. |
-| 404 | A giant condensed numeral with a tilted chair cut-out leaning on it, and range links. |
+| Home | The range name runs the full width in the committed display face. The product cut-out crosses it on a floor plane in a surface colour, with leader-line callouts to real mechanisms. Below come a full-bleed band in a second surface colour with ghost model codes, a mosaic of the client's real ranges, each on its own surface colour, and a model-code marquee. |
+| Collection | A range header band in the range colour with a giant range word and a range scene. Plinth cards carry model-code chips. A real compare toggle and filter chips use the committed shape language. |
+| PDP | The gallery opens on a cut-out with the motif drawn from real adjustment ranges. A scale view sets real dimensions against a human silhouette. Mesh and fabric macro swatches follow. The spec table is set in mono. Delivery and assembly appear only when supplied. |
+| Cart | Plinth thumbnails and code chips. The empty cart shows the motif around an empty seat outline. |
+| About | A workshop or factory chapter using real photos. Oversized numerals only for verified facts (year founded, models). The committed surface colours alternate as full-bleed bands. |
+| Search | Model-code-aware suggestions shown as mono chips. No results shows a product silhouette with the motif and links to the real ranges. |
+| 404 | A giant numeral in the display face with a tilted product cut-out leaning on it, and range links. |
 
 ### Beverage / food
 

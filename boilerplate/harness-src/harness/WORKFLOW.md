@@ -8,13 +8,13 @@ Use Python 3.10+ on macOS/Linux. Canonical skills remain in `.agents/skills`; al
 ## Six milestones
 
 1. Bootstrap: export a clean isolated client, allocate runtime identity, install its locked dependencies, validate and boot it. Record `context/bootstrap.json` with template/export provenance and checks. Then explore/reconcile its inventory.
-2. Intake/scope: read every document and image; preserve questions/answers; validate catalog, classify all requirements and evaluate official marketplace/native/custom choices. Unanswered facts block only dependent work. Do not drop a named provider. Then run ecom-research between intake and design: research the company online (site, socials, marketplaces, reviews/press), at least 5 direct and 3 aspirational competitors (always including every competitor named in intake), category conventions per page type, and a brand sprint when brand inputs are missing or need help. Crawl every competitor and reference with `bun run crawl:references`.
+2. Intake/scope: read every document and image; preserve questions/answers; validate catalog, classify all requirements and evaluate official marketplace/native/custom choices. Unanswered facts block only dependent work. Do not drop a named provider. Then run ecom-research: the company online, at least 5 direct and 3 aspirational competitors (including every one named in intake), category conventions and a brand sprint when brand inputs are missing or need help; crawl every site with `bun run crawl:references`.
 3. Editable solution: create responsive design and a complete client-field model with editors, persisted keys, consumers, permissions, publication and cache behavior. After the design direction is approved and before implement, run `ecom-assets` to produce art-directed imagery in that direction (see below). Plan all selected services and web/native surfaces.
 4. Slices: execute task test → implement → independent review. Use `slice` for immutable per-task history; global test/implement/review checkpoints describe the final integrated candidate. Workers need disjoint owned paths and one coordinator. After the integrated implement checkpoint, run `ecom-visual-qa` (capture → reference-diff → judge → starter-similarity → fix, at most 3 rounds) before `verify`.
 5. Staging acceptance: current evidence for every selected task/service/surface, complete admin save/reload/denied-role/invalid-value and render/cache/revert checks; resolve blocking review findings.
 6. Authorized release: deploy the tested candidate, verify target identity and post-deploy behavior, demonstrate rollback/restore and operational handoff. Staging readiness is not `released`.
 
-The existing fourteen stage names remain compatible callable checkpoints within these milestones. Do not replay intake for each slice. Source drift invalidates review/verify/release; contract drift invalidates its consumers. `resume` applies the same rules and writes `context/state/next-task.json`. Read that packet, questions and session notes, then retrieve only relevant inventory/source. Supporting-folder budgets are maintenance guidance, independent of runtime concurrency.
+Skill order: explore → intake → research → catalog → scope → marketplace → scaffold → concept → design → assets → admin-model → plan → test → implement → visual-qa → review → verify → release (test → implement → review repeats per slice). The fourteen `cli.py` checkpoint stages are this list without research, concept, assets and visual-qa, which the design, implement and review gates enforce. Do not replay intake for each slice. Source drift invalidates review/verify/release; contract drift invalidates its consumers. `resume` applies the same rules and writes `context/state/next-task.json`. Read that packet, questions and session notes, then retrieve only relevant inventory/source. Supporting-folder budgets are maintenance guidance, independent of runtime concurrency.
 
 ## Evidence protocol
 
@@ -77,9 +77,8 @@ Read [ART-DIRECTION.md](ART-DIRECTION.md) first. It is the positive quality bar:
 annotated exemplars, a checkable definition of bold, the generic anti-pattern fail
 rule and a required concrete `signature_system` in the design record (`design-record.json`).
 
-Follow [the client design contract](DESIGN.md). Order: URL reference research ->
-`ecom-concept` (three previewed directions, owner pick) -> `ecom-design` (signature
-layer + preview in theme code, then `cli.py stamp-design`). Design approval requires
+Follow [the client design contract](DESIGN.md). `ecom-design` builds the picked concept
+as signature layer + preview in theme code, then runs `cli.py stamp-design`. Design approval requires
 the stamped `design-record.json` (legacy `client-design.json` is read for one version),
 a signature layer that differs from the boilerplate baseline, component/state mappings, conditional reference observations
 and named design review evidence. `bun run harness:design` enforces exact moodboard
@@ -94,11 +93,8 @@ Imagery sets the visual ceiling. A catalog in one neutral studio style forces a 
 site. Once the primary direction and key previews are approved, and before `implement`,
 run [ecom-assets](../skills/ecom-assets/SKILL.md). It reads the approved signature system
 (colour fields, plinths, crop, room-scene style, treatment) and writes
-`context/media/asset-brief.json`. `agents/image_agent/scripts/harness_bridge.py prepare`
-turns the brief into Product Studio jobs (an image_agent global design plus a per-product
-`design.json` with one mockup per role). The agent runs `/product-studio` per job. After
-that, `qa-text` checks for baked-in text and `collect` writes
-`context/media/asset-manifest.json`.
+`context/media/asset-brief.json`, runs it through image_agent Product Studio jobs and
+collects `context/media/asset-manifest.json`.
 
 Truth rules, enforced by `validate-assets` and by every checkpoint from `implement` on:
 - PDP primary and gallery images are `factual` client originals.

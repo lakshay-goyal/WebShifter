@@ -63,7 +63,7 @@
           {"id": "single-accent-blocking", "move": "Saturated colour blocking: one hot accent for headings against hard black and white blocks", "where": "Whole page"}
         ],
         "carry_over": [
-          {"move_id": "wave-band", "rebuild": "A full-width band in the client's darkest brand neutral; its edge is a gentle wave traced from the client's own product silhouette (for an office-chair brand, the curve of the backrest). The four columns carry the client's verified benefits."},
+          {"move_id": "wave-band", "rebuild": "A full-width band in one of the client's committed surface colours; its edge is a gentle wave traced from the client's own product silhouette (for an office-chair brand, the curve of the backrest). The four columns carry the client's verified benefits."},
           {"move_id": "display-shout", "rebuild": "The heaviest licensed display face in the client's type pairing at 96-112px desktop and 48-56px mobile, all caps, for the hero and section headings; product names on cards in the same face."},
           {"move_id": "held-up-hero", "rebuild": "A full-bleed client lifestyle photograph with generous open space at the top for the headline and the next section's edge overlapping the bottom of the product."},
           {"move_id": "material-bed-cards", "rebuild": "Product cards set each catalog item on a frame-filling close-up of its own material (upholstery, mesh, wood) from the client's shoot; no UI colour behind the product."},

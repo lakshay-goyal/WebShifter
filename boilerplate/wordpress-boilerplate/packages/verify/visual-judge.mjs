@@ -1,27 +1,37 @@
 #!/usr/bin/env node
-// Independent visual judge. Sends the build + reference contact-sheet panels to a SEPARATE
+// Independent visual judge. Sends the build + reference contact-sheet panels, plus the agency's
+// quality-bar exemplars (the owner's 12 annotated reference images), to a SEPARATE
 // vision-model session (Anthropic Messages API, model claude-opus-5-5, key from ANTHROPIC_API_KEY)
 // with none of the builder's context: only the screenshots, the client's industry facts and
 // judge-prompt.md. Runs N (default 3, odd) independent requests, takes the per-category median
 // and writes a runner-signed context/evidence/quality/judge.json. quality.py takes art direction,
 // distinctiveness, reference translation and brand from this record, never from review.json.
 //
-//   node packages/verify/visual-judge.mjs [--runs 3] [--effort high] [--dry-run]
+//   node packages/verify/visual-judge.mjs [--runs 3] [--effort high] [--exemplars <dir>] [--dry-run]
+//
+// Exemplars are found by findExemplars(): .agents/harness/exemplars/ in a client repo, else the
+// monorepo's boilerplate/ folder; --exemplars <dir> overrides. They go in their own labelled block
+// with a reserved budget (EXEMPLAR_LIMITS in lib/common.mjs); images over 2000px on a side are downscaled in the
+// Playwright Chromium already used by capture.mjs (skipped and recorded if it is unavailable).
+// Their file hashes are recorded in judge.json `exemplars`.
 //
 // Exit 0: record written and the visual bar is cleared. Exit 2: record written, bar not cleared.
 // SYNC: identical in shopify-boilerplate and wordpress-boilerplate.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  CONTACT_SHEETS, JUDGE, OBSERVATIONS, loadPlan, anthropicClient, harnessFingerprints, main, now, packageDir, parseArgs,
-  projectInfo, readJson, repoRoot, runnerKey, sha256, sign, verify, writeJson,
+  CONTACT_SHEETS, JUDGE, OBSERVATIONS, loadPlan, anthropicClient, findExemplars, selectExemplars, harnessFingerprints, main, now, packageDir,
+  parseArgs, projectInfo, readJson, rel, repoRoot, runnerKey, sha256, sign, verify, writeJson,
 } from './lib/common.mjs';
 
 export const MODEL = 'claude-opus-5-5';
 export const CATEGORIES = ['distinctiveness', 'industry_fit', 'reference_translation', 'typography', 'imagery', 'rhythm'];
 // Must match TEMPLATE_SIGNS in .agents/harness/quality.py.
 export const TEMPLATE_SIGNS = ['starter_hero_composition', 'starter_section_order', 'default_palette', 'default_typography', 'placeholder_or_stock_imagery', 'generic_copy', 'uniform_card_grid', 'unchanged_header_footer', 'default_spacing_rhythm', 'no_signature_moment'];
-const MAX_IMAGES = 60; const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+// Request budget (API: <=100 images, 32 MB body; base64 adds a third, so raw bytes stay <= 22 MB in total).
+// Exemplars get a reserved slice so they never starve build panels; panels get what remains.
+const MAX_IMAGES = 60; const MAX_TOTAL_BYTES = 22 * 1024 * 1024;
+export const EXEMPLAR_HEADER = "AGENCY QUALITY BAR EXEMPLARS. These are NOT the client's references and NOT the build. They are third-party study images showing the agency's minimum level of bold, industry-specific art direction. Judge the build's ambition against them; never reward copying their branding, artwork or copy.";
 
 const schema = {
   type: 'object', additionalProperties: false, required: ['scores', 'template_signs', 'rationale', 'fixes'],
@@ -45,7 +55,7 @@ export function derive(med, signs) {
   };
 }
 
-function selectImages(root, manifest) {
+function selectImages(root, manifest, budget = MAX_TOTAL_BYTES) {
   // Priority: first slice of every build/reference panel, then deeper slices; stop at the budget.
   const queue = [];
   for (let depth = 0; depth < 4; depth += 1) {
@@ -60,11 +70,17 @@ function selectImages(root, manifest) {
   for (const item of queue) {
     const file = path.join(root, item.ref.path); if (!existsSync(file)) continue;
     const data = readFileSync(file); if (sha256(data) !== item.ref.sha256) throw new Error('contact-sheet panel changed after it was built: ' + item.ref.path);
-    if (chosen.length >= MAX_IMAGES || bytes + data.length > MAX_IMAGE_BYTES) break;
+    if (chosen.length >= MAX_IMAGES || bytes + data.length > budget) break;
     const ext = path.extname(file).toLowerCase();
     chosen.push({ ...item, data, media_type: ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg' }); bytes += data.length;
   }
   return chosen;
+}
+
+function exemplarDirLabel(root, found) {
+  if (!found.dir) return null;
+  const relative = rel(root, found.dir);
+  return found.source === 'override' && relative.startsWith('../..') ? path.basename(found.dir) : relative || '.';
 }
 
 main(async () => {
@@ -79,9 +95,21 @@ main(async () => {
   const brief = [`Industry: ${pre.industry}`, `Positioning: ${pre.positioning}`, `Locale: ${pre.locale}`, `Audience jobs: ${(pre.audience_jobs || []).join('; ')}`].join('\n');
   const promptTemplate = readFileSync(path.join(packageDir, 'judge-prompt.md'), 'utf8');
   const prompt = promptTemplate.replace('{{BRIEF}}', brief);
-  const images = selectImages(root, manifest);
+  const found = findExemplars({ root, dir: typeof args.exemplars === 'string' ? args.exemplars : undefined });
+  if (!found.files.length) console.error('warning: no agency exemplars found (.agents/harness/exemplars/ or ../); judging without the quality-bar block');
+  const exemplars = await selectExemplars(found);
+  const images = selectImages(root, manifest, MAX_TOTAL_BYTES - exemplars.bytes);
   if (!images.some((i) => i.label.startsWith('BUILD'))) throw new Error('no build panels to judge');
+  const exemplarRecord = { source: found.source, dir: exemplarDirLabel(root, found), files: exemplars.chosen.map((e) => e.record), skipped: exemplars.skipped };
   const content = [];
+  if (exemplars.chosen.length) {
+    content.push({ type: 'text', text: EXEMPLAR_HEADER });
+    for (const image of exemplars.chosen) {
+      content.push({ type: 'text', text: image.label });
+      content.push({ type: 'image', source: { type: 'base64', media_type: image.media_type, data: image.data.toString('base64') } });
+    }
+    content.push({ type: 'text', text: 'END OF EXEMPLARS. The images below are the client build under review and the client\'s own references.' });
+  }
   for (const image of images) {
     content.push({ type: 'text', text: image.label });
     content.push({ type: 'image', source: { type: 'base64', media_type: image.media_type, data: image.data.toString('base64') } });
@@ -96,7 +124,7 @@ main(async () => {
     messages: [{ role: 'user', content }],
   };
   if (args['dry-run']) {
-    console.log(JSON.stringify({ outcome: 'dry_run', model: MODEL, images: images.map((i) => i.label), prompt }, null, 2));
+    console.log(JSON.stringify({ outcome: 'dry_run', model: MODEL, exemplars: { ...exemplarRecord, labels: exemplars.chosen.map((e) => e.label) }, images: images.map((i) => i.label), prompt }, null, 2));
     return;
   }
 
@@ -135,7 +163,7 @@ main(async () => {
     schema_version: 1, client_id: clientId, recorded_at: now(), model: MODEL, builder_context: false,
     prompt_sha256: sha256(promptTemplate), brief, observations_sha256: observationsSha,
     source_fingerprint: fingerprints.source_fingerprint, input_fingerprint: fingerprints.input_fingerprint,
-    contact_sheets: manifest.sheets.map((s) => s.sheet), images_sent: images.map((i) => ({ label: i.label, ...i.ref })),
+    contact_sheets: manifest.sheets.map((s) => s.sheet), images_sent: images.map((i) => ({ label: i.label, ...i.ref })), exemplars: exemplarRecord,
     runs: results, median: med, template_signs_present: signs, derived, blockers,
   };
   writeJson(path.join(root, JUDGE), sign(record, key, 'visual-judge'));

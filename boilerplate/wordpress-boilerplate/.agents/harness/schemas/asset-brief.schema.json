@@ -50,9 +50,16 @@
             "sha256": {
               "type": "string",
               "pattern": "^[0-9a-f]{64}$"
+            },
+            "section": {
+              "type": "string",
+              "enum": [
+                "design"
+              ],
+              "description": "Set to \"design\" when path is context/design/design-record.json: sha256 is then the canonical hash of that record's design section (cli.py stamp-design prints it), so stamping or quality-plan edits do not invalidate the brief. Omit for a whole-file hash (legacy client-design.json)."
             }
           },
-          "description": "The approved direction record, normally context/design/client-design.json. The hash binds the brief to that approval."
+          "description": "The approved direction: normally {path: context/design/design-record.json, section: design}. The hash binds the brief to that approval. Legacy briefs may point at the deprecated context/design/client-design.json with a whole-file hash."
         },
         "approval": {
           "type": "object",

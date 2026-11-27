@@ -338,6 +338,45 @@ project['plugins'] = [{'id': p['id'], 'name': p['name']} for p in plugins]
 project_path.write_text(json.dumps(project, indent=2, ensure_ascii=False) + '\n')
 PY
 
+# The twelve agency quality-bar exemplars (ART-DIRECTION.md section 2) sit beside the two
+# boilerplates. Copy them, hash-checked against the harness manifest, into the client's
+# harness so agents and the visual judge can open the images, not just their prose.
+python3 - "$script_dir" "$destination" <<'PY'
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sys
+
+source, root = Path(sys.argv[1]), Path(sys.argv[2])
+entries = json.loads((root / '.agents/harness/exemplars.json').read_text())['exemplars']
+target = root / '.agents/harness/exemplars'
+target.mkdir(parents=True, exist_ok=False)
+for entry in entries:
+    src = source / entry['file']
+    if not src.is_file():
+        sys.exit('Missing exemplar image: ' + str(src))
+    if hashlib.sha256(src.read_bytes()).hexdigest() != entry['sha256']:
+        sys.exit('Exemplar image changed; update .agents/harness/exemplars.json deliberately: ' + str(src))
+    shutil.copyfile(src, target / entry['file'])
+listing = '\n'.join('- `%s`: %s (%s)' % (e['file'], e['brand'], e['sector']) for e in entries)
+(target / 'README.md').write_text(f"""# Agency quality-bar exemplars: private study material
+
+These {len(entries)} images are the agency's reference exemplars, annotated in
+`.agents/harness/ART-DIRECTION.md` section 2. Open them with your image-viewing tool
+before drafting concept directions, and borrow their annotated moves, never their artwork.
+`python3 .agents/harness/exemplars.py --check` lists and verifies them; the visual judge
+(`packages/verify/visual-judge.mjs`) sends them as its quality-bar block.
+
+They contain third-party brand imagery. They are never published and never copied into
+the storefront: not into `public/`, theme `assets/`, the signature layer, `context/media/`
+or any design preview. Their logos, illustrations, photographs, copy and packaging
+belong to their owners. In the agency monorepo the originals live in `boilerplate/`.
+
+{listing}
+""")
+PY
+
 python3 "$destination/.agents/harness/install_skills.py" --root "$destination" --runner all
 python3 "$destination/.agents/harness/cli.py" --root "$destination" validate
 
@@ -371,6 +410,7 @@ context/
   data/
     product-template/{metadata.json,images/,mockups/}
     products/                 <- add real product folders here
+.agents/harness/exemplars/    <- agency quality-bar images (private study material)
 TREE
 printf '\nNext: fill context/README.md inputs, then open this client folder in your agent.\n'
 printf '  cd %q\n' "$destination"

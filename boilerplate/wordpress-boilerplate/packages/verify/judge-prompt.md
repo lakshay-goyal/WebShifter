@@ -6,6 +6,19 @@ The images arrive in labelled groups. "BUILD" images are the storefront under re
 viewport-height slices at the stated width (390 = phone, 768 = tablet, 1440 = desktop).
 "REFERENCE" images are the sites and moodboard images the client chose as the quality bar.
 "KEY STATE" images show the cart (empty and filled) and the open navigation menu.
+"EXEMPLAR" images, sent first in their own block, are the agency's quality bar: third-party
+stores from several industries that show the minimum level of bold, committed art direction
+(characterful display type, owned colour fields, product-in-scene imagery, signature shapes and
+motifs). They are not the client's references and not the build.
+
+How to use the exemplars:
+- Score distinctiveness, typography, imagery and rhythm against the level they set. A build that
+  is tidy but far less committed than every exemplar is a 2 at most, whatever its industry.
+- The bar is ambition and craft, not their look. A build can clear it with an entirely different,
+  industry-appropriate system.
+- Judge reference_translation against the REFERENCE images only, never against the exemplars.
+- Copying an exemplar's branding, artwork, characters, copy or trade dress is a fault: lower
+  distinctiveness and industry_fit and name it in the fixes.
 
 Client brief (facts only):
 {{BRIEF}}

@@ -12,19 +12,21 @@ h = importlib.util.module_from_spec(spec); spec.loader.exec_module(h)
 
 
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def design_sha(value): return h.design_record_module().value_hash(value)
 
 
 class AssetGateTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.root = Path(self.tmp.name)
         h.initialize(self.root, 'pilot', 'shopify')
-        self.put('context/design/client-design.json', b'{"approved": true}')
+        self.record = {'schema_version': 1, 'client_id': 'pilot', 'design': {'approved': True}, 'quality_plan': {'note': 'v1'}}
+        self.put_record()
         self.photo = self.put('context/data/products/chair/01-front.jpg', b'factual-photo')
         self.render = self.put('context/media/art-directed/chair/chair-hero-01.png', b'art-directed-render')
         self.put('context/media/qa/chair.json', b'{"renders": {}}')
         self.brief = h.read_json(HERE/'templates/asset-brief.example.json')
         self.brief['client_id'] = 'pilot'
-        self.brief['direction']['source']['sha256'] = sha(self.root/'context/design/client-design.json')
+        self.brief['direction']['source']['sha256'] = design_sha(self.record['design'])
         product = self.brief['products'][0]
         product['id'] = 'chair'
         product['factual_images'] = [{'path': 'context/data/products/chair/01-front.jpg', 'sha256': sha(self.photo)}]
@@ -43,6 +45,9 @@ class AssetGateTests(unittest.TestCase):
 
     def put(self, rel, data):
         p = self.root/rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data); return p
+
+    def put_record(self):
+        h.atomic_json(self.root/'context/design/design-record.json', self.record)
 
     def save_brief(self):
         h.atomic_json(self.root/'context/media/asset-brief.json', self.brief)
@@ -150,12 +155,25 @@ class AssetGateTests(unittest.TestCase):
         self.rejects('never in product input folders')
 
     def test_brief_bound_to_approved_direction_and_factual_photos(self):
-        self.put('context/design/client-design.json', b'{"approved": "changed"}')
-        self.rejects('approved direction')
-        self.put('context/design/client-design.json', b'{"approved": true}')
+        self.record['quality_plan']['note'] = 'v2'; self.put_record()
+        self.assertEqual(h.validate_assets(self.root)['outcome'], 'passed')  # only the design section binds
+        self.record['design']['approved'] = 'changed'; self.put_record()
+        self.rejects('approved direction .*design section')
+        self.record['design']['approved'] = True; self.put_record()
         self.brief['products'][0]['factual_images'] = [{'path': 'context/media/art-directed/chair/chair-hero-01.png', 'sha256': sha(self.render)}]
         self.save_brief(); self.save()
         self.rejects('factual source image for chair outside context/data/products/')
+
+    def test_direction_section_and_legacy_file_pointer(self):
+        source = self.brief['direction']['source']
+        source['path'] = 'context/design/brief.md'; self.save_brief(); self.save()
+        self.rejects('section is only valid with path context/design/design-record.json')
+        legacy = self.put('context/design/client-design.json', b'{"approved": true}')
+        self.brief['direction']['source'] = {'path': 'context/design/client-design.json', 'sha256': sha(legacy)}
+        self.save_brief(); self.save()
+        self.assertEqual(h.validate_assets(self.root)['outcome'], 'passed')
+        self.put('context/design/client-design.json', b'{"approved": "changed"}')
+        self.rejects('approved direction .*hash mismatch')
 
     def test_zero_aspect_is_rejected_not_a_crash(self):
         d = self.brief['products'][0]['deliverables'][0]

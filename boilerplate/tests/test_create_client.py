@@ -118,6 +118,23 @@ class ClientScriptTests(unittest.TestCase):
         draft = json.loads((root / 'context/data/product-template/metadata.json').read_text())
         self.assertIn('REPLACE', draft['variants'][0]['price'])
         self.assertFalse(list((root / 'context/data/products').glob('*/metadata.json')))
+        # The twelve quality-bar exemplars are copied byte-for-byte into the client harness, with a
+        # private-material README, and never into a shipped storefront/theme location.
+        exemplars = json.loads((root / '.agents/harness/exemplars.json').read_text())['exemplars']
+        self.assertEqual(len(exemplars), 12)
+        for entry in exemplars:
+            copied = root / '.agents/harness/exemplars' / entry['file']
+            self.assertEqual(hashlib.sha256(copied.read_bytes()).hexdigest(), entry['sha256'], entry['file'])
+            self.assertEqual(copied.read_bytes(), (SCRIPT.parent / entry['file']).read_bytes())
+            shipped = [p for p in root.rglob(entry['file']) if '.git' not in p.parts and p != copied]
+            self.assertEqual(shipped, [], entry['file'] + ' must only live in .agents/harness/exemplars/')
+        readme = (root / '.agents/harness/exemplars/README.md').read_text()
+        for phrase in ['private study material', 'third-party brand imagery', 'never published', 'never copied into']:
+            self.assertIn(phrase, readme)
+        resolved = subprocess.run(['python3', str(root / '.agents/harness/exemplars.py'), '--root', str(root), '--check'],
+                                  capture_output=True, text=True)
+        self.assertEqual(resolved.returncode, 0, resolved.stdout + resolved.stderr)
+        self.assertEqual(json.loads(resolved.stdout)['source'], 'client')
         for runner in ['claude', 'opencode']:
             self.assertTrue((root / ('.' + runner) / 'skills/ecom-intake/SKILL.md').is_file())
         state = json.loads((root / 'context/state/run.json').read_text())
@@ -128,7 +145,8 @@ class ClientScriptTests(unittest.TestCase):
         self.assertEqual(status.stdout, '', 'Completed client must have no uncommitted files')
         for relative in ['context/README.md', 'context/intake/guidelines.md', 'context/intake/onboarding.md',
                          'context/data/product-template/metadata.json', '.claude/skills/ecom-intake',
-                         '.opencode/skills/ecom-intake']:
+                         '.opencode/skills/ecom-intake', '.agents/harness/exemplars/README.md',
+                         '.agents/harness/exemplars/' + exemplars[0]['file']]:
             tracked = subprocess.run(['git', '-C', str(root), 'ls-files', '--error-unmatch', relative],
                                      capture_output=True, text=True)
             self.assertEqual(tracked.returncode, 0, relative + ' must be committed')

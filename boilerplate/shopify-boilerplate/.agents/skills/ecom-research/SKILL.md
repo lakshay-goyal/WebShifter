@@ -5,7 +5,7 @@ description: Research the client company and its competitors online, crawl every
 
 # ecom-research — Shopify
 
-Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Run this after ecom-intake and before ecom-design. The design checkpoint fails until `bun run harness:research` passes.
+Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Run this after ecom-intake and before ecom-concept and ecom-design. The design checkpoint fails until `bun run harness:research` passes.
 
 ## Research tools
 

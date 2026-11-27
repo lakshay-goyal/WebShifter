@@ -507,5 +507,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "3c3383bd46b663119eef195640a4d6c416c01fa1219d9ada28750bf89182b90c"
+  "source_fingerprint": "bf304251a405944767408cf9a7f3f7395cb8b0ea78f080b13cbe354365f6dcca"
 }

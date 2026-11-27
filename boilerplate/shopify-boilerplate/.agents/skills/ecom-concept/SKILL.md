@@ -13,6 +13,8 @@ Read this before anything else in this skill:
 
 1. [Art direction](../../harness/ART-DIRECTION.md) — the positive quality bar, the definition of bold, the generic anti-patterns and the signature system each direction must commit to. Read it first.
 
+Then open (view) the twelve exemplar images with your image-viewing tool before drafting any direction: `python3 .agents/harness/exemplars.py` prints their paths (`.agents/harness/exemplars/` in a client repo). Use the annotated signature moves you see in them, not just the prose in ART-DIRECTION.md section 2, and name the exemplar each direction builds on.
+
 Appendix — enforced by validators; consult only when a validator fails or you need an exact field, schema or command. Every other harness link in this skill points into this list:
 
 - [CONTRACT.md](../../harness/CONTRACT.md) — shared execution rules, context folder, evidence
@@ -75,7 +77,7 @@ catalog media is missing, and label it as sample.
 
 ## Packaging and completion
 
-Complexity: **complex**. Suggested supporting subfolders: **1–2**. Apply the shared folder/worker guidance in [WORKFLOW.md](../../harness/WORKFLOW.md).
+Complexity: **complex**. Suggested supporting subfolders: **1–2**. Folder/worker guidance: see [WORKFLOW.md](../../harness/WORKFLOW.md) (appendix) when needed.
 
 ## Commit suggestion
 

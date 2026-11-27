@@ -1103,6 +1103,7 @@ def main(argv=None):
     p.add_argument('--refresh-readiness',action='store_true',help='Rewrite stale source hashes in the readiness section (reported as notes otherwise)')
     p.add_argument('--dry-run',action='store_true')
     sub.add_parser('validate-concept')
+    p=sub.add_parser('exemplars',help='List the agency quality-bar exemplar images to open before concept/design (exemplars.py)');p.add_argument('--dir',type=Path);p.add_argument('--check',action='store_true')
     p=sub.add_parser('theme-baseline',help='Boilerplate maintainers: record/check the theme baseline manifest');p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true')
     p=sub.add_parser('approve',help='HUMAN OWNER ONLY: sign an approval with your SSH key (ssh-keygen -Y sign -n agency-approval)')
     p.add_argument('--reviewer',required=True,help='Your principal as listed in .agents/harness/approvers.allowed_signers')
@@ -1163,6 +1164,11 @@ def main(argv=None):
         elif args.command=='validate-assets': result=validate_assets(root,require=args.require)
         elif args.command=='stamp-design':
             with state_lock(root): result=design_record_module().stamp(root,migrate_legacy=args.migrate,dry_run=args.dry_run,refresh_readiness=args.refresh_readiness)
+        elif args.command=='exemplars':
+            spec=importlib.util.spec_from_file_location('harness_exemplars',Path(__file__).with_name('exemplars.py'))
+            module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+            result=module.exemplar_files(root,args.dir,check=args.check)
+            if args.check and (result['missing'] or result['changed']): print(json.dumps(result,indent=2));return 1
         elif args.command=='validate-concept':
             # Concept directions are derived from the research teardowns, so they must exist first.
             validate_reference_observations(root)

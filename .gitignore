@@ -15,3 +15,17 @@
 !/boilerplate/harness-src/
 __pycache__/
 !/boilerplate/tests/
+# The twelve agency quality-bar exemplars (ART-DIRECTION.md section 2), tracked by name.
+# create-client.sh copies them to <client>/.agents/harness/exemplars/. Private study material.
+!/boilerplate/175096ad5abae6faff09ad713beae894.jpg
+!/boilerplate/1a333639f3cf1025a5e6232813be748d.jpg
+!/boilerplate/31dd303f593b9ff31a42cf3ef983932e.jpg
+!/boilerplate/35da72ac807d04d47c2b35719823d1f1.jpg
+!/boilerplate/403debe2006672d6f71a4b275a9c394d.jpg
+!/boilerplate/6227e400953ae2a81c259163869547d0.jpg
+!/boilerplate/74489bb41d6a31e45a7afaa0398b3f06.jpg
+!/boilerplate/7ea431a6a1e927ffd84964d3830370fb.jpg
+!/boilerplate/801b436f6240869fb6c804178fb7bfb4.jpg
+!/boilerplate/a37f48869d72926aec60a4316bdd998d.jpg
+!/boilerplate/daade9ae4d8d43900601969e49356704.jpg
+!/boilerplate/videoframe_7767.png

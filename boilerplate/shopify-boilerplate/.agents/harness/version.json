@@ -11,6 +11,7 @@
     "export_policy.py",
     "install_skills.py",
     "runtime_pack.py",
+    "exemplars.py",
     "validate_pack.py",
     "context_budget.py",
     "test_context_budget.py",
@@ -87,7 +88,9 @@
     "tests/research_fixture.py",
     "tests/teardown_fixture.py",
     "tests/test_cli.py",
-    "tests/test_review_regressions.py"
+    "tests/test_review_regressions.py",
+    "exemplars.json",
+    "test_exemplars.py"
   ],
   "theme_baseline_sha256": "575322e1efaceb2420b3f9eec959975c7d2c9e61782bf791dea38f78e601b074",
   "starter_baseline_sha256": null

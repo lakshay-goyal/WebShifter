@@ -42,9 +42,15 @@ measured, signed records. Read [QUALITY.md](../../harness/QUALITY.md) sections 4
 
 Stop when the judge clears the bar (art direction, distinctiveness and reference translation
 at 3/4 or more, brand fit at 2.5/4 or more, no template sign held by a majority of runs) and
-starter similarity passes. If round 3 still fails, stop. Leave the design stage open, record
-the remaining blockers in `context/evidence/quality/review.json` `open_blockers`, and hand the
-contact sheets to the human reviewer. Never edit a signed record, lower a threshold or
+starter similarity passes. If round 3 still fails, stop and do not start verify. Record the
+remaining blockers in `context/evidence/quality/review.json` `open_blockers` and hand the
+contact sheets to the human reviewer. Design passed before implement, so when the fix needs a
+new direction or signature system, reopen it explicitly:
+`python3 .agents/harness/cli.py checkpoint --stage design --status in_progress` marks design in
+progress and every later passed stage stale. (Any edit under `context/design/` also invalidates
+design onward at the next checkpoint.) Then rework the signature layer, rerun `stamp-design` and
+stop for a new owner approval (`cli.py approve --design`, run by the owner) before design can
+pass again. Never edit a signed record, lower a threshold or
 re-run the judge until a run happens to pass.
 
 ## Outputs

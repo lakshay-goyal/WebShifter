@@ -162,15 +162,17 @@ Then in agent (root = `clients/acme-wordpress/`): add §1 content. Never write c
 |---|---|---|
 | 1 | `ecom-explode` | Understand the project and what it already provides. |
 | 2 | `ecom-intake` | Read all client inputs and ask about missing information. |
-| 3 | `ecom-catalog` | Check product details and images; plan the import. |
-| 4 | `ecom-scope` → `ecom-marketplace` | Agree on features and compare built-in tools, apps/plugins and custom work, including costs. |
-| 5 | `ecom-scaffold` | Check the client setup, dependencies and startup. |
-| 6 | `ecom-concept` → `ecom-design` | See three previewed design directions and pick one; then the chosen direction is built in the client theme and you approve the running preview. |
-| 6b | `ecom-assets` | Regenerate hero, category, card and room-scene imagery in the approved style with `agents/image_agent`. PDP photos stay factual. |
-| 7 | `ecom-admin-model` → `ecom-plan` | Decide how the client edits content/settings, then plan the build. |
-| 8 | `ecom-test` → `ecom-implement` → `ecom-review` | Test, build and review one feature at a time. Repeat until complete. |
-| 9 | `ecom-verify` | Test complete user journeys, mobile layouts, integrations and saved admin edits. |
-| 10 | `ecom-release` | Launch after your approval, check the live application and prepare the handover. |
+| 3 | `ecom-research` | Research the company, at least 5 direct and 3 aspirational competitors and category conventions; crawl every reference and competitor with `bun run crawl:references`; propose a brand sprint when brand inputs are missing. |
+| 4 | `ecom-catalog` | Check product details and images; plan the import. |
+| 5 | `ecom-scope` → `ecom-marketplace` | Agree on features and compare built-in tools, apps/plugins and custom work, including costs. |
+| 6 | `ecom-scaffold` | Check the client setup, dependencies and startup. |
+| 7 | `ecom-concept` → `ecom-design` | See three previewed design directions and pick one; then the chosen direction is built in the client theme and you approve the running preview. |
+| 8 | `ecom-assets` | Regenerate hero, category, card and room-scene imagery in the approved style with `agents/image_agent`. PDP photos stay factual. |
+| 9 | `ecom-admin-model` → `ecom-plan` | Decide how the client edits content/settings, then plan the build. |
+| 10 | `ecom-test` → `ecom-implement` → `ecom-review` | Test, build and review one feature at a time. Repeat until complete. |
+| 11 | `ecom-visual-qa` | Capture the real storefront, compare it with the references, get the independent vision judge and fix for up to three rounds before the final review. |
+| 12 | `ecom-verify` | Test complete user journeys, mobile layouts, integrations and saved admin edits. |
+| 13 | `ecom-release` | Launch after your approval, check the live application and prepare the handover. |
 
 `ecom-service` = custom integrations, `ecom-mobile` = native apps.
 

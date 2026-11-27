@@ -123,6 +123,119 @@ export function loadPlan(root) {
   return { plan: readJson(legacy), planSha: sha256(readFileSync(legacy)), source: LEGACY_PLAN };
 }
 
+// Agency quality-bar exemplars (owner's 12 annotated reference images; see .agents/harness/ART-DIRECTION.md).
+// Same lookup as exemplars_dir() in the Python harness: .agents/harness/exemplars/ in a client repo,
+// else the monorepo's boilerplate/ folder (one level above this boilerplate). Private study material:
+// never copy these into a storefront public/ or theme assets/ folder.
+export const EXEMPLARS_DIR = '.agents/harness/exemplars';
+export const EXEMPLARS_MANIFEST = '.agents/harness/exemplars.json';
+export const EXEMPLAR_FILES = [
+  '175096ad5abae6faff09ad713beae894.jpg', '1a333639f3cf1025a5e6232813be748d.jpg', '31dd303f593b9ff31a42cf3ef983932e.jpg',
+  '35da72ac807d04d47c2b35719823d1f1.jpg', '403debe2006672d6f71a4b275a9c394d.jpg', '6227e400953ae2a81c259163869547d0.jpg',
+  '74489bb41d6a31e45a7afaa0398b3f06.jpg', '7ea431a6a1e927ffd84964d3830370fb.jpg', '801b436f6240869fb6c804178fb7bfb4.jpg',
+  'a37f48869d72926aec60a4316bdd998d.jpg', 'daade9ae4d8d43900601969e49356704.jpg', 'videoframe_7767.png',
+];
+const imageType = (file) => { const ext = path.extname(file).toLowerCase(); return ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg'; };
+
+/** The exemplar list: .agents/harness/exemplars.json when present, else the built-in filenames. */
+export function exemplarList(root = repoRoot()) {
+  const manifest = path.join(root, EXEMPLARS_MANIFEST);
+  if (existsSync(manifest)) {
+    const entries = readJson(manifest).exemplars;
+    if (!Array.isArray(entries)) throw new Error(`${EXEMPLARS_MANIFEST} needs an exemplars array`);
+    return entries.map((e) => {
+      const file = String(e.file || '');
+      if (!file || file !== path.basename(file)) throw new Error(`${EXEMPLARS_MANIFEST}: invalid file name ${JSON.stringify(e.file)}`);
+      return { id: String(e.id || path.parse(file).name), file, brand: e.brand ? String(e.brand) : null };
+    });
+  }
+  return EXEMPLAR_FILES.map((file) => ({ id: path.parse(file).name, file, brand: null }));
+}
+
+/** Pixel size from a PNG IHDR or JPEG SOF header (no decode); null when unrecognised. */
+export function imageSize(data) {
+  if (data.length > 24 && data.readUInt32BE(0) === 0x89504e47) return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
+  if (data.length > 4 && data[0] === 0xff && data[1] === 0xd8) {
+    let pos = 2;
+    while (pos + 9 < data.length) {
+      if (data[pos] !== 0xff) { pos += 1; continue; }
+      const marker = data[pos + 1];
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0xff) { pos += marker === 0xff ? 1 : 2; continue; }
+      const length = data.readUInt16BE(pos + 2);
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { width: data.readUInt16BE(pos + 7), height: data.readUInt16BE(pos + 5) };
+      pos += 2 + length;
+    }
+  }
+  return null;
+}
+
+/**
+ * Locate the exemplar images. `dir` (e.g. --exemplars) overrides; otherwise .agents/harness/exemplars/
+ * (client repo) wins over ../ of the boilerplate root (monorepo). A folder qualifies when it holds at
+ * least one listed file. Returns { dir, source, files: [{ id, file, brand, path, sha256, bytes, media_type, width, height }] }.
+ */
+export function findExemplars({ root = repoRoot(), dir } = {}) {
+  const list = exemplarList(root);
+  const candidates = dir ? [['override', path.resolve(String(dir))]]
+    : [['client', path.join(root, EXEMPLARS_DIR)], ['monorepo', path.resolve(root, '..')]];
+  for (const [source, folder] of candidates) {
+    const present = list.filter((e) => existsSync(path.join(folder, e.file)));
+    if (!present.length) {
+      if (source === 'override') throw new Error(`--exemplars ${folder} holds none of the ${list.length} exemplar files`);
+      continue;
+    }
+    const files = present.map((e) => {
+      const file = path.join(folder, e.file); const data = readFileSync(file);
+      return { ...e, path: file, sha256: sha256(data), bytes: data.length, media_type: imageType(e.file), ...(imageSize(data) || {}) };
+    });
+    return { dir: folder, source, files };
+  }
+  return { dir: null, source: null, files: [] };
+}
+
+/** Fit an image inside maxSide x maxSide (API limit when a request carries >20 images) via Chromium. */
+async function downscale(browser, item, maxSide) {
+  const scale = maxSide / Math.max(item.width, item.height);
+  const width = Math.max(1, Math.floor(item.width * scale)); const height = Math.max(1, Math.floor(item.height * scale));
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  try {
+    await page.setContent(`<html><body style="margin:0"><img id="x" style="display:block;width:${width}px;height:${height}px" src="data:${item.media_type};base64,${item.data.toString('base64')}"></body></html>`);
+    await page.waitForFunction(() => { const img = document.getElementById('x'); return img.complete && img.naturalWidth > 0; });
+    return { data: await page.screenshot({ type: 'jpeg', quality: 88, clip: { x: 0, y: 0, width, height } }), media_type: 'image/jpeg', width, height };
+  } finally { await page.close(); }
+}
+
+export const EXEMPLAR_LIMITS = { images: 12, bytes: 3 * 1024 * 1024, maxSide: 2000 };
+
+/** Exemplars within EXEMPLAR_LIMITS, in manifest order; anything that does not fit is skipped and recorded. */
+export async function selectExemplars(found, limits = EXEMPLAR_LIMITS, { browserFactory = launchBrowser } = {}) {
+  const items = found.files.map((f) => ({ ...f, data: readFileSync(f.path) }));
+  const big = items.filter((i) => !i.width || Math.max(i.width, i.height) > limits.maxSide);
+  if (big.length) {
+    let browser = null; let why = '';
+    try { browser = await browserFactory(); } catch (error) { why = String(error?.message || error).split('\n')[0]; }
+    try {
+      for (const item of big) {
+        if (!item.width) { item.skip = 'unreadable image size'; continue; }
+        if (!browser) { item.skip = `larger than ${limits.maxSide}px and cannot be downscaled (${why})`; continue; }
+        item.sent = await downscale(browser, item, limits.maxSide);
+      }
+    } finally { if (browser) await browser.close(); }
+  }
+  const chosen = []; const skipped = []; let bytes = 0;
+  for (const item of items) {
+    const sent = item.sent || { data: item.data, media_type: item.media_type, width: item.width, height: item.height };
+    const reason = item.skip || (chosen.length >= limits.images ? 'exemplar image limit reached' : bytes + sent.data.length > limits.bytes ? 'exemplar byte budget reached' : null);
+    if (reason) { skipped.push({ id: item.id, file: item.file, sha256: item.sha256, reason }); continue; }
+    chosen.push({
+      label: `EXEMPLAR | ${item.id}${item.brand ? ' | ' + item.brand : ''}`, data: sent.data, media_type: sent.media_type,
+      record: { id: item.id, file: item.file, sha256: item.sha256, bytes: item.bytes, sent_sha256: sha256(sent.data), width: sent.width, height: sent.height, downscaled: Boolean(item.sent) },
+    });
+    bytes += sent.data.length;
+  }
+  return { chosen, skipped, bytes };
+}
+
 function insideRepo(root, file) {
   const resolved = existsSync(file) ? realpathSync(file) : path.resolve(file);
   const base = realpathSync(root);

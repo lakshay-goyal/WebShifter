@@ -2,7 +2,8 @@
 // Toolchain self-test that needs no storefront or credentials (runs on every PR):
 // real Chromium screenshots at 390/768/1440 -> stdlib PNG decode + blank/size checks in quality.py,
 // browser_observer.js + axe in the page, menu/focus state recipes, perceptual hashes, and a
-// JS-signed record verified by quality.py (proves the JS/Python canonical-JSON HMAC match).
+// JS-signed record verified by quality.py (proves the JS/Python canonical-JSON HMAC match), and the
+// visual judge's exemplar downscale (an image over 2000px re-encoded through Chromium).
 // The plan-hash parity with quality.plan_hash() needs no browser: node --test packages/verify/lib/plan-hash.test.mjs
 // Optional --lighthouse runs Lighthouse CI with lighthouserc.json against the fixture page.
 // SYNC: identical in shopify-boilerplate and wordpress-boilerplate.
@@ -12,9 +13,9 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { DEFAULT_VIEWPORTS, axeBuilder, launchBrowser, loadTool, main, packageDir, parseArgs, repoRoot, runnerKey, sign, toolsDir } from './lib/common.mjs';
+import { DEFAULT_VIEWPORTS, axeBuilder, imageSize, launchBrowser, loadTool, main, packageDir, parseArgs, repoRoot, runnerKey, selectExemplars, sha256, sign, toolsDir } from './lib/common.mjs';
 import { SECTION_SEQUENCE, applyState, observerSource, settle } from './lib/browser.mjs';
-import { decodePng, hashSimilarity, perceptualHashes } from './lib/png.mjs';
+import { decodePng, encodePng, hashSimilarity, perceptualHashes } from './lib/png.mjs';
 
 main(async () => {
   const args = parseArgs(); const root = repoRoot(); const failures = [];
@@ -47,6 +48,14 @@ main(async () => {
     }
   } finally { await browser.close(); }
   if (hashSimilarity(hashes[0].ahash, hashes[0].ahash) !== 1) failures.push('hash self-similarity is not 1');
+
+  // Exemplar downscale (visual-judge.mjs): an image over 2000px is re-encoded to fit the API limit.
+  const tall = { width: 400, height: 2600, rgba: new Uint8Array(400 * 2600 * 4).map((_, i) => (i % 4 === 3 ? 255 : (i * 7) % 251)) };
+  const tallFile = path.join(tmp, 'tall.png'); const tallData = encodePng(tall); writeFileSync(tallFile, tallData);
+  const picked = await selectExemplars({ files: [{ id: 'tall', file: 'tall.png', brand: null, path: tallFile, sha256: sha256(tallData), bytes: tallData.length, media_type: 'image/png', ...imageSize(tallData) }] });
+  const sent = picked.chosen[0];
+  const sentSize = sent && imageSize(sent.data);
+  if (!sent || !sent.record.downscaled || !sentSize || Math.max(sentSize.width, sentSize.height) > 2000) failures.push('exemplar downscale failed: ' + JSON.stringify(picked.skipped));
 
   // Python gate: decode the real Chromium PNGs and verify a JS-signed record.
   const key = runnerKey(root);

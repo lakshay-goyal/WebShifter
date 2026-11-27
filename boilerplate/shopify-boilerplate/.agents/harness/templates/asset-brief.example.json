@@ -4,7 +4,8 @@
   "platform": "shopify",
   "direction": {
     "source": {
-      "path": "context/design/client-design.json",
+      "path": "context/design/design-record.json",
+      "section": "design",
       "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
     },
     "approval": {

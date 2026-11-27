@@ -458,7 +458,9 @@ def stamp(root, migrate_legacy=False, dry_run=False, refresh_readiness=False):
                 'note': 'STOP: the human owner reviews the running preview and runs the command above with their own SSH key (pinned in .agents/harness/approvers.allowed_signers). It writes ' + APPROVAL + ' and its .sig. The agent never writes or edits approval records.'}
     result = {'outcome': 'stamped' if not dry_run else 'dry_run', 'record': RECORD, 'refreshed': refreshed,
               'signature_changes': [row['path'] for row in signature_changes(diff['changed'])],
-              'preview_files': [row['path'] for row in record['preview']['files']], 'notes': notes, 'approval_template': template}
+              'preview_files': [row['path'] for row in record['preview']['files']], 'notes': notes, 'approval_template': template,
+              # ecom-assets binds context/media/asset-brief.json direction.source {path, section: design, sha256} to this.
+              'design_section_sha256': value_hash(record['design'])}
     if concept_path.is_file():
         concept = read(concept_path)
         result['concept_approval_subject'] = concept_subject(concept)

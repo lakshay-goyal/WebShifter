@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "note": "Agency quality-bar exemplars: private study material with third-party brand imagery. Never publish them or copy them into a storefront. Resolve with exemplars.py (exemplars_dir) or packages/verify/lib/common.mjs (findExemplars); annotations live in ART-DIRECTION.md section 2.",
+  "client_dir": ".agents/harness/exemplars",
+  "monorepo_dir": "..",
+  "dirs_relative_to": "repository root (client repo, or the boilerplate directory in the agency monorepo)",
+  "exemplars": [
+    {
+      "id": "175096ad5abae6faff09ad713beae894",
+      "file": "175096ad5abae6faff09ad713beae894.jpg",
+      "brand": "Aura Bora",
+      "sector": "sparkling water",
+      "sha256": "31599a5e67b6472f002e709475fc89ef7839f44084c15898d536bee9c3a5b995"
+    },
+    {
+      "id": "1a333639f3cf1025a5e6232813be748d",
+      "file": "1a333639f3cf1025a5e6232813be748d.jpg",
+      "brand": "Krem",
+      "sector": "cake bakery; Cyrillic Tilda concept",
+      "sha256": "4de65eb07e45c9738f5c5b68764bb9e5b81e8c2cebe6b901deed6d0a36f93b38"
+    },
+    {
+      "id": "31dd303f593b9ff31a42cf3ef983932e",
+      "file": "31dd303f593b9ff31a42cf3ef983932e.jpg",
+      "brand": "RoyalPet",
+      "sector": "pet supplies; Cyrillic",
+      "sha256": "59f551010ea16333d245f3d20f1cee037b713cbe0c443f47f2076fa52a9fb9c8"
+    },
+    {
+      "id": "35da72ac807d04d47c2b35719823d1f1",
+      "file": "35da72ac807d04d47c2b35719823d1f1.jpg",
+      "brand": "Milky Mix",
+      "sector": "milkshake bar",
+      "sha256": "28d20a9a4c5b681ce0c1d17e7bd81d66896ef7f6c38d241aec23a0912e9bbca4"
+    },
+    {
+      "id": "403debe2006672d6f71a4b275a9c394d",
+      "file": "403debe2006672d6f71a4b275a9c394d.jpg",
+      "brand": "Seed",
+      "sector": "probiotics; marketplace brand store",
+      "sha256": "3b0678c75db0421f3c50d2820ab09009094cffbb7e5a535bef3b54d4f09e00fd"
+    },
+    {
+      "id": "6227e400953ae2a81c259163869547d0",
+      "file": "6227e400953ae2a81c259163869547d0.jpg",
+      "brand": "GULP",
+      "sector": "fresh juice",
+      "sha256": "b4b9bd81278438f4a493be0a7ee7e3ab6a1b6f7a47f0afafef3b82bb81f7b86f"
+    },
+    {
+      "id": "74489bb41d6a31e45a7afaa0398b3f06",
+      "file": "74489bb41d6a31e45a7afaa0398b3f06.jpg",
+      "brand": "NovaTrend",
+      "sector": "general fashion/electronics marketplace",
+      "sha256": "3f34765d3dae19c709fed1696428bf012d7efd723c2c4d71e3af360605824079"
+    },
+    {
+      "id": "7ea431a6a1e927ffd84964d3830370fb",
+      "file": "7ea431a6a1e927ffd84964d3830370fb.jpg",
+      "brand": "Bored Cow",
+      "sector": "animal-free milk",
+      "sha256": "04398a547d56b1ac2086d64009d54199f432b55ab68787c451e48304544d3518"
+    },
+    {
+      "id": "801b436f6240869fb6c804178fb7bfb4",
+      "file": "801b436f6240869fb6c804178fb7bfb4.jpg",
+      "brand": "Sound, BTR Nation and RUVI",
+      "sector": "welcome-email set on magenta",
+      "sha256": "6009ed51d87640d3d5009e2eb4f5daae616f8320a001558e311a46526e5a0b60"
+    },
+    {
+      "id": "a37f48869d72926aec60a4316bdd998d",
+      "file": "a37f48869d72926aec60a4316bdd998d.jpg",
+      "brand": "Eco Fruits",
+      "sector": "juice cans; Cyrillic",
+      "sha256": "043d1ab2777af841f3b3caf5587ccc735cc92cb05e47927055a3e87035abab7e"
+    },
+    {
+      "id": "daade9ae4d8d43900601969e49356704",
+      "file": "daade9ae4d8d43900601969e49356704.jpg",
+      "brand": "Mamonde",
+      "sector": "skincare",
+      "sha256": "81a3655681ff329791dcd6908513693aa0bbe3a0c112a6599e05eb664ee96e0a"
+    },
+    {
+      "id": "videoframe_7767",
+      "file": "videoframe_7767.png",
+      "brand": "HUSH",
+      "sector": "bags/fashion; video frame",
+      "sha256": "de0de1db64e9f60f59ad5e417084b505a42c5f9003203581129e267c722aa24d"
+    }
+  ]
+}

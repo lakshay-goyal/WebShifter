@@ -17,7 +17,9 @@ PLATFORM_KEYS = {'theme_baseline_sha256','starter_baseline_sha256'}
 
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read(path): return json.loads(Path(path).read_text())
-def owned(path): return path.startswith(('.agents/harness/', '.agents/skills/')) and '..' not in Path(path).parts
+# Exemplar images are agency study material copied by create-client.sh, not upgradable tooling.
+EXEMPLARS='.agents/harness/exemplars/'
+def owned(path): return path.startswith(('.agents/harness/', '.agents/skills/')) and not path.startswith(EXEMPLARS) and '..' not in Path(path).parts
 
 
 def safe_path(root, relative):

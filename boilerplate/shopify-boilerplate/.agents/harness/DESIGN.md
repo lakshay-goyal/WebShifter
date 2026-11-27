@@ -57,16 +57,16 @@ typography, imagery, density and motion decisions, rather than varying only colo
 interaction/content decisions may supplement these. Include concrete breakpoints,
 image crops/aspect ratios, type roles/scale, spacing rhythm and reduced-motion
 behavior. Reuse component behavior, never the starter's look: commit the signature
-system from [ART-DIRECTION.md](ART-DIRECTION.md) (at least five concrete choices,
-recorded as `signature_system` in client-design.json) and push it until the store
+system from [ART-DIRECTION.md](ART-DIRECTION.md) (at least five concrete choices in
+`design.signature_system`) and push it until the store
 could not be mistaken for the starter, another client or another industry. Give
 every motion a purpose and a reduced-motion equivalent. Human review judges
 originality, boldness, direction coherence and audience fit; JSON validation and
 reference counts do not.
 
 Write the `design` section of `context/design/design-record.json` using the worked
-example in `.agents/harness/templates/design-record.example.json` (the deprecated
-standalone `client-design.json` is still read for one version). Replace every example
+example in `.agents/harness/templates/design-record.example.json`. The deprecated
+`client-design.json` is read only while the record is absent. Replace every example
 value with client facts. It is not automatically copied into client context.
 Also write brief.md, tokens.json, page-map.json, component-map.json and
 state-matrix.md, plus the conditional reference-observations.json above. Map every
@@ -96,7 +96,7 @@ cut corners, blobs, organic dividers), at least one signature section (for examp
 a hero with the product composited into the scene, a marquee, colour-blocked
 product cards, sticker callouts) and the decorative layers that tie them together.
 
-- `client-design.json` must contain at least one component with `region: "signature"`
+- The `design` section must contain at least one component with `region: "signature"`
   and `approach` `custom` or `extend`. `validate-design` rejects a contract whose
   signature regions only reuse or configure the starter, or that has none.
 - Signature source lives in the per-client signature layer: WordPress
@@ -196,7 +196,7 @@ must include check IDs `audience-fit`, `brand-differentiation`,
 reference comparison and review record under context/evidence with real hashes.
 Do not manufacture client approval; pending required approval blocks completion.
 
-The same gate requires `signature_system` in client-design.json: at least five
+The same gate requires `design.signature_system` in the design record: at least five
 distinct elements with concrete values (no lone adjectives such as neutral, clean,
 modern or minimal, and no TBD), at least three colour values in `palette_roles`
 and a `recurring_motif` on at least three page types. See ART-DIRECTION.md section 4.
@@ -278,12 +278,12 @@ alone cannot pass it.
   clients keep validating at later stages. A new design approval needs the merged
   record; `stamp-design --migrate` converts and parks the old files under
   `context/design/migrated/`. The legacy writers are deprecated.
-- **Signature layer + preview.** Shopify: the `/design-preview` route (dev/preview
-  only; it returns 404 in production unless `DESIGN_PREVIEW=1` and is always
-  noindex). WordPress: the `design-preview` pattern category, rendered on the
-  private page from `wp agency-theme design-preview`. Both render hero, collection
-  grid, product cards and PDP above-the-fold (Shopify also renders the cart
-  summary) with the real tokens and components and clearly labelled sample data.
+- **Signature layer + preview.** Shopify: the `/design-preview` route (on under
+  `bun run dev`; any production build, `bun run preview` included, 404s unless
+  `DESIGN_PREVIEW=1`; always noindex). WordPress: the `design-preview` patterns on
+  the private page from `wp agency-theme design-preview`. Both render hero,
+  collection grid, product cards and PDP above-the-fold with real tokens and
+  components and labelled sample data; only Shopify adds a cart summary.
 - **`cli.py stamp-design`** computes the source hashes, the changed theme file set
   against `.agents/harness/baseline/theme-baseline.json`, the preview file list
   and the freshness fields, and prints the owner's approval command. Agents do not
