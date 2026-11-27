@@ -1,5 +1,14 @@
 import { SHOPIFY_COUNTRIES, SHOPIFY_LANGUAGES } from "./market-codes";
+import { parseCollectionLayout } from "./collection-layout";
 import { parseHomeLayout } from "./home-layout";
+import { parseProductLayout } from "./product-layout";
+import {
+  DEFAULT_FONT_BODY,
+  DEFAULT_FONT_DISPLAY,
+  LEGACY_FONT_MAP,
+  fontIdsFor,
+  fontStack,
+} from "./fonts";
 /** Public, merchant-owned projection. Never store credentials or private data here. */
 export const SETTINGS_TYPE = "agency_storefront_settings";
 export const SETTINGS_HANDLE = "published";
@@ -22,15 +31,20 @@ export const SETTINGS_DEFAULTS = {
   products_heading: "New arrivals",
   collections_heading: "Shop by category",
   sections: "hero,products,collections",
+  product_layout: "",
+  collection_layout: "",
   accent: "#126747",
   on_accent: "#ffffff",
   canvas: "#f8f7f3",
-  font: "sans-serif",
+  font_display: DEFAULT_FONT_DISPLAY,
+  font_body: DEFAULT_FONT_BODY,
   density: "comfortable",
   free_shipping_threshold: "",
   country: "US",
   language: "EN",
 };
+/** JSON layout documents; everything else is a short single-line value. */
+export const LAYOUT_FIELDS = new Set<string>(["sections", "product_layout", "collection_layout"]);
 export type StoreSettings = { [K in keyof typeof SETTINGS_DEFAULTS]: string };
 export const SETTINGS_FIELDS = Object.keys(
   SETTINGS_DEFAULTS,
@@ -40,14 +54,36 @@ export const SETTINGS_CHOICES: Partial<
 > = {
   hero_variant: ["overlay", "split", "centered", "minimal", "compact"],
   collection_columns: ["2", "3", "4"],
-  font: ["sans-serif", "serif", "monospace"],
+  font_display: fontIdsFor("display"),
+  font_body: fontIdsFor("body"),
   density: ["compact", "comfortable"],
   country: SHOPIFY_COUNTRIES,
   language: SHOPIFY_LANGUAGES,
 };
-export function parseStoreSettings(
+/**
+ * The retired single `font` field (sans-serif | serif | monospace) is still
+ * accepted from metaobjects saved before font_display/font_body existed. It
+ * only fills fonts the input does not set explicitly and is never re-emitted.
+ */
+function migrateLegacyFont(
   input: Record<string, unknown>,
+): Record<string, unknown> {
+  if (!("font" in input)) return input;
+  const { font, ...rest } = input;
+  const legacy = typeof font === "string" ? font.trim() : font;
+  if (legacy === "" || legacy === undefined || legacy === null) return rest;
+  const mapped = typeof legacy === "string" ? LEGACY_FONT_MAP[legacy] : undefined;
+  if (!mapped) throw new Error("Invalid font");
+  return {
+    ...rest,
+    font_display: rest.font_display || mapped,
+    font_body: rest.font_body || mapped,
+  };
+}
+export function parseStoreSettings(
+  raw: Record<string, unknown>,
 ): StoreSettings {
+  const input = migrateLegacyFont(raw);
   for (const key of Object.keys(input))
     if (!SETTINGS_FIELDS.includes(key as keyof StoreSettings))
       throw new Error(`Unknown setting: ${key}`);
@@ -56,7 +92,7 @@ export function parseStoreSettings(
     const value = input[key] ?? result[key];
     if (
       typeof value !== "string" ||
-      value.length > (key === "hero_description" ? 4000 : key === "sections" ? 50000 : 500)
+      value.length > (key === "hero_description" ? 4000 : LAYOUT_FIELDS.has(key) ? 50000 : 500)
     )
       throw new Error(`Invalid ${key}`);
     result[key] = value.trim();
@@ -88,6 +124,8 @@ export function parseStoreSettings(
   )
     throw new Error("Invalid free shipping threshold");
   parseHomeLayout(result.sections);
+  parseProductLayout(result.product_layout);
+  parseCollectionLayout(result.collection_layout);
   return result;
 }
 export function settingsCss(settings: StoreSettings): Record<string, string> {
@@ -96,8 +134,24 @@ export function settingsCss(settings: StoreSettings): Record<string, string> {
     "--color-interactive": settings.accent,
     "--color-interactive-text": settings.on_accent,
     "--color-canvas": settings.canvas,
-    "--font-body": settings.font,
-    "--font-heading": settings.font,
+    ...fontCss(settings),
     "--spacing-margin": settings.density === "compact" ? "1rem" : "2rem",
   };
+}
+/**
+ * Font overrides only when they differ from the token defaults, so a default
+ * store keeps the core Inter-first stack. The heading is pinned whenever the
+ * body changes because the token chain derives --font-heading from --font-body.
+ */
+function fontCss(settings: StoreSettings): Record<string, string> {
+  const css: Record<string, string> = {};
+  const bodyChanged = settings.font_body !== DEFAULT_FONT_BODY;
+  if (bodyChanged) css["--font-body"] = fontStack(settings.font_body);
+  if (bodyChanged || settings.font_display !== DEFAULT_FONT_DISPLAY)
+    css["--font-heading"] = fontStack(settings.font_display);
+  return css;
+}
+/** Registry IDs the page must load (display first: it is usually the LCP text). */
+export function settingsFontIds(settings: StoreSettings): string[] {
+  return [...new Set([settings.font_display, settings.font_body])];
 }
