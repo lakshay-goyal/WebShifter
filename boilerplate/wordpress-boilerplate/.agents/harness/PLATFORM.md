@@ -50,9 +50,19 @@ Scaffolding copies `.agents`, creates a fresh context and regenerates source inv
 
 Brand tokens: generate the client fragment and pass it explicitly with --tokens to `packages/design-tokens/bin/apply-theme.mjs`. Inspect Global Styles overrides. Client-specific content/design must remain editable after delivery; static defaults are not runtime editability evidence.
 
+## Per-client signature layer (agency-owned)
+
+The client theme is owned by the design and implement stages. Its art direction lives in `wordpress/themes/<theme>/signature/` inside the client repository (the boilerplate ships `agency-block-theme` without one):
+
+- `signature/signature.css`: enqueued automatically after the theme and storefront styles, front end and editor. Use it for `@font-face`, font and shape token overrides, motifs, dividers, marquees, stickers and colour-blocked cards.
+- `signature/signature.php`: required automatically when present. Use it to register signature block styles, block patterns, section renderers or theme.json font families.
+- `signature/fonts/`, `signature/svg/`, `signature/sections/`: self-hosted faces, motif artwork and signature section templates.
+
+Declare these paths under `agency_owned` in `context/design/editability.json` (owner `agency`, category, paths, rationale, `merchant_field_ids`). The admin-editor gate does not apply to them. Copy, media, products, section order/visibility and the small Global Styles palette stay merchant content edited through Site Editor, blocks, Woo or settings screens. Signature files must not carry content claims; `audit-editability` rejects reviews, ratings, prices, offers, urgency and signup-success text there.
+
 ## Required three-layer editability gate
 
-1. Static inventory and source review: map every client-controlled value to a source, admin surface and runtime reader; record justified constants separately.
+1. Static inventory and source review: map every merchant-content value to a source, admin surface and runtime reader; record agency-owned signature paths and justified constants separately.
 2. Admin persistence/authorization: save and reload edits through actual screens/API, verify denied roles and validation.
 3. Web/native propagation: observe saved changes at responsive widths/devices without rebuilding source; verify cache invalidation.
 

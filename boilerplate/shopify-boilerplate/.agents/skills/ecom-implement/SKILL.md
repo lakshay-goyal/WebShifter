@@ -13,6 +13,10 @@ Parallelize independent owned paths with coordinator leases; default 2–3 worke
 
 Run tests green, refactor, review new literals and update affected knowledge. Merge workers sequentially, then rerun integrated tests. Workers return scoped results; coordinator alone updates shared state and handoff. Never weaken assertions or claim live success from mocked tests.
 
+## Client theme ownership
+
+This stage owns and builds the client storefront's theme and style layer, including the signature layer in `apps/storefront/app/signature/` and `apps/storefront/public/signature/`. Build signature sections there as bespoke components that take merchant content as props; keep the `agency_owned` paths in editability.json in step with the files.
+
 ## Packaging and completion
 
 Complexity: **complex**. Suggested supporting subfolders: **2–3 (up to 4 only when each has a concrete use)**. Apply the shared folder/worker guidance in WORKFLOW.md.

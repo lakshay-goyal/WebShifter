@@ -21,9 +21,19 @@ Run `python3 .agents/harness/cli.py --help` for the implemented CLI. Main flow u
 
 ## Dashboard editing is required work
 
-Prop-based reusable sections do not automatically make a Hydrogen site merchant editable. Use native Shopify resources and verified merchant-editable metafields/metaobjects or authenticated embedded settings; implement actual readers, controls and cache updates. Theme-editor controls do not automatically control Hydrogen. Persist design tokens, content, media, section configuration and business rules through those admin models. Keep engineering/protocol constants classified separately.
+Prop-based reusable sections do not automatically make a Hydrogen site merchant editable. Use native Shopify resources and verified merchant-editable metafields/metaobjects or authenticated embedded settings; implement actual readers, controls and cache updates. Theme-editor controls do not automatically control Hydrogen. Persist merchant content (copy, media, section configuration, a small palette) and business rules through those admin models; agency-owned art direction stays in the signature layer below. Keep engineering/protocol constants classified separately.
 
 Use `context/design/editability.json` and `ecom-admin-model`: static source/binding audit; integration mutation/readback tests; real admin edit/publish/render/revert with no rebuild. This proves client autonomy better than merely searching for quoted strings. Current template copy/design literals require client-specific migration and must not be treated as already compliant.
+
+## Per-client signature layer (agency-owned)
+
+The storefront's theme and style layer (`apps/storefront/app/tokens.css`, `app.css`, `components/sections/`) is owned by the design and implement stages for each client. Bespoke art direction lives in the client repository's signature layer:
+
+- `apps/storefront/app/signature/signature.css`: imported last by `app/app.css` (the boilerplate ships it empty). Use it for `@font-face`, font and shape token overrides, motifs, dividers, marquees, stickers and colour-blocked cards.
+- `apps/storefront/app/signature/*.tsx`: signature section components and SVG motif components. They receive merchant content (copy, media, products) as props from loaders, never as literals.
+- `apps/storefront/public/signature/`: self-hosted font files and static motif artwork.
+
+Declare these paths under `agency_owned` in `context/design/editability.json` (owner `agency`, category, paths, rationale, `merchant_field_ids`). The admin-editor gate does not apply to them. Copy, media, products, section order/visibility and a small palette stay merchant content in metaobjects/metafields or the embedded admin. Signature files must not carry content claims; `audit-editability` rejects reviews, ratings, prices, offers, urgency and signup-success text there.
 
 ## Existing checks
 

@@ -20,6 +20,15 @@ STATUSES = {'pending','in_progress','passed','failed','blocked','stale'}
 EXCLUDED = {'.git','node_modules','vendor','.turbo','.shopify','.expo','build','dist','coverage','__pycache__','context','shopify-vault','wordpress-vault','uploads','artifacts'}
 SOURCE_EXTENSIONS = {'.ts','.tsx','.js','.jsx','.mjs','.cjs','.php','.css','.json','.toml','.yaml','.yml','.html','.md','.py','.sh','.graphql','.gql'}
 MOODBOARD_IMAGE_EXTENSIONS = {'.avif','.gif','.jpeg','.jpg','.png','.svg','.webp'}
+# Agency-owned art direction (fonts, SVG motifs, shape language, signature sections,
+# decorative layers) lives only in the per-client signature layer of each platform.
+SIGNATURE_ROOTS = {'wordpress':(re.compile(r'^wordpress/themes/[^/]+/signature/'),),
+                   'shopify':(re.compile(r'^apps/storefront/app/signature/'),re.compile(r'^apps/storefront/public/signature/'))}
+SIGNATURE_SCAN_EXTENSIONS = {'.svg','.css','.ts','.tsx','.js','.jsx','.mjs','.php','.html','.json','.liquid','.txt'}
+# Truth guardrail for the agency layer: claims are merchant content, never decoration.
+CONTENT_CLAIM = re.compile(r'(?i)(\u2605|\b\d(?:\.\d)?\s*(?:out of 5|stars?)\b|\brated\s+\d|\b\d[\d,.]*k?\+?\s*(?:reviews?|ratings?|happy customers|customers|sold)\b'
+                           r'|[$\u20ac\u00a3\u20b9\u00a5]\s?\d|\b\d+\s?%\s*off\b|\bonly\s+\d+\s+left\b|\bends\s+in\b|\bcountdown\b|\bbest[- ]?sellers?\b'
+                           r'|\blimited time\b|\bthank(?:s| you) for (?:subscribing|signing up)\b|\byou(?:\'re| are) subscribed\b)')
 
 class HarnessError(ValueError): pass
 
@@ -425,6 +434,15 @@ def validate_quality(root,phase='design',approved=False):
     try:return quality_module().validate(root,phase,source_fingerprint=fingerprint(root),input_fingerprint=input_fingerprint(root),approved=approved)
     except (ValueError,OSError,KeyError,TypeError,AttributeError) as exc:raise HarnessError('quality acceptance: '+str(exc)) from exc
 
+def validate_signature_regions(contract):
+    """The configured starter composition is a failing outcome: every client gets a signature system."""
+    signature=[c for c in contract['components'] if c.get('region')=='signature']
+    if not signature:
+        raise HarnessError('design needs at least one signature region (region "signature" with approach custom or extend); a configured starter composition is a failing outcome')
+    for component in signature:
+        if component['approach'] not in {'custom','extend'}:
+            raise HarnessError('signature region must be custom or extend, not '+component['approach']+': '+component['id'])
+
 def validate_design_contract(root, implemented=False):
     """Validate design accountability, not visual quality; evidence review supplies that."""
     root=Path(root)
@@ -443,6 +461,7 @@ def validate_design_contract(root, implemented=False):
         raise HarnessError('design decision references unknown/excluded requirements')
     ids=[c['id'] for c in contract['components']]
     if len(set(ids))!=len(ids): raise HarnessError('duplicate design component mapping')
+    validate_signature_regions(contract)
     for component in contract['components']:
         if not component['parameters']: raise HarnessError('design component needs explicit parameters')
         if (implemented or component['approach']!='custom') and not inside(root,component['source']).is_file():
@@ -629,6 +648,48 @@ def validate(root):
     errors.extend(validate_products(root))
     return errors
 
+def signature_roots(root):
+    try: platform=read_json(Path(root)/'context/project.json').get('platform')
+    except (HarnessError,AttributeError): platform=None
+    return SIGNATURE_ROOTS.get(platform,())
+
+def agency_owned_errors(root,contract,fields,implemented=False):
+    """Agency-owned art direction needs an owner, in-layer source paths and a rationale, not an admin editor."""
+    entries=contract.get('agency_owned',[]);errors=[];paths=[]
+    if not isinstance(entries,list): return ['agency_owned must be an array'],paths
+    roots=signature_roots(root);seen=set()
+    field_ids={f.get('id') for f in fields if isinstance(f,dict)} if isinstance(fields,list) else set()
+    for entry in entries:
+        if not isinstance(entry,dict): errors.append('invalid agency_owned entry');continue
+        ident=entry.get('id','unknown')
+        if ident in seen: errors.append(ident+': duplicate agency_owned ID')
+        seen.add(ident)
+        if ident in field_ids: errors.append(ident+': ID is declared as both merchant content and agency_owned')
+        if entry.get('owner')!='agency': errors.append(ident+': agency_owned owner must be "agency"')
+        for key in ['category','rationale','paths']:
+            if not entry.get(key): errors.append(ident+': missing '+key)
+        for linked in entry.get('merchant_field_ids',[]) if isinstance(entry.get('merchant_field_ids'),list) else []:
+            if linked not in field_ids: errors.append(ident+': unknown merchant field '+str(linked))
+        if not isinstance(entry.get('paths'),list): continue
+        for path in entry['paths']:
+            try: target=inside(root,path)
+            except HarnessError as exc: errors.append(str(exc));continue
+            rel=target.relative_to(Path(root).resolve()).as_posix()
+            if not isinstance(path,str) or rel!=path.rstrip('/'): errors.append(ident+': agency_owned path must be an exact repository-relative path: '+str(path));continue
+            if not any(pattern.match(rel+'/') for pattern in roots): errors.append(ident+': agency_owned path outside the per-client signature layer: '+path);continue
+            if implemented and not target.exists(): errors.append(ident+': agency_owned path missing '+path)
+            paths.append(rel)
+    return errors,paths
+
+def agency_owned_files(root,paths):
+    root=Path(root).resolve();found=set()
+    for rel in paths:
+        target=root/rel
+        candidates=[target] if target.is_file() else sorted(target.rglob('*')) if target.is_dir() else []
+        for path in candidates:
+            if path.is_file() and not path.is_symlink() and path.suffix.lower() in SIGNATURE_SCAN_EXTENSIONS: found.add(path)
+    return sorted(found)
+
 def validate_editability_plan(root):
     """Check the model before implementation; consumer files may be planned."""
     errors=[]
@@ -649,11 +710,12 @@ def validate_editability_plan(root):
             if field.get('requirement_id') not in req_ids: errors.append(ident+': unknown requirement')
             if not isinstance(field.get('read_paths'),list): errors.append(ident+': read_paths must be an array');continue
             for path in field['read_paths']: inside(root,path)
+        errors.extend(agency_owned_errors(root,contract,fields)[0])
     except (HarnessError,TypeError,KeyError,AttributeError) as exc: errors.append(str(exc))
     return errors
 
 def audit_editability(root):
-    root=Path(root).resolve(); errors=[]; findings=[]; fields=[]
+    root=Path(root).resolve(); errors=[]; findings=[]; fields=[]; agency_paths=[]; claims=[]
     try:
         contract=read_json(root/'context/design/editability.json');fields=contract.get('fields',[])
         if not isinstance(fields,list) or not fields: errors.append('editability fields must be nonempty')
@@ -674,6 +736,15 @@ def audit_editability(root):
                     source=inside(root,path)
                     if not source.is_file(): errors.append(ident+': read path missing '+path)
                 except HarnessError as exc: errors.append(str(exc))
+        agency_errors,agency_paths=agency_owned_errors(root,contract,fields,implemented=True)
+        errors.extend(e for e in agency_errors if e not in errors)
+        owned=lambda rel: any(rel==p or rel.startswith(p+'/') for p in agency_paths)
+        # Agency-owned art direction may carry colors/URLs (SVG namespaces, font files) but never content claims.
+        for path in agency_owned_files(root,agency_paths):
+            rel=path.relative_to(root).as_posix()
+            for number,line in enumerate(path.read_text(errors='replace').splitlines(),1):
+                if CONTENT_CLAIM.search(line): claims.append({'path':rel,'line':number,'reasons':['content claim in agency-owned layer']})
+        if claims: errors.append('agency-owned art direction cannot carry content claims; move reviews/ratings/prices/offers/urgency/signup copy to merchant content backed by real data')
         # Heuristic catches candidate presentation literals; not a proof of editability.
         literals=contract.get('forbidden_literals',[])
         for path in source_files(root):
@@ -686,10 +757,11 @@ def audit_editability(root):
                 if re.search(r'https?://[^\s\"\'<>]+',line): reasons.append('literal URL')
                 if re.search(r'>\s*[A-Za-z][A-Za-z ,.!?]{3,}\s*<',line): reasons.append('literal presentation text')
                 if any(isinstance(value,str) and value and value in line for value in literals): reasons.append('client-owned literal')
+                if owned(rel): reasons=[r for r in reasons if r not in {'literal color','literal URL'}]
                 if reasons and (rel,number,digest(line.encode())) not in allowed: findings.append({'path':rel,'line':number,'reasons':reasons})
         if findings: errors.append('unreviewed literal candidates require removal or precise engineering-invariant exceptions')
     except (HarnessError,KeyError,TypeError) as exc: errors.append(str(exc))
-    layers={'contract':{'outcome':'passed' if not errors else 'failed','errors':errors,'findings':findings}}
+    layers={'contract':{'outcome':'passed' if not errors else 'failed','errors':errors,'findings':findings+claims}}
     for layer in ['admin_roundtrip','visual_regression']:
         failures=[]
         for field in fields:
@@ -704,7 +776,8 @@ def audit_editability(root):
             except HarnessError as exc: failures.append(field.get('id','unknown')+': '+str(exc))
         if not fields: failures.append('no fields declared')
         layers[layer]={'outcome':'passed' if not failures else 'blocked','errors':failures}
-    return {'schema_version':1,'source_fingerprint':fingerprint(root),'outcome':'passed' if all(x['outcome']=='passed' for x in layers.values()) else 'blocked','layers':layers,'limitation':'Static matching is heuristic; real admin-save/publish, reload/cache invalidation and cross-device evidence must be recorded by the executing agent.'}
+    agency={'paths':agency_paths,'exempt_from':['admin_surface','source_of_truth','read_paths','admin_roundtrip','visual_regression'],'still_checked':['owner','signature-layer path','content claims','presentation text','client-owned literals']}
+    return {'schema_version':1,'source_fingerprint':fingerprint(root),'outcome':'passed' if all(x['outcome']=='passed' for x in layers.values()) else 'blocked','layers':layers,'agency_owned':agency,'limitation':'Static matching is heuristic; real admin-save/publish, reload/cache invalidation and cross-device evidence must be recorded by the executing agent.'}
 
 def checkpoint(root,stage,status,evidence=None):
     stage=normalize_stage(stage)

@@ -185,6 +185,13 @@
               "custom"
             ]
           },
+          "region": {
+            "enum": [
+              "signature",
+              "utility"
+            ],
+            "description": "signature regions carry the client's art direction and must be custom or extend; utility regions (cart, filters, account, forms) may reuse or configure. At least one signature region is required."
+          },
           "parameters": {
             "type": "object",
             "minProperties": 1

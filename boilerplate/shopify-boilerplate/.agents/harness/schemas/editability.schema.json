@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Harness editability",
+  "description": "fields[] is merchant content (copy, media, products, section order/visibility, a small palette) and keeps the full admin contract. agency_owned[] is agency art direction (fonts, SVG motifs, shape language, signature sections, decorative layers) in the per-client signature layer; it is exempt from the admin-editor gate but still needs an owner, source paths and a rationale, and must not carry content claims.",
   "type": "object",
   "required": [
     "fields"
@@ -84,6 +85,73 @@
                 "background",
                 "external"
               ]
+            }
+          }
+        }
+      }
+    },
+    "agency_owned": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "owner",
+          "category",
+          "paths",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "owner": {
+            "const": "agency"
+          },
+          "category": {
+            "enum": [
+              "typography",
+              "motif",
+              "shape-language",
+              "signature-section",
+              "decorative-layer",
+              "illustration",
+              "motion"
+            ]
+          },
+          "paths": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "merchant_field_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "design_region_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
             }
           }
         }
