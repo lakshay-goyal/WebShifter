@@ -12,6 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 require_once __DIR__ . '/inc/storefront.php';
+require_once __DIR__ . '/inc/expressive.php';
 
 add_action('after_setup_theme', static function (): void {
     add_theme_support('wp-block-styles');

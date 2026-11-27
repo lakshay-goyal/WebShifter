@@ -29,8 +29,9 @@ $density = $choice('ui_density', array_keys($presets['densities'] ?? []), 'comfo
     if ($id === 'media-gallery' && empty($example['images'])) {
         $example['images'] = [];
         foreach (get_posts(['post_type' => 'attachment', 'post_mime_type' => 'image', 'posts_per_page' => 3, 'post_status' => 'inherit']) as $attachment) {
+            // The ID lets media-gallery render wp_get_attachment_image() with srcset; src is the fallback.
             $src = wp_get_attachment_image_url($attachment->ID, 'large');
-            if ($src) { $example['images'][] = ['src' => $src, 'alt' => get_post_meta($attachment->ID, '_wp_attachment_image_alt', true)]; }
+            if ($src) { $example['images'][] = ['id' => (int) $attachment->ID, 'src' => $src, 'alt' => get_post_meta($attachment->ID, '_wp_attachment_image_alt', true)]; }
         }
     }
     $axis = null;

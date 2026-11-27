@@ -15,6 +15,8 @@ echo agency_component('hero', [
     'description' => $description,
     'image' => $image,
     'imageAlt' => (string) ($args['imageAlt'] ?? ''),
+    // srcset via wp_get_attachment_image() when the image is the collection's own attachment.
+    'imageId' => !empty($args['imageId']) ? absint($args['imageId']) : (empty($args['image']) ? (int) ($collection['imageId'] ?? 0) : 0),
     'actionLabel' => !empty($args['actionLabel']) ? $args['actionLabel'] : __('Shop now', 'agency-block-theme'),
     'actionUrl' => !empty($args['actionUrl']) ? $args['actionUrl'] : ($collection['url'] ?? home_url('/collections/')),
     'secondaryActionLabel' => (string) ($args['secondaryActionLabel'] ?? ''),

@@ -37,6 +37,15 @@ export type TokenGroup =
   | 'transition'
   | 'container';
 
+/** A self-hosted font face. src entries are theme-relative: file:./assets/fonts/<id>/<file>.woff2. */
+export interface FontFaceToken {
+  fontFamily: string;
+  fontWeight?: string;
+  fontStyle?: 'normal' | 'italic';
+  fontDisplay?: 'swap' | 'fallback' | 'optional';
+  src: string[];
+}
+
 /** A scalar token such as a colour, font stack, shadow or container width. */
 export type ScalarToken = string;
 
@@ -74,6 +83,8 @@ export interface DesignTokens {
   space: Record<string, TokenValue>;
   radius: Record<string, TokenValue>;
   font: Record<string, TokenValue>;
+  /** Optional self-hosted woff2 faces keyed by font-family slug; emitted into theme.json fontFace. */
+  fontFace?: Partial<Record<FontKey, FontFaceToken[]>>;
   text: Record<string, TokenValue>;
   shadow: Record<string, TokenValue>;
   transition: Record<string, TokenValue>;

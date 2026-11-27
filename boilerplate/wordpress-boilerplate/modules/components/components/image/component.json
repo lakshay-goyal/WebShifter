@@ -63,6 +63,19 @@
       "format": "url",
       "description": "Leave empty to render the reserved missing state instead of a broken image."
     },
+    "attachmentId": {
+      "label": "Attachment ID",
+      "type": "integer",
+      "default": 0,
+      "description": "Media Library attachment. When set, wp_get_attachment_image() renders the file with srcset and sizes; src is the fallback."
+    },
+    "sizes": {
+      "label": "Sizes attribute",
+      "type": "string",
+      "default": "",
+      "format": "attr",
+      "description": "Optional responsive sizes hint for attachment images, for example (min-width: 64rem) 33vw, 100vw."
+    },
     "alt": {
       "label": "Alternative text",
       "type": "string",

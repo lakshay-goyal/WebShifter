@@ -1,0 +1,90 @@
+{
+  "id": "display-heading",
+  "title": "Display heading",
+  "category": "content",
+  "description": "Oversized display type with solid, outline, overlap and hard-shadow treatments. It stays a real heading element and keeps decorative echoes out of the accessibility tree.",
+  "icon": "heading",
+  "keywords": ["heading", "display", "headline", "poster", "outline", "overlap", "typography", "hero"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "level",
+      "label": "Heading level",
+      "type": "string",
+      "default": "h2",
+      "values": ["h1", "h2", "h3", "h4", "p"],
+      "description": "Semantic element. Use h1 once per page; p is for purely visual display lines that are not part of the outline."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "xl",
+      "values": ["lg", "xl", "2xl", "3xl"],
+      "description": "Fluid display scale. 3xl is a full-bleed poster line."
+    },
+    {
+      "name": "treatment",
+      "label": "Treatment",
+      "type": "string",
+      "default": "solid",
+      "values": ["solid", "outline", "overlap", "shadow"],
+      "description": "solid fills the text, outline strokes it, overlap stacks an offset outline echo behind solid text, and shadow adds a hard offset shadow."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "text",
+      "values": ["text", "action", "inverse"],
+      "description": "Ink colour. inverse is for dark or saturated colour-block sections."
+    },
+    {
+      "name": "align",
+      "label": "Align",
+      "type": "string",
+      "default": "start",
+      "values": ["start", "center", "end"],
+      "description": "Inline alignment of the eyebrow and headline."
+    },
+    {
+      "name": "uppercase",
+      "label": "Uppercase",
+      "type": "boolean",
+      "default": false,
+      "description": "Transform to capitals for poster and condensed display faces."
+    }
+  ],
+  "slots": {
+    "text": {
+      "label": "Headline",
+      "type": "string",
+      "default": "Say it big",
+      "control": "text",
+      "format": "text",
+      "description": "Client-supplied headline. Keep it short: display type is set tight and large."
+    },
+    "eyebrow": {
+      "label": "Eyebrow",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional small line above the headline."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-display-heading-font", "default": "var(--agency-ui-font-display)", "affects": "display font family" },
+    { "variable": "--agency-ui-display-heading-weight", "default": "800", "affects": "display font weight" },
+    { "variable": "--agency-ui-display-heading-tracking", "default": "-0.03em", "affects": "letter spacing" },
+    { "variable": "--agency-ui-display-heading-leading", "default": "0.92", "affects": "line height" },
+    { "variable": "--agency-ui-display-heading-color", "default": "var(--agency-ui-color-text)", "affects": "ink colour" },
+    { "variable": "--agency-ui-display-heading-stroke", "default": "var(--agency-ui-color-text)", "affects": "outline and echo stroke colour" },
+    { "variable": "--agency-ui-display-heading-shadow", "default": "var(--agency-ui-color-action)", "affects": "hard shadow colour for the shadow treatment" }
+  ],
+  "examples": [
+    {},
+    { "treatment": "overlap", "size": "2xl", "eyebrow": "New season" },
+    { "treatment": "outline", "size": "3xl", "uppercase": true, "align": "center" }
+  ]
+}

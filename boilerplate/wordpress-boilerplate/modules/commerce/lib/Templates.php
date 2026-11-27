@@ -163,6 +163,7 @@ final class Templates
             'url' => (string) ($product['url'] ?? ''),
             'title' => (string) ($product['name'] ?? ''),
             'imageSrc' => (string) ($product['image']['src'] ?? ''),
+            'imageId' => (int) ($product['image']['id'] ?? 0),
             'imageAlt' => (string) ($product['image']['alt'] ?? ($product['name'] ?? '')),
             'badgeLabel' => (string) ($badge['label'] ?? ''),
             'badgeTone' => (string) ($badge['tone'] ?? 'sale'),

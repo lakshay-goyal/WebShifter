@@ -60,6 +60,7 @@ function agency_storefront_contracts(): array {
             'featured' => $field('boolean', __('Featured products only', 'agency-block-theme')),
             'showWishlist' => $field('boolean', __('Show wishlist button', 'agency-block-theme')),
             'showRating' => $field('boolean', __('Show ratings', 'agency-block-theme')),
+            'cardTone' => $field('string', __('Card colour block (cycle alternates tones)', 'agency-block-theme'), ['enum' => ['plain', 'accent', 'warm', 'cool', 'fresh', 'contrast', 'cycle']]),
             'actionLabel' => $field('string', __('Section link label', 'agency-block-theme')),
             'actionUrl' => $field('string', __('Section link URL', 'agency-block-theme'), ['format' => 'url']),
         ],

@@ -24,6 +24,14 @@
       "description": "out-of-stock mutes the media, makes the price unavailable and swaps the primary action for a recovery path."
     },
     {
+      "name": "tone",
+      "label": "Colour block",
+      "type": "string",
+      "default": "plain",
+      "values": ["plain", "accent", "warm", "cool", "fresh", "contrast"],
+      "description": "Colour-blocked media field behind the product. Alternate tones across a grid for a colour-blocked shelf. Each tone reads a --agency-ui-product-card-tone-* variable so a client palette can replace it."
+    },
+    {
       "name": "mediaRatio",
       "label": "Media ratio",
       "type": "string",
@@ -100,6 +108,12 @@
       "control": "text",
       "format": "text",
       "description": "Leave empty because the title link names the product and the media anchor is decorative."
+    },
+    "imageId": {
+      "label": "Image attachment ID",
+      "type": "integer",
+      "default": 0,
+      "description": "Media Library attachment for the product image. When set, wp_get_attachment_image() renders it with srcset and sizes; imageSrc stays the fallback."
     },
     "badgeLabel": {
       "label": "Badge label",
@@ -221,6 +235,11 @@
     }
   },
   "customization": [
+    { "variable": "--agency-ui-product-card-tone-accent", "default": "var(--wp--preset--color--tertiary, var(--agency-ui-color-accent-subtle))", "affects": "accent colour-block media field" },
+    { "variable": "--agency-ui-product-card-tone-warm", "default": "var(--agency-ui-color-sale-subtle)", "affects": "warm colour-block media field" },
+    { "variable": "--agency-ui-product-card-tone-cool", "default": "var(--agency-ui-color-info-subtle)", "affects": "cool colour-block media field" },
+    { "variable": "--agency-ui-product-card-tone-fresh", "default": "var(--agency-ui-color-success-subtle)", "affects": "fresh colour-block media field" },
+    { "variable": "--agency-ui-product-card-tone-contrast", "default": "var(--agency-ui-color-text)", "affects": "contrast colour-block media field" },
     { "variable": "--agency-ui-product-card-image-ratio", "default": "4 / 3", "affects": "media aspect ratio; each frame can override it" },
     { "variable": "--agency-ui-product-card-padding", "default": "0", "affects": "outer card padding; media runs edge-to-edge by default" },
     { "variable": "--agency-ui-product-card-gap", "default": "var(--agency-ui-space-2)", "affects": "space between media and body" },

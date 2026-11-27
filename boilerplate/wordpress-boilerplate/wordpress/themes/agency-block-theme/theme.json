@@ -55,7 +55,16 @@
         {
           "slug": "body",
           "name": "Body",
-          "fontFamily": "Inter, 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+          "fontFamily": "Inter, 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Inter",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/inter/inter-variable.woff2"]
+            }
+          ]
         },
         {
           "slug": "display",
@@ -236,7 +245,7 @@
       },
       "heading": {
         "typography": {
-          "fontFamily": "var:preset|font-family|body",
+          "fontFamily": "var:preset|font-family|display",
           "fontWeight": "700",
           "lineHeight": "1.15",
           "letterSpacing": "0"

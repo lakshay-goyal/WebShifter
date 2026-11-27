@@ -10,8 +10,15 @@ $actionLabel = $args['actionLabel'] ?? __('Collections', 'agency-block-theme');
 $requestedVariant = (string) ($args['variant'] ?? 'grid');
 $variant = $requestedVariant === 'rail' ? 'carousel' : $requestedVariant;
 if (!in_array($variant, ['grid', 'list', 'carousel'], true)) { $variant = 'grid'; }
+// Colour-blocked shelf: one tone for every card, or cycle through four.
+$cardTone = in_array($args['cardTone'] ?? 'plain', ['plain', 'accent', 'warm', 'cool', 'fresh', 'contrast', 'cycle'], true) ? (string) ($args['cardTone'] ?? 'plain') : 'plain';
+$toneCycle = ['accent', 'fresh', 'warm', 'cool'];
+$cardIndex = 0;
 $products = array_map(
-    static fn (array $product): array => \Agency\Modules\Commerce\Templates::productCardArgs($product, [
+    static function (array $product) use ($args, $cardTone, $toneCycle, &$cardIndex): array {
+        $tone = $cardTone === 'cycle' ? $toneCycle[$cardIndex++ % count($toneCycle)] : $cardTone;
+        return \Agency\Modules\Commerce\Templates::productCardArgs($product, [
+        'tone' => $tone,
         'variant' => 'storefront',
         'mediaRatio' => '4 / 5',
         'showWishlist' => (bool) ($args['showWishlist'] ?? false),
@@ -19,7 +26,8 @@ $products = array_map(
         'delivery' => '',
         'stock' => '',
         'priceOff' => '',
-    ]),
+        ]);
+    },
     $result['items'],
 );
 echo agency_component('product-grid', [

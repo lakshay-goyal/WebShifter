@@ -47,8 +47,29 @@ PHP call.
 
 `promo-banner` is a large campaign region, not `announcement-bar`. React `rail`
 maps to native `carousel`; React card comparison maps to native `stacked`. Native
-Marquee `motion` smooths intentional scrolling without autoplay, whereas React
-can autoplay with pause/resume. Similar intent does not mean identical behavior.
+Marquee `motion` smooths intentional scrolling without autoplay. The opt-in
+`autoplay` prop adds a CSS ticker with a visible pause toggle, hover/focus pause
+and a static fallback under reduced motion, close to React's autoplay with
+pause/resume. Similar intent does not mean identical behavior.
+
+## Art-direction primitives
+
+These primitives exist so a client build can express bold DTC references and not
+only tune template values:
+
+- `display-heading`: oversized display type with outline, overlap or shadow.
+- `layered-media`: a product cutout over a colour field or scene, with a
+  decorative oversized word behind it.
+- `sticker`: a rotated stamp or chip for verified facts only.
+- `shape-divider`: inline-SVG wave, drip, blob, zigzag or curve edges.
+- `product-card` `tone`: colour-blocked media fields. The product-grid
+  `cardTone: "cycle"` attribute alternates them.
+- Core block styles (`inc/expressive.php`): wavy, drip, zigzag and blob section
+  edges on Group/Cover, sticker and stat-chip paragraphs, and oversized or
+  outline headings.
+- Theme style variations (`styles/`): Bold DTC, Editorial, Playful and Poster.
+  Each has self-hosted OFL display and body fonts (see
+  `wordpress/themes/agency-block-theme/assets/fonts/README.md`).
 
 ## Recipes
 
@@ -61,8 +82,12 @@ sections rather than averaging every recipe.
 Corresponding theme patterns are available:
 
 - `store-home` — catalogue-first baseline;
-- `store-playful-campaign` — original campaign scene, static benefits, mosaic and
-  product rail;
+- `store-playful-campaign` — original campaign scene, benefit ticker, blob edge,
+  mosaic and colour-blocked product rail;
+- `store-bold-dtc` — overlap headline, cutout on a blob field with a fact sticker,
+  wavy edges, ticker, colour-blocked shelf and stat chips;
+- `store-poster-drop` — outline poster headline, framed arch cutout, zigzag edge
+  into the drop grid and ticker;
 - `store-editorial-story` — story chapters, curated products, optional comparison
   and genuine proof;
 - `store-dense-marketplace` — compact categories, multiple live product rows and
