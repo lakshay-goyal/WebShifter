@@ -3,6 +3,11 @@
 Version 2.3: follow [the three-input build contract](THREE-INPUTS.md) for the reusable
 `guidelines.md`, generated asset/readiness plan, architecture choice and prototype/launch gates.
 
+Read [ART-DIRECTION.md](ART-DIRECTION.md) before this contract. It is the positive
+quality bar: twelve annotated exemplars, a checkable definition of bold, the generic
+anti-pattern fail rule, the required signature system and an industry feel spec per
+page type. This contract governs truth, reuse and evidence; it does not cap ambition.
+
 Use one shared commerce language with platform-native adapters. Reuse behavior,
 semantic tokens, composition contracts and accessibility rules; make brand,
 content, imagery, hierarchy and selected layouts specific to the client.
@@ -50,9 +55,13 @@ options where useful. Explicitly choose distinct, requirement-linked composition
 typography, imagery, density and motion decisions, rather than varying only color;
 interaction/content decisions may supplement these. Include concrete breakpoints,
 image crops/aspect ratios, type roles/scale, spacing rhythm and reduced-motion
-behavior. Reuse a suitable pattern when justified; do not force novelty or gratuitous
-animation. Human review judges originality, direction coherence and audience fit;
-JSON validation and reference counts do not.
+behavior. Reuse component behavior, never the starter's look: commit the signature
+system from [ART-DIRECTION.md](ART-DIRECTION.md) (at least five concrete choices,
+recorded as `signature_system` in client-design.json) and push it until the store
+could not be mistaken for the starter, another client or another industry. Give
+every motion a purpose and a reduced-motion equivalent. Human review judges
+originality, boldness, direction coherence and audience fit; JSON validation and
+reference counts do not.
 
 Write `context/design/client-design.json` using the worked example in
 `.agents/harness/templates/client-design.example.json`. Replace every example
@@ -122,6 +131,12 @@ must include check IDs `audience-fit`, `brand-differentiation`,
 `parameter-contracts`, `responsive-states`. Attach the concrete preview,
 reference comparison and review record under context/evidence with real hashes.
 Do not manufacture client approval; pending required approval blocks completion.
+
+The same gate requires `signature_system` in client-design.json: at least five
+distinct elements with concrete values (no lone adjectives such as neutral, clean,
+modern or minimal, and no TBD), at least three colour values in `palette_roles`
+and a `recurring_motif` on at least three page types. See ART-DIRECTION.md section 4.
+Older client designs without it must add one and revalidate design.
 
 Later checkpoints revalidate this contract. `verify` and `release` additionally
 require `client-design-match` and `responsive-states` check IDs on their stage

@@ -7,6 +7,15 @@ description: Create a responsive Shopify art direction and parametric page compo
 
 Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Read only the relevant records from `context/knowledge/` before opening source.
 
+**Start with [art direction](../../harness/ART-DIRECTION.md)**, the first design
+document to read, before URL research and DESIGN.md. It annotates twelve reference
+exemplars, defines bold as checkable traits, lists the generic anti-patterns that fail,
+and gives the industry feel per page type. Commit a signature system of at least five
+concrete choices (display face, palette roles, shape language, recurring motif, card
+treatment, hero scene, imagery, motion) and record it as `signature_system` in
+`context/design/client-design.json`; `bun run harness:design` rejects adjectives and
+placeholders. Truth guardrails limit content, never visual boldness.
+
 Follow [URL reference research](../../harness/REFERENCE-RESEARCH.md) first. Read
 `context/assets/moodboard/references/urls.json` and visit every website/citation with
 available browsing tools. Inspect desktop/mobile home, listing/product pages and

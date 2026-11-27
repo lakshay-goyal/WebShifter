@@ -1,8 +1,10 @@
 # Expressive commerce component and composition guide
 
 Use this guide when generating a client store from a moodboard. Reuse commerce
-behavior and stable patterns; make deliberate art-direction choices from the
-brief rather than random novelty or another universal preset.
+behavior and stable patterns, then commit a bold, client-specific art direction:
+the signature system of at least five concrete choices defined in
+`.agents/harness/ART-DIRECTION.md`, carried through every page type. The starter's
+look is a fixture, not a direction; a tuned starter fails the quality bar.
 
 ## Primary direction and factual boundaries
 
@@ -24,7 +26,7 @@ or trade dress into a component preset.
 | Commerce/accessibility | Woo repositories and native forms/cart/checkout/reviews, escaped PHP rendering, focus/list/state semantics | Required journeys, providers and acceptance evidence |
 | Tokens | `--agency-ui-*`, theme presets/Global Styles, type/spacing/radius/motion roles | Approved values, scene surfaces, fonts, rhythm and media treatment |
 | Composition | Manifest-driven blocks, expanded sections and theme patterns | Sequence, variants, repetition, hierarchy and omissions |
-| Signature art direction | Original media, bounded CSS/SVG and one or two client-specific compositions | Layered scene, illustration, oversized type, organic transition or curated mosaic |
+| Signature art direction | Original media, bounded CSS/SVG and as many client-specific compositions as the direction needs (hero scene, transitions, ribbons, callouts, story bands), each a small typed pattern or block | The signature system: display face, palette surfaces, shape language, recurring motif, card treatment, hero scene, imagery and motion (ART-DIRECTION.md) |
 
 Do not turn geometry into arbitrary CSS/coordinates. A signature region needs a
 small content contract, named media slots, logical source order and separately
@@ -106,8 +108,8 @@ states. A CSS variant or editor preview is never proof of purchase success.
 ## Generation and verification
 
 1. Complete intake/inventory and the reference-observation manifest.
-2. Record the primary direction and at least two non-color choices in
-   `client-design.json`; map actual variants/slots/tokens, data readers and
+2. Record the primary direction, at least two non-color choices and the
+   `signature_system` (five or more concrete choices) in `client-design.json`; map actual variants/slots/tokens, data readers and
    editor bindings in `component-map.json`.
 3. Obtain human approval of desktop/mobile Hero and product/collection grid
    before generating the remaining pages.

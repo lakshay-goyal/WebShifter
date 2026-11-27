@@ -1,8 +1,10 @@
 # Expressive commerce component and composition guide
 
-Use this guide when generating a client store from a moodboard. The goal is not
-a universal theme or random novelty. Reuse commerce behavior and stable patterns,
-then make a small set of deliberate client-specific choices.
+Use this guide when generating a client store from a moodboard. Reuse commerce
+behavior and stable patterns, then commit a bold, client-specific art direction:
+the signature system of at least five concrete choices defined in
+`.agents/harness/ART-DIRECTION.md`, carried through every page type. The starter's
+look is a fixture, not a direction; a tuned starter fails the quality bar.
 
 ## 1. Start with a primary direction
 
@@ -27,10 +29,10 @@ require different composition and asset treatment, not merely different colors.
 | Commerce and accessibility | Catalog adapters, real product state, forms, cart/checkout, focus, list semantics, loading/error/empty | Which journeys/providers are in scope and how they are verified |
 | Semantic tokens | Surface/ink/action/accent roles, font roles, type scale, spacing, radii, borders, elevation, motion | Approved font assets/stacks, values per scene, section rhythm and image treatment |
 | Component composition | `packages/components` patterns and structured `HomeSections` | Sequence, variants, repeated sections, content hierarchy and deliberate omissions |
-| Signature art direction | Original media, bounded CSS/SVG decoration, one or two custom composed regions | Illustration/cutouts, oversized type, layered scene, organic transition or curated mosaic |
+| Signature art direction | Original media, bounded CSS/SVG decoration, and as many client-owned composed regions as the direction needs (hero scene, transitions, ribbons, callouts, story bands), each a small, typed section | The signature system: display face, palette surfaces, shape language, recurring motif, card treatment, hero scene, imagery and motion (ART-DIRECTION.md) |
 
 Do not turn a moodboard into arbitrary `x/y/rotate/z-index` controls. Keep a
-signature composition in a small client-owned section with named media slots,
+signature composition in its own small client-owned section with named media slots,
 logical DOM order and reviewed desktop/mobile layouts.
 
 ## 3. Select a reusable family
@@ -107,7 +109,8 @@ not require copying route commerce logic or forking a card.
 ## 7. Generation and validation sequence
 
 1. Complete intake, inventory and moodboard observations.
-2. Record the selected primary direction and at least two non-color decisions in
+2. Record the selected primary direction, at least two non-color decisions and the
+   `signature_system` (five or more concrete choices) in
    `context/design/client-design.json`.
 3. Map actual component variants/slots/tokens, data readers and admin bindings in
    `component-map.json`, including required states and mobile behavior.

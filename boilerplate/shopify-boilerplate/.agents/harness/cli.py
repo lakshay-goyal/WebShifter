@@ -425,6 +425,33 @@ def validate_quality(root,phase='design',approved=False):
     try:return quality_module().validate(root,phase,source_fingerprint=fingerprint(root),input_fingerprint=input_fingerprint(root),approved=approved)
     except (ValueError,OSError,KeyError,TypeError,AttributeError) as exc:raise HarnessError('quality acceptance: '+str(exc)) from exc
 
+SIGNATURE_MIN_CHOICES=5
+SIGNATURE_PLACEHOLDER=re.compile(r'\b(tbd|tbc|todo|placeholder|lorem|replace)\b|\?',re.I)
+SIGNATURE_VAGUE={'neutral','clean','modern','minimal','minimalist','simple','elegant','premium','luxury','luxurious','bold','playful','warm','cool','fresh','classic','timeless','subtle','refined','sleek','soft','contemporary','editorial','tasteful','stylish','beautiful','nice','vibrant','bright','muted','calm','quiet','fun','friendly','approachable','sophisticated','default','standard','generic','basic','normal','typical','brand','branded','appropriate','consistent','balanced','harmonious','expressive','distinctive','unique','custom','good','strong','light','dark','pastel','earthy','natural','organic','airy','crisp','polished','understated','considered','curated','high','end','quality'}
+SIGNATURE_FILLER={'a','an','the','and','or','with','of','for','in','on','to','very','more','less','some','style','styled','look','feel','vibe','aesthetic','palette','colour','colours','color','colors','tone','tones','scheme','type','typography','font','fonts','face','typeface','sans','serif','shape','shapes','corners','motif','motifs','card','cards','tile','tiles','hero','scene','image','images','imagery','photo','photos','photography','motion','animation','animations','transitions','layout','design','treatment','language','system','elements','accent','accents','overall','throughout','n','none','na','tba'}
+SIGNATURE_COLOR=re.compile(r'#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(|var\(--[\w-]+\)',re.I)
+
+def validate_signature_system(contract):
+    """Require a committed, concrete art-direction system (ART-DIRECTION.md section 4)."""
+    choices=contract['signature_system']['choices']
+    elements=[c['element'] for c in choices]
+    if len(set(elements))!=len(elements): raise HarnessError('duplicate signature system element')
+    if len(elements)<SIGNATURE_MIN_CHOICES:
+        raise HarnessError('signature system needs at least '+str(SIGNATURE_MIN_CHOICES)+' committed choices; see ART-DIRECTION.md')
+    for choice in choices:
+        value=choice['value'];element=choice['element']
+        if SIGNATURE_PLACEHOLDER.search(value):
+            raise HarnessError('signature system '+element+' is a placeholder; commit a concrete value')
+        words=re.findall(r"[a-z0-9#%.()\-]+",value.lower().replace('/',' '))
+        concrete=[w for w in words if w.strip('.-()') and w.strip('.-()') not in SIGNATURE_VAGUE|SIGNATURE_FILLER]
+        if len(concrete)<2:
+            raise HarnessError('signature system '+element+' is an adjective, not a concrete value: '+value)
+        if element=='palette_roles' and len(SIGNATURE_COLOR.findall(value))<3:
+            raise HarnessError('signature system palette_roles needs at least three concrete color values with roles')
+        if element=='recurring_motif' and len(set(choice['surfaces'])-{'global'})<3:
+            raise HarnessError('signature system recurring_motif must recur on at least three page types')
+    return choices
+
 def validate_design_contract(root, implemented=False):
     """Validate design accountability, not visual quality; evidence review supplies that."""
     root=Path(root)
@@ -435,6 +462,7 @@ def validate_design_contract(root, implemented=False):
     if errors: raise HarnessError('; '.join(errors))
     if contract['client_id']!=read_json(root/'context/project.json')['client_id']:
         raise HarnessError('design client identity mismatch')
+    validate_signature_system(contract)
     requirements={r['id'] for r in read_json(root/'context/requirements.json') if r.get('status')!='excluded'}
     decisions=contract['direction']['decisions']
     if len({d['dimension'] for d in decisions}-{'color'})<2:

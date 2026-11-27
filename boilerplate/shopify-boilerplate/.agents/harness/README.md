@@ -165,6 +165,10 @@ CI runs pack and harness regression checks. Platform application checks remain i
 
 ## Client-specific parametric design
 
+Read [ART-DIRECTION.md](ART-DIRECTION.md) first. It is the positive quality bar:
+annotated exemplars, a checkable definition of bold, the generic anti-pattern fail
+rule and a required concrete `signature_system` in `client-design.json`.
+
 Follow [the client design contract](DESIGN.md). Design approval requires
 `client-design.json`, component/state mappings and named design review evidence.
 When the moodboard contains supported images, `reference-observations.json` must cover

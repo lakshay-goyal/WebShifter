@@ -5,6 +5,7 @@
     "client_id",
     "audience",
     "direction",
+    "signature_system",
     "components",
     "responsive",
     "states",
@@ -141,6 +142,75 @@
                   "type": "string",
                   "minLength": 1,
                   "pattern": "\\S"
+                }
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    },
+    "signature_system": {
+      "type": "object",
+      "required": [
+        "primary_exemplar",
+        "choices"
+      ],
+      "properties": {
+        "primary_exemplar": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "element",
+              "value",
+              "surfaces",
+              "rationale"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "element": {
+                "enum": [
+                  "display_face",
+                  "palette_roles",
+                  "shape_language",
+                  "recurring_motif",
+                  "card_treatment",
+                  "hero_scene",
+                  "imagery_treatment",
+                  "motion_personality"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "surfaces": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "home",
+                    "collection",
+                    "pdp",
+                    "cart",
+                    "about",
+                    "search",
+                    "404",
+                    "global"
+                  ]
                 }
               },
               "rationale": {
