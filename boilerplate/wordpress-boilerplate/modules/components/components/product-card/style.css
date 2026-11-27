@@ -443,3 +443,22 @@
 .agency-ui-product-card[data-variant="storefront"] .agency-ui-product-card__title a {color:inherit;text-decoration:none;}
 .agency-ui-product-card[data-variant="storefront"] .agency-ui-product-card__title a:after {content:"";position:absolute;inset:0;}
 .agency-ui-product-card[data-variant="storefront"] .agency-ui-price {font-size:15px;font-weight:600;}
+
+/* Colour-block tones: a saturated media field behind the product, alternated
+   across a grid for a colour-blocked shelf. The product image should be a
+   cutout or a packshot on a transparent or matching background. */
+.agency-ui-product-card[data-tone="accent"] { --agency-ui-product-card-media-background: var(--agency-ui-product-card-tone-accent, var(--wp--preset--color--tertiary, var(--agency-ui-color-accent-subtle))); }
+.agency-ui-product-card[data-tone="warm"] { --agency-ui-product-card-media-background: var(--agency-ui-product-card-tone-warm, var(--agency-ui-color-sale-subtle)); }
+.agency-ui-product-card[data-tone="cool"] { --agency-ui-product-card-media-background: var(--agency-ui-product-card-tone-cool, var(--agency-ui-color-info-subtle)); }
+.agency-ui-product-card[data-tone="fresh"] { --agency-ui-product-card-media-background: var(--agency-ui-product-card-tone-fresh, var(--agency-ui-color-success-subtle)); }
+.agency-ui-product-card[data-tone="contrast"] { --agency-ui-product-card-media-background: var(--agency-ui-product-card-tone-contrast, var(--agency-ui-color-text)); }
+
+.agency-ui-product-card:not([data-tone="plain"]) .agency-ui-product-card__media img {
+  object-fit: contain;
+  padding: var(--agency-ui-space-4);
+  background: transparent;
+}
+
+.agency-ui-product-card:not([data-tone="plain"]) .agency-ui-product-card__media .agency-ui-image__frame {
+  background: transparent;
+}

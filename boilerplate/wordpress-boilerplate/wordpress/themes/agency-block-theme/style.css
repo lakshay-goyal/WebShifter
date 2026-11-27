@@ -293,3 +293,151 @@ Tags: block-theme, full-site-editing, accessibility-ready, custom-colors, wide-b
 		font-size: var(--wp--preset--font-size--small);
 	}
 }
+
+/* -------------------------------------------------------------------------- */
+/* Expressive block styles (registered in inc/expressive.php)                  */
+/* -------------------------------------------------------------------------- */
+
+/* Organic section edges. The shape is cut from the block's own background
+   with a CSS mask, so it matches any colour, gradient or cover image. */
+.is-style-agency-wave-bottom,
+.is-style-agency-wave-top,
+.is-style-agency-drip-bottom,
+.is-style-agency-zigzag-bottom {
+	--agency-edge-size: clamp(1.5rem, 5vw, 4rem);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+}
+
+.is-style-agency-wave-bottom,
+.is-style-agency-drip-bottom,
+.is-style-agency-zigzag-bottom {
+	padding-bottom: calc(var(--wp--preset--spacing--60) + var(--agency-edge-size)) !important;
+	-webkit-mask-position: top, bottom;
+	mask-position: top, bottom;
+	-webkit-mask-size: 100% calc(100% - var(--agency-edge-size) + 1px), 100% var(--agency-edge-size);
+	mask-size: 100% calc(100% - var(--agency-edge-size) + 1px), 100% var(--agency-edge-size);
+}
+
+.is-style-agency-wave-bottom {
+	-webkit-mask-image: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0H1440V48C1260 88 1080 88 900 56C720 24 540 8 360 32C220 50 100 64 0 48Z'/%3E%3C/svg%3E");
+	mask-image: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0H1440V48C1260 88 1080 88 900 56C720 24 540 8 360 32C220 50 100 64 0 48Z'/%3E%3C/svg%3E");
+}
+
+.is-style-agency-drip-bottom {
+	-webkit-mask-image: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0H1440V24c-40 0-46 44-80 44s-36-44-74-44H1150c-30 0-30 52-62 52s-32-52-62-52H760c-36 0-36 32-68 32s-32-32-68-32H420c-30 0-34 48-64 48s-34-48-64-48H120c-36 0-40 26-70 26S12 24 0 24Z'/%3E%3C/svg%3E");
+	mask-image: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0H1440V24c-40 0-46 44-80 44s-36-44-74-44H1150c-30 0-30 52-62 52s-32-52-62-52H760c-36 0-36 32-68 32s-32-32-68-32H420c-30 0-34 48-64 48s-34-48-64-48H120c-36 0-40 26-70 26S12 24 0 24Z'/%3E%3C/svg%3E");
+}
+
+.is-style-agency-zigzag-bottom {
+	--agency-edge-size: clamp(1rem, 2.5vw, 1.75rem);
+	-webkit-mask-image: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0H1440V40L1400 80L1360 40L1320 80L1280 40L1240 80L1200 40L1160 80L1120 40L1080 80L1040 40L1000 80L960 40L920 80L880 40L840 80L800 40L760 80L720 40L680 80L640 40L600 80L560 40L520 80L480 40L440 80L400 40L360 80L320 40L280 80L240 40L200 80L160 40L120 80L80 40L40 80L0 40Z'/%3E%3C/svg%3E");
+	mask-image: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0H1440V40L1400 80L1360 40L1320 80L1280 40L1240 80L1200 40L1160 80L1120 40L1080 80L1040 40L1000 80L960 40L920 80L880 40L840 80L800 40L760 80L720 40L680 80L640 40L600 80L560 40L520 80L480 40L440 80L400 40L360 80L320 40L280 80L240 40L200 80L160 40L120 80L80 40L40 80L0 40Z'/%3E%3C/svg%3E");
+}
+
+.is-style-agency-wave-top {
+	padding-top: calc(var(--wp--preset--spacing--60) + var(--agency-edge-size)) !important;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 80H1440V32C1260 -8 1080 -8 900 24C720 56 540 72 360 48C220 30 100 16 0 32Z'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 80H1440V32C1260 -8 1080 -8 900 24C720 56 540 72 360 48C220 30 100 16 0 32Z'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
+	-webkit-mask-position: top, bottom;
+	mask-position: top, bottom;
+	-webkit-mask-size: 100% var(--agency-edge-size), 100% calc(100% - var(--agency-edge-size) + 1px);
+	mask-size: 100% var(--agency-edge-size), 100% calc(100% - var(--agency-edge-size) + 1px);
+}
+
+.is-style-agency-blob {
+	border-radius: 38% 62% 54% 46% / 42% 38% 62% 58%;
+	overflow: hidden;
+}
+
+.wp-block-group.is-style-agency-blob {
+	border-radius: clamp(2rem, 6vw, 5rem) clamp(4rem, 12vw, 9rem) clamp(2.5rem, 7vw, 6rem) clamp(5rem, 14vw, 11rem) / clamp(4rem, 12vw, 9rem) clamp(2rem, 6vw, 5rem) clamp(5rem, 14vw, 11rem) clamp(2.5rem, 7vw, 6rem);
+}
+
+/* Sticker badge: rotated circular stamp for factual claims ("Ships flat",
+   "Made in Lisbon"). Never use it for invented ratings or countdowns. */
+.is-style-agency-sticker {
+	--agency-sticker-rotate: -8deg;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	inline-size: auto;
+	min-inline-size: 7.5rem;
+	aspect-ratio: 1;
+	padding: var(--wp--preset--spacing--40) !important;
+	border: 3px solid var(--wp--preset--color--contrast);
+	border-radius: 50%;
+	background-color: var(--wp--preset--color--tertiary);
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 800;
+	line-height: 1.05;
+	text-align: center;
+	text-transform: uppercase;
+	transform: rotate(var(--agency-sticker-rotate));
+	box-shadow: 4px 4px 0 0 var(--wp--preset--color--contrast);
+}
+
+.is-style-agency-stat-chip {
+	--agency-sticker-rotate: 3deg;
+	display: inline-flex !important;
+	align-items: baseline;
+	gap: 0.4em;
+	inline-size: fit-content;
+	padding: 0.5rem 1rem !important;
+	border: 2px solid var(--wp--preset--color--contrast);
+	border-radius: 999px;
+	background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-weight: 700;
+	line-height: 1.2;
+	transform: rotate(var(--agency-sticker-rotate));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.is-style-agency-sticker,
+	.is-style-agency-stat-chip {
+		transition: transform var(--wp--custom--transition--base, 180ms ease);
+	}
+
+	.is-style-agency-sticker:hover,
+	.is-style-agency-stat-chip:hover {
+		transform: rotate(calc(var(--agency-sticker-rotate) * -1)) scale(1.04);
+	}
+}
+
+/* Display headings. */
+.wp-block-heading.is-style-agency-oversized {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(3rem, 11vw, 9.5rem);
+	line-height: 0.88;
+	letter-spacing: -0.03em;
+	overflow-wrap: anywhere;
+}
+
+.wp-block-heading.is-style-agency-outline {
+	font-family: var(--wp--preset--font-family--display);
+	color: transparent;
+	-webkit-text-stroke: max(2px, 0.03em) var(--wp--preset--color--contrast);
+}
+
+@media (forced-colors: active) {
+	.wp-block-heading.is-style-agency-outline {
+		color: CanvasText;
+		-webkit-text-stroke: 0;
+	}
+
+	.is-style-agency-wave-bottom,
+	.is-style-agency-wave-top,
+	.is-style-agency-drip-bottom,
+	.is-style-agency-zigzag-bottom {
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+}
+
+/* Positioning context for stickers pinned over layered media in patterns. */
+.agency-layer-stage {
+	position: relative;
+}

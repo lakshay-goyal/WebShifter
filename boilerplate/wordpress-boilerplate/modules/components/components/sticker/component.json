@@ -1,0 +1,91 @@
+{
+  "id": "sticker",
+  "title": "Sticker",
+  "category": "content",
+  "description": "Rotated badge or stat chip (circle, burst, pill, tag) for factual merchant claims such as ingredients, materials or origin. Never use it for invented ratings, review counts or countdowns.",
+  "icon": "star-filled",
+  "keywords": ["sticker", "badge", "stamp", "chip", "stat", "burst", "callout", "claim"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "shape",
+      "label": "Shape",
+      "type": "string",
+      "default": "circle",
+      "values": ["circle", "burst", "pill", "tag"],
+      "description": "circle and burst are stamps, pill is a stat chip and tag is a rounded label."
+    },
+    {
+      "name": "tone",
+      "label": "Tone",
+      "type": "string",
+      "default": "accent",
+      "values": ["accent", "action", "contrast", "surface", "sale"],
+      "description": "accent uses the theme tertiary colour; sale is reserved for real, current discounts."
+    },
+    {
+      "name": "size",
+      "label": "Size",
+      "type": "string",
+      "default": "md",
+      "values": ["sm", "md", "lg"],
+      "description": "Sticker scale."
+    },
+    {
+      "name": "rotate",
+      "label": "Rotation (degrees)",
+      "type": "integer",
+      "default": -8,
+      "min": -25,
+      "max": 25,
+      "step": 1,
+      "description": "Static tilt. It is a transform, not motion, so it stays under reduced motion."
+    },
+    {
+      "name": "placement",
+      "label": "Placement",
+      "type": "string",
+      "default": "inline",
+      "values": ["inline", "top-start", "top-end", "bottom-start", "bottom-end"],
+      "description": "inline flows with text; corner placements pin it to the nearest positioned parent, such as layered media or a card."
+    },
+    {
+      "name": "wobble",
+      "label": "Wobble on hover",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a small hover tilt. It is turned off under prefers-reduced-motion and the reduced or none motion presets."
+    }
+  ],
+  "slots": {
+    "value": {
+      "label": "Value",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional large stat, such as 0g or 100%. It must be a verified product fact."
+    },
+    "label": {
+      "label": "Label",
+      "type": "string",
+      "default": "New",
+      "control": "text",
+      "format": "text",
+      "description": "Short claim text that screen readers read in order with the value."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-sticker-background", "default": "var(--wp--preset--color--tertiary, var(--agency-ui-color-warning-subtle))", "affects": "fill colour" },
+    { "variable": "--agency-ui-sticker-color", "default": "var(--agency-ui-color-text)", "affects": "ink colour" },
+    { "variable": "--agency-ui-sticker-border", "default": "var(--agency-ui-color-text)", "affects": "outline colour" },
+    { "variable": "--agency-ui-sticker-shadow", "default": "3px 3px 0 0 var(--agency-ui-color-text)", "affects": "hard sticker shadow" },
+    { "variable": "--agency-ui-sticker-size", "default": "6.5rem", "affects": "diameter of circle and burst stickers" },
+    { "variable": "--agency-ui-sticker-font", "default": "var(--agency-ui-font-display)", "affects": "sticker typeface" }
+  ],
+  "examples": [
+    {},
+    { "shape": "burst", "value": "0g", "label": "added sugar", "rotate": 10 },
+    { "shape": "pill", "tone": "contrast", "label": "Ships flat-packed", "rotate": 3 }
+  ]
+}

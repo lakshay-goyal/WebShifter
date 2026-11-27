@@ -1,0 +1,19 @@
+[
+  {"id": "shape-divider", "args": {"shape": "drip", "position": "top", "tone": "action"}, "contains": ["aria-hidden=\"true\"", "data-shape=\"drip\"", "data-position=\"top\"", "<path d=\"M0 24c12"]},
+  {"id": "shape-divider", "args": {"shape": "zigzag"}, "contains": ["L40 20L80 60", "V80Z"]},
+  {"id": "display-heading", "args": {"level": "h1", "treatment": "overlap", "text": "Zest Citrus", "eyebrow": "New"}, "contains": ["<h1 class=\"agency-ui-display-heading__text\">Zest Citrus</h1>", "__echo\" aria-hidden=\"true\">Zest Citrus", "__eyebrow\">New"]},
+  {"id": "display-heading", "args": {"level": "script", "text": "<b>x</b>"}, "contains": ["<h2", "&lt;b&gt;x&lt;/b&gt;"], "absent": ["<script", "<b>"]},
+  {"id": "sticker", "args": {"value": "0g", "label": "added sugar", "rotate": 99, "variables": {"--agency-ui-sticker-size": "7rem"}}, "contains": ["--agency-ui-sticker-rotate: 25deg;", "--agency-ui-sticker-size", "__value\">0g", "__label\">added sugar"]},
+  {"id": "sticker", "args": {"label": "", "value": ""}, "absent": ["agency-ui-sticker"]},
+  {"id": "layered-media", "args": {"productId": 12, "productAlt": "Can of citrus soda", "eager": true, "backdropText": "Zest"}, "contains": ["srcset=", "fetchpriority=\"high\"", "loading=\"eager\"", "alt=\"Can of citrus soda\"", "__type\" aria-hidden=\"true\">Zest", "--agency-ui-layered-media-tilt: 0deg;"]},
+  {"id": "layered-media", "args": {"variant": "scene", "sceneSrc": "https://example.test/scene.jpg", "productSrc": "https://example.test/p.png", "productAlt": "Bottle"}, "contains": ["agency-ui-layered-media__scene\" src=\"https://example.test/scene.jpg\" alt=\"\" loading=\"lazy\"", "loading=\"lazy\""], "absent": ["fetchpriority=\"high\"", "__field"]},
+  {"id": "image", "args": {"attachmentId": 5, "alt": "Chair", "sizes": "50vw", "eager": true}, "contains": ["srcset=", "sizes=\"50vw\"", "fetchpriority=\"high\"", "alt=\"Chair\""]},
+  {"id": "image", "args": {"src": "https://example.test/x.jpg", "alt": "X"}, "contains": ["src=\"https://example.test/x.jpg\""], "absent": ["srcset="]},
+  {"id": "product-card", "args": {"tone": "accent", "imageId": 9, "imageSrc": "https://example.test/t.jpg", "title": "Chair"}, "contains": ["data-tone=\"accent\"", "srcset=\"https://example.test/a9-300.jpg"]},
+  {"id": "media-gallery", "args": {"images": [{"id": 3, "src": "https://example.test/a.jpg", "alt": "A"}, {"src": "https://example.test/b.jpg", "alt": "B"}]}, "contains": ["srcset=\"https://example.test/a3", "fetchpriority=\"high\"", "src=\"https://example.test/b.jpg\" alt=\"B\" loading=\"lazy\""]},
+  {"id": "collection-grid", "args": {"items": [{"title": "Desks", "imageId": 4, "image": "https://example.test/d.jpg", "url": "/c/desks"}]}, "contains": ["srcset=\"https://example.test/a4", "loading=\"lazy\""]},
+  {"id": "hero", "args": {"title": "Sit well", "titleAs": "h1", "imageId": 7, "imageAlt": "Chair"}, "contains": ["srcset=\"https://example.test/a7", "fetchpriority=\"high\"", "loading=\"eager\""]},
+  {"id": "hero", "args": {"title": "Sit well", "titleAs": "h2", "image": "https://example.test/h.jpg"}, "contains": ["loading=\"lazy\""], "absent": ["fetchpriority"]},
+  {"id": "marquee", "args": {"autoplay": true, "items": [{"label": "Free returns", "url": "/returns"}, {"label": "Made in Lisbon"}]}, "contains": ["agency-ui-marquee__toggle", "<label class=\"agency-ui-marquee__pause\" for=\"agency-ui-marquee-pause-", "Pause motion", "agency-ui-marquee__items--clone\" role=\"list\" aria-hidden=\"true\"", "href=\"/returns\" tabindex=\"-1\"", "data-autoplay=\"true\""]},
+  {"id": "marquee", "args": {"variant": "scroll", "items": ["One", "Two"]}, "contains": ["tabindex=\"0\""], "absent": ["__clone", "__toggle"]}
+]

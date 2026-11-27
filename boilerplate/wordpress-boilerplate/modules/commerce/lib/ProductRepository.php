@@ -521,7 +521,7 @@ final class ProductRepository
     }
 
     /**
-     * @return array{src:string,alt:string,width:int,height:int}|null
+     * @return array{id:int,src:string,alt:string,width:int,height:int}|null
      */
     private static function attachment(int $id, string $size): ?array
     {
@@ -535,6 +535,8 @@ final class ProductRepository
         }
 
         return [
+            // The ID lets components call wp_get_attachment_image() for srcset/sizes.
+            'id' => $id,
             'src' => (string) $src[0],
             'alt' => (string) get_post_meta($id, '_wp_attachment_image_alt', true),
             'width' => (int) ($src[1] ?? 0),

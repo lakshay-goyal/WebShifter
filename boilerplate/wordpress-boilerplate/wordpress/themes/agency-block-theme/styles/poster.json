@@ -1,0 +1,200 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Poster",
+  "description": "Condensed uppercase poster type, black and signal-yellow palette, zero radius and heavy rules for performance, tools and streetwear brands.",
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "base",
+          "name": "Base",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "contrast",
+          "name": "Contrast",
+          "color": "#0d0d0d"
+        },
+        {
+          "slug": "primary",
+          "name": "Primary",
+          "color": "#0d0d0d"
+        },
+        {
+          "slug": "primary-hover",
+          "name": "Primary hover",
+          "color": "#333333"
+        },
+        {
+          "slug": "secondary",
+          "name": "Secondary",
+          "color": "#f4f4f0"
+        },
+        {
+          "slug": "tertiary",
+          "name": "Tertiary",
+          "color": "#ffd400"
+        },
+        {
+          "slug": "muted",
+          "name": "Muted",
+          "color": "#4d4d4d"
+        },
+        {
+          "slug": "surface",
+          "name": "Surface",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "border",
+          "name": "Border",
+          "color": "#e0e0dc"
+        },
+        {
+          "slug": "border-strong",
+          "name": "Border strong",
+          "color": "#7a7a76"
+        },
+        {
+          "slug": "success",
+          "name": "Success",
+          "color": "#0b6e35"
+        },
+        {
+          "slug": "danger",
+          "name": "Danger",
+          "color": "#b42318"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "body",
+          "name": "Body",
+          "fontFamily": "'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Inter",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/inter/inter-variable.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "display",
+          "name": "Display",
+          "fontFamily": "'Anton', Impact, 'Arial Narrow Bold', 'Helvetica Neue', Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Anton",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/anton/anton-400.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "mono",
+          "name": "Mono",
+          "fontFamily": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+        }
+      ]
+    },
+    "custom": {
+      "radius": {
+        "sm": "0px",
+        "md": "0px",
+        "lg": "0px",
+        "pill": "999px"
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|surface",
+      "text": "var:preset|color|contrast"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|body",
+      "lineHeight": "1.55"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|display",
+          "fontWeight": "400",
+          "letterSpacing": "0.01em",
+          "lineHeight": "0.92",
+          "textTransform": "uppercase"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "clamp(3rem, 9vw, 7.5rem)"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "clamp(2.25rem, 5.5vw, 4.5rem)"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "1.75rem"
+        }
+      },
+      "button": {
+        "border": {
+          "radius": "0px"
+        },
+        "color": {
+          "background": "var:preset|color|contrast",
+          "text": "var:preset|color|base"
+        },
+        "typography": {
+          "fontWeight": "800",
+          "fontSize": "var:preset|font-size|medium",
+          "textTransform": "uppercase"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.875rem",
+            "bottom": "0.875rem",
+            "left": "1.5rem",
+            "right": "1.5rem"
+          }
+        },
+        ":hover": {
+          "color": {
+            "background": "var:preset|color|primary-hover",
+            "text": "var:preset|color|base"
+          }
+        },
+        ":focus": {
+          "outline": {
+            "width": "3px",
+            "style": "solid",
+            "color": "var:preset|color|contrast"
+          }
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var:preset|color|contrast"
+        },
+        "typography": {
+          "textDecoration": "underline"
+        }
+      }
+    }
+  }
+}

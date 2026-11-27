@@ -73,16 +73,19 @@ $wishlistAria = $wishlistLabelRaw !== ''
     ? $wishlistLabelRaw
     : sprintf($wishlistPressed ? 'Remove %s from wishlist' : 'Save %s to wishlist', $productName);
 
+$imageId = max(0, (int) ($args['imageId'] ?? 0));
 $imageMarkup = '';
-if ($imageSrc !== '') {
+if ($imageSrc !== '' || $imageId > 0) {
     $imageMarkup = $component('image', [
         'src' => $imageSrc,
         'alt' => $imageAlt,
+        'attachmentId' => $imageId,
+        'sizes' => '(min-width: 64rem) 25vw, (min-width: 40rem) 33vw, 50vw',
         'ratio' => 'free',
         'fit' => 'cover',
         'radius' => 'md',
     ]);
-    if ($imageMarkup === '' || strpos($imageMarkup, '<img') === false || strpos($imageMarkup, $imageSrc) === false) {
+    if ($imageMarkup === '' || strpos($imageMarkup, '<img') === false || ($imageId === 0 && strpos($imageMarkup, $imageSrc) === false)) {
         $imageMarkup = '<img src="' . esc_url($imageSrc) . '" alt="' . esc_attr($imageAlt) . '" loading="lazy" decoding="async">';
     }
 } else {

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Bold DTC",
+  "description": "Chunky grotesque display type, colour-blocked warm palette, pill controls and hard offset shadows for product-first direct-to-consumer brands.",
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "base",
+          "name": "Base",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "contrast",
+          "name": "Contrast",
+          "color": "#14110f"
+        },
+        {
+          "slug": "primary",
+          "name": "Primary",
+          "color": "#c4301c"
+        },
+        {
+          "slug": "primary-hover",
+          "name": "Primary hover",
+          "color": "#9e2414"
+        },
+        {
+          "slug": "secondary",
+          "name": "Secondary",
+          "color": "#ffe14d"
+        },
+        {
+          "slug": "tertiary",
+          "name": "Tertiary",
+          "color": "#ffb3c7"
+        },
+        {
+          "slug": "muted",
+          "name": "Muted",
+          "color": "#57504a"
+        },
+        {
+          "slug": "surface",
+          "name": "Surface",
+          "color": "#fff6e8"
+        },
+        {
+          "slug": "border",
+          "name": "Border",
+          "color": "#eadfcd"
+        },
+        {
+          "slug": "border-strong",
+          "name": "Border strong",
+          "color": "#857a70"
+        },
+        {
+          "slug": "success",
+          "name": "Success",
+          "color": "#0f7a3d"
+        },
+        {
+          "slug": "danger",
+          "name": "Danger",
+          "color": "#b42318"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "body",
+          "name": "Body",
+          "fontFamily": "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "DM Sans",
+              "fontStyle": "normal",
+              "fontWeight": "100 1000",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/dm-sans/dm-sans-variable.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "display",
+          "name": "Display",
+          "fontFamily": "'Bricolage Grotesque', 'Arial Black', 'Helvetica Neue', Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Bricolage Grotesque",
+              "fontStyle": "normal",
+              "fontWeight": "200 800",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/bricolage-grotesque/bricolage-grotesque-variable.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "mono",
+          "name": "Mono",
+          "fontFamily": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+        }
+      ]
+    },
+    "custom": {
+      "radius": {
+        "sm": "10px",
+        "md": "18px",
+        "lg": "32px",
+        "pill": "999px"
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|surface",
+      "text": "var:preset|color|contrast"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|body",
+      "lineHeight": "1.55"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|display",
+          "fontWeight": "800",
+          "letterSpacing": "-0.03em",
+          "lineHeight": "0.95"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "clamp(2.75rem, 7vw, 6rem)"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "clamp(2rem, 4.5vw, 3.75rem)"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "1.5rem"
+        }
+      },
+      "button": {
+        "border": {
+          "radius": "999px",
+          "width": "2px",
+          "style": "solid",
+          "color": "var:preset|color|contrast"
+        },
+        "color": {
+          "background": "var:preset|color|primary",
+          "text": "var:preset|color|base"
+        },
+        "typography": {
+          "fontWeight": "700",
+          "fontSize": "var:preset|font-size|medium"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.875rem",
+            "bottom": "0.875rem",
+            "left": "1.5rem",
+            "right": "1.5rem"
+          }
+        },
+        ":hover": {
+          "color": {
+            "background": "var:preset|color|primary-hover",
+            "text": "var:preset|color|base"
+          }
+        },
+        ":focus": {
+          "outline": {
+            "width": "3px",
+            "style": "solid",
+            "color": "var:preset|color|contrast"
+          }
+        },
+        "shadow": "4px 4px 0 0 var(--wp--preset--color--contrast)"
+      },
+      "link": {
+        "color": {
+          "text": "var:preset|color|contrast"
+        },
+        "typography": {
+          "textDecoration": "underline"
+        }
+      }
+    }
+  }
+}

@@ -21,3 +21,4 @@ export * from "./navigation";
 export * from "./overlays";
 export * from "./layouts";
 export * from "./patterns";
+export * from "./art";

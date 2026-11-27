@@ -8,6 +8,7 @@ import {
 import { cn } from "../lib/cn";
 import { Heart } from "../icons";
 import { IconButton } from "../actions/icon-button";
+import { responsiveSrcSet } from "../lib/responsive-image";
 
 export type ProductCardVariant =
   | "marketplace"
@@ -101,6 +102,19 @@ export interface ProductCardProps
   wishlistLabel?: string;
   /** CSS aspect-ratio for the media box. Defaults to the variant's ratio. */
   mediaRatio?: string;
+  /**
+   * Colour-block card: any CSS colour painted behind the product (and the
+   * card body), as in bold DTC grids where every flavour has its own field.
+   * Pass `toneForeground` when the field is dark so text stays readable.
+   */
+  tone?: string;
+  toneForeground?: string;
+  /** `contain` suits cutouts on a colour field; defaults to cover, or contain with a tone. */
+  mediaFit?: "cover" | "contain";
+  /** `sizes` for the card image srcset. */
+  imageSizes?: string;
+  /** Above-the-fold card: eager load with high fetch priority. */
+  priority?: boolean;
 }
 
 export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
@@ -124,10 +138,31 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
       wishlistPressed = false,
       wishlistLabel,
       mediaRatio,
+      tone,
+      toneForeground,
+      mediaFit,
+      imageSizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw",
+      priority = false,
+      style,
       ...props
     },
     ref,
   ) => {
+    const fit = mediaFit ?? (tone ? "contain" : "cover");
+    const srcSet = image.srcSet ?? responsiveSrcSet(image.src);
+    const toneStyle = tone
+      ? ({
+          "--ui-card": tone,
+          "--ui-muted": tone,
+          ...(toneForeground
+            ? {
+                "--ui-foreground": toneForeground,
+                "--ui-card-foreground": toneForeground,
+                "--ui-muted-foreground": `color-mix(in oklab, ${toneForeground} 78%, transparent)`,
+              }
+            : {}),
+        } as CSSProperties)
+      : undefined;
     const priceContent = priceSlot ?? price;
     const isOverlay = variant === "overlay";
     const isHorizontal = variant === "horizontal" || variant === "mini";
@@ -212,7 +247,13 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
         data-slot="product-card"
         data-variant={variant}
         data-state={state}
-        className={cn(productCardVariants({ variant }), className)}
+        data-tone={tone ? "block" : undefined}
+        className={cn(
+          productCardVariants({ variant }),
+          tone && "overflow-hidden rounded-[var(--ui-radius-card)] bg-[var(--ui-card)] pb-4 [&>[data-slot=product-card-body]]:px-4 [&>[data-slot=product-card-media]]:rounded-none",
+          className,
+        )}
+        style={{ ...toneStyle, ...style }}
         {...props}
       >
         <div
@@ -231,11 +272,17 @@ export const ProductCard = forwardRef<HTMLDivElement, ProductCardProps>(
             <img
               data-slot="product-card-image"
               src={image.src}
-              srcSet={image.srcSet}
+              srcSet={srcSet}
+              sizes={srcSet ? imageSizes : undefined}
               alt={image.alt}
-              loading="lazy"
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
               decoding="async"
-              className="block h-full w-full object-cover transition-transform duration-[450ms] ease-[var(--ui-ease)] group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
+              className={cn(
+                "block h-full w-full transition-transform duration-[450ms] ease-[var(--ui-ease)] group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none",
+                fit === "contain" ? "object-contain p-[8%]" : "object-cover",
+              )}
+              data-fit={fit}
             />
           </a>
 

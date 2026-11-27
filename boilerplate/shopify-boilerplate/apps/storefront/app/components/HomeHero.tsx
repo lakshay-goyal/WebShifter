@@ -1,4 +1,4 @@
-import { Hero } from "@agency/components";
+import { Hero, responsiveSrcSet, shopifyImageUrl } from "@agency/components";
 import { useState } from "react";
 
 import type { HomeHeroData } from "~/lib/home-hero";
@@ -41,7 +41,9 @@ export function HomeHero({ hero }: { hero: HomeHeroData }) {
       className={`min-h-hero [&>[data-slot=container]]:items-end [&>[data-slot=container]]:px-margin! [&>[data-slot=container]]:pb-12 [&>[data-slot=hero-scrim]]:bg-[linear-gradient(to_top,rgb(0_0_0/0.8)_0%,rgb(0_0_0/0.4)_60%,transparent_100%)] ${typeStyles}`}
       media={
         <img
-          src={image.url}
+          src={shopifyImageUrl(image.url, 1440)}
+          srcSet={responsiveSrcSet(image.url)}
+          sizes="100vw"
           alt={image.altText ?? ""}
           className="h-full w-full object-cover"
           loading="eager"

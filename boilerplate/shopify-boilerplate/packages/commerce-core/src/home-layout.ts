@@ -4,7 +4,17 @@
  * The legacy comma-separated section list remains valid. Structured layouts
  * allow repeated section families with stable IDs and independently validated
  * content. Components and adapters—not this package—resolve live commerce data.
+ *
+ * Art direction lives in the layout too: every section may carry a validated
+ * `background` (tone, colour block, image or gradient), shaped `divider` edges
+ * and up to six `decorations` (stickers, badges, motifs). Bespoke per-client
+ * compositions use the `signature` type, validated against
+ * `theme/signature-sections.json` (empty by default).
  */
+import {
+  SIGNATURE_REGISTRY,
+  type SignatureRegistry,
+} from "./signature-sections";
 
 export const HOME_LAYOUT_VERSION = 1 as const;
 export const HOME_SECTION_TYPES = [
@@ -20,6 +30,7 @@ export const HOME_SECTION_TYPES = [
   "newsletter",
   "marquee",
   "spotlight",
+  "signature",
 ] as const;
 
 export type HomeSectionType = (typeof HOME_SECTION_TYPES)[number];
@@ -28,7 +39,7 @@ export const HOME_SECTION_VARIANTS: Record<
   HomeSectionType,
   readonly string[]
 > = {
-  hero: ["split", "centered", "overlay", "minimal", "compact"],
+  hero: ["split", "centered", "overlay", "minimal", "compact", "layered"],
   products: ["grid", "rail"],
   collections: ["grid", "mosaic", "rail", "minimal"],
   features: ["minimal", "cards", "bordered", "icon-left"],
@@ -40,7 +51,52 @@ export const HOME_SECTION_VARIANTS: Record<
   newsletter: ["inline", "split", "card"],
   marquee: ["static", "scroll", "motion"],
   spotlight: ["split", "stacked", "editorial"],
+  signature: ["default"],
 };
+
+export const SECTION_TONES = ["transparent", "surface", "muted", "brand", "contrast"] as const;
+export type SectionToneName = (typeof SECTION_TONES)[number];
+export const DIVIDER_SHAPES = ["none", "wave", "drip", "blob", "zigzag", "curve"] as const;
+export type DividerShape = (typeof DIVIDER_SHAPES)[number];
+export const DECORATION_KINDS = ["sticker", "badge", "motif"] as const;
+export const DECORATION_MOTIFS = ["star", "burst", "squiggle", "circle", "leaf", "sparkle", "arrow"] as const;
+export const DECORATION_POSITIONS = [
+  "top-start",
+  "top-center",
+  "top-end",
+  "center-start",
+  "center-end",
+  "bottom-start",
+  "bottom-center",
+  "bottom-end",
+] as const;
+export const DECORATION_SIZES = ["sm", "md", "lg"] as const;
+export const DECORATION_TONES = ["brand", "contrast", "surface", "accent"] as const;
+
+export type SectionBackground =
+  | { kind: "tone"; tone: SectionToneName }
+  | { kind: "color-block"; color: string; foreground?: string }
+  | { kind: "image"; image: string; imageAlt?: string; overlay?: number; foreground?: string }
+  | { kind: "gradient"; from: string; to: string; angle?: number; foreground?: string };
+
+export interface SectionDivider {
+  top?: DividerShape;
+  bottom?: DividerShape;
+}
+
+export interface SectionDecoration {
+  id?: string;
+  kind: (typeof DECORATION_KINDS)[number];
+  text?: string;
+  motif?: (typeof DECORATION_MOTIFS)[number];
+  image?: string;
+  imageAlt?: string;
+  position: (typeof DECORATION_POSITIONS)[number];
+  /** Degrees, -45 to 45. */
+  rotate?: number;
+  size?: (typeof DECORATION_SIZES)[number];
+  tone?: (typeof DECORATION_TONES)[number];
+}
 
 export interface HomeLayoutItem {
   id?: string;
@@ -77,6 +133,16 @@ export interface HomeLayoutSection {
   productHandle?: string;
   limit?: number;
   columns?: 2 | 3 | 4;
+  /** Large decorative word set behind a `layered` hero's product cutout. */
+  backdropText?: string;
+  /** Products sections: colour-blocked card fields, cycled in order. */
+  cardTones?: string[];
+  background?: SectionBackground;
+  divider?: SectionDivider;
+  decorations?: SectionDecoration[];
+  /** Signature sections: registry ID and its validated merchant fields. */
+  signature?: string;
+  fields?: Record<string, string>;
   items: HomeLayoutItem[];
 }
 
@@ -105,6 +171,13 @@ const SECTION_KEYS = new Set([
   "productHandle",
   "limit",
   "columns",
+  "backdropText",
+  "cardTones",
+  "background",
+  "divider",
+  "decorations",
+  "signature",
+  "fields",
   "items",
 ]);
 const ITEM_KEYS = new Set([
@@ -121,7 +194,14 @@ const ITEM_KEYS = new Set([
   "author",
   "role",
 ]);
-const TONES = new Set(["transparent", "surface", "muted", "brand", "contrast"]);
+const TONES = new Set<string>(SECTION_TONES);
+const HEX = /^#[0-9a-f]{6}$/i;
+/**
+ * Stickers and badges are visible claims. Ratings, review counts and urgency
+ * timers must come from real data components, never from decorative copy.
+ */
+const UNSUPPORTED_CLAIM =
+  /★|☆|\b\d(?:[.,]\d)?\s*(?:\/\s*5|stars?)\b|\b\d[\d,.]*\+?\s*(?:reviews?|ratings?)\b|\b(?:ends|ending)\s+(?:in|soon|tonight)\b|\bonly\s+\d+\s+left\b|\bcountdown\b/i;
 const LEGACY_TYPES = new Set<HomeSectionType>(["hero", "products", "collections"]);
 
 function fail(message: string): never {
@@ -198,6 +278,206 @@ function optionalId(value: unknown, path: string): string | undefined {
   return value === undefined ? undefined : identifier(value, path);
 }
 
+function hex(value: unknown, path: string): string | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== "string" || !HEX.test(value)) fail(`${path} must be a #rrggbb colour`);
+  return value.toLowerCase();
+}
+
+function channel(value: number): number {
+  const c = value / 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+
+function luminance(color: string): number {
+  const n = Number.parseInt(color.slice(1), 16);
+  return 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255);
+}
+
+/** WCAG 2 contrast ratio between two #rrggbb colours. */
+export function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** Readable text colour for a colour field: near-black or white, whichever contrasts more. */
+export function readableForeground(background: string): string {
+  return contrastRatio(background, "#111111") >= contrastRatio(background, "#ffffff") ? "#111111" : "#ffffff";
+}
+
+function oneOf<T extends string>(value: unknown, allowed: readonly T[], path: string): T | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== "string" || !(allowed as readonly string[]).includes(value)) {
+    fail(`${path} must be one of ${allowed.join(", ")}`);
+  }
+  return value as T;
+}
+
+function integer(value: unknown, path: string, min: number, max: number): number | undefined {
+  if (value === undefined) return undefined;
+  if (!Number.isInteger(value) || Number(value) < min || Number(value) > max) {
+    fail(`${path} must be an integer from ${min} to ${max}`);
+  }
+  return Number(value);
+}
+
+const BACKGROUND_KEYS: Record<SectionBackground["kind"], string[]> = {
+  tone: ["kind", "tone"],
+  "color-block": ["kind", "color", "foreground"],
+  image: ["kind", "image", "imageAlt", "overlay", "foreground"],
+  gradient: ["kind", "from", "to", "angle", "foreground"],
+};
+
+function parseBackground(value: unknown, path: string): SectionBackground | undefined {
+  if (value === undefined) return undefined;
+  const input = object(value, path);
+  const kind =
+    oneOf(input.kind, ["tone", "color-block", "image", "gradient"] as const, `${path}.kind`) ??
+    fail(`${path}.kind is required`);
+  knownKeys(input, new Set(BACKGROUND_KEYS[kind]), path);
+  const foreground = hex(input.foreground, `${path}.foreground`);
+  const requireContrast = (field: string, color: string) => {
+    if (foreground && contrastRatio(color, foreground) < 4.5) {
+      fail(`${path}.foreground must reach 4.5:1 contrast against ${field}`);
+    }
+  };
+  switch (kind) {
+    case "tone":
+      return {
+        kind,
+        tone: oneOf(input.tone, SECTION_TONES, `${path}.tone`) ?? fail(`${path}.tone is required`),
+      };
+    case "color-block": {
+      const color = hex(input.color, `${path}.color`) ?? fail(`${path}.color is required`);
+      requireContrast("color", color);
+      return { kind, color, foreground };
+    }
+    case "image": {
+      const image = mediaUrl(input.image, `${path}.image`) ?? fail(`${path}.image is required`);
+      return {
+        kind,
+        image,
+        imageAlt: text(input.imageAlt, `${path}.imageAlt`, 300),
+        // Text sits on a scrim of this opacity (percent); renderers default to 45.
+        overlay: integer(input.overlay, `${path}.overlay`, 20, 85),
+        foreground,
+      };
+    }
+    case "gradient": {
+      const from = hex(input.from, `${path}.from`) ?? fail(`${path}.from is required`);
+      const to = hex(input.to, `${path}.to`) ?? fail(`${path}.to is required`);
+      requireContrast("from", from);
+      requireContrast("to", to);
+      return { kind, from, to, angle: integer(input.angle, `${path}.angle`, 0, 360), foreground };
+    }
+  }
+}
+
+function parseDivider(value: unknown, path: string): SectionDivider | undefined {
+  if (value === undefined) return undefined;
+  const input = object(value, path);
+  knownKeys(input, new Set(["top", "bottom"]), path);
+  return {
+    top: oneOf(input.top, DIVIDER_SHAPES, `${path}.top`),
+    bottom: oneOf(input.bottom, DIVIDER_SHAPES, `${path}.bottom`),
+  };
+}
+
+const DECORATION_KEYS = new Set([
+  "id",
+  "kind",
+  "text",
+  "motif",
+  "image",
+  "imageAlt",
+  "position",
+  "rotate",
+  "size",
+  "tone",
+]);
+
+function parseDecorations(value: unknown, path: string): SectionDecoration[] | undefined {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value)) fail(`${path} must be an array`);
+  if (value.length > 6) fail(`${path} cannot exceed 6 entries`);
+  return value.map((entry, index) => {
+    const itemPath = `${path}[${index}]`;
+    const input = object(entry, itemPath);
+    knownKeys(input, DECORATION_KEYS, itemPath);
+    const kind =
+      oneOf(input.kind, DECORATION_KINDS, `${itemPath}.kind`) ?? fail(`${itemPath}.kind is required`);
+    const decoration: SectionDecoration = {
+      id: optionalId(input.id, `${itemPath}.id`),
+      kind,
+      text: text(input.text, `${itemPath}.text`, 40),
+      motif: oneOf(input.motif, DECORATION_MOTIFS, `${itemPath}.motif`),
+      image: mediaUrl(input.image, `${itemPath}.image`),
+      imageAlt: text(input.imageAlt, `${itemPath}.imageAlt`, 300),
+      position:
+        oneOf(input.position, DECORATION_POSITIONS, `${itemPath}.position`) ??
+        fail(`${itemPath}.position is required`),
+      rotate: integer(input.rotate, `${itemPath}.rotate`, -45, 45),
+      size: oneOf(input.size, DECORATION_SIZES, `${itemPath}.size`),
+      tone: oneOf(input.tone, DECORATION_TONES, `${itemPath}.tone`),
+    };
+    if (kind === "motif" && !decoration.motif && !decoration.image) {
+      fail(`${itemPath} motifs require a motif or image`);
+    }
+    if (kind !== "motif" && !decoration.text) fail(`${itemPath} ${kind}s require text`);
+    if (decoration.image && decoration.imageAlt === undefined) {
+      fail(`${itemPath}.imageAlt is required with an image (use "" when purely decorative)`);
+    }
+    if (decoration.text && UNSUPPORTED_CLAIM.test(decoration.text)) {
+      fail(`${itemPath}.text must not assert ratings, review counts or urgency; render real data instead`);
+    }
+    for (const key of Object.keys(decoration) as (keyof SectionDecoration)[]) {
+      if (decoration[key] === undefined) delete decoration[key];
+    }
+    return decoration;
+  });
+}
+
+function parseCardTones(value: unknown, path: string): string[] | undefined {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value) || value.length < 1 || value.length > 8) {
+    fail(`${path} must list 1–8 colours`);
+  }
+  return value.map((color, index) => hex(color, `${path}[${index}]`)!);
+}
+
+function parseSignature(
+  input: Record<string, unknown>,
+  path: string,
+  registry: SignatureRegistry,
+): Pick<HomeLayoutSection, "signature" | "fields"> {
+  if (input.signature === undefined && input.fields === undefined) return {};
+  if (input.type !== "signature") {
+    fail(`${path}.signature and fields are only supported for signature sections`);
+  }
+  const id = identifier(input.signature, `${path}.signature`);
+  const definition = registry.sections.find((entry) => entry.id === id);
+  if (!definition) {
+    fail(`${path}.signature ${id} is not registered in theme/signature-sections.json`);
+  }
+  const raw = input.fields === undefined ? {} : object(input.fields, `${path}.fields`);
+  knownKeys(raw, new Set(Object.keys(definition.fields)), `${path}.fields`);
+  const fields: Record<string, string> = {};
+  for (const [key, field] of Object.entries(definition.fields)) {
+    const fieldPath = `${path}.fields.${key}`;
+    const value =
+      field.type === "media"
+        ? mediaUrl(raw[key], fieldPath)
+        : field.type === "link"
+          ? localPath(raw[key], fieldPath)
+          : field.type === "color"
+            ? hex(raw[key], fieldPath)
+            : text(raw[key], fieldPath, field.max ?? (field.type === "richtext" ? 4000 : 500));
+    if (field.required && !value) fail(`${fieldPath} is required`);
+    if (value !== undefined) fields[key] = value;
+  }
+  return { signature: id, fields };
+}
+
 function parseItem(value: unknown, index: number, path: string): HomeLayoutItem {
   const itemPath = `${path}.items[${index}]`;
   const input = object(value, itemPath);
@@ -256,12 +536,34 @@ function validateContent(section: HomeLayoutSection, path: string): void {
   if (section.productHandle && !/^[a-z0-9][a-z0-9-]*$/.test(section.productHandle)) {
     fail(`${path}.productHandle must be a lowercase product handle`);
   }
+  if (section.type === "signature" && !section.signature) {
+    fail(`${path}.signature is required for signature sections`);
+  }
+  if (section.type !== "products" && section.cardTones !== undefined) {
+    fail(`${path}.cardTones is only supported for products sections`);
+  }
+  if (
+    section.backdropText !== undefined &&
+    !(section.type === "hero" && section.variant === "layered")
+  ) {
+    fail(`${path}.backdropText is only supported for layered hero sections`);
+  }
+  if (section.type === "hero" && section.variant === "layered" && !section.image) {
+    fail(`${path}.image (a product cutout) is required for layered heroes`);
+  }
+  if (section.background?.kind === "tone" && section.tone !== undefined) {
+    fail(`${path} sets both tone and a tone background; use one`);
+  }
   if (section.variant && !HOME_SECTION_VARIANTS[section.type].includes(section.variant)) {
     fail(`${path}.variant ${section.variant} is not supported for ${section.type}`);
   }
 }
 
-function parseSection(value: unknown, index: number): HomeLayoutSection {
+function parseSection(
+  value: unknown,
+  index: number,
+  registry: SignatureRegistry,
+): HomeLayoutSection {
   const path = `sections[${index}]`;
   const input = object(value, path);
   knownKeys(input, SECTION_KEYS, path);
@@ -319,11 +621,31 @@ function parseSection(value: unknown, index: number): HomeLayoutSection {
     productHandle: text(input.productHandle, `${path}.productHandle`, 255),
     limit: input.limit as number | undefined,
     columns: input.columns as 2 | 3 | 4 | undefined,
+    backdropText: text(input.backdropText, `${path}.backdropText`, 40),
+    cardTones: parseCardTones(input.cardTones, `${path}.cardTones`),
+    background: parseBackground(input.background, `${path}.background`),
+    divider: parseDivider(input.divider, `${path}.divider`),
+    decorations: parseDecorations(input.decorations, `${path}.decorations`),
+    ...parseSignature(input, path, registry),
     items: rawItems.map((item, itemIndex) => parseItem(item, itemIndex, path)),
   };
+  // Keep parsed output identical to the pre-art-direction shape when unused.
+  for (const key of ART_DIRECTION_KEYS) {
+    if (section[key] === undefined) delete section[key];
+  }
   validateContent(section, path);
   return section;
 }
+
+const ART_DIRECTION_KEYS = [
+  "backdropText",
+  "cardTones",
+  "background",
+  "divider",
+  "decorations",
+  "signature",
+  "fields",
+] as const;
 
 function legacyLayout(value: string): HomeLayout {
   const ids = value.split(",");
@@ -345,7 +667,10 @@ function legacyLayout(value: string): HomeLayout {
   };
 }
 
-export function parseHomeLayout(value: string): HomeLayout {
+export function parseHomeLayout(
+  value: string,
+  registry: SignatureRegistry = SIGNATURE_REGISTRY,
+): HomeLayout {
   const input = value.trim();
   if (!input.startsWith("{")) return legacyLayout(input);
 
@@ -362,7 +687,7 @@ export function parseHomeLayout(value: string): HomeLayout {
     fail("sections must be a non-empty array");
   }
   if (root.sections.length > 24) fail("sections cannot exceed 24 entries");
-  const sections = root.sections.map(parseSection);
+  const sections = root.sections.map((section, index) => parseSection(section, index, registry));
   const ids = sections.map((section) => section.id);
   if (new Set(ids).size !== ids.length) fail("section IDs must be unique");
   return { version: HOME_LAYOUT_VERSION, sections };

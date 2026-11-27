@@ -1,7 +1,7 @@
 {
   "id": "marquee",
   "title": "Marquee",
-  "description": "Benefit or brand ribbon with static, manual-scroll and user-controlled smooth-motion variants; no autoplay, duplicated content or pause control is needed.",
+  "description": "Benefit or brand ribbon with static, manual-scroll and smooth-scroll variants, plus an opt-in autoplay ticker. The ticker has a visible pause control, pauses on hover and focus, reads its items once to assistive technology and stops under reduced motion.",
   "category": "sections",
   "icon": "layout",
   "keywords": ["marquee", "ribbon", "benefits", "brands", "announcement"],
@@ -30,6 +30,21 @@
       "default": "center",
       "values": ["start", "center"],
       "description": "Align static items and item copy; overflowing scroll content remains reachable from its logical start."
+    },
+    {
+      "name": "autoplay",
+      "label": "Autoplay ticker",
+      "type": "boolean",
+      "default": false,
+      "description": "Continuously scrolls a duplicated, aria-hidden copy of the items. A visible pause control is always rendered; hover and keyboard focus also pause it. Ignored under prefers-reduced-motion and the reduced or none motion presets, where the items wrap statically."
+    },
+    {
+      "name": "speed",
+      "label": "Ticker speed",
+      "type": "string",
+      "default": "medium",
+      "values": ["slow", "medium", "fast"],
+      "description": "Loop duration for the autoplay ticker."
     }
   ],
   "slots": {
@@ -50,7 +65,14 @@
       ],
       "format": "text",
       "label": "Ribbon items",
-      "description": "Each item supports a label and optional URL. Plain strings are also accepted as labels. Content is rendered once for all users."
+      "description": "Each item supports a label and optional URL. Plain strings are also accepted as labels. Content is announced once; the autoplay duplicate is aria-hidden and unfocusable."
+    },
+    "pauseLabel": {
+      "type": "string",
+      "default": "Pause motion",
+      "format": "text",
+      "label": "Pause control label",
+      "description": "Visible label of the autoplay pause toggle."
     }
   },
   "customization": [
@@ -85,6 +107,11 @@
       "affects": "item font weight"
     },
     {
+      "variable": "--agency-ui-marquee-duration",
+      "default": "32s",
+      "affects": "autoplay loop duration for the medium speed"
+    },
+    {
       "variable": "--agency-ui-marquee-padding",
       "default": "var(--agency-ui-space-3) var(--agency-ui-space-5)",
       "affects": "ribbon padding"
@@ -92,6 +119,16 @@
   ],
   "examples": [
     {},
+    {
+      "autoplay": true,
+      "tone": "contrast",
+      "speed": "slow",
+      "items": [
+        { "label": "Benefit one", "url": "" },
+        { "label": "Benefit two", "url": "" },
+        { "label": "Benefit three", "url": "" }
+      ]
+    },
     {
       "variant": "scroll",
       "items": [

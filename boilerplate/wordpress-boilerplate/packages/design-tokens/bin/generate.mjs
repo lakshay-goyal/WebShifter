@@ -273,6 +273,50 @@ function requireKeys(tokens, group, expected) {
   }
 }
 
+/**
+ * Optional self-hosted font faces, keyed by font-family slug. Every source must
+ * be a theme-relative woff2 file (`file:./assets/fonts/...`): no remote font
+ * requests. fontDisplay defaults to swap so text never waits for a font.
+ */
+function fontFacesFor(tokens, slug) {
+  if (tokens.fontFace === undefined) {
+    return [];
+  }
+  if (!isPlainObject(tokens.fontFace)) {
+    throw new Error('tokens.fontFace must be an object keyed by font-family slug.');
+  }
+  const faces = tokens.fontFace[slug];
+  if (faces === undefined) {
+    return [];
+  }
+  if (!Array.isArray(faces)) {
+    throw new Error(`tokens.fontFace.${slug} must be an array.`);
+  }
+  return faces.map((face, index) => {
+    const label = `tokens.fontFace.${slug}[${index}]`;
+    if (!isPlainObject(face) || typeof face.fontFamily !== 'string' || face.fontFamily.trim() === '') {
+      throw new Error(`${label} needs a fontFamily name.`);
+    }
+    const src = Array.isArray(face.src) ? face.src : [face.src];
+    if (src.length === 0 || src.some((entry) => typeof entry !== 'string' || !/^file:\.\/assets\/fonts\/[a-z0-9-]+\/[a-z0-9.-]+\.woff2$/.test(entry))) {
+      throw new Error(`${label}.src must be theme-relative woff2 files under file:./assets/fonts/<id>/.`);
+    }
+    const fontStyle = face.fontStyle ?? 'normal';
+    if (!['normal', 'italic'].includes(fontStyle)) {
+      throw new Error(`${label}.fontStyle must be normal or italic.`);
+    }
+    const fontWeight = String(face.fontWeight ?? '400');
+    if (!/^\d{3}( \d{3,4})?$/.test(fontWeight)) {
+      throw new Error(`${label}.fontWeight must be a weight or a variable range such as "100 900".`);
+    }
+    const fontDisplay = face.fontDisplay ?? 'swap';
+    if (!['swap', 'fallback', 'optional'].includes(fontDisplay)) {
+      throw new Error(`${label}.fontDisplay must be swap, fallback or optional.`);
+    }
+    return { fontFamily: face.fontFamily.trim(), fontStyle, fontWeight, fontDisplay, src };
+  });
+}
+
 function validateTokens(tokens) {
   if (!isPlainObject(tokens)) {
     throw new Error('tokens.json must contain an object.');
@@ -441,11 +485,18 @@ function buildThemeFragment(tokens, source, client) {
     return size;
   });
 
-  const fontFamilies = EXPECTED_FONT_FAMILY_SLUGS.map((slug) => ({
-    slug,
-    name: sentenceCase(slug),
-    fontFamily: tokenValue(tokens.font[slug], `tokens.font.${slug}`),
-  }));
+  const fontFamilies = EXPECTED_FONT_FAMILY_SLUGS.map((slug) => {
+    const family = {
+      slug,
+      name: sentenceCase(slug),
+      fontFamily: tokenValue(tokens.font[slug], `tokens.font.${slug}`),
+    };
+    const faces = fontFacesFor(tokens, slug);
+    if (faces.length > 0) {
+      family.fontFace = faces;
+    }
+    return family;
+  });
 
   const spacingSizes = EXPECTED_SPACING_SLUGS.map((slug) => {
     const entry = tokens.space[slug];
@@ -735,6 +786,25 @@ function buildSchema() {
       space: tokenMap(EXPECTED_SPACING_SLUGS),
       radius: stringMap(['sm', 'md', 'lg', 'pill']),
       font: stringMap(EXPECTED_FONT_FAMILY_SLUGS),
+      fontFace: {
+        type: 'object',
+        description:
+          'Optional self-hosted woff2 faces keyed by font-family slug (body, display, mono). Sources must be file:./assets/fonts/<id>/<file>.woff2.',
+        additionalProperties: {
+          type: 'array',
+          items: {
+            type: 'object',
+            required: ['fontFamily', 'src'],
+            properties: {
+              fontFamily: { type: 'string', minLength: 1 },
+              fontWeight: { type: 'string' },
+              fontStyle: { enum: ['normal', 'italic'] },
+              fontDisplay: { enum: ['swap', 'fallback', 'optional'] },
+              src: { type: 'array', items: { type: 'string', pattern: '^file:\\./assets/fonts/' } },
+            },
+          },
+        },
+      },
       text: tokenMap(EXPECTED_FONT_SIZE_SLUGS),
       shadow: stringMap(EXPECTED_SHADOW_SLUGS),
       transition: stringMap(['fast', 'base']),

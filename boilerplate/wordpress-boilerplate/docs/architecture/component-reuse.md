@@ -1,7 +1,7 @@
 # Reusing WordPress components across clients
 
 Reviewed against the local Shopify component source on 2026-11-15. WordPress
-ships **84 component families** with **547 props, 594 content slots and 958
+ships **88 component families** with **575 props, 611 content slots and 986
 documented CSS hooks**. Every family exposes multiple appearance/layout options.
 The manifest is the public parameter contract; PHP, Gutenberg and server-rendered
 editor previews consume the same renderer. This is the native WordPress equivalent

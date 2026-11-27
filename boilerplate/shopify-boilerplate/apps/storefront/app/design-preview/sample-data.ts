@@ -27,7 +27,7 @@ function sampleProduct(index: number, price: string, compareAt: string, availabl
     handle: `sample-product-${index}`,
     title,
     featuredImage: { url: sampleImage(`product ${index}`, 800, 1000), altText: `${title} image`, width: 800, height: 1000 },
-    images: { nodes: [{ url: sampleImage(`product ${index} alt`, 800, 1000), altText: `${title} alternate image` }] },
+    images: { nodes: [{ url: sampleImage(`product ${index} alt`, 800, 1000), altText: `${title} alternate image`, width: 800, height: 1000 }] },
     availableForSale: available,
     priceRange: { minVariantPrice: { amount: price, currencyCode: "USD" } },
     compareAtPriceRange: { minVariantPrice: { amount: compareAt, currencyCode: "USD" } },

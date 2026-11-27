@@ -1,0 +1,97 @@
+/*
+ * Sticker — content/sticker
+ *
+ * Rotated stamp or chip. The tilt is static; only the optional hover wobble
+ * moves, and it is disabled for reduced-motion users.
+ */
+
+.agency-ui-sticker {
+  --agency-ui-sticker-rotate: -8deg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-inline-size: 0;
+  padding: var(--agency-ui-space-2) var(--agency-ui-space-4);
+  border: 2px solid var(--agency-ui-sticker-border, var(--agency-ui-color-text));
+  border-radius: var(--agency-ui-radius-pill);
+  background: var(--agency-ui-sticker-background, var(--wp--preset--color--tertiary, var(--agency-ui-color-warning-subtle)));
+  color: var(--agency-ui-sticker-color, var(--agency-ui-color-text));
+  box-shadow: var(--agency-ui-sticker-shadow, 3px 3px 0 0 var(--agency-ui-color-text));
+  font-family: var(--agency-ui-sticker-font, var(--agency-ui-font-display));
+  line-height: 1;
+  text-align: center;
+  transform: rotate(var(--agency-ui-sticker-rotate));
+}
+
+.agency-ui-sticker__body {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+}
+
+.agency-ui-sticker__value {
+  font-size: 1.75em;
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.agency-ui-sticker__label {
+  font-size: var(--agency-ui-text-sm);
+  font-weight: var(--agency-ui-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.agency-ui-sticker[data-shape="circle"],
+.agency-ui-sticker[data-shape="burst"] {
+  inline-size: var(--agency-ui-sticker-size, 6.5rem);
+  aspect-ratio: 1;
+  padding: var(--agency-ui-space-3);
+  border-radius: 50%;
+}
+
+/* A 16-point burst. clip-path also clips the border and shadow, so the
+   outline is drawn with a drop-shadow filter instead. */
+.agency-ui-sticker[data-shape="burst"] {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  clip-path: polygon(50% 0%, 59.8% 7.9%, 71.9% 4.4%, 76.6% 16.1%, 89.2% 17.7%, 87.8% 30.2%, 98.5% 37.6%, 91.9% 48.3%, 98.5% 59.8%, 87.8% 66.9%, 89.2% 79.6%, 76.6% 81%, 71.9% 92.7%, 59.8% 89.3%, 50% 97.6%, 40.2% 89.3%, 28.1% 92.7%, 23.4% 81%, 10.8% 79.6%, 12.2% 66.9%, 1.5% 59.8%, 8.1% 48.3%, 1.5% 37.6%, 12.2% 30.2%, 10.8% 17.7%, 23.4% 16.1%, 28.1% 4.4%, 40.2% 7.9%);
+}
+
+.agency-ui-sticker[data-shape="tag"] { border-radius: var(--agency-ui-radius-md); }
+
+.agency-ui-sticker[data-size="sm"] { font-size: 0.8125rem; --agency-ui-sticker-size: 5rem; }
+.agency-ui-sticker[data-size="md"] { font-size: 1rem; }
+.agency-ui-sticker[data-size="lg"] { font-size: 1.25rem; --agency-ui-sticker-size: 8.5rem; }
+
+.agency-ui-sticker[data-tone="action"] { background: var(--agency-ui-color-action); color: var(--agency-ui-color-on-action); }
+.agency-ui-sticker[data-tone="contrast"] { background: var(--agency-ui-color-text); color: var(--agency-ui-color-surface); border-color: var(--agency-ui-color-text); }
+.agency-ui-sticker[data-tone="surface"] { background: var(--agency-ui-color-surface); }
+.agency-ui-sticker[data-tone="sale"] { background: var(--agency-ui-color-sale); color: var(--agency-ui-color-surface); }
+
+.agency-ui-sticker[data-placement="top-start"],
+.agency-ui-sticker[data-placement="top-end"],
+.agency-ui-sticker[data-placement="bottom-start"],
+.agency-ui-sticker[data-placement="bottom-end"] {
+  position: absolute;
+  z-index: 2;
+}
+.agency-ui-sticker[data-placement="top-start"] { inset-block-start: var(--agency-ui-space-3); inset-inline-start: var(--agency-ui-space-3); }
+.agency-ui-sticker[data-placement="top-end"] { inset-block-start: var(--agency-ui-space-3); inset-inline-end: var(--agency-ui-space-3); }
+.agency-ui-sticker[data-placement="bottom-start"] { inset-block-end: var(--agency-ui-space-3); inset-inline-start: var(--agency-ui-space-3); }
+.agency-ui-sticker[data-placement="bottom-end"] { inset-block-end: var(--agency-ui-space-3); inset-inline-end: var(--agency-ui-space-3); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .agency-ui-sticker[data-wobble="true"] { transition: transform var(--agency-ui-duration-base) var(--agency-ui-ease); }
+  .agency-ui-sticker[data-wobble="true"]:hover { transform: rotate(calc(var(--agency-ui-sticker-rotate) * -1)) scale(1.05); }
+}
+
+[data-agency-ui-motion="reduced"] .agency-ui-sticker[data-wobble="true"],
+[data-agency-ui-motion="none"] .agency-ui-sticker[data-wobble="true"] { transition: none; }
+
+@media (forced-colors: active) {
+  .agency-ui-sticker { border: 2px solid CanvasText; clip-path: none; }
+}

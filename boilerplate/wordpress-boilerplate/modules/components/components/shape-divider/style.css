@@ -1,0 +1,43 @@
+/*
+ * Shape divider — content/shape-divider
+ *
+ * Decorative inline SVG edge. Place it between two full-width sections. It
+ * overlaps both by one pixel so no hairline shows at fractional zoom levels.
+ */
+
+.agency-ui-shape-divider {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--agency-ui-shape-divider-height, clamp(2.5rem, 6vw, 4.5rem));
+  margin-block: -1px;
+  overflow: hidden;
+  line-height: 0;
+  color: var(--agency-ui-shape-divider-fill, var(--agency-ui-color-canvas));
+  background: var(--agency-ui-shape-divider-background, transparent);
+  pointer-events: none;
+}
+
+.agency-ui-shape-divider__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+}
+
+.agency-ui-shape-divider[data-height="sm"] { block-size: var(--agency-ui-shape-divider-height-sm, clamp(1.25rem, 3vw, 2.25rem)); }
+.agency-ui-shape-divider[data-height="lg"] { block-size: var(--agency-ui-shape-divider-height-lg, clamp(4rem, 10vw, 8rem)); }
+
+.agency-ui-shape-divider[data-position="top"] .agency-ui-shape-divider__svg { transform: scaleY(-1); }
+.agency-ui-shape-divider[data-flip="true"] .agency-ui-shape-divider__svg { transform: scaleX(-1); }
+.agency-ui-shape-divider[data-position="top"][data-flip="true"] .agency-ui-shape-divider__svg { transform: scale(-1, -1); }
+
+.agency-ui-shape-divider[data-tone="canvas"] { color: var(--agency-ui-color-canvas); }
+.agency-ui-shape-divider[data-tone="surface"] { color: var(--agency-ui-color-surface); }
+.agency-ui-shape-divider[data-tone="subtle"] { color: var(--agency-ui-color-surface-subtle); }
+.agency-ui-shape-divider[data-tone="action"] { color: var(--agency-ui-color-action); }
+.agency-ui-shape-divider[data-tone="contrast"] { color: var(--agency-ui-color-text); }
+.agency-ui-shape-divider[data-tone="custom"] { color: var(--agency-ui-shape-divider-fill, var(--agency-ui-color-canvas)); }
+
+@media (forced-colors: active) {
+  .agency-ui-shape-divider { display: none; }
+}

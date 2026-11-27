@@ -1,0 +1,148 @@
+{
+  "id": "layered-media",
+  "title": "Layered media",
+  "category": "content",
+  "description": "Product cutout composited over a colour field or a scene image, with optional oversized display type behind it. Use it for art-directed heroes, spotlights and colour-blocked product tiles.",
+  "icon": "format-image",
+  "keywords": ["product", "cutout", "composite", "hero", "packshot", "colour block", "scene", "layered", "art direction"],
+  "version": "1.0.0",
+  "props": [
+    {
+      "name": "variant",
+      "label": "Backdrop",
+      "type": "string",
+      "default": "field",
+      "values": ["field", "scene", "framed"],
+      "description": "field puts the cutout on a flat colour shape, scene puts it over a lifestyle or texture image, and framed puts it on a colour field inside an outlined card."
+    },
+    {
+      "name": "fieldShape",
+      "label": "Field shape",
+      "type": "string",
+      "default": "rounded",
+      "values": ["rect", "rounded", "circle", "arch", "blob"],
+      "description": "Silhouette of the colour field behind the product."
+    },
+    {
+      "name": "tone",
+      "label": "Field tone",
+      "type": "string",
+      "default": "accent",
+      "values": ["accent", "action", "subtle", "contrast", "custom"],
+      "description": "Field colour. accent uses the theme tertiary colour; custom reads --agency-ui-layered-media-field."
+    },
+    {
+      "name": "ratio",
+      "label": "Ratio",
+      "type": "string",
+      "default": "square",
+      "values": ["square", "portrait", "landscape", "wide"],
+      "description": "Aspect ratio of the stage."
+    },
+    {
+      "name": "typeStyle",
+      "label": "Backdrop type style",
+      "type": "string",
+      "default": "solid",
+      "values": ["solid", "outline"],
+      "description": "Styling of the decorative oversized word behind the product."
+    },
+    {
+      "name": "tilt",
+      "label": "Product tilt (degrees)",
+      "type": "integer",
+      "default": 0,
+      "min": -20,
+      "max": 20,
+      "step": 1,
+      "description": "Static rotation of the cutout."
+    },
+    {
+      "name": "shadow",
+      "label": "Cutout shadow",
+      "type": "boolean",
+      "default": true,
+      "description": "Grounds a transparent cutout with a soft drop shadow."
+    },
+    {
+      "name": "eager",
+      "label": "Above the fold (LCP)",
+      "type": "boolean",
+      "default": false,
+      "description": "Loads the product image eagerly with high fetch priority. Leave off below the fold: scene and product then lazy-load."
+    }
+  ],
+  "slots": {
+    "productId": {
+      "label": "Product image attachment ID",
+      "type": "integer",
+      "default": 0,
+      "description": "Media Library attachment. When set, WordPress renders the image with srcset and sizes."
+    },
+    "productSrc": {
+      "label": "Product image URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Transparent PNG/WebP cutout used when no attachment ID is given."
+    },
+    "productAlt": {
+      "label": "Product image alt text",
+      "type": "string",
+      "default": "",
+      "format": "attr",
+      "description": "Describes the product; required for meaningful product imagery."
+    },
+    "sceneId": {
+      "label": "Scene image attachment ID",
+      "type": "integer",
+      "default": 0,
+      "description": "Decorative scene for the scene variant, rendered with srcset and an empty alt."
+    },
+    "sceneSrc": {
+      "label": "Scene image URL",
+      "type": "string",
+      "default": "",
+      "control": "url",
+      "format": "url",
+      "description": "Decorative scene image used when no scene attachment ID is given."
+    },
+    "backdropText": {
+      "label": "Backdrop word",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Oversized decorative word behind the product. It is hidden from assistive technology, so repeat any meaning in a real heading."
+    },
+    "caption": {
+      "label": "Caption",
+      "type": "string",
+      "default": "",
+      "control": "text",
+      "format": "text",
+      "description": "Optional visible caption."
+    },
+    "sizes": {
+      "label": "Image sizes attribute",
+      "type": "string",
+      "default": "(min-width: 64rem) 40vw, 90vw",
+      "format": "attr",
+      "description": "Responsive sizes hint for attachment images."
+    }
+  },
+  "customization": [
+    { "variable": "--agency-ui-layered-media-field", "default": "var(--wp--preset--color--tertiary, var(--agency-ui-color-warning-subtle))", "affects": "colour field fill" },
+    { "variable": "--agency-ui-layered-media-type-color", "default": "var(--agency-ui-color-surface)", "affects": "backdrop word colour" },
+    { "variable": "--agency-ui-layered-media-type-size", "default": "clamp(4rem, 18vw, 14rem)", "affects": "backdrop word size" },
+    { "variable": "--agency-ui-layered-media-product-size", "default": "78%", "affects": "cutout block size inside the stage" },
+    { "variable": "--agency-ui-layered-media-radius", "default": "var(--agency-ui-radius-lg)", "affects": "rounded field corner radius" },
+    { "variable": "--agency-ui-layered-media-shadow", "default": "0 28px 32px rgb(0 0 0 / 0.22)", "affects": "cutout drop shadow" }
+  ],
+  "examples": [
+    { "backdropText": "Fresh" },
+    { "fieldShape": "circle", "tone": "action", "tilt": -8, "typeStyle": "outline", "backdropText": "Zest" },
+    { "variant": "framed", "fieldShape": "arch", "ratio": "portrait" }
+  ]
+}

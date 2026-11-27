@@ -12,6 +12,7 @@ import {
 import {
   SETTINGS_FIELDS,
   SETTINGS_CHOICES,
+  LAYOUT_FIELDS,
   parseStoreSettings,
 } from "@agency/commerce-core";
 import { authenticate } from "../shopify.server";
@@ -117,12 +118,12 @@ export default function Settings() {
                       <option key={value}>{value}</option>
                     ))}
                   </select>
-                ) : key === "hero_description" || key === "sections" ? (
+                ) : key === "hero_description" || LAYOUT_FIELDS.has(key) ? (
                   <textarea
                     name={key}
                     defaultValue={settings[key]}
-                    maxLength={key === "sections" ? 50000 : 4000}
-                    rows={key === "sections" ? 12 : 5}
+                    maxLength={LAYOUT_FIELDS.has(key) ? 50000 : 4000}
+                    rows={LAYOUT_FIELDS.has(key) ? 12 : 5}
                   />
                 ) : (
                   <input
@@ -139,7 +140,10 @@ export default function Settings() {
             the legacy comma-separated hero, products, collections list or the
             validated version-1 JSON layout documented in the storefront section
             README. Structured layouts support repeated families, stable unique
-            IDs, variants, content and visibility. Free shipping threshold:
+            IDs, variants, content, visibility, backgrounds, shaped dividers
+            and decorations. Product layout and collection layout accept blank
+            (the default page) or a version-1 JSON module list. Font display
+            and font body choose self-hosted faces. Free shipping threshold:
             decimal amount in the selected market currency, or blank to hide.
           </p>
           <button

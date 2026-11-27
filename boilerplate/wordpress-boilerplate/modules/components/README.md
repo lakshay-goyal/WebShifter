@@ -5,7 +5,7 @@ ports the complete Starter Shifter design-system component library into
 WordPress as **one manifest, one PHP renderer and one dynamic Gutenberg block per
 component**, with a tunable CSS-variable layer instead of hard-coded branding.
 
-- **84 components** across actions, forms, navigation, feedback, content,
+- **88 components** across actions, forms, navigation, feedback, content,
   commerce, overlays, six layout primitives and storefront patterns.
 - **Shadcn-style props**: `variant`, `size`, `tone`, `shape`, `state`,
   `align`, `loading`, `disabled`, `selected`, `density`-aware tokens and more,
@@ -351,7 +351,7 @@ Hero tuning uses the platform prefix `--ui-hero-*` (React) or
 `description-leading`, `description-width`, `padding`, `gap`, `media-radius`,
 `media-ratio`, `min-height`, `overlay`. Inline fallbacks keep these values themeable
 on a client or section wrapper. WordPress's generated catalog lists all supported
-hooks; all 84 manifests now document consumed hooks. React Button adds
+hooks; all 88 manifests now document consumed hooks. React Button adds
 `--ui-button-height`, `--ui-button-padding-x/y`, per-size `--ui-button-padding-x/y-<size>`,
 `--ui-button-font-size`, `--ui-button-font-weight` and `--ui-button-gap`. Native
 WordPress Button uses its existing `--agency-ui-button-min-block-size`,

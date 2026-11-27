@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { parseStoreSettings, settingsCss, SETTINGS_FIELDS } from "./settings";
+import { parseStoreSettings, settingsCss, settingsFontIds, SETTINGS_FIELDS } from "./settings";
 test("admin settings round trip through the public parser", () => {
   const settings = parseStoreSettings({
     hero_title: "Fresh coffee",
@@ -31,6 +31,40 @@ test("settings reject executable style/media, invalid thresholds and unknown pro
 test("empty optional content remains empty rather than inventing merchant claims", () => {
   expect(parseStoreSettings({}).announcement).toBe("");
   expect(parseStoreSettings({}).free_shipping_threshold).toBe("");
+});
+
+test("display and body fonts come from the self-hosted registry", () => {
+  const settings = parseStoreSettings({ font_display: "anton", font_body: "dm-sans" });
+  const css = settingsCss(settings);
+  expect(css["--font-heading"]).toStartWith('"Anton"');
+  expect(css["--font-body"]).toStartWith('"DM Sans"');
+  expect(settingsFontIds(settings)).toEqual(["anton", "dm-sans"]);
+  expect(() => parseStoreSettings({ font_body: "anton" })).toThrow(/font_body/);
+  expect(() => parseStoreSettings({ font_display: "Comic Sans" })).toThrow();
+});
+
+test("default fonts emit no inline override so the token Inter stack applies", () => {
+  const css = settingsCss(parseStoreSettings({}));
+  expect(css["--font-body"]).toBeUndefined();
+  expect(css["--font-heading"]).toBeUndefined();
+  const displayOnly = settingsCss(parseStoreSettings({ font_display: "shrikhand" }));
+  expect(displayOnly["--font-body"]).toBeUndefined();
+  expect(displayOnly["--font-heading"]).toStartWith('"Shrikhand"');
+  // A new body font pins the heading, which the token chain would otherwise inherit.
+  const bodyOnly = settingsCss(parseStoreSettings({ font_body: "fraunces" }));
+  expect(bodyOnly["--font-heading"]).toStartWith('"Inter"');
+});
+
+test("the retired font key migrates without being re-emitted", () => {
+  const serif = parseStoreSettings({ font: "serif" });
+  expect(serif.font_display).toBe("system-serif");
+  expect(serif.font_body).toBe("system-serif");
+  expect("font" in serif).toBe(false);
+  expect(parseStoreSettings({ font: "sans-serif" }).font_body).toBe("inter");
+  expect(
+    parseStoreSettings({ font: "monospace", font_display: "anton" }).font_display,
+  ).toBe("anton");
+  expect(parseStoreSettings({ font: "" }).font_body).toBe("inter");
 });
 
 test("global Shopify protocol markets are not limited to an agency shortlist", () => {

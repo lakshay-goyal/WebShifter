@@ -21,7 +21,7 @@ import {
   STORE_SETTINGS_QUERY,
   storefrontClient,
 } from "@agency/commerce";
-import { parseStoreSettings, type StoreSettings } from "@agency/commerce-core";
+import { findFont, parseStoreSettings, type StoreSettings } from "@agency/commerce-core";
 import { tokens } from "@agency/design-tokens";
 
 const domain = process.env.EXPO_PUBLIC_SHOPIFY_STORE_DOMAIN ?? "";
@@ -167,11 +167,13 @@ function Storefront() {
           styles.title,
           {
             fontFamily:
-              settings.font === "serif"
+              // Native builds use platform faces for the registry category; the
+              // self-hosted web woff2 files are not bundled into the app.
+              findFont(settings.font_display)?.category === "serif"
                 ? Platform.OS === "ios"
                   ? "Georgia"
                   : "serif"
-                : settings.font === "monospace"
+                : findFont(settings.font_display)?.category === "mono"
                   ? Platform.OS === "ios"
                     ? "Courier"
                     : "monospace"

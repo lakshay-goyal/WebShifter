@@ -9,8 +9,8 @@ if (!is_product()) {
     // Editor and section-gallery previews do not load native product-page JS.
     $images = [];
     foreach (array_filter(array_merge([$product->get_image_id()], $product->get_gallery_image_ids())) as $imageId) {
-        $src = wp_get_attachment_image_url($imageId, 'large');
-        if ($src) { $images[] = ['src' => $src, 'alt' => (string) get_post_meta($imageId, '_wp_attachment_image_alt', true)]; }
+        // Pass the attachment ID so media-gallery renders wp_get_attachment_image() with srcset.
+        if (wp_attachment_is_image($imageId)) { $images[] = ['id' => (int) $imageId, 'src' => (string) wp_get_attachment_image_url($imageId, 'large'), 'alt' => (string) get_post_meta($imageId, '_wp_attachment_image_alt', true)]; }
     }
     echo agency_component('media-gallery', ['columns' => max(1, min(4, (int) ($args['columns'] ?? 1))), 'images' => $images]);
     return;

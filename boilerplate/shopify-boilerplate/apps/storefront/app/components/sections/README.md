@@ -183,6 +183,63 @@ Supported families and variants:
 | `newsletter` | inline, split, card | title and an HTTPS `formAction` are required; without a real provider the instance is invalid |
 | `marquee` | static, scroll, motion | items require title; motion renders pause/resume and reduced-motion output |
 | `spotlight` | split, stacked, editorial | live product or supplied media; optional productHandle, features and action |
+| `hero` (`layered`) | layered | product cutout `image` + `imageAlt` required; optional `backdropText` (≤40 chars) set oversized behind the product; display-type headline |
+| `signature` | default | `signature` (a registered ID) + `fields` validated against `packages/commerce-core/src/theme/signature-sections.json`; see `components/signature/README.md` |
+
+### Art direction on any section
+
+Every section also accepts these optional, strictly validated properties:
+
+```json
+{
+  "background": { "kind": "color-block", "color": "#ffd966", "foreground": "#111111" },
+  "divider": { "top": "wave", "bottom": "drip" },
+  "decorations": [
+    { "kind": "sticker", "text": "Limited edition", "position": "top-start", "rotate": -12, "size": "md", "tone": "accent" },
+    { "kind": "motif", "motif": "burst", "position": "bottom-end" }
+  ],
+  "cardTones": ["#ffd966", "#cdeac0", "#f8b9a5"]
+}
+```
+
+- `background.kind`: `tone` (same as `tone`), `color-block` (`color`),
+  `gradient` (`from`, `to`, optional `angle`) or `image` (HTTPS `image`,
+  `imageAlt`, scrim `overlay` 20–85). A supplied `foreground` must reach 4.5:1
+  against the colours; otherwise near-black or white is chosen automatically.
+- `divider.top` / `divider.bottom`: `none`, `wave`, `drip`, `blob`, `zigzag`,
+  `curve`. Edges are inline SVG painted in the neighbouring section's colour.
+- `decorations` (max 6): `sticker` / `badge` need `text` (≤40 chars), `motif`
+  needs a `motif` (star, burst, squiggle, circle, leaf, sparkle, arrow) or an
+  image with `imageAlt`. Positions: top/center/bottom × start/center/end;
+  `rotate` −45…45. Text that asserts ratings, review counts or urgency
+  ("4.9 stars", "1,200 reviews", "ends tonight") is rejected: render real data.
+- `cardTones` (products only, 1–8 `#rrggbb`): colour-blocked product cards,
+  cycled in order, with contained cutouts and derived readable text.
+
+All decorative layers are `aria-hidden`; motion (sticker wobble, motif float,
+layered product float) stops under `prefers-reduced-motion`. The first enabled
+section owns the page `h1` and the high-priority LCP image; later sections
+lazy-load their media.
+
+## Product and collection page layouts
+
+`product_layout` and `collection_layout` settings take blank (the stock page) or
+`{ "version": 1, "modules": [...] }`. Parsers live in
+`packages/commerce-core/src/product-layout.ts` and `collection-layout.ts`.
+
+Product modules, in order: `gallery` (`style`: grid | stack | single; media
+column), info-column modules `summary`, `excerpt`, `options` (`swatches`: auto |
+pill), `purchase`, `details`, `dimensions`, `bulk-quote` (`title`,
+`actionLabel`, local `actionUrl`), and full-width modules `specs`, `room-scene`
+(`image`, `imageAlt`), `lookbook` (`images[]` with alt), `reviews`, `related`
+(`limit` 1–8). `gallery`, `summary` and `purchase` are required; `options` must
+precede `purchase`. `dimensions`, `specs` and `reviews` read Storefront-visible
+metafields (`custom.dimensions`, `custom.specifications`, `reviews.rating`,
+`reviews.rating_count`) and render nothing when the data is absent.
+
+Collection modules: `breadcrumbs`, `header` (`style`: split | banner | display),
+`story`, `lookbook`, `products` (`columns` 2–4, `filters` boolean, `cardTones`).
+`header` and `products` are required.
 
 At most 24 sections with at most 24 repeating items each are accepted. `limit`
 is capped at 24. Home currently queries a bounded latest-product/collection data

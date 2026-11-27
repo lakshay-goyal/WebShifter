@@ -1,0 +1,14 @@
+{
+  "$comment": "Self-hosted OFL font registry for the agency block theme. Keep ids in sync with the Shopify storefront font registry. Every file is a latin-subset woff2 shipped in this directory; no remote font requests. tests/cli/expressive-kit.test.mjs checks that every entry and every theme/style fontFace file exists.",
+  "version": 1,
+  "fonts": [
+    { "id": "inter", "family": "Inter", "category": "sans", "roles": ["body", "display"], "file": "inter/inter-variable.woff2", "weight": "100 900", "style": "normal", "license": "OFL-1.1", "fallback": "'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
+    { "id": "dm-sans", "family": "DM Sans", "category": "sans", "roles": ["body"], "file": "dm-sans/dm-sans-variable.woff2", "weight": "100 1000", "style": "normal", "license": "OFL-1.1", "fallback": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
+    { "id": "space-grotesk", "family": "Space Grotesk", "category": "sans", "roles": ["body", "display"], "file": "space-grotesk/space-grotesk-variable.woff2", "weight": "300 700", "style": "normal", "license": "OFL-1.1", "fallback": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
+    { "id": "bricolage-grotesque", "family": "Bricolage Grotesque", "category": "display", "roles": ["display"], "file": "bricolage-grotesque/bricolage-grotesque-variable.woff2", "weight": "200 800", "style": "normal", "license": "OFL-1.1", "fallback": "'Arial Black', 'Helvetica Neue', Arial, sans-serif" },
+    { "id": "fraunces", "family": "Fraunces", "category": "serif", "roles": ["display"], "file": "fraunces/fraunces-variable.woff2", "weight": "100 900", "style": "normal", "license": "OFL-1.1", "fallback": "Georgia, 'Times New Roman', serif" },
+    { "id": "dm-serif-display", "family": "DM Serif Display", "category": "serif", "roles": ["display"], "file": "dm-serif-display/dm-serif-display-400.woff2", "weight": "400", "style": "normal", "license": "OFL-1.1", "fallback": "Georgia, 'Times New Roman', serif" },
+    { "id": "anton", "family": "Anton", "category": "display", "roles": ["display"], "file": "anton/anton-400.woff2", "weight": "400", "style": "normal", "license": "OFL-1.1", "fallback": "Impact, 'Arial Narrow Bold', 'Helvetica Neue', Arial, sans-serif" },
+    { "id": "shrikhand", "family": "Shrikhand", "category": "display", "roles": ["display"], "file": "shrikhand/shrikhand-400.woff2", "weight": "400", "style": "normal", "license": "OFL-1.1", "fallback": "'Cooper Black', Georgia, serif" }
+  ]
+}

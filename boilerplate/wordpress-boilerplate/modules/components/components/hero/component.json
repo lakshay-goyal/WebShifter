@@ -98,6 +98,12 @@
       "format": "text",
       "label": "Content"
     },
+    "imageId": {
+      "type": "integer",
+      "default": 0,
+      "label": "Image attachment ID",
+      "description": "Media Library attachment. When set, wp_get_attachment_image() renders the hero with srcset/sizes; an h1 hero is treated as the LCP image (eager, high fetch priority)."
+    },
     "actionLabel": {
       "type": "string",
       "default": "Shop now",

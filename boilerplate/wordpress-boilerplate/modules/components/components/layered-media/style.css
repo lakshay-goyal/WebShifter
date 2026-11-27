@@ -1,0 +1,108 @@
+/*
+ * Layered media — content/layered-media
+ *
+ * A stacking stage: field/scene at the back, a decorative word in the middle
+ * and the product cutout in front. Every layer shares one grid cell, so no
+ * absolute positioning is needed and the stage keeps its intrinsic ratio.
+ */
+
+.agency-ui-layered-media {
+  --agency-ui-layered-media-tilt: 0deg;
+  position: relative;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.agency-ui-layered-media__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.agency-ui-layered-media[data-ratio="portrait"] .agency-ui-layered-media__stage { aspect-ratio: 4 / 5; }
+.agency-ui-layered-media[data-ratio="landscape"] .agency-ui-layered-media__stage { aspect-ratio: 4 / 3; }
+.agency-ui-layered-media[data-ratio="wide"] .agency-ui-layered-media__stage { aspect-ratio: 16 / 9; }
+
+.agency-ui-layered-media__field,
+.agency-ui-layered-media__scene,
+.agency-ui-layered-media__type,
+.agency-ui-layered-media__product {
+  grid-area: 1 / 1;
+}
+
+.agency-ui-layered-media__field {
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--agency-ui-layered-media-field, var(--wp--preset--color--tertiary, var(--agency-ui-color-warning-subtle)));
+}
+
+.agency-ui-layered-media[data-tone="action"] .agency-ui-layered-media__field { background: var(--agency-ui-color-action); }
+.agency-ui-layered-media[data-tone="subtle"] .agency-ui-layered-media__field { background: var(--agency-ui-color-surface-subtle); }
+.agency-ui-layered-media[data-tone="contrast"] .agency-ui-layered-media__field { background: var(--agency-ui-color-text); }
+
+.agency-ui-layered-media[data-field-shape="rounded"] .agency-ui-layered-media__field { border-radius: var(--agency-ui-layered-media-radius, var(--agency-ui-radius-lg)); }
+.agency-ui-layered-media[data-field-shape="circle"] .agency-ui-layered-media__field { inline-size: 88%; block-size: auto; aspect-ratio: 1; border-radius: 50%; }
+.agency-ui-layered-media[data-field-shape="arch"] .agency-ui-layered-media__field { border-radius: 999px 999px var(--agency-ui-radius-md) var(--agency-ui-radius-md); }
+.agency-ui-layered-media[data-field-shape="blob"] .agency-ui-layered-media__field { inline-size: 92%; block-size: 92%; border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+
+.agency-ui-layered-media__scene {
+  z-index: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.agency-ui-layered-media__type {
+  z-index: 1;
+  max-inline-size: 100%;
+  overflow: hidden;
+  color: var(--agency-ui-layered-media-type-color, var(--agency-ui-color-surface));
+  font-family: var(--agency-ui-font-display);
+  font-size: var(--agency-ui-layered-media-type-size, clamp(4rem, 18vw, 14rem));
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.agency-ui-layered-media[data-type-style="outline"] .agency-ui-layered-media__type {
+  color: transparent;
+  -webkit-text-stroke: max(2px, 0.02em) var(--agency-ui-layered-media-type-color, var(--agency-ui-color-surface));
+}
+
+.agency-ui-layered-media__product {
+  z-index: 2;
+  inline-size: auto;
+  max-inline-size: 86%;
+  block-size: var(--agency-ui-layered-media-product-size, 78%);
+  object-fit: contain;
+  transform: rotate(var(--agency-ui-layered-media-tilt));
+}
+
+.agency-ui-layered-media[data-shadow="true"] .agency-ui-layered-media__product {
+  filter: drop-shadow(var(--agency-ui-layered-media-shadow, 0 28px 32px rgb(0 0 0 / 0.22)));
+}
+
+.agency-ui-layered-media[data-variant="framed"] .agency-ui-layered-media__stage {
+  padding: var(--agency-ui-space-4);
+  border: 2px solid var(--agency-ui-color-text);
+  border-radius: var(--agency-ui-radius-card, var(--agency-ui-radius-lg));
+  background: var(--agency-ui-color-surface);
+}
+
+.agency-ui-layered-media__caption {
+  margin-block-start: var(--agency-ui-space-3);
+  color: var(--agency-ui-color-text-muted);
+  font-size: var(--agency-ui-text-sm);
+}
+
+@media (forced-colors: active) {
+  .agency-ui-layered-media__type { display: none; }
+}

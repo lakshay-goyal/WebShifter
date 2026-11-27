@@ -1,5 +1,11 @@
 import { recordAuthenticatedCartEvent, type EmailCart } from "~/lib/email-automation";
-import { parseStoreSettings, settingsCss } from "@agency/commerce-core";
+import {
+  fontFaceCss,
+  fontPreloads,
+  parseStoreSettings,
+  settingsCss,
+  settingsFontIds,
+} from "@agency/commerce-core";
 import type { I18nConfig } from "@shopify/hydrogen";
 import { loadStoreSettings, settingsContext } from "~/lib/settings";
 import { handleShopifyRedirects, handleShopifyRoutes } from "@shopify/hydrogen";
@@ -27,6 +33,7 @@ import { Header } from "~/components/Header";
 import { SearchDrawer } from "~/components/SearchDrawer";
 import { PageContainer } from "~/components/ui";
 import { CartProvider } from "~/lib/cart";
+import { pageCacheControl } from "~/lib/cache-policy";
 import { cartHandlers, cartReaderContext } from "~/lib/cart-handlers";
 import { parseMoneyAmount } from "~/lib/checkout";
 import {
@@ -151,7 +158,9 @@ export const middleware: Route.MiddlewareFunction[] = [
     }
 
     requestContext.applyResponseHeaders(response.headers);
-    response.headers.set("Cache-Control", "no-store");
+    // Anonymous catalogue pages: short shared cache + stale-while-revalidate.
+    // Account, cart, mutations and cookie-bearing requests stay no-store.
+    response.headers.set("Cache-Control", pageCacheControl(request, response));
     return response;
   },
 ];
@@ -224,6 +233,7 @@ export function Layout({ children }: { children: ReactNode }) {
           />
         ) : null}
         <Meta />
+        {rootData ? <FontAssets ids={settingsFontIds(rootData.settings)} /> : null}
         <Links />
       </head>
       <body className="bg-canvas text-on-surface font-body flex min-h-svh flex-col antialiased">
@@ -238,6 +248,24 @@ export function Layout({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
+  );
+}
+
+/**
+ * Self-hosted faces for the selected display/body fonts only. The CSS is built
+ * from the static font registry (never merchant text), and the display face is
+ * preloaded first because it is usually part of the LCP heading.
+ */
+function FontAssets({ ids }: { ids: string[] }) {
+  const css = fontFaceCss(ids);
+  if (!css) return null;
+  return (
+    <>
+      {fontPreloads(ids).map((font) => (
+        <link key={font.href} {...font} />
+      ))}
+      <style data-font-faces dangerouslySetInnerHTML={{ __html: css }} />
+    </>
   );
 }
 

@@ -12,6 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 require_once __DIR__ . '/inc/storefront.php';
+require_once __DIR__ . '/inc/expressive.php';
 require_once __DIR__ . '/inc/design-preview.php';
 
 /*

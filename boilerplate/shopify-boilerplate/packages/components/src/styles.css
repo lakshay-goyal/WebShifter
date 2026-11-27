@@ -454,9 +454,48 @@ input[type="range"].ui-range {
   accent-color: var(--ui-primary);
 }
 
+/* ── Art direction (ShapeDivider, Sticker, Motif, DisplayHeading) ───────── */
+
+.ui-display-outline {
+  color: transparent;
+  -webkit-text-stroke: max(1.5px, 0.025em) currentColor;
+  paint-order: stroke fill;
+}
+@supports not (-webkit-text-stroke: 1px black) {
+  .ui-display-outline {
+    color: inherit;
+  }
+}
+@keyframes ui-sticker-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.03);
+  }
+}
+@keyframes ui-motif-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4%);
+  }
+}
+.ui-sticker-wobble {
+  animation: ui-sticker-wobble 4s ease-in-out infinite;
+}
+.ui-motif-float {
+  animation: ui-motif-float 6s ease-in-out infinite;
+}
+
 /* ── Reduced motion ─────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
+  .ui-sticker-wobble,
+  .ui-motif-float,
   .ui-animate-in,
   .ui-zoom-in,
   .ui-spin,

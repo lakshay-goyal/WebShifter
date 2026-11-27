@@ -211,6 +211,49 @@
         }
       }
     },
+    "fontFace": {
+      "type": "object",
+      "description": "Optional self-hosted woff2 faces keyed by font-family slug (body, display, mono). Sources must be file:./assets/fonts/<id>/<file>.woff2.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "fontFamily",
+            "src"
+          ],
+          "properties": {
+            "fontFamily": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fontWeight": {
+              "type": "string"
+            },
+            "fontStyle": {
+              "enum": [
+                "normal",
+                "italic"
+              ]
+            },
+            "fontDisplay": {
+              "enum": [
+                "swap",
+                "fallback",
+                "optional"
+              ]
+            },
+            "src": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^file:\\./assets/fonts/"
+              }
+            }
+          }
+        }
+      }
+    },
     "text": {
       "type": "object",
       "required": [

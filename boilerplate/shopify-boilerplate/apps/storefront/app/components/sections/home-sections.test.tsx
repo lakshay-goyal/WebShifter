@@ -108,3 +108,52 @@ describe("published home section composition", () => {
     expect(html).not.toContain("Thanks");
   });
 });
+
+describe("art-directed composition", () => {
+  test("colour blocks, shaped edges, stickers and colour-blocked cards render accessibly", () => {
+    const html = render(JSON.stringify({
+      version: 1,
+      sections: [
+        {
+          id: "hero",
+          type: "hero",
+          variant: "layered",
+          title: "Zest Citrus",
+          image: "https://cdn.shopify.com/can.png",
+          imageAlt: "Citrus sparkling water can",
+          backdropText: "Zest",
+          background: { kind: "gradient", from: "#2e7d32", to: "#1b5e20" },
+          divider: { bottom: "drip" },
+          decorations: [{ kind: "sticker", text: "New flavour", position: "top-end", rotate: -12 }],
+          items: [],
+        },
+        {
+          id: "range",
+          type: "products",
+          cardTones: ["#ffd966"],
+          background: { kind: "color-block", color: "#fff4d6" },
+          items: [],
+        },
+      ],
+    }));
+    // The first section owns the page h1 and the LCP image.
+    expect(html).toMatch(/<h1[^>]*data-slot="display-heading"[^>]*>Zest Citrus/);
+    expect(html).toMatch(/fetchPriority="high"|fetchpriority="high"/);
+    expect(html).toContain('alt="Citrus sparkling water can"');
+    expect(html).toContain('data-slot="layered-media-backdrop"');
+    // The drip edge is painted in the NEXT section's colour and is decorative.
+    expect(html).toMatch(/data-shape="drip"[^>]*>[\s\S]*?fill:#fff4d6/);
+    expect(html).toContain("New flavour");
+    expect(html).toContain('data-tone="block"');
+    expect(html).toContain("background:#ffd966");
+    expect(html).toContain("srcSet=");
+  });
+
+  test("a tone background is equivalent to the legacy tone and needs no frame", () => {
+    const html = render(JSON.stringify({
+      version: 1,
+      sections: [{ id: "range", type: "products", background: { kind: "tone", tone: "muted" }, items: [] }],
+    }));
+    expect(html).not.toContain("data-section-art");
+  });
+});
