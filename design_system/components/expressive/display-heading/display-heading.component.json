@@ -1,0 +1,129 @@
+{
+  "id": "display-heading",
+  "title": "Display heading",
+  "kind": "component",
+  "category": "expressive",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/expressive/display-heading/Display Heading - Component.md",
+  "html": "components/expressive/display-heading/reference/display-heading-reference.html",
+  "css": "components/expressive/display-heading/reference/display-heading.css",
+  "dependencies": [
+    "image"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "stacked",
+      "values": [
+        "stacked",
+        "outline",
+        "word-over-media"
+      ],
+      "attribute": "data-variant"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "hero",
+      "values": [
+        "hero",
+        "feature",
+        "section"
+      ],
+      "attribute": "data-size"
+    }
+  ],
+  "states": [
+    "default",
+    "long-word",
+    "forced-colors",
+    "no-text-stroke"
+  ],
+  "slots": [
+    "line",
+    "accent",
+    "outline",
+    "band",
+    "media"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-display-size",
+      "default": "--ss-display-hero",
+      "affects": "font size; data-size maps hero/feature/section"
+    },
+    {
+      "variable": "--ss-display-heading-color",
+      "default": "inherit",
+      "affects": "ink"
+    },
+    {
+      "variable": "--ss-display-heading-accent",
+      "default": "--ss-color-action",
+      "affects": "accent line ink"
+    },
+    {
+      "variable": "--ss-display-heading-stroke",
+      "default": "--ss-color-text",
+      "affects": "outline stroke colour"
+    },
+    {
+      "variable": "--ss-display-heading-indent",
+      "default": "min(1.2em, 12vw)",
+      "affects": "stacked line indent"
+    }
+  ],
+  "commerceUse": [
+    "home and campaign hero headlines",
+    "collection and category openers",
+    "brand-name lockups in footers"
+  ],
+  "interactionSource": null,
+  "metadata": "components/expressive/display-heading/display-heading.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.font.display",
+    "semantic.display.hero",
+    "semantic.display.feature",
+    "semantic.display.section",
+    "semantic.display.weight",
+    "semantic.display.leading",
+    "semantic.display.tracking",
+    "semantic.display.transform",
+    "semantic.color.inverse",
+    "semantic.color.on-inverse"
+  ],
+  "schemaVersion": 1,
+  "order": 300,
+  "aliases": [
+    "big type",
+    "oversized headline",
+    "display type"
+  ],
+  "summary": "Oversized, art-directed display type for heroes and section openers, sized from the theme display scale instead of the capped h1.",
+  "industries": [
+    "any",
+    "beverage",
+    "apparel",
+    "beauty",
+    "furniture",
+    "food"
+  ],
+  "mood": [
+    "bold",
+    "editorial",
+    "playful"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "components/expressive/display-heading/reference/display-heading-reference.html",
+    "variants": [
+      "stacked",
+      "outline",
+      "word-over-media"
+    ],
+    "screenshots": "previews/qa/screenshots/display-heading--{variant}--{brand}-{mode}.png"
+  }
+}

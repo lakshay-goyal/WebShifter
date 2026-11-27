@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "apparel",
+  "title": "Apparel and fashion",
+  "summary": "Campaign-led fashion and streetwear: full-bleed editorial imagery, oversized display type, drop marquees, lookbooks, size guidance and fast new-arrival rails.",
+  "aliases": ["fashion", "clothing", "streetwear", "accessories", "bags", "footwear", "activewear"],
+  "industries": ["apparel", "fashion", "accessories"],
+  "mood": ["editorial", "bold", "graphic", "confident"],
+  "expressiveness": "signature",
+  "tokenPreset": {
+    "theme": "editorial",
+    "overrides": {
+      "semantic.font.display": "Brand display face; wide grotesk or high-contrast serif",
+      "semantic.display.hero": "{display.2xl}",
+      "semantic.display.tracking": "{display-tracking.tight}",
+      "semantic.radius.feature": "{radius.none} for luxury, {radius.2xl} for streetwear",
+      "semantic.motion.personality": "{motion.personality.snappy}"
+    },
+    "rationale": "Editorial gives the reading rhythm; poster-scale display type and full-bleed campaign media give the brand. Streetwear brands can start from bold-dtc instead."
+  },
+  "pages": {
+    "home": [
+      {"id": "campaign-hero", "uses": ["layered-hero", "display-heading", "button"], "intent": "Current campaign with oversized type interacting with the model or product.", "content": ["campaign image or cutout", "display headline", "shop the drop action"], "art_direction": "Type behind or across the subject, as in the HUSH-style reference; one strong image, not a carousel."},
+      {"id": "drop-ribbon", "uses": ["marquee"], "intent": "Drop date, free shipping or new-collection ribbon.", "content": ["verified drop/shipping messages"], "art_direction": "Thin high-contrast band."},
+      {"id": "new-arrivals", "uses": ["category-carousel", "product-card"], "intent": "Fast rail of new products.", "content": ["live products", "colour swatches"], "art_direction": "Tall portrait cards in a feature-colour panel with arrow controls."},
+      {"id": "lookbook", "uses": ["bespoke:shop-the-look", "image", "scroll-reveal"], "intent": "Editorial looks linking to products.", "content": ["look images", "product hotspots"], "art_direction": "Asymmetric image mosaic with a giant wordmark."},
+      {"id": "footer", "uses": ["rich-footer"], "intent": "Navigation, stores, newsletter.", "content": ["links", "stores", "provider-owned newsletter"], "art_direction": "Giant wordmark footer."}
+    ],
+    "collection": [
+      {"id": "header", "uses": ["display-heading", "image"], "intent": "Collection title over campaign crop.", "content": ["title", "image"], "art_direction": "Display type on a solid band."},
+      {"id": "grid", "uses": ["collection-filters", "product-grid", "product-card"], "intent": "Filter by size, colour, fit.", "content": ["live products", "size availability"], "art_direction": "Portrait 4:5 media, alternate image on hover/focus."}
+    ],
+    "product": [
+      {"id": "purchase", "uses": ["media-gallery", "purchase-panel", "variant-picker"], "intent": "Gallery and size/colour selection.", "content": ["on-model and flat images", "size and colour options", "stock per size", "price"], "art_direction": "Tall stacked gallery with sticky purchase panel."},
+      {"id": "size-guide", "uses": ["dialog", "table"], "intent": "Size chart and fit notes.", "content": ["measurements table", "model size and height"], "art_direction": "Dialog with a real table; units toggle."},
+      {"id": "complete-the-look", "uses": ["category-carousel", "product-card"], "intent": "Cross-sell.", "content": ["live related products"], "art_direction": "Rail."}
+    ]
+  },
+  "imagery": {
+    "brief": "Campaign photography with a clear point of view, on-model and flat-lay product shots, consistent crops.",
+    "shots": ["campaign hero", "on-model front/back", "flat-lay", "detail (fabric, hardware)", "product cutouts for layered heroes"],
+    "avoid": ["inconsistent crops across a grid", "AI models", "stock lifestyle imagery"]
+  },
+  "copy": {
+    "tone": "Confident and minimal.",
+    "voice": ["few words", "collection names as headlines", "fit facts in plain language"],
+    "do": ["state fabric composition and fit", "keep campaign copy short"],
+    "dont": ["overwrite product pages", "use vague sizing"],
+    "sample_headlines": ["Design your choice.", "The autumn drop.", "Made to be worn out."]
+  },
+  "references": {
+    "note": "Art-direction references only; re-crawl and verify before citing.",
+    "sites": [
+      {"name": "Pangaia", "url": "https://pangaia.com", "why": "Colour-blocked product grids and material storytelling."},
+      {"name": "Aimé Leon Dore", "url": "https://www.aimeleondore.com", "why": "Editorial campaign-led home page and lookbook pacing."}
+    ]
+  },
+  "compositionRecipe": {
+    "source": "boilerplate/shopify-boilerplate/packages/components/contracts/composition-recipes.json",
+    "recipe": "fashion-story",
+    "kitSections": [
+      {"section": "campaign-hero", "kit": {"family": "hero", "variant": "overlay"}},
+      {"section": "drop-ribbon", "kit": {"family": "marquee", "variant": "static"}},
+      {"section": "new-arrivals", "kit": {"family": "product_spotlight", "variant": "editorial"}},
+      {"section": "lookbook", "kit": {"family": "editorial_story", "variant": "editorial"}},
+      {"section": "footer", "kit": null}
+    ]
+  },
+  "accessibility": [
+    "Size availability is text, not only greyed-out swatches.",
+    "Display type over campaign photography sits on a solid band or is paired with an accessible text equivalent.",
+    "Hover-only alternate images must also be reachable by keyboard focus or a gallery."
+  ],
+  "antiPatterns": [
+    "Auto-rotating hero carousels.",
+    "Template grid with no campaign point of view."
+  ]
+}

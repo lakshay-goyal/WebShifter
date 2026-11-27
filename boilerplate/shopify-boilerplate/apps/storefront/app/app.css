@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "@agency/components/styles.css";
+/* Client brand overrides layer last (unlayered :root). See client-theme.css. */
+@import "./client-theme.css";
 
 /* Scan the shared component package so its Tailwind utilities are emitted. */
 @source "../../../packages/components/src";

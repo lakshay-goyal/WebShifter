@@ -739,6 +739,18 @@
     "search-page",
     "account-page",
     "order-confirmation-page",
-    "checkout-handoff"
+    "checkout-handoff",
+    "display-heading",
+    "shape-divider",
+    "blob",
+    "sticker",
+    "marquee",
+    "scroll-reveal",
+    "layered-hero",
+    "color-block-card",
+    "category-carousel",
+    "variant-showcase",
+    "testimonial-set",
+    "rich-footer"
   ]
 }

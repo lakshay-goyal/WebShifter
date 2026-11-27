@@ -1,0 +1,41 @@
+/* Pattern: Colour-block product card. One stretched title link opens the product; plan radios and
+   the add button sit above the link overlay so each control keeps its own semantics. */
+.ss-color-block-grid { @apply grid; @apply [grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr))]; @apply [gap:var(--ss-space-5)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; @apply [min-inline-size:0]; }
+.ss-color-block-grid > li { @apply [min-inline-size:0]; @apply flex; }
+.ss-color-block-card { --ss-cbc-field:var(--ss-color-feature-1); --ss-cbc-ink:var(--ss-color-on-feature-1); @apply relative; @apply flex; @apply [flex-direction:column]; @apply [inline-size:100%]; @apply [min-inline-size:0]; @apply [overflow:clip]; @apply [border-radius:var(--ss-radius-card)]; @apply [background:var(--ss-color-surface)]; @apply [color:var(--ss-color-text)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [overflow-wrap:anywhere]; @apply [transform:rotate(calc(var(--ss-rotate-card)_*_1deg))]; }
+.ss-color-block-card[data-tone="2"] { --ss-cbc-field:var(--ss-color-feature-2); --ss-cbc-ink:var(--ss-color-on-feature-2); }
+.ss-color-block-card[data-tone="3"] { --ss-cbc-field:var(--ss-color-feature-3); --ss-cbc-ink:var(--ss-color-on-feature-3); }
+.ss-color-block-card[data-tone="4"] { --ss-cbc-field:var(--ss-color-feature-4); --ss-cbc-ink:var(--ss-color-on-feature-4); }
+.ss-color-block-card-media { @apply relative; @apply grid; @apply [place-items:center]; @apply [aspect-ratio:1]; @apply [padding:var(--ss-space-6)]; @apply [background:var(--ss-cbc-field)]; @apply [color:var(--ss-cbc-ink)]; }
+.ss-color-block-card-media img { @apply [inline-size:100%]; @apply [block-size:100%]; @apply [object-fit:contain]; @apply [filter:drop-shadow(0_.75rem_.75rem_color-mix(in_srgb,var(--ss-cbc-ink)_20%,transparent))]; }
+.ss-color-block-card-sticker { @apply absolute; @apply [inset-block-start:var(--ss-space-3)]; @apply [inset-inline-start:var(--ss-space-3)]; @apply [z-index:2]; @apply [margin:0]; @apply [max-inline-size:7rem]; @apply [padding:var(--ss-space-2)_var(--ss-space-3)]; @apply [border-radius:var(--ss-radius-sticker)]; @apply [background:var(--ss-color-sticker)]; @apply [color:var(--ss-color-on-sticker)]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-bold)]; @apply [line-height:1.15]; @apply [text-align:center]; @apply [text-transform:uppercase]; @apply [transform:rotate(calc(var(--ss-rotate-sticker)_*_1deg))]; }
+.ss-color-block-card-body { @apply grid; @apply [flex:1]; @apply [align-content:start]; @apply [justify-items:center]; @apply [gap:var(--ss-space-2)]; @apply [padding:var(--ss-space-5)_var(--ss-space-4)]; @apply [text-align:center]; }
+.ss-color-block-card-title { @apply [margin:0]; @apply [font-size:var(--ss-type-lead)]; @apply [font-family:var(--ss-font-heading)]; @apply [line-height:var(--ss-leading-heading)]; }
+.ss-color-block-card-link { @apply [color:inherit]; @apply no-underline; }
+.ss-color-block-card-link::after { content:""; @apply absolute; @apply [inset:0]; @apply [z-index:1]; @apply [border-radius:inherit]; }
+.ss-color-block-card-link:hover { @apply [color:inherit]; @apply underline; }
+.ss-color-block-card-link:focus-visible { @apply [outline:none]; }
+.ss-color-block-card:has(.ss-color-block-card-link:focus-visible) { @apply [outline:var(--ss-focus-width)_solid_var(--ss-color-focus)]; @apply [outline-offset:var(--ss-focus-offset)]; }
+.ss-color-block-card-meta { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-color-block-card-price { @apply [justify-content:center]; }
+.ss-color-block-card-plan, .ss-color-block-card-action { @apply relative; @apply [z-index:2]; }
+.ss-color-block-card-plan { @apply grid; @apply [gap:var(--ss-space-1)]; @apply [margin:var(--ss-space-2)_0_0]; @apply [padding:0]; @apply [border:0]; @apply [min-inline-size:0]; @apply [justify-items:start]; @apply [text-align:start]; @apply [font-size:var(--ss-type-small)]; }
+.ss-color-block-card-plan legend { @apply [padding:0]; @apply [margin-block-end:var(--ss-space-1)]; @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-color-block-card-plan label { @apply flex; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; @apply [min-block-size:1.75rem]; @apply cursor-pointer; }
+.ss-color-block-card-plan input { @apply [margin:0]; @apply [inline-size:1.125rem]; @apply [block-size:1.125rem]; @apply [accent-color:var(--ss-color-action)]; }
+.ss-color-block-card-action { @apply [margin-block-start:auto]; --ss-button-radius:var(--ss-radius-pill); --ss-button-padding-x:var(--ss-space-6); }
+.ss-color-block-card-body > .ss-color-block-card-action { @apply [margin-block-start:var(--ss-space-3)]; }
+
+/* Variant: full tone. The whole card takes the field; text and the inverse pill use the pair. */
+.ss-color-block-grid[data-variant="full-tone"] .ss-color-block-card { @apply [background:var(--ss-cbc-field)]; @apply [color:var(--ss-cbc-ink)]; @apply [border-color:transparent]; @apply [border-radius:var(--ss-radius-feature)]; }
+.ss-color-block-grid[data-variant="full-tone"] .ss-color-block-card-media { @apply [padding-block-end:0]; }
+.ss-color-block-grid[data-variant="full-tone"] .ss-color-block-card-meta, .ss-color-block-grid[data-variant="full-tone"] .ss-price, .ss-color-block-grid[data-variant="full-tone"] .ss-price * { @apply [color:inherit]; }
+.ss-color-block-grid[data-variant="full-tone"] .ss-color-block-card-action { --ss-button-background:var(--ss-cbc-ink); --ss-button-color:var(--ss-cbc-field); --ss-button-background-hover:var(--ss-cbc-ink); }
+.ss-color-block-grid[data-variant="full-tone"] .ss-color-block-card:has(.ss-color-block-card-link:focus-visible) { @apply [outline-color:var(--ss-color-text)]; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ss-color-block-card-media img { @apply [transition:transform_var(--ss-motion-duration)_var(--ss-motion-ease)]; }
+  .ss-color-block-card:hover .ss-color-block-card-media img { @apply [transform:scale(1.04)]; }
+}
+@media (forced-colors: active) { .ss-color-block-card { @apply [border:1px_solid_CanvasText]; } }
+.ss-color-block-card-action:hover { @apply underline; @apply [text-underline-offset:.2em]; }

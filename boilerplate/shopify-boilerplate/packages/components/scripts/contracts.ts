@@ -44,10 +44,26 @@ for (const recipe of recipes.recipes) {
     assert(section.content.length > 0, `${recipe.id}/${section.id} needs a content/data contract`);
   }
 }
-const peer = resolve(root, "../../../wordpress/modules/components/contracts/commerce-ui.json");
-const peerRecipes = resolve(root, "../../../wordpress/modules/components/contracts/composition-recipes.json");
-if (existsSync(peerRecipes)) assert.deepEqual(JSON.parse(readFileSync(peerRecipes, "utf8")), recipes, "Cross-platform composition recipe drift");
-if (existsSync(peer)) assert.deepEqual(JSON.parse(readFileSync(peer, "utf8")), contract, "Cross-platform intent contract drift");
+// The WordPress twin lives beside this repo in the agency monorepo: boilerplate/wordpress-boilerplate.
+// A missing peer FAILS in CI for the template (client repos and local runs warn); override with
+// PEER_BOILERPLATE_DIR, or DESIGN_SYSTEM_PARITY=optional|required.
+const peerRoot = process.env.PEER_BOILERPLATE_DIR ?? resolve(root, "../../../wordpress-boilerplate");
+const peer = resolve(peerRoot, "modules/components/contracts/commerce-ui.json");
+const peerRecipes = resolve(peerRoot, "modules/components/contracts/composition-recipes.json");
+const clientRepo = (() => {
+  try { const id = JSON.parse(readFileSync(resolve(root, "../../context/project.json"), "utf8")).client_id; return Boolean(id) && id !== "shopify-template"; } catch { return false; }
+})();
+const parityMode = process.env.DESIGN_SYSTEM_PARITY;
+const peerRequired = parityMode === "required" || (parityMode !== "optional" && process.env.CI === "true" && !clientRepo);
+if (existsSync(peer) && existsSync(peerRecipes)) {
+  assert.deepEqual(JSON.parse(readFileSync(peerRecipes, "utf8")), recipes, "Cross-platform composition recipe drift");
+  assert.deepEqual(JSON.parse(readFileSync(peer, "utf8")), contract, "Cross-platform intent contract drift");
+  console.log(`Cross-platform contracts match ${peerRoot}.`);
+} else if (peerRequired) {
+  throw new Error(`WordPress peer contracts not found under ${peerRoot} (CI=true in the agency template). Set PEER_BOILERPLATE_DIR or DESIGN_SYSTEM_PARITY=optional.`);
+} else {
+  console.warn(`warning: WordPress peer contracts not found under ${peerRoot}; cross-platform drift check skipped.`);
+}
 const render = (props: ProductGridProps) => renderToStaticMarkup(createElement(ProductGrid, props));
 const loading = render({ items: [], loading: true, loadingCount: 99, loadingLabel: "Fetching fixture", error: "Must be hidden" });
 assert.equal((loading.match(/data-slot="product-grid-skeleton"/g) || []).length, 12);

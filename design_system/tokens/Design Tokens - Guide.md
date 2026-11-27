@@ -13,6 +13,8 @@ A token is a named reusable value. This vault implements a documented subset of 
 
 The CSS name is `--ss-` plus the token path with hyphens. The `semantic.` prefix is removed: `semantic.color.action` becomes `--ss-color-action`. Primitive names stay intact: `palette.green` becomes `--ss-palette-green`. Aliases remain `var(...)` in CSS so palette changes propagate. Declare overrides on the document root; inherited alias values may already have resolved before a descendant override.
 
+Art-direction tiers (display type, shape, illustration, texture, rotation, motion personality) are described in [expressive token tiers](Expressive%20Token%20Tiers%20-%20Guide.md).
+
 ## Supported build subset
 
 Explicit types on concrete tokens, full-value `{path.to.token}` aliases, sRGB colors with numeric channels and alpha, px/rem dimensions, ms/s durations, font families, font weights, numbers, cubic Bézier curves and one shadow object. Files are merged by the local configuration; cross-file aliases resolve against that merged set.

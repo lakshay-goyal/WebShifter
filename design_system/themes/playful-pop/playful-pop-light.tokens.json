@@ -1,0 +1,172 @@
+{
+  "$description": "Playful pastel pop: paper canvas, plum ink, lilac/pink/mint/butter colour blocks, rounded display type, blobs and scallops, stickers, bouncy motion.",
+  "semantic": {
+    "color": {
+      "canvas": {
+        "$value": "{palette.pop-paper}"
+      },
+      "surface": {
+        "$value": "{palette.white}"
+      },
+      "surface-subtle": {
+        "$value": "{palette.pop-paper-soft}"
+      },
+      "text": {
+        "$value": "{palette.pop-ink}"
+      },
+      "text-muted": {
+        "$value": "{palette.pop-muted}"
+      },
+      "border": {
+        "$value": "{palette.pop-line}"
+      },
+      "border-strong": {
+        "$value": "{palette.pop-line-strong}"
+      },
+      "action": {
+        "$value": "{palette.pop-ink}"
+      },
+      "action-hover": {
+        "$value": "{palette.pop-ink-hover}"
+      },
+      "on-action": {
+        "$value": "{palette.white}"
+      },
+      "focus": {
+        "$value": "{palette.pop-ink}"
+      },
+      "accent-subtle": {
+        "$value": "{palette.pop-lilac-soft}"
+      },
+      "feature-1": {
+        "$value": "{palette.pop-lilac}"
+      },
+      "on-feature-1": {
+        "$value": "{palette.pop-ink}"
+      },
+      "feature-2": {
+        "$value": "{palette.pop-pink}"
+      },
+      "on-feature-2": {
+        "$value": "{palette.pop-ink}"
+      },
+      "feature-3": {
+        "$value": "{palette.pop-mint}"
+      },
+      "on-feature-3": {
+        "$value": "{palette.pop-ink}"
+      },
+      "feature-4": {
+        "$value": "{palette.pop-butter}"
+      },
+      "on-feature-4": {
+        "$value": "{palette.pop-ink}"
+      },
+      "sticker": {
+        "$value": "{palette.pop-tangerine}"
+      },
+      "on-sticker": {
+        "$value": "{palette.pop-ink}"
+      },
+      "inverse": {
+        "$value": "{palette.pop-ink}"
+      },
+      "on-inverse": {
+        "$value": "{palette.pop-paper}"
+      }
+    },
+    "font": {
+      "display": {
+        "$value": "{family.display-rounded}"
+      },
+      "heading": {
+        "$value": "{family.display-rounded}"
+      }
+    },
+    "display": {
+      "hero": {
+        "$value": "{display.xl}"
+      },
+      "section": {
+        "$value": "{display.m}"
+      },
+      "feature": {
+        "$value": "{display.l}"
+      },
+      "weight": {
+        "$value": "{weight.heavy}"
+      },
+      "leading": {
+        "$value": "{leading.display-loose}"
+      },
+      "tracking": {
+        "$value": "{display-tracking.normal}"
+      },
+      "transform": {
+        "$type": "keyword",
+        "$value": "none"
+      }
+    },
+    "radius": {
+      "control": {
+        "$value": "{radius.pill}"
+      },
+      "card": {
+        "$value": "{radius.xl}"
+      },
+      "feature": {
+        "$value": "{radius.2xl}"
+      },
+      "media": {
+        "$value": "{radius.2xl}"
+      }
+    },
+    "shape": {
+      "divider-height": {
+        "$value": "{shape.divider.l}"
+      },
+      "divider": {
+        "$type": "keyword",
+        "$value": "scallop"
+      }
+    },
+    "illustration": {
+      "stroke": {
+        "$value": "{illustration.stroke.bold}"
+      },
+      "style": {
+        "$value": "{illustration.style.outline-flat}"
+      }
+    },
+    "texture": {
+      "grain": {
+        "$value": "{texture.grain.none}"
+      },
+      "frequency": {
+        "$value": "{texture.frequency.coarse}"
+      }
+    },
+    "rotate": {
+      "sticker": {
+        "$value": "{rotate.tilt}"
+      },
+      "card": {
+        "$value": "{rotate.subtle}"
+      }
+    },
+    "motion": {
+      "personality": {
+        "$value": "{motion.personality.bouncy}"
+      },
+      "ease": {
+        "$value": "{ease.bouncy}"
+      },
+      "ease-emphasis": {
+        "$value": "{ease.bouncy}"
+      },
+      "duration": {
+        "$value": "{duration.slow}"
+      }
+    }
+  }
+}

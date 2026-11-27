@@ -1,0 +1,42 @@
+/* Pattern: Category carousel. Native horizontal scrolling with scroll-snap is the baseline; the
+   optional script only reveals previous/next buttons and disables them at the ends. */
+.ss-category-carousel { @apply grid; @apply [gap:var(--ss-space-4)]; @apply [min-inline-size:0]; }
+.ss-category-carousel + .ss-category-carousel { @apply [margin-block-start:var(--ss-space-10)]; }
+.ss-category-carousel-head { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [justify-content:space-between]; @apply [gap:var(--ss-space-3)]; }
+.ss-category-carousel-title { @apply [margin:0]; @apply [font-family:var(--ss-font-display)]; @apply [font-size:var(--ss-display-section)]; @apply [font-weight:var(--ss-display-weight)]; @apply [line-height:var(--ss-display-leading)]; @apply [letter-spacing:calc(var(--ss-display-tracking)_*_1em)]; @apply [text-transform:var(--ss-display-transform)]; }
+.ss-category-carousel-controls { @apply flex; @apply [gap:var(--ss-space-2)]; }
+.ss-category-carousel-controls[hidden] { @apply hidden!; }
+.ss-category-carousel-button { @apply inline-grid; @apply [place-items:center]; @apply [inline-size:var(--ss-control-height)]; @apply [block-size:var(--ss-control-height)]; @apply [padding:0]; @apply [border:var(--ss-border-strong)_solid_var(--ss-color-text)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-color-surface)]; @apply [color:var(--ss-color-text)]; }
+.ss-category-carousel-button svg { @apply [inline-size:1.25rem]; @apply [block-size:1.25rem]; @apply [fill:none]; @apply [stroke:currentColor]; @apply [stroke-width:2.5]; @apply [stroke-linecap:round]; @apply [stroke-linejoin:round]; }
+.ss-category-carousel-button:hover:not(:disabled) { @apply [background:var(--ss-color-text)]; @apply [color:var(--ss-color-surface)]; }
+.ss-category-carousel-button:disabled { @apply [opacity:.4]; @apply cursor-not-allowed; }
+.ss-category-carousel-track { @apply grid; @apply [grid-auto-flow:column]; @apply [grid-auto-columns:minmax(11rem,22%)]; @apply [gap:var(--ss-space-4)]; @apply [margin:0]; @apply [padding:var(--ss-space-1)_var(--ss-space-1)_var(--ss-space-3)]; @apply [list-style:none]; @apply [overflow-x:auto]; @apply [overscroll-behavior-inline:contain]; @apply [scroll-snap-type:x_mandatory]; @apply [scroll-padding-inline:var(--ss-space-1)]; @apply [scrollbar-width:thin]; @apply [min-inline-size:0]; }
+.ss-category-carousel-track > li { @apply [scroll-snap-align:start]; @apply [min-inline-size:0]; @apply flex; }
+.ss-category-tile { --ss-cc-field:var(--ss-color-feature-1); --ss-cc-ink:var(--ss-color-on-feature-1); @apply grid; @apply [inline-size:100%]; @apply [align-content:start]; @apply [gap:var(--ss-space-2)]; @apply [padding:var(--ss-space-4)]; @apply [border-radius:var(--ss-radius-feature)]; @apply [background:var(--ss-cc-field)]; @apply [color:var(--ss-cc-ink)]; @apply no-underline; @apply [overflow-wrap:anywhere]; }
+.ss-category-tile[data-tone="2"] { --ss-cc-field:var(--ss-color-feature-2); --ss-cc-ink:var(--ss-color-on-feature-2); }
+.ss-category-tile[data-tone="3"] { --ss-cc-field:var(--ss-color-feature-3); --ss-cc-ink:var(--ss-color-on-feature-3); }
+.ss-category-tile[data-tone="4"] { --ss-cc-field:var(--ss-color-feature-4); --ss-cc-ink:var(--ss-color-on-feature-4); }
+.ss-category-tile:hover { @apply [color:var(--ss-cc-ink)]; }
+.ss-category-tile:hover .ss-category-tile-name { @apply underline; }
+.ss-category-tile:focus-visible { @apply [outline-color:var(--ss-color-focus)]; }
+.ss-category-tile-media { @apply grid; @apply [place-items:center]; @apply [aspect-ratio:1]; }
+.ss-category-tile-media img { @apply [inline-size:100%]; @apply [block-size:100%]; @apply [object-fit:contain]; }
+.ss-category-tile-name { @apply [font-family:var(--ss-font-heading)]; @apply [font-size:var(--ss-type-lead)]; @apply [font-weight:var(--ss-weight-bold)]; @apply [line-height:var(--ss-leading-heading)]; }
+.ss-category-tile-count { @apply [font-size:var(--ss-type-small)]; }
+
+/* Variant: circles. Round media on the field colour; label below on the page surface. */
+.ss-category-carousel[data-variant="circles"] .ss-category-carousel-track { @apply [grid-auto-columns:minmax(8.5rem,14%)]; }
+.ss-category-carousel[data-variant="circles"] .ss-category-tile { @apply [background:transparent]; @apply [color:var(--ss-color-text)]; @apply [padding:var(--ss-space-1)]; @apply [justify-items:center]; @apply [text-align:center]; }
+.ss-category-carousel[data-variant="circles"] .ss-category-tile-media { @apply [inline-size:100%]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-cc-field)]; @apply [padding:var(--ss-space-4)]; }
+.ss-category-carousel[data-variant="circles"] .ss-category-tile:hover { @apply [color:var(--ss-color-text)]; }
+
+@media (max-width:48rem) {
+  .ss-category-carousel-track { @apply [grid-auto-columns:minmax(10rem,62%)]; }
+  .ss-category-carousel[data-variant="circles"] .ss-category-carousel-track { @apply [grid-auto-columns:minmax(7rem,38%)]; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ss-category-carousel-track { @apply [scroll-behavior:smooth]; }
+  .ss-category-tile-media img { @apply [transition:transform_var(--ss-motion-duration)_var(--ss-motion-ease)]; }
+  .ss-category-tile:hover .ss-category-tile-media img { @apply [transform:translateY(-.25rem)_rotate(calc(var(--ss-rotate-sticker)_*_-.5deg))]; }
+}
+@media (forced-colors: active) { .ss-category-tile { @apply [border:1px_solid_CanvasText]; } }

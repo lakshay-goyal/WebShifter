@@ -1181,6 +1181,176 @@
         "templates/checkout-handoff/checkout-handoff.template.json"
       ],
       "status": "reference"
+    },
+    {
+      "id": "display-heading",
+      "type": "component",
+      "dependencies": [
+        "image"
+      ],
+      "files": [
+        "components/expressive/display-heading/Display Heading - Component.md",
+        "components/expressive/display-heading/reference/display-heading-reference.html",
+        "components/expressive/display-heading/reference/display-heading.css",
+        "components/expressive/display-heading/display-heading.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "shape-divider",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/expressive/shape-divider/Shape Divider - Component.md",
+        "components/expressive/shape-divider/reference/shape-divider-reference.html",
+        "components/expressive/shape-divider/reference/shape-divider.css",
+        "components/expressive/shape-divider/shape-divider.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "blob",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/expressive/blob/Blob Shape - Component.md",
+        "components/expressive/blob/reference/blob-reference.html",
+        "components/expressive/blob/reference/blob.css",
+        "components/expressive/blob/blob.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "sticker",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/expressive/sticker/Sticker - Component.md",
+        "components/expressive/sticker/reference/sticker-reference.html",
+        "components/expressive/sticker/reference/sticker.css",
+        "components/expressive/sticker/sticker.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "marquee",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/expressive/marquee/Marquee - Component.md",
+        "components/expressive/marquee/reference/marquee-reference.html",
+        "components/expressive/marquee/reference/marquee.css",
+        "components/expressive/marquee/reference/marquee.js",
+        "components/expressive/marquee/marquee.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "scroll-reveal",
+      "type": "component",
+      "dependencies": [],
+      "files": [
+        "components/expressive/scroll-reveal/Scroll Reveal - Component.md",
+        "components/expressive/scroll-reveal/reference/scroll-reveal-reference.html",
+        "components/expressive/scroll-reveal/reference/scroll-reveal.css",
+        "components/expressive/scroll-reveal/reference/scroll-reveal.js",
+        "components/expressive/scroll-reveal/scroll-reveal.component.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "layered-hero",
+      "type": "pattern",
+      "dependencies": [
+        "grid",
+        "button",
+        "image",
+        "link"
+      ],
+      "files": [
+        "patterns/marketing/layered-hero/Layered Hero - Pattern.md",
+        "patterns/marketing/layered-hero/reference/layered-hero-reference.html",
+        "patterns/marketing/layered-hero/reference/layered-hero.css",
+        "patterns/marketing/layered-hero/layered-hero.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "color-block-card",
+      "type": "pattern",
+      "dependencies": [
+        "button",
+        "price",
+        "image"
+      ],
+      "files": [
+        "patterns/commerce/color-block-card/Colour-Block Product Card - Pattern.md",
+        "patterns/commerce/color-block-card/reference/color-block-card-reference.html",
+        "patterns/commerce/color-block-card/reference/color-block-card.css",
+        "patterns/commerce/color-block-card/color-block-card.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "category-carousel",
+      "type": "pattern",
+      "dependencies": [
+        "link",
+        "image"
+      ],
+      "files": [
+        "patterns/commerce/category-carousel/Category Carousel - Pattern.md",
+        "patterns/commerce/category-carousel/reference/category-carousel-reference.html",
+        "patterns/commerce/category-carousel/reference/category-carousel.css",
+        "patterns/commerce/category-carousel/reference/category-carousel.js",
+        "patterns/commerce/category-carousel/category-carousel.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "variant-showcase",
+      "type": "pattern",
+      "dependencies": [
+        "link",
+        "image"
+      ],
+      "files": [
+        "patterns/commerce/variant-showcase/Variant Showcase - Pattern.md",
+        "patterns/commerce/variant-showcase/reference/variant-showcase-reference.html",
+        "patterns/commerce/variant-showcase/reference/variant-showcase.css",
+        "patterns/commerce/variant-showcase/variant-showcase.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "testimonial-set",
+      "type": "pattern",
+      "dependencies": [
+        "rating"
+      ],
+      "files": [
+        "patterns/marketing/testimonial-set/Testimonial Set - Pattern.md",
+        "patterns/marketing/testimonial-set/reference/testimonial-set-reference.html",
+        "patterns/marketing/testimonial-set/reference/testimonial-set.css",
+        "patterns/marketing/testimonial-set/testimonial-set.pattern.json"
+      ],
+      "status": "reference"
+    },
+    {
+      "id": "rich-footer",
+      "type": "pattern",
+      "dependencies": [
+        "button",
+        "text-input",
+        "link"
+      ],
+      "files": [
+        "patterns/marketing/rich-footer/Rich Footer - Pattern.md",
+        "patterns/marketing/rich-footer/reference/rich-footer-reference.html",
+        "patterns/marketing/rich-footer/reference/rich-footer.css",
+        "patterns/marketing/rich-footer/rich-footer.pattern.json"
+      ],
+      "status": "reference"
     }
   ]
 }

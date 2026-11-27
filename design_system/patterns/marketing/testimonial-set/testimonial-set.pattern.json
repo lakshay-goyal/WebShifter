@@ -1,0 +1,50 @@
+{
+  "id": "testimonial-set",
+  "title": "Testimonial set",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/marketing/testimonial-set/Testimonial Set - Pattern.md",
+  "html": "patterns/marketing/testimonial-set/reference/testimonial-set-reference.html",
+  "css": "patterns/marketing/testimonial-set/reference/testimonial-set.css",
+  "dependencies": [
+    "rating"
+  ],
+  "metadata": "patterns/marketing/testimonial-set/testimonial-set.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.color.feature-1",
+    "semantic.color.on-feature-1",
+    "semantic.shape.divider-height",
+    "semantic.display.section",
+    "semantic.rotate.card"
+  ],
+  "schemaVersion": 1,
+  "order": 404,
+  "aliases": [
+    "review cards",
+    "quote cards",
+    "testimonial bands",
+    "social proof set"
+  ],
+  "summary": "Set of genuine attributed quotes on colour cards, wave-joined bands or one large feature quote, with optional decorative-star ratings.",
+  "industries": [
+    "all"
+  ],
+  "mood": [
+    "bold",
+    "playful",
+    "warm"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "patterns/marketing/testimonial-set/reference/testimonial-set-reference.html",
+    "variants": [
+      "cards-row",
+      "stacked-bands",
+      "single-large-quote"
+    ],
+    "screenshots": "previews/qa/screenshots/testimonial-set--{variant}--{brand}-{mode}.png"
+  }
+}

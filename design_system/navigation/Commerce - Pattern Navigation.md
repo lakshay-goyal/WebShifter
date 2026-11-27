@@ -11,3 +11,6 @@
 | `media-gallery` | Product media gallery | pattern | [patterns/commerce/media-gallery/Product Media Gallery - Pattern.md](../patterns/commerce/media-gallery/Product%20Media%20Gallery%20-%20Pattern.md) |
 | `order-status` | Order status | pattern | [patterns/commerce/order-status/Order Status - Pattern.md](../patterns/commerce/order-status/Order%20Status%20-%20Pattern.md) |
 | `product-grid` | Product grid | pattern | [patterns/commerce/product-grid/Product Grid - Pattern.md](../patterns/commerce/product-grid/Product%20Grid%20-%20Pattern.md) |
+| `color-block-card` | Colour-block product card | pattern | [patterns/commerce/color-block-card/Colour-Block Product Card - Pattern.md](../patterns/commerce/color-block-card/Colour-Block%20Product%20Card%20-%20Pattern.md) |
+| `category-carousel` | Category carousel | pattern | [patterns/commerce/category-carousel/Category Carousel - Pattern.md](../patterns/commerce/category-carousel/Category%20Carousel%20-%20Pattern.md) |
+| `variant-showcase` | Variant showcase | pattern | [patterns/commerce/variant-showcase/Variant Showcase - Pattern.md](../patterns/commerce/variant-showcase/Variant%20Showcase%20-%20Pattern.md) |

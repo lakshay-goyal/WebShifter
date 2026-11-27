@@ -1,1 +1,10 @@
-.ss-card blockquote { @apply [margin:0]; @apply [font-family:var(--ss-font-heading)]; @apply [font-size:var(--ss-type-lead)]; }
+/* Pattern: Testimonial section. One attributed quote on a card; see testimonial-set for colour
+   cards, bands and a large feature quote. */
+.ss-testimonial { --ss-stack-gap:var(--ss-space-4); @apply [margin:0]; @apply [max-inline-size:var(--ss-layout-reading)]; }
+.ss-testimonial + .ss-testimonial { @apply [margin-block-start:var(--ss-space-6)]; }
+.ss-testimonial-note { @apply [font-size:var(--ss-type-small)]; }
+.ss-testimonial-quote { @apply [margin:0]; @apply [padding-inline-start:var(--ss-space-4)]; @apply [border-inline-start:var(--ss-border-strong)_solid_var(--ss-color-action)]; @apply [font-family:var(--ss-font-heading)]; @apply [font-size:var(--ss-type-lead)]; @apply [line-height:var(--ss-leading-body)]; }
+.ss-testimonial-quote p { @apply [margin:0]; }
+.ss-testimonial-cite { @apply flex; @apply [align-items:center]; @apply [gap:var(--ss-space-3)]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-testimonial-name { @apply [font-weight:var(--ss-weight-bold)]; @apply [color:var(--ss-color-text)]; }
+.ss-testimonial-avatar { @apply [flex:none]; }

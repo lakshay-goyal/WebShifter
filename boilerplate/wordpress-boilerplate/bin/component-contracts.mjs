@@ -44,10 +44,23 @@ for (const recipe of recipes.recipes) {
     }
   }
 }
-const peer = resolve(root, '../shopify/packages/components/contracts/commerce-ui.json');
-const peerRecipes = resolve(root, '../shopify/packages/components/contracts/composition-recipes.json');
-if (existsSync(peerRecipes)) assert.deepEqual(JSON.parse(readFileSync(peerRecipes, 'utf8')), recipes, 'Cross-platform composition recipe drift');
-if (existsSync(peer)) assert.deepEqual(JSON.parse(readFileSync(peer, 'utf8')), contract, 'Cross-platform intent contract drift');
+// The Shopify twin lives beside this repo in the agency monorepo: boilerplate/shopify-boilerplate.
+// A missing peer FAILS in CI for the template (scaffolded clients and local runs warn); override with
+// PEER_BOILERPLATE_DIR, or DESIGN_SYSTEM_PARITY=optional|required.
+const peerRoot = process.env.PEER_BOILERPLATE_DIR ?? resolve(root, '../shopify-boilerplate');
+const peer = resolve(peerRoot, 'packages/components/contracts/commerce-ui.json');
+const peerRecipes = resolve(peerRoot, 'packages/components/contracts/composition-recipes.json');
+const parityMode = process.env.DESIGN_SYSTEM_PARITY;
+const peerRequired = parityMode === 'required' || (parityMode !== 'optional' && process.env.CI === 'true' && !existsSync(resolve(root, 'CLIENT.md')));
+if (existsSync(peer) && existsSync(peerRecipes)) {
+  assert.deepEqual(JSON.parse(readFileSync(peerRecipes, 'utf8')), recipes, 'Cross-platform composition recipe drift');
+  assert.deepEqual(JSON.parse(readFileSync(peer, 'utf8')), contract, 'Cross-platform intent contract drift');
+  console.log(`Cross-platform contracts match ${peerRoot}.`);
+} else if (peerRequired) {
+  throw new Error(`Shopify peer contracts not found under ${peerRoot} (CI=true in the agency template). Set PEER_BOILERPLATE_DIR or DESIGN_SYSTEM_PARITY=optional.`);
+} else {
+  console.warn(`warning: Shopify peer contracts not found under ${peerRoot}; cross-platform drift check skipped.`);
+}
 const grid = read('modules/components/components/product-grid/component.json');
 const count = grid.props.find(p => p.name === 'loadingCount');
 assert.equal(count.min, contract.product_grid.loading_count.min);

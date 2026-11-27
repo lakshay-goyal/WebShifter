@@ -5,6 +5,7 @@
     "layouts",
     "patterns",
     "templates",
+    "archetypes",
     "tokens",
     "themes",
     "guides",
@@ -24,7 +25,8 @@
     "governance/migrations/**",
     "benchmarks/results/**",
     "figma/import-library.js",
-    "figma/reference-snapshot.generated.json"
+    "figma/reference-snapshot.generated.json",
+    "css-ownership.index.json"
   ],
   "explicitModes": {
     "qa": [
@@ -44,6 +46,9 @@
     "history": [
       "governance/migrations/**",
       "releases/**"
+    ],
+    "style": [
+      "css-ownership.index.json"
     ]
   },
   "discovery": [
@@ -57,5 +62,139 @@
     "card padding": "semantic.card.padding",
     "responsive grid": "grid"
   },
-  "note": "Enforced by tools/find.py and tools/context.py. This is not a claim that Codex or every external search engine honors an .agentignore file."
+  "note": "Enforced by tools/find.py and tools/context.py. This is not a claim that Codex or every external search engine honors an .agentignore file. css-ownership.index.json (~160 KB) is excluded from source/discovery loading; tools/find_style.py reads it on demand (explicit mode: style). expressiveFallbacks map missing asks to the nearest expressive primitive for tools/find.py suggestions; unknown IDs are ignored.",
+  "expressiveFallbacks": {
+    "marquee": [
+      "marquee"
+    ],
+    "ticker": [
+      "marquee"
+    ],
+    "benefit ribbon": [
+      "marquee"
+    ],
+    "scrolling text": [
+      "marquee"
+    ],
+    "wavy divider": [
+      "shape-divider"
+    ],
+    "wave divider": [
+      "shape-divider"
+    ],
+    "section divider": [
+      "shape-divider",
+      "divider"
+    ],
+    "drip": [
+      "shape-divider"
+    ],
+    "zigzag": [
+      "shape-divider"
+    ],
+    "organic edge": [
+      "shape-divider",
+      "blob"
+    ],
+    "sticker": [
+      "sticker"
+    ],
+    "badge burst": [
+      "sticker"
+    ],
+    "starburst": [
+      "sticker"
+    ],
+    "limited edition badge": [
+      "sticker",
+      "badge"
+    ],
+    "blob": [
+      "blob"
+    ],
+    "organic shape": [
+      "blob",
+      "shape-divider"
+    ],
+    "illustrated hero": [
+      "layered-hero",
+      "blob",
+      "display-heading"
+    ],
+    "campaign hero": [
+      "layered-hero",
+      "hero"
+    ],
+    "product cutout hero": [
+      "layered-hero"
+    ],
+    "big type": [
+      "display-heading"
+    ],
+    "oversized heading": [
+      "display-heading"
+    ],
+    "display type": [
+      "display-heading"
+    ],
+    "category carousel": [
+      "category-carousel"
+    ],
+    "collection carousel": [
+      "category-carousel"
+    ],
+    "category rail": [
+      "category-carousel"
+    ],
+    "flavour grid": [
+      "variant-showcase",
+      "color-block-card"
+    ],
+    "flavor grid": [
+      "variant-showcase",
+      "color-block-card"
+    ],
+    "variant showcase": [
+      "variant-showcase"
+    ],
+    "material swatches": [
+      "variant-showcase",
+      "variant-picker"
+    ],
+    "colour block card": [
+      "color-block-card"
+    ],
+    "color block card": [
+      "color-block-card"
+    ],
+    "colored product card": [
+      "color-block-card",
+      "product-card"
+    ],
+    "testimonial wall": [
+      "testimonial-set",
+      "testimonial"
+    ],
+    "reviews carousel": [
+      "testimonial-set",
+      "testimonial"
+    ],
+    "big footer": [
+      "rich-footer",
+      "site-footer"
+    ],
+    "mega footer": [
+      "rich-footer",
+      "site-footer"
+    ],
+    "scroll animation": [
+      "scroll-reveal"
+    ],
+    "reveal on scroll": [
+      "scroll-reveal"
+    ],
+    "fade in": [
+      "scroll-reveal"
+    ]
+  }
 }

@@ -1,0 +1,41 @@
+/* Pattern: Testimonial set. Quotes sit on feature colour pairs; star glyphs are decorative and the
+   rating wrapper carries the accessible score. Never autoplays. */
+.ss-testimonial-set { @apply grid; @apply [gap:var(--ss-space-5)]; @apply [min-inline-size:0]; }
+.ss-testimonial-set + .ss-testimonial-set { @apply [margin-block-start:var(--ss-space-12)]; }
+.ss-testimonial-set * { @apply [min-inline-size:0]; }
+.ss-testimonial-set-title { @apply [margin:0]; @apply [text-align:center]; @apply [font-family:var(--ss-font-display)]; @apply [font-size:var(--ss-display-section)]; @apply [font-weight:var(--ss-display-weight)]; @apply [line-height:var(--ss-display-leading)]; @apply [letter-spacing:calc(var(--ss-display-tracking)_*_1em)]; @apply [text-transform:var(--ss-display-transform)]; @apply [overflow-wrap:break-word]; }
+.ss-testimonial-set-note { @apply [margin:0]; @apply [text-align:center]; @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; }
+.ss-testimonial-card, .ss-testimonial-band, .ss-testimonial-feature { --ss-ts-field:var(--ss-color-feature-1); --ss-ts-ink:var(--ss-color-on-feature-1); }
+.ss-testimonial-set [data-tone="2"] { --ss-ts-field:var(--ss-color-feature-2); --ss-ts-ink:var(--ss-color-on-feature-2); }
+.ss-testimonial-set [data-tone="3"] { --ss-ts-field:var(--ss-color-feature-3); --ss-ts-ink:var(--ss-color-on-feature-3); }
+.ss-testimonial-set [data-tone="4"] { --ss-ts-field:var(--ss-color-feature-4); --ss-ts-ink:var(--ss-color-on-feature-4); }
+.ss-testimonial-set .ss-rating { --ss-rating-star-color:currentColor; --ss-rating-empty-color:color-mix(in srgb, currentColor 30%, transparent); }
+.ss-testimonial-card-quote, .ss-testimonial-feature-quote { @apply [margin:0]; }
+.ss-testimonial-card-quote p, .ss-testimonial-feature-quote p { @apply [margin:0]; }
+.ss-testimonial-card-cite { @apply [font-size:var(--ss-type-small)]; }
+.ss-testimonial-card-name { @apply [font-weight:var(--ss-weight-bold)]; }
+
+/* Variant: cards row. Hard offset shadow in the ink colour, like a printed card. */
+.ss-testimonial-set-list { @apply grid; @apply [grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))]; @apply [gap:var(--ss-space-5)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-testimonial-set-list > li { @apply flex; }
+.ss-testimonial-card { @apply grid; @apply [align-content:start]; @apply [gap:var(--ss-space-3)]; @apply [inline-size:100%]; @apply [margin:0]; @apply [padding:var(--ss-space-5)]; @apply [border:var(--ss-border-strong)_solid_var(--ss-ts-ink)]; @apply [border-radius:var(--ss-radius-card)]; @apply [background:var(--ss-ts-field)]; @apply [color:var(--ss-ts-ink)]; @apply [box-shadow:.375rem_.375rem_0_var(--ss-ts-ink)]; @apply [overflow-wrap:anywhere]; }
+.ss-testimonial-set-list > li:nth-child(even) .ss-testimonial-card { @apply [transform:rotate(calc(var(--ss-rotate-card)_*_-1deg))]; }
+.ss-testimonial-set-list > li:nth-child(odd) .ss-testimonial-card { @apply [transform:rotate(calc(var(--ss-rotate-card)_*_1deg))]; }
+.ss-testimonial-card-quote { @apply [font-size:var(--ss-type-lead)]; @apply [line-height:var(--ss-leading-body)]; }
+
+/* Variant: stacked bands. Alternating feature fields joined by an inline-SVG wave edge. */
+.ss-testimonial-set-bands { @apply grid; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; @apply [overflow:clip]; @apply [border-radius:var(--ss-radius-feature)]; }
+.ss-testimonial-band { @apply relative; @apply [padding:clamp(var(--ss-space-8),5vw,var(--ss-space-12))_clamp(var(--ss-space-5),5vw,var(--ss-space-16))]; @apply [background:var(--ss-ts-field)]; @apply [color:var(--ss-ts-ink)]; @apply [text-align:center]; }
+.ss-testimonial-band figure { @apply grid; @apply [gap:var(--ss-space-3)]; @apply [justify-items:center]; @apply [margin:0_auto]; @apply [max-inline-size:40rem]; }
+.ss-testimonial-band .ss-testimonial-card-quote { @apply [font-size:var(--ss-type-lead)]; }
+.ss-testimonial-band-edge { @apply absolute; @apply [inset-inline:0]; @apply [inset-block-start:0]; @apply [inline-size:100%]; @apply [block-size:var(--ss-shape-divider-height)]; @apply [fill:var(--ss-ts-field)]; @apply [pointer-events:none]; }
+.ss-testimonial-band + .ss-testimonial-band { @apply [padding-block-start:calc(var(--ss-shape-divider-height)_+_var(--ss-space-4))]; @apply [margin-block-start:calc(var(--ss-shape-divider-height)_*_-1)]; }
+.ss-testimonial-band + .ss-testimonial-band { @apply [background:linear-gradient(var(--ss-ts-field),var(--ss-ts-field))_0_var(--ss-shape-divider-height)_/_100%_100%_no-repeat]; }
+
+/* Variant: single large quote. Display-scale quotation on one field. */
+.ss-testimonial-feature { @apply grid; @apply [gap:var(--ss-space-5)]; @apply [margin:0]; @apply [padding:clamp(var(--ss-space-6),6vw,var(--ss-space-16))]; @apply [border-radius:var(--ss-radius-feature)]; @apply [background:var(--ss-ts-field)]; @apply [color:var(--ss-ts-ink)]; }
+.ss-testimonial-feature-mark { @apply [inline-size:clamp(2.5rem,6vw,4rem)]; @apply [block-size:auto]; @apply [fill:currentColor]; }
+.ss-testimonial-feature-quote { @apply [font-family:var(--ss-font-display)]; @apply [font-size:var(--ss-display-section)]; @apply [font-weight:var(--ss-display-weight)]; @apply [line-height:var(--ss-display-leading)]; @apply [letter-spacing:calc(var(--ss-display-tracking)_*_1em)]; @apply [text-wrap:balance]; @apply [overflow-wrap:break-word]; }
+.ss-testimonial-feature .ss-testimonial-card-cite { @apply [font-size:var(--ss-type-body)]; }
+
+@media (forced-colors: active) { .ss-testimonial-band, .ss-testimonial-feature { @apply [border:1px_solid_CanvasText]; } }

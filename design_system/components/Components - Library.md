@@ -11,3 +11,4 @@ Contracts are organized by task, then by component. Each component directory inc
 - [Content](content/Content%20-%20Component%20Library.md)
 - [Overlays](overlays/Overlays%20-%20Component%20Library.md)
 - [Commerce](commerce/Commerce%20-%20Component%20Library.md)
+- [Expressive](expressive/Expressive%20-%20Component%20Library.md) — display type, shape dividers, blobs, stickers, marquee, scroll reveal

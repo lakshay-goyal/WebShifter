@@ -2,7 +2,7 @@
 
 [Vault map](../Vault%20Map%20-%20Navigation.md) · [Runtime skills](Repository%20Skills%20-%20Runtime%20Guide.md)
 
-1. **Discovery:** `python3 tools/find.py popup` reads the compact index. Exact ID, title and alias take precedence. Multiple matches require choosing an ID; no match means a gap, not an invented component.
+1. **Discovery:** `python3 tools/find.py popup` reads the compact index. Exact ID, title and alias take precedence. Multiple matches require choosing an ID. An industry query (`furniture`, `office chairs`, `sparkling water`) returns the matching [archetype](../archetypes/Archetypes%20-%20Library.md). A miss returns `suggestions`, the nearest expressive primitives to compose from. If none fit, build a bespoke client section and propose a contract. Never present it as a shipped component.
 2. **Planning:** `python3 tools/context.py --id product-page --stage planning` lists the selected contracts in dependency order and the shared adoption guide. Inventory reuse, variants, adapters and gaps before building pages. No reference HTML/CSS/JS is needed yet.
 3. **Implementation:** add `--stage implementation` or `--manifest /path/to/client-project.manifest.json`. This adds the selected source and theme JSON. Read the listed files; the command does not concatenate the vault. Real platform/version/surface and linked platform-vault evidence are still required.
 4. **Verification:** add `--stage verification --workflow validate-ui`; run the applicable build, static, browser and actual runtime checks. Raw QA is available explicitly with `tools/find.py --text --mode qa QUERY`.

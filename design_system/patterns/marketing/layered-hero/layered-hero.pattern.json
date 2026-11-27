@@ -1,0 +1,60 @@
+{
+  "id": "layered-hero",
+  "title": "Layered hero",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/marketing/layered-hero/Layered Hero - Pattern.md",
+  "html": "patterns/marketing/layered-hero/reference/layered-hero-reference.html",
+  "css": "patterns/marketing/layered-hero/reference/layered-hero.css",
+  "dependencies": [
+    "grid",
+    "button",
+    "image",
+    "link"
+  ],
+  "metadata": "patterns/marketing/layered-hero/layered-hero.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.color.feature-1",
+    "semantic.color.on-feature-1",
+    "semantic.display.hero",
+    "semantic.font.display",
+    "semantic.color.sticker",
+    "semantic.rotate.sticker",
+    "semantic.radius.feature"
+  ],
+  "schemaVersion": 1,
+  "order": 400,
+  "aliases": [
+    "layered campaign hero",
+    "product cutout hero",
+    "illustrated hero",
+    "color field hero"
+  ],
+  "summary": "Product cutout layered over a colour field with oversized display type, optional blob and sticker.",
+  "industries": [
+    "beverage",
+    "food",
+    "beauty",
+    "furniture",
+    "apparel",
+    "dtc"
+  ],
+  "mood": [
+    "bold",
+    "playful",
+    "campaign"
+  ],
+  "expressiveness": "signature",
+  "preview": {
+    "html": "patterns/marketing/layered-hero/reference/layered-hero-reference.html",
+    "variants": [
+      "type-behind-product",
+      "split-color-field",
+      "full-bleed-scene"
+    ],
+    "screenshots": "previews/qa/screenshots/layered-hero--{variant}--{brand}-{mode}.png"
+  }
+}

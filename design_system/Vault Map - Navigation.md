@@ -9,6 +9,7 @@ Discover IDs with `python3 tools/find.py QUERY`; use `tools/context.py` for stag
 | --- | --- |
 | `.agents/` | Six repository-scoped skills; activation only loads the selected workflow |
 | `adapters/` | [adapters/Platform Adapters - Overview.md](adapters/Platform%20Adapters%20-%20Overview.md) |
+| `archetypes/` | [archetypes/Archetypes - Library.md](archetypes/Archetypes%20-%20Library.md) |
 | `assets/` | Tailwind source, illustration and generated browser CSS |
 | `benchmarks/` | [benchmarks/Retrieval Benchmark - Guide.md](benchmarks/Retrieval%20Benchmark%20-%20Guide.md) |
 | `components/` | [components/Components - Library.md](components/Components%20-%20Library.md) |
@@ -31,7 +32,7 @@ Discover IDs with `python3 tools/find.py QUERY`; use `tools/context.py` for stag
 
 ## Reference submaps
 
-80 stable IDs; 53 in the ecommerce dependency closure. All IDs, including optional references, remain discoverable.
+92 stable IDs; 53 in the ecommerce dependency closure. All IDs, including optional references, remain discoverable.
 
 - [component / actions](navigation/Actions%20-%20Component%20Navigation.md)
 - [component / forms](navigation/Forms%20-%20Component%20Navigation.md)
@@ -47,6 +48,7 @@ Discover IDs with `python3 tools/find.py QUERY`; use `tools/context.py` for stag
 - [pattern / dashboards](navigation/Dashboards%20-%20Pattern%20Navigation.md)
 - [pattern / trust](navigation/Trust%20-%20Pattern%20Navigation.md)
 - [template / pages](navigation/Pages%20-%20Template%20Navigation.md)
+- [component / expressive](navigation/Expressive%20-%20Component%20Navigation.md)
 
 ## Source ownership
 

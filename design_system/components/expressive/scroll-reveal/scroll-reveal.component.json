@@ -1,0 +1,104 @@
+{
+  "id": "scroll-reveal",
+  "title": "Scroll reveal",
+  "kind": "component",
+  "category": "expressive",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/expressive/scroll-reveal/Scroll Reveal - Component.md",
+  "html": "components/expressive/scroll-reveal/reference/scroll-reveal-reference.html",
+  "css": "components/expressive/scroll-reveal/reference/scroll-reveal.css",
+  "js": "components/expressive/scroll-reveal/reference/scroll-reveal.js",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "reveal",
+      "type": "string",
+      "default": "rise",
+      "values": [
+        "rise",
+        "fade",
+        "scale"
+      ],
+      "attribute": "data-reveal"
+    },
+    {
+      "name": "stagger",
+      "type": "string",
+      "default": "false",
+      "values": [
+        "true",
+        "false"
+      ],
+      "attribute": "data-reveal-stagger"
+    }
+  ],
+  "states": [
+    "no-js",
+    "armed",
+    "revealed",
+    "reduced-motion",
+    "focus-within"
+  ],
+  "slots": [
+    "content"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-reveal-duration",
+      "default": "--ss-motion-reveal-duration",
+      "affects": "transition duration"
+    },
+    {
+      "variable": "--ss-reveal-distance",
+      "default": "--ss-motion-reveal-distance",
+      "affects": "rise distance"
+    },
+    {
+      "variable": "--ss-reveal-delay",
+      "default": "0ms",
+      "affects": "per-item delay; set by stagger groups"
+    }
+  ],
+  "commerceUse": [
+    "feature and benefit grids",
+    "lookbook and story sections",
+    "testimonial sets"
+  ],
+  "interactionSource": null,
+  "metadata": "components/expressive/scroll-reveal/scroll-reveal.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.motion.reveal-duration",
+    "semantic.motion.reveal-distance",
+    "semantic.motion.ease-emphasis",
+    "semantic.motion.personality"
+  ],
+  "schemaVersion": 1,
+  "order": 305,
+  "aliases": [
+    "reveal on scroll",
+    "entrance animation"
+  ],
+  "summary": "Progressive-enhancement entrance animation: content is fully visible without JS, and rises, fades or scales in on scroll only when motion is allowed.",
+  "industries": [
+    "any"
+  ],
+  "mood": [
+    "calm",
+    "playful",
+    "bold",
+    "editorial"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "components/expressive/scroll-reveal/reference/scroll-reveal-reference.html",
+    "variants": [
+      "rise",
+      "fade",
+      "scale",
+      "stagger"
+    ],
+    "screenshots": "previews/qa/screenshots/scroll-reveal--{variant}--{brand}-{mode}.png"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "rich-footer",
+  "title": "Rich footer",
+  "kind": "pattern",
+  "category": "marketing",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/marketing/rich-footer/Rich Footer - Pattern.md",
+  "html": "patterns/marketing/rich-footer/reference/rich-footer-reference.html",
+  "css": "patterns/marketing/rich-footer/reference/rich-footer.css",
+  "dependencies": [
+    "button",
+    "text-input",
+    "link"
+  ],
+  "metadata": "patterns/marketing/rich-footer/rich-footer.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.color.inverse",
+    "semantic.color.on-inverse",
+    "semantic.display.hero",
+    "semantic.shape.divider-height"
+  ],
+  "schemaVersion": 1,
+  "order": 405,
+  "aliases": [
+    "expressive footer",
+    "wordmark footer",
+    "brand footer"
+  ],
+  "summary": "Expressive inverse footer with an oversized wordmark, newsletter slot, labelled link columns, social links and a legal row; optional wave top edge.",
+  "industries": [
+    "all"
+  ],
+  "mood": [
+    "bold",
+    "playful",
+    "warm"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "patterns/marketing/rich-footer/reference/rich-footer-reference.html",
+    "variants": [
+      "wave-top"
+    ],
+    "screenshots": "previews/qa/screenshots/rich-footer--{variant}--{brand}-{mode}.png"
+  }
+}

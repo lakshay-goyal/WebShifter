@@ -37,5 +37,14 @@ img,svg,video { @apply [max-inline-size:100%]; } img { @apply block; @apply [blo
 .ss-demo-caption { @apply [font-size:var(--ss-type-small)]; @apply [color:var(--ss-color-text-muted)]; @apply [margin-block:var(--ss-space-3)_0]; }
 .ss-demo-variant--wide { @apply [grid-column:1_/_-1]; }
 code { @apply [font-family:var(--ss-font-mono)]; @apply [font-size:.85em]; @apply [background:var(--ss-color-surface-subtle)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border)]; @apply [border-radius:var(--ss-radius-small)]; @apply [padding:.08em_.32em]; @apply [overflow-wrap:anywhere]; }
+/* Display role: oversized marketing type. The class outranks the h1 clamp above, so display
+   headings are NOT capped at --ss-type-h1; size comes from the theme display scale (up to 12rem). */
+.ss-display { @apply [font-family:var(--ss-font-display)]; @apply [font-size:var(--ss-display-size,var(--ss-display-hero))]; @apply [font-weight:var(--ss-display-weight)]; @apply [line-height:var(--ss-display-leading)]; @apply [letter-spacing:calc(var(--ss-display-tracking)_*_1em)]; @apply [text-transform:var(--ss-display-transform)]; @apply [text-wrap:balance]; @apply [overflow-wrap:break-word]; @apply [hyphens:manual]; @apply [margin-block:0_var(--ss-space-4)]; }
+.ss-display[data-size="section"] { --ss-display-size: var(--ss-display-section); }
+.ss-display[data-size="feature"] { --ss-display-size: var(--ss-display-feature); }
+.ss-display[data-size="hero"] { --ss-display-size: var(--ss-display-hero); }
+/* Grain/noise texture overlay; strength comes from --ss-texture-grain (0 disables it). */
+.ss-grain { @apply relative; @apply [isolation:isolate]; }
+.ss-grain::after { content: ""; @apply absolute; @apply [inset:0]; @apply [pointer-events:none]; @apply [z-index:1]; @apply [opacity:var(--ss-texture-grain)]; @apply [mix-blend-mode:multiply]; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { @apply [animation:none]!; @apply [transition:none]!; @apply [scroll-behavior:auto]!; } }
 @media (forced-colors: active) { button,input,select,textarea { @apply [border:1px_solid_ButtonText]; } }

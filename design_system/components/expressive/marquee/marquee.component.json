@@ -1,0 +1,142 @@
+{
+  "id": "marquee",
+  "title": "Marquee",
+  "kind": "component",
+  "category": "expressive",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/expressive/marquee/Marquee - Component.md",
+  "html": "components/expressive/marquee/reference/marquee-reference.html",
+  "css": "components/expressive/marquee/reference/marquee.css",
+  "js": "components/expressive/marquee/reference/marquee.js",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "mode",
+      "type": "string",
+      "default": "static",
+      "values": [
+        "static",
+        "scroll",
+        "motion"
+      ],
+      "attribute": "data-mode"
+    },
+    {
+      "name": "tone",
+      "type": "string",
+      "default": "muted",
+      "values": [
+        "surface",
+        "muted",
+        "brand",
+        "inverse",
+        "feature-1",
+        "feature-3"
+      ],
+      "attribute": "data-tone"
+    }
+  ],
+  "states": [
+    "static",
+    "running",
+    "paused",
+    "reduced-motion",
+    "no-js",
+    "single-item"
+  ],
+  "slots": [
+    "item",
+    "glyph",
+    "toggle"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-marquee-duration",
+      "default": "--ss-motion-marquee-duration",
+      "affects": "loop duration"
+    },
+    {
+      "variable": "--ss-marquee-gap",
+      "default": "--ss-space-8",
+      "affects": "gap between items"
+    },
+    {
+      "variable": "--ss-marquee-background",
+      "default": "tone",
+      "affects": "fill"
+    },
+    {
+      "variable": "--ss-marquee-color",
+      "default": "tone",
+      "affects": "ink"
+    },
+    {
+      "variable": "--ss-marquee-font",
+      "default": "--ss-font-heading",
+      "affects": "item font"
+    },
+    {
+      "variable": "--ss-marquee-font-size",
+      "default": "--ss-type-small",
+      "affects": "item size"
+    },
+    {
+      "variable": "--ss-marquee-block-padding",
+      "default": "--ss-space-3",
+      "affects": "block padding"
+    },
+    {
+      "variable": "--ss-marquee-inline-padding",
+      "default": "--ss-space-4",
+      "affects": "inline padding"
+    }
+  ],
+  "commerceUse": [
+    "verified benefit and claim ribbons under heroes",
+    "free-delivery and returns reassurance",
+    "stockist or press mentions"
+  ],
+  "interactionSource": null,
+  "metadata": "components/expressive/marquee/marquee.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.motion.marquee-duration",
+    "semantic.color.action",
+    "semantic.color.on-action",
+    "semantic.color.inverse",
+    "semantic.color.on-inverse",
+    "semantic.color.feature-1",
+    "semantic.color.on-feature-1"
+  ],
+  "schemaVersion": 1,
+  "order": 304,
+  "aliases": [
+    "ticker",
+    "ribbon",
+    "scrolling banner",
+    "benefit ribbon"
+  ],
+  "summary": "Benefit or claim ribbon: static wrapping row by default, user-scrollable row, or opt-in autoplay with a visible pause control and reduced-motion fallback.",
+  "industries": [
+    "beverage",
+    "food",
+    "beauty",
+    "apparel",
+    "any"
+  ],
+  "mood": [
+    "playful",
+    "bold"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "components/expressive/marquee/reference/marquee-reference.html",
+    "variants": [
+      "static",
+      "scroll",
+      "motion"
+    ],
+    "screenshots": "previews/qa/screenshots/marquee--{variant}--{brand}-{mode}.png"
+  }
+}

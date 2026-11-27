@@ -156,6 +156,42 @@
       },
       "rating-ink": {
         "$value": "{palette.gold-bright}"
+      },
+      "feature-1": {
+        "$value": "{palette.night-feature-1}"
+      },
+      "on-feature-1": {
+        "$value": "{palette.night-text}"
+      },
+      "feature-2": {
+        "$value": "{palette.night-feature-2}"
+      },
+      "on-feature-2": {
+        "$value": "{palette.night-text}"
+      },
+      "feature-3": {
+        "$value": "{palette.night-feature-3}"
+      },
+      "on-feature-3": {
+        "$value": "{palette.night-text}"
+      },
+      "feature-4": {
+        "$value": "{palette.night-feature-4}"
+      },
+      "on-feature-4": {
+        "$value": "{palette.night}"
+      },
+      "sticker": {
+        "$value": "{palette.gold-bright}"
+      },
+      "on-sticker": {
+        "$value": "{palette.night}"
+      },
+      "inverse": {
+        "$value": "{palette.night-text}"
+      },
+      "on-inverse": {
+        "$value": "{palette.night}"
       }
     }
   }

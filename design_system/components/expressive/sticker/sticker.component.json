@@ -1,0 +1,123 @@
+{
+  "id": "sticker",
+  "title": "Sticker",
+  "kind": "component",
+  "category": "expressive",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/expressive/sticker/Sticker - Component.md",
+  "html": "components/expressive/sticker/reference/sticker-reference.html",
+  "css": "components/expressive/sticker/reference/sticker.css",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "pill",
+      "values": [
+        "pill",
+        "circle",
+        "burst"
+      ],
+      "attribute": "data-variant"
+    },
+    {
+      "name": "position",
+      "type": "string",
+      "default": "inline",
+      "values": [
+        "inline",
+        "top-start",
+        "top-end"
+      ],
+      "attribute": "data-position"
+    }
+  ],
+  "states": [
+    "default",
+    "on-media",
+    "long-label",
+    "forced-colors"
+  ],
+  "slots": [
+    "label",
+    "burst"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-sticker-background",
+      "default": "--ss-color-sticker",
+      "affects": "fill"
+    },
+    {
+      "variable": "--ss-sticker-color",
+      "default": "--ss-color-on-sticker",
+      "affects": "label ink"
+    },
+    {
+      "variable": "--ss-sticker-rotate",
+      "default": "--ss-rotate-sticker",
+      "affects": "tilt in degrees (number)"
+    },
+    {
+      "variable": "--ss-sticker-radius",
+      "default": "--ss-radius-sticker",
+      "affects": "pill radius"
+    },
+    {
+      "variable": "--ss-sticker-size",
+      "default": "5.5rem / 6.5rem",
+      "affects": "circle/burst diameter"
+    },
+    {
+      "variable": "--ss-sticker-font-size",
+      "default": "--ss-type-small",
+      "affects": "label size"
+    }
+  ],
+  "commerceUse": [
+    "limited-edition and new-flavour flags",
+    "claim callouts in heroes",
+    "bundle or subscribe-and-save highlights"
+  ],
+  "interactionSource": null,
+  "metadata": "components/expressive/sticker/sticker.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.color.sticker",
+    "semantic.color.on-sticker",
+    "semantic.radius.sticker",
+    "semantic.rotate.sticker",
+    "semantic.font.display"
+  ],
+  "schemaVersion": 1,
+  "order": 303,
+  "aliases": [
+    "badge burst",
+    "starburst",
+    "promo sticker"
+  ],
+  "summary": "Tilted promo sticker (pill, circle or starburst) for short merchandising flags like Limited edition or New, using the sticker colour pair and theme tilt.",
+  "industries": [
+    "beverage",
+    "food",
+    "beauty",
+    "apparel",
+    "any"
+  ],
+  "mood": [
+    "playful",
+    "bold"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "components/expressive/sticker/reference/sticker-reference.html",
+    "variants": [
+      "pill",
+      "circle",
+      "burst",
+      "on-media"
+    ],
+    "screenshots": "previews/qa/screenshots/sticker--{variant}--{brand}-{mode}.png"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "shape-divider",
+  "title": "Shape divider",
+  "kind": "component",
+  "category": "expressive",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/expressive/shape-divider/Shape Divider - Component.md",
+  "html": "components/expressive/shape-divider/reference/shape-divider-reference.html",
+  "css": "components/expressive/shape-divider/reference/shape-divider.css",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "shape",
+      "type": "string",
+      "default": "wave",
+      "values": [
+        "wave",
+        "drip",
+        "zigzag",
+        "curve",
+        "slant",
+        "scallop"
+      ],
+      "attribute": "data-shape"
+    },
+    {
+      "name": "size",
+      "type": "string",
+      "default": "theme",
+      "values": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "attribute": "data-size"
+    },
+    {
+      "name": "flip",
+      "type": "string",
+      "default": "false",
+      "values": [
+        "true",
+        "false"
+      ],
+      "attribute": "data-flip"
+    },
+    {
+      "name": "mirror",
+      "type": "string",
+      "default": "false",
+      "values": [
+        "true",
+        "false"
+      ],
+      "attribute": "data-mirror"
+    }
+  ],
+  "states": [
+    "default",
+    "flipped",
+    "mirrored",
+    "forced-colors"
+  ],
+  "slots": [
+    "svg path"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-shape-divider-size",
+      "default": "--ss-shape-divider-height",
+      "affects": "edge height"
+    },
+    {
+      "variable": "--ss-shape-divider-from",
+      "default": "transparent",
+      "affects": "backdrop = previous section colour"
+    },
+    {
+      "variable": "--ss-shape-divider-color",
+      "default": "currentColor",
+      "affects": "fill = next section colour"
+    }
+  ],
+  "commerceUse": [
+    "hero-to-benefits band transitions",
+    "colour-blocked product sections",
+    "footer top edges"
+  ],
+  "interactionSource": null,
+  "metadata": "components/expressive/shape-divider/shape-divider.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.shape.divider-height",
+    "semantic.shape.divider",
+    "shape.path.wave",
+    "shape.path.drip",
+    "shape.path.zigzag",
+    "shape.path.curve",
+    "shape.path.slant",
+    "shape.path.scallop"
+  ],
+  "schemaVersion": 1,
+  "order": 301,
+  "aliases": [
+    "wavy divider",
+    "wave divider",
+    "section edge",
+    "organic divider"
+  ],
+  "summary": "Organic inline-SVG section edge (wave, drip, zigzag, curve, slant, scallop) that hands one colour block to the next.",
+  "industries": [
+    "any",
+    "beverage",
+    "food",
+    "beauty",
+    "apparel",
+    "furniture"
+  ],
+  "mood": [
+    "playful",
+    "bold",
+    "calm"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "components/expressive/shape-divider/reference/shape-divider-reference.html",
+    "variants": [
+      "wave",
+      "drip",
+      "zigzag",
+      "curve",
+      "slant",
+      "scallop"
+    ],
+    "screenshots": "previews/qa/screenshots/shape-divider--{variant}--{brand}-{mode}.png"
+  }
+}

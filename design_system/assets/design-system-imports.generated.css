@@ -76,3 +76,15 @@
 @import "../templates/account-page/reference/account-page.css";
 @import "../templates/order-confirmation-page/reference/order-confirmation-page.css";
 @import "../templates/checkout-handoff/reference/checkout-handoff.css";
+@import "../components/expressive/display-heading/reference/display-heading.css";
+@import "../components/expressive/shape-divider/reference/shape-divider.css";
+@import "../components/expressive/blob/reference/blob.css";
+@import "../components/expressive/sticker/reference/sticker.css";
+@import "../components/expressive/marquee/reference/marquee.css";
+@import "../components/expressive/scroll-reveal/reference/scroll-reveal.css";
+@import "../patterns/marketing/layered-hero/reference/layered-hero.css";
+@import "../patterns/commerce/color-block-card/reference/color-block-card.css";
+@import "../patterns/commerce/category-carousel/reference/category-carousel.css";
+@import "../patterns/commerce/variant-showcase/reference/variant-showcase.css";
+@import "../patterns/marketing/testimonial-set/reference/testimonial-set.css";
+@import "../patterns/marketing/rich-footer/reference/rich-footer.css";

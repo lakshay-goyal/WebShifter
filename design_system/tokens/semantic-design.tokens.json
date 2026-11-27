@@ -78,6 +78,42 @@
       },
       "rating-star": {
         "$value": "{palette.gold-star}"
+      },
+      "feature-1": {
+        "$value": "{palette.soft}"
+      },
+      "on-feature-1": {
+        "$value": "{palette.ink}"
+      },
+      "feature-2": {
+        "$value": "{palette.mint}"
+      },
+      "on-feature-2": {
+        "$value": "{palette.ink}"
+      },
+      "feature-3": {
+        "$value": "{palette.gold-soft}"
+      },
+      "on-feature-3": {
+        "$value": "{palette.ink}"
+      },
+      "feature-4": {
+        "$value": "{palette.green}"
+      },
+      "on-feature-4": {
+        "$value": "{palette.white}"
+      },
+      "sticker": {
+        "$value": "{palette.gold-star}"
+      },
+      "on-sticker": {
+        "$value": "{palette.ink}"
+      },
+      "inverse": {
+        "$value": "{palette.ink}"
+      },
+      "on-inverse": {
+        "$value": "{palette.white}"
       }
     },
     "font": {
@@ -89,6 +125,9 @@
       },
       "mono": {
         "$value": "{family.mono}"
+      },
+      "display": {
+        "$value": "{family.display}"
       }
     },
     "radius": {
@@ -100,6 +139,15 @@
       },
       "overlay": {
         "$value": "{radius.large}"
+      },
+      "feature": {
+        "$value": "{radius.xl}"
+      },
+      "media": {
+        "$value": "{radius.large}"
+      },
+      "sticker": {
+        "$value": "{radius.pill}"
       }
     },
     "control": {
@@ -138,6 +186,86 @@
     "card": {
       "padding": {
         "$value": "{space.6}"
+      }
+    },
+    "display": {
+      "hero": {
+        "$value": "{display.l}"
+      },
+      "section": {
+        "$value": "{display.s}"
+      },
+      "feature": {
+        "$value": "{display.m}"
+      },
+      "weight": {
+        "$value": "{weight.bold}"
+      },
+      "leading": {
+        "$value": "{leading.display}"
+      },
+      "tracking": {
+        "$value": "{display-tracking.normal}"
+      },
+      "transform": {
+        "$type": "keyword",
+        "$value": "none"
+      }
+    },
+    "shape": {
+      "divider-height": {
+        "$value": "{shape.divider.m}"
+      },
+      "divider": {
+        "$type": "keyword",
+        "$value": "curve"
+      }
+    },
+    "illustration": {
+      "stroke": {
+        "$value": "{illustration.stroke.regular}"
+      },
+      "style": {
+        "$value": "{illustration.style.outline-flat}"
+      }
+    },
+    "texture": {
+      "grain": {
+        "$value": "{texture.grain.none}"
+      },
+      "frequency": {
+        "$value": "{texture.frequency.fine}"
+      }
+    },
+    "rotate": {
+      "sticker": {
+        "$value": "{rotate.subtle}"
+      },
+      "card": {
+        "$value": "{rotate.none}"
+      }
+    },
+    "motion": {
+      "personality": {
+        "$value": "{motion.personality.calm}"
+      },
+      "ease": {
+        "$value": "{ease.standard}"
+      },
+      "ease-emphasis": {
+        "$value": "{ease.calm}"
+      },
+      "duration": {
+        "$value": "{duration.normal}"
+      },
+      "reveal-duration": {
+        "$value": "{duration.reveal}"
+      },
+      "reveal-distance": {
+        "$value": "{space.6}"
+      },
+      "marquee-duration": {
+        "$value": "{duration.marquee}"
       }
     }
   }

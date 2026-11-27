@@ -1,0 +1,13 @@
+/* Component: Scroll reveal. Hidden state exists only after JS arms it AND motion is allowed. */
+.ss-reveal { @apply [min-inline-size:0]; }
+@media (prefers-reduced-motion: no-preference) {
+  .ss-reveal[data-reveal-armed] { transition: opacity var(--ss-reveal-duration,var(--ss-motion-reveal-duration)) var(--ss-motion-ease-emphasis), transform var(--ss-reveal-duration,var(--ss-motion-reveal-duration)) var(--ss-motion-ease-emphasis); transition-delay: var(--ss-reveal-delay,0ms); }
+  .ss-reveal[data-reveal-armed]:not([data-revealed]) { opacity: 0; }
+  .ss-reveal[data-reveal-armed][data-reveal="rise"]:not([data-revealed]), .ss-reveal[data-reveal-armed]:not([data-reveal]):not([data-revealed]) { transform: translateY(var(--ss-reveal-distance,var(--ss-motion-reveal-distance))); }
+  .ss-reveal[data-reveal-armed][data-reveal="scale"]:not([data-revealed]) { transform: scale(.94); }
+  .ss-reveal[data-reveal-armed]:focus-within { opacity: 1; transform: none; transition-delay: 0ms; }
+}
+.ss-reveal-grid { @apply grid; @apply [gap:var(--ss-space-4)]; @apply [grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))]; }
+.ss-reveal-card { @apply [padding:var(--ss-space-6)]; @apply [border-radius:var(--ss-radius-feature)]; @apply [background:var(--ss-color-feature-1)]; @apply [color:var(--ss-color-on-feature-1)]; }
+.ss-reveal-card > * { @apply [margin-block:0_var(--ss-space-2)]; }
+.ss-reveal-card a { @apply [color:inherit]; @apply [text-decoration-thickness:.08em]; }

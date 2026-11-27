@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "beverage",
+  "title": "Beverage and functional drinks",
+  "summary": "Loud, flavour-led DTC drinks: can or bottle cutouts over saturated colour fields, oversized display type, benefit marquees, flavour showcases, stickers and wavy dividers.",
+  "aliases": ["drinks", "sparkling water", "juice", "soda", "coffee", "tea", "functional drinks", "kombucha", "energy drinks"],
+  "industries": ["beverage", "food-and-drink", "cpg"],
+  "mood": ["loud", "playful", "fresh", "saturated", "energetic"],
+  "expressiveness": "signature",
+  "tokenPreset": {
+    "theme": "bold-dtc",
+    "overrides": {
+      "semantic.display.hero": "{display.2xl}",
+      "semantic.color.feature-1": "One field colour per flavour, sampled from the can/label; on-feature ink at 4.5:1",
+      "semantic.shape.divider": "wave (or drip for juice/smoothie brands)",
+      "semantic.rotate.sticker": "{rotate.tilt}",
+      "semantic.font.display": "The brand's licensed display face; condensed or chunky custom type is the brand"
+    },
+    "rationale": "Drinks sell on flavour and personality; colour per flavour, packaging cutouts and display type at poster scale do the work. Use playful-pop instead for pastel, illustrated brands."
+  },
+  "pages": {
+    "home": [
+      {"id": "hero", "uses": ["layered-hero", "display-heading", "sticker", "button"], "intent": "Can or bottle cutout over a flavour colour field with poster-scale type.", "content": ["packaging cutout", "display headline", "one-line promise", "shop action", "optional sticker (new flavour, verified claim)"], "art_direction": "Pack breaks the type; fruit/ingredient cutouts scattered at the edges; wave divider into the marquee."},
+      {"id": "benefits", "uses": ["marquee", "shape-divider"], "intent": "Ingredient/benefit claims as a ribbon.", "content": ["verified claims: sugar, calories, caffeine, vegan"], "art_direction": "Black or flavour band, icon separators; static unless motion approved."},
+      {"id": "flavours", "uses": ["variant-showcase", "color-block-card"], "intent": "Choose a flavour by colour.", "content": ["flavour name", "pack cutout", "tasting note", "price / pack size", "add to cart"], "art_direction": "One colour-block card per flavour in its own field colour; hover/focus lifts the can."},
+      {"id": "bundle", "uses": ["color-block-card", "purchase-panel"], "intent": "Variety pack or subscription offer.", "content": ["bundle contents", "one-time vs subscribe pricing (real)", "action"], "art_direction": "Wide card with all cans fanned; subscribe-and-save radio cards."},
+      {"id": "reviews", "uses": ["testimonial-set"], "intent": "Social proof with personality.", "content": ["genuine reviews or press quotes with permission"], "art_direction": "Tilted cards on a pink/sun field with spot illustrations."},
+      {"id": "footer", "uses": ["rich-footer", "shape-divider"], "intent": "Store locator, socials, newsletter.", "content": ["stockists link", "socials", "provider-owned newsletter"], "art_direction": "Drip or wave into a black footer with a giant wordmark."}
+    ],
+    "collection": [
+      {"id": "header", "uses": ["display-heading", "marquee"], "intent": "Shop all with a loud header.", "content": ["title", "benefit ribbon"], "art_direction": "Short field band with display type."},
+      {"id": "grid", "uses": ["product-grid", "color-block-card"], "intent": "Flavours as colour tiles.", "content": ["live products", "pack size", "price"], "art_direction": "Field colour per product image tile, pack centred."}
+    ],
+    "product": [
+      {"id": "purchase", "uses": ["media-gallery", "purchase-panel", "sticker"], "intent": "Flavour PDP with subscribe option.", "content": ["pack images", "pack size options", "one-time / subscribe pricing", "nutrition facts"], "art_direction": "Gallery on the flavour field; nutrition panel as a real table."},
+      {"id": "ingredients", "uses": ["bespoke:ingredient-orbit", "list"], "intent": "Ingredient callouts around the pack.", "content": ["verified ingredients and amounts", "list fallback"], "art_direction": "Circular callout badges with leader lines (see BTR-style ingredient bubbles)."},
+      {"id": "more-flavours", "uses": ["category-carousel", "color-block-card"], "intent": "Cross-sell other flavours.", "content": ["live products"], "art_direction": "Horizontal colour-block rail."}
+    ]
+  },
+  "imagery": {
+    "brief": "Packaging hero cutouts, ingredient cutouts, hands holding cans, splash and condensation macro; saturated fields matching each flavour.",
+    "shots": ["front cutout per flavour", "three-quarter cutout", "hand-held in daylight", "ingredient cutouts (fruit, herbs)", "pour / splash"],
+    "avoid": ["generic stock fruit bowls", "pack renders that misspell the label", "pastel-washing a loud brand"]
+  },
+  "copy": {
+    "tone": "Cheeky, punchy, short.",
+    "voice": ["two- to four-word headlines", "verbs and taste words", "one joke per section at most"],
+    "do": ["lead with flavour and the one big claim", "keep nutrition claims verified and regulated wording"],
+    "dont": ["make health claims without approval", "write paragraphs on the home page"],
+    "sample_headlines": ["Sip better. Live fresher.", "Find your flavour.", "Zero sugar. All fizz."]
+  },
+  "references": {
+    "note": "Art-direction references only; re-crawl and verify before citing, never copy assets or copy.",
+    "sites": [
+      {"name": "Olipop", "url": "https://drinkolipop.com", "why": "Flavour-coded colour fields, can cutouts and playful type."},
+      {"name": "Aura Bora", "url": "https://aurabora.com", "why": "Illustrated pastel world, stickers, marquee of benefits, colour-block flavour cards."},
+      {"name": "Liquid Death", "url": "https://liquiddeath.com", "why": "Maximal brand voice and poster-scale display typography."}
+    ]
+  },
+  "compositionRecipe": {
+    "source": "boilerplate/shopify-boilerplate/packages/components/contracts/composition-recipes.json",
+    "recipe": "playful-campaign",
+    "kitSections": [
+      {"section": "hero", "kit": {"family": "hero", "variant": "split"}},
+      {"section": "benefits", "kit": {"family": "marquee", "variant": "static"}},
+      {"section": "flavours", "kit": {"family": "collection_grid", "variant": "mosaic"}},
+      {"section": "bundle", "kit": {"family": "campaign", "variant": "overlay"}},
+      {"section": "reviews", "kit": {"family": "reviews_section", "variant": "cards"}},
+      {"section": "footer", "kit": null}
+    ]
+  },
+  "accessibility": [
+    "Flavour colour fields must keep on-feature text at 4.5:1; never set white text on light fruit colours.",
+    "Marquees are static by default; any motion is pausable and stops under prefers-reduced-motion.",
+    "Stickers are decorative unless they state a claim; claim stickers need real text, not text baked into images.",
+    "Nutrition information is an HTML table, not an image."
+  ],
+  "antiPatterns": [
+    "One brand colour for every flavour.",
+    "Neutral grid of white product tiles.",
+    "Autoplaying marquees with no pause control."
+  ]
+}

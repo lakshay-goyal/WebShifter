@@ -1,0 +1,50 @@
+{
+  "id": "category-carousel",
+  "title": "Category carousel",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/commerce/category-carousel/Category Carousel - Pattern.md",
+  "html": "patterns/commerce/category-carousel/reference/category-carousel-reference.html",
+  "css": "patterns/commerce/category-carousel/reference/category-carousel.css",
+  "js": "patterns/commerce/category-carousel/reference/category-carousel.js",
+  "dependencies": [
+    "link",
+    "image"
+  ],
+  "metadata": "patterns/commerce/category-carousel/category-carousel.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.color.feature-1",
+    "semantic.color.on-feature-1",
+    "semantic.radius.feature",
+    "semantic.display.section"
+  ],
+  "schemaVersion": 1,
+  "order": 402,
+  "aliases": [
+    "category rail",
+    "collection carousel",
+    "shop by category",
+    "category slider"
+  ],
+  "summary": "Scroll-snap rail of colour category tiles with native scrolling and optional previous/next buttons that disable at the ends.",
+  "industries": [
+    "all"
+  ],
+  "mood": [
+    "bold",
+    "playful",
+    "neutral"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "patterns/commerce/category-carousel/reference/category-carousel-reference.html",
+    "variants": [
+      "tiles",
+      "circles"
+    ],
+    "screenshots": "previews/qa/screenshots/category-carousel--{variant}--{brand}-{mode}.png"
+  }
+}

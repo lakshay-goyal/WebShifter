@@ -1,0 +1,13 @@
+/* Component: Display heading. Builds on the foundation .ss-display role (not capped at --ss-type-h1). */
+.ss-display-heading { @apply [display:block]; @apply [max-inline-size:100%]; @apply [color:var(--ss-display-heading-color,inherit)]; }
+.ss-display-heading-line { @apply [display:block]; }
+.ss-display-heading[data-variant="stacked"] .ss-display-heading-line:nth-child(2) { @apply [padding-inline-start:var(--ss-display-heading-indent,min(1.2em,12vw))]; }
+.ss-display-heading[data-variant="stacked"] .ss-display-heading-line:nth-child(3) { @apply [padding-inline-start:calc(var(--ss-display-heading-indent,min(1.2em,12vw))_/_2)]; }
+.ss-display-heading-accent { @apply [color:var(--ss-display-heading-accent,var(--ss-color-action))]; }
+.ss-display-heading-outline { @apply [color:var(--ss-display-heading-color,var(--ss-color-text))]; }
+@supports (-webkit-text-stroke: 1px currentColor) { .ss-display-heading-outline { @apply [color:transparent]; @apply [-webkit-text-stroke:max(1.5px,_.03em)_var(--ss-display-heading-stroke,var(--ss-color-text))]; @apply [paint-order:stroke_fill]; } }
+@media (forced-colors: active) { .ss-display-heading-outline { @apply [color:CanvasText]; @apply [-webkit-text-stroke:0]; } }
+.ss-display-heading-media { @apply grid; @apply [min-inline-size:0]; @apply [border-radius:var(--ss-radius-media)]; @apply overflow-hidden; @apply [background:var(--ss-color-feature-1)]; }
+.ss-display-heading-media > img { @apply [grid-area:1/1]; @apply [inline-size:100%]; @apply [block-size:100%]; @apply [min-block-size:16rem]; @apply [object-fit:cover]; }
+.ss-display-heading-media > .ss-display-heading { @apply [grid-area:1/1]; @apply [align-self:end]; @apply [margin:0]; @apply [padding:var(--ss-space-6)]; }
+.ss-display-heading-band { @apply [background:var(--ss-color-inverse)]; @apply [color:var(--ss-color-on-inverse)]; @apply [padding-inline:.12em]; @apply [box-decoration-break:clone]; @apply [-webkit-box-decoration-break:clone]; }

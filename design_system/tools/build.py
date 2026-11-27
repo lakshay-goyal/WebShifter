@@ -43,6 +43,21 @@ def encode(value,kind):
     if kind=='cubicBezier':
         if len(value)!=4: raise ValueError('Invalid easing')
         return f'cubic-bezier({", ".join(map(str,value))})'
+    if kind=='fluidDimension':
+        # Agency extension to the DTCG subset: a clamp() display size.
+        # {"min": dimension, "preferred": {"value": n, "unit": "vw"}, "offset"?: dimension, "max": dimension}
+        low=encode(value['min'],'dimension');high=encode(value['max'],'dimension');pref=value['preferred']
+        if pref.get('unit')!='vw' or not isinstance(pref.get('value'),(int,float)) or not 0<pref['value']<=40:raise ValueError('Invalid fluid preferred value')
+        middle=f'{pref["value"]}vw'+(' + '+encode(value['offset'],'dimension') if value.get('offset') else '')
+        return f'clamp({low}, {middle}, {high})'
+    if kind=='keyword':
+        # Agency extension: a CSS identifier (style hint), e.g. calm | bouncy | snappy.
+        if not isinstance(value,str) or not re.fullmatch(r'[a-z][a-z0-9-]*',value):raise ValueError('Invalid keyword')
+        return value
+    if kind=='svgPath':
+        # Agency extension: SVG path data for inline shapes; emitted as a CSS string.
+        if not isinstance(value,str) or not re.fullmatch(r'[MmLlHhVvCcSsQqTtAaZz0-9 ,.\-]+',value):raise ValueError('Invalid SVG path data')
+        return json.dumps(value)
     if kind=='shadow':
         return ' '.join([encode(value[k],'dimension') for k in ('offsetX','offsetY','blur','spread')]+[encode(value['color'],'color')])
     raise ValueError('Unsupported type: '+str(kind))

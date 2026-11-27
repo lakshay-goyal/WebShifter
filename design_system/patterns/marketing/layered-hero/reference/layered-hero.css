@@ -1,0 +1,48 @@
+/* Pattern: Layered hero. A solid colour field carries the text (feature/on-feature contrast pair);
+   product cutouts, blobs and stickers layer on top. Copy never sits directly on photography. */
+.ss-layered-hero { --ss-lh-field:var(--ss-color-feature-1); --ss-lh-ink:var(--ss-color-on-feature-1); @apply relative; @apply grid; @apply [gap:var(--ss-space-6)]; @apply [isolation:isolate]; @apply [overflow:clip]; @apply [min-inline-size:0]; @apply [padding:clamp(var(--ss-space-6),5vw,var(--ss-space-16))_clamp(var(--ss-space-4),4vw,var(--ss-space-12))]; @apply [border-radius:var(--ss-radius-feature)]; @apply [background:var(--ss-lh-field)]; @apply [color:var(--ss-lh-ink)]; }
+.ss-layered-hero[data-tone="2"], .ss-layered-hero-panel[data-tone="2"] { --ss-lh-field:var(--ss-color-feature-2); --ss-lh-ink:var(--ss-color-on-feature-2); }
+.ss-layered-hero[data-tone="3"], .ss-layered-hero-panel[data-tone="3"] { --ss-lh-field:var(--ss-color-feature-3); --ss-lh-ink:var(--ss-color-on-feature-3); }
+.ss-layered-hero[data-tone="4"], .ss-layered-hero-panel[data-tone="4"] { --ss-lh-field:var(--ss-color-feature-4); --ss-lh-ink:var(--ss-color-on-feature-4); }
+.ss-layered-hero-panel[data-tone="1"] { --ss-lh-field:var(--ss-color-feature-1); --ss-lh-ink:var(--ss-color-on-feature-1); }
+.ss-layered-hero * { @apply [min-inline-size:0]; }
+.ss-layered-hero-eyebrow { @apply [margin:0]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [letter-spacing:.12em]; @apply uppercase; }
+.ss-layered-hero-title { @apply [color:inherit]; @apply [margin:0]; }
+.ss-layered-hero-description { @apply [margin:0]; @apply [max-inline-size:36rem]; @apply [font-size:var(--ss-type-lead)]; }
+.ss-layered-hero-copy { @apply relative; @apply [z-index:2]; @apply grid; @apply [gap:var(--ss-space-4)]; @apply [align-content:center]; @apply [justify-items:start]; }
+.ss-layered-hero-actions { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-4)]; }
+/* Inverse pill: ink on field and field on ink reuse the same guaranteed contrast pair. */
+.ss-layered-hero-action { --ss-button-background:var(--ss-lh-ink); --ss-button-color:var(--ss-lh-field); --ss-button-background-hover:var(--ss-lh-ink); --ss-button-radius:var(--ss-radius-pill); --ss-button-padding-x:var(--ss-space-6); }
+.ss-layered-hero-link { @apply [color:inherit]; @apply [font-weight:var(--ss-weight-strong)]; @apply underline; @apply [text-underline-offset:.25em]; }
+.ss-layered-hero-link:hover { @apply [color:inherit]; @apply [text-decoration-thickness:2px]; }
+.ss-layered-hero :focus-visible { @apply [outline-color:var(--ss-lh-ink)]; }
+.ss-layered-hero-media, .ss-layered-hero-panel { @apply relative; @apply grid; @apply [place-items:center]; @apply [margin:0]; }
+.ss-layered-hero-media > *, .ss-layered-hero-panel > * { @apply [grid-area:1_/_1]; }
+.ss-layered-hero-blob { @apply [inline-size:min(100%,30rem)]; @apply [block-size:auto]; @apply [fill:color-mix(in_srgb,var(--ss-lh-ink)_14%,transparent)]; @apply [z-index:0]; }
+.ss-layered-hero-product { @apply relative; @apply [z-index:1]; @apply [inline-size:min(100%,26rem)]; @apply [block-size:auto]; @apply [aspect-ratio:4_/_3]; @apply [object-fit:contain]; @apply [transform:rotate(calc(var(--ss-rotate-card)_*_1deg))]; @apply [filter:drop-shadow(0_1.5rem_1.5rem_color-mix(in_srgb,var(--ss-lh-ink)_22%,transparent))]; }
+.ss-layered-hero-sticker { @apply relative; @apply [z-index:2]; @apply [align-self:start]; @apply [justify-self:end]; @apply grid; @apply [place-content:center]; @apply [inline-size:clamp(5rem,14vw,7rem)]; @apply [aspect-ratio:1]; @apply [margin:0]; @apply [padding:var(--ss-space-2)]; @apply [border-radius:var(--ss-radius-sticker)]; @apply [background:var(--ss-color-sticker)]; @apply [color:var(--ss-color-on-sticker)]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-bold)]; @apply [line-height:1.1]; @apply [text-align:center]; @apply [text-transform:uppercase]; @apply [transform:rotate(calc(var(--ss-rotate-sticker)_*_1deg))]; @apply [box-shadow:var(--ss-shadow-subtle)]; }
+.ss-layered-hero-sticker > span { @apply block; @apply [font-size:var(--ss-type-h3)]; @apply [font-family:var(--ss-font-display)]; @apply [font-weight:var(--ss-display-weight)]; }
+
+/* Variant: type behind product. Display title and product share one grid cell. */
+.ss-layered-hero[data-variant="type-behind-product"] { @apply [justify-items:center]; @apply [text-align:center]; }
+.ss-layered-hero[data-variant="type-behind-product"] .ss-layered-hero-stage { @apply grid; @apply [inline-size:100%]; @apply [justify-items:center]; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; }
+.ss-layered-hero[data-variant="type-behind-product"] .ss-layered-hero-title { @apply [z-index:0]; @apply [max-inline-size:100%]; }
+.ss-layered-hero[data-variant="type-behind-product"] .ss-layered-hero-media { @apply [inline-size:min(100%,34rem)]; @apply [margin-block-start:calc(var(--ss-display-hero)_*_-0.55)]; }
+.ss-layered-hero[data-variant="type-behind-product"] .ss-layered-hero-copy { @apply [justify-items:center]; }
+.ss-layered-hero[data-variant="type-behind-product"] .ss-layered-hero-actions { @apply [justify-content:center]; }
+
+/* Variant: split colour field. Copy on the main field, product on a second contrasting panel. */
+.ss-layered-hero[data-variant="split-color-field"] { @apply [grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))]; @apply [align-items:stretch]; }
+.ss-layered-hero[data-variant="split-color-field"] .ss-layered-hero-panel { @apply [padding:var(--ss-space-6)]; @apply [border-radius:var(--ss-radius-feature)]; @apply [background:var(--ss-lh-field)]; @apply [color:var(--ss-lh-ink)]; @apply [min-block-size:16rem]; }
+
+/* Variant: full-bleed scene. Photography fills the section; copy sits on a solid field panel. */
+.ss-layered-hero[data-variant="full-bleed-scene"] { @apply [padding:0]; @apply [background:var(--ss-color-surface-subtle)]; @apply [min-block-size:clamp(24rem,60vw,40rem)]; @apply [align-items:end]; }
+.ss-layered-hero-scene { @apply absolute; @apply [inset:0]; @apply [inline-size:100%]; @apply [block-size:100%]; @apply [object-fit:cover]; @apply [z-index:0]; }
+.ss-layered-hero[data-variant="full-bleed-scene"] .ss-layered-hero-copy { @apply [margin:clamp(10rem,30vw,22rem)_var(--ss-space-4)_var(--ss-space-4)]; @apply [padding:clamp(var(--ss-space-5),4vw,var(--ss-space-10))]; @apply [max-inline-size:40rem]; @apply [border-radius:var(--ss-radius-feature)]; @apply [background:var(--ss-lh-field)]; @apply [color:var(--ss-lh-ink)]; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ss-layered-hero-product { @apply [transition:transform_var(--ss-motion-reveal-duration)_var(--ss-motion-ease-emphasis)]; }
+  .ss-layered-hero:hover .ss-layered-hero-product { @apply [transform:rotate(calc(var(--ss-rotate-card)_*_1deg))_translateY(-.5rem)]; }
+}
+@media (forced-colors: active) { .ss-layered-hero, .ss-layered-hero-panel, .ss-layered-hero-sticker { @apply [border:1px_solid_CanvasText]; } }
+.ss-layered-hero-action:hover { @apply underline; @apply [text-underline-offset:.2em]; }

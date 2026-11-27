@@ -1,0 +1,133 @@
+{
+  "id": "blob",
+  "title": "Blob shape",
+  "kind": "component",
+  "category": "expressive",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "components/expressive/blob/Blob Shape - Component.md",
+  "html": "components/expressive/blob/reference/blob-reference.html",
+  "css": "components/expressive/blob/reference/blob.css",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "shape",
+      "type": "string",
+      "default": "blob-1",
+      "values": [
+        "blob-1",
+        "blob-2",
+        "blob-3"
+      ],
+      "attribute": "data-shape"
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "fill",
+      "values": [
+        "fill",
+        "outline"
+      ],
+      "attribute": "data-variant"
+    },
+    {
+      "name": "motion",
+      "type": "string",
+      "default": "none",
+      "values": [
+        "none",
+        "float"
+      ],
+      "attribute": "data-motion"
+    }
+  ],
+  "states": [
+    "default",
+    "floating",
+    "reduced-motion",
+    "forced-colors"
+  ],
+  "slots": [
+    "shape",
+    "content"
+  ],
+  "customization": [
+    {
+      "variable": "--ss-blob-size",
+      "default": "100%",
+      "affects": "inline size"
+    },
+    {
+      "variable": "--ss-blob-ratio",
+      "default": "1",
+      "affects": "aspect ratio"
+    },
+    {
+      "variable": "--ss-blob-color",
+      "default": "--ss-color-feature-1",
+      "affects": "fill or stroke colour"
+    },
+    {
+      "variable": "--ss-blob-ink",
+      "default": "--ss-color-on-feature-1",
+      "affects": "content ink; pair with the fill"
+    },
+    {
+      "variable": "--ss-blob-content-size",
+      "default": "78%",
+      "affects": "content max inline size"
+    },
+    {
+      "variable": "--ss-blob-duration",
+      "default": "12s",
+      "affects": "float loop duration"
+    }
+  ],
+  "commerceUse": [
+    "product cutouts in heroes and flavour showcases",
+    "section titles on colour fields",
+    "stat or claim callouts"
+  ],
+  "interactionSource": null,
+  "metadata": "components/expressive/blob/blob.component.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "shape.path.blob-1",
+    "shape.path.blob-2",
+    "shape.path.blob-3",
+    "semantic.color.feature-1",
+    "semantic.color.on-feature-1",
+    "semantic.illustration.stroke",
+    "semantic.motion.ease-emphasis"
+  ],
+  "schemaVersion": 1,
+  "order": 302,
+  "aliases": [
+    "organic shape",
+    "colour blob",
+    "color blob"
+  ],
+  "summary": "Decorative organic inline-SVG blob placed behind product cutouts, titles or stats as a colour field, with optional slow float when motion is allowed.",
+  "industries": [
+    "beverage",
+    "food",
+    "beauty",
+    "kids",
+    "any"
+  ],
+  "mood": [
+    "playful",
+    "bold"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "components/expressive/blob/reference/blob-reference.html",
+    "variants": [
+      "blob-1",
+      "blob-2",
+      "outline"
+    ],
+    "screenshots": "previews/qa/screenshots/blob--{variant}--{brand}-{mode}.png"
+  }
+}
