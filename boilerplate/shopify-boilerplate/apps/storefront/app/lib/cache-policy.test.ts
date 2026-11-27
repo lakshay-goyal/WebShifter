@@ -10,7 +10,7 @@ const get = (path: string, headers: HeadersInit = {}, method = "GET") =>
 describe("page cache policy", () => {
   test.each(["/", "/products/chair", "/collections", "/collections/chairs", "/search?q=chair", "/pages/about"])(
     "anonymous catalogue page %s gets a short shared cache with SWR",
-    (path) => {
+    (path: string) => {
       const value = pageCacheControl(get(path, { Cookie: "_shopify_y=analytics" }), ok());
       expect(value).toStartWith("public");
       expect(value).toContain("max-age=");
@@ -27,7 +27,7 @@ describe("page cache policy", () => {
     ["cart cookie", get("/products/chair", { Cookie: "cart=abc" })],
     ["customer session", get("/", { Cookie: "a=1; __Host-session=xyz" })],
     ["authorization", get("/", { Authorization: "Bearer x" })],
-  ])("personal or mutable responses stay no-store (%s)", (_, request) => {
+  ])("personal or mutable responses stay no-store (%s)", (_: string, request: Request) => {
     expect(pageCacheControl(request, ok())).toBe(NO_STORE);
   });
 
