@@ -4994,6 +4994,147 @@
       "verified": false
     },
     {
+      "admin_surface": "agency-ui/display-heading",
+      "category": "content",
+      "customization": [
+        {
+          "affects": "display font family",
+          "default": "var(--agency-ui-font-display)",
+          "variable": "--agency-ui-display-heading-font"
+        },
+        {
+          "affects": "display font weight",
+          "default": "800",
+          "variable": "--agency-ui-display-heading-weight"
+        },
+        {
+          "affects": "letter spacing",
+          "default": "-0.03em",
+          "variable": "--agency-ui-display-heading-tracking"
+        },
+        {
+          "affects": "line height",
+          "default": "0.92",
+          "variable": "--agency-ui-display-heading-leading"
+        },
+        {
+          "affects": "ink colour",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-display-heading-color"
+        },
+        {
+          "affects": "outline and echo stroke colour",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-display-heading-stroke"
+        },
+        {
+          "affects": "hard shadow colour for the shadow treatment",
+          "default": "var(--agency-ui-color-action)",
+          "variable": "--agency-ui-display-heading-shadow"
+        }
+      ],
+      "description": "Oversized display type with solid, outline, overlap and hard-shadow treatments. It stays a real heading element and keeps decorative echoes out of the accessibility tree.",
+      "id": "display-heading",
+      "props": [
+        {
+          "default": "h2",
+          "description": "Semantic element. Use h1 once per page; p is for purely visual display lines that are not part of the outline.",
+          "label": "Heading level",
+          "name": "level",
+          "type": "string",
+          "values": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "p"
+          ]
+        },
+        {
+          "default": "xl",
+          "description": "Fluid display scale. 3xl is a full-bleed poster line.",
+          "label": "Size",
+          "name": "size",
+          "type": "string",
+          "values": [
+            "lg",
+            "xl",
+            "2xl",
+            "3xl"
+          ]
+        },
+        {
+          "default": "solid",
+          "description": "solid fills the text, outline strokes it, overlap stacks an offset outline echo behind solid text, and shadow adds a hard offset shadow.",
+          "label": "Treatment",
+          "name": "treatment",
+          "type": "string",
+          "values": [
+            "solid",
+            "outline",
+            "overlap",
+            "shadow"
+          ]
+        },
+        {
+          "default": "text",
+          "description": "Ink colour. inverse is for dark or saturated colour-block sections.",
+          "label": "Tone",
+          "name": "tone",
+          "type": "string",
+          "values": [
+            "text",
+            "action",
+            "inverse"
+          ]
+        },
+        {
+          "default": "start",
+          "description": "Inline alignment of the eyebrow and headline.",
+          "label": "Align",
+          "name": "align",
+          "type": "string",
+          "values": [
+            "start",
+            "center",
+            "end"
+          ]
+        },
+        {
+          "default": false,
+          "description": "Transform to capitals for poster and condensed display faces.",
+          "label": "Uppercase",
+          "name": "uppercase",
+          "type": "boolean"
+        }
+      ],
+      "renderer": "modules/components/components/display-heading/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "420f7c50e0418366b6d0ce777c24f986b6152b2aeb881ef96f31e00025c929cd",
+      "slots": {
+        "eyebrow": {
+          "control": "text",
+          "default": "",
+          "description": "Optional small line above the headline.",
+          "format": "text",
+          "label": "Eyebrow",
+          "type": "string"
+        },
+        "text": {
+          "control": "text",
+          "default": "Say it big",
+          "description": "Client-supplied headline. Keep it short: display type is set tight and large.",
+          "format": "text",
+          "label": "Headline",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/display-heading/component.json",
+      "title": "Display heading",
+      "usage": "agency_component('display-heading', $props)",
+      "verified": false
+    },
+    {
       "admin_surface": "agency-ui/divider",
       "category": "content",
       "customization": [
@@ -7086,7 +7227,7 @@
       ],
       "renderer": "modules/components/components/hero/render.php",
       "review_depth": "static-extraction",
-      "sha256": "335a709aa2db4e0c820528fdb84f480063a504b0430ec6a7fa7ca30c2c2a4764",
+      "sha256": "39df58a115fa8c689bd31d8859eb27d70e0d82898a5b33ec7056b41981ce83a2",
       "slots": {
         "actionLabel": {
           "default": "Shop now",
@@ -7123,6 +7264,12 @@
           "format": "text",
           "label": "Content",
           "type": "string"
+        },
+        "imageId": {
+          "default": 0,
+          "description": "Media Library attachment. When set, wp_get_attachment_image() renders the hero with srcset/sizes; an h1 hero is treated as the LCP image (eager, high fetch priority).",
+          "label": "Image attachment ID",
+          "type": "integer"
         },
         "secondaryActionLabel": {
           "default": "",
@@ -7627,7 +7774,7 @@
       ],
       "renderer": "modules/components/components/image/render.php",
       "review_depth": "static-extraction",
-      "sha256": "a84fd4757f39fdfd72bf5774db0c5811ac78c111ee1951c696b57e942f8ed5eb",
+      "sha256": "b0aa5cd1a1ca8a3c23db7e015a55dd115fbbad1a1267f074323187f74caae9dc",
       "slots": {
         "alt": {
           "control": "text",
@@ -7636,6 +7783,12 @@
           "format": "attr",
           "label": "Alternative text",
           "type": "string"
+        },
+        "attachmentId": {
+          "default": 0,
+          "description": "Media Library attachment. When set, wp_get_attachment_image() renders the file with srcset and sizes; src is the fallback.",
+          "label": "Attachment ID",
+          "type": "integer"
         },
         "caption": {
           "control": "text",
@@ -7652,6 +7805,13 @@
           "label": "Missing-state text",
           "type": "string"
         },
+        "sizes": {
+          "default": "",
+          "description": "Optional responsive sizes hint for attachment images, for example (min-width: 64rem) 33vw, 100vw.",
+          "format": "attr",
+          "label": "Sizes attribute",
+          "type": "string"
+        },
         "src": {
           "control": "url",
           "default": "",
@@ -7664,6 +7824,201 @@
       "source": "modules/components/components/image/component.json",
       "title": "Responsive image",
       "usage": "agency_component('image', $props)",
+      "verified": false
+    },
+    {
+      "admin_surface": "agency-ui/layered-media",
+      "category": "content",
+      "customization": [
+        {
+          "affects": "colour field fill",
+          "default": "var(--wp--preset--color--tertiary, var(--agency-ui-color-warning-subtle))",
+          "variable": "--agency-ui-layered-media-field"
+        },
+        {
+          "affects": "backdrop word colour",
+          "default": "var(--agency-ui-color-surface)",
+          "variable": "--agency-ui-layered-media-type-color"
+        },
+        {
+          "affects": "backdrop word size",
+          "default": "clamp(4rem, 18vw, 14rem)",
+          "variable": "--agency-ui-layered-media-type-size"
+        },
+        {
+          "affects": "cutout block size inside the stage",
+          "default": "78%",
+          "variable": "--agency-ui-layered-media-product-size"
+        },
+        {
+          "affects": "rounded field corner radius",
+          "default": "var(--agency-ui-radius-lg)",
+          "variable": "--agency-ui-layered-media-radius"
+        },
+        {
+          "affects": "cutout drop shadow",
+          "default": "0 28px 32px rgb(0 0 0 / 0.22)",
+          "variable": "--agency-ui-layered-media-shadow"
+        }
+      ],
+      "description": "Product cutout composited over a colour field or a scene image, with optional oversized display type behind it. Use it for art-directed heroes, spotlights and colour-blocked product tiles.",
+      "id": "layered-media",
+      "props": [
+        {
+          "default": "field",
+          "description": "field puts the cutout on a flat colour shape, scene puts it over a lifestyle or texture image, and framed puts it on a colour field inside an outlined card.",
+          "label": "Backdrop",
+          "name": "variant",
+          "type": "string",
+          "values": [
+            "field",
+            "scene",
+            "framed"
+          ]
+        },
+        {
+          "default": "rounded",
+          "description": "Silhouette of the colour field behind the product.",
+          "label": "Field shape",
+          "name": "fieldShape",
+          "type": "string",
+          "values": [
+            "rect",
+            "rounded",
+            "circle",
+            "arch",
+            "blob"
+          ]
+        },
+        {
+          "default": "accent",
+          "description": "Field colour. accent uses the theme tertiary colour; custom reads --agency-ui-layered-media-field.",
+          "label": "Field tone",
+          "name": "tone",
+          "type": "string",
+          "values": [
+            "accent",
+            "action",
+            "subtle",
+            "contrast",
+            "custom"
+          ]
+        },
+        {
+          "default": "square",
+          "description": "Aspect ratio of the stage.",
+          "label": "Ratio",
+          "name": "ratio",
+          "type": "string",
+          "values": [
+            "square",
+            "portrait",
+            "landscape",
+            "wide"
+          ]
+        },
+        {
+          "default": "solid",
+          "description": "Styling of the decorative oversized word behind the product.",
+          "label": "Backdrop type style",
+          "name": "typeStyle",
+          "type": "string",
+          "values": [
+            "solid",
+            "outline"
+          ]
+        },
+        {
+          "default": 0,
+          "description": "Static rotation of the cutout.",
+          "label": "Product tilt (degrees)",
+          "max": 20,
+          "min": -20,
+          "name": "tilt",
+          "step": 1,
+          "type": "integer"
+        },
+        {
+          "default": true,
+          "description": "Grounds a transparent cutout with a soft drop shadow.",
+          "label": "Cutout shadow",
+          "name": "shadow",
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "description": "Loads the product image eagerly with high fetch priority. Leave off below the fold: scene and product then lazy-load.",
+          "label": "Above the fold (LCP)",
+          "name": "eager",
+          "type": "boolean"
+        }
+      ],
+      "renderer": "modules/components/components/layered-media/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "545909aab285b27cb94fc783ac8c35354900a6c44dbb2abcc9c333dcf192bf42",
+      "slots": {
+        "backdropText": {
+          "control": "text",
+          "default": "",
+          "description": "Oversized decorative word behind the product. It is hidden from assistive technology, so repeat any meaning in a real heading.",
+          "format": "text",
+          "label": "Backdrop word",
+          "type": "string"
+        },
+        "caption": {
+          "control": "text",
+          "default": "",
+          "description": "Optional visible caption.",
+          "format": "text",
+          "label": "Caption",
+          "type": "string"
+        },
+        "productAlt": {
+          "default": "",
+          "description": "Describes the product; required for meaningful product imagery.",
+          "format": "attr",
+          "label": "Product image alt text",
+          "type": "string"
+        },
+        "productId": {
+          "default": 0,
+          "description": "Media Library attachment. When set, WordPress renders the image with srcset and sizes.",
+          "label": "Product image attachment ID",
+          "type": "integer"
+        },
+        "productSrc": {
+          "control": "url",
+          "default": "",
+          "description": "Transparent PNG/WebP cutout used when no attachment ID is given.",
+          "format": "url",
+          "label": "Product image URL",
+          "type": "string"
+        },
+        "sceneId": {
+          "default": 0,
+          "description": "Decorative scene for the scene variant, rendered with srcset and an empty alt.",
+          "label": "Scene image attachment ID",
+          "type": "integer"
+        },
+        "sceneSrc": {
+          "control": "url",
+          "default": "",
+          "description": "Decorative scene image used when no scene attachment ID is given.",
+          "format": "url",
+          "label": "Scene image URL",
+          "type": "string"
+        },
+        "sizes": {
+          "default": "(min-width: 64rem) 40vw, 90vw",
+          "description": "Responsive sizes hint for attachment images.",
+          "format": "attr",
+          "label": "Image sizes attribute",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/layered-media/component.json",
+      "title": "Layered media",
+      "usage": "agency_component('layered-media', $props)",
       "verified": false
     },
     {
@@ -8174,12 +8529,17 @@
           "variable": "--agency-ui-marquee-item-weight"
         },
         {
+          "affects": "autoplay loop duration for the medium speed",
+          "default": "32s",
+          "variable": "--agency-ui-marquee-duration"
+        },
+        {
           "affects": "ribbon padding",
           "default": "var(--agency-ui-space-3) var(--agency-ui-space-5)",
           "variable": "--agency-ui-marquee-padding"
         }
       ],
-      "description": "Benefit or brand ribbon with static, manual-scroll and user-controlled smooth-motion variants; no autoplay, duplicated content or pause control is needed.",
+      "description": "Benefit or brand ribbon with static, manual-scroll and smooth-scroll variants, plus an opt-in autoplay ticker. The ticker has a visible pause control, pauses on hover and focus, reads its items once to assistive technology and stops under reduced motion.",
       "id": "marquee",
       "props": [
         {
@@ -8216,11 +8576,30 @@
             "start",
             "center"
           ]
+        },
+        {
+          "default": false,
+          "description": "Continuously scrolls a duplicated, aria-hidden copy of the items. A visible pause control is always rendered; hover and keyboard focus also pause it. Ignored under prefers-reduced-motion and the reduced or none motion presets, where the items wrap statically.",
+          "label": "Autoplay ticker",
+          "name": "autoplay",
+          "type": "boolean"
+        },
+        {
+          "default": "medium",
+          "description": "Loop duration for the autoplay ticker.",
+          "label": "Ticker speed",
+          "name": "speed",
+          "type": "string",
+          "values": [
+            "slow",
+            "medium",
+            "fast"
+          ]
         }
       ],
       "renderer": "modules/components/components/marquee/render.php",
       "review_depth": "static-extraction",
-      "sha256": "c06675279911b020308157b5f8a2cfbbfe07839391d1b9a9b8f3ebef09d698c4",
+      "sha256": "710b6383900404227f2802c3122fbeb1e72e754aacffd1d526cb361f112efa9c",
       "slots": {
         "items": {
           "default": [
@@ -8229,7 +8608,7 @@
               "url": ""
             }
           ],
-          "description": "Each item supports a label and optional URL. Plain strings are also accepted as labels. Content is rendered once for all users.",
+          "description": "Each item supports a label and optional URL. Plain strings are also accepted as labels. Content is announced once; the autoplay duplicate is aria-hidden and unfocusable.",
           "format": "text",
           "label": "Ribbon items",
           "type": "array"
@@ -8239,6 +8618,13 @@
           "description": "Names the ribbon for assistive technology without adding visible marketing copy.",
           "format": "text",
           "label": "Accessible region label",
+          "type": "string"
+        },
+        "pauseLabel": {
+          "default": "Pause motion",
+          "description": "Visible label of the autoplay pause toggle.",
+          "format": "text",
+          "label": "Pause control label",
           "type": "string"
         }
       },
@@ -9474,6 +9860,31 @@
       "category": "commerce",
       "customization": [
         {
+          "affects": "accent colour-block media field",
+          "default": "var(--wp--preset--color--tertiary, var(--agency-ui-color-accent-subtle))",
+          "variable": "--agency-ui-product-card-tone-accent"
+        },
+        {
+          "affects": "warm colour-block media field",
+          "default": "var(--agency-ui-color-sale-subtle)",
+          "variable": "--agency-ui-product-card-tone-warm"
+        },
+        {
+          "affects": "cool colour-block media field",
+          "default": "var(--agency-ui-color-info-subtle)",
+          "variable": "--agency-ui-product-card-tone-cool"
+        },
+        {
+          "affects": "fresh colour-block media field",
+          "default": "var(--agency-ui-color-success-subtle)",
+          "variable": "--agency-ui-product-card-tone-fresh"
+        },
+        {
+          "affects": "contrast colour-block media field",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-product-card-tone-contrast"
+        },
+        {
           "affects": "media aspect ratio; each frame can override it",
           "default": "4 / 3",
           "variable": "--agency-ui-product-card-image-ratio"
@@ -9586,6 +9997,21 @@
           ]
         },
         {
+          "default": "plain",
+          "description": "Colour-blocked media field behind the product. Alternate tones across a grid for a colour-blocked shelf. Each tone reads a --agency-ui-product-card-tone-* variable so a client palette can replace it.",
+          "label": "Colour block",
+          "name": "tone",
+          "type": "string",
+          "values": [
+            "plain",
+            "accent",
+            "warm",
+            "cool",
+            "fresh",
+            "contrast"
+          ]
+        },
+        {
           "default": "4 / 3",
           "description": "Base media aspect ratio. Frame variants with a fixed ratio override it; the CSS variable remains tunable.",
           "label": "Media ratio",
@@ -9641,7 +10067,7 @@
       ],
       "renderer": "modules/components/components/product-card/render.php",
       "review_depth": "static-extraction",
-      "sha256": "ae705021c5dba65c9f26ee7678178448106a901a6a03a1cabfd9d3534d2a1746",
+      "sha256": "192bbfe6502ccb771a6839e0e209aca3c9ca8cc24617b2ceb13072af56e07678",
       "slots": {
         "badgeLabel": {
           "control": "text",
@@ -9708,6 +10134,12 @@
           "format": "text",
           "label": "Image alternative text",
           "type": "string"
+        },
+        "imageId": {
+          "default": 0,
+          "description": "Media Library attachment for the product image. When set, wp_get_attachment_image() renders it with srcset and sizes; imageSrc stays the fallback.",
+          "label": "Image attachment ID",
+          "type": "integer"
         },
         "imageSrc": {
           "control": "url",
@@ -13837,6 +14269,98 @@
       "verified": false
     },
     {
+      "admin_surface": "agency-ui/shape-divider",
+      "category": "content",
+      "customization": [
+        {
+          "affects": "shape fill colour (set it with tone custom or per instance)",
+          "default": "var(--agency-ui-color-canvas)",
+          "variable": "--agency-ui-shape-divider-fill"
+        },
+        {
+          "affects": "colour behind the shape, normally the section on the curved side",
+          "default": "transparent",
+          "variable": "--agency-ui-shape-divider-background"
+        },
+        {
+          "affects": "edge height for the md step",
+          "default": "clamp(2.5rem, 6vw, 4.5rem)",
+          "variable": "--agency-ui-shape-divider-height"
+        }
+      ],
+      "description": "Organic inline-SVG edge between two sections: wave, drip, blob, zigzag or curve, pinned to the top or bottom and coloured as the section on its flat side.",
+      "id": "shape-divider",
+      "props": [
+        {
+          "default": "wave",
+          "description": "Edge silhouette. The SVG is decorative and hidden from assistive technology.",
+          "label": "Shape",
+          "name": "shape",
+          "type": "string",
+          "values": [
+            "wave",
+            "drip",
+            "blob",
+            "zigzag",
+            "curve"
+          ]
+        },
+        {
+          "default": "bottom",
+          "description": "bottom grows the next section up into the previous one; top hangs the previous section down into the next one.",
+          "label": "Position",
+          "name": "position",
+          "type": "string",
+          "values": [
+            "top",
+            "bottom"
+          ]
+        },
+        {
+          "default": "canvas",
+          "description": "Fill colour: use the colour of the section on the flat side. custom reads --agency-ui-shape-divider-fill.",
+          "label": "Fill tone",
+          "name": "tone",
+          "type": "string",
+          "values": [
+            "canvas",
+            "surface",
+            "subtle",
+            "action",
+            "contrast",
+            "custom"
+          ]
+        },
+        {
+          "default": "md",
+          "description": "Responsive edge height.",
+          "label": "Height",
+          "name": "height",
+          "type": "string",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "default": false,
+          "description": "Mirror the silhouette so alternating sections do not repeat the same edge.",
+          "label": "Mirror horizontally",
+          "name": "flip",
+          "type": "boolean"
+        }
+      ],
+      "renderer": "modules/components/components/shape-divider/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "2deb27082e63b0db58aca614d32fc7c63549187d120d27434563e070964964f0",
+      "slots": {},
+      "source": "modules/components/components/shape-divider/component.json",
+      "title": "Shape divider",
+      "usage": "agency_component('shape-divider', $props)",
+      "verified": false
+    },
+    {
       "admin_surface": "agency-ui/shop-toolbar",
       "category": "sections",
       "customization": [
@@ -15095,6 +15619,141 @@
       "source": "modules/components/components/stepper/component.json",
       "title": "Step indicator",
       "usage": "agency_component('stepper', $props)",
+      "verified": false
+    },
+    {
+      "admin_surface": "agency-ui/sticker",
+      "category": "content",
+      "customization": [
+        {
+          "affects": "fill colour",
+          "default": "var(--wp--preset--color--tertiary, var(--agency-ui-color-warning-subtle))",
+          "variable": "--agency-ui-sticker-background"
+        },
+        {
+          "affects": "ink colour",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-sticker-color"
+        },
+        {
+          "affects": "outline colour",
+          "default": "var(--agency-ui-color-text)",
+          "variable": "--agency-ui-sticker-border"
+        },
+        {
+          "affects": "hard sticker shadow",
+          "default": "3px 3px 0 0 var(--agency-ui-color-text)",
+          "variable": "--agency-ui-sticker-shadow"
+        },
+        {
+          "affects": "diameter of circle and burst stickers",
+          "default": "6.5rem",
+          "variable": "--agency-ui-sticker-size"
+        },
+        {
+          "affects": "sticker typeface",
+          "default": "var(--agency-ui-font-display)",
+          "variable": "--agency-ui-sticker-font"
+        }
+      ],
+      "description": "Rotated badge or stat chip (circle, burst, pill, tag) for factual merchant claims such as ingredients, materials or origin. Never use it for invented ratings, review counts or countdowns.",
+      "id": "sticker",
+      "props": [
+        {
+          "default": "circle",
+          "description": "circle and burst are stamps, pill is a stat chip and tag is a rounded label.",
+          "label": "Shape",
+          "name": "shape",
+          "type": "string",
+          "values": [
+            "circle",
+            "burst",
+            "pill",
+            "tag"
+          ]
+        },
+        {
+          "default": "accent",
+          "description": "accent uses the theme tertiary colour; sale is reserved for real, current discounts.",
+          "label": "Tone",
+          "name": "tone",
+          "type": "string",
+          "values": [
+            "accent",
+            "action",
+            "contrast",
+            "surface",
+            "sale"
+          ]
+        },
+        {
+          "default": "md",
+          "description": "Sticker scale.",
+          "label": "Size",
+          "name": "size",
+          "type": "string",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "default": -8,
+          "description": "Static tilt. It is a transform, not motion, so it stays under reduced motion.",
+          "label": "Rotation (degrees)",
+          "max": 25,
+          "min": -25,
+          "name": "rotate",
+          "step": 1,
+          "type": "integer"
+        },
+        {
+          "default": "inline",
+          "description": "inline flows with text; corner placements pin it to the nearest positioned parent, such as layered media or a card.",
+          "label": "Placement",
+          "name": "placement",
+          "type": "string",
+          "values": [
+            "inline",
+            "top-start",
+            "top-end",
+            "bottom-start",
+            "bottom-end"
+          ]
+        },
+        {
+          "default": false,
+          "description": "Adds a small hover tilt. It is turned off under prefers-reduced-motion and the reduced or none motion presets.",
+          "label": "Wobble on hover",
+          "name": "wobble",
+          "type": "boolean"
+        }
+      ],
+      "renderer": "modules/components/components/sticker/render.php",
+      "review_depth": "static-extraction",
+      "sha256": "9396d208df7fe56d1a8528ae1820090d89095feb0dc9dabb6572fd3f152656f6",
+      "slots": {
+        "label": {
+          "control": "text",
+          "default": "New",
+          "description": "Short claim text that screen readers read in order with the value.",
+          "format": "text",
+          "label": "Label",
+          "type": "string"
+        },
+        "value": {
+          "control": "text",
+          "default": "",
+          "description": "Optional large stat, such as 0g or 100%. It must be a verified product fact.",
+          "format": "text",
+          "label": "Value",
+          "type": "string"
+        }
+      },
+      "source": "modules/components/components/sticker/component.json",
+      "title": "Sticker",
+      "usage": "agency_component('sticker', $props)",
       "verified": false
     },
     {
@@ -16897,10 +17556,10 @@
       "verified": false
     }
   ],
-  "count": 84,
+  "count": 88,
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009"
+  "source_fingerprint": "08561f0d009bce32fc50a8fd9d8b26a5f62cc52b8fe91802044a16d6b8135d5b"
 }

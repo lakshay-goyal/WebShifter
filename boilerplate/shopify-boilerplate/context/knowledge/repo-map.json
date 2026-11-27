@@ -295,9 +295,12 @@
         "check:design-system": "node scripts/check-design-system-parity.mjs && bun run --cwd packages/components test:contracts",
         "code:find": "node scripts/show-repository-code-map.mjs --find",
         "code:map": "node scripts/show-repository-code-map.mjs",
+        "crawl:references": "node .agents/harness/crawl/crawl-references.mjs",
         "dev": "turbo run dev --parallel",
         "harness": "python3 .agents/harness/cli.py",
+        "harness:assets": "python3 .agents/harness/cli.py validate-assets --require",
         "harness:check": "python3 .agents/harness/validate_pack.py",
+        "harness:concept": "python3 .agents/harness/cli.py validate-concept",
         "harness:content": "python3 .agents/harness/cli.py inventory-content",
         "harness:design": "python3 .agents/harness/cli.py validate-design",
         "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
@@ -305,14 +308,17 @@
         "harness:quality": "python3 .agents/harness/cli.py validate-quality",
         "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design",
         "harness:readiness": "python3 .agents/harness/cli.py validate-readiness",
+        "harness:research": "python3 .agents/harness/cli.py validate-research",
         "harness:scan": "python3 .agents/harness/cli.py scan",
+        "harness:stamp-design": "python3 .agents/harness/cli.py stamp-design",
         "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
         "preview:dashboard": "bun scripts/dashboard-preview/server.ts",
         "test": "turbo run test",
         "test:client-readiness": "bun test tests/client-readiness && python3 tests/client-readiness/test_admin_database.py",
+        "test:crawl": "node --test .agents/harness/crawl/lib.test.mjs",
         "typecheck": "turbo run typecheck"
       },
-      "sha256": "1b080edbc2d1f617ae0d7acbf77e7b37b8a20fd1ac9d021d2ac3c1f3d2939b9c",
+      "sha256": "7cc07b6dc9f255ce51d5bf35beb71dbb54781471a25b16f96448cf001421c771",
       "source": "package.json",
       "verified": false
     },
@@ -610,7 +616,7 @@
       "id": "apps/admin/app/routes/app.settings.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "a32649ccd81a81423d5ce8e394f0bef6e6cba38e5e21d43cd521035b7a184861",
+      "sha256": "406ef5e49c749facdd29916492129d2aded23b04c3eb571202c95498de317a0d",
       "source": "apps/admin/app/routes/app.settings.tsx",
       "verified": false
     },
@@ -719,6 +725,110 @@
       "verified": false
     },
     {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/account.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "ddce89b5c2419bff05a42a02359193f879bd8d32cd58bd885f961d62f3cebb4b",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/account.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/cart.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "8fa715b34e753061a5ba2616dcd9cda7bc940b521bfb386fed47c0e3bfd1f15d",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/cart.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/catchall.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "f111f8bee87e186aec50a6ca963498b3bdbda84e1d5cb5f385cf8b839ca39106",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/catchall.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/collection.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "55c1e2effd96c1f32764f82cc1201375f05870e61d965ef934d28df279b73e79",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/collection.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/collections.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "8a0deaca2d55b76155ec7273595465ff76f173c60434a2e2b76c131b7b22ab1a",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/collections.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/design-preview.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "647dca6acad4270f02a18ca9ab789f180db29e5e073ac9f6cd15c322f8f092b3",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/design-preview.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/design-system.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "203e791b23dec4e72f79b5df4b0d51334a8d261f064d5f00f5fe63715d2d496b",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/design-system.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/email-checkout.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "318bee17c4d08c3762633474c04bd56077e55fbe11b721b05a4ebcc9689aa564",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/email-checkout.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/home.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "bae1138cd8b3d0ba3dcaad45c93850a6c59eb66c980eb6b4dc6df93327fb6792",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/home.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/product.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "b71e6a72c429c2ca741d46520f92b4d694fe23d917f9a790360814fba819bc5c",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/product.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/search.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "4d9a15aeb649a519580d2b923702e5c12a27fab46162447d0964853d77e3f854",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/search.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/sections.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "588d3bf001fc97e39ac9ab5dac758b613098aa290345807f323d1b55a1a405c2",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/sections.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/.react-router/types/app/routes/+types/whatsapp-link.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "6fb587fc4f1d196c05ba082773d9f64cd2b20cb3b9c232c020b75709a24a7d66",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/whatsapp-link.ts",
+      "verified": false
+    },
+    {
       "id": "apps/storefront/app/routes/account.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
@@ -746,7 +856,7 @@
       "id": "apps/storefront/app/routes/collection.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "8e12debbc740562207e8f707d4c5ec807de14fb7477aff14128ba8e7162cae59",
+      "sha256": "c8a8c5253cfc38e677264195afc0a527f82cad9c7a7c22f472f8b6ea1621184e",
       "source": "apps/storefront/app/routes/collection.tsx",
       "verified": false
     },
@@ -756,6 +866,14 @@
       "route_literals": [],
       "sha256": "c91cd2d1e6a74eb65cd41e4fac65dcd1dd90831672ca9b69b2fca761fa4768ad",
       "source": "apps/storefront/app/routes/collections.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/storefront/app/routes/design-preview.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "2ce0d29c321e260440c0f07f6268eca57c0b8710da1b40dd795056e1f8e1e684",
+      "source": "apps/storefront/app/routes/design-preview.tsx",
       "verified": false
     },
     {
@@ -786,7 +904,7 @@
       "id": "apps/storefront/app/routes/product.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "e7a07c59b1cbd3d713326b1b2bb38da62c5fd16da498f50eaa968ad49faf20ac",
+      "sha256": "682b5232f6773d0d1ca15b89e370efdab639b926540d95be510dcc7bd59f0c32",
       "source": "apps/storefront/app/routes/product.tsx",
       "verified": false
     },
@@ -816,5 +934,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e"
+  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
 }

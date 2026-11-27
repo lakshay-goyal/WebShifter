@@ -3,8 +3,17 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009",
+  "source_fingerprint": "08561f0d009bce32fc50a8fd9d8b26a5f62cc52b8fe91802044a16d6b8135d5b",
   "tests": [
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/crawl/lib.test.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "20eb15d1c6847423ac6838a88f431e6cd3f843af70645d1dcaf8dc25c08cfaf5",
+      "source": ".agents/harness/crawl/lib.test.mjs",
+      "verified": false
+    },
     {
       "execution": "not_run",
       "id": ".agents/harness/tests/__init__.py",
@@ -12,6 +21,15 @@
       "review_depth": "static-extraction",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source": ".agents/harness/tests/__init__.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/design_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "2a241a1515ab2ed480f5e0e7503c7695bcdabd00eb3fa5f217ffefb88b52b851",
+      "source": ".agents/harness/tests/design_fixture.py",
       "verified": false
     },
     {
@@ -37,7 +55,7 @@
       "id": ".agents/harness/tests/quality_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "49e5dc8a34fc293612ada9809a95acb1084a50043787b1611084d08b8cdac6aa",
+      "sha256": "1d0d213ee64f31d9fc4eaf916c4bb10701cc3d2da7ed23710576cd61efddd347",
       "source": ".agents/harness/tests/quality_fixture.py",
       "verified": false
     },
@@ -46,8 +64,26 @@
       "id": ".agents/harness/tests/readiness_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "e95e0a6650b7cb1363fc2f1e8f3be23ad3c605b3afdb24118eb973477701d837",
+      "sha256": "442b0f1214bd4d6228275f9887ea90c91f7e8e9dcd7fc0d0ac9c610c2a9c4470",
       "source": ".agents/harness/tests/readiness_fixture.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/research_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "a2133442587978dfcebcf8ce11b5d12010762afdb259cb26c89a334f29d851e9",
+      "source": ".agents/harness/tests/research_fixture.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/teardown_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "7009babd02de43812a6666d2033f66e79e48818d01239d9d5a35644a80b07c3e",
+      "source": ".agents/harness/tests/teardown_fixture.py",
       "verified": false
     },
     {
@@ -55,7 +91,7 @@
       "id": ".agents/harness/tests/test_cli.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "cd9c000c3db6cbe95f3071ef63803cf1663910e9f62aaed6d25c92e623c116bc",
+      "sha256": "70d3915b0cd31afa7d0bb480b51ec0cd0a83ef69f5a7891b82b4180da618814e",
       "source": ".agents/harness/tests/test_cli.py",
       "verified": false
     },
@@ -64,7 +100,7 @@
       "id": ".agents/harness/tests/test_review_regressions.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "6ebf23991afab2c61df1fe328564ea0fd0687fa8b16c5fb8a2700fd772f31cb4",
+      "sha256": "79ad48b78ef04a684855e49ff36fe7b2bc318f3751d678e1d16fb7efbc2a7333",
       "source": ".agents/harness/tests/test_review_regressions.py",
       "verified": false
     },
@@ -120,6 +156,24 @@
       "review_depth": "static-extraction",
       "sha256": "fca59b79bd49d8bd6f0670a39d90e38fd49d497d9e673298e28e2cc9b49dee0f",
       "source": "modules/components/tests/design-preview.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/components/tests/expressive-render-cases.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "4ad80f7ae1d487a8347fc981274a2c46e76447e4fbf78a33c21cf73708487d57",
+      "source": "modules/components/tests/expressive-render-cases.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/components/tests/expressive-render-smoke.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "11a39d1b7af25790926dec0c4d7c9d7fc60f70c9a981d4167e58ddb0553dc056",
+      "source": "modules/components/tests/expressive-render-smoke.php",
       "verified": false
     },
     {
@@ -300,6 +354,15 @@
       "review_depth": "static-extraction",
       "sha256": "699ad216c36c0ec3a556e07928b4511a3d764808fcdc01ef8b2a31a041f43493",
       "source": "tests/cli/design-contracts.test.mjs",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/cli/expressive-kit.test.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "712adc98a9f7b12c1aed4f795afb97c1f705c78e8172a51724297a3ca3b23747",
+      "source": "tests/cli/expressive-kit.test.mjs",
       "verified": false
     },
     {

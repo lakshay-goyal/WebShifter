@@ -1,12 +1,12 @@
 {
   "counts": {
-    "components": 93,
-    "features": 16,
-    "section_source_files": 21,
+    "components": 98,
+    "features": 21,
+    "section_source_files": 22,
     "section_types": 26,
     "services": 18,
-    "source_files": 912,
-    "tests": 47
+    "source_files": 1014,
+    "tests": 57
   },
   "files": [
     "components.json",
@@ -23,5 +23,5 @@
   "platform": "shopify",
   "read_first": "Use find <query> for a small packet; load individual records then owning source.",
   "schema_version": 1,
-  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e"
+  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
 }

@@ -2,6 +2,27 @@
   "dependencies": [
     {
       "imports": [
+        "./lib.mjs",
+        "node:crypto",
+        "node:fs",
+        "node:fs/promises",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": ".agents/harness/crawl/crawl-references.mjs"
+    },
+    {
+      "imports": [
+        "./lib.mjs",
+        "node:assert/strict",
+        "node:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": ".agents/harness/crawl/lib.test.mjs"
+    },
+    {
+      "imports": [
         "node:child_process",
         "node:crypto",
         "node:fs",
@@ -235,6 +256,17 @@
     },
     {
       "imports": [
+        "bun:test",
+        "node:child_process",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/cli/expressive-kit.test.mjs"
+    },
+    {
+      "imports": [
         "../../bin/runtime.mjs",
         "bun:test",
         "node:child_process",
@@ -250,5 +282,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009"
+  "source_fingerprint": "08561f0d009bce32fc50a8fd9d8b26a5f62cc52b8fe91802044a16d6b8135d5b"
 }

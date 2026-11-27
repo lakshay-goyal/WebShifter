@@ -335,7 +335,7 @@
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "ebf394d75b6a5e3eb16e9aeba75879357dd8bcea15123616877a3b7e949f15e5",
+      "sha256": "8117148bd7fa0a0f2a5661aac5f790fe1d21ee3c4e4b6372e2082005dc643f4d",
       "source": "apps/storefront/app/components/sections/hero-section.tsx",
       "verified": false
     },
@@ -346,7 +346,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "b79436e9d8a968cfffab08a9588e15fffb2ebf98676f3986c6a8d0a2f8cdf897",
+      "sha256": "7eecffdd458ea40bfd028dff7ba2626fda57612282609a9941011cd9009d1880",
       "source": "apps/storefront/app/components/sections/home-sections.test.tsx",
       "verified": false
     },
@@ -365,7 +365,7 @@
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "285cf19663659b6eb0f5bd29043b380dde7007420882ce6483b5db2d95c87f6d",
+      "sha256": "7b264d83ce9d141143c83233e0c256a99dc2d516a06ec988f45824b7202424b2",
       "source": "apps/storefront/app/components/sections/home-sections.tsx",
       "verified": false
     },
@@ -518,6 +518,27 @@
     },
     {
       "exports": [
+        "SectionArt",
+        "SectionArtProps",
+        "hasSectionArt",
+        "sectionEdgeFill"
+      ],
+      "id": "apps/storefront/app/components/sections/section-art.tsx",
+      "name": "section-art",
+      "props_type_excerpts": [
+        {
+          "declaration": "section: HomeLayoutSection;\n  previous?: HomeLayoutSection;\n  next?: HomeLayoutSection;\n  /** First section on the page: its background image is the LCP candidate. */\n  priority?: boolean;\n  children: ReactNode;",
+          "name": "SectionArtProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "6a6aefc6fb7a7c0552959f5ebb082f846160b953449c1246a3c62e7dbd737a22",
+      "source": "apps/storefront/app/components/sections/section-art.tsx",
+      "verified": false
+    },
+    {
+      "exports": [
         "SectionAction",
         "SectionActionLink",
         "SectionAlign",
@@ -579,6 +600,6 @@
       "verified": false
     }
   ],
-  "source_file_count": 21,
-  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e"
+  "source_file_count": 22,
+  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
 }

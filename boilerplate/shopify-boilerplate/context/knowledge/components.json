@@ -146,7 +146,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "a9136d7dfe2eeb5e9216896ba93553bd803a9e9c9f2cb00fb7f48ae01f1bd15b",
+      "sha256": "603f56c9dc3e29558eb1ab3418b80ae5cdc4f6d0e0b5a3c5e65af2108e48a39f",
       "source": "apps/storefront/app/components/HomeHero.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
@@ -196,13 +196,13 @@
       "name": "ProductCard",
       "props_type_excerpts": [
         {
-          "declaration": "product: ProductCardData;\n  priority?: boolean;",
+          "declaration": "product: ProductCardData;\n  priority?: boolean;\n  /**\n   * Colour-block field (#rrggbb) behind the product, as in bold DTC grids.\n   * Text colour is derived for contrast; cutouts are contained, not cropped.\n   */\n  tone?: string;\n  /** `sizes` for the grid column this card renders in. */\n  sizes?: string;",
           "name": "ProductCardProps"
         }
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "0936446990a06b50e8c2e713440dacb9ab21f80fd11da89a4aa27817ee00dd78",
+      "sha256": "906996d0b1ccae34dfbec961672ebe8690cc074f2bd52b18b7cd44c6aa2982fe",
       "source": "apps/storefront/app/components/ProductCard.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
@@ -225,6 +225,20 @@
       "review_depth": "static-extraction",
       "sha256": "aa6b462adf551a55262dcb78df76680ab708518f3751a3f62be97e5431951de8",
       "source": "apps/storefront/app/components/SearchDrawer.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "signature",
+      "exports": [],
+      "id": "apps/storefront/app/components/signature/signature-sections.test.tsx",
+      "import_package": "local application adapter",
+      "name": "signature-sections.test",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "63aaea9a61f891261e27a5108dc0f790b8bad094a552c518573f0620aa7820c2",
+      "source": "apps/storefront/app/components/signature/signature-sections.test.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
     },
@@ -355,6 +369,110 @@
       "verified": false
     },
     {
+      "category": "art",
+      "exports": [
+        "DisplayHeading",
+        "DisplayHeadingProps",
+        "DisplayHeadingSize",
+        "DisplayHeadingTag"
+      ],
+      "id": "packages/components/src/art/display-heading.tsx",
+      "import_package": "@agency/components",
+      "name": "display-heading",
+      "props_type_excerpts": [
+        {
+          "declaration": "as?: DisplayHeadingTag;\n  size?: DisplayHeadingSize;\n  /** Outlined letterforms (text-stroke) filled with transparent ink. */\n  outline?: boolean;\n  /** Pull the following content up under the heading for an overlap. */\n  overlap?: boolean;\n  uppercase?: boolean;\n  /** Line-height and tracking tuned for tight poster setting. */\n  tight?: boolean;\n  /** Optional second line set in outline for a two-tone headline. */\n  outlineLine?: ReactNode;\n  children: ReactNode;",
+          "name": "DisplayHeadingProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "fc366487cba330b8fc634a8d0ab61f8ee71d9f4b53d3e47713b2a2b66a1e4b5c",
+      "source": "packages/components/src/art/display-heading.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "art",
+      "exports": [
+        "LayeredMedia",
+        "LayeredMediaImage",
+        "LayeredMediaProps"
+      ],
+      "id": "packages/components/src/art/layered-media.tsx",
+      "import_package": "@agency/components",
+      "name": "layered-media",
+      "props_type_excerpts": [
+        {
+          "declaration": "/** Transparent product cutout composited over the field. */\n  product: LayeredMediaImage;\n  /** Any CSS background for the colour field (colour, gradient or var()). */\n  field?: string;\n  /** Optional scene photograph behind the cutout (decorative). */\n  scene?: { src: string; width?: number | null",
+          "name": "LayeredMediaProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "e5880b41f2235d322aa80b02fdc0bb8cad04522fd94e86a0b11d8ac17feac0b6",
+      "source": "packages/components/src/art/layered-media.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "art",
+      "exports": [
+        "ShapeDivider",
+        "ShapeDividerPosition",
+        "ShapeDividerProps",
+        "ShapeDividerShape",
+        "ShapeDividerSize"
+      ],
+      "id": "packages/components/src/art/shape-divider.tsx",
+      "import_package": "@agency/components",
+      "name": "shape-divider",
+      "props_type_excerpts": [
+        {
+          "declaration": "shape: ShapeDividerShape;\n  position?: ShapeDividerPosition;\n  /** Paint for the shape: the adjacent section's background (any CSS colour). */\n  fill: string;\n  size?: ShapeDividerSize;\n  /** Mirror horizontally for variety between consecutive dividers. */\n  flip?: boolean;",
+          "name": "ShapeDividerProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "da75534206ab8410bfadc93022e8bcbec126ee3a0a5effc2498ef629680ce4dc",
+      "source": "packages/components/src/art/shape-divider.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "art",
+      "exports": [
+        "Motif",
+        "MotifName",
+        "MotifProps",
+        "Sticker",
+        "StickerProps",
+        "StickerShape",
+        "StickerSize",
+        "StickerTone"
+      ],
+      "id": "packages/components/src/art/sticker.tsx",
+      "import_package": "@agency/components",
+      "name": "sticker",
+      "props_type_excerpts": [
+        {
+          "declaration": "children: ReactNode;\n  shape?: StickerShape;\n  tone?: StickerTone;\n  size?: StickerSize;\n  /** Degrees; keep within \u00b145 so text stays readable. */\n  rotate?: number;\n  /** Gentle idle wobble. Only runs when the visitor allows motion. */\n  animated?: boolean;",
+          "name": "StickerProps"
+        },
+        {
+          "declaration": "name: MotifName;\n  size?: StickerSize;\n  rotate?: number;\n  /** Any CSS colour; defaults to the current text colour. */\n  color?: string;\n  animated?: boolean;",
+          "name": "MotifProps"
+        }
+      ],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "c539f046e98247d498919cceeb87ffcc0ed6295278e9d04a0c0084a60fc8c702",
+      "source": "packages/components/src/art/sticker.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
       "category": "commerce",
       "exports": [
         "CartItem",
@@ -443,13 +561,13 @@
       "name": "product-card",
       "props_type_excerpts": [
         {
-          "declaration": "variant?: ProductCardVariant;\n  state?: ProductCardState;\n  href: string;\n  image: ProductCardImage;\n  title: string;\n  vendor?: string;\n  /** Compose with `Price`. */\n  price?: ReactNode;\n  /** Takes precedence over `price` when both are supplied. */\n  priceSlot?: ReactNode;\n  /** Compose with `Rating`. */\n  rating?: ReactNode;\n  /** Compose with `Badge`; two visible flags are the documented maximum. */\n  badges?: ReactNode;\n  description?: ReactNode;\n  actions?: ReactNode;\n  /** Quick-view or quick-add control revealed on hover and focus. */\n  quickAdd?: ReactNode;\n  onWishlistToggle?: (pressed: boolean) => void;\n  wishlistPressed?: boolean;\n  wishlistLabel?: string;\n  /** CSS aspect-ratio for the media box. Defaults to the variant's ratio. */\n  mediaRatio?: string;",
+          "declaration": "variant?: ProductCardVariant;\n  state?: ProductCardState;\n  href: string;\n  image: ProductCardImage;\n  title: string;\n  vendor?: string;\n  /** Compose with `Price`. */\n  price?: ReactNode;\n  /** Takes precedence over `price` when both are supplied. */\n  priceSlot?: ReactNode;\n  /** Compose with `Rating`. */\n  rating?: ReactNode;\n  /** Compose with `Badge`; two visible flags are the documented maximum. */\n  badges?: ReactNode;\n  description?: ReactNode;\n  actions?: ReactNode;\n  /** Quick-view or quick-add control revealed on hover and focus. */\n  quickAdd?: ReactNode;\n  onWishlistToggle?: (pressed: boolean) => void;\n  wishlistPressed?: boolean;\n  wishlistLabel?: string;\n  /** CSS aspect-ratio for the media box. Defaults to the variant's ratio. */\n  mediaRatio?: string;\n  /**\n   * Colour-block card: any CSS colour painted behind the product (and the\n   * card body), as in bold DTC grids where every flavour has its own field.\n   * Pass `toneForeground` when the field is dark so text stays readable.\n   */\n  tone?: string;\n  toneForeground?: string;\n  /** `contain` suits cutouts on a colour field; defaults to cover, or contain with a tone. */\n  mediaFit?: \"cover\" | \"contain\";\n  /** `sizes` for the card image srcset. */\n  imageSizes?: string;\n  /** Above-the-fold card: eager load with high fetch priority. */\n  priority?: boolean;",
           "name": "ProductCardProps"
         }
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "94867daaefcbac55cf45f9afac79644b8f148a8cb0d0ed90b41cd7a47ded100a",
+      "sha256": "1998f2f457ad3e45ad842c6cdaf25288a3fefbacd2d5228d62e83dd16b95fbd0",
       "source": "packages/components/src/commerce/product-card.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
@@ -716,13 +834,13 @@
       "name": "image",
       "props_type_excerpts": [
         {
-          "declaration": "src: string;\n  alt: string;\n  fit?: \"cover\" | \"contain\";\n  /** Any valid CSS `object-position` value. */\n  position?: string;\n  zoom?: boolean;\n  /** Rendered over the image, for example a badge or gradient. */\n  children?: ReactNode;\n  /** Optional caption below the reserved frame. */\n  caption?: ReactNode;\n  /** Fallback panel shown when the file fails to load. */\n  fallback?: ReactNode;\n  frameClassName?: string;\n  imgClassName?: string;",
+          "declaration": "src: string;\n  alt: string;\n  fit?: \"cover\" | \"contain\";\n  /** Any valid CSS `object-position` value. */\n  position?: string;\n  zoom?: boolean;\n  /** Rendered over the image, for example a badge or gradient. */\n  children?: ReactNode;\n  /** Optional caption below the reserved frame. */\n  caption?: ReactNode;\n  /** Fallback panel shown when the file fails to load. */\n  fallback?: ReactNode;\n  frameClassName?: string;\n  imgClassName?: string;\n  /**\n   * Shopify CDN images get a width-descriptor `srcset` automatically (capped\n   * at the intrinsic `width`). Pass `sizes` to match the rendered column; set\n   * `responsive={false",
           "name": "ImageProps"
         }
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "df2374b4b7d71fa119dd746c03f9390514be7041d29cc109934ef9cea60d6b7f",
+      "sha256": "c487df6b7db573d2adc3d127ad55390ff8e9e8a1d7cf801d5507cfd627672a63",
       "source": "packages/components/src/content/image.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
@@ -2529,10 +2647,10 @@
       "verified": false
     }
   ],
-  "count": 93,
+  "count": 98,
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e"
+  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
 }

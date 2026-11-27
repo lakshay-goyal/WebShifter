@@ -5,7 +5,7 @@ Version 2.3: follow [the three-input build contract](THREE-INPUTS.md) for the re
 
 Read [the version 2 workflow](WORKFLOW.md) for six milestones, immutable slice history, current acceptance records and required output contracts.
 
-This repository includes 18 executable-agent skill workflows and a dependency-free Python CLI for context, inventory, validation, evidence gates and worker accounting. The agent executes the skills; the CLI does not spawn language models, automatically choose providers, run a browser or deploy a client on its own. No client-specific application or provider is installed until its PRD and target environment are supplied.
+This repository includes 19 executable-agent skill workflows and a dependency-free Python CLI for context, inventory, validation, evidence gates and worker accounting. The agent executes the skills; the CLI does not spawn language models, automatically choose providers, run a browser or deploy a client on its own. No client-specific application or provider is installed until its PRD and target environment are supplied.
 
 ## Start a new client
 
@@ -53,7 +53,7 @@ context/
   services/                      marketplace comparison and integration contracts
   catalog/                       normalized/import plans and ID ledger
   design/editability.json         admin editor -> persistence -> runtime bindings
-  design/reference-observations.json  only for optional supplied images
+  design/reference-observations.json  teardowns of supplied images and crawled pages
   design/reference-research.json   required for supplied reference URLs
   design/reference-design-system.html  compiled live reference study
   decisions/                     rationale and supersession
@@ -72,15 +72,19 @@ The supplied template context is an unstarted baseline, not a pretend client. In
 |---|---|---|---|
 | explore | ecom-explode | Source-indexed architecture, components, features, services, tests | 1–2 |
 | intake | ecom-intake | Full-document coverage, requirements and missing questions | 1–2 |
+| (before design) | ecom-research | Company, ≥5 direct + 3 aspirational competitors (crawled), category conventions, brand sprint; `validate-research`, enforced by design | 1–2 |
 | catalog | ecom-catalog | Product/media validation and import plan | 1–2 |
 | scope | ecom-scope | All services mapped to platform capabilities and dependencies | 1–2 |
 | marketplace | ecom-marketplace | Current official options, total cost, fit and selection | 2–3 |
 | scaffold | ecom-scaffold | Isolated client code, runtime and context | 1–2 |
+| (precondition of design) | ecom-concept | Three previewed directions in the client theme; owner pick with human approval | 1–2 |
 | design | ecom-design | Responsive page/section map, moodboard rationale and tokens | 2–3 |
+| assets (after design approval, before implement) | ecom-assets | Art-directed hero/category/card/room-scene imagery via agents/image_agent; asset manifest with factual/art_directed roles | 1–2 |
 | admin-model | ecom-admin-model | Dashboard field contracts and implementation tasks | 2–3 |
 | plan | ecom-plan | Vertical slices, ownership and complete scenario plan | 1–2 |
 | test | ecom-test | Expected red tests for the next slice | 1–2 |
 | implement | ecom-implement | Reused components, wired services, green tests | 2–3 |
+| implement → verify | ecom-visual-qa | Signed browser capture, reference contact sheets, independent vision judge, starter-similarity check; up to 3 fix rounds | 1–2 |
 | review | ecom-review | Independent requirement/design/code review | 1–2 |
 | verify | ecom-verify | Integrated customer/service/admin/mobile proofs | 2–3 |
 | release | ecom-release | Authorized release, activation, rollback and handoff | 2–3 |
@@ -176,11 +180,16 @@ CI runs pack and harness regression checks. Platform application checks remain i
 
 ## Client-specific parametric design
 
+Read [ART-DIRECTION.md](ART-DIRECTION.md) first. It is the positive quality bar:
+annotated exemplars, a checkable definition of bold, the generic anti-pattern fail
+rule and a required concrete `signature_system` in `client-design.json`.
+
 Follow [the client design contract](DESIGN.md). Design approval requires
 `client-design.json`, component/state mappings and named design review evidence.
-When the moodboard contains supported images, `reference-observations.json` must cover
-every image by exact path/hash, observations, intended use and rights/provenance;
-an empty moodboard may omit it or use an empty manifest. Use the schema and worked
+When the moodboard contains supported images or URL research crawled storefront pages,
+`reference-observations.json` (schema version 2) must cover every image by exact
+path/hash and every crawled screenshot with a structured teardown, plus intended use
+and rights/provenance; with neither it may be omitted or empty. Use the schema and worked
 example under `schemas/` and `templates/`. Select one primary direction and obtain
 human approval of desktop/mobile hero and product/collection grid previews before
 generating the remaining pages. Run `bun run harness:design`; later design checkpoints

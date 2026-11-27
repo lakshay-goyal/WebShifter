@@ -3,8 +3,17 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e",
+  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077",
   "tests": [
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/crawl/lib.test.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "20eb15d1c6847423ac6838a88f431e6cd3f843af70645d1dcaf8dc25c08cfaf5",
+      "source": ".agents/harness/crawl/lib.test.mjs",
+      "verified": false
+    },
     {
       "execution": "not_run",
       "id": ".agents/harness/tests/__init__.py",
@@ -12,6 +21,15 @@
       "review_depth": "static-extraction",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source": ".agents/harness/tests/__init__.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/design_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "2a241a1515ab2ed480f5e0e7503c7695bcdabd00eb3fa5f217ffefb88b52b851",
+      "source": ".agents/harness/tests/design_fixture.py",
       "verified": false
     },
     {
@@ -37,7 +55,7 @@
       "id": ".agents/harness/tests/quality_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "49e5dc8a34fc293612ada9809a95acb1084a50043787b1611084d08b8cdac6aa",
+      "sha256": "1d0d213ee64f31d9fc4eaf916c4bb10701cc3d2da7ed23710576cd61efddd347",
       "source": ".agents/harness/tests/quality_fixture.py",
       "verified": false
     },
@@ -46,8 +64,26 @@
       "id": ".agents/harness/tests/readiness_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "e95e0a6650b7cb1363fc2f1e8f3be23ad3c605b3afdb24118eb973477701d837",
+      "sha256": "442b0f1214bd4d6228275f9887ea90c91f7e8e9dcd7fc0d0ac9c610c2a9c4470",
       "source": ".agents/harness/tests/readiness_fixture.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/research_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "a2133442587978dfcebcf8ce11b5d12010762afdb259cb26c89a334f29d851e9",
+      "source": ".agents/harness/tests/research_fixture.py",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": ".agents/harness/tests/teardown_fixture.py",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "7009babd02de43812a6666d2033f66e79e48818d01239d9d5a35644a80b07c3e",
+      "source": ".agents/harness/tests/teardown_fixture.py",
       "verified": false
     },
     {
@@ -55,7 +91,7 @@
       "id": ".agents/harness/tests/test_cli.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "cd9c000c3db6cbe95f3071ef63803cf1663910e9f62aaed6d25c92e623c116bc",
+      "sha256": "70d3915b0cd31afa7d0bb480b51ec0cd0a83ef69f5a7891b82b4180da618814e",
       "source": ".agents/harness/tests/test_cli.py",
       "verified": false
     },
@@ -64,7 +100,7 @@
       "id": ".agents/harness/tests/test_review_regressions.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "6ebf23991afab2c61df1fe328564ea0fd0687fa8b16c5fb8a2700fd772f31cb4",
+      "sha256": "79ad48b78ef04a684855e49ff36fe7b2bc318f3751d678e1d16fb7efbc2a7333",
       "source": ".agents/harness/tests/test_review_regressions.py",
       "verified": false
     },
@@ -217,8 +253,44 @@
       "id": "apps/storefront/app/components/sections/home-sections.test.tsx",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "b79436e9d8a968cfffab08a9588e15fffb2ebf98676f3986c6a8d0a2f8cdf897",
+      "sha256": "7eecffdd458ea40bfd028dff7ba2626fda57612282609a9941011cd9009d1880",
       "source": "apps/storefront/app/components/sections/home-sections.test.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/storefront/app/components/signature/signature-sections.test.tsx",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "63aaea9a61f891261e27a5108dc0f790b8bad094a552c518573f0620aa7820c2",
+      "source": "apps/storefront/app/components/signature/signature-sections.test.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/storefront/app/design-preview/guard.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e90df140cc1866220af709a64c594f1b496c5ee2c11f278ebe002f6031c19872",
+      "source": "apps/storefront/app/design-preview/guard.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/storefront/app/design-preview/render.test.tsx",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "bcedfb4c9ba71d16efaa6c2c7298b35b4388f1f15fd53bc2fe132eefa637715a",
+      "source": "apps/storefront/app/design-preview/render.test.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/storefront/app/lib/cache-policy.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "615e3e616f56e8f85a0c84d4b44497443af0f536c942e3f1218cf2def890f713",
+      "source": "apps/storefront/app/lib/cache-policy.test.ts",
       "verified": false
     },
     {
@@ -232,10 +304,19 @@
     },
     {
       "execution": "not_run",
+      "id": "packages/commerce-core/src/fonts.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "c0434d11089c5d69904e038b1d1b2da8adc98eb7b01419959eca796628b1b91a",
+      "source": "packages/commerce-core/src/fonts.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
       "id": "packages/commerce-core/src/home-layout.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "964afa035bb1de5c0c858ddc63cd2078680376d8ba15379f2c35bf32eeaf4bf1",
+      "sha256": "d9013dc30735d724e1e8b120f5592df07a7241be64b56da052427788a399795e",
       "source": "packages/commerce-core/src/home-layout.test.ts",
       "verified": false
     },
@@ -250,10 +331,19 @@
     },
     {
       "execution": "not_run",
+      "id": "packages/commerce-core/src/page-layouts.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "3971bd13cb242dc72a27787a72c1d90c73bc06f7843d5f5b44360474039a28e1",
+      "source": "packages/commerce-core/src/page-layouts.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
       "id": "packages/commerce-core/src/settings.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "757d7e9c42176688912ba87b6613fdcccad794171b01265a2701db5898d1ca59",
+      "sha256": "dd55797ceef0c93e8dbd1ff451fa380650650ecb21e95aa5481eb1393d0a8306",
       "source": "packages/commerce-core/src/settings.test.ts",
       "verified": false
     },
@@ -262,7 +352,7 @@
       "id": "packages/components/scripts/smoke.tsx",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "9b858dc80f7808f0ca98995e16cd9e0081dc608f1ddaf5b94911b3da03380db2",
+      "sha256": "6b4097895a8d04c8e2a75ab7d1a854d6b5f2ca9e6b5507ffdbebb5e579283f66",
       "source": "packages/components/scripts/smoke.tsx",
       "verified": false
     },
@@ -307,7 +397,7 @@
       "id": "tests/client-readiness/settings-persistence.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "e684cc39083270aeb74a86c54af40d07d991e27e6ff05a71d98b27a363759271",
+      "sha256": "9ffd0ec671356e85cefa736ec3001960fb3734e3ce197e56fd1f4e54ec133b2e",
       "source": "tests/client-readiness/settings-persistence.test.ts",
       "verified": false
     },

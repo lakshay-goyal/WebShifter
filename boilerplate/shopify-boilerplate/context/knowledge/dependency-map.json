@@ -2,6 +2,27 @@
   "dependencies": [
     {
       "imports": [
+        "./lib.mjs",
+        "node:crypto",
+        "node:fs",
+        "node:fs/promises",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": ".agents/harness/crawl/crawl-references.mjs"
+    },
+    {
+      "imports": [
+        "./lib.mjs",
+        "node:assert/strict",
+        "node:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": ".agents/harness/crawl/lib.test.mjs"
+    },
+    {
+      "imports": [
         "@shopify/api-codegen-preset",
         "@shopify/shopify-app-react-router/server",
         "fs",
@@ -1132,6 +1153,111 @@
     },
     {
       "imports": [
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/+server-build.d.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/+types/root.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/account.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/cart.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/catchall.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/collection.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/collections.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/design-preview.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/design-system.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/email-checkout.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/home.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/product.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/search.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/sections.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/.react-router/types/app/routes/+types/whatsapp-link.ts"
+    },
+    {
+      "imports": [
         "@shopify/hydrogen",
         "@shopify/hydrogen/react",
         "react",
@@ -1233,8 +1359,10 @@
     {
       "imports": [
         "./ui",
+        "@agency/commerce-core",
         "@agency/components",
         "@shopify/hydrogen",
+        "react",
         "~/lib/money"
       ],
       "resolution": "lexical-not-transitive",
@@ -1357,12 +1485,14 @@
     {
       "imports": [
         "./hero-section",
+        "./section-art",
         "./section-intro",
         "@agency/commerce-core",
         "@agency/components",
         "react",
         "~/components/CollectionCard",
         "~/components/ProductCard",
+        "~/components/signature",
         "~/lib/home-hero"
       ],
       "resolution": "lexical-not-transitive",
@@ -1458,6 +1588,15 @@
     },
     {
       "imports": [
+        "@agency/commerce-core",
+        "@agency/components",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/components/sections/section-art.tsx"
+    },
+    {
+      "imports": [
         "@agency/components",
         "react",
         "~/components/ui"
@@ -1485,12 +1624,76 @@
     },
     {
       "imports": [
+        "@agency/commerce-core",
+        "react",
+        "~/components/CollectionCard",
+        "~/components/ProductCard"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/components/signature/index.ts"
+    },
+    {
+      "imports": [
+        "./index",
+        "@agency/commerce-core",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/components/signature/signature-sections.test.tsx"
+    },
+    {
+      "imports": [
         "@agency/components",
         "react",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/storefront/app/components/ui.tsx"
+    },
+    {
+      "imports": [
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/design-preview/directions.ts"
+    },
+    {
+      "imports": [
+        "./directions",
+        "./guard",
+        "./sample-data",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/design-preview/guard.test.ts"
+    },
+    {
+      "imports": [
+        "bun:test",
+        "react-dom/server",
+        "react-router",
+        "~/lib/env",
+        "~/routes/design-preview"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/design-preview/render.test.tsx"
+    },
+    {
+      "imports": [
+        "@agency/commerce-core",
+        "~/components/CollectionCard",
+        "~/components/ProductCard"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/design-preview/sample-data.ts"
+    },
+    {
+      "imports": [
+        "./directions",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/design-preview/signature-slots.tsx"
     },
     {
       "imports": [
@@ -1603,6 +1806,21 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/storefront/app/lib/auth.ts"
+    },
+    {
+      "imports": [
+        "./cache-policy",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/lib/cache-policy.test.ts"
+    },
+    {
+      "imports": [
+        "@shopify/hydrogen"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/lib/cache-policy.ts"
     },
     {
       "imports": [
@@ -1817,6 +2035,7 @@
         "~/components/Header",
         "~/components/SearchDrawer",
         "~/components/ui",
+        "~/lib/cache-policy",
         "~/lib/cart",
         "~/lib/cart-handlers",
         "~/lib/checkout",
@@ -1872,6 +2091,7 @@
     {
       "imports": [
         "./+types/collection",
+        "@agency/commerce-core",
         "@agency/components",
         "@shopify/hydrogen",
         "@shopify/hydrogen/react",
@@ -1882,6 +2102,7 @@
         "~/components/sections",
         "~/components/ui",
         "~/lib/collection",
+        "~/lib/settings",
         "~/lib/storefront",
         "~/lib/storefront-shop"
       ],
@@ -1900,6 +2121,21 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/storefront/app/routes/collections.tsx"
+    },
+    {
+      "imports": [
+        "./+types/design-preview",
+        "@agency/components",
+        "react-router",
+        "~/components/sections",
+        "~/design-preview/directions",
+        "~/design-preview/guard",
+        "~/design-preview/sample-data",
+        "~/design-preview/signature-slots",
+        "~/lib/env"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/routes/design-preview.tsx"
     },
     {
       "imports": [
@@ -1963,6 +2199,7 @@
         "~/lib/cart-drawer",
         "~/lib/money",
         "~/lib/product",
+        "~/lib/settings",
         "~/lib/storefront",
         "~/lib/storefront-shop"
       ],
@@ -2083,12 +2320,37 @@
     },
     {
       "imports": [
+        "./layout-fields"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/commerce-core/src/collection-layout.ts"
+    },
+    {
+      "imports": [
+        "./fonts",
+        "bun:test",
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/commerce-core/src/fonts.test.ts"
+    },
+    {
+      "imports": [
         "./home-layout",
         "./settings",
+        "./signature-sections",
         "bun:test"
       ],
       "resolution": "lexical-not-transitive",
       "source": "packages/commerce-core/src/home-layout.test.ts"
+    },
+    {
+      "imports": [
+        "./signature-sections"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/commerce-core/src/home-layout.ts"
     },
     {
       "imports": [
@@ -2103,15 +2365,19 @@
         "./auth",
         "./cart",
         "./checkout",
+        "./collection-layout",
         "./filters",
+        "./fonts",
         "./graphql",
         "./home-layout",
         "./money",
         "./pagination",
+        "./product-layout",
         "./recommendations",
         "./search",
         "./seo",
         "./settings",
+        "./signature-sections",
         "./types",
         "./validation",
         "./variants"
@@ -2125,6 +2391,23 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "packages/commerce-core/src/money.ts"
+    },
+    {
+      "imports": [
+        "./collection-layout",
+        "./product-layout",
+        "./settings",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/commerce-core/src/page-layouts.test.ts"
+    },
+    {
+      "imports": [
+        "./layout-fields"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/commerce-core/src/product-layout.ts"
     },
     {
       "imports": [
@@ -2150,11 +2433,21 @@
     },
     {
       "imports": [
+        "./collection-layout",
+        "./fonts",
         "./home-layout",
-        "./market-codes"
+        "./market-codes",
+        "./product-layout"
       ],
       "resolution": "lexical-not-transitive",
       "source": "packages/commerce-core/src/settings.ts"
+    },
+    {
+      "imports": [
+        "./theme/signature-sections.json"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/commerce-core/src/signature-sections.ts"
     },
     {
       "imports": [
@@ -2265,6 +2558,50 @@
     },
     {
       "imports": [
+        "../lib/cn",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/art/display-heading.tsx"
+    },
+    {
+      "imports": [
+        "../lib/responsive-image",
+        "./display-heading",
+        "./layered-media",
+        "./shape-divider",
+        "./sticker"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/art/index.ts"
+    },
+    {
+      "imports": [
+        "../lib/cn",
+        "../lib/responsive-image",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/art/layered-media.tsx"
+    },
+    {
+      "imports": [
+        "../lib/cn",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/art/shape-divider.tsx"
+    },
+    {
+      "imports": [
+        "../lib/cn",
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/components/src/art/sticker.tsx"
+    },
+    {
+      "imports": [
         "../actions/icon-button",
         "../icons",
         "../lib/cn",
@@ -2313,6 +2650,7 @@
         "../actions/icon-button",
         "../icons",
         "../lib/cn",
+        "../lib/responsive-image",
         "class-variance-authority",
         "react"
       ],
@@ -2410,6 +2748,7 @@
     {
       "imports": [
         "../lib/cn",
+        "../lib/responsive-image",
         "class-variance-authority",
         "react"
       ],
@@ -2659,6 +2998,7 @@
     {
       "imports": [
         "./actions",
+        "./art",
         "./commerce",
         "./content",
         "./feedback",
@@ -3623,5 +3963,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e"
+  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
 }

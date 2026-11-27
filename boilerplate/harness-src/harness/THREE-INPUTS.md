@@ -36,7 +36,9 @@ Use `ecom-design` to research every supplied URL, inspect optional images and ch
 the actual audience and buying task. Derive:
 
 - Live URL research and HTML design-system sheet from REFERENCE-RESEARCH.md,
-  existing design artifacts and optional image observations from DESIGN.md.
+  existing design artifacts and the structured reference teardowns (every
+  moodboard image and crawled storefront page) from DESIGN.md. Carry reference
+  treatments over; never copy reference logos, art, photography or copy.
 - `context/design/asset-plan.md`: one row per needed media/font asset, its section,
   desktop/mobile dimensions, aspect ratios, crop/focal point, background/alpha,
   subject, product accuracy constraints, owner, source/license, approval, status,
@@ -61,10 +63,13 @@ A reference image cannot become production art just by changing its status.
 ## Asset-aware design and originality
 
 When actual images are missing, generate hierarchy, responsive layouts, reusable
-components and labeled previews. State which compositions remain provisional.
-Use a dimensionally correct placeholder or an original neutral decoration;
-never invent a merchant product photo, finish, certification, customer review,
-price, delivery promise or stock quantity. Generate decorative media only when
+components and previews. State which compositions remain provisional in the plan,
+alt context or admin metadata, never as visible captions on the page.
+Use a dimensionally correct placeholder that already carries the committed
+signature system from [ART-DIRECTION.md](ART-DIRECTION.md) (palette surface, shape
+language, motif, original authorized decoration), never a grey box. A missing photo
+lowers asset fidelity, not ambition. Never invent a merchant product photo, finish,
+certification, customer review, price, delivery promise or stock quantity. Generate decorative media only when
 authorized and tools are available. Preserve product identity and accuracy when
 editing real product photography. Record unavailable tools or missing licenses
 as dependencies instead of claiming the assets were created.
@@ -144,3 +149,7 @@ Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
 certify the design. Keep prototype progress, genuine design approval, observed UI
 quality and real commercial launch as separate claims. Existing clients must
 reconcile these new contracts; do not copy template/client-private evidence.
+
+Since 2.6 the generated readiness plan is the `readiness` section of
+`context/design/design-record.json`; standalone `build-readiness.json` is still read
+for one version.

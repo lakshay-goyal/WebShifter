@@ -3,6 +3,11 @@
 Version 2.3: follow [the three-input build contract](THREE-INPUTS.md) for the reusable
 `guidelines.md`, generated asset/readiness plan, architecture choice and prototype/launch gates.
 
+Read [ART-DIRECTION.md](ART-DIRECTION.md) before this contract. It is the positive
+quality bar: twelve annotated exemplars, a checkable definition of bold, the generic
+anti-pattern fail rule, the required signature system and an industry feel spec per
+page type. This contract governs truth, reuse and evidence; it does not cap ambition.
+
 Use one shared commerce language with platform-native adapters. Reuse behavior,
 semantic tokens, composition contracts and accessibility rules; make brand,
 content, imagery, hierarchy and selected layouts specific to the client.
@@ -28,19 +33,20 @@ blocked visit stays unresolved. The agent performs this research with its availa
 tools; the CLI only validates the outputs.
 
 Optional wireframes and supplied images remain supported. Inspect each supported
-moodboard image and record exact path, SHA-256, visual observations, intended use,
-rights and provenance in `context/design/reference-observations.json` using the
-existing schema/template. Supported image types: `.avif`, `.gif`, `.jpeg`, `.jpg`,
+moodboard image and record exact path, SHA-256, a structured teardown (see
+"Reference teardown" below), intended use, rights and provenance in
+`context/design/reference-observations.json` using the schema/template. Supported image types: `.avif`, `.gif`, `.jpeg`, `.jpg`,
 `.png`, `.svg`, `.webp` (case-insensitive, nested folders included). The validator
 rejects missing/duplicate/stale paths, escapes, malformed entries and changed hashes.
-Image-free inputs may omit that legacy manifest or use an empty `images` array;
-this never exempts a supplied URL list from live research. Generated captures
+Inputs with neither moodboard images nor crawled storefront pages may omit the
+manifest or leave `images` and `pages` empty; this never exempts a supplied URL
+list from live research. Generated captures
 belong under `context/design/reference-research/`, outside the input moodboard.
 
-Translate references into abstract design principles, not copied artwork, logos,
-layouts, photography, illustrations or trade dress. Never embed or trace reference
-artwork. Rights to inspect a reference are not rights to publish it; approved brand
-and catalog assets remain separate. Select **one primary art direction** grounded in
+Carry reference treatments over; never copy reference assets (see "Reference
+teardown" below). Never embed or trace reference artwork. Rights to inspect a
+reference are not rights to publish it; approved brand and catalog assets remain
+separate. Select **one primary art direction** grounded in
 the audience, catalog and requirements. Do not average all references into a generic
 reskin: name the primary reference/rationale in brief.md and use secondary references
 only for explicitly documented, compatible gaps.
@@ -50,12 +56,17 @@ options where useful. Explicitly choose distinct, requirement-linked composition
 typography, imagery, density and motion decisions, rather than varying only color;
 interaction/content decisions may supplement these. Include concrete breakpoints,
 image crops/aspect ratios, type roles/scale, spacing rhythm and reduced-motion
-behavior. Reuse a suitable pattern when justified; do not force novelty or gratuitous
-animation. Human review judges originality, direction coherence and audience fit;
-JSON validation and reference counts do not.
+behavior. Reuse component behavior, never the starter's look: commit the signature
+system from [ART-DIRECTION.md](ART-DIRECTION.md) (at least five concrete choices,
+recorded as `signature_system` in client-design.json) and push it until the store
+could not be mistaken for the starter, another client or another industry. Give
+every motion a purpose and a reduced-motion equivalent. Human review judges
+originality, boldness, direction coherence and audience fit; JSON validation and
+reference counts do not.
 
-Write `context/design/client-design.json` using the worked example in
-`.agents/harness/templates/client-design.example.json`. Replace every example
+Write the `design` section of `context/design/design-record.json` using the worked
+example in `.agents/harness/templates/design-record.example.json` (the deprecated
+standalone `client-design.json` is still read for one version). Replace every example
 value with client facts. It is not automatically copied into client context.
 Also write brief.md, tokens.json, page-map.json, component-map.json and
 state-matrix.md, plus the conditional reference-observations.json above. Map every
@@ -63,12 +74,72 @@ selected page/section/component, requirement and platform source to **actual sup
 variants, props/slots and semantic token bindings**, plus live data reader, admin
 persistence and responsive/state behavior. Search inventory first and read the source;
 record exact variant/slot/token names and composition values rather than aspirational
-prop names. Use reuse -> configure -> extend -> custom, with reasons for gaps; if the
-library cannot express the primary direction, plan a bounded parametric extension or
-client-specific composition instead of silently flattening the design into a default.
+prop names. Classify every mapped region as `signature` or `utility` (see "Signature
+system" below). Signature regions are expected to be `custom` or `extend`: build them
+in the per-client signature layer instead of configuring the starter. `reuse` or
+`configure` alone is acceptable only for utility regions (cart, checkout, filters,
+account, forms, legal), and even there the signature tokens and motifs still apply.
+Never silently flatten the direction into a default.
 The machine-readable contract records selected reusable component families;
 component-map.json records full compositions and adapter differences. New custom
-component sources may be planned at design time; they must exist by implementation.
+component sources may be planned at design time and must exist by implementation,
+except for signature regions (`region: "signature"`): their sources must exist as client
+theme code before approval (see Design-to-code approval below).
+
+## Signature system
+
+The default starter composition is a failing outcome. Every client gets a signature
+system: agency-owned art direction that makes the storefront recognisably this
+brand in its industry. It includes a display face (licensed and self-hosted) paired
+with a text face, a motif or illustration language (SVG), a shape language (radii,
+cut corners, blobs, organic dividers), at least one signature section (for example
+a hero with the product composited into the scene, a marquee, colour-blocked
+product cards, sticker callouts) and the decorative layers that tie them together.
+
+- `client-design.json` must contain at least one component with `region: "signature"`
+  and `approach` `custom` or `extend`. `validate-design` rejects a contract whose
+  signature regions only reuse or configure the starter, or that has none.
+- Signature source lives in the per-client signature layer: WordPress
+  `wordpress/themes/<theme>/signature/`, Shopify `apps/storefront/app/signature/`
+  (and `apps/storefront/public/signature/` for fonts and static art). See PLATFORM.md.
+- Declare those files under `agency_owned` in `editability.json`. They are exempt
+  from the admin-editor gate but need an owner, paths and a rationale. Signature
+  sections still render merchant copy, media and products from the admin, and the
+  layer must never carry reviews, ratings, prices, offers, urgency or signup claims.
+- Keep accessibility stable under the signature: contrast, focus, reduced motion,
+  decorative SVG hidden from assistive technology and readable text over imagery.
+
+## Reference teardown
+
+Draw the copy line where the legal risk actually is, not around everything bold.
+
+- **Never copy:** logos and wordmarks, artwork and illustrations, photography,
+  copy and claims, packaging graphics, or one brand's distinctive trade-dress
+  *combination* (its exact palette + type + layout used together).
+- **Do carry over:** section structure and order, composition, type *role* and
+  scale, density, grid and asymmetry, shape language, card and divider treatment,
+  interaction patterns, motion, and imagery *treatment* (cutout, scene, crop,
+  background), rebuilt with the client's own brand assets, catalog and copy.
+- A bold reference trait such as saturated colour blocking, oversized display
+  type or organic/wavy dividers is a *treatment to adopt*, not trade dress to
+  avoid. Do not let "do not copy" turn the quietest reference into the direction.
+
+Tear down every moodboard image (`images[]`) and every crawled storefront page
+screenshot (`pages[]`, bound to its reference-research screenshot path/hash) in
+`reference-observations.json` schema version 2. Each teardown records
+`section_inventory`, `grid`, `type_specimen` (role, est. px, weight, case,
+tracking, family character), `palette_clusters` (hex, role, est. coverage %),
+`motifs`, `divider_shapes`, `card_treatment`, `imagery_style`, at least three
+`signature_moves`, at least two `carry_over` entries (move + how it is rebuilt
+for the client), `do_not_copy` limited to the asset categories above, and a
+`component_mapping` from each carried move to a design-system component,
+variant or signature section. The validator rejects an empty `images[]` when
+images were supplied, treatment words (colour, palette, typography, layout,
+illustration style) in `do_not_copy` unless tied to a specific asset, a
+trade-dress entry naming fewer than three combined dimensions, and a teardown
+whose every signature move is blocked. Schema version 1 free-text observations
+are retired. See `templates/reference-observations.example.json` for one
+complete teardown. Validation proves structure; review judges accuracy.
 
 ## Parametric component rules
 
@@ -85,7 +156,8 @@ component sources may be planned at design time; they must exist by implementati
 - Shared components have stable IDs, typed props/manifest validation, defaults,
   slots, token hooks, responsive rules, examples, version and platform mapping.
   Extend the central library for reusable gaps; isolate genuinely client-specific
-  compositions. Client-owned values require the existing admin editability gate.
+  compositions. Merchant content requires the existing admin editability gate;
+  agency-owned art direction lives in the signature layer (CONTRACT.md).
 - Do not assume a DOM React component works in native mobile, Liquid, or Gutenberg.
   Map behavior to each adapter and record unsupported props/platform constraints.
 
@@ -122,6 +194,12 @@ must include check IDs `audience-fit`, `brand-differentiation`,
 `parameter-contracts`, `responsive-states`. Attach the concrete preview,
 reference comparison and review record under context/evidence with real hashes.
 Do not manufacture client approval; pending required approval blocks completion.
+
+The same gate requires `signature_system` in client-design.json: at least five
+distinct elements with concrete values (no lone adjectives such as neutral, clean,
+modern or minimal, and no TBD), at least three colour values in `palette_roles`
+and a `recurring_motif` on at least three page types. See ART-DIRECTION.md section 4.
+Older client designs without it must add one and revalidate design.
 
 Later checkpoints revalidate this contract. `verify` and `release` additionally
 require `client-design-match` and `responsive-states` check IDs on their stage
@@ -178,3 +256,44 @@ Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
 certify the design. Keep prototype progress, genuine design approval, observed UI
 quality and real commercial launch as separate claims. Existing clients must
 reconcile these new contracts; do not copy template/client-private evidence.
+
+## Design-to-code approval (2.6)
+
+The design stage is approved against running code in the client theme. Paperwork
+alone cannot pass it.
+
+- **Concept first.** `ecom-concept` builds three directions as switchable home and
+  PDP variants of the design preview. Each names its signature system (display
+  face, palette roles, shape language, motif, card treatment, hero scene, imagery
+  treatment), and every pair differs on at least 4 axes. The owner's pick is
+  recorded in `context/design/concept.json` with a human approval
+  (`cli.py validate-concept`).
+- **One design record.** `context/design/design-record.json` merges the former
+  `client-design.json`, `quality-plan.json` and `build-readiness.json` into the
+  sections `design`, `quality_plan` and `readiness`
+  (`schemas/design-record.schema.json`). For this version the validators still
+  read the three legacy files when the merged record is absent, so existing
+  clients keep validating at later stages. A new design approval needs the merged
+  record; `stamp-design --migrate` converts and parks the old files under
+  `context/design/migrated/`. The legacy writers are deprecated.
+- **Signature layer + preview.** Shopify: the `/design-preview` route (dev/preview
+  only; it returns 404 in production unless `DESIGN_PREVIEW=1` and is always
+  noindex). WordPress: the `design-preview` pattern category, rendered on the
+  private page from `wp agency-theme design-preview`. Both render hero, collection
+  grid, product cards and PDP above-the-fold (Shopify also renders the cart
+  summary) with the real tokens and components and clearly labelled sample data.
+- **`cli.py stamp-design`** computes the source hashes, the changed theme file set
+  against `.agents/harness/baseline/theme-baseline.json`, the preview file list
+  and the freshness fields, and prints the approval template. Agents do not
+  hand-author hashes.
+- **Gate.** A passed design checkpoint requires all of the following: the signature
+  layer differs from the boilerplate baseline (preview-only edits do not count);
+  the stamp is current; every `region: "signature"` component source exists and at
+  least one of them is changed client code (planned sources are not allowed for
+  signature regions); `design.direction.concept_id` matches the approved pick; and
+  `design-approval.json` covers the plan, design and preview hashes and names the
+  preview files with their hashes. Later stages keep the record and approval
+  integrity, but the theme may continue to evolve.
+- Boilerplate maintainers regenerate the baseline after changing theme or
+  storefront style files: `python3 .agents/harness/cli.py theme-baseline --write`
+  (`harness:check` fails while it is stale).

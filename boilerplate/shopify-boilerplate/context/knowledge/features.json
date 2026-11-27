@@ -1,5 +1,5 @@
 {
-  "count": 16,
+  "count": 21,
   "features": [
     {
       "exports": [
@@ -86,6 +86,25 @@
     },
     {
       "exports": [
+        "COLLECTION_HEADER_STYLES",
+        "COLLECTION_MODULE_TYPES",
+        "CollectionLayout",
+        "CollectionModule",
+        "CollectionModuleType",
+        "DEFAULT_COLLECTION_LAYOUT",
+        "parseCollectionLayout"
+      ],
+      "id": "packages/commerce-core/src/collection-layout.ts",
+      "name": "collection-layout",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "8bc0e160b0c1f7fcf34f394461e16ecf56bd0db5e9e3eca10ba9b7aae5c7af34",
+      "source": "packages/commerce-core/src/collection-layout.ts",
+      "verified": false
+    },
+    {
+      "exports": [
         "FilterParam",
         "FilterParamGroup",
         "PriceFilterBounds",
@@ -117,6 +136,31 @@
     },
     {
       "exports": [
+        "DEFAULT_FONT_BODY",
+        "DEFAULT_FONT_DISPLAY",
+        "FONT_REGISTRY",
+        "FontCategory",
+        "FontDefinition",
+        "FontRole",
+        "LEGACY_FONT_MAP",
+        "findFont",
+        "fontFaceCss",
+        "fontIdsFor",
+        "fontPreloads",
+        "fontStack",
+        "selectedFontFiles"
+      ],
+      "id": "packages/commerce-core/src/fonts.ts",
+      "name": "fonts",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "f322a8c05231344a1892b091c20fbe2e017bf861909ca387d446c984746f1200",
+      "source": "packages/commerce-core/src/fonts.ts",
+      "verified": false
+    },
+    {
+      "exports": [
         "readGraphqlData",
         "readMutationPayload"
       ],
@@ -131,6 +175,13 @@
     },
     {
       "exports": [
+        "DECORATION_KINDS",
+        "DECORATION_MOTIFS",
+        "DECORATION_POSITIONS",
+        "DECORATION_SIZES",
+        "DECORATION_TONES",
+        "DIVIDER_SHAPES",
+        "DividerShape",
         "HOME_LAYOUT_VERSION",
         "HOME_SECTION_TYPES",
         "HOME_SECTION_VARIANTS",
@@ -138,15 +189,45 @@
         "HomeLayoutItem",
         "HomeLayoutSection",
         "HomeSectionType",
-        "parseHomeLayout"
+        "SECTION_TONES",
+        "SectionBackground",
+        "SectionDecoration",
+        "SectionDivider",
+        "SectionToneName",
+        "contrastRatio",
+        "parseHomeLayout",
+        "readableForeground"
       ],
       "id": "packages/commerce-core/src/home-layout.ts",
       "name": "home-layout",
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "4972f9047a78e74ee990ea39972df41c47f3034f216d2f072440cbe4ef5f1ccd",
+      "sha256": "acf5604f2841def0a101a240ad4a25882ac29bbd5062e0321cd073f0137b635b",
       "source": "packages/commerce-core/src/home-layout.ts",
+      "verified": false
+    },
+    {
+      "exports": [
+        "LayoutImage",
+        "layoutChoice",
+        "layoutFail",
+        "layoutHexList",
+        "layoutImages",
+        "layoutInteger",
+        "layoutLocalPath",
+        "layoutMedia",
+        "layoutObject",
+        "layoutText",
+        "parseLayoutDocument"
+      ],
+      "id": "packages/commerce-core/src/layout-fields.ts",
+      "name": "layout-fields",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "62fcf9c9dd123c67cccaeab5dd29d45670a11ad6ff8bec4668294a1bbc0779e1",
+      "source": "packages/commerce-core/src/layout-fields.ts",
       "verified": false
     },
     {
@@ -217,6 +298,30 @@
     },
     {
       "exports": [
+        "DEFAULT_PRODUCT_LAYOUT",
+        "PRODUCT_GALLERY_STYLES",
+        "PRODUCT_INFO_MODULES",
+        "PRODUCT_MODULE_TYPES",
+        "PRODUCT_SWATCH_STYLES",
+        "ProductLayout",
+        "ProductModule",
+        "ProductModuleType",
+        "parseProductLayout",
+        "parseReviewSummary",
+        "productFullWidthModules",
+        "productInfoModules"
+      ],
+      "id": "packages/commerce-core/src/product-layout.ts",
+      "name": "product-layout",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "5f6b04b87a629a9df1412bff7f22059bbde1c04655d0c40976ebce573f2664dd",
+      "source": "packages/commerce-core/src/product-layout.ts",
+      "verified": false
+    },
+    {
+      "exports": [
         "CartUpsellOptions",
         "RankRelatedOptions",
         "RankedProduct",
@@ -278,6 +383,7 @@
     },
     {
       "exports": [
+        "LAYOUT_FIELDS",
         "SETTINGS_CHOICES",
         "SETTINGS_DEFAULTS",
         "SETTINGS_FIELDS",
@@ -285,15 +391,34 @@
         "SETTINGS_TYPE",
         "StoreSettings",
         "parseStoreSettings",
-        "settingsCss"
+        "settingsCss",
+        "settingsFontIds"
       ],
       "id": "packages/commerce-core/src/settings.ts",
       "name": "settings",
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "0fbb775457dba3bc8d9414389063f74f1b23d012fa1c32f5e0a7698f9678485e",
+      "sha256": "e96543e0791d342e6edcd6486e09d9af92173cdb5bc616459e95ed93b315e28b",
       "source": "packages/commerce-core/src/settings.ts",
+      "verified": false
+    },
+    {
+      "exports": [
+        "SIGNATURE_REGISTRY",
+        "SignatureFieldDefinition",
+        "SignatureFieldType",
+        "SignatureRegistry",
+        "SignatureSectionDefinition",
+        "parseSignatureRegistry"
+      ],
+      "id": "packages/commerce-core/src/signature-sections.ts",
+      "name": "signature-sections",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "b179b7647ecd8b7af58db172d84863bd695db2457c5cebe212dff18269c8f1d3",
+      "source": "packages/commerce-core/src/signature-sections.ts",
       "verified": false
     },
     {
@@ -378,5 +503,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e"
+  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
 }

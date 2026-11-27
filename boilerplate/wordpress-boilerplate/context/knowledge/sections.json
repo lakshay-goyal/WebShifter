@@ -270,7 +270,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "d631ecf5677526fda1b58971f608062eeb7137ee3cde97727f0da9facbd2d14e",
+      "sha256": "70ca7deb678a548ebe35f14ca95732d1e13fe75772a68e0ee3c175265228e2c9",
       "source": "wordpress/themes/agency-block-theme/sections/design-system.php",
       "verified": false
     },
@@ -314,7 +314,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "97a236a1dc1d6b00b873ec636d9ef72080886b1a14d7df866ec3ae294ed40a00",
+      "sha256": "11e900b6aaacf50d844a78a053f42526d049322248d04d2d85eed10cbbdfa719",
       "source": "wordpress/themes/agency-block-theme/sections/hero.php",
       "verified": false
     },
@@ -347,7 +347,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "ce86edde6e80be4ea44eef1ecef64060e9368e9249dadce28ff9eeeebe5b7719",
+      "sha256": "cba053dcf25c2ba2b83256fc38c29fadeaafa03d6eb97c30f3202e804505c472",
       "source": "wordpress/themes/agency-block-theme/sections/product-gallery.php",
       "verified": false
     },
@@ -358,11 +358,11 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "bf69cef9c0f019546b7b28bcada6d8ec7bb42cc1f0b07117d1da083bd248c70e",
+      "sha256": "c0ac4b1ff5e99a50abfd0c5a0a200c0c5f9f83b217d55e44c7312dabba843254",
       "source": "wordpress/themes/agency-block-theme/sections/product-grid.php",
       "verified": false
     }
   ],
   "source_file_count": 11,
-  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009"
+  "source_fingerprint": "08561f0d009bce32fc50a8fd9d8b26a5f62cc52b8fe91802044a16d6b8135d5b"
 }

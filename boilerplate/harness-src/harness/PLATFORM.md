@@ -22,13 +22,9 @@ Run `python3 .agents/harness/cli.py --help` for the implemented CLI. Main flow u
 
 ## Dashboard editing is required work
 
-Prop-based reusable sections do not automatically make a Hydrogen site merchant editable. Use native Shopify resources and verified merchant-editable metafields/metaobjects or authenticated embedded settings; implement actual readers, controls and cache updates. Theme-editor controls do not automatically control Hydrogen. Persist design tokens, content, media, section configuration and business rules through those admin models. Keep engineering/protocol constants classified separately.
+Prop-based reusable sections do not automatically make a Hydrogen site merchant editable. Use native Shopify resources and verified merchant-editable metafields/metaobjects or authenticated embedded settings; implement actual readers, controls and cache updates. Theme-editor controls do not automatically control Hydrogen. Persist merchant content (copy, media, section configuration, a small palette) and business rules through those admin models; agency-owned art direction stays in the signature layer below. Keep engineering/protocol constants classified separately.
 
 Use `context/design/editability.json` and `ecom-admin-model`: static source/binding audit; integration mutation/readback tests; real admin edit/publish/render/revert with no rebuild. This proves client autonomy better than merely searching for quoted strings. Current template copy/design literals require client-specific migration and must not be treated as already compliant.
-
-## Existing checks
-
-From the repository root, run affected checks rather than claiming all checks always execute:
 <!-- /platform -->
 <!-- platform:wordpress -->
 # WordPress harness adapter
@@ -58,20 +54,8 @@ Native WP pages/posts/media/navigation, Site Editor styles, Woo products/orders/
 Discover plugins from official marketplaces and verify current vendor contracts/prices. Prefer minimum total cost among candidates meeting all mandatory requirements; no plugin list is universally preapproved. Build a custom module/distributable plugin when requirements demand it. Test actual services, coexistence and admin operation.
 
 ## Commands and evidence boundaries
-<!-- /platform -->
 
 ```sh
-<!-- platform:shopify -->
-bun run typecheck
-bun run test
-bun run build
-bun run --cwd packages/components test:render
-bun run --cwd packages/commerce-core test
-bun run check:design-system
-python3 shopify-vault/tools/wiki.py lint --strict
-python3 shopify-vault/tools/wiki.py repo-audit
-<!-- /platform -->
-<!-- platform:wordpress -->
 python3 .agents/harness/cli.py init --client <id> --platform wordpress
 python3 .agents/harness/cli.py scan
 python3 .agents/harness/cli.py resume
@@ -87,10 +71,41 @@ bun run components:gallery
 bun run components:variants
 bun run test:storefront
 bun run test:commerce
-<!-- /platform -->
 ```
 
+Python 3 is required for harness/context generation. Docker/WP must run for component/runtime/storefront/commerce commands. Lint touched PHP with the matching PHP runtime. `bun run check` proves offline composition/component/parity/CLI checks; it does not prove browser, gateway, mobile or external service behavior. Record passed/failed/blocked/skipped distinctly.
+
+Scaffolding copies `.agents`, creates a fresh context and regenerates source inventories for selected modules; it does not copy private template/client context or the entire vault. Reconcile selected-service documentation rather than implying omitted modules are installed. Do not use scaffold --force on an existing client. Separate repository, database, secrets and deployment are required for every unrelated client.
+
+Brand tokens: generate the client fragment and pass it explicitly with --tokens to `packages/design-tokens/bin/apply-theme.mjs`. Inspect Global Styles overrides. Client-specific content/design must remain editable after delivery; static defaults are not runtime editability evidence.
+<!-- /platform -->
+
+## Per-client signature layer (agency-owned)
+
 <!-- platform:shopify -->
+The storefront's theme and style layer (`apps/storefront/app/tokens.css`, `app.css`, `components/sections/`) is owned by the design and implement stages for each client. Bespoke art direction lives in the client repository's signature layer:
+
+- `apps/storefront/app/signature/signature.css`: imported last by `app/app.css` (the boilerplate ships it empty). Use it for `@font-face`, font and shape token overrides, motifs, dividers, marquees, stickers and colour-blocked cards.
+- `apps/storefront/app/signature/*.tsx`: signature section components and SVG motif components. They receive merchant content (copy, media, products) as props from loaders, never as literals.
+- `apps/storefront/public/signature/`: self-hosted font files and static motif artwork.
+
+Declare these paths under `agency_owned` in `context/design/editability.json` (owner `agency`, category, paths, rationale, `merchant_field_ids`). The admin-editor gate does not apply to them. Copy, media, products, section order/visibility and a small palette stay merchant content in metaobjects/metafields or the embedded admin. Signature files must not carry content claims; `audit-editability` rejects reviews, ratings, prices, offers, urgency and signup-success text there.
+
+## Existing checks
+
+From the repository root, run affected checks rather than claiming all checks always execute:
+
+```sh
+bun run typecheck
+bun run test
+bun run build
+bun run --cwd packages/components test:render
+bun run --cwd packages/commerce-core test
+bun run check:design-system
+python3 shopify-vault/tools/wiki.py lint --strict
+python3 shopify-vault/tools/wiki.py repo-audit
+```
+
 For selected admin extensions, from `apps/admin`:
 
 ```sh
@@ -112,15 +127,17 @@ Use 2–3 workers when tasks are independent, normally no more than five, except
 Verify changing contracts and pricing when used: [Shopify App Store](https://apps.shopify.com/), [Shopify metaobjects](https://shopify.dev/docs/apps/build/metaobjects), [Shopify developer documentation](https://shopify.dev/docs), [Expo versioned documentation](https://docs.expo.dev/versions/). Marketplace pricing is researched per client; this pack does not select a universally cheapest app.
 <!-- /platform -->
 <!-- platform:wordpress -->
-Python 3 is required for harness/context generation. Docker/WP must run for component/runtime/storefront/commerce commands. Lint touched PHP with the matching PHP runtime. `bun run check` proves offline composition/component/parity/CLI checks; it does not prove browser, gateway, mobile or external service behavior. Record passed/failed/blocked/skipped distinctly.
+The client theme is owned by the design and implement stages. Its art direction lives in `wordpress/themes/<theme>/signature/` inside the client repository (the boilerplate ships `agency-block-theme` without one):
 
-Scaffolding copies `.agents`, creates a fresh context and regenerates source inventories for selected modules; it does not copy private template/client context or the entire vault. Reconcile selected-service documentation rather than implying omitted modules are installed. Do not use scaffold --force on an existing client. Separate repository, database, secrets and deployment are required for every unrelated client.
+- `signature/signature.css`: enqueued automatically after the theme and storefront styles, front end and editor. Use it for `@font-face`, font and shape token overrides, motifs, dividers, marquees, stickers and colour-blocked cards.
+- `signature/signature.php`: required automatically when present. Use it to register signature block styles, block patterns, section renderers or theme.json font families.
+- `signature/fonts/`, `signature/svg/`, `signature/sections/`: self-hosted faces, motif artwork and signature section templates.
 
-Brand tokens: generate the client fragment and pass it explicitly with --tokens to `packages/design-tokens/bin/apply-theme.mjs`. Inspect Global Styles overrides. Client-specific content/design must remain editable after delivery; static defaults are not runtime editability evidence.
+Declare these paths under `agency_owned` in `context/design/editability.json` (owner `agency`, category, paths, rationale, `merchant_field_ids`). The admin-editor gate does not apply to them. Copy, media, products, section order/visibility and the small Global Styles palette stay merchant content edited through Site Editor, blocks, Woo or settings screens. Signature files must not carry content claims; `audit-editability` rejects reviews, ratings, prices, offers, urgency and signup-success text there.
 
 ## Required three-layer editability gate
 
-1. Static inventory and source review: map every client-controlled value to a source, admin surface and runtime reader; record justified constants separately.
+1. Static inventory and source review: map every merchant-content value to a source, admin surface and runtime reader; record agency-owned signature paths and justified constants separately.
 2. Admin persistence/authorization: save and reload edits through actual screens/API, verify denied roles and validation.
 3. Web/native propagation: observe saved changes at responsive widths/devices without rebuilding source; verify cache invalidation.
 

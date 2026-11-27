@@ -9,7 +9,7 @@ description: Create a responsive Shopify art direction and parametric page compo
 
 Read these two documents before anything else in this skill:
 
-1. `.agents/harness/ART-DIRECTION.md` — how to art-direct this client. Read it first; skip it only if this harness version does not ship it yet.
+1. [Art direction](../../harness/ART-DIRECTION.md) — the positive quality bar: annotated exemplars, the definition of bold, the generic anti-patterns and the required signature system. Read it first.
 2. [Design brief](../../harness/DESIGN-BRIEF.md) — the quality bar, visual targets, page types, what failing looks like and the essential workflow.
 
 Appendix — enforced by validators; consult only when a validator fails or you need an exact field, schema or command. Every other harness link in this skill points into this list:
@@ -21,6 +21,7 @@ Appendix — enforced by validators; consult only when a validator fails or you 
 - [THREE-INPUTS.md](../../harness/THREE-INPUTS.md) — asset plan and build readiness (`harness:readiness`)
 - [REFERENCE-RESEARCH.md](../../harness/REFERENCE-RESEARCH.md) — URL research records
 - [QUALITY.md](../../harness/QUALITY.md) — quality plan, observations and review (`harness:quality`)
+- [ecom-concept](../ecom-concept/SKILL.md) and [ecom-assets](../ecom-assets/SKILL.md) — the stages immediately before and after this one
 
 Read [shared execution rules](../../harness/CONTRACT.md) and [Shopify ownership and commands](../../harness/PLATFORM.md). All client inputs, outputs, context and evidence belong under repository-root `context/`. Read only the relevant records from `context/knowledge/` before opening source.
 

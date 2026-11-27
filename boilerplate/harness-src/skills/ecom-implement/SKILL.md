@@ -18,11 +18,6 @@ Require task ownership, contracts, design and red/regression baseline. Read the 
 Parallelize independent owned paths with coordinator leases; default 2–3 workers, normal cap 5, exceptional cap 10, effective cap limited by runtime. No uncontrolled nested workers. Preserve Shopify auth/webhook helpers, server-only credentials and buyer/request isolation; Oxygen consumers must remain Web API compatible. Check GraphQL errors and mutation userErrors. Implement provider configuration and activation tasks separately from code completion.
 
 Run tests green, refactor, review new literals and update affected knowledge. Merge workers sequentially, then rerun integrated tests. Workers return scoped results; coordinator alone updates shared state and handoff. Never weaken assertions or claim live success from mocked tests.
-
-## Packaging and completion
-
-Complexity: **complex**. Suggested supporting subfolders: **2–3 (up to 4 only when each has a concrete use)**. Apply the shared folder/worker guidance in WORKFLOW.md.
-
 <!-- /platform -->
 <!-- platform:wordpress -->
 # WordPress implement
@@ -31,9 +26,23 @@ Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress own
 
 Require trustworthy red evidence, contracts and owned paths. Query registry entries before reading relevant source. Reuse component renderers, live sections and commerce classes; business behavior lives in owning modules and presentation in theme. Preserve native Woo session/checkout/variation behavior, use Woo CRUD/HPOS and server-only credentials. Generate the MU loader with agency sync; never hand edit it.
 
-Delegate only independent tasks with path ownership and bounded worker leases. Workers must not recursively exceed the global cap. Serialize shared files/state and integrate patches one at a time. Use ecom-service for custom plugins/integrations and ecom-mobile for native apps; satisfy all selected PRD services. Wire client fields to the agreed admin store and runtime readers, including assets and design values.
+Delegate only independent tasks with path ownership and bounded worker leases. Workers must not recursively exceed the global cap. Serialize shared files/state and integrate patches one at a time. Use ecom-service for custom plugins/integrations and ecom-mobile for native apps; satisfy all selected PRD services. Wire merchant fields to the agreed admin store and runtime readers, including assets and palette values.
 
 Run red tests to green, refactor and execute affected integration/regression checks after merge. Capture evidence and update inventory for new components/classes/services. Record actual provider activation separately; no placeholder newsletter/payment/CRM success. Run editability checks before review and report remaining blockers honestly.
+<!-- /platform -->
+
+## Client theme ownership
+
+<!-- platform:shopify -->
+This stage owns and builds the client storefront's theme and style layer, including the signature layer in `apps/storefront/app/signature/` and `apps/storefront/public/signature/`. Build signature sections there as bespoke components that take merchant content as props; keep the `agency_owned` paths in editability.json in step with the files.
+
+## Packaging and completion
+
+Complexity: **complex**. Suggested supporting subfolders: **2–3 (up to 4 only when each has a concrete use)**. Apply the shared folder/worker guidance in WORKFLOW.md.
+
+<!-- /platform -->
+<!-- platform:wordpress -->
+This stage owns and builds the client theme `wordpress/themes/<theme>/`, including its signature layer `signature/`. Build signature sections, fonts, motifs and decorative layers there; signature sections render merchant content from blocks, Woo or settings. Keep the `agency_owned` paths in editability.json in step with the files.
 
 ## Complexity budget
 
@@ -58,6 +67,14 @@ editor/persistence and runtime consumer together, or implement a bounded client
 composition with the same editable fields. Do not silently reduce it to the starter
 hero. On WordPress, native PHP/Gutenberg remains the default; a requested headless
 TypeScript consumer is explicit additional implementation scope.
+
+Bind media slots by role from `context/media/asset-manifest.json` (written by
+[ecom-assets](../ecom-assets/SKILL.md)). PDP primary and gallery slots take only
+`factual` images. Hero, category, card and room-scene slots take the `art_directed`
+derivatives. Store each derivative's provenance in admin media metadata (or alt
+context) and never render it as a caption, badge or overlay. Set oversized type,
+prices and specs in HTML/CSS, never in pixels. `validate-assets` runs at this
+checkpoint.
 
 ## Commit suggestion
 

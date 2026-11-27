@@ -69,11 +69,14 @@
         "components:gallery": "docker compose exec -T wordpress wp eval-file /var/www/html/web/app/mu-plugins/agency/modules/components/tests/gallery-smoke.php --path=/var/www/html/web/wp --allow-root",
         "components:smoke": "docker compose exec -T wordpress wp eval-file /var/www/html/web/app/mu-plugins/agency/modules/components/tests/render-smoke.php --path=/var/www/html/web/wp --allow-root",
         "components:variants": "docker compose exec -T wordpress wp eval-file /workspace/modules/components/tests/variants-smoke.php --path=/var/www/html/web/wp --allow-root",
+        "crawl:references": "node .agents/harness/crawl/crawl-references.mjs",
         "dev": "node bin/dev.mjs",
         "dev:logs": "docker compose logs -f wordpress mailpit",
         "dev:stop": "docker compose stop",
         "harness": "python3 .agents/harness/cli.py",
+        "harness:assets": "python3 .agents/harness/cli.py validate-assets --require",
         "harness:check": "python3 .agents/harness/validate_pack.py",
+        "harness:concept": "python3 .agents/harness/cli.py validate-concept",
         "harness:content": "python3 .agents/harness/cli.py inventory-content",
         "harness:design": "python3 .agents/harness/cli.py validate-design",
         "harness:editability": "python3 .agents/harness/cli.py audit-editability --strict",
@@ -81,16 +84,19 @@
         "harness:quality": "python3 .agents/harness/cli.py validate-quality",
         "harness:quality:plan": "python3 .agents/harness/cli.py validate-quality --phase design",
         "harness:readiness": "python3 .agents/harness/cli.py validate-readiness",
+        "harness:research": "python3 .agents/harness/cli.py validate-research",
         "harness:scan": "python3 .agents/harness/cli.py scan",
+        "harness:stamp-design": "python3 .agents/harness/cli.py stamp-design",
         "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
         "setup": "bun bin/agency.mjs setup",
         "test": "bun test tests/cli",
         "test:commerce": "bash infrastructure/tests/commerce-smoke.sh",
+        "test:crawl": "node --test .agents/harness/crawl/lib.test.mjs",
         "test:storefront": "docker compose exec -T wordpress wp eval-file /workspace/infrastructure/tests/storefront-smoke.php --allow-root",
         "typecheck": "bun run check",
         "wp": "bun bin/agency.mjs wp"
       },
-      "sha256": "fa78c36d90c4d9a67d13786ddb54dbfdf8babef25359338a550e82532854a596",
+      "sha256": "e1cd0c4c0474f7052b17c1b1eca4bb89c854e7ec255432c8efa8849c071e0f82",
       "source": "package.json",
       "verified": false
     },
@@ -405,5 +411,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009"
+  "source_fingerprint": "08561f0d009bce32fc50a8fd9d8b26a5f62cc52b8fe91802044a16d6b8135d5b"
 }
