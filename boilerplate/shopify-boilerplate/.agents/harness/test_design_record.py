@@ -2,7 +2,9 @@
 
 Synthetic fixtures only; they never certify a real client theme, concept or human approval.
 """
+import contextlib
 import copy
+import io
 import importlib.util
 import json
 from pathlib import Path
@@ -40,7 +42,7 @@ class DesignRecordTests(unittest.TestCase):
 
     def write_baseline_equal_to_tree(self):
         manifest = dr.baseline_manifest(self.root, self.platform)
-        dr.write(self.root/dr.BASELINE, manifest)
+        dr.write_baseline(self.root, manifest)
 
     def test_legacy_records_are_read_until_migrated_then_merged_record_wins(self):
         h.validate_design_contract(self.root); h.validate_build_readiness(self.root); h.validate_quality(self.root, 'design', approved=True)
@@ -76,13 +78,21 @@ class DesignRecordTests(unittest.TestCase):
         h.atomic_json(self.root/'context/design/build-readiness.json', record)
         with self.assertRaisesRegex(ValueError, 'missing'): dr.stamp(self.root)
         result = dr.stamp(self.root, migrate_legacy=True)
+        # Stale readiness sources are reported, never silently re-hashed.
+        self.assertNotIn('/readiness/inputs/guidelines', result['refreshed'])
+        self.assertTrue(any('readiness sources changed' in note and '/readiness/inputs/guidelines' in note for note in result['notes']))
+        self.assertEqual(dr.load_record(self.root)['readiness']['inputs']['guidelines']['sha256'], '0' * 64)
+        result = dr.stamp(self.root, refresh_readiness=True)
         self.assertIn('/readiness/inputs/guidelines', result['refreshed'])
         h.validate_build_readiness(self.root)
         self.assertTrue(any('identical' in note for note in result['notes']))
         stamped = dr.load_record(self.root)
         self.assertEqual(h.schema_errors(stamped, 'design-record'), [])
         self.assertEqual(stamped['preview']['route'], dr.LAYERS[self.platform]['route'])
-        self.assertEqual(result['approval_template']['status'], 'pending')
+        self.assertIn('cli.py approve --design', result['approval_template']['command'])
+        self.assertNotIn('status', result['approval_template'])
+        self.assertIn(dr.value_hash(stamped['signature']), result['approval_template']['subject_hashes'])
+        self.assertIn('STOP', result['approval_template']['note'])
         self.assertEqual(result['approval_template']['preview'], {'route': stamped['preview']['route'], 'files': stamped['preview']['files']})
         # Restamping without changes keeps the approval subjects stable.
         again = dr.stamp(self.root)
@@ -129,6 +139,14 @@ class DesignRecordTests(unittest.TestCase):
         with self.assertRaisesRegex(h.HarnessError, 'approval does not cover'): h.validate_stage_outputs(self.root, 'design')
         approve_design(self.root, h); h.validate_stage_outputs(self.root, 'design')
 
+    def test_signature_layer_restamp_alone_needs_reapproval(self):
+        seed_design_signature(self.root, h)
+        h.validate_stage_outputs(self.root, 'design')
+        (self.root/self.paths['signature']).write_text('signature changed after the owner approved')
+        dr.stamp(self.root)  # design and preview sections unchanged; only the signature diff moved
+        with self.assertRaisesRegex(h.HarnessError, 'approval does not cover'): h.validate_stage_outputs(self.root, 'design')
+        approve_design(self.root, h); h.validate_stage_outputs(self.root, 'design')
+
     def test_approval_must_reference_stamped_preview_files(self):
         seed_design_signature(self.root, h)
         approval = h.read_json(self.root/dr.APPROVAL); approval['preview']['files'] = []
@@ -146,15 +164,33 @@ class DesignRecordTests(unittest.TestCase):
         near = copy.deepcopy(original); near['directions'][1]['signature'] = {**near['directions'][0]['signature'], 'motif': 'Different motif', 'hero_scene': 'Different scene', 'display_face': 'Different face'}
         cases.append((near, 'differ on only 3'))
         two = copy.deepcopy(original); two['directions'] = two['directions'][:2]; cases.append((two, 'too few items|exactly three'))
-        missing = copy.deepcopy(original); missing['directions'][2]['preview']['files'] = [{'path': 'apps/storefront/app/design-preview/missing.tsx', 'sha256': '0' * 64}]
+        missing = copy.deepcopy(original); missing['directions'][0]['preview']['files'] = [{'path': self.paths['direction'].format(id='missing'), 'sha256': '0' * 64}]
         cases.append((missing, 'concept preview file missing'))
         outside = copy.deepcopy(original); outside['directions'][0]['preview']['home'] = '/'; cases.append((outside, 'design-preview route/pattern variant'))
         unpicked = copy.deepcopy(original); unpicked.pop('selection'); cases.append((unpicked, 'selection required'))
+        shared = copy.deepcopy(unpicked); shared['directions'][1]['preview']['files'] = shared['directions'][0]['preview']['files']; cases.append((shared, 'share'))
+        token_only = copy.deepcopy(unpicked); token_only['directions'][2]['preview']['compositions'] = token_only['directions'][1]['preview']['compositions']; cases.append((token_only, 'share'))
+        no_card = copy.deepcopy(unpicked); no_card['directions'][0]['preview']['compositions'][1]['role'] = 'hero'; cases.append((no_card, 'hero and card composition'))
+        not_preview = copy.deepcopy(unpicked); not_preview['directions'][0]['preview']['files'] = [{'path': self.paths['signature'], 'sha256': h.digest((self.root/self.paths['signature']).read_bytes())}]
+        cases.append((not_preview, 'not a design-preview'))
+        stale = copy.deepcopy(unpicked); stale['directions'][2]['preview']['compositions'][0]['sha256'] = '1' * 64; cases.append((stale, 'does not match the file on disk'))
+        early = copy.deepcopy(unpicked); early['directions'][1]['archived'] = True; cases.append((early, 'only a losing direction can be archived'))
         for value, message in cases:
             with self.subTest(message=message):
                 h.atomic_json(self.root/dr.CONCEPT, value)
                 with self.assertRaisesRegex(ValueError, message): dr.validate_concept(self.root, h.schema_errors, h.quality_module().approval)
         h.atomic_json(self.root/dr.CONCEPT, original)
+        # After the pick is approved the losers may be archived (flag + hashes kept) or deleted.
+        archived = copy.deepcopy(original); losers = [d for d in archived['directions'] if d['id'] != archived['selection']['direction_id']]
+        losers[0]['archived'] = True
+        for loser in losers:
+            for ref in loser['preview']['files'] + loser['preview']['compositions']: (self.root/ref['path']).unlink()
+        h.atomic_json(self.root/dr.CONCEPT, archived)
+        self.assertEqual(dr.validate_concept(self.root, h.schema_errors, h.quality_module().approval)['selection']['direction_id'], 'a')
+        # The selected direction still has to exist.
+        hero = self.root/archived['directions'][0]['preview']['compositions'][0]['path']; body = hero.read_bytes(); hero.unlink()
+        with self.assertRaisesRegex(ValueError, 'hero composition missing'): dr.validate_concept(self.root, h.schema_errors, h.quality_module().approval)
+        hero.write_bytes(body)
         path = self.root/'context/evidence/concept-approval.json'; record = h.read_json(path); record['actor_kind'] = 'agent'
         h.atomic_json(path, record); original['selection']['approval']['sha256'] = h.digest(path.read_bytes()); h.atomic_json(self.root/dr.CONCEPT, original)
         with self.assertRaisesRegex(ValueError, 'human approval'): dr.validate_concept(self.root, h.schema_errors, h.quality_module().approval)
@@ -177,8 +213,23 @@ class DesignRecordTests(unittest.TestCase):
                 self.assertGreaterEqual(len(dr.axis_differences(left['signature'], right['signature'])), dr.MIN_AXIS_DIFFERENCES)
         self.assertEqual(record['design']['direction']['concept_id'], concept['selection']['direction_id'])
 
+    def test_theme_baseline_is_pinned_in_version_json(self):
+        seed_design_signature(self.root, h)
+        self.write_baseline_equal_to_tree()
+        version = h.read_json(self.root/dr.VERSION)
+        self.assertEqual(version['theme_baseline_sha256'], h.digest((self.root/dr.BASELINE).read_bytes()))
+        tampered = h.read_json(self.root/dr.BASELINE); tampered['files'] = {}
+        dr.write(self.root/dr.BASELINE, tampered)  # an edit without re-pinning
+        with self.assertRaisesRegex(h.HarnessError, 'theme_baseline_sha256 pinned'): h.validate_design_signature(self.root, approval_time=False)
+        with self.assertRaisesRegex(ValueError, 'theme_baseline_sha256 pinned'): dr.stamp(self.root, dry_run=True)
+        # theme-baseline --write regenerates the manifest and re-pins it.
+        with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(h.main(['--root', str(self.root), 'theme-baseline', '--write']), 0)
+        self.assertEqual(h.read_json(self.root/dr.VERSION)['theme_baseline_sha256'], h.digest((self.root/dr.BASELINE).read_bytes()))
+        dr.theme_diff(self.root, self.platform)
+
     def test_boilerplate_theme_baseline_is_well_formed(self):
         manifest = h.read_json(HERE/'baseline/theme-baseline.json')
+        self.assertEqual(h.read_json(HERE/'version.json')['theme_baseline_sha256'], h.digest((HERE/'baseline/theme-baseline.json').read_bytes()))
         self.assertEqual(manifest['schema_version'], 1)
         self.assertIn(manifest['platform'], dr.LAYERS)
         previews = [path for path in manifest['files'] if dr.is_preview(path, manifest['platform'])]
@@ -197,7 +248,7 @@ class WordPressDesignRecordTests(DesignRecordTests):
     def test_concept_requires_three_distinct_previewed_directions_and_human_pick(self):
         seed_design_signature(self.root, h)
         original = h.read_json(self.root/dr.CONCEPT)
-        missing = copy.deepcopy(original); missing['directions'][2]['preview']['files'] = [{'path': 'wordpress/themes/client-theme/patterns/design-preview-missing.php', 'sha256': '0' * 64}]
+        missing = copy.deepcopy(original); missing['directions'][0]['preview']['files'] = [{'path': 'wordpress/themes/client-theme/patterns/design-preview-missing.php', 'sha256': '0' * 64}]
         h.atomic_json(self.root/dr.CONCEPT, missing)
         with self.assertRaisesRegex(ValueError, 'concept preview file missing'): dr.validate_concept(self.root, h.schema_errors, h.quality_module().approval)
 

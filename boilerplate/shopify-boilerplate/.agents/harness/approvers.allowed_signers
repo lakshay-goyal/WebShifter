@@ -1,0 +1,12 @@
+# Human approver allow-list (OpenSSH allowed_signers format; see ssh-keygen(1) "ALLOWED SIGNERS").
+#
+# Every approval record (design, concept pick, public catalog values, research waivers) is accepted
+# only if its detached <record>.sig verifies against a key listed here:
+#   ssh-keygen -Y verify -f .agents/harness/approvers.allowed_signers -I <reviewer> -n agency-approval -s <record>.sig
+# The human creates records with `python3 .agents/harness/cli.py approve --reviewer <principal> --key <key> ...`.
+#
+# Add one line per HUMAN approver (the client owner or an agency lead), never an agent or CI:
+#   owner@example.com namespaces="agency-approval" ssh-ed25519 AAAAC3Nza...
+# Prefer a passphrase-protected or hardware-backed key (ssh-keygen -t ed25519-sk) that the building
+# agent cannot read. Changes to this file must go through code review: whoever can add a key here can
+# approve. While no key is listed, every approval-gated stage fails closed.

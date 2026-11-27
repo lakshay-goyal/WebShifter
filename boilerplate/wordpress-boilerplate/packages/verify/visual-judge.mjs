@@ -13,7 +13,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  CONTACT_SHEETS, JUDGE, OBSERVATIONS, PLAN, anthropicClient, harnessFingerprints, main, now, packageDir, parseArgs,
+  CONTACT_SHEETS, JUDGE, OBSERVATIONS, loadPlan, anthropicClient, harnessFingerprints, main, now, packageDir, parseArgs,
   projectInfo, readJson, repoRoot, runnerKey, sha256, sign, verify, writeJson,
 } from './lib/common.mjs';
 
@@ -75,7 +75,7 @@ main(async () => {
   const manifest = readJson(path.join(root, CONTACT_SHEETS));
   const observationsSha = sha256(readFileSync(path.join(root, OBSERVATIONS)));
   if (manifest.observations_sha256 !== observationsSha) throw new Error('contact sheets are stale; rerun reference-diff.mjs after capture.mjs');
-  const plan = readJson(path.join(root, PLAN)); const pre = plan.preflight || {};
+  const { plan } = loadPlan(root); const pre = plan.preflight || {};
   const brief = [`Industry: ${pre.industry}`, `Positioning: ${pre.positioning}`, `Locale: ${pre.locale}`, `Audience jobs: ${(pre.audience_jobs || []).join('; ')}`].join('\n');
   const promptTemplate = readFileSync(path.join(packageDir, 'judge-prompt.md'), 'utf8');
   const prompt = promptTemplate.replace('{{BRIEF}}', brief);

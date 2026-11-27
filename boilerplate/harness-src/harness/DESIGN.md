@@ -124,8 +124,9 @@ Draw the copy line where the legal risk actually is, not around everything bold.
   type or organic/wavy dividers is a *treatment to adopt*, not trade dress to
   avoid. Do not let "do not copy" turn the quietest reference into the direction.
 
-Tear down every moodboard image (`images[]`) and every crawled storefront page
-screenshot (`pages[]`, bound to its reference-research screenshot path/hash) in
+Tear down every moodboard image (`images[]`) and the REFERENCE-RESEARCH.md
+step-6 crawled pages (`pages[]`, bound to its reference-research screenshot
+path/hash) in
 `reference-observations.json` schema version 2. Each teardown records
 `section_inventory`, `grid`, `type_specimen` (role, est. px, weight, case,
 tracking, family character), `palette_clusters` (hex, role, est. coverage %),
@@ -166,8 +167,8 @@ complete teardown. Validation proves structure; review judges accuracy.
 Before generating the full page set, produce a concrete desktop **and** mobile hero
 plus representative product and collection grids using the chosen real component
 variants, slots, tokens, imagery and content limits. Show the relevant breakpoints,
-not merely a resized desktop screenshot. Obtain and record dated human approval of
-that primary direction and these key compositions before generating every remaining
+not merely a resized desktop screenshot. Obtain the owner's signed approval
+(`cli.py approve --design`, run by the owner with their SSH key) of that primary direction and these key compositions before generating every remaining
 page; record reviewers, artifacts, unresolved exceptions and any required reapproval.
 An agent checklist or passing validator is not human approval. A changed primary
 direction or approved key composition invalidates dependent approval and previews.
@@ -265,9 +266,10 @@ alone cannot pass it.
 - **Concept first.** `ecom-concept` builds three directions as switchable home and
   PDP variants of the design preview. Each names its signature system (display
   face, palette roles, shape language, motif, card treatment, hero scene, imagery
-  treatment), and every pair differs on at least 4 axes. The owner's pick is
-  recorded in `context/design/concept.json` with a human approval
-  (`cli.py validate-concept`).
+  treatment), and every pair differs on at least 4 axes. Each direction has its own
+  preview files and its own hero and card composition sources. The owner's pick is
+  recorded in `context/design/concept.json` with an approval the owner signs
+  (`cli.py approve --subject-hash <concept_approval_subject>`; `cli.py validate-concept`).
 - **One design record.** `context/design/design-record.json` merges the former
   `client-design.json`, `quality-plan.json` and `build-readiness.json` into the
   sections `design`, `quality_plan` and `readiness`
@@ -284,16 +286,19 @@ alone cannot pass it.
   summary) with the real tokens and components and clearly labelled sample data.
 - **`cli.py stamp-design`** computes the source hashes, the changed theme file set
   against `.agents/harness/baseline/theme-baseline.json`, the preview file list
-  and the freshness fields, and prints the approval template. Agents do not
-  hand-author hashes.
+  and the freshness fields, and prints the owner's approval command. Agents do not
+  hand-author hashes or approvals. Stale readiness source hashes are reported, and
+  only `--refresh-readiness` rewrites them.
 - **Gate.** A passed design checkpoint requires all of the following: the signature
   layer differs from the boilerplate baseline (preview-only edits do not count);
   the stamp is current; every `region: "signature"` component source exists and at
   least one of them is changed client code (planned sources are not allowed for
   signature regions); `design.direction.concept_id` matches the approved pick; and
-  `design-approval.json` covers the plan, design and preview hashes and names the
-  preview files with their hashes. Later stages keep the record and approval
+  the owner-signed `design-approval.json` covers the plan, design, preview and
+  signature-layer hashes and names the preview files with their hashes. Later stages keep the record and approval
   integrity, but the theme may continue to evolve.
 - Boilerplate maintainers regenerate the baseline after changing theme or
   storefront style files: `python3 .agents/harness/cli.py theme-baseline --write`
-  (`harness:check` fails while it is stale).
+  (`harness:check` fails while it is stale). It also pins the baseline's SHA-256 as
+  `theme_baseline_sha256` in `.agents/harness/version.json`; a baseline that does not
+  match the pin is refused.

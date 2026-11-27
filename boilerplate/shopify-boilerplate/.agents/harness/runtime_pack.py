@@ -12,6 +12,9 @@ import tempfile
 import uuid
 
 
+PLATFORM_KEYS = {'theme_baseline_sha256','starter_baseline_sha256'}
+
+
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read(path): return json.loads(Path(path).read_text())
 def owned(path): return path.startswith(('.agents/harness/', '.agents/skills/')) and '..' not in Path(path).parts
@@ -44,7 +47,8 @@ def parity(root, peer):
     for name in names:
         a=safe_path(root,'.agents/harness/'+name);b=safe_path(peer,'.agents/harness/'+name)
         if not a.is_file() or not b.is_file() or sha(a)!=sha(b):different.append(name)
-    if left != right:different.append('version.json')
+    # Baseline pins are per platform (each boilerplate pins its own theme/starter baseline).
+    if {k:v for k,v in left.items() if k not in PLATFORM_KEYS} != {k:v for k,v in right.items() if k not in PLATFORM_KEYS}:different.append('version.json')
     return {'passed':not different,'version':left['version'],'different':different}
 
 

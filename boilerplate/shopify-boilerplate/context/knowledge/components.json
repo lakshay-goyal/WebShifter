@@ -186,10 +186,25 @@
     },
     {
       "category": "components",
+      "exports": [],
+      "id": "apps/storefront/app/components/ProductCard.test.tsx",
+      "import_package": "local application adapter",
+      "name": "ProductCard.test",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "04c6a4087c740a2fa4f5623d9aea3bbf8abca1b2c74f043965cb4ed0a18890a1",
+      "source": "apps/storefront/app/components/ProductCard.test.tsx",
+      "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
+      "verified": false
+    },
+    {
+      "category": "components",
       "exports": [
         "PRODUCT_CARD_FRAGMENT",
         "ProductCard",
-        "ProductCardData"
+        "ProductCardData",
+        "productCardToneStyle"
       ],
       "id": "apps/storefront/app/components/ProductCard.tsx",
       "import_package": "local application adapter",
@@ -202,7 +217,7 @@
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "906996d0b1ccae34dfbec961672ebe8690cc074f2bd52b18b7cd44c6aa2982fe",
+      "sha256": "f462ea88a8cffd8646ba98beae917ba66bf8ff89c5f0be2f2c9203dfe3db26cf",
       "source": "apps/storefront/app/components/ProductCard.tsx",
       "usage_note": "Check exported symbol in packages/components/src/index.ts; prop excerpts are heuristic, inspect source for exact contract.",
       "verified": false
@@ -2647,10 +2662,10 @@
       "verified": false
     }
   ],
-  "count": 98,
+  "count": 99,
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
+  "source_fingerprint": "3c3383bd46b663119eef195640a4d6c416c01fa1219d9ada28750bf89182b90c"
 }

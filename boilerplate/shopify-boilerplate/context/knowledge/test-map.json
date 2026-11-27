@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077",
+  "source_fingerprint": "3c3383bd46b663119eef195640a4d6c416c01fa1219d9ada28750bf89182b90c",
   "tests": [
     {
       "execution": "not_run",
@@ -28,7 +28,7 @@
       "id": ".agents/harness/tests/design_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "2a241a1515ab2ed480f5e0e7503c7695bcdabd00eb3fa5f217ffefb88b52b851",
+      "sha256": "937f29e98e1e6658400f22161ce913538ca7fc91ff59072596b3bf100657021a",
       "source": ".agents/harness/tests/design_fixture.py",
       "verified": false
     },
@@ -55,7 +55,7 @@
       "id": ".agents/harness/tests/quality_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "1d0d213ee64f31d9fc4eaf916c4bb10701cc3d2da7ed23710576cd61efddd347",
+      "sha256": "c53216fd27049dfd33f362791d9dfd93c7fb8174aef8d4a13aea2855a4fa8b3a",
       "source": ".agents/harness/tests/quality_fixture.py",
       "verified": false
     },
@@ -82,7 +82,7 @@
       "id": ".agents/harness/tests/teardown_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "7009babd02de43812a6666d2033f66e79e48818d01239d9d5a35644a80b07c3e",
+      "sha256": "7e2f0299229c55e4ae47528638c024eea6cab796e9859c3ff1b79adadad2dd79",
       "source": ".agents/harness/tests/teardown_fixture.py",
       "verified": false
     },
@@ -100,7 +100,7 @@
       "id": ".agents/harness/tests/test_review_regressions.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "79ad48b78ef04a684855e49ff36fe7b2bc318f3751d678e1d16fb7efbc2a7333",
+      "sha256": "1e17eeec15b3666909f81f584eb60624cb85123b96da30156dce59fdb28c93a4",
       "source": ".agents/harness/tests/test_review_regressions.py",
       "verified": false
     },
@@ -250,6 +250,15 @@
     },
     {
       "execution": "not_run",
+      "id": "apps/storefront/app/components/ProductCard.test.tsx",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "04c6a4087c740a2fa4f5623d9aea3bbf8abca1b2c74f043965cb4ed0a18890a1",
+      "source": "apps/storefront/app/components/ProductCard.test.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
       "id": "apps/storefront/app/components/sections/home-sections.test.tsx",
       "kind": "test-source",
       "review_depth": "static-extraction",
@@ -264,6 +273,15 @@
       "review_depth": "static-extraction",
       "sha256": "63aaea9a61f891261e27a5108dc0f790b8bad094a552c518573f0620aa7820c2",
       "source": "apps/storefront/app/components/signature/signature-sections.test.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "apps/storefront/app/design-preview/directions.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e47d1bcdab414adc81c924cd3f3f831a8a2c5fcb4d64040b67fe32d2ec13ab95",
+      "source": "apps/storefront/app/design-preview/directions.test.ts",
       "verified": false
     },
     {
@@ -289,7 +307,7 @@
       "id": "apps/storefront/app/lib/cache-policy.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "615e3e616f56e8f85a0c84d4b44497443af0f536c942e3f1218cf2def890f713",
+      "sha256": "24da673cc3ceddc793e28784da2735d7c26fc325709a405d0b4c8f8224ba1d31",
       "source": "apps/storefront/app/lib/cache-policy.test.ts",
       "verified": false
     },
@@ -316,7 +334,7 @@
       "id": "packages/commerce-core/src/home-layout.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "d9013dc30735d724e1e8b120f5592df07a7241be64b56da052427788a399795e",
+      "sha256": "7dda49b20af7a504f242f41384181bba395051e32cf65304aa39181c33523e97",
       "source": "packages/commerce-core/src/home-layout.test.ts",
       "verified": false
     },
@@ -334,7 +352,7 @@
       "id": "packages/commerce-core/src/page-layouts.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "3971bd13cb242dc72a27787a72c1d90c73bc06f7843d5f5b44360474039a28e1",
+      "sha256": "472736ee1a7ed4c758f4db086741888c301a02dee53575fa714c3e530f1e48ae",
       "source": "packages/commerce-core/src/page-layouts.test.ts",
       "verified": false
     },
@@ -343,7 +361,7 @@
       "id": "packages/commerce-core/src/settings.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "dd55797ceef0c93e8dbd1ff451fa380650650ecb21e95aa5481eb1393d0a8306",
+      "sha256": "2107511f71a424e77b4b30bacff62b90b3757ab34611f9bfc5714fed9fdacf9f",
       "source": "packages/commerce-core/src/settings.test.ts",
       "verified": false
     },
@@ -354,6 +372,15 @@
       "review_depth": "static-extraction",
       "sha256": "6b4097895a8d04c8e2a75ab7d1a854d6b5f2ca9e6b5507ffdbebb5e579283f66",
       "source": "packages/components/scripts/smoke.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "packages/verify/lib/plan-hash.test.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "067aaf82db61cb76860775844d2aff1871ed6bc0abb8d3dfb699a7dc6e4fdf5b",
+      "source": "packages/verify/lib/plan-hash.test.mjs",
       "verified": false
     },
     {

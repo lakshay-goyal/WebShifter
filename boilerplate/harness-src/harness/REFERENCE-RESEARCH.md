@@ -10,7 +10,9 @@ favicon URLs, image proxies and duplicate tracking links. A benchmark/article us
 Client references belong only in their client repo, never the shared templates.
 Optional client wireframes/images retain DESIGN.md's exact image coverage contract.
 
-## Agent execution at design time
+## Agent execution in ecom-research (before concept)
+
+Run these before ecom-concept; concept and design reuse the teardowns.
 
 1. Read every manifest entry and its study focus. Run the in-repo crawler
    (`bun run crawl:references`, source in [crawl/](crawl/crawl-references.mjs)).
@@ -69,8 +71,10 @@ Optional client wireframes/images retain DESIGN.md's exact image coverage contra
    client implementation with evidence and explicit unknowns. Link this sheet
    from brief.md and use it to derive tokens, page/component maps and state rules.
    Store its path/hash as `design_system_sheet` in the research JSON.
-6. Tear down every crawled storefront screenshot as one structured entry in
-   `context/design/reference-observations.json` `pages[]` (schema version 2):
+6. Tear down in `context/design/reference-observations.json` `pages[]` (schema
+   version 2) each storefront's home, collection, product and cart (or about) at
+   both widths, plus every page type of the first 3 `primary` references. Other
+   captures need no teardown. Each entry has
    `reference_id`, `page_type`, `viewport`, `evidence` (the exact screenshot
    path/hash from the research JSON) and the `teardown` fields defined in
    DESIGN.md "Reference teardown". Free-text `observations` above do not satisfy
@@ -84,11 +88,14 @@ Optional client wireframes/images retain DESIGN.md's exact image coverage contra
 concrete `blocker` and hashed `attempt_evidence`, and keep the crawler's recorded
 attempts. A blocked site, or a missing discovered page type or width, fails the
 design stage. Retry with `--headed` (an operator can clear a human check with
-`--challenge-wait-ms`), and if it still fails, stop and ask the human. Only an explicit
-human waiver in `context/research/waivers.json`
-([schema](schemas/research-waivers.schema.json)) lets the stage pass. A waiver
-names the site, optional page types, the reason, the approver (a named person,
-never an agent) and the date. Never write a waiver on your own authority. Do not
+`--challenge-wait-ms`), and if it still fails, stop and ask the human. Only a waiver the
+owner signs lets the stage pass. Record the entry in `context/research/waivers.json`
+([schema](schemas/research-waivers.schema.json)): the site, optional page types and the
+reason. Then stop and ask the owner to run
+`python3 .agents/harness/cli.py approve --waiver <site_id> --reviewer <principal> --key <their ssh key>`
+(`cli.py waiver-subjects` prints it). That signs the entry's hash with a key pinned in
+`.agents/harness/approvers.allowed_signers` and links the record as `approval`; editing the
+entry afterwards voids it. Never sign, write or edit a waiver approval yourself. Do not
 silently omit a citation or claim it was inspected.
 Design and later design-dependent checkpoints validate exact ID/URL coverage,
 manifest freshness, crawler captures, required pages/viewports and artifact integrity. Review must

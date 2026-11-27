@@ -8,7 +8,9 @@ import tempfile
 import unittest
 from unittest import mock
 from contextlib import redirect_stderr
-from tests.quality_fixture import seed_quality, png_bytes, page_png, judge_runs, write_judge, write_similarity, TEST_APPROVAL_TOKEN
+import shutil
+import subprocess
+from tests.quality_fixture import seed_quality, png_bytes, page_png, judge_runs, write_judge, write_similarity, ssh_test_key, approve, TEST_RUNNER_KEY
 
 HERE=Path(__file__).parent
 spec=importlib.util.spec_from_file_location('pixel_gate_cli',HERE/'cli.py');h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -54,6 +56,13 @@ class PixelGateTests(unittest.TestCase):
         self.assertEqual((info['width'],info['height'],info['colors']),(width,height,expected))
         rgba=self.q.decode_png(png_bytes(width,height,lambda y:bytes(v for x in range(width) for v in (x*6,y*8,99,255)),channels=4,filters=lambda y:(y+2)%5))
         self.assertEqual(rgba['colors'],width*height)
+    def test_gray_alpha_counts_gray_samples_only(self):
+        # One flat grey with a varying alpha channel is still a blank capture: alpha is not a colour.
+        width,height=390,400
+        flat=self.q.decode_png(png_bytes(width,height,lambda y:bytes(v for x in range(width) for v in (128,x%256)),channels=2,filters=lambda y:y%5))
+        self.assertEqual((flat['colors'],flat['dominant_share']),(1,1.0))
+        ramp=self.q.decode_png(png_bytes(width,height,lambda y:bytes(v for x in range(width) for v in (x%200,255)),channels=2))
+        self.assertEqual(ramp['colors'],200)
     def test_capture_width_must_match_viewport(self):
         self.set_preview(page_png(400,844))
         with self.assertRaisesRegex(h.HarnessError,'width mismatch'):h.validate_quality(self.root,'design')
@@ -71,35 +80,70 @@ class PixelGateTests(unittest.TestCase):
     def test_missing_runner_key_fails_closed_and_key_cannot_live_in_repo(self):
         self.assertEqual(h.validate_quality(self.root,'implementation')['outcome'],'passed')
         inside=self.root/'context/runner.key';inside.write_text('k'*64)
-        with mock.patch.dict(os.environ,{'AGENCY_RUNNER_KEY':'','AGENCY_RUNNER_KEY_FILE':str(inside),'XDG_CONFIG_HOME':self.tmp.name+'/none'}):
-            with self.assertRaisesRegex(h.HarnessError,'outside the client repository'):h.validate_quality(self.root,'implementation')
-        with mock.patch.dict(os.environ,{'AGENCY_RUNNER_KEY':'','AGENCY_RUNNER_KEY_FILE':self.tmp.name+'/missing.key'}):
-            with self.assertRaisesRegex(h.HarnessError,'signing key unavailable'):h.validate_quality(self.root,'implementation')
+        with mock.patch.dict(self.q.TEST_HOOKS,{'runner_key':None}):
+            with mock.patch.dict(os.environ,{'CI':'true','AGENCY_RUNNER_KEY':'','AGENCY_RUNNER_KEY_FILE':str(inside),'XDG_CONFIG_HOME':self.tmp.name+'/none'}):
+                with self.assertRaisesRegex(h.HarnessError,'outside the client repository'):h.validate_quality(self.root,'implementation')
+            with mock.patch.dict(os.environ,{'CI':'true','AGENCY_RUNNER_KEY':'','AGENCY_RUNNER_KEY_FILE':self.tmp.name+'/missing.key','XDG_CONFIG_HOME':self.tmp.name+'/none'}):
+                with self.assertRaisesRegex(h.HarnessError,'signing key unavailable'):h.validate_quality(self.root,'implementation')
+    def test_runner_key_env_overrides_are_honoured_only_in_ci(self):
+        with mock.patch.dict(self.q.TEST_HOOKS,{'runner_key':None}):
+            # Outside CI an exported key (or key-file path) is ignored: the agent cannot pick the key.
+            with mock.patch.dict(os.environ,{'CI':'','AGENCY_RUNNER_KEY':TEST_RUNNER_KEY,'AGENCY_RUNNER_KEY_FILE':'','XDG_CONFIG_HOME':self.tmp.name+'/none'}):
+                with self.assertRaisesRegex(h.HarnessError,'signing key unavailable'):h.validate_quality(self.root,'implementation')
+            with mock.patch.dict(os.environ,{'CI':'true','AGENCY_RUNNER_KEY':TEST_RUNNER_KEY}):
+                self.assertEqual(h.validate_quality(self.root,'implementation')['outcome'],'passed')
     def test_runner_key_init_writes_private_key_outside_repo(self):
-        with tempfile.TemporaryDirectory() as home, mock.patch.dict(os.environ,{'XDG_CONFIG_HOME':home,'AGENCY_RUNNER_KEY_FILE':''}):
+        with tempfile.TemporaryDirectory() as home, mock.patch.dict(os.environ,{'XDG_CONFIG_HOME':home,'AGENCY_RUNNER_KEY_FILE':home+'/ignored-outside-ci.key','CI':''}):
             result=h.init_runner_key(self.root);path=Path(result['path'])
-            self.assertTrue(path.is_relative_to(home));self.assertEqual(path.stat().st_mode&0o777,0o600)
+            self.assertTrue(path.is_relative_to(home));self.assertEqual(path.name,'runner.key');self.assertEqual(path.stat().st_mode&0o777,0o600)
             with self.assertRaisesRegex(h.HarnessError,'already exists'):h.init_runner_key(self.root)
 
-    # ---- human approval needs a token from outside the run ----
-    def test_self_typed_human_approval_from_the_old_fixture_fails(self):
-        typed={'schema_version':1,'client_id':'pilot','recorded_at':h.now(),'actor_kind':'human','reviewer':'Agent pretending','status':'approved','subject_hashes':[h.digest((self.root/self.q.PLAN).read_bytes())]}
+    # ---- human approval is an SSH signature from a key pinned in the repository ----
+    def test_self_typed_or_token_human_approval_fails(self):
+        typed={'schema_version':1,'client_id':'pilot','recorded_at':h.now(),'actor_kind':'human','reviewer':'agent@example.invalid','status':'approved','subject_hashes':[self.q.plan_hash(self.root)]}
+        self.put(APPROVAL,typed);(self.root/(APPROVAL+'.sig')).unlink()
+        with self.assertRaisesRegex(h.HarnessError,'signature missing'):h.validate_quality(self.root,'design',approved=True)
+        # The old token/HMAC shape is refused outright.
+        self.put(APPROVAL,{**typed,'approval_token_sha256':'0'*64});(self.root/(APPROVAL+'.sig')).write_text('forged')
+        with self.assertRaisesRegex(h.HarnessError,'legacy token/HMAC'):h.validate_quality(self.root,'design',approved=True)
+        # A garbage signature file does not verify.
         self.put(APPROVAL,typed)
-        with self.assertRaisesRegex(h.HarnessError,'out-of-band approval token'):h.validate_quality(self.root,'design',approved=True)
-        typed['approval_token_sha256']=hashlib.sha256(TEST_APPROVAL_TOKEN.encode()).hexdigest();self.put(APPROVAL,typed)
-        with self.assertRaisesRegex(h.HarnessError,'not runner-signed'):h.validate_quality(self.root,'design',approved=True)
-    def test_unregistered_token_or_no_tty_cannot_approve(self):
-        with mock.patch.dict(os.environ,{'AGENCY_APPROVAL_TOKEN':'agent-invented-token-123'}):
-            with self.assertRaisesRegex(h.HarnessError,'not registered'):h.record_approval(self.root,'Agent',['0'*64],APPROVAL)
-        env={k:v for k,v in os.environ.items() if k!='AGENCY_APPROVAL_TOKEN'}
-        with mock.patch.dict(os.environ,env,clear=True),mock.patch.object(h.sys.stdin,'isatty',return_value=False):
-            with self.assertRaisesRegex(h.HarnessError,'TTY prompt or AGENCY_APPROVAL_TOKEN'):h.record_approval(self.root,'Agent',['0'*64],APPROVAL)
-            with redirect_stderr(io.StringIO()):self.assertEqual(h.main(['--root',str(self.root),'approve','--design','--reviewer','Agent']),1)
-    def test_cli_approval_is_signed_and_widening_its_subjects_breaks_it(self):
+        with self.assertRaisesRegex(h.HarnessError,'does not verify'):h.validate_quality(self.root,'design',approved=True)
+    def test_env_vars_cannot_forge_an_approval(self):
+        # The pre-SSH env overrides are not read at all, so exporting them grants nothing.
+        with mock.patch.dict(os.environ,{'AGENCY_APPROVAL_TOKEN':'agent-invented-token-123','AGENCY_APPROVER_SHA256':hashlib.sha256(b'agent-invented-token-123').hexdigest()}):
+            with self.assertRaisesRegex(h.HarnessError,'needs --key'):h.record_approval(self.root,'agent@example.invalid',['0'*64],APPROVAL)
+            with redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):h.main(['--root',str(self.root),'approve','--design','--reviewer','agent@example.invalid'])
+                self.assertEqual(h.main(['--root',str(self.root),'approve','--design','--reviewer','agent@example.invalid','--key',self.tmp.name+'/none']),1)
+    def test_agent_key_not_in_allow_list_cannot_sign(self):
+        rogue=ssh_test_key('rogue','agent@example.invalid')
+        before=(self.root/APPROVAL).read_bytes()
+        with self.assertRaisesRegex(h.HarnessError,'does not verify'):h.record_approval(self.root,rogue['principal'],[self.q.plan_hash(self.root)],APPROVAL,key=rogue['key'])
+        # The pinned owner's principal with the rogue key fails too, and nothing was written.
+        with self.assertRaisesRegex(h.HarnessError,'does not verify'):h.record_approval(self.root,ssh_test_key()['principal'],[self.q.plan_hash(self.root)],APPROVAL,key=rogue['key'])
+        self.assertEqual((self.root/APPROVAL).read_bytes(),before)
+    def test_missing_or_empty_allow_list_fails_closed(self):
+        empty=Path(self.tmp.name)/'empty_signers';empty.write_text('# no keys pinned yet\n')
+        with mock.patch.dict(self.q.TEST_HOOKS,{'allowed_signers':str(empty)}):
+            with self.assertRaisesRegex(h.HarnessError,'no approver public key is pinned'):h.validate_quality(self.root,'design',approved=True)
+        with mock.patch.dict(self.q.TEST_HOOKS,{'allowed_signers':None}):
+            with self.assertRaisesRegex(h.HarnessError,'allow-list missing'):h.validate_quality(self.root,'design',approved=True)
+    def test_cli_approval_is_ssh_signed_and_editing_it_breaks_it(self):
         self.assertEqual(h.validate_quality(self.root,'design',approved=True)['outcome'],'passed')
-        record=self.read(APPROVAL);self.assertEqual(record['method'],'env');self.assertNotIn(TEST_APPROVAL_TOKEN,(self.root/APPROVAL).read_text())
+        record=self.read(APPROVAL);self.assertEqual(record['method'],'ssh-signature');self.assertEqual(record['namespace'],'agency-approval')
+        sig=(self.root/(APPROVAL+'.sig')).read_text();self.assertIn('BEGIN SSH SIGNATURE',sig)
+        # The signature verifies with plain ssh-keygen over the canonical record bytes.
+        signers=ssh_test_key()['allowed_signers']
+        proc=subprocess.run(['ssh-keygen','-Y','verify','-f',signers,'-I',record['reviewer'],'-n','agency-approval','-s',str(self.root/(APPROVAL+'.sig'))],input=self.q.approval_payload(record),capture_output=True)
+        self.assertEqual(proc.returncode,0,proc.stderr)
         record['subject_hashes'].append('f'*64);self.put(APPROVAL,record)
-        with self.assertRaisesRegex(h.HarnessError,'signature mismatch'):h.validate_quality(self.root,'design',approved=True)
+        with self.assertRaisesRegex(h.HarnessError,'does not verify'):h.validate_quality(self.root,'design',approved=True)
+    def test_cli_approve_command_signs_with_the_given_key(self):
+        signer=ssh_test_key()
+        with redirect_stderr(io.StringIO()),mock.patch('sys.stdout',new_callable=io.StringIO) as out:
+            code=h.main(['--root',str(self.root),'approve','--design','--reviewer',signer['principal'],'--key',signer['key']])
+        self.assertEqual(code,0,out.getvalue());self.assertEqual(h.validate_quality(self.root,'design',approved=True)['outcome'],'passed')
 
     # ---- visual scores come from the signed, context-free judge ----
     def test_review_cannot_self_score_judge_owned_categories(self):
@@ -134,6 +178,18 @@ class PixelGateTests(unittest.TestCase):
         with self.assertRaisesRegex(h.HarnessError,'looser than policy'):self.review()
         (self.root/self.q.SIMILARITY).unlink()
         with self.assertRaisesRegex(h.HarnessError,'starter-similarity record required'):self.review()
+    def test_starter_baseline_must_be_pinned_by_a_maintainer(self):
+        from tests.quality_fixture import pin_version, refresh_quality_evidence
+        self.assertEqual(self.review()['outcome'],'passed')
+        pin_version(self.root,starter_baseline_sha256=None);refresh_quality_evidence(self.root,h)
+        with self.assertRaisesRegex(h.HarnessError,'maintainer must capture the starter baseline'):self.review()
+        # Only the visual-qa/verify (review) phase needs it; earlier phases are unaffected.
+        self.assertEqual(h.validate_quality(self.root,'implementation')['outcome'],'passed')
+        pin_version(self.root,starter_baseline_sha256='a'*64);refresh_quality_evidence(self.root,h)
+        with self.assertRaisesRegex(h.HarnessError,'does not match the starter_baseline_sha256'):self.review()
+        # The shipped boilerplate pin is null or a real hash, never a placeholder.
+        shipped=self.q.read(HERE/'version.json').get('starter_baseline_sha256')
+        self.assertTrue(shipped is None or len(shipped)==64)
     def test_plan_cannot_waive_art_direction_or_distinctiveness(self):
         for k in ['art_direction','distinctiveness']:
             with self.subTest(category=k):

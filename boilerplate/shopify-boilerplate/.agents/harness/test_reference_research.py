@@ -7,6 +7,7 @@ import unittest
 
 from tests import teardown_fixture
 from tests.research_fixture import crawl_site, write_manifest
+from tests.quality_fixture import approve_waiver, ensure_project
 
 HERE = Path(__file__).parent
 spec = importlib.util.spec_from_file_location('url_research_cli', HERE / 'cli.py')
@@ -79,7 +80,7 @@ class ReferenceResearchTests(unittest.TestCase):
             self.validate()
         pages = self.save_teardowns()
         self.save_teardowns(pages[1:])
-        with self.assertRaisesRegex(h.HarnessError, 'page teardown coverage mismatch.*missing: .*home-desktop.png'):
+        with self.assertRaisesRegex(h.HarnessError, 'page teardown coverage incomplete.*missing: sample/home/desktop'):
             self.validate()
         self.save_teardowns(pages + pages[:1])
         with self.assertRaisesRegex(h.HarnessError, 'duplicate reference page teardown'):
@@ -176,11 +177,16 @@ class ReferenceResearchTests(unittest.TestCase):
         write_manifest(self.root, [crawl_site(self.root, 'sample', 'https://example.com/', outcome='blocked')])
         with self.assertRaisesRegex(h.HarnessError, 'research blocked.*waiver.*sample'):
             self.validate()
-        # An agent cannot waive its own failed capture.
-        self.waive({'site_id': 'sample', 'reason': 'Synthetic 403 after headed retry', 'approved_by': 'Claude agent', 'approved_at': '2026-01-01'})
-        with self.assertRaisesRegex(h.HarnessError, 'named human'):
+        # An agent cannot waive its own failed capture: a typed entry or hand-written record is refused.
+        self.waive({'site_id': 'sample', 'reason': 'Synthetic 403 after headed retry'})
+        with self.assertRaisesRegex(h.HarnessError, 'not approved; stop and ask the owner'):
             self.validate()
-        self.waive({'site_id': 'sample', 'reason': 'Synthetic 403 after headed retry', 'approved_by': 'Synthetic Person', 'approved_at': '2026-01-01'})
+        typed = {'schema_version': 1, 'client_id': 'pilot', 'recorded_at': '2026-01-01T00:00:00+00:00', 'actor_kind': 'human', 'reviewer': 'agent@example.invalid', 'status': 'approved', 'subject_hashes': []}
+        ensure_project(self.root); path = self.root / 'context/evidence/research/typed.json'; h.atomic_json(path, typed)
+        self.waive({'site_id': 'sample', 'reason': 'Synthetic 403 after headed retry', 'approval': {'path': 'context/evidence/research/typed.json', 'sha256': h.digest(path.read_bytes())}})
+        with self.assertRaisesRegex(h.HarnessError, 'signature missing'):
+            self.validate()
+        self.waive({'site_id': 'sample', 'reason': 'Synthetic 403 after headed retry'}, approve=True)
         self.validate()
 
     def test_blocked_storefront_needs_crawler_attempts(self):
@@ -192,8 +198,10 @@ class ReferenceResearchTests(unittest.TestCase):
         with self.assertRaisesRegex(h.HarnessError, 'crawler attempts'):
             self.validate()
 
-    def waive(self, *waivers):
+    def waive(self, *waivers, approve=False):
         h.atomic_json(self.root / 'context/research/waivers.json', {'schema_version': 1, 'waivers': list(waivers)})
+        if approve:
+            for site in sorted({w['site_id'] for w in waivers}): approve_waiver(h, self.root, site)
 
     def test_storefront_requires_crawler_output(self):
         (self.root / 'context/design/reference-research/crawl-manifest.json').unlink()
@@ -209,7 +217,7 @@ class ReferenceResearchTests(unittest.TestCase):
         write_manifest(self.root, [crawl_site(self.root, 'sample', 'https://example.com/', types=('home', 'collection', 'product', 'cart', 'about'))])
         with self.assertRaisesRegex(h.HarnessError, 'page/viewport coverage.*about@desktop.*cart@mobile'):
             self.validate()
-        self.waive({'site_id': 'sample', 'page_types': ['cart', 'about'], 'reason': 'Synthetic: cart needs login', 'approved_by': 'Synthetic Person', 'approved_at': '2026-01-01'})
+        self.waive({'site_id': 'sample', 'page_types': ['cart', 'about'], 'reason': 'Synthetic: cart needs login'}, approve=True)
         self.save_teardowns()
         self.validate()
 

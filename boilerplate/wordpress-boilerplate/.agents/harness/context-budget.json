@@ -29,12 +29,12 @@
       "note": "Ceiling = 2026-11-28 measurement (~8467 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
     },
     "ecom-implement": {
-      "budget_tokens": 25500,
-      "note": "Ceiling = 2026-11-28 measurement (~18218 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 26000,
+      "note": "Ceiling = 2026-11-28 measurement (~18218 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 25500->26000 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     },
     "ecom-intake": {
-      "budget_tokens": 25500,
-      "note": "Ceiling = 2026-11-28 measurement (~19500 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 26000,
+      "note": "Ceiling = 2026-11-28 measurement (~19500 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 25500->26000 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     },
     "ecom-marketplace": {
       "budget_tokens": 11000,
@@ -45,24 +45,24 @@
       "note": "Ceiling = 2026-11-28 measurement (~9030 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
     },
     "ecom-plan": {
-      "budget_tokens": 20500,
-      "note": "Ceiling = 2026-11-28 measurement (~15647 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 21000,
+      "note": "Ceiling = 2026-11-28 measurement (~15647 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 20500->21000 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     },
     "ecom-reconcile": {
-      "budget_tokens": 15500,
-      "note": "Ceiling = 2026-11-28 measurement (~12529 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 16000,
+      "note": "Ceiling = 2026-11-28 measurement (~12529 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 15500->16000 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     },
     "ecom-release": {
-      "budget_tokens": 20500,
-      "note": "Ceiling = 2026-11-28 measurement (~15646 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 21000,
+      "note": "Ceiling = 2026-11-28 measurement (~15646 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 20500->21000 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     },
     "ecom-resume": {
       "budget_tokens": 10500,
       "note": "Ceiling = 2026-11-28 measurement (~8452 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
     },
     "ecom-review": {
-      "budget_tokens": 21000,
-      "note": "Ceiling = 2026-11-28 measurement (~15837 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 21500,
+      "note": "Ceiling = 2026-11-28 measurement (~15837 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 21000->21500 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     },
     "ecom-scaffold": {
       "budget_tokens": 10500,
@@ -81,8 +81,8 @@
       "note": "Ceiling = 2026-11-28 measurement (~8448 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
     },
     "ecom-verify": {
-      "budget_tokens": 21000,
-      "note": "Ceiling = 2026-11-28 measurement (~15883 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 21500,
+      "note": "Ceiling = 2026-11-28 measurement (~15883 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 21000->21500 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     },
     "ecom-assets": {
       "budget_tokens": 12000,
@@ -97,8 +97,8 @@
       "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
     },
     "ecom-visual-qa": {
-      "budget_tokens": 7500,
-      "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 8000,
+      "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 7500->8000 after the 2026-11-28 review fixes (owner-signed SSH approvals, teardown scope, baseline pins), which grew the shared CONTRACT/WORKFLOW/QUALITY/DESIGN/REFERENCE-RESEARCH docs by a few hundred tokens."
     }
   }
 }

@@ -33,6 +33,13 @@ BRAND_GAP_RE = re.compile(r'brand[^\n:]{0,40}:\s*\**\s*(needs? help|needs? updat
 NEUTRAL_RE = re.compile(r'\b(?:stay|stays|remain|remains|keep(?:ing)?|default(?:s|ed)?\s+to)\s+(?:it\s+|the\s+brand\s+)?neutral\b', re.I)
 STATUS_RE = re.compile(r'^\W*status\W*:\W*(proposed|approved)\b', re.I | re.M)
 TRAILING = '.,;:!?*_>'
+# Hosts shared by many businesses: a site there is host + first path segment, not the host.
+SHARED_HOSTS = ('instagram.com', 'facebook.com', 'fb.com', 'm.facebook.com', 'x.com', 'twitter.com', 'tiktok.com',
+                'youtube.com', 'linkedin.com', 'pinterest.com', 'threads.net', 'linktr.ee', 'etsy.com', 'amazon',
+                'flipkart.com', 'ebay', 'myntra.com', 'nykaa.com', 'meesho.com', 'ajio.com', 'walmart.com',
+                'trustpilot.com', 'google.com', 'maps.app.goo.gl', 'yelp.com', 'shopee', 'lazada', 'noon.com')
+GENERIC_SEGMENTS = {'stores', 'store', 'shop', 'shops', 'seller', 'sellers', 'company', 'channel', 'c', 'user',
+                    'pages', 'profile', 'review', 'biz', 'brand', 'brands', 'in', 'p', 'sch', 'maps'}
 
 COMPANY_SECTIONS = {
     'website': r'site|website|store|shop',
@@ -104,11 +111,6 @@ def sections(text):
     return result
 
 
-def _answer(body):
-    found = ANSWER_RE.search(body)
-    return body[found.end():] if found else body
-
-
 def _regular(root, relative, label):
     path = root / relative
     if path.is_symlink() or not path.is_file() or path.resolve() != path or not path.stat().st_size:
@@ -142,25 +144,85 @@ def _profile_links(root, read_json, key):
     return urls, names
 
 
+def site_key(url):
+    """Identity of a site: host, or host + first path segment on shared social/marketplace hosts.
+
+    instagram.com/rival and instagram.com/client-brand are different sites; so are
+    amazon.in/stores/A and amazon.in/stores/B (generic first segments take the next one too).
+    """
+    name = host(url)
+    if not any(name == shared or name.endswith('.' + shared) or name.startswith(shared + '.') for shared in SHARED_HOSTS):
+        return name
+    segments = [s for s in urlsplit(url).path.lower().split('/') if s]
+    if segments and segments[0] in GENERIC_SEGMENTS and len(segments) > 1:
+        return name + '/' + segments[0] + '/' + segments[1]
+    return name + ('/' + segments[0] if segments else '')
+
+
+def _own(key, own_keys):
+    """True for the client's own site or a subdomain of it (shop.brand.com under brand.com)."""
+    return any(key == own or ('/' not in own and key.endswith('.' + own)) for own in own_keys)
+
+
+LIST_ITEM = re.compile(r'^[>\s]*(?:[-*+\u2022]|\d+[.)])\s')
+
+
+def blocks(body):
+    """Answer-scoped blocks of one section body, as (context, text holding the URLs).
+
+    Question/answer intake (an **Answer:** marker): one block, the question as context and
+    only the text after the marker as the answer. Free-form text: one block per paragraph;
+    a list or a paragraph after one ending in ':' or '?' also carries that lead-in as context.
+    A mention of competitors therefore never reaches URLs in other paragraphs.
+    """
+    marker = ANSWER_RE.search(body)
+    if marker:
+        return [(body[:marker.start()] + '\n' + body[marker.end():], body[marker.end():])]
+    result, lead, previous = [], '', ''
+    for paragraph in (p for p in re.split(r'\n[ \t>]*\n', body) if p.strip()):
+        listed = bool(LIST_ITEM.match(paragraph))
+        if listed:
+            context = lead + '\n' + paragraph  # list items answer the paragraph that introduced them
+        else:
+            context = (previous + '\n' + paragraph) if previous.rstrip().endswith((':', '?')) else paragraph
+            lead = paragraph
+        result.append((context, paragraph))
+        previous = paragraph
+    return result
+
+
 def intake_links(root, read_json):
-    """Competitor and company links the client named in intake (answers only, no placeholders)."""
+    """Competitor and company links the client named in intake (answers only, no placeholders).
+
+    Scope is the paragraph or answer block that mentions competitors (or the section, when its
+    heading does), never the whole file. The client's own sites (company links) are never
+    competitors, and URLs on shared social/marketplace hosts are keyed by host + path segment.
+    """
     competitors, company = [], []
     for text in intake_texts(root):
         for heading, body in sections(text):
-            context = heading + '\n' + body
-            urls = [_clean(u) for u in URL_RE.findall(_answer(body))]
-            urls = [u for u in urls if not _placeholder(u)]
-            if COMPETITOR_HINT.search(context):
-                competitors.extend(urls)
-            elif COMPANY_HINT.search(context):
-                company.extend(urls)
+            heading_competitor = bool(COMPETITOR_HINT.search(heading))
+            heading_company = bool(COMPANY_HINT.search(heading))
+            for context, answer in blocks(body):
+                urls = [_clean(u) for u in URL_RE.findall(answer)]
+                urls = [u for u in urls if not _placeholder(u)]
+                if not urls:
+                    continue
+                if heading_competitor or (not heading_company and COMPETITOR_HINT.search(context)):
+                    competitors.extend(urls)
+                elif heading_company or COMPANY_HINT.search(context):
+                    company.extend(urls)
     profile_competitors, competitor_names = _profile_links(root, read_json, 'competitors')
     profile_company, _ = _profile_links(root, read_json, 'company_links')
     dedupe = lambda values, key: list({key(v): v for v in values}.values())
+    company_urls = dedupe(company + profile_company, url_key)
+    own = {site_key(u) for u in company_urls}
+    competitor_urls = [u for u in dedupe(competitors + profile_competitors, site_key) if not _own(site_key(u), own)]
     return {
-        'competitor_urls': dedupe(competitors + profile_competitors, host),
+        'competitor_urls': competitor_urls,
         'competitor_names': dedupe(competitor_names, str.casefold),
-        'company_urls': dedupe(company + profile_company, url_key),
+        'company_urls': company_urls,
+        'own_sites': sorted(own),
     }
 
 
@@ -221,18 +283,21 @@ def validate(root, read_json, schema_errors, digest):
     _check_date(data['researched_at'], 'competitor research')
     entries = data['competitors']
     ids = [c['id'] for c in entries]
-    hosts = [host(reference.public_url(c['url'])) for c in entries]
+    hosts = [site_key(reference.public_url(c['url'])) for c in entries]
     if len(set(ids)) != len(ids) or len(set(hosts)) != len(hosts):
         raise ValueError('competitor research has duplicate IDs or sites')
     tiers = {tier: sum(c['tier'] == tier for c in entries) for tier in ('direct', 'aspirational')}
     if tiers['direct'] < MIN_DIRECT or tiers['aspirational'] < MIN_ASPIRATIONAL:
         raise ValueError(f"competitor research needs at least {MIN_DIRECT} direct and {MIN_ASPIRATIONAL} aspirational competitors; found {tiers['direct']} direct, {tiers['aspirational']} aspirational")
-    by_host = {host(c['url']): c for c in entries}
+    by_site = {site_key(c['url']): c for c in entries}
     by_name = {c['name'].casefold(): c for c in entries}
+    for competitor in entries:
+        if _own(site_key(competitor['url']), named['own_sites']):
+            raise ValueError("competitor research lists the client's own site (an intake company link) as a competitor: " + competitor['id'])
     for url in named['competitor_urls']:
-        match = by_host.get(host(url))
+        match = by_site.get(site_key(url))
         if not match or match['tier'] != 'direct' or match['source'] != 'intake':
-            raise ValueError('competitor named in intake must be a direct competitor with source "intake": ' + host(url))
+            raise ValueError('competitor named in intake must be a direct competitor with source "intake": ' + site_key(url))
     for name in named['competitor_names']:
         match = by_name.get(name.casefold())
         if not match or match['tier'] != 'direct' or match['source'] != 'intake':
@@ -276,7 +341,7 @@ def validate(root, read_json, schema_errors, digest):
     return {
         'outcome': 'passed',
         'competitors': tiers,
-        'intake_competitors': [host(u) for u in named['competitor_urls']] + named['competitor_names'],
+        'intake_competitors': [site_key(u) for u in named['competitor_urls']] + named['competitor_names'],
         'company_links': named['company_urls'],
         'brand_sprint_required': bool(reasons),
         'brand_sprint_reasons': reasons,

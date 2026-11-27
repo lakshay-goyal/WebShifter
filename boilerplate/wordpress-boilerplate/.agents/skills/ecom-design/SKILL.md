@@ -37,18 +37,13 @@ placeholders. Truth guardrails limit content, never visual boldness.
 Start from [ecom-research](../ecom-research/SKILL.md) outputs in `context/research/`
 (company, competitors, category conventions, brand sprint). `bun run harness:research`
 must pass, and the design checkpoint enforces it. When a brand sprint exists, design
-from its proposal. Do not fall back to a neutral palette or type. Follow
-[URL reference research](../../harness/REFERENCE-RESEARCH.md). Read
-`context/assets/moodboard/references/urls.json` and crawl every storefront with
-`bun run crawl:references`. Capture every discovered page type at 390 and 1440 px
-and use the Playwright MCP server for public shopping states; retain dated HTML, accessible CSS and rendered screenshots
-under `context/design/reference-research/`. Compile `reference-research.json` and
-`reference-design-system.html` with linked sources, observed tokens/components,
-responsive/state behavior, implementation mappings and maintenance findings or
-explicit unknowns. A blocked site fails design until it is captured (`--headed`) or a named human records a waiver; never invent a crawl or a waiver. Use
-these findings to derive the client's design. Write a structured teardown for
-every supplied moodboard image and every crawled storefront screenshot in
-`reference-observations.json` (schema version 2, DESIGN.md "Reference teardown"):
+from its proposal. Do not fall back to a neutral palette or type. ecom-research
+already ran [URL reference research](../../harness/REFERENCE-RESEARCH.md) and its
+teardowns; rerun them there if references changed. A blocked site fails design until
+it is captured (`--headed`) or the owner signs a waiver (`cli.py approve --waiver`);
+never invent a crawl or a waiver. Derive the client's design from them. The teardowns in
+`reference-observations.json` (schema version 2, DESIGN.md "Reference teardown")
+cover every moodboard image and the pages REFERENCE-RESEARCH.md step 6 requires:
 section inventory, grid, type specimen, palette clusters, motifs, dividers, card
 and imagery treatment, at least three signature moves, at least two carry-overs
 rebuilt with client assets, and a component mapping. Research captures stay outside
@@ -73,10 +68,15 @@ Then run `python3 .agents/harness/cli.py stamp-design` (add `--migrate` once if
 the client still has the deprecated client-design/quality-plan/build-readiness
 files). The CLI computes every source hash, the theme file diff against the
 boilerplate baseline, the preview file list and freshness fields, and prints the
-design-approval template. Do not hand-author hashes. Create the private page with `bun run wp -- agency-theme design-preview` and open it as an editor with `?design-direction=<id>`, show it to the owner,
-and write `context/evidence/quality/design-approval.json` from the template only
-after a real human approves. Approval is refused while the theme is identical
-to the boilerplate, while only preview files changed, or when the stamp is stale.
+design-approval command. Do not hand-author hashes. It reports stale readiness
+source hashes as notes; re-review those sources, then rerun with `--refresh-readiness`. Create the private page with `bun run wp -- agency-theme design-preview` and open it as an editor with `?design-direction=<id>`, show it to the owner,
+then **stop and ask the owner to approve**. The owner, not the agent, runs
+`python3 .agents/harness/cli.py approve --design --reviewer <principal> --key <their ssh key>`.
+It signs `context/evidence/quality/design-approval.json` and its `.sig` with a key pinned
+in `.agents/harness/approvers.allowed_signers`. Never write or edit an approval record.
+Approval is refused while the theme is identical to the boilerplate, while only preview
+files changed, or when the stamp is stale; restamping a changed signature layer needs a
+new approval.
 
 Select one primary art direction from PRD audience/genre, actual product assets and requirements; never average the references into a generic reskin. Name the primary reference/rationale and use secondary references only for documented compatible gaps. Choose distinct composition, typography, imagery, density and motion decisions—not merely new colors—with concrete responsive and reduced-motion behavior. Keep `context/design/brief.md`, `tokens.json`, `page-map.json`, `component-map.json` and `state-matrix.md` short; they index the theme code, they do not replace it.
 
@@ -84,7 +84,7 @@ Retrieve matching component and section entries from the generated registry befo
 
 Generate client token fragments with packages/design-tokens, pass the client fragment explicitly via --tokens to apply-theme.mjs, and inspect actual Site Editor overrides. Static tokens are defaults; client-editable changes must persist and propagate at runtime. A redesign cannot require a code deployment for routine content or palette edits.
 
-Before generating the full page set, render concrete desktop and mobile hero, collection, product card and PDP above-the-fold compositions through the `design-preview` patterns using the selected real variations, attributes, slots, tokens and client imagery. Obtain dated human approval of those key compositions and the primary direction before generating every remaining page; record exceptions and reapproval after direction changes. Do not self-certify approval. Use Figma when requested, with review status recorded.
+Before generating the full page set, render concrete desktop and mobile hero, collection, product card and PDP above-the-fold compositions through the `design-preview` patterns using the selected real variations, attributes, slots, tokens and client imagery. Obtain the owner's signed approval (`cli.py approve --design`, run by the owner) of those key compositions and the primary direction before generating every remaining page; record exceptions and reapproval after direction changes. Do not self-certify approval. Use Figma when requested, with review status recorded.
 
 ## Client theme ownership
 

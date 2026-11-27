@@ -5,14 +5,28 @@ description: Build three distinct, art-directed Shopify concept directions as re
 
 # ecom-concept — Shopify
 
-Read [shared execution rules](../../harness/CONTRACT.md) and [platform ownership](../../harness/PLATFORM.md). Run after URL reference research (see [REFERENCE-RESEARCH.md](../../harness/REFERENCE-RESEARCH.md)) and before [ecom-design](../ecom-design/SKILL.md). Client inputs, outputs and evidence live under repository-root `context/`.
+Run after ecom-research, including its URL reference research and teardowns; `validate-concept` refuses to run without the teardowns. Run before [ecom-design](../ecom-design/SKILL.md). Client inputs, outputs and evidence live under repository-root `context/`.
+
+## Reading list
+
+Read this before anything else in this skill:
+
+1. [Art direction](../../harness/ART-DIRECTION.md) — the positive quality bar, the definition of bold, the generic anti-patterns and the signature system each direction must commit to. Read it first.
+
+Appendix — enforced by validators; consult only when a validator fails or you need an exact field, schema or command. Every other harness link in this skill points into this list:
+
+- [CONTRACT.md](../../harness/CONTRACT.md) — shared execution rules, context folder, evidence
+- [PLATFORM.md](../../harness/PLATFORM.md) — platform ownership and checks
+- [REFERENCE-RESEARCH.md](../../harness/REFERENCE-RESEARCH.md) — the research teardowns the directions translate
+- [WORKFLOW.md](../../harness/WORKFLOW.md) — milestones, folder/worker guidance
+- [ecom-design](../ecom-design/SKILL.md) — the next stage, which promotes the picked direction
 
 ## Goal
 
 Give the owner three genuinely different, industry-specific directions to choose
 from, rendered as running code in the client theme, not as moodboards or JSON.
 Each direction is a real **home** and **PDP** preview, built as switchable
-variants: entries in `apps/storefront/app/design-preview/directions.ts` (token overrides + `className` hooks) so `/design-preview?direction=<id>&page=home` and `&page=pdp` render each one.
+variants under `apps/storefront/app/design-preview/directions/`: each direction has its own preview entry (`<id>.ts`) and its own hero and product-card composition components (`<id>/Hero.tsx`, `<id>/ProductCard.tsx`), not token overrides on shared components, so `/design-preview?direction=<id>&page=home` and `&page=pdp` render each one.
 
 ## Each direction names its signature system
 
@@ -36,21 +50,28 @@ catalog media is missing, and label it as sample.
 
 ## Pick and approval
 
-1. Build the three variants, list each direction's preview files in
-   `directions[].preview.files`, then run
+1. Build the three variants. List each direction's own preview-layer files in
+   `directions[].preview.files` and its hero and card composition sources in
+   `directions[].preview.compositions` (`role` `hero` / `card`). The validator refuses a
+   file shared between directions, a preview file outside the design-preview layer and a
+   hash that does not match the file on disk. Then run
    `python3 .agents/harness/cli.py stamp-design` (it refreshes those hashes until a
    pick is approved).
 2. Run the storefront (`bun run dev`) and open `/design-preview?direction=<id>&page=home|pdp` for each direction at mobile and desktop widths and present them to
    the owner side by side.
-3. When a real human picks one, write `context/evidence/concept-approval.json`
-   (`actor_kind: "human"`, `status: "approved"`, reviewer, `recorded_at`, and
-   `subject_hashes` containing the `concept_approval_subject` that `stamp-design`
-   prints), and set `selection` with the direction id, the owner's rationale and
-   the approval path/hash. Never self-approve.
+3. When the owner names a pick, set `selection.direction_id` and their `rationale`
+   in `concept.json`, rerun `stamp-design` and **stop and ask the owner** to run the
+   `concept_approval_command` it prints:
+   `python3 .agents/harness/cli.py approve --reviewer <principal> --key <their ssh key> --subject-hash <concept_approval_subject> --out context/evidence/concept-approval.json`.
+   It signs the record with their key pinned in `.agents/harness/approvers.allowed_signers`.
+   Then set `selection.approval` to that record's path and SHA-256. Never write or
+   edit the approval record yourself.
 4. Run `python3 .agents/harness/cli.py validate-concept`.
 5. Hand over to ecom-design: set `design.direction.concept_id` in
    `design-record.json` to the picked id, promote the chosen direction into the
-   real theme/signature layer, and delete the losing variants.
+   real theme/signature layer, and archive the losing variants: set `archived: true`
+   on each losing direction in `concept.json` (its hashes stay recorded, so the
+   approval still covers it), then remove its preview and composition files.
 
 ## Packaging and completion
 

@@ -102,33 +102,72 @@ def check_teardown(teardown, label):
         raise ValueError(label + ': palette_clusters coverage estimates exceed 100%')
 
 
+# Breadth: every storefront reference tears down these page types at both widths.
+CORE_PAGE_TYPES = ('home', 'collection', 'product')
+CLOSING_PAGE_TYPES = ('cart', 'about')  # cart, or about when no cart was captured
+# Depth: up to this many primary references (urls.json order) tear down every captured page type.
+DEEP_REFERENCES = 3
+DEEP_EXCLUDED = {'other'}
+
+
 def crawled_pages(research, manifest):
-    """Screenshot path -> page record for every inspected storefront page needing a teardown."""
+    """Screenshot path -> page record for every inspected storefront screenshot.
+
+    Each record carries ``slot`` (reference_id, page_type, viewport) when that slot needs a
+    teardown, else None. A crawl captures up to 40 pages per site; only the breadth and
+    depth slots need teardowns, and one teardown of any screenshot in a slot covers it.
+    Other captures stay as evidence without teardowns.
+    """
     if not research:
         return {}
     kinds = {item['id']: item['kind'] for item in manifest['references']}
+    primary = [item['id'] for item in manifest['references']
+               if item['kind'] == 'storefront' and item.get('priority') == 'primary']
+    inspected = [entry for entry in research['references']
+                 if entry['status'] == 'inspected' and kinds.get(entry['id']) == 'storefront']
+    deep = [rid for rid in primary if rid in {entry['id'] for entry in inspected}][:DEEP_REFERENCES]
     pages = {}
-    for entry in research['references']:
-        if entry['status'] != 'inspected' or kinds.get(entry['id']) != 'storefront':
-            continue
-        for page in entry['pages']:
-            if page.get('screenshot'):
-                pages[page['screenshot']['path']] = {**page, 'reference_id': entry['id']}
+    for entry in inspected:
+        shot = [page for page in entry['pages'] if page.get('screenshot')]
+        types = {page['page_type'] for page in shot}
+        closing = next((kind for kind in CLOSING_PAGE_TYPES if kind in types), None)
+        if entry['id'] in deep:
+            wanted = types - DEEP_EXCLUDED
+        else:
+            wanted = set(CORE_PAGE_TYPES) | ({closing} if closing else set())
+        for page in shot:
+            slot = (entry['id'], page['page_type'], page['viewport']) if page['page_type'] in wanted else None
+            pages[page['screenshot']['path']] = {**page, 'reference_id': entry['id'], 'slot': slot,
+                                                  'deep': entry['id'] in deep}
     return pages
 
 
+def required_slots(pages):
+    """The (reference_id, page_type, viewport) slots that need a teardown."""
+    return {page['slot'] for page in pages.values() if page.get('slot')}
+
+
 def validate(manifest, required_pages):
-    """Validate teardown quality and exact page coverage after image coverage passed."""
+    """Validate teardown quality and slot coverage after image coverage passed.
+
+    ``required_pages`` is crawled_pages() output: every teardown must cite one of those
+    screenshots, and every required slot needs at least one teardown.
+    """
     for image in manifest['images']:
         check_teardown(image['teardown'], 'reference image ' + image['path'])
     declared = [p['evidence']['path'] for p in manifest['pages']]
     if len(set(declared)) != len(declared):
         raise ValueError('duplicate reference page teardown: ' + ', '.join(sorted({p for p in declared if declared.count(p) > 1})))
-    if set(declared) != set(required_pages):
-        missing = ', '.join(sorted(set(required_pages) - set(declared))) or 'none'
-        extra = ', '.join(sorted(set(declared) - set(required_pages))) or 'none'
-        raise ValueError('reference page teardown coverage mismatch (one per crawled storefront screenshot); missing: '
-            + missing + '; extra/stale: ' + extra)
+    stale = sorted(set(declared) - set(required_pages))
+    if stale:
+        raise ValueError('reference page teardown cites a screenshot that is not in reference-research.json (stale or invented): '
+            + ', '.join(stale))
+    covered = {required_pages[path]['slot'] for path in declared if required_pages[path].get('slot')}
+    missing = sorted(required_slots(required_pages) - covered)
+    if missing:
+        raise ValueError('reference page teardown coverage incomplete (home, collection, product and cart-or-about at both widths for '
+            'every storefront reference, every page type for up to ' + str(DEEP_REFERENCES) + ' primary references); missing: '
+            + ', '.join('/'.join(slot) for slot in missing))
     for item in manifest['pages']:
         page = required_pages[item['evidence']['path']]
         label = 'reference page ' + item['evidence']['path']

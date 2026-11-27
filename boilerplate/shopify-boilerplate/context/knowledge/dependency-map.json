@@ -33,6 +33,272 @@
     },
     {
       "imports": [
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/+server-build.d.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/+types/root.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-agent-premium.event.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-agent-premium.snapshot.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-agent-premium.worker.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.event.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.receipts.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.worker.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.flow-action.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.marketing-link.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.pinterest-agent-premium.worker.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.pinterest-agent.snapshot.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.whatsapp-premium-feed.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.whatsapp-worker.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.whatsapp.$shop.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app._index.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.additional.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.email-agent-premium.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.email-automation.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.email-editor.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.marketing.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.pinterest-agent-premium.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.pinterest-agent.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.plugins.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.settings.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.whatsapp-export.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.whatsapp-premium.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.whatsapp.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/auth.$.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.app.scopes_update.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.app.uninstalled.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.data_request.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.redact.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.products.update.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.shop.redact.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/_index/+types/route.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/auth.login/+types/route.ts"
+    },
+    {
+      "imports": [
         "@prisma/client"
       ],
       "resolution": "lexical-not-transitive",
@@ -1358,6 +1624,17 @@
     },
     {
       "imports": [
+        "./ProductCard",
+        "bun:test",
+        "react-dom/server",
+        "react-router",
+        "~/design-preview/sample-data"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/components/ProductCard.test.tsx"
+    },
+    {
+      "imports": [
         "./ui",
         "@agency/commerce-core",
         "@agency/components",
@@ -1652,6 +1929,18 @@
     },
     {
       "imports": [
+        "./derived-tokens",
+        "./directions",
+        "bun:test",
+        "node:fs",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/storefront/app/design-preview/directions.test.ts"
+    },
+    {
+      "imports": [
+        "./derived-tokens",
         "react"
       ],
       "resolution": "lexical-not-transitive",
@@ -2320,6 +2609,7 @@
     },
     {
       "imports": [
+        "./home-layout",
         "./layout-fields"
       ],
       "resolution": "lexical-not-transitive",
@@ -3627,6 +3917,19 @@
     },
     {
       "imports": [
+        "./common.mjs",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs",
+        "node:os",
+        "node:path",
+        "node:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/lib/plan-hash.test.mjs"
+    },
+    {
+      "imports": [
         "node:zlib"
       ],
       "resolution": "lexical-not-transitive",
@@ -3963,5 +4266,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
+  "source_fingerprint": "3c3383bd46b663119eef195640a4d6c416c01fa1219d9ada28750bf89182b90c"
 }

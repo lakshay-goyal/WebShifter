@@ -178,7 +178,7 @@ Follow [the client design contract](DESIGN.md). Design approval requires
 `client-design.json`, component/state mappings and named design review evidence.
 When the moodboard contains supported images or URL research crawled storefront pages,
 `reference-observations.json` (schema version 2) must cover every image by exact
-path/hash and every crawled screenshot with a structured teardown, plus intended use
+path/hash and the step-6 crawled pages with structured teardowns, plus intended use
 and rights/provenance; with neither it may be omitted or empty. Use the schema and worked
 example under `schemas/` and `templates/`. Select one primary direction and obtain
 human approval of desktop/mobile hero and product/collection grid previews before

@@ -9,7 +9,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const packageDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const PLAN = 'context/design/quality-plan.json';
+// The quality plan is the `quality_plan` section of the design record; quality-plan.json is the legacy fallback.
+export const DESIGN_RECORD = 'context/design/design-record.json';
+export const LEGACY_PLAN = 'context/design/quality-plan.json';
 export const OBSERVATIONS = 'context/evidence/quality/observations.json';
 export const KEY_STATES = 'context/evidence/quality/key-states.json';
 export const CONTACT_SHEETS = 'context/evidence/quality/contact-sheets.json';
@@ -50,15 +52,75 @@ export function writeJson(file, value) {
 export function ref(root, rel) { return { path: rel, sha256: sha256(readFileSync(path.join(root, rel))) }; }
 export function rel(root, file) { return path.relative(root, file).split(path.sep).join('/'); }
 
-/** Python-compatible canonical JSON: sorted keys, compact separators, UTF-8 (quality.canonical). */
+// Python sorts str keys by code point; Array.prototype.sort compares UTF-16 code units.
+const codePointOrder = (a, b) => {
+  const left = [...a]; const right = [...b];
+  for (let i = 0; i < Math.min(left.length, right.length); i += 1) {
+    const d = left[i].codePointAt(0) - right[i].codePointAt(0);
+    if (d) return d;
+  }
+  return left.length - right.length;
+};
+
+/** A JSON number with its Python json.dumps spelling (see parsePythonJson). */
+class PyNumber { constructor(text) { this.text = text; } }
+
+/** Python repr() of a finite float: shortest round-trip digits, exponent form outside 1e-4 <= |x| < 1e16. */
+export function pythonFloat(x) {
+  if (!Number.isFinite(x)) throw new Error('non-finite number cannot be hashed (Python allow_nan=False)');
+  if (x === 0) return Object.is(x, -0) ? '-0.0' : '0.0';
+  const [mantissa, exponentText] = Math.abs(x).toExponential().split('e');
+  const exponent = Number(exponentText); const digits = mantissa.replace('.', '');
+  let out;
+  if (exponent >= -4 && exponent < 16) {
+    if (exponent >= 0) {
+      const whole = digits.length > exponent + 1 ? digits.slice(0, exponent + 1) : digits + '0'.repeat(exponent + 1 - digits.length);
+      out = whole + '.' + (digits.slice(exponent + 1) || '0');
+    } else out = '0.' + '0'.repeat(-exponent - 1) + digits;
+  } else {
+    out = (digits.length > 1 ? digits[0] + '.' + digits.slice(1) : digits) + 'e' + (exponent < 0 ? '-' : '+') + String(Math.abs(exponent)).padStart(2, '0');
+  }
+  return (x < 0 ? '-' : '') + out;
+}
+
+/** JSON.parse that keeps how Python would re-serialize each number (int vs float), for cross-language hashes. */
+export function parsePythonJson(text) {
+  return JSON.parse(text, function reviver(key, value, context) {
+    if (typeof value !== 'number') return value;
+    const source = context?.source;
+    if (source === undefined) throw new Error('Python-compatible hashing needs JSON.parse source text access (Node 21 or later)');
+    return new PyNumber(/[.eE]/.test(source) ? pythonFloat(value) : BigInt(source).toString());
+  });
+}
+
+/** Python-compatible canonical JSON: sorted keys, compact separators, UTF-8 (quality.canonical / value_hash). */
 export function canonical(value) {
+  if (value instanceof PyNumber) return value.text;
   if (value === null || typeof value !== 'object') {
     if (typeof value === 'number' && !Number.isFinite(value)) throw new Error('non-finite number in signed record');
     return JSON.stringify(value);
   }
   if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
-  return '{' + Object.keys(value).filter((k) => value[k] !== undefined).sort()
+  return '{' + Object.keys(value).filter((k) => value[k] !== undefined).sort(codePointOrder)
     .map((k) => JSON.stringify(k) + ':' + canonical(value[k])).join(',') + '}';
+}
+export const valueHash = (value) => sha256(Buffer.from(canonical(value), 'utf8'));
+
+/**
+ * The quality plan and the subject hash quality.plan_hash() expects (design_record.section_hash):
+ * the canonical hash of design-record.json `quality_plan`, or the legacy quality-plan.json file bytes.
+ */
+export function loadPlan(root) {
+  const recordFile = path.join(root, DESIGN_RECORD);
+  if (existsSync(recordFile)) {
+    const text = readFileSync(recordFile, 'utf8'); const record = JSON.parse(text);
+    const section = record?.quality_plan;
+    if (!section || typeof section !== 'object' || Array.isArray(section)) throw new Error(`${DESIGN_RECORD} has no quality_plan section (see .agents/harness/QUALITY.md)`);
+    return { plan: { schema_version: record.schema_version, client_id: record.client_id, ...section }, planSha: valueHash(parsePythonJson(text).quality_plan), source: DESIGN_RECORD };
+  }
+  const legacy = path.join(root, LEGACY_PLAN);
+  if (!existsSync(legacy)) throw new Error(`${DESIGN_RECORD} (quality_plan section) is required; see .agents/harness/QUALITY.md`);
+  return { plan: readJson(legacy), planSha: sha256(readFileSync(legacy)), source: LEGACY_PLAN };
 }
 
 function insideRepo(root, file) {
@@ -68,15 +130,19 @@ function insideRepo(root, file) {
 }
 const configDir = () => path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'agency');
 
-/** Runner HMAC key: AGENCY_RUNNER_KEY (CI secret) or a key file outside the repository. */
+const inCi = () => String(process.env.CI || '').trim().toLowerCase() === 'true';
+/**
+ * Runner HMAC key: AGENCY_RUNNER_KEY (a CI secret, honoured only when CI=true) or a key file outside
+ * the repository. Tamper-evidence only: whoever can run these runners can sign their records.
+ */
 export function runnerKey(root) {
-  const raw = (process.env.AGENCY_RUNNER_KEY || '').trim();
+  const raw = inCi() ? (process.env.AGENCY_RUNNER_KEY || '').trim() : '';
   if (raw) {
     if (raw.length < 32) throw new Error('AGENCY_RUNNER_KEY must be at least 32 characters');
     return Buffer.from(raw, 'utf8');
   }
-  const file = process.env.AGENCY_RUNNER_KEY_FILE || path.join(configDir(), 'runner.key');
-  if (!existsSync(file)) throw new Error('runner signing key unavailable; set AGENCY_RUNNER_KEY or run `python3 .agents/harness/cli.py runner-key --init`');
+  const file = (inCi() && process.env.AGENCY_RUNNER_KEY_FILE) || path.join(configDir(), 'runner.key');
+  if (!existsSync(file)) throw new Error('runner signing key unavailable; run `python3 .agents/harness/cli.py runner-key --init` (or set AGENCY_RUNNER_KEY as a CI secret with CI=true)');
   if (insideRepo(root, file)) throw new Error('runner key file must live outside the client repository');
   const key = Buffer.from(readFileSync(file, 'utf8').trim(), 'utf8');
   if (key.length < 32) throw new Error('runner key file must hold at least 32 bytes');

@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 from tests.research_fixture import competitor, crawl_site, seed_research, write_manifest
+from tests.quality_fixture import approve_waiver
 
 HERE = Path(__file__).parent
 spec = importlib.util.spec_from_file_location('research_cli', HERE / 'cli.py')
@@ -138,6 +139,55 @@ class ResearchTests(unittest.TestCase):
         self.save_competitors(data)
         self.assertIn('named-rival.example.net', self.validate()['intake_competitors'])
 
+    def intake(self, text):
+        path = self.root / 'context/intake/notes.md'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        return self.research_lib().intake_links(self.root, h.read_json)
+
+    def research_lib(self):
+        spec = importlib.util.spec_from_file_location('research_lib_for_test', HERE / 'research.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_competitor_mention_is_scoped_to_its_paragraph(self):
+        links = self.intake('Our store is https://client-shop.example.io/ and we sell on https://partner.example.io/.\n\n'
+                            'Our competitors are serious about price.\n\n'
+                            'Press coverage: https://news.example.io/story\n')
+        self.assertEqual(links['competitor_urls'], [])
+        links = self.intake('Notes from the call.\n\nMain competitors:\n\n- https://rival-a.example.io/\n- https://rival-b.example.io/\n\n'
+                            'We also like https://inspiration.example.io/ for tone.\n')
+        self.assertEqual(sorted(links['competitor_urls']), ['https://rival-a.example.io/', 'https://rival-b.example.io/'])
+
+    def test_answer_block_scope_and_own_domains_are_excluded(self):
+        links = self.intake('### Who do customers compare you with?\n\n**Example:**\n\n> https://sample-rival.example.io/\n\n'
+                            '**Answer:**\n\n> https://rival-a.example.io/ and our own https://shop.client-brand.example.io/\n\n'
+                            '### Links to your store\n\n**Answer:**\n\n> https://client-brand.example.io/\n')
+        self.assertEqual(links['competitor_urls'], ['https://rival-a.example.io/'])
+        self.assertIn('https://client-brand.example.io/', links['company_urls'])
+        # The client's own site is never accepted as a competitor entry either.
+        h.atomic_json(self.root / 'context/client-profile.json', {'company_links': ['https://direct1.example.com/']})
+        (self.root / 'context/intake/notes.md').unlink()
+        self.edit('company.md', '## Website', '## Website\n- https://direct1.example.com/ accessed 2026-01-01')
+        with self.assertRaisesRegex(h.HarnessError, "client's own site.*direct-1"):
+            self.validate()
+
+    def test_social_and_marketplace_urls_are_keyed_by_host_and_first_segment(self):
+        lib = self.research_lib()
+        self.assertEqual(lib.site_key('https://www.instagram.com/rival/reels'), 'instagram.com/rival')
+        self.assertEqual(lib.site_key('https://www.amazon.in/stores/RivalCo/page/1'), 'amazon.in/stores/rivalco')
+        self.assertEqual(lib.site_key('https://shop.rival.example.io/collections/all'), 'shop.rival.example.io')
+        links = self.intake('### Links to your store, social handles\n\n**Answer:**\n\n> https://www.instagram.com/client-brand/\n\n'
+                            '### Who do customers compare you with?\n\n**Answer:**\n\n'
+                            '> https://www.instagram.com/rival-one/ https://www.instagram.com/rival-two/ https://www.instagram.com/client-brand/\n')
+        self.assertEqual(links['competitor_urls'], ['https://www.instagram.com/rival-one/', 'https://www.instagram.com/rival-two/'])
+        # Two competitors on one marketplace host are distinct sites, not duplicates.
+        (self.root / 'context/intake/notes.md').unlink()
+        self.add_competitor(competitor(9, 'direct', url='https://www.instagram.com/rival-one/', name='RivalOne'))
+        self.add_competitor(competitor(10, 'direct', url='https://www.instagram.com/rival-two/', name='RivalTwo'))
+        self.validate()
+
     def test_client_profile_competitor_names_are_mandatory(self):
         h.atomic_json(self.root / 'context/client-profile.json', {'competitors': [{'name': 'Corner Store Rival'}]})
         with self.assertRaisesRegex(h.HarnessError, 'Corner Store Rival'):
@@ -157,13 +207,29 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaisesRegex(h.HarnessError, 'not captured.*--headed'):
             self.validate()
         h.atomic_json(self.research / 'waivers.json', {'schema_version': 1, 'waivers': [
-            {'site_id': target['id'], 'reason': 'Synthetic: 403 in headless and headed Chrome', 'approved_by': 'Synthetic Person', 'approved_at': '2026-01-01'}]})
+            {'site_id': target['id'], 'reason': 'Synthetic: 403 in headless and headed Chrome'}]})
+        # A typed waiver is not a decision: the owner must sign it.
+        with self.assertRaisesRegex(h.HarnessError, 'not approved; stop and ask the owner'):
+            self.validate()
+        approve_waiver(h, self.root, target['id'])
         with self.assertRaisesRegex(h.HarnessError, 'page_types_captured must match'):
             self.validate()
         competitors = self.competitors()
         competitors['competitors'][0]['page_types_captured'] = []
         self.save_competitors(competitors)
         self.validate()
+        # Widening the waiver after approval breaks it: its subject is the entry's hash.
+        waivers = json.loads((self.research / 'waivers.json').read_text())
+        waivers['waivers'][0]['reason'] = 'Synthetic: agent rewrote the reason after approval'
+        h.atomic_json(self.research / 'waivers.json', waivers)
+        with self.assertRaisesRegex(h.HarnessError, 'lacks a valid owner-signed approval.*does not cover'):
+            self.validate()
+
+    def test_waiver_subjects_command_lists_the_human_command(self):
+        h.atomic_json(self.research / 'waivers.json', {'schema_version': 1, 'waivers': [{'site_id': 'direct-1', 'page_types': ['cart'], 'reason': 'Synthetic: cart needs login'}]})
+        rows = h.waiver_subjects(self.root)
+        self.assertEqual(len(rows), 1); self.assertFalse(rows[0]['approved']); self.assertEqual(len(rows[0]['subject']), 64)
+        self.assertIn('approve --waiver direct-1', rows[0]['command'])
 
     def test_page_types_must_match_captures(self):
         data = self.competitors()

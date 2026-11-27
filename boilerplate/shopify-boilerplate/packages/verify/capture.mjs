@@ -9,8 +9,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  DEFAULT_VIEWPORTS, KEY_STATES, OBSERVATIONS, PLAN, axeBuilder, defaultBaseUrl, harnessFingerprints, launchBrowser, main,
-  now, parseArgs, projectInfo, readJson, ref, rel, repoRoot, runId, runnerKey, sha256, sign, slug, writeJson,
+  DEFAULT_VIEWPORTS, KEY_STATES, OBSERVATIONS, axeBuilder, defaultBaseUrl, harnessFingerprints, launchBrowser, main,
+  loadPlan, now, parseArgs, projectInfo, readJson, ref, rel, repoRoot, runId, runnerKey, sha256, sign, slug, writeJson,
 } from './lib/common.mjs';
 import { SECTION_SEQUENCE, applyState, observerSource, settle } from './lib/browser.mjs';
 
@@ -19,9 +19,8 @@ const KEY_STATE_NAMES = ['cart_empty', 'cart_filled', 'menu_open'];
 main(async () => {
   const args = parseArgs(); const root = repoRoot();
   const { clientId, platform } = projectInfo(root);
-  const planFile = path.join(root, PLAN);
-  if (!existsSync(planFile)) throw new Error('context/design/quality-plan.json is required (see .agents/harness/QUALITY.md)');
-  const plan = readJson(planFile); const planSha = sha256(readFileSync(planFile));
+  // design-record.json quality_plan (legacy quality-plan.json fallback), hashed exactly like quality.plan_hash().
+  const { plan, planSha } = loadPlan(root);
   const base = String(args['base-url'] || defaultBaseUrl(platform)).replace(/\/$/, '') + '/';
   const recipesFile = path.join(root, args.recipes || 'context/design/capture-recipes.json');
   const recipes = existsSync(recipesFile) ? readJson(recipesFile) : {};

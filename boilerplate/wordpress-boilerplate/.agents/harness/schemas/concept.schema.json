@@ -102,7 +102,8 @@
             "required": [
               "home",
               "pdp",
-              "files"
+              "files",
+              "compositions"
             ],
             "properties": {
               "home": {
@@ -136,10 +137,49 @@
                     }
                   },
                   "additionalProperties": false
+                },
+                "description": "Preview-layer files (design-preview route/patterns) that belong to this direction only."
+              },
+              "compositions": {
+                "description": "This direction's own hero and card composition source files (not token overrides on shared components).",
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "role",
+                    "path",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "role": {
+                      "enum": [
+                        "hero",
+                        "card",
+                        "collection",
+                        "pdp",
+                        "motif"
+                      ]
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "additionalProperties": false
                 }
               }
             },
             "additionalProperties": false
+          },
+          "archived": {
+            "description": "Set only on a losing direction after the pick is approved; its files may then be removed while the hashes stay recorded.",
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -149,8 +189,7 @@
       "type": "object",
       "required": [
         "direction_id",
-        "rationale",
-        "approval"
+        "rationale"
       ],
       "properties": {
         "direction_id": {
@@ -180,7 +219,8 @@
               "pattern": "^[a-f0-9]{64}$"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "description": "The record the owner signs with `cli.py approve --subject-hash <concept_approval_subject> --out context/evidence/concept-approval.json`; validate-concept fails until it is set."
         }
       },
       "additionalProperties": false

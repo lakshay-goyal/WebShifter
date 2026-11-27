@@ -3,6 +3,8 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 from tests.quality_fixture import seed_quality, refresh_quality_evidence
@@ -150,5 +152,14 @@ class QualityTests(unittest.TestCase):
         coverage=self.q.read(self.root/self.q.COVERAGE);coverage['scope_note']='Updated disposition policy';self.put(self.q.COVERAGE,coverage)
         h.reconcile_checkpoint_inputs(self.root,state)
         for stage in ['catalog','design','review']:self.assertEqual(state['stages'][stage]['status'],'stale')
+
+class PlanHashParityTests(unittest.TestCase):
+    """The JS runners must sign the same plan hash quality.plan_hash() checks (no browser needed)."""
+    def test_runner_plan_hash_matches_python_section_hash(self):
+        script=HERE.parents[1]/'packages/verify/lib/plan-hash.test.mjs'
+        if shutil.which('node') is None or not script.is_file():self.skipTest('node or packages/verify unavailable')
+        proc=subprocess.run(['node','--test',str(script)],capture_output=True,text=True,timeout=120)
+        self.assertEqual(proc.returncode,0,proc.stdout[-2000:]+proc.stderr[-2000:])
+
 
 if __name__=='__main__':unittest.main()

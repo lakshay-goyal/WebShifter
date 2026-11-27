@@ -1,29 +1,88 @@
 """Synthetic validator fixtures only. Never client approval, browser proof or production acceptance.
 
 Valid fixtures are built the way the real runners build them: decodable PNG pixels, records signed
-with a runner key supplied by the test (AGENCY_RUNNER_KEY) and a token-backed approval written by
-`cli.py approve`. The test key and token below exist only for these synthetic fixtures.
+with a runner key supplied by the test and an SSH-signed approval written by `cli.py approve`. The
+throwaway SSH key and allow-list live in a temp dir and reach quality.py only through the in-process
+TEST_HOOKS attribute (never an environment variable). Without ssh-keygen these tests are skipped.
 """
-import hashlib
+import atexit
+import importlib.util
 import json
 import os
 from pathlib import Path
+import shutil
 import struct
+import subprocess
+import sys
+import tempfile
+import unittest
 import zlib
 
 TEST_RUNNER_KEY = 'synthetic-test-runner-key-not-a-real-secret-0000'
-TEST_APPROVAL_TOKEN = 'synthetic-approval-token-for-tests'
+TEST_PRINCIPAL = 'synthetic-approver@example.invalid'
+_KEYS = {}
+
+
+def shared_quality():
+    """The process-wide quality module cli.py and crawl_manifest.py also use."""
+    path = (Path(__file__).resolve().parents[1] / 'quality.py')
+    module = sys.modules.get('harness_quality')
+    if module is None or not getattr(module, '__file__', None) or Path(module.__file__).resolve() != path:
+        spec = importlib.util.spec_from_file_location('harness_quality', path)
+        module = importlib.util.module_from_spec(spec); sys.modules['harness_quality'] = module; spec.loader.exec_module(module)
+    return module
+
+
+def ssh_test_key(name='approver', principal=TEST_PRINCIPAL):
+    """Generate (once per process) a throwaway ed25519 key and an allow-list naming it."""
+    if name not in _KEYS:
+        if shutil.which('ssh-keygen') is None: raise unittest.SkipTest('ssh-keygen unavailable; SSH approval signatures cannot be tested')
+        folder = Path(tempfile.mkdtemp(prefix='agency-test-ssh-')); atexit.register(shutil.rmtree, folder, True)
+        key = folder / name
+        subprocess.run(['ssh-keygen', '-q', '-t', 'ed25519', '-N', '', '-C', principal, '-f', str(key)], check=True)
+        public = ' '.join(Path(str(key) + '.pub').read_text().split()[:2])
+        signers = folder / 'allowed_signers'
+        signers.write_text('# synthetic test allow-list, not a real approver\n' + principal + ' ' + public + '\n')
+        _KEYS[name] = {'key': str(key), 'public': public, 'allowed_signers': str(signers), 'principal': principal}
+    return _KEYS[name]
 
 
 def use_test_keys():
-    os.environ['AGENCY_RUNNER_KEY'] = TEST_RUNNER_KEY
-    os.environ['AGENCY_APPROVER_SHA256'] = hashlib.sha256(TEST_APPROVAL_TOKEN.encode()).hexdigest()
-    os.environ['AGENCY_APPROVAL_TOKEN'] = TEST_APPROVAL_TOKEN
+    q = shared_quality(); signer = ssh_test_key()
+    q.TEST_HOOKS['runner_key'] = TEST_RUNNER_KEY
+    q.TEST_HOOKS['allowed_signers'] = signer['allowed_signers']
+    return signer
+
+
+def pin_version(root, **pins):
+    """Merge maintainer pins (theme/starter baseline hashes) into the temp repo's harness version.json."""
+    path = Path(root) / '.agents/harness/version.json'
+    data = json.loads(path.read_text()) if path.is_file() else {}
+    data.update(pins); path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(data, indent=2) + '\n')
+
+
+def ensure_project(root, client_id='pilot'):
+    """Approvals bind a client identity; research-only temp repos may not have run `init`."""
+    path = Path(root) / 'context/project.json'
+    if not path.is_file():
+        path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps({'schema_version': 1, 'client_id': client_id, 'platform': 'shopify'}))
+
+
+def approve_waiver(h, root, site_id):
+    """Synthetic stand-in for the owner running `cli.py approve --waiver <site_id> --key`."""
+    ensure_project(root); signer = use_test_keys()
+    return h.approve_waivers(root, signer['principal'], site_id, signer['key'])
+
+
+def approve(h, root, subjects, out, extra=None):
+    """Synthetic stand-in for the owner running `cli.py approve --key`; NOT an actual human approval."""
+    signer = use_test_keys()
+    return h.record_approval(root, signer['principal'], subjects, out, extra, key=signer['key'])
 
 
 def png_bytes(width, height, rows, channels=3, filters=None):
     """Minimal stdlib PNG encoder. `rows(y)` returns raw scanline bytes; `filters(y)` picks 0..4."""
-    ctype = {1: 0, 3: 2, 4: 6}[channels]; bpp = channels; prev = bytes(width*channels); out = bytearray()
+    ctype = {1: 0, 2: 4, 3: 2, 4: 6}[channels]; bpp = channels; prev = bytes(width*channels); out = bytearray()
     for y in range(height):
         line = rows(y); f = filters(y) if filters else 0
         if f == 0: enc = line
@@ -62,7 +121,8 @@ def seed_quality(root,h,complete=True):
     req_id=req[0]['id']
     source=root/'apps/quality-view.tsx';source.parent.mkdir(parents=True,exist_ok=True);source.write_text('export function View({title}: {title?: string}) { return title; }')
     # Stand-in for the baseline captured from the unmodified boilerplate (packages/verify/baselines/).
-    put('packages/verify/baselines/synthetic/baseline.json',{'schema_version':1,'platform':'synthetic','pages':[]})
+    starter=put('packages/verify/baselines/synthetic/baseline.json',{'schema_version':1,'platform':'synthetic','pages':[]})
+    pin_version(root,starter_baseline_sha256=starter['sha256'])
     contract=put('context/design/quality-parameters.json',{'type':'object','additionalProperties':False,'properties':{'title':{'type':'string'}}})
     log=root/'context/evidence/quality/parameters.log';log.parent.mkdir(parents=True,exist_ok=True);log.write_text('Synthetic compiler/native-contract result; not actual browser or production proof')
     proof=put('context/evidence/quality/parameter-check.json',{'recorded_at':h.now(),'kind':'typecheck','command':'synthetic fixture, no real compiler/browser claim','exit_code':0,'source_sha256':h.digest(source.read_bytes()),'parameter_contract_sha256':contract['sha256'],'log':ref('context/evidence/quality/parameters.log')})
@@ -83,8 +143,8 @@ def seed_quality(root,h,complete=True):
     applicable={'brand','content','responsive','behavior','editability','art_direction','distinctiveness'}
     plan={'schema_version':1,'client_id':client,'preflight':{'industry':'Content services','positioning':'Useful explanatory content','locale':'en-IN','audience_jobs':['Understand the service before contact'],'primary_direction':'Information-led and readable','font_rationale':'System typography for a content-first fixture','color_rationale':'Contrast with a restrained action role','sources':[ref('context/intake/quality-business.md')],'colors':colors,'typography':fonts,'spacing':[8,16,24,40],'control_height':44,'control_tolerance':2,'normal_text_contrast':4.5,'large_text_contrast':3},'viewports':views,'previews':previews,'reference_principles':[],'categories':{k:{'applicable':k in applicable,'reason':'Synthetic content-only scope; no product, home, listing or external reference'} for k in q.WEIGHTS},'components':[{'id':'content','source':'apps/quality-view.tsx','parameter_contract':contract,'parameters':{'title':'Synthetic title'},'contract_check':proof}], 'pages':[{'path':'/sample','kind':'custom','goal':'Read a useful introduction and choose a next action','requirement_ids':[req_id],'states':['default','focus'],'control_groups':['actions'],'sections':[{'id':role,'role':role,'component_id':'content','purpose':'Synthetic '+role,'content_requirements':['Source-backed service explanation or genuine next action']} for role in ['introduction','next_action']],'assertions':[{'id':'sample-heading','kind':'heading','expected':'Synthetic title'}]}]}
     put(q.COVERAGE,q.catalog_inventory(root));put(q.PLAN,plan)
-    # Token-backed approval through the CLI, as a human would record it (synthetic token, not a real approval).
-    h.record_approval(root,'Synthetic protocol actor; NOT an actual human approval',[q.plan_hash(root)],'context/evidence/quality/design-approval.json')
+    # SSH-signed approval through the CLI, as the owner would record it (synthetic key, not a real approval).
+    approve(h,root,[q.plan_hash(root)],'context/evidence/quality/design-approval.json')
     if complete:refresh_quality_evidence(root,h)
     return plan
 

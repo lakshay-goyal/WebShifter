@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  CONTACT_SHEETS, DEFAULT_VIEWPORTS, KEY_STATES, OBSERVATIONS, PLAN, launchBrowser, main, now, parseArgs, readJson, ref, rel,
+  CONTACT_SHEETS, DEFAULT_VIEWPORTS, KEY_STATES, OBSERVATIONS, loadPlan, launchBrowser, main, now, parseArgs, readJson, ref, rel,
   repoRoot, runnerKey, sha256, slug, verify, writeJson,
 } from './lib/common.mjs';
 import { settle } from './lib/browser.mjs';
@@ -26,7 +26,7 @@ main(async () => {
   if (!verify(observations, key, ['capture'])) throw new Error('observations.json is not signed by the capture runner; run capture.mjs first');
   const keyStates = existsSync(path.join(root, KEY_STATES)) ? readJson(path.join(root, KEY_STATES)) : { entries: [] };
   if (keyStates.entries.length && !verify(keyStates, key, ['capture'])) throw new Error('key-states.json signature mismatch');
-  const plan = readJson(path.join(root, PLAN));
+  const { plan } = loadPlan(root);
   const kinds = new Map((plan.pages || []).map((p) => [p.path, p.kind]));
   const viewports = plan.viewports?.length ? plan.viewports : DEFAULT_VIEWPORTS;
   const sheetDir = path.join(root, 'context/evidence/quality/contact-sheets'); const panelDir = path.join(sheetDir, 'panels');

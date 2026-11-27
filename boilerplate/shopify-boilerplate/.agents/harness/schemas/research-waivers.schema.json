@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Human-approved waivers for reference/competitor sites or page types that could not be captured",
+  "title": "Owner-approved waivers for reference/competitor sites or page types that could not be captured",
   "type": "object",
   "required": [
     "schema_version",
@@ -18,9 +18,7 @@
         "additionalProperties": false,
         "required": [
           "site_id",
-          "reason",
-          "approved_by",
-          "approved_at"
+          "reason"
         ],
         "properties": {
           "site_id": {
@@ -49,14 +47,24 @@
             "minLength": 1,
             "pattern": "\\S"
           },
-          "approved_by": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "\\S"
-          },
-          "approved_at": {
-            "type": "string",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+          "approval": {
+            "description": "Added by `cli.py approve --waiver <site_id>` when the human owner signs. An entry without it fails the research gate. Its subject is the hash of this entry without `approval`.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^context/evidence/"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
           }
         }
       }

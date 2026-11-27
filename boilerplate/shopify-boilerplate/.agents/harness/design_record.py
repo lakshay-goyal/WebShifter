@@ -31,6 +31,8 @@ MISSING = {
 CONCEPT = 'context/design/concept.json'
 APPROVAL = 'context/evidence/quality/design-approval.json'
 BASELINE = '.agents/harness/baseline/theme-baseline.json'
+VERSION = '.agents/harness/version.json'
+COMPOSITION_ROLES = ('hero', 'card')
 SIGNATURE_AXES = ('display_face', 'palette_roles', 'shape_language', 'motif', 'card_treatment', 'hero_scene', 'imagery_treatment')
 MIN_AXIS_DIFFERENCES = 4
 # Theme/storefront style roots per platform. `preview` paths are the design-preview
@@ -152,6 +154,8 @@ def approval_subjects(root):
     record = load_record(root)
     subjects = [value_hash(record['design'])]
     if isinstance(record.get('preview'), dict): subjects.append(value_hash(record['preview']))
+    # The stamped signature layer is approved too: restamping a changed theme needs reapproval.
+    if isinstance(record.get('signature'), dict): subjects.append(value_hash(record['signature']))
     return subjects
 
 
@@ -182,13 +186,33 @@ def baseline_path(root):
     return local if local.is_file() else Path(__file__).with_name('baseline') / 'theme-baseline.json'
 
 
+def version_path(baseline_file):
+    """The harness version.json that pins a baseline: the one in the same .agents/harness folder."""
+    return Path(baseline_file).parent.parent / 'version.json'
+
+
 def baseline(root, name):
     path = baseline_path(root)
     need(path.is_file(), 'theme baseline manifest missing: ' + BASELINE + '; regenerate it in the boilerplate with cli.py theme-baseline --write')
+    sha = digest(path.read_bytes())
+    pinned = read(version_path(path)).get('theme_baseline_sha256') if version_path(path).is_file() else None
+    need(pinned == sha, 'theme baseline does not match theme_baseline_sha256 pinned in ' + VERSION + '; a boilerplate maintainer regenerates both with cli.py theme-baseline --write (never edit the baseline by hand)')
     manifest = read(path)
     need(isinstance(manifest, dict) and manifest.get('schema_version') == 1 and manifest.get('platform') == name and isinstance(manifest.get('files'), dict), 'invalid theme baseline manifest for platform ' + name)
     need(all(isinstance(k, str) and isinstance(v, str) and SHA.match(v) for k, v in manifest['files'].items()), 'theme baseline manifest has invalid file hashes')
-    return manifest, digest(path.read_bytes())
+    return manifest, sha
+
+
+def write_baseline(root, manifest):
+    """Maintainers: write the baseline and pin its hash in version.json. Returns the pinned hash."""
+    root = Path(root); target = root / BASELINE
+    write(target, manifest)
+    sha = digest(target.read_bytes()); version = root / VERSION
+    data = json.loads(version.read_text()) if version.is_file() else {}
+    data['theme_baseline_sha256'] = sha
+    temp = version.with_name('.' + version.name + '.tmp'); version.parent.mkdir(parents=True, exist_ok=True)
+    temp.write_text(json.dumps(data, indent=2) + '\n'); os.replace(temp, version)
+    return sha
 
 
 def baseline_manifest(root, name):
@@ -231,11 +255,29 @@ def axis_differences(left, right):
 
 
 def concept_subject(concept):
-    return value_hash({'directions': concept.get('directions'), 'selected': (concept.get('selection') or {}).get('direction_id')})
+    """What the owner approves: the directions (without archive flags) and the picked id."""
+    directions = [{k: v for k, v in d.items() if k != 'archived'} if isinstance(d, dict) else d for d in concept.get('directions') or []]
+    return value_hash({'directions': directions, 'selected': (concept.get('selection') or {}).get('direction_id')})
+
+
+def _theme_file(root, name, ref, label, check):
+    """Resolve a concept file reference inside the client theme; with `check`, it must exist and match its hash."""
+    path = safe(root, ref['path'])
+    need(any(ref['path'] == base or ref['path'].startswith(base) for base in LAYERS[name]['roots']), 'concept ' + label + ' outside the client theme/storefront: ' + ref['path'])
+    if check:
+        need(path.is_file(), 'concept ' + label + ' missing (directions must be real theme code): ' + ref['path'])
+        need(digest(path.read_bytes()) == ref['sha256'], 'concept ' + label + ' hash does not match the file on disk; rerun stamp-design before the owner reviews: ' + ref['path'])
+    return path
 
 
 def validate_concept(root, schema_errors, approval, require_selection=True):
-    """Three real, switchable preview directions that differ on >=4 signature axes, plus a human pick."""
+    """Three real, switchable preview directions that differ on >=4 signature axes, plus a human pick.
+
+    Each direction has its own preview-layer files and its own hero and card composition sources,
+    so a direction is more than token overrides on shared components. Until the pick is approved,
+    every file must exist and match its recorded hash. After approval the losing directions may be
+    archived (`archived: true`, hashes kept) or deleted; the selected direction's files must stay.
+    """
     root = Path(root); name = platform(root)
     need((root / CONCEPT).is_file(), 'concept directions required: run ecom-concept and write ' + CONCEPT)
     concept = read(root / CONCEPT)
@@ -249,15 +291,27 @@ def validate_concept(root, schema_errors, approval, require_selection=True):
         for right in directions[index + 1:]:
             differs = axis_differences(left['signature'], right['signature'])
             need(len(differs) >= MIN_AXIS_DIFFERENCES, f"directions {left['id']} and {right['id']} differ on only {len(differs)} signature axes; need {MIN_AXIS_DIFFERENCES} of {', '.join(SIGNATURE_AXES)}")
-    for direction in directions:
-        preview = direction['preview']
-        for page in ['home', 'pdp']:
-            need('design-preview' in preview[page], 'concept ' + page + ' preview must be a design-preview route/pattern variant: ' + direction['id'])
-        for ref in preview['files']:
-            path = safe(root, ref['path'])
-            need(path.is_file(), 'concept preview file missing (directions must be real theme code): ' + ref['path'])
-            need(any(ref['path'] == base or ref['path'].startswith(base) for base in LAYERS[name]['roots']), 'concept preview file outside the client theme/storefront: ' + ref['path'])
     selection = concept.get('selection')
+    picked = selection.get('direction_id') if isinstance(selection, dict) else None
+    approved = isinstance(selection, dict) and isinstance(selection.get('approval'), dict)
+    owners = {}
+    for direction in directions:
+        preview = direction['preview']; ident = direction['id']
+        archived = direction.get('archived') is True
+        need(not archived or (approved and ident != picked), 'only a losing direction can be archived, and only after the pick is approved: ' + ident)
+        check = not (approved and ident != picked)
+        for page in ['home', 'pdp']:
+            need('design-preview' in preview[page], 'concept ' + page + ' preview must be a design-preview route/pattern variant: ' + ident)
+        roles = [c['role'] for c in preview['compositions']]
+        need(set(COMPOSITION_ROLES) <= set(roles), 'concept direction ' + ident + ' must name its own hero and card composition source files (preview.compositions)')
+        for ref in preview['files']:
+            need(is_preview(ref['path'], name), 'concept preview file is not a design-preview route/pattern file: ' + ref['path'])
+            _theme_file(root, name, ref, 'preview file', check and not archived)
+        for ref in preview['compositions']:
+            _theme_file(root, name, ref, ref['role'] + ' composition', check and not archived)
+        for ref in preview['files'] + preview['compositions']:
+            other = owners.setdefault(ref['path'], ident)
+            need(other == ident, f"concept directions {other} and {ident} share {ref['path']}; each direction needs its own preview and composition files")
     if not require_selection: return concept
     need(isinstance(selection, dict) and selection.get('direction_id') in ids, 'concept selection required: the owner must pick one of the three directions')
     need(isinstance(selection.get('approval'), dict), 'concept selection needs a dated human approval record')
@@ -350,8 +404,17 @@ def migrate(root):
     return record
 
 
-def stamp(root, migrate_legacy=False, dry_run=False):
-    """Compute hashes, file lists and freshness the agent would otherwise hand-author."""
+def _stale_refs(root, value, pointer, stale):
+    """Report (never rewrite) source references whose file hash changed."""
+    probe = json.loads(json.dumps(value)); _refresh_refs(root, probe, pointer, stale)
+
+
+def stamp(root, migrate_legacy=False, dry_run=False, refresh_readiness=False):
+    """Compute hashes, file lists and freshness the agent would otherwise hand-author.
+
+    Quality-plan references are refreshed. Readiness source hashes record what the readiness
+    review read, so stale ones are only reported unless `refresh_readiness` is set.
+    """
     root = Path(root); name = platform(root); notes = []
     if not merged(root):
         need(migrate_legacy, RECORD + ' missing; copy templates/design-record.example.json or run stamp-design --migrate to merge the legacy records')
@@ -362,8 +425,12 @@ def stamp(root, migrate_legacy=False, dry_run=False):
             record = migrate(root); notes.append('merged legacy records; originals moved to context/design/migrated/')
     else: record = load_record(root)
     refreshed = []
-    for key in ['quality_plan', 'readiness']:
-        if isinstance(record.get(key), dict): _refresh_refs(root, record[key], '/' + key, refreshed)
+    if isinstance(record.get('quality_plan'), dict): _refresh_refs(root, record['quality_plan'], '/quality_plan', refreshed)
+    if isinstance(record.get('readiness'), dict):
+        if refresh_readiness: _refresh_refs(root, record['readiness'], '/readiness', refreshed)
+        else:
+            stale = []; _stale_refs(root, record['readiness'], '/readiness', stale)
+            if stale: notes.append('readiness sources changed since the readiness review (' + ', '.join(stale) + '); re-review them, then rerun stamp-design --refresh-readiness')
     diff = theme_diff(root, name)
     record['signature'] = diff
     record['preview'] = {'route': LAYERS[name]['route'], 'files': preview_files(root, name)}
@@ -384,15 +451,17 @@ def stamp(root, migrate_legacy=False, dry_run=False):
     if not dry_run: write(root / RECORD, record)
     project = read(root / 'context/project.json')
     plan_subject = value_hash(record['quality_plan']) if isinstance(record.get('quality_plan'), dict) else None
-    template = {'schema_version': 1, 'client_id': project['client_id'], 'recorded_at': 'SET when the human approves', 'actor_kind': 'human',
-                'reviewer': 'SET to the approving human', 'status': 'pending',
-                'subject_hashes': [x for x in [plan_subject, value_hash(record['design']), value_hash(record['preview'])] if x],
+    template = {'client_id': project['client_id'],
+                'subject_hashes': [x for x in [plan_subject, value_hash(record['design']), value_hash(record['preview']), value_hash(record['signature'])] if x],
                 'preview': {'route': record['preview']['route'], 'files': record['preview']['files']},
-                'note': 'Write to ' + APPROVAL + ' only after a real human reviewed the running preview; never self-approve.'}
+                'command': 'python3 .agents/harness/cli.py approve --design --reviewer <principal> --key <ssh signing key>',
+                'note': 'STOP: the human owner reviews the running preview and runs the command above with their own SSH key (pinned in .agents/harness/approvers.allowed_signers). It writes ' + APPROVAL + ' and its .sig. The agent never writes or edits approval records.'}
     result = {'outcome': 'stamped' if not dry_run else 'dry_run', 'record': RECORD, 'refreshed': refreshed,
               'signature_changes': [row['path'] for row in signature_changes(diff['changed'])],
               'preview_files': [row['path'] for row in record['preview']['files']], 'notes': notes, 'approval_template': template}
     if concept_path.is_file():
         concept = read(concept_path)
         result['concept_approval_subject'] = concept_subject(concept)
+        result['concept_approval_command'] = ('python3 .agents/harness/cli.py approve --reviewer <principal> --key <ssh signing key> --subject-hash '
+                                              + result['concept_approval_subject'] + ' --out context/evidence/concept-approval.json')
     return result

@@ -117,6 +117,8 @@ def validate_brief(root, schema_errors, inside, read_json, project):
             raise ValueError('duplicate deliverable role for ' + product['id'] + '; use variations instead')
         for d in product['deliverables']:
             aw, ah = (float(x) for x in d['aspect'].split(':'))
+            if aw <= 0 or ah <= 0 or d['width'] <= 0 or d['height'] <= 0:
+                raise ValueError(f"deliverable {product['id']}/{d['role']} needs a positive aspect ratio and size")
             if abs(d['width'] / d['height'] - aw / ah) > 0.01 * (aw / ah):
                 raise ValueError(f"deliverable {product['id']}/{d['role']} size does not match its aspect")
             for words in (d.get('alt', ''), d.get('notes', '')):

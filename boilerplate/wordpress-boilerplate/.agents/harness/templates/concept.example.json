@@ -25,7 +25,19 @@
         "pdp": "agency-block-theme/design-preview-pdp ?design-direction=a",
         "files": [
           {
-            "path": "wordpress/themes/agency-block-theme/assets/design-preview.css",
+            "path": "wordpress/themes/agency-block-theme/assets/design-preview-a.css",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "compositions": [
+          {
+            "role": "hero",
+            "path": "wordpress/themes/agency-block-theme/patterns/design-preview-a-hero.php",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "role": "card",
+            "path": "wordpress/themes/agency-block-theme/patterns/design-preview-a-card.php",
             "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
           }
         ]
@@ -54,7 +66,19 @@
         "pdp": "agency-block-theme/design-preview-pdp ?design-direction=b",
         "files": [
           {
-            "path": "wordpress/themes/agency-block-theme/assets/design-preview.css",
+            "path": "wordpress/themes/agency-block-theme/assets/design-preview-b.css",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "compositions": [
+          {
+            "role": "hero",
+            "path": "wordpress/themes/agency-block-theme/patterns/design-preview-b-hero.php",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "role": "card",
+            "path": "wordpress/themes/agency-block-theme/patterns/design-preview-b-card.php",
             "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
           }
         ]
@@ -83,7 +107,19 @@
         "pdp": "agency-block-theme/design-preview-pdp ?design-direction=c",
         "files": [
           {
-            "path": "wordpress/themes/agency-block-theme/assets/design-preview.css",
+            "path": "wordpress/themes/agency-block-theme/assets/design-preview-c.css",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "compositions": [
+          {
+            "role": "hero",
+            "path": "wordpress/themes/agency-block-theme/patterns/design-preview-c-hero.php",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "role": "card",
+            "path": "wordpress/themes/agency-block-theme/patterns/design-preview-c-card.php",
             "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
           }
         ]

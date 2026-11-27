@@ -533,7 +533,7 @@
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "6a6aefc6fb7a7c0552959f5ebb082f846160b953449c1246a3c62e7dbd737a22",
+      "sha256": "a156b79140c0f34607099f15929b393f02c16952e8c5c8462bddf4222e0d99b4",
       "source": "apps/storefront/app/components/sections/section-art.tsx",
       "verified": false
     },
@@ -601,5 +601,5 @@
     }
   ],
   "source_file_count": 22,
-  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
+  "source_fingerprint": "3c3383bd46b663119eef195640a4d6c416c01fa1219d9ada28750bf89182b90c"
 }

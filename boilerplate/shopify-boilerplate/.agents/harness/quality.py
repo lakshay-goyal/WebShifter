@@ -10,7 +10,10 @@ import json
 import math
 import os
 import re
+import shutil
 import struct
+import subprocess
+import tempfile
 import zlib
 from urllib.parse import urlparse
 
@@ -30,8 +33,15 @@ SIMILARITY_POLICY = {'visual_max':0.9,'structure_max':0.92}
 MIN_CAPTURE = (360, 300)
 MAX_CAPTURE_PIXELS = 60_000_000
 DECODE_BUDGET = 6_000_000
-RUNNER_KEY_ENV, RUNNER_KEY_FILE_ENV = 'AGENCY_RUNNER_KEY', 'AGENCY_RUNNER_KEY_FILE'
-APPROVER_ENV, APPROVERS_FILE_ENV = 'AGENCY_APPROVER_SHA256', 'AGENCY_APPROVERS_FILE'
+RUNNER_KEY_ENV, RUNNER_KEY_FILE_ENV = 'AGENCY_RUNNER_KEY', 'AGENCY_RUNNER_KEY_FILE'  # honoured only when CI=true
+# Human approvals are OpenSSH signatures (`ssh-keygen -Y sign -n agency-approval`) over the
+# canonical record bytes, verified against the public keys pinned in this repository.
+APPROVAL_NAMESPACE = 'agency-approval'
+ALLOWED_SIGNERS = '.agents/harness/approvers.allowed_signers'
+PRINCIPAL = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._@+-]{0,127}$')
+# Test-only hooks. Unit tests set these module attributes in-process; nothing reads them from the
+# environment, so an agent cannot redirect verification with a variable it exports.
+TEST_HOOKS = {'allowed_signers': None, 'runner_key': None}
 ROLES = {'home':{'hero','discovery','next_action'}, 'listing':{'results','filters','sort','empty'},
          'product':{'media','summary','details','next_action'}, 'article':{'introduction','sections','next_action'},
          'form':{'introduction','form','feedback'}, 'cart':{'lines','summary','empty'},
@@ -166,29 +176,69 @@ def validate_coverage(root, implemented=False):
     return result
 
 def approval(root,ref,subjects):
-    record=read(artifact(root,ref,prefix='context/evidence/',suffixes={'.json'}));identity(root,record);stamp(record)
+    path=artifact(root,ref,prefix='context/evidence/',suffixes={'.json'})
+    record=read(path);identity(root,record);stamp(record)
     need(record.get('status')=='approved' and record.get('actor_kind')=='human' and text(record.get('reviewer')),'actual dated human approval record required')
-    # A typed actor_kind is paperwork. The record must come from `cli.py approve`, which takes a token
-    # from outside the run (TTY prompt or AGENCY_APPROVAL_TOKEN) and is signed with the runner key.
-    token=record.get('approval_token_sha256')
-    need(isinstance(token,str) and re.fullmatch(r'[0-9a-f]{64}',token) is not None,'human approval needs an out-of-band approval token; run cli.py approve (TTY prompt or AGENCY_APPROVAL_TOKEN)')
-    need(token in approver_hashes(root),'approval token is not a registered approver token ('+APPROVER_ENV+' or approvers file)')
-    verify_signature(root,record,{'approval'},'human approval')
+    # A typed actor_kind is paperwork. The owner signs the record with their own SSH key through
+    # `cli.py approve`; the signature must verify against a public key pinned in ALLOWED_SIGNERS.
+    verify_approval_signature(root,record,signature_file(path))
     need(set(subjects)<=set(record.get('subject_hashes',[])),'approval does not cover current design/value/asset')
     return record
+
+# ---- Human approvals: asymmetric signatures an agent cannot produce without the owner's key. ----
+def signature_file(record_path):return Path(record_path).with_name(Path(record_path).name+'.sig')
+def ssh_keygen():
+    exe=shutil.which('ssh-keygen');need(exe is not None,'ssh-keygen (OpenSSH 8.2 or later) is required to sign and verify human approvals')
+    return exe
+def allowed_signers(root):
+    override=TEST_HOOKS.get('allowed_signers')
+    path=Path(override) if override else Path(root)/ALLOWED_SIGNERS
+    need(path.is_file() and not path.is_symlink(),'approver allow-list missing: '+ALLOWED_SIGNERS)
+    keys=[line for line in path.read_text().splitlines() if line.strip() and not line.lstrip().startswith('#')]
+    need(keys,'no approver public key is pinned in '+ALLOWED_SIGNERS+'; the owner adds "<principal> <ssh public key>" (see QUALITY.md)')
+    return path
+def approval_payload(record):return canonical({k:v for k,v in record.items() if k!='signature'})
+def verify_approval_signature(root,record,sig_path):
+    need('signature' not in record and 'approval_token_sha256' not in record,'legacy token/HMAC approval records are not accepted; the owner re-signs with cli.py approve --key')
+    principal=record.get('reviewer')
+    need(isinstance(principal,str) and PRINCIPAL.fullmatch(principal) is not None,'approval reviewer must be the signer principal listed in '+ALLOWED_SIGNERS)
+    sig=Path(sig_path)
+    need(sig.is_file() and not sig.is_symlink() and sig.stat().st_size>0,'human approval signature missing: '+sig.name+'; the owner runs cli.py approve with their SSH key')
+    try:proc=subprocess.run([ssh_keygen(),'-Y','verify','-f',str(allowed_signers(root)),'-I',principal,'-n',APPROVAL_NAMESPACE,'-s',str(sig)],input=approval_payload(record),capture_output=True,timeout=60)
+    except (OSError,subprocess.SubprocessError) as exc:raise ValueError('ssh-keygen could not verify the approval: '+str(exc))
+    need(proc.returncode==0,'human approval signature does not verify for '+principal+' against '+ALLOWED_SIGNERS+'; the record was edited or signed by an unpinned key')
+def sign_approval(root,record,key_path):
+    """Run `ssh-keygen -Y sign` for the human (passphrase/touch prompts reach their terminal); return signature bytes."""
+    key=Path(key_path).expanduser();need(key.is_file(),'approval signing key not found: '+str(key))
+    with tempfile.TemporaryDirectory(prefix='agency-approval-') as tmp:
+        payload=Path(tmp)/'approval.json';payload.write_bytes(approval_payload(record))
+        try:proc=subprocess.run([ssh_keygen(),'-Y','sign','-f',str(key),'-n',APPROVAL_NAMESPACE,str(payload)],stdout=subprocess.DEVNULL,timeout=600)
+        except (OSError,subprocess.SubprocessError) as exc:raise ValueError('ssh-keygen could not sign the approval: '+str(exc))
+        sig=Path(str(payload)+'.sig');need(proc.returncode==0 and sig.is_file(),'ssh-keygen -Y sign failed; the approval was not recorded')
+        data=sig.read_bytes()
+    check=Path(tempfile.mkdtemp(prefix='agency-approval-check-'))/'approval.sig'
+    try:check.write_bytes(data);verify_approval_signature(root,record,check)
+    finally:shutil.rmtree(check.parent,ignore_errors=True)
+    return data
 
 # ---- Runner signatures: evidence an agent can type is not evidence. ----
 def canonical(value):return json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
 def config_dir():return Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'agency'
+def in_ci():return os.environ.get('CI','').strip().lower()=='true'
 def outside_repo(root,path,label):
     need(not Path(path).expanduser().resolve().is_relative_to(Path(root).resolve()),label+' must live outside the client repository')
 def runner_key(root):
-    """HMAC key shared by the capture/judge/similarity runners: env var (CI secret) or a key file outside the repo."""
-    raw=os.environ.get(RUNNER_KEY_ENV,'').strip()
+    """HMAC key shared by the capture/judge/similarity runners.
+
+    Tamper-evidence only: whoever can run the runners can sign. The env key (a CI secret) is
+    honoured only when CI=true; locally the key file lives outside the repository.
+    """
+    if TEST_HOOKS.get('runner_key'):return TEST_HOOKS['runner_key'].encode()
+    raw=os.environ.get(RUNNER_KEY_ENV,'').strip() if in_ci() else ''
     if raw:
         need(len(raw)>=32,RUNNER_KEY_ENV+' must be at least 32 characters');return raw.encode()
-    path=Path(os.environ.get(RUNNER_KEY_FILE_ENV) or config_dir()/'runner.key').expanduser()
-    need(path.is_file(),'runner signing key unavailable; set '+RUNNER_KEY_ENV+' or run cli.py runner-key --init (the key never lives in context/)')
+    path=Path((os.environ.get(RUNNER_KEY_FILE_ENV) if in_ci() else None) or config_dir()/'runner.key').expanduser()
+    need(path.is_file(),'runner signing key unavailable; run cli.py runner-key --init (or set '+RUNNER_KEY_ENV+' as a CI secret with CI=true)')
     outside_repo(root,path,'runner key file')
     key=path.read_bytes().strip();need(len(key)>=32,'runner key file must hold at least 32 bytes');return key
 def key_id(key):return digest(b'agency-runner-key:'+key)[:16]
@@ -203,13 +253,6 @@ def verify_signature(root,record,signers,label):
     need(isinstance(sig,dict) and sig.get('alg')=='hmac-sha256' and sig.get('signer') in signers,label+' is not runner-signed; hand-written evidence is not accepted (see packages/verify/README.md)')
     key=runner_key(root);need(sig.get('key_id')==key_id(key),label+' was signed with a different runner key')
     need(isinstance(sig.get('mac'),str) and hmac.compare_digest(sig['mac'],mac(key,sig['signer'],record)),label+' runner signature mismatch; evidence was edited after it was signed')
-def approver_hashes(root):
-    found={x.strip().lower() for x in os.environ.get(APPROVER_ENV,'').split(',') if x.strip()}
-    path=Path(os.environ.get(APPROVERS_FILE_ENV) or config_dir()/'approvers.json').expanduser()
-    if path.is_file():
-        outside_repo(root,path,'approver registry')
-        found|={str(a.get('token_sha256','')).lower() for a in read(path).get('approvers',[]) if isinstance(a,dict)}
-    return {x for x in found if re.fullmatch(r'[0-9a-f]{64}',x)}
 
 def normalize(v):return ' '.join(str(v).split()).casefold()
 def schema_check(value,schema,path='parameters'):
@@ -396,7 +439,8 @@ def decode_png(data):
         prev=line
         if y%step:continue
         samples=line[0::2] if depth==16 else line
-        colors.update(zip(*(samples[c::channels] for c in range(k))) if k>1 else samples)
+        # Count colour samples only: gray+alpha (and RGBA) rows interleave alpha bytes.
+        colors.update(zip(*(samples[c::channels] for c in range(k))) if k>1 else samples[0::channels])
         counted+=width
     dominant=max(colors.values())/counted
     return {'width':width,'height':height,'colors':len(colors),'dominant_share':round(dominant,4),'decoded_rows':rows}
@@ -513,7 +557,7 @@ def validate_review(root,plan,source_fingerprint,input_fingerprint):
         else:
             need(row.get('evidence'),'hard check needs evidence: '+check)
             for ref in row['evidence']:artifact(root,ref,prefix='context/evidence/')
-    return {'outcome':'passed','score':round(score,3),'applicable_categories':sorted(categories),'judge':{k:judged[k] for k in sorted(JUDGE_OWNED)},'limitation':'Runner signatures bind captures, judge and similarity records to a key held outside context/. Anyone holding that key or an approver token can still forge them; keep both in CI secrets or the operator keychain.'}
+    return {'outcome':'passed','score':round(score,3),'applicable_categories':sorted(categories),'judge':{k:judged[k] for k in sorted(JUDGE_OWNED)},'limitation':'Runner HMAC signatures are tamper-evidence only: anyone who can run the runners (including the building agent) can sign captures, judge and similarity records. True proof needs ecom-visual-qa run in CI with a CI-secret runner key. Human approvals are SSH signatures from keys pinned in '+ALLOWED_SIGNERS+'.'}
 
 def half_floor(v):return math.floor(v*2)/2
 def median(values):
@@ -553,6 +597,9 @@ def validate_similarity(root,plan,source_fingerprint,input_fingerprint):
     verify_signature(root,record,{'starter-similarity'},'starter-similarity record')
     bound_capture(root,record,'starter-similarity record',source_fingerprint,input_fingerprint)
     artifact(root,record.get('baseline'),prefix='packages/verify/baselines/',suffixes={'.json'})
+    pinned=starter_baseline_pin(root)
+    need(pinned is not None,'starter baseline is not pinned (version.json starter_baseline_sha256 is null); a maintainer must capture the starter baseline from a clean boilerplate with starter-similarity.mjs --capture-baseline')
+    need(record['baseline'].get('sha256')==pinned,'starter-similarity baseline does not match the starter_baseline_sha256 pinned in version.json; compare against the maintainer-captured baseline')
     limits=record.get('thresholds',{})
     for k,ceiling in SIMILARITY_POLICY.items():need(number(limits.get(k)) and 0<limits[k]<=ceiling,'starter-similarity threshold '+k+' missing or looser than policy '+str(ceiling))
     rows=record.get('comparisons');need(isinstance(rows,list) and rows,'starter-similarity needs page comparisons')
@@ -563,6 +610,16 @@ def validate_similarity(root,plan,source_fingerprint,input_fingerprint):
         need(r['visual_similarity']<limits['visual_max'] and r['structure_similarity']<limits['structure_max'],'output is too similar to the unmodified starter: %s @%s (visual %.3f, structure %.3f)'%(r['page'],r['width'],r['visual_similarity'],r['structure_similarity']))
     need(record.get('outcome')=='passed','starter-similarity outcome is not passed')
     return record
+
+def version_manifest(root):
+    """The client repository's harness version.json, or the one beside this module."""
+    local=Path(root)/'.agents/harness/version.json'
+    return read(local if local.is_file() else Path(__file__).with_name('version.json'))
+
+def starter_baseline_pin(root):
+    pin=version_manifest(root).get('starter_baseline_sha256')
+    need(pin is None or (isinstance(pin,str) and re.fullmatch(r'[0-9a-f]{64}',pin) is not None),'version.json starter_baseline_sha256 must be null or a sha256')
+    return pin
 
 def validate(root,phase,source_fingerprint=None,input_fingerprint=None,approved=False):
     need(phase in {'catalog','design','implementation','review'},'invalid quality phase')

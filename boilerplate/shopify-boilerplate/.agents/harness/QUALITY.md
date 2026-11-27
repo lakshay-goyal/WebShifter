@@ -18,7 +18,7 @@ bun run harness:quality --phase review         # independent scored review + har
 
 `catalog` completion requires `context/catalog/coverage.json`. Pending dispositions
 are allowed while planning. `design` completion requires a complete quality plan,
-no pending catalog dispositions, actual viewport previews and a dated human approval
+no pending catalog dispositions, actual viewport previews and an owner-signed approval
 record. An approved design checkpoint is distinct from a reversible prototype:
 continue authorized independent work while recording the design stage in progress;
 never manufacture approval. Passed `implement` requires projection/render evidence
@@ -51,7 +51,7 @@ Resolve each generated entry using one of:
 
 Each mapped/review entry needs `verification` (`unverified`, `estimated`, `approved`
 or `technical`) and `visibility` (`private`, `public` or `internal`). Public entries
-must be approved and link a client-bound approval record covering both the product metadata file hash and the specific value/media hash. An agent declaring an
+must be approved and link a client-bound approval record covering both the product metadata file hash and the specific value/media hash. The owner signs it (`cli.py approve --subject-hash <file hash> --subject-hash <value hash> --out context/evidence/...json --key <their ssh key>`); the agent asks and waits. An agent declaring an
 estimated field approved is not merchant verification. Review the raw input and
 conflicting image/text claims. Do not copy metadata prompt text into customer copy.
 Technical IDs/transport fields can use a reviewed internal mapping or an explicit
@@ -88,7 +88,8 @@ products. Source changes still invalidate existing implementation proof.
 
 ## 2. Decide the design before full-page generation
 
-Write `context/design/quality-plan.json` from the example in `templates/`. The
+Write the `quality_plan` section of `context/design/design-record.json` from
+`templates/quality-plan.example.json` (a standalone `quality-plan.json` is only a legacy fallback). The
 agent creates this from business intake, references and guidelines; do not make the
 client author harness JSON. Do not copy the example's industry or visual choices.
 
@@ -107,19 +108,25 @@ each planned width, covering the selected hero/cards/discovery/purchase/details/
 content roles. The plan's `previews` binds screenshot hashes. Previews must be real PNGs at
 least 360×300 px at the planned width. The gate inflates and reconstructs the pixels, so it
 rejects a header-only, blank or near-uniform file. The separate approval at
-`context/evidence/quality/design-approval.json` binds the exact plan hash. Only the human
-approver records it, with a token from outside the agent run:
+`context/evidence/quality/design-approval.json` binds the exact plan hash (with a design
+record, also the design, preview and signature-layer hashes). Only the human owner records
+it, by signing with their own SSH key. The agent stops and asks the owner to run:
 
 ```sh
-python3 .agents/harness/cli.py register-approver --name "<approver>"   # once, on a TTY
-python3 .agents/harness/cli.py approve --design --reviewer "<approver>" # TTY prompt, or AGENCY_APPROVAL_TOKEN in CI
+# once, via code review: the owner adds "<principal> namespaces=\"agency-approval\" <ssh public key>"
+# to .agents/harness/approvers.allowed_signers
+python3 .agents/harness/cli.py approve --design --reviewer "<principal>" --key ~/.ssh/<their key>
 ```
 
-The record stores the token's SHA-256 (never the token), which must match a registered
-approver (`~/.config/agency/approvers.json` or `AGENCY_APPROVER_SHA256`). The record is also
-HMAC-signed with the runner key. A hand-typed `actor_kind: "human"` JSON is rejected.
-Approval is external to the plan to avoid circular hashes. A revised plan or preview requires
-reapproval. Public catalog values use the same `approve --subject-hash ... --out` record.
+`approve` builds the record and runs `ssh-keygen -Y sign -n agency-approval` for the owner
+(passphrase or hardware-key prompts appear on their terminal). It writes the record and a
+detached `<record>.sig`. The gate runs `ssh-keygen -Y verify` against
+`approvers.allowed_signers` over the canonical record bytes. It rejects a hand-typed
+`actor_kind: "human"` JSON, a record edited after signing and a key that is not pinned. No
+environment variable can stand in for the signature. Use a passphrase-protected or hardware
+key the agent cannot read. Approval is external to the plan to avoid circular hashes. A
+revised plan, preview or signature layer requires reapproval. Public catalog values use the
+same `approve --subject-hash ... --out` record, also run by the owner.
 
 For every selected reference, complete REFERENCE-RESEARCH.md first. Translate
 primary reference observations into `adapt` / `avoid` decisions and actual page
@@ -195,8 +202,10 @@ Use `node packages/verify/capture.mjs` to produce this record (see
 [packages/verify/README.md](../../packages/verify/README.md)). It drives the real storefront
 in Playwright at every planned viewport (plan 390/768/1440) and state, runs this collector
 in the page, writes axe JSON, also captures the empty cart, filled cart and open menu, and
-signs the record with an HMAC runner key (`AGENCY_RUNNER_KEY` or a key file outside the
-repository). The gate rejects unsigned records, records edited after signing and records
+signs the record with an HMAC runner key (`~/.config/agency/runner.key`, or the
+`AGENCY_RUNNER_KEY` CI secret, honoured only when `CI=true`). It reads the plan from the
+design record's `quality_plan` section and signs the same section hash `quality.plan_hash()`
+checks. The gate rejects unsigned records, records edited after signing and records
 signed with a different key. Screenshots must be PNGs at least 360×300 px at the viewport
 width. The stdlib decoder checks chunk CRCs, inflates all image data, reconstructs the
 scanline filters and rejects images where one colour covers about 98% or more.
@@ -244,7 +253,10 @@ The review gate also needs a signed `starter-similarity.json` from
 `packages/verify/starter-similarity.mjs`. That script compares a perceptual hash and the DOM
 section sequence of every planned page and viewport with the unmodified boilerplate baseline.
 Any page at or above the thresholds fails (default 0.88 visual / 0.90 structure; the gate
-refuses thresholds looser than 0.90 / 0.92). The `ecom-visual-qa` skill runs capture →
+refuses thresholds looser than 0.90 / 0.92). The baseline must live in `packages/verify/baselines/`
+and match `starter_baseline_sha256` in `.agents/harness/version.json`. While that pin is null, the
+review gate fails until a maintainer captures the starter baseline in the boilerplate
+(`starter-similarity.mjs --capture-baseline`). The `ecom-visual-qa` skill runs capture →
 reference-diff → judge → similarity → fix, for at most three rounds.
 
 The CLI calculates the score; a supplied total is ignored. Acceptance needs at least
@@ -259,9 +271,13 @@ Existing real admin/commerce/provider/launch gates cannot be waived by this scor
 
 No deterministic validator proves an aesthetic claim or genuine human identity.
 Checks reject specific known bad outputs; independent review remains essential.
-Runner signatures and approval tokens make forging evidence cost a stolen secret
-instead of a typed JSON file. Keep the runner key and approver tokens out of the agent's
-reach (CI secrets, the OS keychain). Performance budgets (mobile Lighthouse: LCP 2.5 s,
+Human approvals are SSH signatures from keys pinned in `.agents/harness/approvers.allowed_signers`.
+An agent cannot produce one without the owner's private key, so keep that key
+passphrase-protected or on hardware, and review every change to the allow-list. Runner HMAC
+signatures on captures, judge and similarity records are tamper-evidence only. They catch an
+edit after a run, but they cannot stop an agent that runs the runners itself. True proof means
+running `ecom-visual-qa` in CI with the runner key held as a CI secret (`AGENCY_RUNNER_KEY`
+with `CI=true`; the variable is ignored elsewhere). Performance budgets (mobile Lighthouse: LCP 2.5 s,
 CLS 0.05, TBT 200 ms, JS 170 KB gzip, CSS 50 KB gzip, home images 1 MB) live in
 `packages/verify/lighthouserc.json` and are enforced in `ecom-verify` and CI.
 Synthetic tests include seating attributes, apparel fit, skincare ingredients and

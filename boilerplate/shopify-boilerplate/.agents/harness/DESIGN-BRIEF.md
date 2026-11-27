@@ -112,13 +112,15 @@ The work fails if any of these is true:
    `client-design.json` from the template.
 5. **Assets.** Write `asset-plan.md` and `build-readiness.json`, covering crops, licences,
    owners, generation permission and launch blockers.
-6. **Quality plan and previews.** Write `quality-plan.json` and render the key previews
+6. **Quality plan and previews.** Write the design record's `quality_plan` section and render the key previews
    with real content.
 7. **Validate.** Run `bun run harness:design`, `bun run harness:readiness` and
    `bun run harness:quality:plan`. Fix what they report. Open the appendix document a
    failure names, and only then.
-8. **Approval.** Get a dated human approval of the direction and the key previews
-   before you generate the remaining pages. Never approve your own work. Reversible
+8. **Approval.** Stop and ask the owner to approve the direction and the key previews
+   before you generate the remaining pages. The owner runs
+   `python3 .agents/harness/cli.py approve --design --reviewer <principal> --key <their ssh key>`;
+   never write or sign an approval yourself. Reversible
    prototype work can continue while approval is pending, as long as the pending
    status is visible.
 

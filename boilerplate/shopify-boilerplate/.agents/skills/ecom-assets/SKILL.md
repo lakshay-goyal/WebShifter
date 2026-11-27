@@ -46,7 +46,7 @@ Provenance stays off the page. Record it in the manifest and in admin media meta
    uv run scripts/harness_bridge.py qa-text <client-repo-root>
    ```
 
-   This uses tesseract OCR when it is installed. Without OCR, open every factual and exported image and record the review: `--reviewed-by "<name>"` plus `--seen <file>=<text>` for any text you saw. An image fails on a shot or spec label, or on any text the factual photo does not have. Regenerate failed images without text.
+   OCR runs whenever tesseract is installed, even with `--reviewed-by`. Without OCR, open every factual and exported image and record the review: `--reviewed-by "<name>"` plus one `--seen <file>=<text>` for every image (`--seen <file>=` when it has no text); an image without an entry stops the run. An image fails on a shot or spec label, or on any text the factual photo does not have. Regenerate failed images without text.
 7. **Collect into the client repository:**
 
    ```sh

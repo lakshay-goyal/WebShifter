@@ -68,6 +68,18 @@ class AssetGateTests(unittest.TestCase):
         self.assertEqual(h.validate_assets(self.root)['manifest'], 'absent')
         with self.assertRaisesRegex(h.HarnessError, 'asset manifest required'): h.validate_assets(self.root, require=True)
 
+    def test_stage_gate_requires_manifest_at_verify_and_once_a_brief_exists(self):
+        (self.root/'context/media/asset-manifest.json').unlink()
+        # implement with a brief: deleting the manifest does not skip the gate.
+        with self.assertRaisesRegex(h.HarnessError, 'asset manifest required'): h.validate_stage_assets(self.root, 'implement')
+        for stage in ['verify', 'release', 'ecom-verify']:
+            with self.subTest(stage=stage), self.assertRaisesRegex(h.HarnessError, 'asset manifest required'): h.validate_stage_assets(self.root, stage)
+        # No brief: implement may proceed without imagery work; verify still requires the manifest.
+        (self.root/'context/media/asset-brief.json').unlink()
+        self.assertEqual(h.validate_stage_assets(self.root, 'implement')['manifest'], 'absent')
+        self.assertIsNone(h.validate_stage_assets(self.root, 'design'))
+        with self.assertRaisesRegex(h.HarnessError, 'asset manifest required'): h.validate_stage_assets(self.root, 'verify')
+
     def test_pdp_primary_and_gallery_must_be_factual(self):
         for usage in ('pdp_primary', 'pdp_gallery'):
             self.art()['usage'] = ['hero', usage]; self.save()
@@ -145,6 +157,17 @@ class AssetGateTests(unittest.TestCase):
         self.save_brief(); self.save()
         self.rejects('factual source image for chair outside context/data/products/')
 
+    def test_zero_aspect_is_rejected_not_a_crash(self):
+        d = self.brief['products'][0]['deliverables'][0]
+        for aspect in ['1:0', '0:1', '0.0:4']:
+            with self.subTest(aspect=aspect):
+                d['aspect'] = aspect; self.save_brief(); self.save()
+                self.rejects('aspect: invalid pattern')
+                # The validator guards the division even if a record bypasses the schema.
+                spec = importlib.util.spec_from_file_location('assets_direct', HERE/'assets.py'); module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+                project = h.read_json(self.root/'context/project.json')
+                with self.assertRaisesRegex(ValueError, 'positive aspect ratio'): module.validate_brief(self.root, lambda *a: [], h.inside, h.read_json, project)
+
     def test_brief_rejects_mismatched_size_and_provenance_copy(self):
         d = self.brief['products'][0]['deliverables'][0]
         d['width'] = 1000; self.save_brief(); self.save()
@@ -174,8 +197,8 @@ class AssetGateTests(unittest.TestCase):
         self.assertEqual(h.main(['--root', str(self.root), 'validate-assets', '--require']), 0)
         self.art()['usage'] = ['pdp_primary']; self.save()
         self.assertEqual(h.main(['--root', str(self.root), 'validate-assets']), 1)
-        # implement and later checkpoints run the same gate (wired next to validate_design_contract)
-        self.assertIn("STAGES.index('implement'): validate_assets(root)", (HERE/'cli.py').read_text())
+        # implement and later checkpoints run the same gate through validate_stage_assets
+        self.assertIn("validate_stage_assets(root,stage)", (HERE/'cli.py').read_text())
 
 
 if __name__ == '__main__':

@@ -25,7 +25,19 @@
         "pdp": "/design-preview?direction=a&page=pdp",
         "files": [
           {
-            "path": "apps/storefront/app/design-preview/directions.ts",
+            "path": "apps/storefront/app/design-preview/directions/a.ts",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "compositions": [
+          {
+            "role": "hero",
+            "path": "apps/storefront/app/design-preview/directions/a/Hero.tsx",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "role": "card",
+            "path": "apps/storefront/app/design-preview/directions/a/ProductCard.tsx",
             "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
           }
         ]
@@ -54,7 +66,19 @@
         "pdp": "/design-preview?direction=b&page=pdp",
         "files": [
           {
-            "path": "apps/storefront/app/design-preview/directions.ts",
+            "path": "apps/storefront/app/design-preview/directions/b.ts",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "compositions": [
+          {
+            "role": "hero",
+            "path": "apps/storefront/app/design-preview/directions/b/Hero.tsx",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "role": "card",
+            "path": "apps/storefront/app/design-preview/directions/b/ProductCard.tsx",
             "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
           }
         ]
@@ -83,7 +107,19 @@
         "pdp": "/design-preview?direction=c&page=pdp",
         "files": [
           {
-            "path": "apps/storefront/app/design-preview/directions.ts",
+            "path": "apps/storefront/app/design-preview/directions/c.ts",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "compositions": [
+          {
+            "role": "hero",
+            "path": "apps/storefront/app/design-preview/directions/c/Hero.tsx",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "role": "card",
+            "path": "apps/storefront/app/design-preview/directions/c/ProductCard.tsx",
             "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
           }
         ]

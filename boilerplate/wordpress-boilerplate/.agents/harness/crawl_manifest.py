@@ -3,28 +3,38 @@
 crawl-references.mjs writes context/design/reference-research/crawl-manifest.json; an
 equivalent hand-recorded browser session (mode "mcp-browser") uses the same schema.
 A site passes only when every discovered page type (plus home/collection/product) was
-captured at 390 px and 1440 px, or a named human waived the gap with a reason.
+captured at 390 px and 1440 px, or the owner waived the gap with a signed approval.
+
+A waiver entry is {site_id, page_types?, reason, approval: {path, sha256}}. The approval is a
+record the HUMAN signs with `cli.py approve --waiver <site_id> --key <ssh key>`; its subject is
+the canonical hash of the entry without `approval` (quality.value_hash).
 """
 import datetime as dt
-import re
+import importlib.util
 from pathlib import Path
+import sys
 
 MANIFEST = 'context/design/reference-research/crawl-manifest.json'
 WAIVERS = 'context/research/waivers.json'
 CORE_PAGE_TYPES = ('home', 'collection', 'product')
 WIDTHS = {'mobile': 390, 'desktop': 1440}
-# A waiver records a human decision; an agent or tool cannot approve its own gap.
-AUTOMATED = re.compile(r'\b(?:agent|claude|codex|gpt|copilot|assistant|bot|automated|automation|harness|crawler|llm)\b', re.I)
 
 
-def _date(value, label):
-    try:
-        parsed = dt.date.fromisoformat(str(value)[:10])
-    except ValueError as exc:
-        raise ValueError(label + ' date invalid') from exc
-    if parsed > dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1):
-        raise ValueError(label + ' date cannot be in the future')
-    return parsed
+def _quality():
+    """The shared quality module (same instance cli.py uses, so approvals verify identically)."""
+    path = Path(__file__).with_name('quality.py').resolve()
+    module = sys.modules.get('harness_quality')
+    if module is None or not getattr(module, '__file__', None) or Path(module.__file__).resolve() != path:
+        spec = importlib.util.spec_from_file_location('harness_quality', path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules['harness_quality'] = module
+        spec.loader.exec_module(module)
+    return module
+
+
+def waiver_subject(waiver):
+    """Approval subject for one waiver entry: its content without the approval reference."""
+    return _quality().value_hash({k: v for k, v in waiver.items() if k != 'approval'})
 
 
 def _regular(path, label):
@@ -45,22 +55,47 @@ def artifact(root, record, suffixes, digest, base='context/design'):
     return path
 
 
-def load_waivers(root, read_json, schema_errors):
-    """Return {site_id: [waiver, ...]}; every waiver needs a named human approver and reason."""
-    root = Path(root).resolve()
-    path = root / WAIVERS
+def _waiver_data(root, read_json, schema_errors):
+    path = Path(root).resolve() / WAIVERS
     if not path.exists() and not path.is_symlink():
-        return {}
+        return None
     _regular(path, 'research waivers')
     data = read_json(path)
     errors = schema_errors(data, 'research-waivers')
     if errors:
         raise ValueError('; '.join(errors))
+    return data
+
+
+def waiver_subjects(root, read_json, schema_errors, site_id=None):
+    """[{site_id, page_types, subject, approved, command}] for the owner to sign."""
+    data = _waiver_data(root, read_json, schema_errors) or {'waivers': []}
+    rows = []
+    for waiver in data['waivers']:
+        if site_id is not None and waiver['site_id'] != site_id:
+            continue
+        rows.append({'site_id': waiver['site_id'], 'page_types': waiver.get('page_types', 'whole site'),
+                     'subject': waiver_subject(waiver), 'approved': 'approval' in waiver,
+                     'command': 'python3 .agents/harness/cli.py approve --waiver ' + waiver['site_id'] + ' --reviewer <principal> --key <ssh key>'})
+    return rows
+
+
+def load_waivers(root, read_json, schema_errors):
+    """Return {site_id: [waiver, ...]}; every waiver needs a reason and an owner-signed approval."""
+    root = Path(root).resolve()
+    data = _waiver_data(root, read_json, schema_errors)
+    if data is None:
+        return {}
+    approval = _quality().approval
     result = {}
     for waiver in data['waivers']:
-        if AUTOMATED.search(waiver['approved_by']):
-            raise ValueError('research waiver must be approved by a named human, not an agent or tool: ' + waiver['site_id'])
-        _date(waiver['approved_at'], 'research waiver approval')
+        if not isinstance(waiver.get('approval'), dict):
+            raise ValueError('research waiver for ' + waiver['site_id'] + ' is not approved; stop and ask the owner to run: '
+                             'python3 .agents/harness/cli.py approve --waiver ' + waiver['site_id'] + ' --reviewer <principal> --key <ssh key>')
+        try:
+            approval(root, waiver['approval'], [waiver_subject(waiver)])
+        except ValueError as exc:
+            raise ValueError('research waiver for ' + waiver['site_id'] + ' lacks a valid owner-signed approval: ' + str(exc)) from exc
         result.setdefault(waiver['site_id'], []).append(waiver)
     return result
 

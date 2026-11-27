@@ -453,9 +453,21 @@ def validate_assets(root, require=False):
     except (ValueError, OSError, KeyError, TypeError) as exc: raise HarnessError('asset gate: '+str(exc)) from exc
 
 
+def validate_stage_assets(root,stage):
+    """The asset gate cannot be skipped by deleting the manifest: verify/release always require it,
+    implement (and review) require it as soon as context/media/asset-brief.json exists."""
+    stage=normalize_stage(stage)
+    if stage in {'verify','release'}: return validate_assets(root,require=True)
+    if STAGES.index(stage)>=STAGES.index('implement'): return validate_assets(root,require=(Path(root)/'context/media/asset-brief.json').is_file())
+    return None
+
 def quality_module():
-    spec=importlib.util.spec_from_file_location('harness_quality',Path(__file__).with_name('quality.py'))
-    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+    """One shared quality module per process (crawl_manifest.py loads the same instance)."""
+    path=Path(__file__).with_name('quality.py').resolve();module=sys.modules.get('harness_quality')
+    if module is None or not getattr(module,'__file__',None) or Path(module.__file__).resolve()!=path:
+        spec=importlib.util.spec_from_file_location('harness_quality',path)
+        module=importlib.util.module_from_spec(spec);sys.modules['harness_quality']=module;spec.loader.exec_module(module)
+    return module
 
 def design_record_module():
     spec=importlib.util.spec_from_file_location('harness_design_record',Path(__file__).with_name('design_record.py'))
@@ -511,44 +523,48 @@ def validate_signature_system(contract):
             raise HarnessError('signature system recurring_motif must recur on at least three page types')
     return choices
 
-def approval_token(prompt='Approval token: '):
-    """The approver's secret comes from outside the agent run: a TTY prompt or AGENCY_APPROVAL_TOKEN (CI secret)."""
-    token=os.environ.get('AGENCY_APPROVAL_TOKEN','')
-    if token: return token,'env'
-    if not sys.stdin.isatty(): raise HarnessError('human approval needs a TTY prompt or AGENCY_APPROVAL_TOKEN; an agent cannot type approval into JSON')
-    import getpass
-    return getpass.getpass(prompt),'tty'
+def record_approval(root,reviewer,subjects,out,extra=None,key=None):
+    """The HUMAN owner runs this: it builds the record and `ssh-keygen -Y sign`s it with their own key.
 
-def record_approval(root,reviewer,subjects,out,extra=None):
+    The record and its detached `<out>.sig` are accepted only when the signature verifies against a
+    public key pinned in .agents/harness/approvers.allowed_signers. An agent cannot produce one.
+    """
     q=quality_module();root=Path(root);target=inside(root,out)
-    if not target.is_relative_to((root/'context/evidence').resolve()): raise HarnessError('approval records live under context/evidence')
+    if not target.is_relative_to((root/'context/evidence').resolve()) or target.suffix!='.json': raise HarnessError('approval records are .json files under context/evidence')
     if not reviewer or not reviewer.strip() or not subjects: raise HarnessError('approval needs --reviewer and at least one subject hash')
-    token,method=approval_token()
-    if len(token)<12: raise HarnessError('approval token must be at least 12 characters')
-    try:
-        token_sha=digest(token.encode())
-        if token_sha not in q.approver_hashes(root): raise HarnessError('approval token is not registered; the approver runs register-approver once (or CI sets AGENCY_APPROVER_SHA256)')
-        record=q.sign_record({'schema_version':1,'client_id':read_json(root/'context/project.json')['client_id'],'recorded_at':now(),'actor_kind':'human','reviewer':reviewer.strip(),'status':'approved','subject_hashes':sorted(set(subjects)),'approval_token_sha256':token_sha,'method':method,**(extra or {})},q.runner_key(root),'approval')
+    if not key: raise HarnessError('approval needs --key: the owner\'s SSH signing key (private key, or its .pub with the key loaded in ssh-agent)')
+    if not all(isinstance(x,str) and re.fullmatch(r'[0-9a-f]{64}',x) for x in subjects): raise HarnessError('approval subjects must be sha256 hex values')
+    record={'schema_version':1,'client_id':read_json(root/'context/project.json')['client_id'],'recorded_at':now(),'actor_kind':'human','reviewer':reviewer.strip(),'status':'approved','subject_hashes':sorted(set(subjects)),'method':'ssh-signature','namespace':q.APPROVAL_NAMESPACE,**(extra or {})}
+    try: signature=q.sign_approval(root,record,key)
     except ValueError as exc: raise HarnessError(str(exc)) from exc
-    atomic_json(target,record);return {'outcome':'approved','path':out,'subjects':record['subject_hashes'],'method':method}
+    sig=q.signature_file(target);sig.parent.mkdir(parents=True,exist_ok=True)
+    temp=sig.with_name('.'+sig.name+'.tmp');temp.write_bytes(signature);os.replace(temp,sig)
+    atomic_json(target,record)
+    return {'outcome':'approved','path':out,'signature':Path(out).as_posix()+'.sig','subjects':record['subject_hashes'],'reviewer':record['reviewer']}
 
-def register_approver(root,name):
-    q=quality_module()
-    if not sys.stdin.isatty(): raise HarnessError('register-approver is interactive only; in CI set AGENCY_APPROVER_SHA256 to the token hash instead')
-    token,_=approval_token('New approval token: ')
-    if os.environ.get('AGENCY_APPROVAL_TOKEN'): raise HarnessError('unset AGENCY_APPROVAL_TOKEN before registering an approver')
-    import getpass
-    if len(token)<12 or getpass.getpass('Repeat token: ')!=token: raise HarnessError('tokens differ or are shorter than 12 characters')
-    path=Path(os.environ.get(q.APPROVERS_FILE_ENV) or q.config_dir()/'approvers.json').expanduser()
-    if path.resolve().is_relative_to(Path(root).resolve()): raise HarnessError('approver registry must live outside the client repository')
-    data=read_json(path) if path.is_file() else {'approvers':[]}
-    data['approvers'].append({'name':name,'token_sha256':digest(token.encode()),'registered_at':now()})
-    atomic_json(path,data);os.chmod(path,0o600)
-    return {'outcome':'registered','registry':str(path),'token_sha256':data['approvers'][-1]['token_sha256']}
+def waiver_subjects(root,site_id=None):
+    """Subject hash of each research waiver entry (its content without the approval reference)."""
+    try: return crawl_manifest_module().waiver_subjects(root,read_json,schema_errors,site_id)
+    except ValueError as exc: raise HarnessError(str(exc)) from exc
+
+def crawl_manifest_module():
+    spec=importlib.util.spec_from_file_location('harness_crawl_manifest_cli',Path(__file__).with_name('crawl_manifest.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+
+def approve_waivers(root,reviewer,site_id,key):
+    """Sign every waiver entry for one site, then link the signed record from waivers.json."""
+    module=crawl_manifest_module();subjects=waiver_subjects(root,site_id)
+    if not subjects: raise HarnessError('no waiver entry for site '+site_id+' in '+module.WAIVERS)
+    out='context/evidence/research/waiver-'+site_id+'.json'
+    result=record_approval(root,reviewer,[x['subject'] for x in subjects],out,{'waiver_site_id':site_id},key=key)
+    path=Path(root)/module.WAIVERS;data=read_json(path);ref={'path':out,'sha256':digest((Path(root)/out).read_bytes())}
+    for waiver in data['waivers']:
+        if waiver.get('site_id')==site_id: waiver['approval']=ref
+    atomic_json(path,data);return {**result,'waivers':len(subjects)}
 
 def init_runner_key(root):
     import secrets
-    q=quality_module();path=Path(os.environ.get(q.RUNNER_KEY_FILE_ENV) or q.config_dir()/'runner.key').expanduser()
+    q=quality_module();path=Path((os.environ.get(q.RUNNER_KEY_FILE_ENV) if q.in_ci() else None) or q.config_dir()/'runner.key').expanduser()
     if path.resolve().is_relative_to(Path(root).resolve()): raise HarnessError('runner key must live outside the client repository')
     if path.exists(): raise HarnessError('runner key already exists: '+str(path))
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -969,7 +985,7 @@ def checkpoint(root,stage,status,evidence=None):
             if STAGES.index(stage)>STAGES.index('design'):
                 validate_stage_outputs(root,'design',approval=False)
                 if STAGES.index(stage)>=STAGES.index('implement'): validate_design_contract(root,implemented=True)
-                if STAGES.index(stage)>=STAGES.index('implement'): validate_assets(root)
+                validate_stage_assets(root,stage)
             if stage in {'verify','release'}:
                 validate_catalog_gate(root, launch=True)
                 validate_build_readiness(root,launch=True)
@@ -1078,19 +1094,24 @@ def main(argv=None):
     readiness=sub.add_parser('validate-readiness')
     readiness.add_argument('--launch',action='store_true',help='Reject prototype targets and unresolved launch inputs')
     assets=sub.add_parser('validate-assets')
-    assets.add_argument('--require',action='store_true',help='Fail when context/design/asset-manifest.json is missing')
+    assets.add_argument('--require',action='store_true',help='Fail when context/media/asset-manifest.json is missing')
     quality=sub.add_parser('validate-quality')
     quality.add_argument('--phase',choices=['catalog','design','implementation','review'],default='implementation')
     quality.add_argument('--approved',action='store_true',help='Require actual human design approval; passed design checkpoints always require it')
     p=sub.add_parser('stamp-design',help='Compute design-record hashes, theme signature diff and preview file list; prints the approval template')
     p.add_argument('--migrate',action='store_true',help='Merge legacy client-design/quality-plan/build-readiness into design-record.json first')
+    p.add_argument('--refresh-readiness',action='store_true',help='Rewrite stale source hashes in the readiness section (reported as notes otherwise)')
     p.add_argument('--dry-run',action='store_true')
     sub.add_parser('validate-concept')
     p=sub.add_parser('theme-baseline',help='Boilerplate maintainers: record/check the theme baseline manifest');p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true')
-    p=sub.add_parser('approve',help='Record a token-backed human approval (TTY prompt or AGENCY_APPROVAL_TOKEN)')
-    p.add_argument('--reviewer',required=True);p.add_argument('--design',action='store_true',help='Approve the current quality-plan.json hash')
+    p=sub.add_parser('approve',help='HUMAN OWNER ONLY: sign an approval with your SSH key (ssh-keygen -Y sign -n agency-approval)')
+    p.add_argument('--reviewer',required=True,help='Your principal as listed in .agents/harness/approvers.allowed_signers')
+    p.add_argument('--key',required=True,help='Your SSH signing key (ideally passphrase-protected or a hardware key; a .pub works with ssh-agent)')
+    target=p.add_mutually_exclusive_group()
+    target.add_argument('--design',action='store_true',help='Approve the stamped design record (quality plan, design, signature layer, preview)')
+    target.add_argument('--waiver',metavar='SITE_ID',help='Approve the research waiver entries for one site in context/research/waivers.json')
     p.add_argument('--subject-hash',action='append',default=[]);p.add_argument('--out')
-    p=sub.add_parser('register-approver',help='Interactively register an approver token hash outside the repository');p.add_argument('--name',required=True)
+    p=sub.add_parser('waiver-subjects',help='Print the subject hash and approve command for each research waiver');p.add_argument('--site')
     p=sub.add_parser('runner-key',help='Create the capture/judge runner signing key outside the repository');p.add_argument('--init',action='store_true',required=True)
     content=sub.add_parser('inventory-content')
     content.add_argument('--refresh',action='store_true',help='Preserve unchanged dispositions, archive prior ledger and reset changed inputs to pending')
@@ -1112,6 +1133,10 @@ def main(argv=None):
             with state_lock(root): result=module.scan(root)
         elif args.command=='validate-quality':result=validate_quality(root,args.phase,approved=args.approved)
         elif args.command=='approve':
+            if args.waiver:
+                if args.subject_hash or args.out: raise HarnessError('--waiver computes its own subjects and output path')
+                result=approve_waivers(root,args.reviewer,args.waiver,args.key)
+                print(json.dumps(result,indent=2));return 0
             subjects=list(args.subject_hash)
             extra={}
             if args.design:
@@ -1123,8 +1148,8 @@ def main(argv=None):
                 else: subjects.append(quality_module().plan_hash(root))
             out=args.out or ('context/evidence/quality/design-approval.json' if args.design else None)
             if not out: raise HarnessError('approve needs --out unless --design is used')
-            result=record_approval(root,args.reviewer,subjects,out,extra)
-        elif args.command=='register-approver': result=register_approver(root,args.name)
+            result=record_approval(root,args.reviewer,subjects,out,extra,key=args.key)
+        elif args.command=='waiver-subjects': result={'waivers':waiver_subjects(root,args.site),'note':'The HUMAN owner runs each approve command; the agent must stop and ask them.'}
         elif args.command=='runner-key': result=init_runner_key(root)
         elif args.command=='inventory-content':
             with state_lock(root):
@@ -1137,17 +1162,21 @@ def main(argv=None):
         elif args.command=='validate-readiness': result=validate_build_readiness(root,launch=args.launch)
         elif args.command=='validate-assets': result=validate_assets(root,require=args.require)
         elif args.command=='stamp-design':
-            with state_lock(root): result=design_record_module().stamp(root,migrate_legacy=args.migrate,dry_run=args.dry_run)
+            with state_lock(root): result=design_record_module().stamp(root,migrate_legacy=args.migrate,dry_run=args.dry_run,refresh_readiness=args.refresh_readiness)
         elif args.command=='validate-concept':
+            # Concept directions are derived from the research teardowns, so they must exist first.
+            validate_reference_observations(root)
             try: concept=design_record_module().validate_concept(root,schema_errors,quality_module().approval)
             except ValueError as exc: raise HarnessError(str(exc)) from exc
             result={'outcome':'passed','selected':concept['selection']['direction_id']}
         elif args.command=='theme-baseline':
             module=design_record_module();name=module.platform(root);target=root/module.BASELINE;manifest=module.baseline_manifest(root,name)
-            if args.write: module.write(target,manifest);result={'outcome':'written','path':module.BASELINE,'files':len(manifest['files'])}
+            if args.write: pin=module.write_baseline(root,manifest);result={'outcome':'written','path':module.BASELINE,'files':len(manifest['files']),'theme_baseline_sha256':pin}
             else:
                 current=module.read(target) if target.is_file() else None
-                result={'outcome':'passed' if current==manifest else 'failed','path':module.BASELINE,'drift':module.theme_diff(root,name)['changed'] if current else 'missing'}
+                try: module.baseline(root,name);pinned=True
+                except ValueError: pinned=False
+                result={'outcome':'passed' if current==manifest and pinned else 'failed','path':module.BASELINE,'pinned':pinned,'drift':module.theme_diff(root,name)['changed'] if current and pinned else 'missing' if not current else 'unpinned: version.json theme_baseline_sha256 does not match; rerun theme-baseline --write'}
                 if args.check and result['outcome']!='passed': print(json.dumps(result,indent=2),file=sys.stderr);return 1
         elif args.command=='validate-research': result=validate_research(root)
         elif args.command=='validate-design':

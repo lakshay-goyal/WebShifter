@@ -483,7 +483,9 @@
               "product",
               "search",
               "cart",
-              "article"
+              "article",
+              "about",
+              "blog"
             ]
           },
           "viewport": {

@@ -1,5 +1,7 @@
 """Reference teardown gates. Synthetic fixtures; passing never certifies a real teardown is accurate."""
+import contextlib
 import importlib.util
+import io
 from pathlib import Path
 import tempfile
 import unittest
@@ -122,6 +124,66 @@ class TeardownRuleTests(unittest.TestCase):
             self.check()
 
 
+def research_record(sites):
+    """Synthetic research + urls manifest: sites = [(id, priority, {page_type: count})]."""
+    manifest = {'references': [{'id': rid, 'kind': 'storefront', 'priority': priority} for rid, priority, _ in sites]}
+    references = []
+    for rid, _, types in sites:
+        pages = []
+        for page_type, count in types.items():
+            for index in range(count):
+                for viewport in ('mobile', 'desktop'):
+                    pages.append({'page_type': page_type, 'viewport': viewport, 'screenshot': {
+                        'path': f'context/design/reference-research/{rid}/{page_type}-{index}-{viewport}.png',
+                        'sha256': h.digest(f'{rid}{page_type}{index}{viewport}'.encode())}})
+        references.append({'id': rid, 'status': 'inspected', 'pages': pages})
+    return {'references': references}, manifest
+
+
+class TeardownScopeTests(unittest.TestCase):
+    """A 40-page crawl per site must not demand 40 teardowns: breadth slots plus depth for 3 primaries."""
+    BIG = {'home': 1, 'collection': 4, 'product': 12, 'cart': 1, 'about': 1, 'blog': 3, 'search': 1, 'other': 2}
+
+    def test_supporting_reference_needs_only_core_slots_at_both_widths(self):
+        crawled = t.crawled_pages(*research_record([('big', 'supporting', self.BIG)]))
+        self.assertEqual(len(crawled), 50)
+        self.assertEqual(t.required_slots(crawled), {('big', kind, vp) for kind in ('home', 'collection', 'product', 'cart')
+                                                     for vp in ('mobile', 'desktop')})
+        pages = teardown_fixture.slot_entries(crawled)
+        self.assertEqual(len(pages), 8)
+        t.validate(teardown_fixture.manifest(pages=pages), crawled)
+        with self.assertRaisesRegex(ValueError, 'coverage incomplete.*missing: big/cart/desktop'):
+            t.validate(teardown_fixture.manifest(pages=[p for p in pages if (p['page_type'], p['viewport']) != ('cart', 'desktop')]), crawled)
+
+    def test_about_replaces_cart_when_no_cart_was_captured(self):
+        crawled = t.crawled_pages(*research_record([('nocart', 'supporting', {'home': 1, 'collection': 1, 'product': 2, 'about': 1, 'blog': 1})]))
+        self.assertIn(('nocart', 'about', 'mobile'), t.required_slots(crawled))
+        self.assertNotIn(('nocart', 'blog', 'mobile'), t.required_slots(crawled))
+
+    def test_up_to_three_primary_references_get_deep_teardowns(self):
+        sites = [(f'p{i}', 'primary', self.BIG) for i in range(4)] + [('s0', 'supporting', self.BIG)]
+        crawled = t.crawled_pages(*research_record(sites))
+        slots = t.required_slots(crawled)
+        for rid in ('p0', 'p1', 'p2'):
+            self.assertEqual({kind for r, kind, _ in slots if r == rid}, set(self.BIG) - {'other'})
+        for rid in ('p3', 's0'):
+            self.assertEqual({kind for r, kind, _ in slots if r == rid}, {'home', 'collection', 'product', 'cart'})
+        # One teardown per slot, not per screenshot: 3 x 7 x 2 deep + 2 x 4 x 2 breadth.
+        self.assertEqual(len(slots), 58)
+        t.validate(teardown_fixture.manifest(pages=teardown_fixture.slot_entries(crawled)), crawled)
+
+    def test_extra_teardowns_allowed_but_stale_ones_fail(self):
+        crawled = t.crawled_pages(*research_record([('big', 'supporting', self.BIG)]))
+        extra = next(path for path, page in crawled.items() if page['page_type'] == 'blog')
+        pages = teardown_fixture.slot_entries(crawled)
+        pages.append({'reference_id': 'big', 'page_type': 'blog', 'viewport': crawled[extra]['viewport'],
+                      'evidence': dict(crawled[extra]['screenshot']), 'teardown': teardown_fixture.example_teardown()})
+        t.validate(teardown_fixture.manifest(pages=pages), crawled)
+        pages[-1] = {**pages[-1], 'evidence': {'path': 'context/design/reference-research/big/gone.png', 'sha256': '0' * 64}}
+        with self.assertRaisesRegex(ValueError, 'not in reference-research.json'):
+            t.validate(teardown_fixture.manifest(pages=pages), crawled)
+
+
 class TeardownManifestTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -167,6 +229,19 @@ class TeardownManifestTests(unittest.TestCase):
         self.save(teardown_fixture.manifest([item]))
         with self.assertRaisesRegex(h.HarnessError, 'hero.jpg.*treatment is not trade dress'):
             h.validate_reference_observations(self.root)
+
+    def test_concept_validation_needs_the_research_teardowns_first(self):
+        # Teardowns belong to ecom-research, so validate-concept refuses to run without them.
+        h.initialize(self.root, 'pilot', 'shopify')
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(h.main(['--root', str(self.root), 'validate-concept']), 1)
+        self.assertIn('reference observations manifest required', err.getvalue())
+        self.save(teardown_fixture.manifest([self.entry()]))
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(h.main(['--root', str(self.root), 'validate-concept']), 1)
+        self.assertIn('concept directions required', err.getvalue())
 
     def test_no_inputs_defaults_to_empty_v2(self):
         self.image.unlink()

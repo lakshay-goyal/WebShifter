@@ -4,6 +4,9 @@
 // Baseline (run once per boilerplate release, from a CLEAN checkout with the starter running):
 //   node packages/verify/starter-similarity.mjs --capture-baseline [--base-url URL]
 //   -> packages/verify/baselines/<platform>/baseline.json (perceptual hashes + DOM section sequences)
+//   and pins its sha256 as starter_baseline_sha256 in .agents/harness/version.json. Maintainers only:
+//   it refuses to run outside the boilerplate (client_id "*-template"). The review gate fails while
+//   the pin is null, and refuses a baseline whose hash differs from the pin.
 //
 // Compare (in a client build, after capture.mjs):
 //   node packages/verify/starter-similarity.mjs [--visual-max 0.88] [--structure-max 0.9]
@@ -16,10 +19,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  DEFAULT_VIEWPORTS, OBSERVATIONS, PLAN, SIMILARITY, defaultBaseUrl, harnessFingerprints, launchBrowser, main, now, packageDir,
+  DEFAULT_VIEWPORTS, OBSERVATIONS, loadPlan, SIMILARITY, defaultBaseUrl, harnessFingerprints, launchBrowser, main, now, packageDir,
   parseArgs, projectInfo, readJson, ref, rel, repoRoot, round3, runnerKey, sha256, sign, verify, writeJson,
 } from './lib/common.mjs';
 import { SECTION_SEQUENCE, settle } from './lib/browser.mjs';
+
+const VERSION = '.agents/harness/version.json';
 import { decodePng, hashSimilarity, perceptualHashes, sequenceSimilarity } from './lib/png.mjs';
 
 // Starter routes per page kind. Override with --routes file.json ({"home":"/", ...}).
@@ -48,19 +53,25 @@ async function captureBaseline(args, root, platform) {
   await browser.close();
   const file = path.join(packageDir, 'baselines', platform, 'baseline.json');
   writeJson(file, { schema_version: 1, platform, captured_at: now(), base_url: base, note: 'Captured from the unmodified boilerplate. Recapture when the starter UI changes.', pages, skipped });
-  console.log(JSON.stringify({ outcome: 'baseline_captured', path: rel(root, file), pages: pages.length, skipped }, null, 2));
+  const pin = sha256(readFileSync(file)); const version = readJson(path.join(root, VERSION));
+  writeJson(path.join(root, VERSION), { ...version, starter_baseline_sha256: pin });
+  console.log(JSON.stringify({ outcome: 'baseline_captured', path: rel(root, file), pages: pages.length, skipped, starter_baseline_sha256: pin, note: `pinned in ${VERSION}; commit both files` }, null, 2));
 }
 
 async function compare(args, root, platform) {
   const key = runnerKey(root);
   const baselineRel = String(args.baseline || `packages/verify/baselines/${platform}/baseline.json`);
   const baselineFile = path.join(root, baselineRel);
+  if (!path.resolve(baselineFile).startsWith(path.join(root, 'packages/verify/baselines') + path.sep)) throw new Error('the starter baseline must live inside packages/verify/baselines/');
+  const pinned = readJson(path.join(root, VERSION)).starter_baseline_sha256;
+  if (!pinned) throw new Error(`starter baseline is not pinned (${VERSION} starter_baseline_sha256 is null); a maintainer must capture the starter baseline with --capture-baseline in the boilerplate`);
   if (!existsSync(baselineFile)) throw new Error(`${baselineRel} missing; capture it from a clean boilerplate checkout with --capture-baseline`);
+  if (sha256(readFileSync(baselineFile)) !== pinned) throw new Error(`${baselineRel} does not match starter_baseline_sha256 pinned in ${VERSION}`);
   const baseline = readJson(baselineFile);
   if (!baseline.pages?.length) throw new Error(`${baselineRel} has no pages; recapture it with --capture-baseline`);
   const observations = readJson(path.join(root, OBSERVATIONS));
   if (!verify(observations, key, ['capture'])) throw new Error('observations.json is not signed by the capture runner');
-  const plan = readJson(path.join(root, PLAN));
+  const { plan } = loadPlan(root);
   const thresholds = { visual_max: Number(args['visual-max'] || 0.88), structure_max: Number(args['structure-max'] || 0.9) };
   const comparisons = [];
   for (const p of plan.pages) {
@@ -93,6 +104,9 @@ async function compare(args, root, platform) {
 main(async () => {
   const args = parseArgs(); const root = repoRoot(); const { platform } = projectInfo(root);
   if (!STARTER_ROUTES[platform]) throw new Error('unknown platform ' + platform);
-  if (args['capture-baseline']) await captureBaseline(args, root, platform);
+  if (args['capture-baseline']) {
+    if (!String(projectInfo(root).clientId || '').endsWith('-template')) throw new Error('--capture-baseline is for boilerplate maintainers only (client_id must end in -template)');
+    await captureBaseline(args, root, platform);
+  }
   else await compare(args, root, platform);
 });

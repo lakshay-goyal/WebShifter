@@ -3,6 +3,7 @@
 // real Chromium screenshots at 390/768/1440 -> stdlib PNG decode + blank/size checks in quality.py,
 // browser_observer.js + axe in the page, menu/focus state recipes, perceptual hashes, and a
 // JS-signed record verified by quality.py (proves the JS/Python canonical-JSON HMAC match).
+// The plan-hash parity with quality.plan_hash() needs no browser: node --test packages/verify/lib/plan-hash.test.mjs
 // Optional --lighthouse runs Lighthouse CI with lighthouserc.json against the fixture page.
 // SYNC: identical in shopify-boilerplate and wordpress-boilerplate.
 import { execFileSync } from 'node:child_process';
@@ -17,7 +18,8 @@ import { decodePng, hashSimilarity, perceptualHashes } from './lib/png.mjs';
 
 main(async () => {
   const args = parseArgs(); const root = repoRoot(); const failures = [];
-  if (!process.env.AGENCY_RUNNER_KEY) process.env.AGENCY_RUNNER_KEY = randomBytes(32).toString('hex'); // ephemeral, this process only
+  // Ephemeral key for this process only. The env key is honoured only with CI=true (as in CI itself).
+  if (!process.env.AGENCY_RUNNER_KEY) { process.env.AGENCY_RUNNER_KEY = randomBytes(32).toString('hex'); process.env.CI = 'true'; }
   const html = readFileSync(path.join(packageDir, 'fixtures/self-test.html'));
   const server = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(html); });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));

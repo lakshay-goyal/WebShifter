@@ -16,9 +16,11 @@ measured, signed records. Read [QUALITY.md](../../harness/QUALITY.md) sections 4
   dev server), WordPress with the compose stack. Set `AGENCY_BASE_URL` when the URL differs
   from the default.
 - The tools are installed (`node packages/verify/install-tools.mjs`) and a runner key exists
-  (`AGENCY_RUNNER_KEY` or `cli.py runner-key --init`). If the key is missing, stop and ask the
-  operator. Never create, read or print the key yourself when the operator keeps it.
-- `context/design/quality-plan.json` lists 390, 768 and 1440 px viewports, and
+  (`cli.py runner-key --init`, or the `AGENCY_RUNNER_KEY` CI secret with `CI=true`). If the key
+  is missing, stop and ask the operator. Never create, read or print the key yourself when the
+  operator keeps it. A local run is tamper-evidence only; the proof of record is this loop in CI.
+- The `quality_plan` section of `context/design/design-record.json` (legacy fallback:
+  `quality-plan.json`) lists 390, 768 and 1440 px viewports, and
   `context/design/capture-recipes.json` covers every route template and non-default state.
 - `ANTHROPIC_API_KEY` is available to the judge process. If it is not, stop at step 3 and
   report that the judge is blocked. Do not score the visuals yourself.

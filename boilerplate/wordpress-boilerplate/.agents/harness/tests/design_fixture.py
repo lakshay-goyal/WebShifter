@@ -4,8 +4,10 @@ from pathlib import Path
 
 PATHS = {
     'shopify': {'signature': 'apps/storefront/app/signature/hero-scene.tsx', 'preview': 'apps/storefront/app/routes/design-preview.tsx',
+                'direction': 'apps/storefront/app/design-preview/{id}.tsx', 'hero': 'apps/storefront/app/design-preview/{id}/hero.tsx', 'card': 'apps/storefront/app/design-preview/{id}/card.tsx',
                 'home': '/design-preview?direction={id}&page=home', 'pdp': '/design-preview?direction={id}&page=pdp'},
     'wordpress': {'signature': 'wordpress/themes/client-theme/parts/signature-hero.html', 'preview': 'wordpress/themes/client-theme/patterns/design-preview-home.php',
+                  'direction': 'wordpress/themes/client-theme/patterns/design-preview-{id}.php', 'hero': 'wordpress/themes/client-theme/patterns/design-preview-{id}-hero.php', 'card': 'wordpress/themes/client-theme/patterns/design-preview-{id}-card.php',
                   'home': 'agency-block-theme/design-preview-home?design-direction={id}', 'pdp': 'agency-block-theme/design-preview-pdp?design-direction={id}'},
 }
 AXES = {
@@ -25,7 +27,8 @@ def ensure_baseline(root, h):
     """Cross-platform fixtures in the other boilerplate's harness diff against an empty synthetic baseline."""
     dr = h.design_record_module(); name = h.read_json(Path(root)/'context/project.json')['platform']
     if h.read_json(dr.baseline_path(root))['platform'] != name:
-        dr.write(Path(root)/dr.BASELINE, {'schema_version': 1, 'platform': name, 'roots': list(dr.LAYERS[name]['roots']), 'note': 'synthetic', 'files': {}})
+        # write_baseline also pins the synthetic baseline in the temp repo's version.json.
+        dr.write_baseline(root, {'schema_version': 1, 'platform': name, 'roots': list(dr.LAYERS[name]['roots']), 'note': 'synthetic', 'files': {}})
 
 
 def seed_design_signature(root, h, selected='a'):
@@ -41,15 +44,18 @@ def seed_design_signature(root, h, selected='a'):
     record['design']['components'].append({'id': 'signature-hero-fixture', 'region': 'signature', 'source': paths['signature'], 'approach': 'custom', 'parameters': {'scene': 'synthetic'},
                                            'token_bindings': {}, 'rationale': 'Synthetic signature region fixture', 'signature': True})
     h.atomic_json(root/dr.RECORD, record)
-    ref = {'path': paths['preview'], 'sha256': h.digest((root/paths['preview']).read_bytes())}
+    def ref(relative, body):
+        target = root/relative; target.parent.mkdir(parents=True, exist_ok=True); target.write_text(body)
+        return {'path': relative, 'sha256': h.digest(target.read_bytes())}
     concept = {'schema_version': 1, 'client_id': project['client_id'], 'directions': [
         {'id': ident, 'name': 'Synthetic direction ' + ident, 'rationale': 'Synthetic fixture direction',
-         'signature': axes, 'preview': {'home': paths['home'].format(id=ident), 'pdp': paths['pdp'].format(id=ident), 'files': [ref]}}
+         'signature': axes, 'preview': {'home': paths['home'].format(id=ident), 'pdp': paths['pdp'].format(id=ident),
+                                        'files': [ref(paths['direction'].format(id=ident), 'synthetic preview variant ' + ident)],
+                                        'compositions': [{'role': role, **ref(paths[role].format(id=ident), 'synthetic ' + role + ' composition ' + ident)} for role in ('hero', 'card')]}}
         for ident, axes in AXES.items()]}
     concept['selection'] = {'direction_id': selected, 'rationale': 'Synthetic pick', 'approval': {'path': 'context/evidence/concept-approval.json', 'sha256': '0' * 64}}
-    from tests.quality_fixture import use_test_keys
-    use_test_keys()
-    h.record_approval(root, 'Synthetic protocol actor; NOT an actual human approval', [dr.concept_subject(concept)], 'context/evidence/concept-approval.json')
+    from tests.quality_fixture import approve
+    approve(h, root, [dr.concept_subject(concept)], 'context/evidence/concept-approval.json')
     approval = root/'context/evidence/concept-approval.json'
     concept['selection']['approval']['sha256'] = h.digest(approval.read_bytes())
     h.atomic_json(root/dr.CONCEPT, concept)
@@ -60,8 +66,8 @@ def seed_design_signature(root, h, selected='a'):
 def approve_design(root, h):
     """Restamp and write the synthetic human design approval from the stamp-design template."""
     dr = h.design_record_module()
-    from tests.quality_fixture import use_test_keys
+    from tests.quality_fixture import approve, use_test_keys
     use_test_keys()
     template = dr.stamp(root)['approval_template']
-    h.record_approval(root, 'Synthetic protocol actor; NOT an actual human approval', template['subject_hashes'], dr.APPROVAL, {'preview': template['preview']} if 'preview' in template else None)
+    approve(h, root, template['subject_hashes'], dr.APPROVAL, {'preview': template['preview']} if 'preview' in template else None)
     return template

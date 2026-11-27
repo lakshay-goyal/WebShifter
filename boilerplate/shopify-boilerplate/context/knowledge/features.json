@@ -88,10 +88,12 @@
       "exports": [
         "COLLECTION_HEADER_STYLES",
         "COLLECTION_MODULE_TYPES",
+        "COLLECTION_PRIORITY_CARDS",
         "CollectionLayout",
         "CollectionModule",
         "CollectionModuleType",
         "DEFAULT_COLLECTION_LAYOUT",
+        "collectionGridPriorityCount",
         "parseCollectionLayout"
       ],
       "id": "packages/commerce-core/src/collection-layout.ts",
@@ -99,7 +101,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "8bc0e160b0c1f7fcf34f394461e16ecf56bd0db5e9e3eca10ba9b7aae5c7af34",
+      "sha256": "f5474f6f35ccaecde7948951ff8b66b1a9d10c34c1281d3ed3dabb5e25f79c23",
       "source": "packages/commerce-core/src/collection-layout.ts",
       "verified": false
     },
@@ -189,6 +191,7 @@
         "HomeLayoutItem",
         "HomeLayoutSection",
         "HomeSectionType",
+        "MIN_IMAGE_OVERLAY",
         "SECTION_TONES",
         "SectionBackground",
         "SectionDecoration",
@@ -203,7 +206,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "acf5604f2841def0a101a240ad4a25882ac29bbd5062e0321cd073f0137b635b",
+      "sha256": "90d1278096e2b443d2346550efe525e20cde43517095c4104387eb143b84f421",
       "source": "packages/commerce-core/src/home-layout.ts",
       "verified": false
     },
@@ -309,14 +312,15 @@
         "parseProductLayout",
         "parseReviewSummary",
         "productFullWidthModules",
-        "productInfoModules"
+        "productInfoModules",
+        "withVariantOptions"
       ],
       "id": "packages/commerce-core/src/product-layout.ts",
       "name": "product-layout",
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "5f6b04b87a629a9df1412bff7f22059bbde1c04655d0c40976ebce573f2664dd",
+      "sha256": "134ad6c64e1ba55b35d053796bfb782edba4b9cd7a73415c96963044cebd626f",
       "source": "packages/commerce-core/src/product-layout.ts",
       "verified": false
     },
@@ -399,7 +403,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "e96543e0791d342e6edcd6486e09d9af92173cdb5bc616459e95ed93b315e28b",
+      "sha256": "0ba98504f2fd6862d66a4b790adb84f4e1d2096d51b62900ff903a9f20a3ed16",
       "source": "packages/commerce-core/src/settings.ts",
       "verified": false
     },
@@ -503,5 +507,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "0aa59a9b51a0d478e58c053c20bd8f8f8bbcea562f0a43d732babb229404a077"
+  "source_fingerprint": "3c3383bd46b663119eef195640a4d6c416c01fa1219d9ada28750bf89182b90c"
 }

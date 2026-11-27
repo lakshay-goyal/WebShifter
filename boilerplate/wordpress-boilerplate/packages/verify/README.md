@@ -19,14 +19,15 @@ workspace, so `bun.lock` stays unchanged.
 
 ```sh
 node packages/verify/install-tools.mjs          # playwright, @axe-core/playwright, @anthropic-ai/sdk, @lhci/cli
-python3 .agents/harness/cli.py runner-key --init  # ~/.config/agency/runner.key (0600), or set AGENCY_RUNNER_KEY
-python3 .agents/harness/cli.py register-approver --name "Jane Client"   # human only, on a TTY
+python3 .agents/harness/cli.py runner-key --init  # ~/.config/agency/runner.key (0600); in CI use the AGENCY_RUNNER_KEY secret
 ```
+
+Human approvals are not runner records. The owner signs them with their own SSH key
+(`cli.py approve ... --key`), verified against `.agents/harness/approvers.allowed_signers`.
 
 | Variable | Purpose |
 | --- | --- |
-| `AGENCY_RUNNER_KEY` / `AGENCY_RUNNER_KEY_FILE` | HMAC key shared by the runners and the gate. Keep it in CI secrets or the operator keychain, never in the repo. |
-| `AGENCY_APPROVAL_TOKEN`, `AGENCY_APPROVER_SHA256` | CI-only alternative to the TTY prompt: the approver token, and the registered SHA-256 of it. |
+| `AGENCY_RUNNER_KEY` / `AGENCY_RUNNER_KEY_FILE` | HMAC key shared by the runners and the gate, as a CI secret. Honoured only when `CI=true`; elsewhere the key file `~/.config/agency/runner.key` is used. |
 | `AGENCY_BASE_URL` | Storefront URL. Defaults: Shopify `http://localhost:4173` (`vite preview`), WordPress `http://127.0.0.1:${AGENCY_HTTP_PORT:-8080}` (compose). |
 | `ANTHROPIC_API_KEY` | Used by `visual-judge.mjs` only. |
 | `AGENCY_VERIFY_TOOLS` | Tool install directory (default `~/.cache/agency-verify`). |
@@ -42,7 +43,10 @@ node packages/verify/starter-similarity.mjs # perceptual hash + DOM sections vs 
 python3 .agents/harness/cli.py validate-quality --phase review
 ```
 
-`capture.mjs` reads `context/design/quality-plan.json`. Route templates (`/products/:handle`)
+`capture.mjs` reads the `quality_plan` section of `context/design/design-record.json` (legacy
+fallback: `quality-plan.json`) and signs `plan_sha256` as the same canonical section hash that
+`quality.plan_hash()` checks (`node --test packages/verify/lib/plan-hash.test.mjs` proves the
+JavaScript and Python hashes agree). Route templates (`/products/:handle`)
 and states other than `default`, `focus`, `menu_open`, `cart_empty` and `cart_filled` need
 `context/design/capture-recipes.json`:
 
@@ -93,7 +97,10 @@ node packages/verify/starter-similarity.mjs --capture-baseline [--base-url URL] 
 ```
 
 This writes `baselines/<platform>/baseline.json` with hashes and section sequences, not
-screenshots. Recapture it whenever the starter UI changes. A build page is compared with the
+screenshots, and pins its SHA-256 as `starter_baseline_sha256` in `.agents/harness/version.json`.
+It runs only in the boilerplate (maintainers). Commit both files, and recapture whenever the
+starter UI changes. Comparisons refuse a baseline outside `packages/verify/baselines/` or one
+that does not match the pin; while the pin is null, the review gate fails. A build page is compared with the
 baseline page of the same kind (home as the fallback) at the nearest width. The defaults fail
 at visual similarity 0.88 or structure similarity 0.90. The gate refuses thresholds looser
 than 0.90 / 0.92.
@@ -118,8 +125,10 @@ on every pull request.
 
 ## Limits
 
-An HMAC raises the cost of forging evidence: a forger now has to steal a secret instead of
-typing JSON. Anyone who can read the runner key or an approver token can still forge records.
-Keep both outside the agent's reach (CI secrets, the OS keychain, a separate user account).
+Runner HMAC signatures are tamper-evidence only: they catch records edited after a run, but
+whoever can run these runners (including the building agent) can sign. True proof means
+running `ecom-visual-qa` in CI with the runner key as a CI secret. Human approvals are SSH
+signatures from keys pinned in `.agents/harness/approvers.allowed_signers`, which an agent
+cannot produce without the owner's private key.
 The judge is a model and can be wrong. A human review of the contact sheets is still part of
 acceptance.

@@ -85,6 +85,8 @@ class ReviewRegressions(unittest.TestCase):
    if not path.exists():path.write_text('{}')
   seed_quality(self.root,h)
   seed_design_signature(self.root,h)
+  # verify/release always require the asset gate; this synthetic catalog has no imagery to generate.
+  h.atomic_json(self.root/'context/media/asset-manifest.json',{'schema_version':1,'client_id':h.read_json(self.root/'context/project.json')['client_id'],'assets':[]})
   h.inventory_module().scan(self.root)
   for stage in h.STAGES[:h.STAGES.index('test')]:h.checkpoint(self.root,stage,'passed',self.record(stage,stage))
   for i,task in enumerate(tasks):
