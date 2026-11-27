@@ -43,7 +43,7 @@ context/
   services/                      marketplace comparison and integration contracts
   catalog/                       normalized/import plans and ID ledger
   design/editability.json         admin editor -> persistence -> runtime bindings
-  design/reference-observations.json  only for optional supplied images
+  design/reference-observations.json  teardowns of supplied images and crawled pages
   design/reference-research.json   required for supplied reference URLs
   design/reference-design-system.html  compiled live reference study
   decisions/                     rationale and supersession
@@ -172,9 +172,10 @@ rule and a required concrete `signature_system` in `client-design.json`.
 
 Follow [the client design contract](DESIGN.md). Design approval requires
 `client-design.json`, component/state mappings and named design review evidence.
-When the moodboard contains supported images, `reference-observations.json` must cover
-every image by exact path/hash, observations, intended use and rights/provenance;
-an empty moodboard may omit it or use an empty manifest. Use the schema and worked
+When the moodboard contains supported images or URL research crawled storefront pages,
+`reference-observations.json` (schema version 2) must cover every image by exact
+path/hash and every crawled screenshot with a structured teardown, plus intended use
+and rights/provenance; with neither it may be omitted or empty. Use the schema and worked
 example under `schemas/` and `templates/`. Select one primary direction and obtain
 human approval of desktop/mobile hero and product/collection grid previews before
 generating the remaining pages. Run `bun run harness:design`; later design checkpoints

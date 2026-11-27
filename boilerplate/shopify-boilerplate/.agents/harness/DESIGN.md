@@ -33,19 +33,20 @@ blocked visit stays unresolved. The agent performs this research with its availa
 tools; the CLI only validates the outputs.
 
 Optional wireframes and supplied images remain supported. Inspect each supported
-moodboard image and record exact path, SHA-256, visual observations, intended use,
-rights and provenance in `context/design/reference-observations.json` using the
-existing schema/template. Supported image types: `.avif`, `.gif`, `.jpeg`, `.jpg`,
+moodboard image and record exact path, SHA-256, a structured teardown (see
+"Reference teardown" below), intended use, rights and provenance in
+`context/design/reference-observations.json` using the schema/template. Supported image types: `.avif`, `.gif`, `.jpeg`, `.jpg`,
 `.png`, `.svg`, `.webp` (case-insensitive, nested folders included). The validator
 rejects missing/duplicate/stale paths, escapes, malformed entries and changed hashes.
-Image-free inputs may omit that legacy manifest or use an empty `images` array;
-this never exempts a supplied URL list from live research. Generated captures
+Inputs with neither moodboard images nor crawled storefront pages may omit the
+manifest or leave `images` and `pages` empty; this never exempts a supplied URL
+list from live research. Generated captures
 belong under `context/design/reference-research/`, outside the input moodboard.
 
-Translate references into abstract design principles, not copied artwork, logos,
-layouts, photography, illustrations or trade dress. Never embed or trace reference
-artwork. Rights to inspect a reference are not rights to publish it; approved brand
-and catalog assets remain separate. Select **one primary art direction** grounded in
+Carry reference treatments over; never copy reference assets (see "Reference
+teardown" below). Never embed or trace reference artwork. Rights to inspect a
+reference are not rights to publish it; approved brand and catalog assets remain
+separate. Select **one primary art direction** grounded in
 the audience, catalog and requirements. Do not average all references into a generic
 reskin: name the primary reference/rationale in brief.md and use secondary references
 only for explicitly documented, compatible gaps.
@@ -104,6 +105,38 @@ product cards, sticker callouts) and the decorative layers that tie them togethe
   layer must never carry reviews, ratings, prices, offers, urgency or signup claims.
 - Keep accessibility stable under the signature: contrast, focus, reduced motion,
   decorative SVG hidden from assistive technology and readable text over imagery.
+
+## Reference teardown
+
+Draw the copy line where the legal risk actually is, not around everything bold.
+
+- **Never copy:** logos and wordmarks, artwork and illustrations, photography,
+  copy and claims, packaging graphics, or one brand's distinctive trade-dress
+  *combination* (its exact palette + type + layout used together).
+- **Do carry over:** section structure and order, composition, type *role* and
+  scale, density, grid and asymmetry, shape language, card and divider treatment,
+  interaction patterns, motion, and imagery *treatment* (cutout, scene, crop,
+  background), rebuilt with the client's own brand assets, catalog and copy.
+- A bold reference trait such as saturated colour blocking, oversized display
+  type or organic/wavy dividers is a *treatment to adopt*, not trade dress to
+  avoid. Do not let "do not copy" turn the quietest reference into the direction.
+
+Tear down every moodboard image (`images[]`) and every crawled storefront page
+screenshot (`pages[]`, bound to its reference-research screenshot path/hash) in
+`reference-observations.json` schema version 2. Each teardown records
+`section_inventory`, `grid`, `type_specimen` (role, est. px, weight, case,
+tracking, family character), `palette_clusters` (hex, role, est. coverage %),
+`motifs`, `divider_shapes`, `card_treatment`, `imagery_style`, at least three
+`signature_moves`, at least two `carry_over` entries (move + how it is rebuilt
+for the client), `do_not_copy` limited to the asset categories above, and a
+`component_mapping` from each carried move to a design-system component,
+variant or signature section. The validator rejects an empty `images[]` when
+images were supplied, treatment words (colour, palette, typography, layout,
+illustration style) in `do_not_copy` unless tied to a specific asset, a
+trade-dress entry naming fewer than three combined dimensions, and a teardown
+whose every signature move is blocked. Schema version 1 free-text observations
+are retired. See `templates/reference-observations.example.json` for one
+complete teardown. Validation proves structure; review judges accuracy.
 
 ## Parametric component rules
 

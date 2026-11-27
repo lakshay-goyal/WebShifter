@@ -49,12 +49,23 @@ Optional client wireframes/images retain DESIGN.md's exact image coverage contra
    component anatomy/states, responsive and accessibility findings, and a
    cross-reference comparison. Use escaped text and local relative evidence links;
    do not embed third-party scripts or trackers. Separate observations from the
-   proposed client design. Explain what to adapt/avoid, the primary direction,
+   proposed client design. Explain which treatments to carry over and which assets
+   to avoid (DESIGN.md "Reference teardown"), the primary direction,
    actual library mappings, platform constraints, editable tokens/slots and
    ownership/persistence choices. Include maintenance recommendations for the
    client implementation with evidence and explicit unknowns. Link this sheet
    from brief.md and use it to derive tokens, page/component maps and state rules.
    Store its path/hash as `design_system_sheet` in the research JSON.
+6. Tear down every crawled storefront screenshot as one structured entry in
+   `context/design/reference-observations.json` `pages[]` (schema version 2):
+   `reference_id`, `page_type`, `viewport`, `evidence` (the exact screenshot
+   path/hash from the research JSON) and the `teardown` fields defined in
+   DESIGN.md "Reference teardown". Free-text `observations` above do not satisfy
+   this. Carry over structure, composition, type role/scale, density, shape
+   language, interactions, motion and imagery treatment; block only logos,
+   artwork, photography, copy and one brand's whole trade-dress combination.
+   A bold trait (saturated colour blocking, oversized display type, organic
+   dividers) is a treatment to adopt, not trade dress to avoid.
 
 For `status: "blocked"`, preserve a concrete `blocker` and hashed
 `attempt_evidence`. A blocked URL cannot satisfy design completion. Continue

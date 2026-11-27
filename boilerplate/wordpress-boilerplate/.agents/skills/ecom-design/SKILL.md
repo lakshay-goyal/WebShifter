@@ -24,10 +24,17 @@ under `context/design/reference-research/`. Compile `reference-research.json` an
 `reference-design-system.html` with linked sources, observed tokens/components,
 responsive/state behavior, implementation mappings and maintenance findings or
 explicit unknowns. A blocked URL remains unresolved; never invent a crawl. Use
-these findings to derive the client's design. Optional supplied moodboard images
-still need exact path/hash observations in `reference-observations.json` under
-DESIGN.md. Research captures stay outside the input moodboard. Reference artwork
-is study material; do not copy or publish third-party art, branding or code.
+these findings to derive the client's design. Write a structured teardown for
+every supplied moodboard image and every crawled storefront screenshot in
+`reference-observations.json` (schema version 2, DESIGN.md "Reference teardown"):
+section inventory, grid, type specimen, palette clusters, motifs, dividers, card
+and imagery treatment, at least three signature moves, at least two carry-overs
+rebuilt with client assets, and a component mapping. Research captures stay outside
+the input moodboard. Never copy third-party logos, artwork, photography, copy, code
+or one brand's whole trade-dress combination; do carry over its structure,
+composition, type role/scale, density, shape language, motion and imagery treatment.
+A bold trait (saturated colour blocking, oversized display type, organic dividers)
+is a treatment to adopt, not trade dress to avoid.
 
 Select one primary art direction from PRD audience/genre, actual product assets and requirements; never average the references into a generic reskin. Name the primary reference/rationale and use secondary references only for documented compatible gaps. Choose distinct composition, typography, imagery, density and motion decisions—not merely new colors—with concrete responsive and reduced-motion behavior. Produce `context/design/brief.md`, `tokens.json`, `page-map.json`, `component-map.json` and `state-matrix.md`.
 

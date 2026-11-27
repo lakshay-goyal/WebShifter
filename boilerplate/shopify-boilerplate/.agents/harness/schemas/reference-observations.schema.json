@@ -2,12 +2,13 @@
   "type": "object",
   "required": [
     "schema_version",
-    "images"
+    "images",
+    "pages"
   ],
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "images": {
       "type": "array",
@@ -16,7 +17,7 @@
         "required": [
           "path",
           "sha256",
-          "observations",
+          "teardown",
           "intended_use",
           "rights_status",
           "provenance"
@@ -32,10 +33,407 @@
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
           },
-          "observations": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "\\S"
+          "teardown": {
+            "type": "object",
+            "required": [
+              "section_inventory",
+              "grid",
+              "type_specimen",
+              "palette_clusters",
+              "motifs",
+              "divider_shapes",
+              "card_treatment",
+              "imagery_style",
+              "signature_moves",
+              "carry_over",
+              "do_not_copy",
+              "component_mapping"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "section_inventory": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "order",
+                    "type",
+                    "purpose"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "order": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Section type, e.g. full-bleed hero, feature band, product rail"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Job the section does for the shopper"
+                    }
+                  }
+                },
+                "minItems": 1,
+                "description": "Every section in visual order"
+              },
+              "grid": {
+                "type": "object",
+                "required": [
+                  "columns",
+                  "gutter_px",
+                  "max_width_px",
+                  "asymmetry"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "columns": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "gutter_px": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "max_width_px": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Estimated content max-width; 0 means fluid/full-bleed"
+                  },
+                  "asymmetry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "description": "Off-axis splits, overlaps, broken containers, or 'symmetric'"
+                  }
+                }
+              },
+              "type_specimen": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "role",
+                    "size_px",
+                    "weight",
+                    "case",
+                    "tracking",
+                    "family_character"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "role": {
+                      "enum": [
+                        "display",
+                        "headline",
+                        "subheading",
+                        "eyebrow",
+                        "body",
+                        "label",
+                        "nav",
+                        "button",
+                        "price",
+                        "caption",
+                        "numeral"
+                      ]
+                    },
+                    "size_px": {
+                      "type": "number",
+                      "minimum": 1,
+                      "description": "Estimated rendered size at the captured viewport"
+                    },
+                    "weight": {
+                      "type": "integer",
+                      "minimum": 100
+                    },
+                    "case": {
+                      "enum": [
+                        "upper",
+                        "lower",
+                        "title",
+                        "sentence",
+                        "mixed"
+                      ]
+                    },
+                    "tracking": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "e.g. -2%, tight, +0.08em"
+                    },
+                    "family_character": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Character, not the licensed family: e.g. chunky psychedelic display serif"
+                    }
+                  }
+                },
+                "minItems": 2
+              },
+              "palette_clusters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "hex",
+                    "role",
+                    "coverage_pct"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "hex": {
+                      "type": "string",
+                      "pattern": "^#[0-9A-Fa-f]{6}$"
+                    },
+                    "role": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "coverage_pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Estimated share of the view"
+                    }
+                  }
+                },
+                "minItems": 2
+              },
+              "motifs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "description": "Recurring graphic devices: patterns, stickers, badges, outlines"
+              },
+              "divider_shapes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "description": "Section edges: wave, scallop, diagonal, torn, hard edge"
+              },
+              "card_treatment": {
+                "type": "object",
+                "required": [
+                  "shape",
+                  "surface",
+                  "elevation",
+                  "image_ratio"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "description": "Radius and silhouette"
+                  },
+                  "surface": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "description": "Fill, image bleed, border"
+                  },
+                  "elevation": {
+                    "enum": [
+                      "flat",
+                      "border",
+                      "shadow",
+                      "layered",
+                      "none"
+                    ]
+                  },
+                  "image_ratio": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "imagery_style": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "background_treatment",
+                  "crop"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "cutout",
+                      "scene",
+                      "flat_lay",
+                      "lifestyle",
+                      "studio",
+                      "illustration",
+                      "mixed"
+                    ]
+                  },
+                  "background_treatment": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "crop": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "signature_moves": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "move",
+                    "where"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "move": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "The bold, specific move that makes this reference distinctive"
+                    },
+                    "where": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Section and viewport"
+                    }
+                  }
+                },
+                "minItems": 3
+              },
+              "carry_over": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "move_id",
+                    "rebuild"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "move_id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "rebuild": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "How the move is rebuilt with the client's own brand assets, catalog and copy"
+                    }
+                  }
+                },
+                "minItems": 2
+              },
+              "do_not_copy": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "category",
+                    "asset",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "logo",
+                        "wordmark",
+                        "artwork",
+                        "illustration",
+                        "photography",
+                        "copy",
+                        "packaging",
+                        "trade_dress_combination"
+                      ]
+                    },
+                    "asset": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "The specific asset, e.g. 'the GULP wordmark' or 'avocado label illustration'"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "move_id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "combination": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "palette",
+                          "typography",
+                          "layout",
+                          "packaging",
+                          "iconography",
+                          "imagery",
+                          "voice"
+                        ]
+                      },
+                      "description": "trade_dress_combination only: the dimensions that together form one brand's dress"
+                    }
+                  }
+                },
+                "description": "Only ownable assets or one brand's complete trade-dress combination; never a treatment"
+              },
+              "component_mapping": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "move_id",
+                    "target"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "move_id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Design-system component, variant or signature section that will carry the move"
+                    },
+                    "notes": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "minItems": 2
+              }
+            }
           },
           "intended_use": {
             "type": "string",
@@ -57,9 +455,470 @@
             "pattern": "\\S"
           }
         }
-      }
+      },
+      "description": "One structured teardown per supplied moodboard image"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reference_id",
+          "page_type",
+          "viewport",
+          "evidence",
+          "teardown"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "page_type": {
+            "enum": [
+              "home",
+              "collection",
+              "product",
+              "search",
+              "cart",
+              "article"
+            ]
+          },
+          "viewport": {
+            "enum": [
+              "desktop",
+              "mobile"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "description": "The page screenshot record from reference-research.json"
+          },
+          "teardown": {
+            "type": "object",
+            "required": [
+              "section_inventory",
+              "grid",
+              "type_specimen",
+              "palette_clusters",
+              "motifs",
+              "divider_shapes",
+              "card_treatment",
+              "imagery_style",
+              "signature_moves",
+              "carry_over",
+              "do_not_copy",
+              "component_mapping"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "section_inventory": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "order",
+                    "type",
+                    "purpose"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "order": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Section type, e.g. full-bleed hero, feature band, product rail"
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Job the section does for the shopper"
+                    }
+                  }
+                },
+                "minItems": 1,
+                "description": "Every section in visual order"
+              },
+              "grid": {
+                "type": "object",
+                "required": [
+                  "columns",
+                  "gutter_px",
+                  "max_width_px",
+                  "asymmetry"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "columns": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "gutter_px": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "max_width_px": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Estimated content max-width; 0 means fluid/full-bleed"
+                  },
+                  "asymmetry": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "description": "Off-axis splits, overlaps, broken containers, or 'symmetric'"
+                  }
+                }
+              },
+              "type_specimen": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "role",
+                    "size_px",
+                    "weight",
+                    "case",
+                    "tracking",
+                    "family_character"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "role": {
+                      "enum": [
+                        "display",
+                        "headline",
+                        "subheading",
+                        "eyebrow",
+                        "body",
+                        "label",
+                        "nav",
+                        "button",
+                        "price",
+                        "caption",
+                        "numeral"
+                      ]
+                    },
+                    "size_px": {
+                      "type": "number",
+                      "minimum": 1,
+                      "description": "Estimated rendered size at the captured viewport"
+                    },
+                    "weight": {
+                      "type": "integer",
+                      "minimum": 100
+                    },
+                    "case": {
+                      "enum": [
+                        "upper",
+                        "lower",
+                        "title",
+                        "sentence",
+                        "mixed"
+                      ]
+                    },
+                    "tracking": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "e.g. -2%, tight, +0.08em"
+                    },
+                    "family_character": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Character, not the licensed family: e.g. chunky psychedelic display serif"
+                    }
+                  }
+                },
+                "minItems": 2
+              },
+              "palette_clusters": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "hex",
+                    "role",
+                    "coverage_pct"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "hex": {
+                      "type": "string",
+                      "pattern": "^#[0-9A-Fa-f]{6}$"
+                    },
+                    "role": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "coverage_pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Estimated share of the view"
+                    }
+                  }
+                },
+                "minItems": 2
+              },
+              "motifs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "description": "Recurring graphic devices: patterns, stickers, badges, outlines"
+              },
+              "divider_shapes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "description": "Section edges: wave, scallop, diagonal, torn, hard edge"
+              },
+              "card_treatment": {
+                "type": "object",
+                "required": [
+                  "shape",
+                  "surface",
+                  "elevation",
+                  "image_ratio"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "description": "Radius and silhouette"
+                  },
+                  "surface": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "description": "Fill, image bleed, border"
+                  },
+                  "elevation": {
+                    "enum": [
+                      "flat",
+                      "border",
+                      "shadow",
+                      "layered",
+                      "none"
+                    ]
+                  },
+                  "image_ratio": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "imagery_style": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "background_treatment",
+                  "crop"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "cutout",
+                      "scene",
+                      "flat_lay",
+                      "lifestyle",
+                      "studio",
+                      "illustration",
+                      "mixed"
+                    ]
+                  },
+                  "background_treatment": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "crop": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "signature_moves": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "move",
+                    "where"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "move": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "The bold, specific move that makes this reference distinctive"
+                    },
+                    "where": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Section and viewport"
+                    }
+                  }
+                },
+                "minItems": 3
+              },
+              "carry_over": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "move_id",
+                    "rebuild"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "move_id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "rebuild": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "How the move is rebuilt with the client's own brand assets, catalog and copy"
+                    }
+                  }
+                },
+                "minItems": 2
+              },
+              "do_not_copy": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "category",
+                    "asset",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "category": {
+                      "enum": [
+                        "logo",
+                        "wordmark",
+                        "artwork",
+                        "illustration",
+                        "photography",
+                        "copy",
+                        "packaging",
+                        "trade_dress_combination"
+                      ]
+                    },
+                    "asset": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "The specific asset, e.g. 'the GULP wordmark' or 'avocado label illustration'"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "move_id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "combination": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "palette",
+                          "typography",
+                          "layout",
+                          "packaging",
+                          "iconography",
+                          "imagery",
+                          "voice"
+                        ]
+                      },
+                      "description": "trade_dress_combination only: the dimensions that together form one brand's dress"
+                    }
+                  }
+                },
+                "description": "Only ownable assets or one brand's complete trade-dress combination; never a treatment"
+              },
+              "component_mapping": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "move_id",
+                    "target"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "move_id": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Design-system component, variant or signature section that will carry the move"
+                    },
+                    "notes": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "minItems": 2
+              }
+            }
+          }
+        }
+      },
+      "description": "One structured teardown per crawled storefront page screenshot"
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Moodboard reference observations and provenance"
+  "title": "Reference teardowns: moodboard images and crawled reference pages"
 }
