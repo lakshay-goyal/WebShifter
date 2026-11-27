@@ -5,6 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from tests import teardown_fixture
+
 HERE = Path(__file__).parent
 spec = importlib.util.spec_from_file_location('url_research_cli', HERE / 'cli.py')
 h = importlib.util.module_from_spec(spec)
@@ -59,8 +61,46 @@ class ReferenceResearchTests(unittest.TestCase):
     def validate(self):
         return h.validate_reference_observations(self.root)
 
+    def save_teardowns(self, pages=None):
+        pages = teardown_fixture.page_entries(self.research) if pages is None else pages
+        h.atomic_json(self.root / 'context/design/reference-observations.json', teardown_fixture.manifest(pages=pages))
+        return pages
+
     def test_url_only_moodboard_passes_complete_research_without_input_images(self):
-        self.assertEqual(self.validate()['images'], [])
+        self.save_teardowns()
+        result = self.validate()
+        self.assertEqual(result['images'], [])
+        self.assertEqual(len(result['pages']), len(self.research['references'][0]['pages']))
+
+    def test_crawled_storefront_pages_need_structured_teardowns(self):
+        with self.assertRaisesRegex(h.HarnessError, 'manifest required.*crawled storefront page'):
+            self.validate()
+        pages = self.save_teardowns()
+        self.save_teardowns(pages[1:])
+        with self.assertRaisesRegex(h.HarnessError, 'page teardown coverage mismatch.*missing: .*home-desktop.png'):
+            self.validate()
+        self.save_teardowns(pages + pages[:1])
+        with self.assertRaisesRegex(h.HarnessError, 'duplicate reference page teardown'):
+            self.validate()
+
+    def test_page_teardown_bound_to_screenshot_hash_and_record(self):
+        pages = teardown_fixture.page_entries(self.research)
+        pages[0]['evidence']['sha256'] = '0' * 64
+        self.save_teardowns(pages)
+        with self.assertRaisesRegex(h.HarnessError, 'evidence hash'):
+            self.validate()
+        pages = teardown_fixture.page_entries(self.research)
+        pages[0]['viewport'] = 'mobile'
+        self.save_teardowns(pages)
+        with self.assertRaisesRegex(h.HarnessError, 'does not match the research record'):
+            self.validate()
+
+    def test_page_teardown_quality_is_enforced(self):
+        pages = teardown_fixture.page_entries(self.research)
+        pages[2]['teardown']['carry_over'] = pages[2]['teardown']['carry_over'][:1]
+        self.save_teardowns(pages)
+        with self.assertRaisesRegex(h.HarnessError, 'carry_over'):
+            self.validate()
 
     def test_url_only_input_cannot_bypass_research(self):
         self.output.unlink()

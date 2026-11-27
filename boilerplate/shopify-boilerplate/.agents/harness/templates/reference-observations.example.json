@@ -1,13 +1,95 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "images": [
     {
-      "path": "context/assets/moodboard/editorial-split-hero.webp",
-      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
-      "observations": "A narrow editorial headline occupies the left third while two unequal product crops create a right-hand diagonal; generous empty space separates navigation, story and purchase controls.",
-      "intended_use": "Use only the observed asymmetric hierarchy and image-to-copy rhythm to inform an original hero composed from licensed client products; do not trace, embed or imitate the reference artwork.",
+      "path": "context/assets/moodboard/juice-landing-wave-bands.jpg",
+      "sha256": "b4b9bd81278438f4a493be0a7ee7e3ab6a1b6f7a47f0afafef3b82bb81f7b86f",
+      "teardown": {
+        "section_inventory": [
+          {"order": 1, "type": "split utility nav", "purpose": "Shop/About/Locations links left, centred wordmark, sign-in plus a black pill 'Order' action right"},
+          {"order": 2, "type": "full-bleed photographic hero", "purpose": "Two-line all-caps shout and one black pill CTA floating in open sky above three hand-held products"},
+          {"order": 3, "type": "wave-edged contrast band", "purpose": "Black band with wavy top and bottom edges answering 'why this brand' in four benefit columns"},
+          {"order": 4, "type": "product rail", "purpose": "Left-aligned section heading over a horizontally scrolling rail of flavour cards with name, price and one-line description"},
+          {"order": 5, "type": "inline text link", "purpose": "Arrowed link that hands the shopper on to the full range"}
+        ],
+        "grid": {
+          "columns": 12,
+          "gutter_px": 20,
+          "max_width_px": 1440,
+          "asymmetry": "Hero and band are centred and symmetric; the product rail is left-anchored and bleeds past the right container edge with a cropped fifth card. The orange G-pattern frame around the page is a presentation board, not site UI, and is excluded."
+        },
+        "type_specimen": [
+          {"role": "display", "size_px": 104, "weight": 900, "case": "upper", "tracking": "-1%, two stacked lines with tight leading (~0.9)", "family_character": "Swollen, bouncy 1970s psychedelic display face with soft ink-trap terminals"},
+          {"role": "headline", "size_px": 48, "weight": 900, "case": "upper", "tracking": "0", "family_character": "Same display face, in the single accent colour"},
+          {"role": "subheading", "size_px": 22, "weight": 900, "case": "upper", "tracking": "0, broken over two centred lines", "family_character": "Same display face at small size for benefit titles and product names"},
+          {"role": "body", "size_px": 16, "weight": 400, "case": "sentence", "tracking": "0", "family_character": "Plain geometric sans, short centred lines"},
+          {"role": "price", "size_px": 20, "weight": 700, "case": "mixed", "tracking": "0", "family_character": "Geometric sans bold, right-aligned against the product name"},
+          {"role": "nav", "size_px": 12, "weight": 500, "case": "upper", "tracking": "+0.04em", "family_character": "Geometric sans, very small against the oversized display"}
+        ],
+        "palette_clusters": [
+          {"hex": "#8FC1EA", "role": "hero sky photograph", "coverage_pct": 28},
+          {"hex": "#FFFFFF", "role": "canvas behind nav and product rail", "coverage_pct": 32},
+          {"hex": "#181818", "role": "contrast band, pill buttons, body text", "coverage_pct": 20},
+          {"hex": "#F08000", "role": "single saturated accent: section headings and wordmark", "coverage_pct": 5},
+          {"hex": "#E8A21C", "role": "produce colour inside product imagery (mango/citrus)", "coverage_pct": 8},
+          {"hex": "#C8281E", "role": "produce colour inside product imagery (strawberry/tomato)", "coverage_pct": 5}
+        ],
+        "motifs": [
+          "Product names set in the display face both on packaging and in the card captions",
+          "Black pill buttons as the only UI chrome",
+          "Every product photographed on a bed of its own ingredient"
+        ],
+        "divider_shapes": [
+          "Tight sine-wave edge (~14 waves per 1440px, ~20px amplitude) on the top and bottom of the black band",
+          "Hero photograph ends in the band's wave, so the products appear to stand on it"
+        ],
+        "card_treatment": {
+          "shape": "Rounded rectangle, ~16px radius, image only",
+          "surface": "Frame-filling ingredient photograph; name, price and description sit below on the white canvas",
+          "elevation": "flat",
+          "image_ratio": "~4:5 portrait"
+        },
+        "imagery_style": {
+          "kind": "mixed",
+          "background_treatment": "Hero: real sky photograph, full bleed. Cards: the product nested in a pile of its own raw ingredient that fills the frame.",
+          "crop": "Hero products cropped at the hands by the wave edge; cards cropped tight so the ingredient texture runs off every edge with the product centred"
+        },
+        "signature_moves": [
+          {"id": "wave-band", "move": "Full-width near-black band with wavy top and bottom edges carrying the value proposition in four columns", "where": "Section 3, desktop"},
+          {"id": "display-shout", "move": "Oversized chunky display face in all caps (~104px) for a two-line hero shout, reused for every heading and product name", "where": "Sections 2-4"},
+          {"id": "held-up-hero", "move": "Products held up into an open sky photo with the headline floating in the empty sky above them", "where": "Section 2, desktop"},
+          {"id": "material-bed-cards", "move": "Each product card is a frame-filling bed of the product's own material, so colour comes from the goods rather than from UI chrome", "where": "Section 4"},
+          {"id": "rail-peek", "move": "Product rail bleeds off the right edge with a cropped final card that invites a horizontal scroll", "where": "Section 4, desktop"},
+          {"id": "single-accent-blocking", "move": "Saturated colour blocking: one hot accent for headings against hard black and white blocks", "where": "Whole page"}
+        ],
+        "carry_over": [
+          {"move_id": "wave-band", "rebuild": "A full-width band in the client's darkest brand neutral; its edge is a gentle wave traced from the client's own product silhouette (for an office-chair brand, the curve of the backrest). The four columns carry the client's verified benefits."},
+          {"move_id": "display-shout", "rebuild": "The heaviest licensed display face in the client's type pairing at 96-112px desktop and 48-56px mobile, all caps, for the hero and section headings; product names on cards in the same face."},
+          {"move_id": "held-up-hero", "rebuild": "A full-bleed client lifestyle photograph with generous open space at the top for the headline and the next section's edge overlapping the bottom of the product."},
+          {"move_id": "material-bed-cards", "rebuild": "Product cards set each catalog item on a frame-filling close-up of its own material (upholstery, mesh, wood) from the client's shoot; no UI colour behind the product."},
+          {"move_id": "rail-peek", "rebuild": "The home collection rail bleeds off the right edge on desktop and becomes a swipe rail with a visible peek on mobile."},
+          {"move_id": "single-accent-blocking", "rebuild": "The client's own brand accent as the single saturated heading colour against near-black and white blocks, at contrast-checked sizes."}
+        ],
+        "do_not_copy": [
+          {"category": "wordmark", "asset": "The GULP wordmark and its repeated orange G pattern tile", "reason": "Third-party brand identity"},
+          {"category": "illustration", "asset": "Fruit illustrations on the bottle labels (avocado, strawberry, mango)", "reason": "Third-party artwork"},
+          {"category": "photography", "asset": "Hero photograph of hands holding the three bottles and the ingredient-pile product photos", "reason": "Third-party photography; rebuild the treatment with client imagery", "move_id": "held-up-hero"},
+          {"category": "copy", "asset": "Headline 'Sip better. Live fresher.' and the four benefit lines", "reason": "Third-party copy and claims"},
+          {"category": "trade_dress_combination", "asset": "GULP's orange, black and sky-blue palette with its psychedelic display face and bottle-label layout as one package", "reason": "Reproducing all of these together would read as the same brand", "combination": ["palette", "typography", "packaging", "layout"]}
+        ],
+        "component_mapping": [
+          {"move_id": "wave-band", "target": "Custom signature section: contrast band with a token-driven wave divider (bounded extension; divider shape and amplitude as editable settings)", "notes": "Reduced motion: static edge"},
+          {"move_id": "display-shout", "target": "Type tokens: display and headline roles bound to the client display face; hero title slot"},
+          {"move_id": "held-up-hero", "target": "hero layout=overlay, tone=transparent, client image slot with a top-weighted focal point"},
+          {"move_id": "material-bed-cards", "target": "product_grid card with media fill and caption below; asset-plan rows for material close-ups"},
+          {"move_id": "rail-peek", "target": "collection_grid variant=rail with an edge-bleed container setting"},
+          {"move_id": "single-accent-blocking", "target": "Semantic colour tokens: accent on headings only; inverse surface for the band"}
+        ]
+      },
+      "intended_use": "Primary composition reference: adopt the wave-edged contrast band, oversized display headings, product-on-material cards and edge-bleed rail, rebuilt with the client's own brand assets, catalog photography and copy.",
       "rights_status": "reference_only",
-      "provenance": "Client-supplied study capture with its original public source recorded in the intake; no publication or derivative-artwork permission is implied."
+      "provenance": "Agency moodboard study image of a juice-brand landing page concept; inspection only, no publication or derivative-artwork permission."
     }
-  ]
+  ],
+  "pages": []
 }

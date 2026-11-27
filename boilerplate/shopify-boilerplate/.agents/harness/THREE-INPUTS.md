@@ -36,7 +36,9 @@ Use `ecom-design` to research every supplied URL, inspect optional images and ch
 the actual audience and buying task. Derive:
 
 - Live URL research and HTML design-system sheet from REFERENCE-RESEARCH.md,
-  existing design artifacts and optional image observations from DESIGN.md.
+  existing design artifacts and the structured reference teardowns (every
+  moodboard image and crawled storefront page) from DESIGN.md. Carry reference
+  treatments over; never copy reference logos, art, photography or copy.
 - `context/design/asset-plan.md`: one row per needed media/font asset, its section,
   desktop/mobile dimensions, aspect ratios, crop/focal point, background/alpha,
   subject, product accuracy constraints, owner, source/license, approval, status,

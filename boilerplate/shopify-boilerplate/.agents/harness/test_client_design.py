@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from tests.readiness_fixture import seed_readiness
+from tests.teardown_fixture import image_entry, manifest as teardown_manifest
 
 HERE=Path(__file__).parent
 spec=importlib.util.spec_from_file_location('design_cli',HERE/'cli.py')
@@ -24,9 +25,9 @@ class DesignTests(unittest.TestCase):
     def save(self): h.atomic_json(self.root/'context/design/client-design.json',self.contract)
     def image(self,relative):
         path=self.root/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(('synthetic image fixture: '+relative).encode())
-        return {'path':relative,'sha256':h.digest(path.read_bytes()),'observations':'Actual composition, type, imagery, spacing and motion notes recorded after inspection','intended_use':'Inform an original layout parameter choice without copying artwork','rights_status':'reference_only','provenance':'Synthetic fixture provenance; replace with actual source and permission facts'}
+        return image_entry(relative,h.digest(path.read_bytes()))
     def save_references(self,images):
-        h.atomic_json(self.root/'context/design/reference-observations.json',{'schema_version':1,'images':images})
+        h.atomic_json(self.root/'context/design/reference-observations.json',teardown_manifest(images))
     def test_valid_contract_and_inclusive_unknown_gender(self):
         self.save();h.validate_design_contract(self.root)
         for relevance in ['relevant','not_relevant','unknown']:
@@ -89,8 +90,8 @@ class DesignTests(unittest.TestCase):
         self.save();h.validate_design_contract(self.root)
         self.save_references([]);h.validate_design_contract(self.root)
     def test_reference_manifest_malformed_and_escaping_paths_rejected(self):
-        item=self.image('context/assets/moodboard/current.png');item.pop('observations');self.save_references([item])
-        with self.assertRaisesRegex(h.HarnessError,'missing observations'):h.validate_reference_observations(self.root)
+        item=self.image('context/assets/moodboard/current.png');item.pop('teardown');self.save_references([item])
+        with self.assertRaisesRegex(h.HarnessError,'missing teardown'):h.validate_reference_observations(self.root)
         item=self.image('context/assets/moodboard/current.png');item['path']='context/assets/moodboard/../../outside.png';self.save_references([item])
         with self.assertRaisesRegex(h.HarnessError,'escapes moodboard'):h.validate_reference_observations(self.root)
     def test_design_change_invalidates_approval(self):

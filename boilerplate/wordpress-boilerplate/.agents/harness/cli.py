@@ -375,22 +375,28 @@ def schema_errors(value,name):
     return check(value,schema,name)
 
 def validate_reference_observations(root):
-    """Cover exactly the inspectable moodboard files; review still judges observations."""
+    """Cover exactly the moodboard files and crawled storefront pages with structured teardowns; review still judges them."""
     spec=importlib.util.spec_from_file_location('harness_reference_research',Path(__file__).with_name('reference_research.py'))
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-    try: module.validate(root,read_json,schema_errors,digest)
+    try: research=module.validate(root,read_json,schema_errors,digest)
     except ValueError as exc: raise HarnessError(str(exc)) from exc
+    teardown=reference_teardown_module()
     root=Path(root).resolve();moodboard=root/'context/assets/moodboard'
     images=sorted(p for p in moodboard.rglob('*') if p.is_file() and not p.is_symlink() and p.suffix.lower() in MOODBOARD_IMAGE_EXTENSIONS)
     actual={p.relative_to(root).as_posix() for p in images}
+    crawled=teardown.crawled_pages(research,read_json(root/'context/assets/moodboard/references/urls.json') if research else None)
     manifest_path=root/'context/design/reference-observations.json'
-    if not actual and not manifest_path.exists(): return {'schema_version':1,'images':[]}
+    if not actual and not crawled and not manifest_path.exists(): return {'schema_version':teardown.SCHEMA_VERSION,'images':[],'pages':[]}
     if manifest_path.is_symlink() or not manifest_path.is_file():
-        raise HarnessError('reference observations manifest required for every moodboard image')
+        raise HarnessError('reference observations manifest required for every moodboard image and crawled storefront page (structured teardowns)')
     manifest=read_json(manifest_path)
+    if isinstance(manifest,dict) and manifest.get('schema_version')==1:
+        raise HarnessError('reference-observations schema_version 1 (free-text observations) is retired; rebuild as version 2 structured teardowns per templates/reference-observations.example.json')
     errors=schema_errors(manifest,'reference-observations')
     if errors: raise HarnessError('; '.join(errors))
     entries=manifest['images'];paths=[item['path'] for item in entries]
+    if actual and not entries:
+        raise HarnessError('reference teardown required for every supplied moodboard image; images[] is empty but found: '+', '.join(sorted(actual)))
     if len(set(paths))!=len(paths): raise HarnessError('duplicate reference observation path')
     for relative in paths:
         target=inside(root,relative)
@@ -405,7 +411,12 @@ def validate_reference_observations(root):
     for item in entries:
         if item['sha256']!=digest(by_path[item['path']].read_bytes()):
             raise HarnessError('reference observation hash mismatch: '+item['path'])
-    return manifest
+    try: return teardown.validate(manifest,crawled)
+    except ValueError as exc: raise HarnessError(str(exc)) from exc
+
+def reference_teardown_module():
+    spec=importlib.util.spec_from_file_location('harness_reference_teardown',Path(__file__).with_name('reference_teardown.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
 
 def validate_build_readiness(root, launch=False):
