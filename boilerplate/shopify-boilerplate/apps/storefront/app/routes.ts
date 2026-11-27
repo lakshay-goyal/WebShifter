@@ -12,5 +12,6 @@ export default [
   route("account/whatsapp-link", "routes/whatsapp-link.tsx"),
   route("design-system", "routes/design-system.tsx"),
   route("sections", "routes/sections.tsx"),
+  route("design-preview", "routes/design-preview.tsx"),
   route("*", "routes/catchall.tsx"),
 ] satisfies RouteConfig;

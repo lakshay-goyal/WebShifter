@@ -421,6 +421,20 @@ def quality_module():
     spec=importlib.util.spec_from_file_location('harness_quality',Path(__file__).with_name('quality.py'))
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
+def design_record_module():
+    spec=importlib.util.spec_from_file_location('harness_design_record',Path(__file__).with_name('design_record.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+
+def design_section(root,name):
+    """Merged design-record section, or the deprecated legacy file for one version."""
+    try:return design_record_module().section(root,name,read_json)
+    except ValueError as exc:raise HarnessError(str(exc)) from exc
+
+def validate_design_signature(root,approval_time=True):
+    """Approval happens against running client theme code: signature diff, preview hashes, concept pick."""
+    try:return design_record_module().validate_signature(root,schema_errors,quality_module().approval,approval_time=approval_time)
+    except (ValueError,OSError,KeyError,TypeError) as exc:raise HarnessError('design signature: '+str(exc)) from exc
+
 def validate_quality(root,phase='design',approved=False):
     try:return quality_module().validate(root,phase,source_fingerprint=fingerprint(root),input_fingerprint=input_fingerprint(root),approved=approved)
     except (ValueError,OSError,KeyError,TypeError,AttributeError) as exc:raise HarnessError('quality acceptance: '+str(exc)) from exc
@@ -430,7 +444,7 @@ def validate_design_contract(root, implemented=False):
     root=Path(root)
     validate_reference_observations(root)
     validate_build_readiness(root)
-    contract=read_json(root/'context/design/client-design.json')
+    contract=design_section(root,'design')
     errors=schema_errors(contract,'client-design')
     if errors: raise HarnessError('; '.join(errors))
     if contract['client_id']!=read_json(root/'context/project.json')['client_id']:
@@ -475,9 +489,13 @@ STAGE_OUTPUTS={
  'explore':['knowledge/index.json'], 'intake':['intake-coverage.json','client-profile.json','questions.md'],
  'catalog':['catalog/validation.json','catalog/import-plan.json','catalog/coverage.json'], 'scope':['feature-matrix.json','composition.json'],
  'marketplace':['services/marketplace-decisions.json'], 'scaffold':['bootstrap.json'],
- 'design':['design/quality-plan.json','design/brief.md','design/tokens.json','design/page-map.json','design/client-design.json','design/component-map.json','design/state-matrix.md','design/build-readiness.json','design/asset-plan.md'],
+ # The design record (merged design-record.json, or the deprecated client-design/quality-plan/build-readiness trio) is added by design_outputs().
+ 'design':['design/brief.md','design/tokens.json','design/page-map.json','design/component-map.json','design/state-matrix.md','design/asset-plan.md'],
  'admin-model':['design/editability.json'], 'plan':['test-plan.md'],
  'review':['review.json'], 'verify':['acceptance.json'], 'release':['release-manifest.json']}
+
+def design_outputs(root,stage):
+    return STAGE_OUTPUTS.get(stage,[])+(design_record_module().outputs(root) if stage=='design' else [])
 
 def validate_catalog_gate(root, launch=False, require_readiness=False):
     """Allow an explicit product prototype while retaining a strict launch gate."""
@@ -491,19 +509,22 @@ def validate_catalog_gate(root, launch=False, require_readiness=False):
         raise HarnessError('catalog needs passed outcome or an explicit product prototype with blockers')
     errors=validate_products(root)
     if errors: raise HarnessError('prototype catalog has invalid products: '+('; '.join(errors[:3])))
-    readiness=Path(root)/'context/design/build-readiness.json'
-    if require_readiness and not readiness.is_file(): raise HarnessError('prototype catalog needs build readiness')
-    if readiness.is_file() and read_json(readiness).get('target')!='prototype':
+    try: readiness=design_section(root,'readiness')
+    except HarnessError:
+        if require_readiness: raise HarnessError('prototype catalog needs build readiness')
+        readiness=None
+    if readiness is not None and readiness.get('target')!='prototype':
         raise HarnessError('prototype catalog needs prototype build readiness')
     return result
 
-def validate_stage_outputs(root,stage):
-    for path in STAGE_OUTPUTS.get(stage,[]):
+def validate_stage_outputs(root,stage,approval=True):
+    for path in design_outputs(root,stage):
         target=inside(root,'context/'+path)
         if not target.is_file() or not target.stat().st_size: raise HarnessError('stage output missing: context/'+path)
     if stage=='design':
         validate_design_contract(root)
         validate_quality(root,'design',approved=True)
+        validate_design_signature(root,approval_time=approval)
         catalog_path=Path(root)/'context/catalog/validation.json'
         if catalog_path.is_file() and read_json(catalog_path).get('outcome')=='prototype':
             validate_catalog_gate(root, require_readiness=True)
@@ -771,12 +792,12 @@ def checkpoint(root,stage,status,evidence=None):
         if status=='passed':
             validate_stage_outputs(root,stage)
             if STAGES.index(stage)>STAGES.index('design'):
-                validate_stage_outputs(root,'design')
+                validate_stage_outputs(root,'design',approval=False)
                 if STAGES.index(stage)>=STAGES.index('implement'): validate_design_contract(root,implemented=True)
             if stage in {'verify','release'}:
                 validate_catalog_gate(root, launch=True)
                 validate_build_readiness(root,launch=True)
-        state['stages'][stage]={'status':status,'evidence':evidence,'evidence_sha256':digest(inside(root,evidence).read_bytes()) if evidence else None,'updated_at':now(),'outputs':{'context/'+path:digest(inside(root,'context/'+path).read_bytes()) for path in STAGE_OUTPUTS.get(stage,[]) if inside(root,'context/'+path).is_file()}}
+        state['stages'][stage]={'status':status,'evidence':evidence,'evidence_sha256':digest(inside(root,evidence).read_bytes()) if evidence else None,'updated_at':now(),'outputs':{'context/'+path:digest(inside(root,'context/'+path).read_bytes()) for path in design_outputs(root,stage) if inside(root,'context/'+path).is_file()}}
         state.setdefault('history',[]).append({'stage':stage,**state['stages'][stage]})
         if status!='passed':
             for later in STAGES[STAGES.index(stage)+1:]:
@@ -883,6 +904,11 @@ def main(argv=None):
     quality=sub.add_parser('validate-quality')
     quality.add_argument('--phase',choices=['catalog','design','implementation','review'],default='implementation')
     quality.add_argument('--approved',action='store_true',help='Require actual human design approval; passed design checkpoints always require it')
+    p=sub.add_parser('stamp-design',help='Compute design-record hashes, theme signature diff and preview file list; prints the approval template')
+    p.add_argument('--migrate',action='store_true',help='Merge legacy client-design/quality-plan/build-readiness into design-record.json first')
+    p.add_argument('--dry-run',action='store_true')
+    sub.add_parser('validate-concept')
+    p=sub.add_parser('theme-baseline',help='Boilerplate maintainers: record/check the theme baseline manifest');p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true')
     content=sub.add_parser('inventory-content')
     content.add_argument('--refresh',action='store_true',help='Preserve unchanged dispositions, archive prior ledger and reset changed inputs to pending')
     p=sub.add_parser('audit-editability');p.add_argument('--strict',action='store_true')
@@ -911,6 +937,19 @@ def main(argv=None):
                 atomic_json(dest,result)
             result={'outcome':'inventoried','path':q.COVERAGE,'products':len(result['products']),'next':'Resolve every pending field/media with its runtime/review destination or a specific withholding/exclusion reason. No input or runtime source was changed.'}
         elif args.command=='validate-readiness': result=validate_build_readiness(root,launch=args.launch)
+        elif args.command=='stamp-design':
+            with state_lock(root): result=design_record_module().stamp(root,migrate_legacy=args.migrate,dry_run=args.dry_run)
+        elif args.command=='validate-concept':
+            try: concept=design_record_module().validate_concept(root,schema_errors,quality_module().approval)
+            except ValueError as exc: raise HarnessError(str(exc)) from exc
+            result={'outcome':'passed','selected':concept['selection']['direction_id']}
+        elif args.command=='theme-baseline':
+            module=design_record_module();name=module.platform(root);target=root/module.BASELINE;manifest=module.baseline_manifest(root,name)
+            if args.write: module.write(target,manifest);result={'outcome':'written','path':module.BASELINE,'files':len(manifest['files'])}
+            else:
+                current=module.read(target) if target.is_file() else None
+                result={'outcome':'passed' if current==manifest else 'failed','path':module.BASELINE,'drift':module.theme_diff(root,name)['changed'] if current else 'missing'}
+                if args.check and result['outcome']!='passed': print(json.dumps(result,indent=2),file=sys.stderr);return 1
         elif args.command=='validate-design':
             validate_stage_outputs(root,'design');result={'outcome':'passed'}
         elif args.command in {'validate','validate-editability-plan'}:

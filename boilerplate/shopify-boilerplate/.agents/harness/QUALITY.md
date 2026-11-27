@@ -253,3 +253,8 @@ including empty/error states, long titles and keyboard focus. Preserve a before/
 after observation for each claimed fix. A build or unit pass alone is not visual
 proof. Report which flows were actually observed and which still require merchant
 input, live service access, independent review or human approval.
+
+Since 2.6 the quality plan lives in the `quality_plan` section of
+`context/design/design-record.json`; its approval/observation subject hash is the
+canonical hash of that section. A standalone `quality-plan.json` is still read for
+one version. Run `cli.py stamp-design` to refresh its file hashes.

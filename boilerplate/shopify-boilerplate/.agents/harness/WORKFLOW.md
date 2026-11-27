@@ -47,7 +47,8 @@ All paths below are relative to `context`. Empty placeholder files do not establ
 | scope | feature-matrix.json {requirements:[{requirement_id,approach,acceptance}]}; composition.json {services:[{id,requirement_ids,acceptance_checks}]}; service checks include activate, positive, negative; classify every requirement |
 | marketplace | services/marketplace-decisions.json {decisions:[{requirement_ids,selected,rationale,checked_at}]}; third-party selections also need official_sources, mandatory_coverage, cost_model, compatibility; cover every selected requirement, including native-only rationale; preserve explicit requirement.provider_id |
 | scaffold | bootstrap.json: isolated runtime, dependency and startup checks |
-| design | URL research + reference-design-system.html under REFERENCE-RESEARCH.md when URLs are supplied; design/brief.md, tokens.json, page-map.json; design/reference-observations.json covering exactly every supported moodboard image when present (optional or explicit empty for no images); one primary direction, real variant/slot/token mappings, desktop/mobile hero and product/collection grid approval before full page generation, responsive states |
+| concept (ecom-concept, between research and design; precondition of the design checkpoint) | design/concept.json: three directions rendered as home + PDP variants of the design preview in the client theme, each naming its seven-axis signature system, pairwise different on 4+ axes; owner pick with human approval; `cli.py validate-concept` |
+| design | URL research + reference-design-system.html under REFERENCE-RESEARCH.md when URLs are supplied; client signature layer + design preview in theme code; design/design-record.json (design, quality_plan, readiness) stamped by `cli.py stamp-design`; design/brief.md, tokens.json, page-map.json; design/reference-observations.json covering exactly every supported moodboard image when present (optional or explicit empty for no images); one primary direction, real variant/slot/token mappings, desktop/mobile hero and product/collection grid approval before full page generation, responsive states |
 | admin-model | design/editability.json; each field has id, requirement_id, kind, source_of_truth, admin_surface, read_paths, surfaces; planned readers may be absent |
 | plan | test-plan.md and schema-valid tasks.json with requirement_ids, depends_on, status, owned_paths, scenario IDs |
 | review | review.json {reviewer_id,independent:true,findings:[{severity,status,...}]}; unresolved P0/P1/critical/high blocks delivery |
@@ -70,8 +71,11 @@ Resume also revalidates passed evidence record/artifact integrity and current re
 
 ## Client-specific parametric design
 
-Follow [the client design contract](DESIGN.md). Design approval requires
-`client-design.json`, component/state mappings, conditional reference observations
+Follow [the client design contract](DESIGN.md). Order: URL reference research ->
+`ecom-concept` (three previewed directions, owner pick) -> `ecom-design` (signature
+layer + preview in theme code, then `cli.py stamp-design`). Design approval requires
+the stamped `design-record.json` (legacy `client-design.json` is read for one version),
+a signature layer that differs from the boilerplate baseline, component/state mappings, conditional reference observations
 and named design review evidence. `bun run harness:design` enforces exact moodboard
 coverage, hashes and safe paths; reviewers judge observation/provenance truth and
 human approval. Verification and release must prove the implementation matches the

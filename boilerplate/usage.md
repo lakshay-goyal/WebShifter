@@ -165,7 +165,7 @@ Then in agent (root = `clients/acme-wordpress/`): add §1 content. Never write c
 | 3 | `ecom-catalog` | Check product details and images; plan the import. |
 | 4 | `ecom-scope` → `ecom-marketplace` | Agree on features and compare built-in tools, apps/plugins and custom work, including costs. |
 | 5 | `ecom-scaffold` | Check the client setup, dependencies and startup. |
-| 6 | `ecom-design` | Create the client’s design and page layouts. Review the preview. |
+| 6 | `ecom-concept` → `ecom-design` | See three previewed design directions and pick one; then the chosen direction is built in the client theme and you approve the running preview. |
 | 7 | `ecom-admin-model` → `ecom-plan` | Decide how the client edits content/settings, then plan the build. |
 | 8 | `ecom-test` → `ecom-implement` → `ecom-review` | Test, build and review one feature at a time. Repeat until complete. |
 | 9 | `ecom-verify` | Test complete user journeys, mobile layouts, integrations and saved admin edits. |

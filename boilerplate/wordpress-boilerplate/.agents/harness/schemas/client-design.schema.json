@@ -150,6 +150,11 @@
               }
             }
           }
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
         }
       }
     },
@@ -196,6 +201,9 @@
             "type": "string",
             "minLength": 1,
             "pattern": "\\S"
+          },
+          "signature": {
+            "type": "boolean"
           }
         }
       }

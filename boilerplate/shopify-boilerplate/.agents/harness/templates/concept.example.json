@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "client_id": "example-client",
+  "directions": [
+    {
+      "id": "a",
+      "name": "Engineered precision",
+      "rationale": "REPLACE: why this direction fits the audience jobs and catalog",
+      "signature": {
+        "display_face": "REPLACE e.g. condensed technical grotesk",
+        "palette_roles": {
+          "canvas": "cool concrete",
+          "ink": "graphite",
+          "action": "signal orange",
+          "accent": "steel blue"
+        },
+        "shape_language": "Hard chamfered corners",
+        "motif": "Measurement ticks and callout leader lines",
+        "card_treatment": "Borderless cutouts on a tinted plinth",
+        "hero_scene": "Single product exploded into annotated components",
+        "imagery_treatment": "High-key studio cutouts with spec callouts"
+      },
+      "preview": {
+        "home": "/design-preview?direction=a&page=home",
+        "pdp": "/design-preview?direction=a&page=pdp",
+        "files": [
+          {
+            "path": "apps/storefront/app/design-preview/directions.ts",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "name": "Warm workplace",
+      "rationale": "REPLACE",
+      "signature": {
+        "display_face": "REPLACE e.g. soft high-contrast serif",
+        "palette_roles": {
+          "canvas": "oat",
+          "ink": "walnut",
+          "action": "moss",
+          "accent": "terracotta"
+        },
+        "shape_language": "Generous pill radii and arches",
+        "motif": "Woven textile band",
+        "card_treatment": "Framed paper cards with caption strip",
+        "hero_scene": "Lifestyle room set in daylight",
+        "imagery_treatment": "Warm natural light, shallow depth of field"
+      },
+      "preview": {
+        "home": "/design-preview?direction=b&page=home",
+        "pdp": "/design-preview?direction=b&page=pdp",
+        "files": [
+          {
+            "path": "apps/storefront/app/design-preview/directions.ts",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "name": "Bold ergonomic",
+      "rationale": "REPLACE",
+      "signature": {
+        "display_face": "REPLACE e.g. heavy rounded geometric",
+        "palette_roles": {
+          "canvas": "midnight",
+          "ink": "chalk",
+          "action": "acid lime",
+          "accent": "electric violet"
+        },
+        "shape_language": "Organic blobs and orbit curves",
+        "motif": "Posture arcs",
+        "card_treatment": "Tilted stacked tiles with colour blocks",
+        "hero_scene": "Product floating over a giant posture diagram",
+        "imagery_treatment": "Duotone night photography"
+      },
+      "preview": {
+        "home": "/design-preview?direction=c&page=home",
+        "pdp": "/design-preview?direction=c&page=pdp",
+        "files": [
+          {
+            "path": "apps/storefront/app/design-preview/directions.ts",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    }
+  ],
+  "selection": {
+    "direction_id": "b",
+    "rationale": "REPLACE with the owner's reason, after a real human picked it",
+    "approval": {
+      "path": "context/evidence/concept-approval.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+}
