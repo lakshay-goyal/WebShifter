@@ -4,6 +4,8 @@ import {
   type HeroMediaPosition,
   type HeroTone,
   type HeroVariant,
+  responsiveSrcSet,
+  shopifyImageUrl,
 } from "@agency/components";
 import { useState, type ReactNode } from "react";
 
@@ -13,6 +15,8 @@ import { SectionActionLink } from "./section-intro";
 export interface HeroImage {
   url: string;
   altText?: string | null;
+  width?: number | null;
+  height?: number | null;
 }
 
 export interface HeroSectionProps {
@@ -82,9 +86,14 @@ export function HeroSection({
       media={
         usableImage ? (
           <img
-            src={usableImage.url}
+            src={shopifyImageUrl(usableImage.url, 1440)}
+            srcSet={responsiveSrcSet(usableImage.url, { intrinsicWidth: usableImage.width })}
+            sizes={variant === "split" ? "(min-width: 768px) 50vw, 100vw" : "100vw"}
+            width={usableImage.width ?? undefined}
+            height={usableImage.height ?? undefined}
             alt={usableImage.altText ?? ""}
             className="h-full w-full object-cover"
+            decoding={priority ? "sync" : "async"}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
             ref={(node) => {

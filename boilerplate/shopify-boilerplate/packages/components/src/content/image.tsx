@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { forwardRef, useEffect, useState, type ImgHTMLAttributes, type ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { responsiveSrcSet } from "../lib/responsive-image";
 
 const imageFrameVariants = cva(
   "group relative block w-full overflow-hidden bg-[var(--ui-muted)]",
@@ -52,6 +53,14 @@ export interface ImageProps
   fallback?: ReactNode;
   frameClassName?: string;
   imgClassName?: string;
+  /**
+   * Shopify CDN images get a width-descriptor `srcset` automatically (capped
+   * at the intrinsic `width`). Pass `sizes` to match the rendered column; set
+   * `responsive={false}` or an explicit `srcSet` to opt out.
+   */
+  responsive?: boolean;
+  /** LCP image: eager loading and high fetch priority. */
+  priority?: boolean;
 }
 
 export const Image = forwardRef<HTMLElement, ImageProps>(
@@ -71,12 +80,20 @@ export const Image = forwardRef<HTMLElement, ImageProps>(
       fallback,
       children,
       onError,
+      responsive = true,
+      priority = false,
+      srcSet,
+      sizes,
+      loading,
+      fetchPriority,
       ...props
     },
     ref,
   ) => {
     const [failed, setFailed] = useState(false);
     const isFree = ratio === "free";
+    const intrinsicWidth = typeof props.width === "number" ? props.width : Number(props.width) || undefined;
+    const resolvedSrcSet = srcSet ?? (responsive ? responsiveSrcSet(src, { intrinsicWidth }) : undefined);
 
     useEffect(() => {
       setFailed(false);
@@ -110,6 +127,11 @@ export const Image = forwardRef<HTMLElement, ImageProps>(
           ) : (
             <img
               src={src}
+              srcSet={resolvedSrcSet}
+              sizes={resolvedSrcSet ? (sizes ?? "100vw") : sizes}
+              loading={loading ?? (priority ? "eager" : "lazy")}
+              fetchPriority={fetchPriority ?? (priority ? "high" : undefined)}
+              decoding="async"
               alt={alt}
               data-slot="image-asset"
               data-state={failed ? "error" : "loaded"}

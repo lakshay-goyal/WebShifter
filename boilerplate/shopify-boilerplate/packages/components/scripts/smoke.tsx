@@ -85,7 +85,34 @@ const nodes: Array<[string, ReactElement]> = [
   ["PromoShowcase", <UI.PromoShowcase title="Campaign" />],
   ["PurchaseOptions", <UI.PurchaseOptions label="Purchase option" options={[{ id: "one-time", kind: "one-time", label: "One-time" }]} />],
   ["ReviewsSection", <UI.ReviewsSection reviews={[{ id: "review", author: "Author", body: "Supplied review" }]} />],
+  ["ShapeDivider", <UI.ShapeDivider shape="wave" fill="#ffd966" />],
+  ["Sticker", <UI.Sticker rotate={-12}>Limited edition</UI.Sticker>],
+  ["Motif", <UI.Motif name="burst" />],
+  ["DisplayHeading", <UI.DisplayHeading as="h1" size="mega" outlineLine="Citrus">Zest</UI.DisplayHeading>],
+  ["LayeredMedia", <UI.LayeredMedia product={{ src: "https://cdn.shopify.com/can.png", alt: "Can", width: 800 }} backdropText="Zest" field="linear-gradient(#4caf50,#2e7d32)" priority />],
+  ["ProductCardTone", <UI.ProductCard href="/products/x" title="Product" tone="#ffd966" image={{ src: "https://cdn.shopify.com/x.png", alt: "" }} />],
 ];
+
+// Art-direction contracts: decorative layers stay out of the accessibility
+// tree, labels stay real text, LCP media is prioritised and Shopify media is
+// responsive.
+{
+  const divider = renderToString(<UI.ShapeDivider shape="drip" fill="#000" position="top" />);
+  if (!divider.includes('aria-hidden="true"') || !divider.includes("<path")) throw new Error("ShapeDivider must be inline, aria-hidden SVG");
+  if (renderToString(<UI.ShapeDivider shape="none" fill="#000" />) !== "") throw new Error("ShapeDivider none must render nothing");
+  const sticker = renderToString(<UI.Sticker rotate={90}>New</UI.Sticker>);
+  if (sticker.includes("aria-hidden") || !sticker.includes("New") || !sticker.includes("rotate:45deg")) throw new Error("Sticker must expose its label and clamp rotation");
+  const layered = renderToString(<UI.LayeredMedia product={{ src: "https://cdn.shopify.com/can.png", alt: "Citrus can", width: 1200 }} backdropText="Zest" priority />);
+  if (!layered.includes('fetchPriority="high"') && !layered.includes('fetchpriority="high"')) throw new Error("Priority LayeredMedia must request high fetch priority");
+  if (!layered.includes("1080w") || !layered.includes('alt="Citrus can"')) throw new Error("LayeredMedia must emit srcset and product alt");
+  if (!/aria-hidden="true"[^>]*data-slot="layered-media-backdrop"/.test(layered)) throw new Error("Backdrop type must be decorative");
+  const image = renderToString(<UI.Image src="https://cdn.shopify.com/a.jpg" alt="A" width={640} sizes="50vw" />);
+  if (!image.includes("640w") || image.includes("1080w") || !image.includes('loading="lazy"')) throw new Error("Image must emit a capped srcset and lazy-load by default");
+  const foreign = renderToString(<UI.Image src="https://images.example.com/a.jpg" alt="A" priority />);
+  if (foreign.includes("srcSet") || foreign.includes("srcset") || !foreign.includes('loading="eager"')) throw new Error("Foreign hosts get no srcset; priority loads eagerly");
+  const heading = renderToString(<UI.DisplayHeading as="h1">Bold</UI.DisplayHeading>);
+  if (!heading.startsWith("<h1")) throw new Error("DisplayHeading must keep a real heading element");
+}
 
 let failed = 0;
 for (const [name, node] of nodes) {

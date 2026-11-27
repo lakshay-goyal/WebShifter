@@ -2,6 +2,8 @@ import {
   Button,
   CollectionGrid,
   Container,
+  DisplayHeading,
+  LayeredMedia,
   EditorialStory,
   Faq,
   FeatureGrid,
@@ -15,6 +17,8 @@ import {
   Section,
   TestimonialSection,
   TextInput,
+  responsiveSrcSet,
+  shopifyImageUrl,
   type HeroTone,
   type SectionTone,
 } from "@agency/components";
@@ -27,9 +31,11 @@ import type { ReactNode } from "react";
 
 import type { CollectionCardData } from "~/components/CollectionCard";
 import { ProductCard, type ProductCardData } from "~/components/ProductCard";
+import { SIGNATURE_RENDERERS } from "~/components/signature";
 import type { selectHomeHero } from "~/lib/home-hero";
 
 import { HeroSection } from "./hero-section";
+import { SectionArt, hasSectionArt } from "./section-art";
 import { SectionActionLink, type SectionAction } from "./section-intro";
 
 export interface HomeSectionsProps {
@@ -37,6 +43,12 @@ export interface HomeSectionsProps {
   products: readonly ProductCardData[];
   collections: readonly CollectionCardData[];
   fallbackHero: ReturnType<typeof selectHomeHero>;
+}
+
+/** A tone background is the same as the legacy `tone`; other backgrounds paint the frame. */
+function effectiveTone(section: HomeLayoutSection): HomeLayoutSection["tone"] {
+  if (section.background?.kind === "tone") return section.background.tone;
+  return section.background ? "transparent" : section.tone;
 }
 
 function tone(value: HomeLayoutSection["tone"]): SectionTone {
@@ -85,20 +97,75 @@ function settingsForLegacySection(
   return section;
 }
 
+function LayeredHero({
+  section,
+  fallbackTitle,
+  priority,
+  framed,
+}: {
+  section: HomeLayoutSection;
+  fallbackTitle: string;
+  priority: boolean;
+  framed: boolean;
+}) {
+  const actionNode = action(section.actionLabel, section.actionUrl);
+  return (
+    <section
+      id={section.id}
+      data-home-section="hero"
+      data-variant="layered"
+      className="px-margin mx-auto grid max-w-[var(--spacing-page,80rem)] items-center gap-8 py-12 md:grid-cols-[1.05fr_1fr] md:gap-12 md:py-20"
+    >
+      <div className="flex min-w-0 flex-col items-start gap-5">
+        {section.eyebrow ? (
+          <p className="text-sm font-semibold tracking-[0.12em] uppercase">{section.eyebrow}</p>
+        ) : null}
+        <DisplayHeading as={priority ? "h1" : "h2"} size="2xl">
+          {section.title || fallbackTitle}
+        </DisplayHeading>
+        {section.description ? (
+          <p className="max-w-[46ch] text-lg leading-relaxed opacity-90">{section.description}</p>
+        ) : null}
+        {actionNode}
+      </div>
+      <LayeredMedia
+        product={{ src: section.image!, alt: section.imageAlt ?? "" }}
+        backdropText={section.backdropText}
+        field={framed ? "color-mix(in oklab, currentColor 10%, transparent)" : "var(--ui-subtle)"}
+        shape="blob"
+        priority={priority}
+        float
+      />
+    </section>
+  );
+}
+
 function LandingSection({
   section: original,
   settings,
   products,
   collections,
   fallbackHero,
-}: HomeSectionsProps & { section: HomeLayoutSection }): ReactNode {
-  const section = settingsForLegacySection(original, settings);
+  index,
+}: HomeSectionsProps & { section: HomeLayoutSection; index: number }): ReactNode {
+  const section = { ...settingsForLegacySection(original, settings), tone: effectiveTone(original) };
   const id = section.id;
+  const priority = index === 0;
   const sectionTone = tone(section.tone);
   const commonAction = action(section.actionLabel, section.actionUrl);
 
   switch (section.type) {
     case "hero": {
+      if (section.variant === "layered") {
+        return (
+          <LayeredHero
+            section={section}
+            fallbackTitle={fallbackHero.heading}
+            priority={priority}
+            framed={hasSectionArt(original)}
+          />
+        );
+      }
       return (
         <HeroSection
           id={id}
@@ -119,6 +186,8 @@ function LandingSection({
           variant={(section.variant ?? "split") as "split" | "centered" | "overlay" | "minimal" | "compact"}
           tone={heroTone(section.tone)}
           mediaPosition={section.mediaPosition}
+          titleAs={priority ? "h1" : "h2"}
+          priority={priority}
         />
       );
     }
@@ -133,8 +202,13 @@ function LandingSection({
             description={section.description}
             action={commonAction}
             columns={section.columns ?? 4}
-            items={products.slice(0, limit).map((product) => (
-              <ProductCard key={product.handle} product={product} />
+            items={products.slice(0, limit).map((product, cardIndex) => (
+              <ProductCard
+                key={product.handle}
+                product={product}
+                priority={priority && cardIndex < 4}
+                tone={section.cardTones?.[cardIndex % section.cardTones.length]}
+              />
             ))}
           />
         </Section>
@@ -327,10 +401,13 @@ function LandingSection({
             summary={section.description}
             media={image ? (
               <img
-                src={image}
+                src={shopifyImageUrl(image, 1080)}
+                srcSet={responsiveSrcSet(image)}
+                sizes="(min-width: 768px) 50vw, 100vw"
                 alt={section.imageAlt || product?.featuredImage?.altText || product?.title || ""}
                 className="h-full w-full object-cover"
-                loading="lazy"
+                loading={priority ? "eager" : "lazy"}
+                decoding="async"
               />
             ) : <Container max="content">Product media unavailable</Container>}
             features={section.items.map((item, index) => ({
@@ -343,14 +420,36 @@ function LandingSection({
         </Section>
       );
     }
+    case "signature": {
+      // The parser guarantees the ID is registered; a missing renderer is a
+      // build error caught by signature-sections.test.tsx, so render nothing.
+      const Renderer = section.signature ? SIGNATURE_RENDERERS[section.signature] : undefined;
+      if (!Renderer) return null;
+      return (
+        <Renderer
+          section={section}
+          fields={section.fields ?? {}}
+          products={products}
+          collections={collections}
+          priority={priority}
+        />
+      );
+    }
   }
 }
 
 export function HomeSections(props: HomeSectionsProps): ReactNode {
   const layout = parseHomeLayout(props.settings.sections);
-  return layout.sections
-    .filter((section) => section.enabled)
-    .map((section) => (
-      <LandingSection key={section.id} {...props} section={section} />
-    ));
+  const sections = layout.sections.filter((section) => section.enabled);
+  return sections.map((section, index) => (
+    <SectionArt
+      key={section.id}
+      section={section}
+      previous={sections[index - 1]}
+      next={sections[index + 1]}
+      priority={index === 0}
+    >
+      <LandingSection {...props} section={section} index={index} />
+    </SectionArt>
+  ));
 }

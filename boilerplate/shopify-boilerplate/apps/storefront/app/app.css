@@ -12,8 +12,10 @@
  * It does NOT own the open/close MOTION or the body scroll lock — those are
  * app-owned and live here.
  *
- * Do NOT add web fonts or @theme font overrides here: the core tokens lock the
- * example typography to an Inter-first system stack (no network font request).
+ * Do NOT add web fonts or @theme font overrides here. Fonts are self-hosted
+ * from public/fonts and selected per store through the font_display/font_body
+ * settings (registry: packages/commerce-core/src/fonts.ts); root.tsx emits the
+ * @font-face rules and preloads only for the selected faces.
  */
 
 /* Drawer slide-in animation.
