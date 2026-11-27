@@ -13,6 +13,27 @@ if (!defined('ABSPATH')) {
 
 require_once __DIR__ . '/inc/storefront.php';
 
+/*
+ * Per-client signature layer (agency-owned art direction: fonts, SVG motifs,
+ * shape language, signature sections, decorative layers). Each client repository
+ * fills signature/ and declares it as agency_owned in context/design/editability.json.
+ * Merchant content rendered by signature sections still comes from admin-backed sources.
+ */
+if (is_readable(__DIR__ . '/signature/signature.php')) {
+    require_once __DIR__ . '/signature/signature.php';
+}
+
+function agency_signature_enqueue_style(): void {
+    $path = get_theme_file_path('/signature/signature.css');
+    if (!is_readable($path)) {
+        return;
+    }
+    wp_enqueue_style('agency-signature', get_theme_file_uri('/signature/signature.css'), ['agency-block-theme'], (string) filemtime($path));
+}
+
+add_action('wp_enqueue_scripts', 'agency_signature_enqueue_style', 20);
+add_action('enqueue_block_editor_assets', 'agency_signature_enqueue_style', 20);
+
 add_action('after_setup_theme', static function (): void {
     add_theme_support('wp-block-styles');
     add_theme_support('editor-styles');

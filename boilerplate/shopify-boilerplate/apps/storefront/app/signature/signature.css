@@ -1,0 +1,17 @@
+/* Per-client signature layer: agency-owned art direction.
+ *
+ * Each client repository replaces this file with its signature system:
+ * self-hosted display/text faces (@font-face pointing at public/signature/),
+ * font and shape token overrides, SVG motifs, organic dividers, marquees,
+ * stickers, colour-blocked cards and other decorative layers. Signature
+ * section components live next to this file in app/signature/.
+ *
+ * Declare every file here in context/design/editability.json under
+ * agency_owned (owner "agency", paths, rationale). These entries are exempt
+ * from the admin-editor gate, but must not carry copy, prices, reviews,
+ * ratings, stock/urgency claims, countdowns or signup success: signature
+ * sections render merchant content from admin-backed loaders.
+ *
+ * The starter ships this file empty. Leaving it empty for a client is a
+ * failing design outcome.
+ */
