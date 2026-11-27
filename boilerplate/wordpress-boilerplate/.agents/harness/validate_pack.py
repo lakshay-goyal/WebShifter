@@ -22,6 +22,16 @@ for p in skills:
 for p in (root/'.agents/harness').rglob('*.json'):
     try: json.loads(p.read_text())
     except ValueError as e: errors.append(str(p)+': '+str(e))
-if len(skills)!=19: errors.append('Expected 19 workflow skills, found '+str(len(skills)))
+if len(skills)!=20: errors.append('Expected 20 workflow skills, found '+str(len(skills)))
+# Boilerplate only: the theme baseline must match the shipped theme so client approvals diff against it.
+project=root/'context/project.json'
+if project.is_file() and str(json.loads(project.read_text()).get('client_id','')).endswith('-template'):
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('pack_design_record',root/'.agents/harness/design_record.py')
+    dr=importlib.util.module_from_spec(spec);spec.loader.exec_module(dr)
+    try:
+        drift=dr.theme_diff(root,dr.platform(root))['changed']
+        if drift: errors.append('theme baseline is stale ('+str(len(drift))+' files, e.g. '+drift[0]['path']+'); run: python3 .agents/harness/cli.py theme-baseline --write')
+    except ValueError as exc: errors.append(str(exc))
 print(json.dumps({'skills':len(skills),'outcome':'failed' if errors else 'passed','errors':errors},indent=2))
 raise SystemExit(bool(errors))

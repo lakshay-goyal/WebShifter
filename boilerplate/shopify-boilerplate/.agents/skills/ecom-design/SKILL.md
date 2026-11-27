@@ -36,11 +36,31 @@ composition, type role/scale, density, shape language, motion and imagery treatm
 A bold trait (saturated colour blocking, oversized display type, organic dividers)
 is a treatment to adopt, not trade dress to avoid.
 
+## Design in theme code, then stamp (required for approval)
+
+The deliverable of this stage is client theme code, not paperwork. Start from the
+direction the owner picked in [ecom-concept](../ecom-concept/SKILL.md). Build the
+**signature layer** in `apps/storefront/app/signature/`, `app/components/`, `app/tokens.css`/`app.css` and `packages/design-tokens/tokens.json`: display face, palette roles, shape language,
+motif, card treatment, hero scene and imagery treatment. Render it through
+the `/design-preview` route (`apps/storefront/app/routes/design-preview.tsx` + `app/design-preview/`; dev/preview only, 404 in production unless `DESIGN_PREVIEW=1`, always noindex). Mark every signature region's component `region: "signature"` (approach `custom` or `extend`) in the merged
+`context/design/design-record.json` (sections `design`, `quality_plan`,
+`readiness`; template `.agents/harness/templates/design-record.example.json`).
+Signature sources must exist at approval; they cannot stay planned.
+
+Then run `python3 .agents/harness/cli.py stamp-design` (add `--migrate` once if
+the client still has the deprecated client-design/quality-plan/build-readiness
+files). The CLI computes every source hash, the theme file diff against the
+boilerplate baseline, the preview file list and freshness fields, and prints the
+design-approval template. Do not hand-author hashes. Run the storefront (`bun run dev`) and open `/design-preview?direction=<id>&page=home|pdp`, show it to the owner,
+and write `context/evidence/quality/design-approval.json` from the template only
+after a real human approves. Approval is refused while the theme is identical
+to the boilerplate, while only preview files changed, or when the stamp is stale.
+
 Select one primary art direction from audience/genre, catalog and requirements; never average the references into a generic reskin. Name the primary reference/rationale and use secondary references only for documented compatible gaps. Choose distinct composition, typography, imagery, density and motion decisions—not merely new colors—with concrete responsive and reduced-motion behavior. Combine these choices with approved brand assets and actual catalog imagery. Read context/knowledge component/section entries and source. Reuse or configure utility regions; design signature regions as custom or extend work in the signature layer (DESIGN.md, "Signature system").
 
-Write context/design/brief.md, tokens.json, page-map.json, component-map.json and state-matrix.md. Map each composition to real Hydrogen/React variants, props, slots and semantic tokens; do not invent API names or assume web props work in Expo native adapters. Cover all selected web/admin/mobile surfaces with responsive layouts, keyboard/touch use, zoom, long content and loading/empty/error/stock/variant states. Define merchant-editable copy, images, labels, a small palette, section order/visibility and merchandising through ecom-admin-model; display type, motifs, shape language and signature sections are agency-owned. Do not bake moodboard pixels or client copy into JSX/CSS. Tokens in files are design specifications, not a substitute for dashboard-editable runtime values. If the library cannot carry the direction, specify a bounded parametric extension rather than reverting to the starter look.
+Keep context/design/brief.md, tokens.json, page-map.json, component-map.json and state-matrix.md short; they index the theme code, they do not replace it. Map each composition to real Hydrogen/React variants, props, slots and semantic tokens; do not invent API names or assume web props work in Expo native adapters. Cover all selected web/admin/mobile surfaces with responsive layouts, keyboard/touch use, zoom, long content and loading/empty/error/stock/variant states. Define merchant-editable copy, images, labels, a small palette, section order/visibility and merchandising through ecom-admin-model; display type, motifs, shape language and signature sections are agency-owned. Do not bake moodboard pixels or client copy into JSX/CSS. Tokens in files are design specifications, not a substitute for dashboard-editable runtime values. If the library cannot carry the direction, specify a bounded parametric extension rather than reverting to the starter look.
 
-Before generating the full page set, produce concrete desktop and mobile hero previews plus representative product and collection grid previews using the selected real variants, slots, tokens and client imagery. Obtain dated human approval of those key compositions and the primary direction before generating every remaining page; record exceptions and reapproval after direction changes. Do not self-certify approval. Preserve unresolved choices and evidence with the design artifacts. Figma is optional unless requested.
+Before generating the full page set, render concrete desktop and mobile hero, collection grid, product cards, PDP above-the-fold and cart summary in `/design-preview` using the selected real variants, slots, tokens and client imagery. Obtain dated human approval of those key compositions and the primary direction before generating every remaining page; record exceptions and reapproval after direction changes. Do not self-certify approval. Preserve unresolved choices and evidence with the design artifacts. Figma is optional unless requested.
 
 ## Client theme ownership
 
@@ -61,8 +81,8 @@ UI and states using the named evidence checks before delivery.
 
 ## Assets and client-specific composition
 
-Follow [THREE-INPUTS.md](../../harness/THREE-INPUTS.md) and compile
-`context/design/build-readiness.json` plus `asset-plan.md` from the three inputs.
+Follow [THREE-INPUTS.md](../../harness/THREE-INPUTS.md) and fill the
+`readiness` section of `context/design/design-record.json` plus `asset-plan.md` from the three inputs.
 Run `bun run harness:readiness` and report its launch blockers. Missing media permits
 labeled structural previews; it does not establish final art direction fidelity.
 Specify original scene layers, mobile crops, font licenses, product truth, generation
@@ -96,7 +116,7 @@ Keep it to one line, imperative mood, skill-scoped. Mention the key changed path
 Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
 contracts, evidence formats, platform-neutral rubric and current limitations.
 
-Create context/design/quality-plan.json before full-page generation: industry/audience-driven semantic colors, font roles/license/language/fallback plan, spacing/control sizes, image roles/crops, source-backed reference principles, exact route anatomy/content/state assertions and valid parameter contracts. Render actual mobile/desktop composition sheets using real content and media. Run `bun run harness:quality:plan`. A passed design checkpoint requires real dated human approval of the exact plan/previews; authorized reversible prototype work can continue with approval visibly pending.
+Fill the `quality_plan` section of context/design/design-record.json before full-page generation (stamp-design refreshes its hashes): industry/audience-driven semantic colors, font roles/license/language/fallback plan, spacing/control sizes, image roles/crops, source-backed reference principles, exact route anatomy/content/state assertions and valid parameter contracts. Render actual mobile/desktop composition sheets using real content and media. Run `bun run harness:quality:plan`. A passed design checkpoint requires real dated human approval of the exact plan/previews; authorized reversible prototype work can continue with approval visibly pending.
 
 For a redesign prompted by an existing benchmark or user correction, first map each
 reported defect to a route, viewport and observable acceptance check. Measure the

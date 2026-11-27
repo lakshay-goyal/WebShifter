@@ -79,8 +79,9 @@ class ReadinessTests(unittest.TestCase):
                 import inspect
                 stage=next((frame.frame.f_locals.get('stage') for frame in inspect.stack() if frame.function=='checkpoint'),None)
                 if launch and stage==target:
-                    record=module.h.read_json(root/'context/design/build-readiness.json')
-                    record['target']='prototype';module.h.atomic_json(root/'context/design/build-readiness.json',record)
+                    # The merged design record now carries readiness; legacy files are migrated.
+                    dr=module.h.design_record_module();record=dr.load_record(root)
+                    record['readiness']['target']='prototype';module.h.atomic_json(root/dr.RECORD,record)
                 return original(root,launch=launch)
             try:
                 with patch.object(module.h,'validate_build_readiness',side_effect=preview_at_target):

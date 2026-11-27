@@ -134,6 +134,7 @@ genuine organisational network.
 - Client-specific design and parametric reuse follow `.agents/harness/DESIGN.md`; run `bun run harness:design` and retain audience, brand differentiation and responsive/state evidence.
 
 - Three-input client builds follow `.agents/harness/THREE-INPUTS.md`. Use its `templates/guidelines.md`; derive asset-plan/build-readiness records rather than asking clients to author harness JSON. `harness:design` requires these outputs; verify/release reject prototype readiness and unresolved declared launch dependencies.
+- Design approval happens against running client theme code: `ecom-concept` (three previewed directions, owner pick) -> `ecom-design` (signature layer + design preview in the theme) -> `bun run harness:stamp-design` (CLI computes hashes, theme diff vs `.agents/harness/baseline/theme-baseline.json` and the approval template). The merged record is `context/design/design-record.json`. After changing boilerplate theme/storefront style files run `python3 .agents/harness/cli.py theme-baseline --write`.
 
 - Website references default to `context/assets/moodboard/references/urls.json`; follow `.agents/harness/REFERENCE-RESEARCH.md`. The agent visits every source, retains live HTML/CSS/rendered evidence and compiles `context/design/reference-design-system.html`; design gates validate URL coverage and hashes. Screenshots are optional client inputs.
 

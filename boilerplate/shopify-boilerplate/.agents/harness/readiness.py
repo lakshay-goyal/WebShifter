@@ -6,12 +6,16 @@ from pathlib import Path
 CAPABILITIES = {'catalog', 'payments', 'delivery', 'tax', 'policies', 'access', 'integrations'}
 
 
+def _design_record():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('harness_design_record', Path(__file__).with_name('design_record.py'))
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module); return module
+
+
 def validate(root, schema_errors, inside, read_json, launch=False):
     root = Path(root).resolve()
-    path = inside(root, 'context/design/build-readiness.json')
-    if not path.is_file():
-        raise ValueError('build-readiness.json required; derive it from intake, references and guidelines')
-    record = read_json(path)
+    # design-record.json `readiness` wins; legacy build-readiness.json is read for one version.
+    record = _design_record().section(root, 'readiness', read_json)
     errors = schema_errors(record, 'build-readiness')
     if errors:
         raise ValueError('; '.join(errors))

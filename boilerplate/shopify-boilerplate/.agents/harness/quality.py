@@ -8,7 +8,7 @@ import math
 import re
 from urllib.parse import urlparse
 
-PLAN = 'context/design/quality-plan.json'
+PLAN = 'context/design/quality-plan.json'  # deprecated; design-record.json quality_plan is preferred
 COVERAGE = 'context/catalog/coverage.json'
 OBSERVATIONS = 'context/evidence/quality/observations.json'
 REVIEW = 'context/evidence/quality/review.json'
@@ -174,9 +174,19 @@ def schema_check(value,schema,path='parameters'):
         need('maximum' not in schema or value<=schema['maximum'],'parameter above maximum: '+path)
     if typ=='string':need(len(value)>=schema.get('minLength',0),'parameter string too short: '+path)
 
+def design_record():
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('harness_design_record',Path(__file__).with_name('design_record.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+
+def load_plan(root):
+    """design-record.json quality_plan wins; legacy quality-plan.json is read for one version."""
+    return design_record().section(root,'quality_plan',read)
+
+def plan_hash(root):return design_record().section_hash(root,'quality_plan')
+
 def validate_plan(root,implemented=False,approved=False):
-    need((Path(root)/PLAN).is_file(),'quality-plan.json required before design acceptance; see QUALITY.md')
-    plan=read(Path(root)/PLAN);identity(root,plan)
+    plan=load_plan(root);identity(root,plan)
     pre=plan.get('preflight',{})
     for k in ['industry','positioning','locale','primary_direction','font_rationale','color_rationale']:
         need(text(pre.get(k)),'design preflight missing '+k)
@@ -266,7 +276,7 @@ def validate_plan(root,implemented=False,approved=False):
     if approved:
         approval_path=Path(root)/'context/evidence/quality/design-approval.json'
         need(approval_path.is_file(),'human design approval required for a passed design checkpoint')
-        approval(root,{'path':'context/evidence/quality/design-approval.json','sha256':digest(approval_path.read_bytes())},[digest((Path(root)/PLAN).read_bytes())])
+        approval(root,{'path':'context/evidence/quality/design-approval.json','sha256':digest(approval_path.read_bytes())},[plan_hash(root),*design_record().approval_subjects(root)])
     return plan
 
 
@@ -292,7 +302,7 @@ def contrast(a,b):
 def validate_observations(root,plan,source_fingerprint,input_fingerprint):
     path=Path(root)/OBSERVATIONS;need(path.is_file(),'quality browser observations required')
     record=read(path);identity(root,record);stamp(record)
-    need(record.get('plan_sha256')==digest((Path(root)/PLAN).read_bytes()),'browser quality plan hash is stale')
+    need(record.get('plan_sha256')==plan_hash(root),'browser quality plan hash is stale')
     need(record.get('source_fingerprint')==source_fingerprint and record.get('input_fingerprint')==input_fingerprint,'browser quality source/input fingerprint is stale')
     entries=record.get('entries',[]);keys=[(e.get('page'),e.get('width'),e.get('state')) for e in entries]
     needed={(p['path'],v['width'],state) for p in plan['pages'] for v in plan['viewports'] for state in p['states']}
@@ -340,7 +350,7 @@ def validate_observations(root,plan,source_fingerprint,input_fingerprint):
 def validate_review(root,plan,source_fingerprint,input_fingerprint):
     record=read(Path(root)/REVIEW);identity(root,record);stamp(record)
     need(record.get('source_fingerprint')==source_fingerprint and record.get('input_fingerprint')==input_fingerprint,'quality review source/input fingerprint is stale')
-    need(record.get('plan_sha256')==digest((Path(root)/PLAN).read_bytes()),'quality review plan is stale')
+    need(record.get('plan_sha256')==plan_hash(root),'quality review plan is stale')
     need(record.get('observations_sha256')==digest((Path(root)/OBSERVATIONS).read_bytes()),'quality review observations are stale')
     need(record.get('independent') is True and text(record.get('reviewer')),'independent quality reviewer required')
     need(record.get('outcome')=='passed' and record.get('open_blockers')==[],'quality review has unresolved blockers')

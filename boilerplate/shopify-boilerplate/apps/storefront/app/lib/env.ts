@@ -12,6 +12,8 @@ export type Env = {
   EMAIL_AUTOMATION_APP_URL?: string;
   EMAIL_AUTOMATION_BRIDGE_SECRET?: string;
   EMAIL_AUTOMATION_SHOP?: string;
+  /** "1" exposes /design-preview in a production build (private staging review); "0" disables it. */
+  DESIGN_PREVIEW?: string;
 };
 
 export const envContext = createContext<Env>();

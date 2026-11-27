@@ -1,0 +1,27 @@
+/*
+ * Design preview only (enqueued on the private design-preview page).
+ * Concept directions scope overrides with body.design-direction-<id>; express
+ * them with theme.json preset variables so the chosen direction can be promoted
+ * into theme.json/style.css unchanged. Do not ship shopper styles here.
+ */
+.is-design-preview .design-preview-banner {
+	background: var(--wp--preset--color--surface);
+	border-bottom: 1px solid var(--wp--preset--color--border);
+	padding-block: var(--wp--preset--spacing--20);
+}
+.is-design-preview .design-preview-placeholder {
+	border: 1px dashed var(--wp--preset--color--border-strong);
+	color: var(--wp--preset--color--muted);
+	padding: var(--wp--preset--spacing--30);
+}
+.is-design-preview .design-preview-label {
+	color: var(--wp--preset--color--muted);
+}
+.is-design-preview .is-design-preview-disabled .wp-block-button__link {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+/* Example direction scope (ecom-concept adds one block per direction):
+body.design-direction-a { --wp--preset--color--primary: var(--wp--preset--color--contrast); }
+*/

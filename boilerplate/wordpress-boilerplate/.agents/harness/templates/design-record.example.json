@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "client_id": "example-client",
+  "design": {
+    "audience": {
+      "summary": "Repeat buyers seeking detailed product information on mobile",
+      "sources": [
+        "context/intake/PRD.md#audience"
+      ],
+      "gender": {
+        "relevance": "unknown",
+        "target": "Not supplied",
+        "rationale": "Keep inclusive defaults; validate any gender-related preference through client research rather than guessing colors or layouts",
+        "evidence": [
+          "context/questions.md#target-audience"
+        ]
+      }
+    },
+    "direction": {
+      "name": "Information-led catalog",
+      "rationale": "Support comparison and informed purchase",
+      "baseline_comparison": "Compared with starter: prioritize specifications and compact comparisons over a promotional hero",
+      "decisions": [
+        {
+          "dimension": "composition",
+          "choice": "Information before promotional sections",
+          "requirement_ids": [
+            "R1"
+          ],
+          "rationale": "Buyers compare technical details"
+        },
+        {
+          "dimension": "typography",
+          "choice": "Readable body type with tabular product data",
+          "requirement_ids": [
+            "R1"
+          ],
+          "rationale": "Supports comparison at mobile widths"
+        },
+        {
+          "dimension": "imagery",
+          "choice": "Licensed detail crops paired with annotated specification callouts rather than reference artwork",
+          "requirement_ids": [
+            "R1"
+          ],
+          "rationale": "Makes construction and fit details inspectable"
+        },
+        {
+          "dimension": "density",
+          "choice": "Compact product specifications with progressive disclosure for secondary content",
+          "requirement_ids": [
+            "R1"
+          ],
+          "rationale": "Keeps comparisons scannable without hiding essential facts"
+        },
+        {
+          "dimension": "motion",
+          "choice": "No ambient hero motion; short state transitions with reduced-motion equivalence",
+          "requirement_ids": [
+            "R1"
+          ],
+          "rationale": "Keeps attention on product evidence and preserves accessibility"
+        }
+      ],
+      "concept_id": "b"
+    },
+    "signature_system": {
+      "primary_exemplar": "403debe2006672d6f71a4b275a9c394d (product-code pill system, bento product/use pairs) plus the leader-line fact callouts from 801b436f6240869fb6c804178fb7bfb4; see ART-DIRECTION.md",
+      "choices": [
+        {
+          "element": "display_face",
+          "value": "Archivo Expanded 800 at clamp(3rem, 8vw, 7.5rem) for hero and range titles; JetBrains Mono 500 for model codes and specification values",
+          "surfaces": [
+            "home",
+            "collection",
+            "pdp",
+            "404"
+          ],
+          "rationale": "Expanded display type reads as engineered; mono codes support exact comparison"
+        },
+        {
+          "element": "palette_roles",
+          "value": "canvas #F2F0EA; ink #111111; signal #FF4F1F full-bleed specification bands and callouts; blueprint #1F3B73 comparison surface; plinth #D9D4C7 product stage",
+          "surfaces": [
+            "global"
+          ],
+          "rationale": "One saturated signal colour owns surfaces, not only buttons; blueprint marks comparison zones"
+        },
+        {
+          "element": "shape_language",
+          "value": "4px corners with a 24px 45-degree clipped top-right corner on cards, panels and buttons; 2px ink rules as a specification-sheet grid",
+          "surfaces": [
+            "global"
+          ],
+          "rationale": "A technical-drawing silhouette distinguishes the store from rounded starter cards"
+        },
+        {
+          "element": "recurring_motif",
+          "value": "Numbered orange 28px circle callouts with leader lines pointing to real product features",
+          "surfaces": [
+            "home",
+            "collection",
+            "pdp",
+            "about"
+          ],
+          "rationale": "Makes the comparison facts buyers need visible as the brand device"
+        },
+        {
+          "element": "card_treatment",
+          "value": "Licensed product cut-out on #D9D4C7 plinth tile with clipped corner, mono model-code chip and three real attributes in a mono strip",
+          "surfaces": [
+            "home",
+            "collection",
+            "search",
+            "cart"
+          ],
+          "rationale": "Comparable facts on every card without opening each product"
+        },
+        {
+          "element": "hero_scene",
+          "value": "One product cut-out at 120% scale crossing the expanded headline, with three numbered callouts to real features",
+          "surfaces": [
+            "home"
+          ],
+          "rationale": "Leads with the product's evidence instead of a promotional lifestyle photo"
+        }
+      ]
+    },
+    "components": [
+      {
+        "id": "product-card",
+        "source": "REPLACE_WITH_PLATFORM_COMPONENT_SOURCE",
+        "approach": "configure",
+        "parameters": {
+          "variant": "horizontal"
+        },
+        "token_bindings": {},
+        "rationale": "Prioritize product information",
+        "region": "utility"
+      },
+      {
+        "id": "signature-hero-scene",
+        "source": "wordpress/themes/agency-block-theme/patterns/signature-hero.php",
+        "approach": "custom",
+        "parameters": {
+          "scene": "REPLACE with the approved hero scene variant"
+        },
+        "token_bindings": {},
+        "rationale": "REPLACE: the signature region this client theme code owns; it must exist before approval",
+        "region": "signature"
+      }
+    ],
+    "responsive": [
+      "mobile",
+      "desktop"
+    ],
+    "states": [
+      "default",
+      "loading",
+      "empty",
+      "error",
+      "focus",
+      "disabled"
+    ],
+    "wireframes": {
+      "status": "not_needed",
+      "rationale": "Proven shopping structure; document uncertain flows separately"
+    },
+    "figma": {
+      "status": "not_requested",
+      "reference": "context/design/brief.md",
+      "rationale": "Example only; if requested include approved desktop/mobile screens, key journey and exception states"
+    }
+  },
+  "quality_plan": {
+    "preflight": {
+      "industry": "REPLACE with client industry",
+      "positioning": "REPLACE with client positioning",
+      "locale": "REPLACE with client locale",
+      "audience_jobs": [
+        "REPLACE with source-backed buying or service tasks"
+      ],
+      "primary_direction": "REPLACE with client primary_direction",
+      "font_rationale": "REPLACE with client font_rationale",
+      "color_rationale": "REPLACE with client color_rationale",
+      "sources": [
+        {
+          "path": "context/intake/guidelines.md",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      ],
+      "colors": {
+        "canvas": "#ffffff",
+        "surface": "#ffffff",
+        "ink": "#17231d",
+        "muted": "#46554c",
+        "action": "#126747",
+        "action_hover": "#0b5239",
+        "focus": "#295c85",
+        "danger": "#b42318",
+        "disabled": "#657168"
+      },
+      "typography": {
+        "display": {
+          "family": "system-ui",
+          "fallback": "sans-serif",
+          "license_or_system_basis": "REPLACE with font license/language/load plan or justified system font usage",
+          "weight": 400,
+          "line_height": 1.5,
+          "mobile": 16,
+          "desktop": 16
+        },
+        "body": {
+          "family": "system-ui",
+          "fallback": "sans-serif",
+          "license_or_system_basis": "REPLACE with font license/language/load plan or justified system font usage",
+          "weight": 400,
+          "line_height": 1.5,
+          "mobile": 16,
+          "desktop": 16
+        },
+        "label": {
+          "family": "system-ui",
+          "fallback": "sans-serif",
+          "license_or_system_basis": "REPLACE with font license/language/load plan or justified system font usage",
+          "weight": 400,
+          "line_height": 1.5,
+          "mobile": 16,
+          "desktop": 16
+        },
+        "code": {
+          "family": "system-ui",
+          "fallback": "sans-serif",
+          "license_or_system_basis": "REPLACE with font license/language/load plan or justified system font usage",
+          "weight": 400,
+          "line_height": 1.5,
+          "mobile": 16,
+          "desktop": 16
+        }
+      },
+      "spacing": [
+        8,
+        16,
+        24,
+        40
+      ],
+      "control_height": 44,
+      "control_tolerance": 2,
+      "normal_text_contrast": 4.5,
+      "large_text_contrast": 3
+    },
+    "viewports": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "previews": [
+      {
+        "width": 390,
+        "screenshot": {
+          "path": "context/evidence/quality/design-390.png",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      },
+      {
+        "width": 1440,
+        "screenshot": {
+          "path": "context/evidence/quality/design-1440.png",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      }
+    ],
+    "reference_principles": [],
+    "categories": {
+      "references": {
+        "applicable": true
+      },
+      "brand": {
+        "applicable": true
+      },
+      "home": {
+        "applicable": true
+      },
+      "discovery": {
+        "applicable": true
+      },
+      "product": {
+        "applicable": true
+      },
+      "media": {
+        "applicable": true
+      },
+      "content": {
+        "applicable": true
+      },
+      "responsive": {
+        "applicable": true
+      },
+      "behavior": {
+        "applicable": true
+      },
+      "editability": {
+        "applicable": true
+      }
+    },
+    "components": [
+      {
+        "id": "client-composition",
+        "source": "REPLACE_WITH_ACTUAL_COMPONENT.tsx",
+        "parameter_contract": {
+          "path": "context/design/component-parameters.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        },
+        "parameters": {},
+        "contract_check": {
+          "path": "context/evidence/quality/parameter-check.json",
+          "sha256": "REPLACE_WITH_ACTUAL_HASH"
+        }
+      }
+    ],
+    "pages": [
+      {
+        "path": "/",
+        "kind": "home",
+        "goal": "REPLACE with the customer task for this route",
+        "requirement_ids": [
+          "R1"
+        ],
+        "states": [
+          "default",
+          "focus"
+        ],
+        "control_groups": [],
+        "sections": [
+          {
+            "id": "discovery",
+            "role": "discovery",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific discovery job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "hero",
+            "role": "hero",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific hero job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "next_action",
+            "role": "next_action",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific next_action job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          }
+        ],
+        "assertions": [
+          {
+            "id": "home-heading",
+            "kind": "heading",
+            "expected": "REPLACE with expected rendered heading"
+          }
+        ]
+      },
+      {
+        "path": "/collections/:handle",
+        "kind": "listing",
+        "goal": "REPLACE with the customer task for this route",
+        "requirement_ids": [
+          "R1"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "focus"
+        ],
+        "control_groups": [],
+        "sections": [
+          {
+            "id": "empty",
+            "role": "empty",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific empty job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "filters",
+            "role": "filters",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific filters job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "results",
+            "role": "results",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific results job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "sort",
+            "role": "sort",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific sort job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          }
+        ],
+        "assertions": [
+          {
+            "id": "listing-heading",
+            "kind": "heading",
+            "expected": "REPLACE with expected rendered heading"
+          }
+        ]
+      },
+      {
+        "path": "/products/:handle",
+        "kind": "product",
+        "goal": "REPLACE with the customer task for this route",
+        "requirement_ids": [
+          "R1"
+        ],
+        "states": [
+          "default",
+          "focus",
+          "unavailable"
+        ],
+        "control_groups": [],
+        "sections": [
+          {
+            "id": "details",
+            "role": "details",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific details job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "media",
+            "role": "media",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific media job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "next_action",
+            "role": "next_action",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific next_action job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "summary",
+            "role": "summary",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific summary job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          }
+        ],
+        "assertions": [
+          {
+            "id": "product-heading",
+            "kind": "heading",
+            "expected": "REPLACE with expected rendered heading"
+          }
+        ],
+        "adapter_modes": [
+          "fixture",
+          "live"
+        ]
+      },
+      {
+        "path": "/pages/:handle",
+        "kind": "article",
+        "goal": "REPLACE with the customer task for this route",
+        "requirement_ids": [
+          "R1"
+        ],
+        "states": [
+          "default",
+          "focus",
+          "long_content"
+        ],
+        "control_groups": [],
+        "sections": [
+          {
+            "id": "introduction",
+            "role": "introduction",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific introduction job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "next_action",
+            "role": "next_action",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific next_action job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "sections",
+            "role": "sections",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific sections job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          }
+        ],
+        "assertions": [
+          {
+            "id": "article-heading",
+            "kind": "heading",
+            "expected": "REPLACE with expected rendered heading"
+          }
+        ],
+        "content_mode": "full_body"
+      },
+      {
+        "path": "/contact",
+        "kind": "form",
+        "goal": "REPLACE with the customer task for this route",
+        "requirement_ids": [
+          "R1"
+        ],
+        "states": [
+          "default",
+          "error",
+          "focus"
+        ],
+        "control_groups": [],
+        "sections": [
+          {
+            "id": "feedback",
+            "role": "feedback",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific feedback job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "form",
+            "role": "form",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific form job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "introduction",
+            "role": "introduction",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific introduction job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          }
+        ],
+        "assertions": [
+          {
+            "id": "form-heading",
+            "kind": "heading",
+            "expected": "REPLACE with expected rendered heading"
+          }
+        ]
+      },
+      {
+        "path": "/cart",
+        "kind": "cart",
+        "goal": "REPLACE with the customer task for this route",
+        "requirement_ids": [
+          "R1"
+        ],
+        "states": [
+          "default",
+          "empty",
+          "error",
+          "focus"
+        ],
+        "control_groups": [],
+        "sections": [
+          {
+            "id": "empty",
+            "role": "empty",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific empty job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "lines",
+            "role": "lines",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific lines job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          },
+          {
+            "id": "summary",
+            "role": "summary",
+            "component_id": "client-composition",
+            "purpose": "REPLACE with route-specific summary job",
+            "content_requirements": [
+              "REPLACE with actual source-backed content required to complete this task"
+            ]
+          }
+        ],
+        "assertions": [
+          {
+            "id": "cart-heading",
+            "kind": "heading",
+            "expected": "REPLACE with expected rendered heading"
+          }
+        ]
+      }
+    ]
+  },
+  "readiness": {
+    "target": "prototype",
+    "implementation": "wordpress_native",
+    "inputs": {
+      "business": [
+        {
+          "path": "context/intake/business.md",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "guidelines": {
+        "path": "context/intake/guidelines.md",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "assets": [
+      {
+        "id": "hero-product-cutout",
+        "purpose": "Original hero product media; desktop and mobile crops defined in the asset plan",
+        "kind": "product",
+        "status": "missing",
+        "rights": "unknown",
+        "generation": "forbidden",
+        "blocks_launch": true
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "access",
+        "status": "missing",
+        "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+        "blocks_launch": true
+      },
+      {
+        "id": "catalog",
+        "status": "missing",
+        "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+        "blocks_launch": true
+      },
+      {
+        "id": "delivery",
+        "status": "missing",
+        "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+        "blocks_launch": true
+      },
+      {
+        "id": "integrations",
+        "status": "missing",
+        "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+        "blocks_launch": true
+      },
+      {
+        "id": "payments",
+        "status": "missing",
+        "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+        "blocks_launch": true
+      },
+      {
+        "id": "policies",
+        "status": "missing",
+        "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+        "blocks_launch": true
+      },
+      {
+        "id": "tax",
+        "status": "missing",
+        "basis": "Replace with intake evidence or a justified not_required decision; do not invent readiness",
+        "blocks_launch": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "launch-model",
+        "statement": "Confirm direct purchase versus quote/deposit workflow",
+        "status": "proposed",
+        "basis": "Unanswered business workflow; link a stable question ID",
+        "blocks_launch": true
+      }
+    ]
+  }
+}

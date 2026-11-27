@@ -36,7 +36,7 @@ def seed_quality(root,h,complete=True):
 
 
 def refresh_quality_evidence(root,h):
-    q=h.quality_module();plan=q.read(root/q.PLAN);client=plan['client_id'];source=h.fingerprint(root);inputs=h.input_fingerprint(root)
+    q=h.quality_module();plan=q.load_plan(root);client=plan['client_id'];source=h.fingerprint(root);inputs=h.input_fingerprint(root)
     def put(path,v):h.atomic_json(root/path,v);return {'path':path,'sha256':h.digest((root/path).read_bytes())}
     entries=[]
     for page in plan['pages']:
@@ -46,5 +46,5 @@ def refresh_quality_evidence(root,h):
                 dom=put('context/evidence/quality/'+name+'.json',{'source_fingerprint':source,'url':'https://example.invalid/sample','viewport':v,'document_width':v['width'],'text':'Synthetic title service information contact','headings':[{'text':'Synthetic title','level':1}],'media_roles':[],'media_source_hashes':[],'regions':{},'control_groups':{'actions':[48,48]},'color_pairs':[{'kind':'normal','foreground':'#17231d','background':'#ffffff'}],'fonts':{role:'system-ui, sans-serif' for role in ['display','body','label']},'broken_images':[],'overflowing_images':[]})
                 interaction=put('context/evidence/quality/'+name+'-interaction.json',{'recorded_at':h.now(),'state':state,'action':'Synthetic fixture action','observed':'Synthetic fixture observation; no browser claim','outcome':'passed'})
                 entries.append({'page':page['path'],'width':v['width'],'state':state,'dom':dom,'screenshot':next(x['screenshot'] for x in plan['previews'] if x['width']==v['width']),'interaction':interaction})
-    obs=put(q.OBSERVATIONS,{'schema_version':1,'client_id':client,'recorded_at':h.now(),'plan_sha256':h.digest((root/q.PLAN).read_bytes()),'source_fingerprint':source,'input_fingerprint':inputs,'entries':entries})
-    put(q.REVIEW,{'schema_version':1,'client_id':client,'recorded_at':h.now(),'plan_sha256':h.digest((root/q.PLAN).read_bytes()),'observations_sha256':obs['sha256'],'source_fingerprint':source,'input_fingerprint':inputs,'independent':True,'reviewer':'Synthetic independent protocol reviewer, not a human UI review','outcome':'passed','open_blockers':[],'scores':[{'category':k,'score':3.5,'rationale':'Synthetic fixture assertion','evidence':[obs]} for k,v in plan['categories'].items() if v['applicable']],'checks':{k:{'outcome':'passed','evidence':[obs]} for k in ['reference_match','content_completeness','keyboard_focus_zoom','media_accuracy','adapter_parity','admin_propagation']}})
+    obs=put(q.OBSERVATIONS,{'schema_version':1,'client_id':client,'recorded_at':h.now(),'plan_sha256':q.plan_hash(root),'source_fingerprint':source,'input_fingerprint':inputs,'entries':entries})
+    put(q.REVIEW,{'schema_version':1,'client_id':client,'recorded_at':h.now(),'plan_sha256':q.plan_hash(root),'observations_sha256':obs['sha256'],'source_fingerprint':source,'input_fingerprint':inputs,'independent':True,'reviewer':'Synthetic independent protocol reviewer, not a human UI review','outcome':'passed','open_blockers':[],'scores':[{'category':k,'score':3.5,'rationale':'Synthetic fixture assertion','evidence':[obs]} for k,v in plan['categories'].items() if v['applicable']],'checks':{k:{'outcome':'passed','evidence':[obs]} for k in ['reference_match','content_completeness','keyboard_focus_zoom','media_accuracy','adapter_parity','admin_propagation']}})

@@ -36,13 +36,33 @@ composition, type role/scale, density, shape language, motion and imagery treatm
 A bold trait (saturated colour blocking, oversized display type, organic dividers)
 is a treatment to adopt, not trade dress to avoid.
 
-Select one primary art direction from PRD audience/genre, actual product assets and requirements; never average the references into a generic reskin. Name the primary reference/rationale and use secondary references only for documented compatible gaps. Choose distinct composition, typography, imagery, density and motion decisions—not merely new colors—with concrete responsive and reduced-motion behavior. Produce `context/design/brief.md`, `tokens.json`, `page-map.json`, `component-map.json` and `state-matrix.md`.
+## Design in theme code, then stamp (required for approval)
+
+The deliverable of this stage is client theme code, not paperwork. Start from the
+direction the owner picked in [ecom-concept](../ecom-concept/SKILL.md). Build the
+**signature layer** in `wordpress/themes/<theme>/` (theme.json, style.css, parts, templates, patterns, assets): display face, palette roles, shape language,
+motif, card treatment, hero scene and imagery treatment. Render it through
+the `design-preview` pattern category (`patterns/design-preview-*.php`, `inc/design-preview.php`, `assets/design-preview.css`) rendered on the private page created by `bun run wp -- agency-theme design-preview` (always noindex). Mark every signature region's component `region: "signature"` (approach `custom` or `extend`) in the merged
+`context/design/design-record.json` (sections `design`, `quality_plan`,
+`readiness`; template `.agents/harness/templates/design-record.example.json`).
+Signature sources must exist at approval; they cannot stay planned.
+
+Then run `python3 .agents/harness/cli.py stamp-design` (add `--migrate` once if
+the client still has the deprecated client-design/quality-plan/build-readiness
+files). The CLI computes every source hash, the theme file diff against the
+boilerplate baseline, the preview file list and freshness fields, and prints the
+design-approval template. Do not hand-author hashes. Create the private page with `bun run wp -- agency-theme design-preview` and open it as an editor with `?design-direction=<id>`, show it to the owner,
+and write `context/evidence/quality/design-approval.json` from the template only
+after a real human approves. Approval is refused while the theme is identical
+to the boilerplate, while only preview files changed, or when the stamp is stale.
+
+Select one primary art direction from PRD audience/genre, actual product assets and requirements; never average the references into a generic reskin. Name the primary reference/rationale and use secondary references only for documented compatible gaps. Choose distinct composition, typography, imagery, density and motion decisions—not merely new colors—with concrete responsive and reduced-motion behavior. Keep `context/design/brief.md`, `tokens.json`, `page-map.json`, `component-map.json` and `state-matrix.md` short; they index the theme code, they do not replace it.
 
 Retrieve matching component and section entries from the generated registry before inspecting owning code. Compose `agency-ui/*` and live `agency-storefront/*` blocks; preserve native Woo cart/checkout. Map compositions to actual block variations, attributes, PHP/template slots, block supports and semantic tokens; do not invent controls or copy React prop names into WordPress adapters. Define mobile/tablet/desktop layouts, fluid text/image behavior, keyboard/touch interactions and loading/empty/error/validation/out-of-stock states. Identify merchant-editable copy, media, section order/visibility and small-palette controls through Site Editor or custom inspector/settings UI; display type, motifs, shape language and signature sections are agency-owned. If existing parameters cannot carry the primary direction, specify a bounded parametric module/theme extension instead of reverting to a generic starter composition.
 
 Generate client token fragments with packages/design-tokens, pass the client fragment explicitly via --tokens to apply-theme.mjs, and inspect actual Site Editor overrides. Static tokens are defaults; client-editable changes must persist and propagate at runtime. A redesign cannot require a code deployment for routine content or palette edits.
 
-Before generating the full page set, produce concrete desktop and mobile hero previews plus representative product and collection grid previews using the selected real variations, attributes, slots, tokens and client imagery. Obtain dated human approval of those key compositions and the primary direction before generating every remaining page; record exceptions and reapproval after direction changes. Do not self-certify approval. Use Figma when requested, with review status recorded.
+Before generating the full page set, render concrete desktop and mobile hero, collection, product card and PDP above-the-fold compositions through the `design-preview` patterns using the selected real variations, attributes, slots, tokens and client imagery. Obtain dated human approval of those key compositions and the primary direction before generating every remaining page; record exceptions and reapproval after direction changes. Do not self-certify approval. Use Figma when requested, with review status recorded.
 
 ## Client theme ownership
 
@@ -62,8 +82,8 @@ UI and states using the named evidence checks before delivery.
 
 ## Assets and client-specific composition
 
-Follow [THREE-INPUTS.md](../../harness/THREE-INPUTS.md) and compile
-`context/design/build-readiness.json` plus `asset-plan.md` from the three inputs.
+Follow [THREE-INPUTS.md](../../harness/THREE-INPUTS.md) and fill the
+`readiness` section of `context/design/design-record.json` plus `asset-plan.md` from the three inputs.
 Run `bun run harness:readiness` and report its launch blockers. Missing media permits
 labeled structural previews; it does not establish final art direction fidelity.
 Specify original scene layers, mobile crops, font licenses, product truth, generation
@@ -97,7 +117,7 @@ Keep it to one line, imperative mood, skill-scoped. Mention the key changed path
 Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
 contracts, evidence formats, platform-neutral rubric and current limitations.
 
-Create context/design/quality-plan.json before full-page generation: industry/audience-driven semantic colors, font roles/license/language/fallback plan, spacing/control sizes, image roles/crops, source-backed reference principles, exact route anatomy/content/state assertions and valid parameter contracts. Render actual mobile/desktop composition sheets using real content and media. Run `bun run harness:quality:plan`. A passed design checkpoint requires real dated human approval of the exact plan/previews; authorized reversible prototype work can continue with approval visibly pending.
+Fill the `quality_plan` section of context/design/design-record.json before full-page generation (stamp-design refreshes its hashes): industry/audience-driven semantic colors, font roles/license/language/fallback plan, spacing/control sizes, image roles/crops, source-backed reference principles, exact route anatomy/content/state assertions and valid parameter contracts. Render actual mobile/desktop composition sheets using real content and media. Run `bun run harness:quality:plan`. A passed design checkpoint requires real dated human approval of the exact plan/previews; authorized reversible prototype work can continue with approval visibly pending.
 
 For a redesign prompted by an existing benchmark or user correction, first map each
 reported defect to a route, viewport and observable acceptance check. Measure the

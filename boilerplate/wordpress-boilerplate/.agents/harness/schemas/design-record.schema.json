@@ -1,0 +1,760 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Merged client design record: design direction, quality plan and build readiness, plus CLI-stamped signature/preview evidence",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "client_id",
+    "design",
+    "quality_plan",
+    "readiness"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "client_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "design": {
+      "type": "object",
+      "required": [
+        "audience",
+        "direction",
+        "signature_system",
+        "components",
+        "responsive",
+        "states",
+        "wireframes",
+        "figma"
+      ],
+      "properties": {
+        "audience": {
+          "type": "object",
+          "required": [
+            "summary",
+            "sources",
+            "gender"
+          ],
+          "properties": {
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "sources": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "gender": {
+              "type": "object",
+              "required": [
+                "relevance",
+                "target",
+                "rationale",
+                "evidence"
+              ],
+              "properties": {
+                "relevance": {
+                  "enum": [
+                    "relevant",
+                    "not_relevant",
+                    "unknown"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "direction": {
+          "type": "object",
+          "required": [
+            "name",
+            "rationale",
+            "baseline_comparison",
+            "decisions"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "baseline_comparison": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decisions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "dimension",
+                  "choice",
+                  "requirement_ids",
+                  "rationale"
+                ],
+                "properties": {
+                  "dimension": {
+                    "enum": [
+                      "color",
+                      "typography",
+                      "composition",
+                      "imagery",
+                      "density",
+                      "motion",
+                      "content",
+                      "interaction"
+                    ]
+                  },
+                  "choice": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "requirement_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            },
+            "concept_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "signature_system": {
+          "type": "object",
+          "required": [
+            "primary_exemplar",
+            "choices"
+          ],
+          "properties": {
+            "primary_exemplar": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "choices": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "type": "object",
+                "required": [
+                  "element",
+                  "value",
+                  "surfaces",
+                  "rationale"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "element": {
+                    "enum": [
+                      "display_face",
+                      "palette_roles",
+                      "shape_language",
+                      "recurring_motif",
+                      "card_treatment",
+                      "hero_scene",
+                      "imagery_treatment",
+                      "motion_personality"
+                    ]
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "surfaces": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "home",
+                        "collection",
+                        "pdp",
+                        "cart",
+                        "about",
+                        "search",
+                        "404",
+                        "global"
+                      ]
+                    }
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "source",
+              "approach",
+              "parameters",
+              "token_bindings",
+              "rationale"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "approach": {
+                "enum": [
+                  "reuse",
+                  "configure",
+                  "extend",
+                  "custom"
+                ]
+              },
+              "region": {
+                "enum": [
+                  "signature",
+                  "utility"
+                ],
+                "description": "signature regions carry the client's art direction and must be custom or extend; utility regions (cart, filters, account, forms) may reuse or configure. At least one signature region is required."
+              },
+              "parameters": {
+                "type": "object",
+                "minProperties": 1
+              },
+              "token_bindings": {
+                "type": "object"
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "signature": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "responsive": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "wireframes": {
+          "type": "object",
+          "required": [
+            "status",
+            "rationale"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "included",
+                "not_needed"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "figma": {
+          "type": "object",
+          "required": [
+            "status",
+            "reference",
+            "rationale"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "requested",
+                "not_requested",
+                "included"
+              ]
+            },
+            "reference": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "quality_plan": {
+      "type": "object",
+      "required": [
+        "preflight",
+        "viewports",
+        "previews",
+        "pages",
+        "components",
+        "categories"
+      ],
+      "properties": {
+        "preflight": {
+          "type": "object"
+        },
+        "viewports": {
+          "type": "array",
+          "minItems": 2
+        },
+        "previews": {
+          "type": "array"
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1
+        },
+        "components": {
+          "type": "array",
+          "minItems": 1
+        },
+        "categories": {
+          "type": "object"
+        },
+        "reference_principles": {
+          "type": "array"
+        }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "required": [
+        "target",
+        "implementation",
+        "inputs",
+        "assets",
+        "capabilities",
+        "assumptions"
+      ],
+      "properties": {
+        "target": {
+          "enum": [
+            "prototype",
+            "production"
+          ]
+        },
+        "implementation": {
+          "enum": [
+            "hydrogen_typescript",
+            "wordpress_native",
+            "wordpress_headless_typescript"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "business",
+            "guidelines"
+          ],
+          "properties": {
+            "business": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "guidelines": {
+              "type": "object",
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "purpose",
+              "kind",
+              "status",
+              "rights",
+              "generation",
+              "blocks_launch"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "kind": {
+                "enum": [
+                  "product",
+                  "brand",
+                  "editorial",
+                  "decorative",
+                  "font"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "missing",
+                  "placeholder",
+                  "ready"
+                ]
+              },
+              "rights": {
+                "enum": [
+                  "unknown",
+                  "reference_only",
+                  "approved"
+                ]
+              },
+              "generation": {
+                "enum": [
+                  "permitted",
+                  "forbidden",
+                  "undecided"
+                ]
+              },
+              "blocks_launch": {
+                "type": "boolean"
+              },
+              "source": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "approval": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "basis",
+              "blocks_launch"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "status": {
+                "enum": [
+                  "ready",
+                  "missing",
+                  "not_required"
+                ]
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "blocks_launch": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 7
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "statement",
+              "status",
+              "basis",
+              "blocks_launch"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "status": {
+                "enum": [
+                  "proposed",
+                  "confirmed"
+                ]
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "blocks_launch": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "baseline_sha256",
+        "changed"
+      ],
+      "properties": {
+        "baseline_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "changed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "change",
+              "layer"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "change": {
+                "enum": [
+                  "added",
+                  "modified",
+                  "removed"
+                ]
+              },
+              "layer": {
+                "enum": [
+                  "signature",
+                  "preview"
+                ]
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "preview": {
+      "type": "object",
+      "required": [
+        "route",
+        "files"
+      ],
+      "properties": {
+        "route": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "stamp": {
+      "type": "object",
+      "required": [
+        "recorded_at",
+        "command",
+        "refreshed"
+      ],
+      "properties": {
+        "recorded_at": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "refreshed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

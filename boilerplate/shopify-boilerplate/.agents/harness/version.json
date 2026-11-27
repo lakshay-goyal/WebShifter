@@ -1,5 +1,5 @@
 {
-  "version": "2.5.1",
+  "version": "2.6.0",
   "minimum_python": "3.10",
   "supported_os": [
     "macOS",
@@ -35,6 +35,9 @@
     "QUALITY.md",
     "browser_observer.js",
     "templates/quality-plan.example.json",
-    "templates/quality-review.example.json"
+    "templates/quality-review.example.json",
+    "design_record.py",
+    "schemas/design-record.schema.json",
+    "schemas/concept.schema.json"
   ]
 }

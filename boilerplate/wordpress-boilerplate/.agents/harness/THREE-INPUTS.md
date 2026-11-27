@@ -149,3 +149,7 @@ Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
 certify the design. Keep prototype progress, genuine design approval, observed UI
 quality and real commercial launch as separate claims. Existing clients must
 reconcile these new contracts; do not copy template/client-private evidence.
+
+Since 2.6 the generated readiness plan is the `readiness` section of
+`context/design/design-record.json`; standalone `build-readiness.json` is still read
+for one version.

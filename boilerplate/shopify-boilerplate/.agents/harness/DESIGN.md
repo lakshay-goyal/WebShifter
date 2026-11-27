@@ -64,8 +64,9 @@ every motion a purpose and a reduced-motion equivalent. Human review judges
 originality, boldness, direction coherence and audience fit; JSON validation and
 reference counts do not.
 
-Write `context/design/client-design.json` using the worked example in
-`.agents/harness/templates/client-design.example.json`. Replace every example
+Write the `design` section of `context/design/design-record.json` using the worked
+example in `.agents/harness/templates/design-record.example.json` (the deprecated
+standalone `client-design.json` is still read for one version). Replace every example
 value with client facts. It is not automatically copied into client context.
 Also write brief.md, tokens.json, page-map.json, component-map.json and
 state-matrix.md, plus the conditional reference-observations.json above. Map every
@@ -81,7 +82,9 @@ account, forms, legal), and even there the signature tokens and motifs still app
 Never silently flatten the direction into a default.
 The machine-readable contract records selected reusable component families;
 component-map.json records full compositions and adapter differences. New custom
-component sources may be planned at design time; they must exist by implementation.
+component sources may be planned at design time and must exist by implementation,
+except for signature regions (`region: "signature"`): their sources must exist as client
+theme code before approval (see Design-to-code approval below).
 
 ## Signature system
 
@@ -253,3 +256,44 @@ Passed checkpoints enforce these outputs; hashes and unit passes alone cannot
 certify the design. Keep prototype progress, genuine design approval, observed UI
 quality and real commercial launch as separate claims. Existing clients must
 reconcile these new contracts; do not copy template/client-private evidence.
+
+## Design-to-code approval (2.6)
+
+The design stage is approved against running code in the client theme. Paperwork
+alone cannot pass it.
+
+- **Concept first.** `ecom-concept` builds three directions as switchable home and
+  PDP variants of the design preview. Each names its signature system (display
+  face, palette roles, shape language, motif, card treatment, hero scene, imagery
+  treatment), and every pair differs on at least 4 axes. The owner's pick is
+  recorded in `context/design/concept.json` with a human approval
+  (`cli.py validate-concept`).
+- **One design record.** `context/design/design-record.json` merges the former
+  `client-design.json`, `quality-plan.json` and `build-readiness.json` into the
+  sections `design`, `quality_plan` and `readiness`
+  (`schemas/design-record.schema.json`). For this version the validators still
+  read the three legacy files when the merged record is absent, so existing
+  clients keep validating at later stages. A new design approval needs the merged
+  record; `stamp-design --migrate` converts and parks the old files under
+  `context/design/migrated/`. The legacy writers are deprecated.
+- **Signature layer + preview.** Shopify: the `/design-preview` route (dev/preview
+  only; it returns 404 in production unless `DESIGN_PREVIEW=1` and is always
+  noindex). WordPress: the `design-preview` pattern category, rendered on the
+  private page from `wp agency-theme design-preview`. Both render hero, collection
+  grid, product cards and PDP above-the-fold (Shopify also renders the cart
+  summary) with the real tokens and components and clearly labelled sample data.
+- **`cli.py stamp-design`** computes the source hashes, the changed theme file set
+  against `.agents/harness/baseline/theme-baseline.json`, the preview file list
+  and the freshness fields, and prints the approval template. Agents do not
+  hand-author hashes.
+- **Gate.** A passed design checkpoint requires all of the following: the signature
+  layer differs from the boilerplate baseline (preview-only edits do not count);
+  the stamp is current; every `region: "signature"` component source exists and at
+  least one of them is changed client code (planned sources are not allowed for
+  signature regions); `design.direction.concept_id` matches the approved pick; and
+  `design-approval.json` covers the plan, design and preview hashes and names the
+  preview files with their hashes. Later stages keep the record and approval
+  integrity, but the theme may continue to evolve.
+- Boilerplate maintainers regenerate the baseline after changing theme or
+  storefront style files: `python3 .agents/harness/cli.py theme-baseline --write`
+  (`harness:check` fails while it is stale).

@@ -2,6 +2,7 @@ import importlib.util, json, tempfile, unittest
 from pathlib import Path
 from tests.readiness_fixture import seed_readiness
 from tests.quality_fixture import seed_quality, refresh_quality_evidence
+from tests.design_fixture import seed_design_signature
 from unittest.mock import patch
 spec=importlib.util.spec_from_file_location('review_cli',Path(__file__).resolve().parents[1]/'cli.py');h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
 class ReviewRegressions(unittest.TestCase):
@@ -83,6 +84,7 @@ class ReviewRegressions(unittest.TestCase):
    path=self.root/'context/design'/file
    if not path.exists():path.write_text('{}')
   seed_quality(self.root,h)
+  seed_design_signature(self.root,h)
   h.inventory_module().scan(self.root)
   for stage in h.STAGES[:h.STAGES.index('test')]:h.checkpoint(self.root,stage,'passed',self.record(stage,stage))
   for i,task in enumerate(tasks):

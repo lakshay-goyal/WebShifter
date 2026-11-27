@@ -65,6 +65,7 @@ The supplied template context is an unstarted baseline, not a pretend client. In
 | scope | ecom-scope | All services mapped to platform capabilities and dependencies | 1–2 |
 | marketplace | ecom-marketplace | Current official options, total cost, fit and selection | 2–3 |
 | scaffold | ecom-scaffold | Isolated client code, runtime and context | 1–2 |
+| (precondition of design) | ecom-concept | Three previewed directions in the client theme; owner pick with human approval | 1–2 |
 | design | ecom-design | Responsive page/section map, moodboard rationale and tokens | 2–3 |
 | assets (after design approval, before implement) | ecom-assets | Art-directed hero/category/card/room-scene imagery via agents/image_agent; asset manifest with factual/art_directed roles | 1–2 |
 | admin-model | ecom-admin-model | Dashboard field contracts and implementation tasks | 2–3 |
