@@ -1,0 +1,11 @@
+/* Component: Sticker. Rotated real-text flag; contrast from the sticker/on-sticker token pair. */
+.ss-sticker { --ss-sticker-bg: var(--ss-sticker-background,var(--ss-color-sticker)); @apply inline-grid; @apply [place-items:center]; @apply relative; @apply [isolation:isolate]; @apply [padding:var(--ss-space-2)_var(--ss-space-4)]; @apply [background:var(--ss-sticker-bg)]; @apply [color:var(--ss-sticker-color,var(--ss-color-on-sticker))]; @apply [border-radius:var(--ss-sticker-radius,var(--ss-radius-sticker))]; @apply [font-family:var(--ss-font-display)]; @apply [font-weight:var(--ss-weight-heavy)]; @apply [font-size:var(--ss-sticker-font-size,var(--ss-type-small))]; @apply [line-height:1.1]; @apply [letter-spacing:.04em]; @apply [text-transform:uppercase]; @apply [text-align:center]; @apply [max-inline-size:100%]; @apply [overflow-wrap:anywhere]; @apply [transform:rotate(calc(var(--ss-sticker-rotate,var(--ss-rotate-sticker))_*_1deg))]; }
+.ss-sticker[data-variant="circle"] { @apply [inline-size:var(--ss-sticker-size,5.5rem)]; @apply [block-size:var(--ss-sticker-size,5.5rem)]; @apply [padding:var(--ss-space-2)]; @apply [border-radius:50%]; }
+.ss-sticker[data-variant="burst"] { @apply [inline-size:var(--ss-sticker-size,6.5rem)]; @apply [block-size:var(--ss-sticker-size,6.5rem)]; @apply [padding:0]; @apply [background:transparent]; }
+.ss-sticker-burst { @apply absolute; @apply [inset:0]; @apply [inline-size:100%]; @apply [block-size:100%]; @apply [z-index:-1]; @apply [fill:var(--ss-sticker-bg)]; }
+.ss-sticker[data-variant="burst"] .ss-sticker-label { @apply grid; @apply [place-items:center]; @apply [inline-size:78%]; @apply [aspect-ratio:1]; @apply [border-radius:50%]; @apply [background:var(--ss-sticker-bg)]; @apply [padding:var(--ss-space-1)]; }
+.ss-sticker-anchor { @apply relative; }
+.ss-sticker[data-position] { @apply absolute; @apply [z-index:2]; }
+.ss-sticker[data-position="top-start"] { @apply [inset-block-start:var(--ss-space-3)]; @apply [inset-inline-start:var(--ss-space-3)]; }
+.ss-sticker[data-position="top-end"] { @apply [inset-block-start:var(--ss-space-3)]; @apply [inset-inline-end:var(--ss-space-3)]; }
+@media (forced-colors: active) { .ss-sticker { @apply [border:2px_solid_CanvasText]; } .ss-sticker-burst { @apply [fill:Canvas]; @apply [stroke:CanvasText]; } }

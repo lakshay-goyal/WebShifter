@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "@agency/components/styles.css";
+/* Client brand overrides layer last (unlayered :root). See client-theme.css. */
+@import "./client-theme.css";
 /* Per-client signature layer (agency-owned art direction). Imported last so it
  * can restyle the starter; see .agents/harness/PLATFORM.md. */
 @import "./signature/signature.css";

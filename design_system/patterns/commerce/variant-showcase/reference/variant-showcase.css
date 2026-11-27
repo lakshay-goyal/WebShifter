@@ -1,0 +1,51 @@
+/* Pattern: Variant showcase. Each variant owns a feature colour pair. Swatch-tabs is a native radio
+   group; :has() reveals the matching panel, so the selection works without script. */
+.ss-variant-showcase { @apply grid; @apply [gap:var(--ss-space-6)]; @apply [min-inline-size:0]; }
+.ss-variant-showcase + .ss-variant-showcase { @apply [margin-block-start:var(--ss-space-12)]; }
+.ss-variant-showcase * { @apply [min-inline-size:0]; }
+.ss-variant-showcase-title { @apply [margin:0]; @apply [font-family:var(--ss-font-display)]; @apply [font-size:var(--ss-display-section)]; @apply [font-weight:var(--ss-display-weight)]; @apply [line-height:var(--ss-display-leading)]; @apply [letter-spacing:calc(var(--ss-display-tracking)_*_1em)]; @apply [text-transform:var(--ss-display-transform)]; @apply [overflow-wrap:break-word]; }
+.ss-variant-showcase-item, .ss-variant-showcase-band, .ss-variant-swatch { --ss-vs-field:var(--ss-color-feature-1); --ss-vs-ink:var(--ss-color-on-feature-1); }
+.ss-variant-showcase [data-tone="2"] { --ss-vs-field:var(--ss-color-feature-2); --ss-vs-ink:var(--ss-color-on-feature-2); }
+.ss-variant-showcase [data-tone="3"] { --ss-vs-field:var(--ss-color-feature-3); --ss-vs-ink:var(--ss-color-on-feature-3); }
+.ss-variant-showcase [data-tone="4"] { --ss-vs-field:var(--ss-color-feature-4); --ss-vs-ink:var(--ss-color-on-feature-4); }
+.ss-variant-showcase-media { @apply grid; @apply [place-items:center]; @apply [aspect-ratio:1]; }
+.ss-variant-showcase-media img { @apply [inline-size:78%]; @apply [block-size:78%]; @apply [object-fit:contain]; @apply [filter:drop-shadow(0_1rem_1.25rem_color-mix(in_srgb,var(--ss-vs-field)_70%,transparent))]; }
+.ss-variant-showcase-name { @apply [margin:0]; @apply [font-family:var(--ss-font-display)]; @apply [font-size:var(--ss-type-h2)]; @apply [font-weight:var(--ss-display-weight)]; @apply [line-height:var(--ss-leading-heading)]; @apply [text-transform:var(--ss-display-transform)]; }
+.ss-variant-showcase-claim { @apply [margin:0]; @apply [max-inline-size:32rem]; }
+/* Pill link in the variant's own colour pair. */
+.ss-variant-showcase-link { @apply inline-flex; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; @apply [min-block-size:var(--ss-control-height)]; @apply [padding:0_var(--ss-space-5)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-vs-field)]; @apply [color:var(--ss-vs-ink)]; @apply [font-weight:var(--ss-weight-bold)]; @apply no-underline; }
+.ss-variant-showcase-link svg { @apply [inline-size:1.1em]; @apply [block-size:1.1em]; @apply [fill:none]; @apply [stroke:currentColor]; @apply [stroke-width:2.5]; @apply [stroke-linecap:round]; }
+.ss-variant-showcase-link:hover { @apply [color:var(--ss-vs-ink)]; @apply underline; }
+
+/* Variant: grid. Cutout on a soft radial glow of the variant colour, pill link in the colour. */
+.ss-variant-showcase-grid { @apply grid; @apply [grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))]; @apply [gap:var(--ss-space-6)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-variant-showcase-item { @apply grid; @apply [justify-items:center]; @apply [align-content:start]; @apply [gap:var(--ss-space-3)]; @apply [text-align:center]; }
+.ss-variant-showcase-item .ss-variant-showcase-media { @apply [inline-size:100%]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:radial-gradient(closest-side,color-mix(in_srgb,var(--ss-vs-field)_85%,transparent),transparent)]; }
+
+/* Variant: alternating bands. Full colour fields; media alternates sides on wide screens. */
+.ss-variant-showcase-bands { @apply grid; @apply [gap:var(--ss-space-4)]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-variant-showcase-band { @apply grid; @apply [grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))]; @apply [align-items:center]; @apply [gap:var(--ss-space-6)]; @apply [padding:clamp(var(--ss-space-5),4vw,var(--ss-space-10))]; @apply [border-radius:var(--ss-radius-feature)]; @apply [background:var(--ss-vs-field)]; @apply [color:var(--ss-vs-ink)]; }
+.ss-variant-showcase-copy { @apply grid; @apply [gap:var(--ss-space-3)]; @apply [justify-items:start]; }
+.ss-variant-showcase-band .ss-variant-showcase-link { @apply [background:var(--ss-vs-ink)]; @apply [color:var(--ss-vs-field)]; }
+.ss-variant-showcase-band .ss-variant-showcase-link:hover { @apply [color:var(--ss-vs-field)]; }
+.ss-variant-showcase-band :focus-visible { @apply [outline-color:var(--ss-vs-ink)]; }
+@media (min-width:48rem) {
+  .ss-variant-showcase-bands > .ss-variant-showcase-band:nth-child(even) .ss-variant-showcase-media { @apply [order:2]; }
+}
+
+/* Variant: swatch tabs. Radio swatches select one panel. */
+.ss-variant-swatches { @apply flex; @apply flex-wrap; @apply [gap:var(--ss-space-2)]; @apply [margin:0]; @apply [padding:0]; @apply [border:0]; }
+.ss-variant-swatches legend { @apply [padding:0]; @apply [margin-block-end:var(--ss-space-2)]; @apply [font-weight:var(--ss-weight-strong)]; }
+.ss-variant-swatch { @apply relative; @apply inline-flex; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; @apply [min-block-size:var(--ss-control-height)]; @apply [padding:0_var(--ss-space-4)_0_var(--ss-space-2)]; @apply [border:var(--ss-border-strong)_solid_var(--ss-color-border-strong)]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-color-surface)]; @apply [color:var(--ss-color-text)]; @apply cursor-pointer; }
+.ss-variant-swatch input { @apply absolute; @apply [opacity:0]; @apply [inline-size:1px]; @apply [block-size:1px]; @apply [margin:0]; @apply [clip-path:inset(50%)]; }
+.ss-variant-swatch-dot { @apply [inline-size:1.75rem]; @apply [block-size:1.75rem]; @apply [border-radius:var(--ss-radius-pill)]; @apply [background:var(--ss-vs-field)]; @apply [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--ss-color-text)_25%,transparent)]; }
+.ss-variant-swatch:has(input:checked) { @apply [border-color:var(--ss-color-text)]; @apply [font-weight:var(--ss-weight-bold)]; }
+.ss-variant-swatch:has(input:focus-visible) { @apply [outline:var(--ss-focus-width)_solid_var(--ss-color-focus)]; @apply [outline-offset:var(--ss-focus-offset)]; }
+.ss-variant-swatch-panels > [data-panel] { @apply hidden; }
+.ss-variant-showcase:has(input[value="sand"]:checked) [data-panel="sand"], .ss-variant-showcase:has(input[value="mint"]:checked) [data-panel="mint"], .ss-variant-showcase:has(input[value="forest"]:checked) [data-panel="forest"] { @apply grid; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ss-variant-showcase-media img { @apply [transition:transform_var(--ss-motion-duration)_var(--ss-motion-ease)]; }
+  .ss-variant-showcase-item:hover .ss-variant-showcase-media img, .ss-variant-showcase-band:hover .ss-variant-showcase-media img { @apply [transform:translateY(-.4rem)_rotate(calc(var(--ss-rotate-sticker)_*_-1deg))]; }
+}
+@media (forced-colors: active) { .ss-variant-showcase-band, .ss-variant-showcase-link { @apply [border:1px_solid_CanvasText]; } }

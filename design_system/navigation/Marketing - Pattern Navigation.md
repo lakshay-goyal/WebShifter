@@ -11,3 +11,6 @@
 | `site-footer` | Site footer | pattern | [patterns/marketing/site-footer/Site Footer - Pattern.md](../patterns/marketing/site-footer/Site%20Footer%20-%20Pattern.md) |
 | `testimonial` | Testimonial section | pattern | [patterns/marketing/testimonial/Testimonial Section - Pattern.md](../patterns/marketing/testimonial/Testimonial%20Section%20-%20Pattern.md) |
 | `faq` | FAQ section | pattern | [patterns/marketing/faq/FAQ Section - Pattern.md](../patterns/marketing/faq/FAQ%20Section%20-%20Pattern.md) |
+| `layered-hero` | Layered hero | pattern | [patterns/marketing/layered-hero/Layered Hero - Pattern.md](../patterns/marketing/layered-hero/Layered%20Hero%20-%20Pattern.md) |
+| `testimonial-set` | Testimonial set | pattern | [patterns/marketing/testimonial-set/Testimonial Set - Pattern.md](../patterns/marketing/testimonial-set/Testimonial%20Set%20-%20Pattern.md) |
+| `rich-footer` | Rich footer | pattern | [patterns/marketing/rich-footer/Rich Footer - Pattern.md](../patterns/marketing/rich-footer/Rich%20Footer%20-%20Pattern.md) |

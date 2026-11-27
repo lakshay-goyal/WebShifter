@@ -37,6 +37,14 @@ def validate_reference(e,path,root=ROOT):
         if not isinstance(values,list) or any(not isinstance(v,str) or not v.strip() for v in values) or len(values)!=len(set(values)):raise ValueError('Invalid '+field+': '+e['id'])
     if not isinstance(e['summary'],str) or not e['summary'].strip() or len(e['summary'])>240:raise ValueError('Invalid short summary: '+e['id'])
     if not isinstance(e.get('order',0),int):raise ValueError('Invalid ordering: '+e['id'])
+    for field in ('industries','mood'):
+        values=e.get(field,[])
+        if not isinstance(values,list) or any(not isinstance(v,str) or not re.fullmatch('[a-z][a-z0-9-]*',v) for v in values):raise ValueError('Invalid '+field+': '+e['id'])
+    if e.get('expressiveness','baseline') not in ('baseline','expressive','signature'):raise ValueError('Invalid expressiveness: '+e['id'])
+    if 'preview' in e:
+        preview=e['preview']
+        if not isinstance(preview,dict) or preview.get('html',e['html'])!=e['html'] or not isinstance(preview.get('variants',[]),list):raise ValueError('Invalid preview: '+e['id'])
+        if 'screenshots' in preview and (not preview['screenshots'].startswith('previews/qa/screenshots/') or '{brand}' not in preview['screenshots']):raise ValueError('Preview screenshots must be a previews/qa/screenshots/ template with {brand}: '+e['id'])
     expected=f"{KINDS[e['kind']]}/"+(e['category']+'/' if e['kind'] in ('component','pattern') else '')+e['id']
     if e['metadata']!=str(path.relative_to(root)) or e['metadata']!=expected+'/'+e['id']+'.'+e['kind']+'.json':raise ValueError('Metadata path/kind mismatch: '+e['id'])
     for key in ('doc','html','css','js','metadata'):
@@ -73,7 +81,8 @@ def source_catalog(root=ROOT):
 class Store:
     """Lookup reads the small index, then only requested metadata files."""
     def __init__(self,root=ROOT):
-        self.root=root;self.index=read('agent-index.json',root);self.rows=[dict(zip(self.index['columns'],row)) for row in self.index['items']];self.byid={e['id']:e for e in self.rows};self.cache={};self.opened=['agent-index.json']
+        self.root=root;self.index=read('agent-index.json',root);art=self.index.get('art',{'columns':[],'defaults':{},'items':{}})
+        self.rows=[{**dict(zip(self.index['columns'],row)),**art['defaults'],**dict(zip(art['columns'],art['items'].get(row[0],[]))),'preview':str(Path(row[self.index['columns'].index('doc')]).parent/'reference'/(row[0]+'-reference.html'))} for row in self.index['items']];self.byid={e['id']:e for e in self.rows};self.cache={};self.opened=['agent-index.json']
     def get(self,id):
         if id not in self.byid:raise ValueError('Unknown reference: '+str(id))
         if id not in self.cache:

@@ -12,7 +12,7 @@ class Navigation(unittest.TestCase):
  def test_index_exact_alias_and_missing(self):
   store=Store()
   for query,id in [('button','button'),('popup','dialog'),('KPI','stat'),('site navigation','header')]:self.assertEqual([r['id'] for r in find(query,store)],[id])
-  self.assertEqual(find('combobox',store),[]);self.assertEqual(store.opened,['agent-index.json']);self.assertLess((ROOT/'agent-index.json').stat().st_size,12*1024)
+  self.assertEqual(find('combobox',store),[]);self.assertEqual(store.opened,['agent-index.json']);self.assertLess((ROOT/'agent-index.json').stat().st_size,16*1024)
  def test_page_closure_and_shared_export_engine(self):
   manifest={'templates':['product-page'],'components':['button'],'patterns':['purchase-panel']};ids=selected_ids(manifest);result=resolve(ids)
   self.assertEqual(len(result['resolved']),23);self.assertEqual(len(set(result['files'])),len(result['files']))
@@ -52,11 +52,11 @@ class Navigation(unittest.TestCase):
   for path in ('assets/design-system-bundle.generated.css','previews/qa/design-system-static-results.json','figma/import-library.js','design-system.catalog.json'):self.assertFalse(eligible(path,'source'))
   self.assertTrue(eligible('previews/qa/design-system-static-results.json','qa'));self.assertTrue(eligible('components/actions/button/reference/button.css','source'))
  def test_metadata_and_preservation(self):
-  cat,_=source_catalog();before=json.loads(subprocess.check_output(['git','show','HEAD:design-system.catalog.json'],cwd=ROOT));current={e['id']:e for e in cat['entries']}
+  cat,_=source_catalog();before=json.loads(subprocess.check_output(['git','show','HEAD:./design-system.catalog.json'],cwd=ROOT));current={e['id']:e for e in cat['entries']}
   for entry in before['entries']:self.assertEqual(current[entry['id']],entry)
   for entry in before['entries']:
    for key in ('html','css','js'):
-    if entry.get(key):self.assertEqual((ROOT/entry[key]).read_bytes(),subprocess.check_output(['git','show','HEAD:'+entry[key]],cwd=ROOT),entry[key])
+    if entry.get(key):self.assertEqual((ROOT/entry[key]).read_bytes(),subprocess.check_output(['git','show','HEAD:./'+entry[key]],cwd=ROOT),entry[key])
   self.assertEqual(agent_assets.freshness(),[])
  def test_figma_pending_contract(self):
   manifest=json.loads((ROOT/'figma/library.manifest.json').read_text());catalog=json.loads((ROOT/'design-system.catalog.json').read_text());ids={e['id'] for e in catalog['entries']}

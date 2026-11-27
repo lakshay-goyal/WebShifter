@@ -1,0 +1,56 @@
+{
+  "id": "variant-showcase",
+  "title": "Variant showcase",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/commerce/variant-showcase/Variant Showcase - Pattern.md",
+  "html": "patterns/commerce/variant-showcase/reference/variant-showcase-reference.html",
+  "css": "patterns/commerce/variant-showcase/reference/variant-showcase.css",
+  "dependencies": [
+    "link",
+    "image"
+  ],
+  "metadata": "patterns/commerce/variant-showcase/variant-showcase.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.color.feature-1",
+    "semantic.color.on-feature-1",
+    "semantic.font.display",
+    "semantic.display.section",
+    "semantic.radius.feature"
+  ],
+  "schemaVersion": 1,
+  "order": 403,
+  "aliases": [
+    "flavour showcase",
+    "flavor grid",
+    "flavour grid",
+    "material showcase",
+    "colourway showcase"
+  ],
+  "summary": "Flavour, colourway or material showcase: each variant owns a colour field, cutout, name, claim and pill link. Grid, alternating bands or radio swatches.",
+  "industries": [
+    "beverage",
+    "food",
+    "beauty",
+    "furniture",
+    "apparel"
+  ],
+  "mood": [
+    "bold",
+    "playful",
+    "warm"
+  ],
+  "expressiveness": "signature",
+  "preview": {
+    "html": "patterns/commerce/variant-showcase/reference/variant-showcase-reference.html",
+    "variants": [
+      "grid",
+      "alternating-bands",
+      "swatch-tabs"
+    ],
+    "screenshots": "previews/qa/screenshots/variant-showcase--{variant}--{brand}-{mode}.png"
+  }
+}

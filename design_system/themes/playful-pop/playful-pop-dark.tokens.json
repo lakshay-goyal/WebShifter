@@ -1,0 +1,31 @@
+{
+  "$description": "Dark mode: inherits agency-default dark surfaces/text and keeps the brand action and accent hues at night-safe lightness.",
+  "semantic": {
+    "color": {
+      "action": {
+        "$value": "{palette.pop-night-action}"
+      },
+      "action-hover": {
+        "$value": "{palette.pop-night-action-hover}"
+      },
+      "on-action": {
+        "$value": "{palette.pop-ink}"
+      },
+      "focus": {
+        "$value": "{palette.pop-night-action}"
+      },
+      "feature-4": {
+        "$value": "{palette.pop-night-action}"
+      },
+      "on-feature-4": {
+        "$value": "{palette.pop-ink}"
+      },
+      "sticker": {
+        "$value": "{palette.pop-tangerine}"
+      },
+      "on-sticker": {
+        "$value": "{palette.pop-ink}"
+      }
+    }
+  }
+}

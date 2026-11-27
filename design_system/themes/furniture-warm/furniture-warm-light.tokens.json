@@ -1,0 +1,178 @@
+{
+  "$description": "Warm furniture and home: linen canvas, espresso ink, oak/sage/terracotta colour fields, serif display type at room-scene scale, gentle curve dividers, calm motion, fine grain.",
+  "semantic": {
+    "color": {
+      "canvas": {
+        "$value": "{palette.oak-linen}"
+      },
+      "surface": {
+        "$value": "{palette.oak-paper}"
+      },
+      "surface-subtle": {
+        "$value": "{palette.oak-stone}"
+      },
+      "text": {
+        "$value": "{palette.oak-espresso}"
+      },
+      "text-muted": {
+        "$value": "{palette.oak-muted}"
+      },
+      "border": {
+        "$value": "{palette.oak-line}"
+      },
+      "border-strong": {
+        "$value": "{palette.oak-line-strong}"
+      },
+      "action": {
+        "$value": "{palette.oak-terracotta}"
+      },
+      "action-hover": {
+        "$value": "{palette.oak-terracotta-hover}"
+      },
+      "on-action": {
+        "$value": "{palette.white}"
+      },
+      "focus": {
+        "$value": "{palette.oak-terracotta}"
+      },
+      "accent-subtle": {
+        "$value": "{palette.oak-clay-soft}"
+      },
+      "feature-1": {
+        "$value": "{palette.oak-wood}"
+      },
+      "on-feature-1": {
+        "$value": "{palette.oak-espresso}"
+      },
+      "feature-2": {
+        "$value": "{palette.oak-espresso-soft}"
+      },
+      "on-feature-2": {
+        "$value": "{palette.oak-linen}"
+      },
+      "feature-3": {
+        "$value": "{palette.oak-sage}"
+      },
+      "on-feature-3": {
+        "$value": "{palette.oak-espresso}"
+      },
+      "feature-4": {
+        "$value": "{palette.oak-terracotta}"
+      },
+      "on-feature-4": {
+        "$value": "{palette.white}"
+      },
+      "sticker": {
+        "$value": "{palette.oak-espresso}"
+      },
+      "on-sticker": {
+        "$value": "{palette.oak-linen}"
+      },
+      "inverse": {
+        "$value": "{palette.oak-espresso-soft}"
+      },
+      "on-inverse": {
+        "$value": "{palette.oak-linen}"
+      },
+      "sale": {
+        "$value": "{palette.oak-terracotta}"
+      },
+      "rating": {
+        "$value": "{palette.gold-ink}"
+      }
+    },
+    "font": {
+      "display": {
+        "$value": "{family.display-serif}"
+      },
+      "heading": {
+        "$value": "{family.display-serif}"
+      }
+    },
+    "display": {
+      "hero": {
+        "$value": "{display.xl}"
+      },
+      "section": {
+        "$value": "{display.m}"
+      },
+      "feature": {
+        "$value": "{display.l}"
+      },
+      "weight": {
+        "$value": "{weight.normal}"
+      },
+      "leading": {
+        "$value": "{leading.display}"
+      },
+      "tracking": {
+        "$value": "{display-tracking.tight}"
+      },
+      "transform": {
+        "$type": "keyword",
+        "$value": "none"
+      }
+    },
+    "radius": {
+      "control": {
+        "$value": "{radius.small}"
+      },
+      "card": {
+        "$value": "{radius.medium}"
+      },
+      "feature": {
+        "$value": "{radius.large}"
+      },
+      "media": {
+        "$value": "{radius.medium}"
+      }
+    },
+    "shape": {
+      "divider-height": {
+        "$value": "{shape.divider.l}"
+      },
+      "divider": {
+        "$type": "keyword",
+        "$value": "curve"
+      }
+    },
+    "illustration": {
+      "stroke": {
+        "$value": "{illustration.stroke.hairline}"
+      },
+      "style": {
+        "$value": "{illustration.style.outline}"
+      }
+    },
+    "texture": {
+      "grain": {
+        "$value": "{texture.grain.subtle}"
+      },
+      "frequency": {
+        "$value": "{texture.frequency.fine}"
+      }
+    },
+    "rotate": {
+      "sticker": {
+        "$value": "{rotate.none}"
+      },
+      "card": {
+        "$value": "{rotate.none}"
+      }
+    },
+    "motion": {
+      "personality": {
+        "$value": "{motion.personality.calm}"
+      },
+      "ease": {
+        "$value": "{ease.calm}"
+      },
+      "ease-emphasis": {
+        "$value": "{ease.calm}"
+      },
+      "duration": {
+        "$value": "{duration.slow}"
+      }
+    }
+  }
+}

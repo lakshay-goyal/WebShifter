@@ -1,0 +1,13 @@
+/* Component: Shape divider. Decorative SVG edge; fill = next section colour (currentColor), backdrop = previous section. */
+.ss-shape-divider { @apply [display:block]; @apply [inline-size:100%]; @apply [block-size:var(--ss-shape-divider-size,var(--ss-shape-divider-height))]; @apply [background:var(--ss-shape-divider-from,transparent)]; @apply [color:var(--ss-shape-divider-color,currentColor)]; @apply [line-height:0]; @apply [margin:0]; @apply overflow-hidden; }
+.ss-shape-divider > svg { @apply [display:block]; @apply [inline-size:100%]; @apply [block-size:100%]; @apply [fill:currentColor]; }
+.ss-shape-divider[data-flip] > svg { @apply [transform:scaleY(-1)]; }
+.ss-shape-divider[data-mirror] > svg { @apply [transform:scaleX(-1)]; }
+.ss-shape-divider[data-flip][data-mirror] > svg { @apply [transform:scale(-1,-1)]; }
+.ss-shape-divider[data-size="s"] { --ss-shape-divider-size: var(--ss-shape-divider-s); }
+.ss-shape-divider[data-size="m"] { --ss-shape-divider-size: var(--ss-shape-divider-m); }
+.ss-shape-divider[data-size="l"] { --ss-shape-divider-size: var(--ss-shape-divider-l); }
+.ss-shape-divider[data-size="xl"] { --ss-shape-divider-size: var(--ss-shape-divider-xl); }
+.ss-shape-divider-sample { @apply [border-radius:var(--ss-radius-control)]; @apply overflow-hidden; }
+.ss-shape-divider-sample > * + * { @apply [margin:0]; }
+@media (forced-colors: active) { .ss-shape-divider { @apply [display:none]; } }

@@ -9,3 +9,5 @@ Patterns compose existing components into a task. Each has its own reference fol
 - [Forms](forms/Forms%20-%20Pattern%20Library.md)
 - Optional: [Dashboards](dashboards/Dashboards%20-%20Pattern%20Library.md)
 - [Trust](trust/Trust%20-%20Pattern%20Library.md)
+
+Expressive, art-directed sections (layered hero, colour-block card, category carousel, variant showcase, testimonial set, rich footer) live in the Marketing and Commerce categories and read the theme's display, feature-colour, shape, rotation and motion tokens.

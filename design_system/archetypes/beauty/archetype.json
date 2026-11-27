@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "beauty",
+  "title": "Beauty and skincare",
+  "summary": "Soft, tactile beauty and skincare: glossy product cutouts on tinted fields, texture swatches, routine builders, ingredient education and shade finders with restrained, premium motion.",
+  "aliases": ["skincare", "cosmetics", "haircare", "makeup", "personal care", "fragrance", "wellness"],
+  "industries": ["beauty", "skincare", "cosmetics", "personal-care"],
+  "mood": ["soft", "glossy", "tactile", "premium", "clean"],
+  "expressiveness": "expressive",
+  "tokenPreset": {
+    "theme": "playful-pop",
+    "overrides": {
+      "semantic.font.display": "{family.display-serif} or the brand's licensed face",
+      "semantic.display.weight": "{weight.normal}",
+      "semantic.motion.personality": "{motion.personality.calm}",
+      "semantic.motion.ease": "{ease.calm}",
+      "semantic.color.feature-1": "Product-tint field sampled from packaging (blush, milk, sand)",
+      "semantic.shape.divider": "curve"
+    },
+    "rationale": "Playful-pop supplies tinted fields and rounded radii; calm motion and a serif or soft display face lift it to premium. Use editorial for clinical or luxury brands."
+  },
+  "pages": {
+    "home": [
+      {"id": "hero", "uses": ["layered-hero", "display-heading", "blob", "button"], "intent": "Hero product cutout on a tinted blob with display headline.", "content": ["product cutout", "headline", "one-line benefit", "shop action"], "art_direction": "Glossy cutout overlapping a soft blob shape; texture swatch smear behind the pack."},
+      {"id": "categories", "uses": ["category-carousel", "color-block-card"], "intent": "Shop by concern or category.", "content": ["concern/category", "image", "link"], "art_direction": "Tinted cards, one tint per category."},
+      {"id": "routine", "uses": ["bespoke:routine-builder", "product-card"], "intent": "Build a routine step by step.", "content": ["steps (cleanse, treat, moisturise)", "product per step", "add routine to cart"], "art_direction": "Numbered horizontal steps with product cutouts."},
+      {"id": "ingredients", "uses": ["feature-grid", "image"], "intent": "Ingredient education.", "content": ["hero ingredients with verified benefits"], "art_direction": "Macro texture tiles beside short copy."},
+      {"id": "reviews", "uses": ["testimonial-set", "rating"], "intent": "Before/after-free social proof.", "content": ["genuine reviews with skin type context"], "art_direction": "Soft cards; no manipulated before/after imagery."},
+      {"id": "footer", "uses": ["rich-footer"], "intent": "Navigation and newsletter.", "content": ["links", "provider-owned newsletter"], "art_direction": "Tinted footer with wordmark."}
+    ],
+    "collection": [
+      {"id": "header", "uses": ["display-heading"], "intent": "Category header.", "content": ["title", "guidance"], "art_direction": "Tinted band."},
+      {"id": "grid", "uses": ["collection-filters", "product-grid"], "intent": "Filter by concern, skin type, ingredient.", "content": ["live products", "facets"], "art_direction": "Cutouts on tinted tiles; texture swatch on hover."}
+    ],
+    "product": [
+      {"id": "purchase", "uses": ["media-gallery", "purchase-panel", "variant-picker"], "intent": "PDP with size/shade options.", "content": ["pack, texture and application images", "size or shade options", "price"], "art_direction": "Texture swatch tile in the gallery."},
+      {"id": "shade-finder", "uses": ["bespoke:shade-finder"], "intent": "Help pick a shade (cosmetics only).", "content": ["shade names", "undertone guidance"], "art_direction": "Swatch grid with names; omit for skincare."},
+      {"id": "how-to-use", "uses": ["list", "accordion"], "intent": "Usage and full ingredients (INCI).", "content": ["steps", "full ingredient list"], "art_direction": "Plain, legible, regulated content."}
+    ]
+  },
+  "imagery": {
+    "brief": "Glossy packaging cutouts, texture smears and drops, skin close-ups with real diverse skin, soft daylight.",
+    "shots": ["pack cutouts", "texture swatch macro", "application on skin", "ingredient still life"],
+    "avoid": ["retouched skin presented as product results", "clinical stock labs", "AI faces"]
+  },
+  "copy": {
+    "tone": "Warm, knowledgeable, never preachy.",
+    "voice": ["sensory words", "short benefit statements", "ingredient names in plain English"],
+    "do": ["use compliant claim wording", "explain who a product is for"],
+    "dont": ["promise medical outcomes", "use fear-based copy"],
+    "sample_headlines": ["Skin, but softer.", "Your three-step morning.", "Glow you can feel."]
+  },
+  "references": {
+    "note": "Art-direction references only; re-crawl and verify before citing.",
+    "sites": [
+      {"name": "Rhode", "url": "https://www.rhodeskin.com", "why": "Minimal glossy cutouts on soft tinted fields, restrained type."},
+      {"name": "Glossier", "url": "https://www.glossier.com", "why": "Recognisable tint, playful-but-premium product grids and routine framing."}
+    ]
+  },
+  "compositionRecipe": {
+    "source": "boilerplate/shopify-boilerplate/packages/components/contracts/composition-recipes.json",
+    "recipe": "restrained-editorial",
+    "kitSections": [
+      {"section": "hero", "kit": {"family": "hero", "variant": "split"}},
+      {"section": "categories", "kit": {"family": "collection_grid", "variant": "rail"}},
+      {"section": "routine", "kit": null},
+      {"section": "ingredients", "kit": {"family": "editorial_story", "variant": "alternating"}},
+      {"section": "reviews", "kit": {"family": "reviews_section", "variant": "summary"}},
+      {"section": "footer", "kit": null}
+    ]
+  },
+  "accessibility": [
+    "Shade swatches carry shade names as text; never colour alone.",
+    "Full ingredient lists are real text, selectable and zoomable.",
+    "Tinted fields must keep body text at 4.5:1."
+  ],
+  "antiPatterns": [
+    "Generic white e-commerce grid with a pink button.",
+    "Before/after imagery without substantiation."
+  ]
+}

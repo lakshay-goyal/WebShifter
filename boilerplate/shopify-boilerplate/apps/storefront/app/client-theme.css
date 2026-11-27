@@ -1,0 +1,22 @@
+/*
+  Client theme layer: the ONLY place a client project overrides agency tokens.
+
+  Imported last by app.css. Declarations here are unlayered, so they win over the
+  Tailwind @theme values that tokens.css emits into @layer theme, and every
+  derived token (hover/active shades, accent tint, --ui-* kit tokens) follows.
+
+  The design-system parity check (`bun run check:design-system`) compares
+  tokens.default.css with design_system/ and tokens.css with tokens.default.css.
+  It never reads this file, so client brand changes cannot fail CI.
+
+  Selector: `:root` for the whole storefront; scope with
+  `:root[data-client-theme="<name>"]` if one build serves several brands.
+  Example (keep values contrast-checked: text/surface 4.5:1, focus 3:1):
+
+  :root {
+    --color-primary: #9a3f1f;
+    --color-canvas: #f4efe8;
+    --font-heading: "Fraunces", Georgia, serif;
+    --radius-card: 0.5rem;
+  }
+*/

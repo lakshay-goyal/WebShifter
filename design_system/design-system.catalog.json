@@ -117,7 +117,19 @@
         "settings-page",
         "content-page",
         "onboarding-page",
-        "testimonial"
+        "testimonial",
+        "display-heading",
+        "shape-divider",
+        "blob",
+        "sticker",
+        "marquee",
+        "scroll-reveal",
+        "layered-hero",
+        "color-block-card",
+        "category-carousel",
+        "variant-showcase",
+        "testimonial-set",
+        "rich-footer"
       ]
     }
   },
@@ -2092,6 +2104,295 @@
       "metadata": "templates/checkout-handoff/checkout-handoff.template.json",
       "styleFormat": "tailwindcss-4.1.14",
       "tokenRoles": []
+    },
+    {
+      "id": "display-heading",
+      "title": "Display heading",
+      "kind": "component",
+      "category": "expressive",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "components/expressive/display-heading/Display Heading - Component.md",
+      "html": "components/expressive/display-heading/reference/display-heading-reference.html",
+      "css": "components/expressive/display-heading/reference/display-heading.css",
+      "dependencies": [
+        "image"
+      ],
+      "metadata": "components/expressive/display-heading/display-heading.component.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.font.display",
+        "semantic.display.hero",
+        "semantic.display.feature",
+        "semantic.display.section",
+        "semantic.display.weight",
+        "semantic.display.leading",
+        "semantic.display.tracking",
+        "semantic.display.transform",
+        "semantic.color.inverse",
+        "semantic.color.on-inverse"
+      ]
+    },
+    {
+      "id": "shape-divider",
+      "title": "Shape divider",
+      "kind": "component",
+      "category": "expressive",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "components/expressive/shape-divider/Shape Divider - Component.md",
+      "html": "components/expressive/shape-divider/reference/shape-divider-reference.html",
+      "css": "components/expressive/shape-divider/reference/shape-divider.css",
+      "dependencies": [],
+      "metadata": "components/expressive/shape-divider/shape-divider.component.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.shape.divider-height",
+        "semantic.shape.divider",
+        "shape.path.wave",
+        "shape.path.drip",
+        "shape.path.zigzag",
+        "shape.path.curve",
+        "shape.path.slant",
+        "shape.path.scallop"
+      ]
+    },
+    {
+      "id": "blob",
+      "title": "Blob shape",
+      "kind": "component",
+      "category": "expressive",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "components/expressive/blob/Blob Shape - Component.md",
+      "html": "components/expressive/blob/reference/blob-reference.html",
+      "css": "components/expressive/blob/reference/blob.css",
+      "dependencies": [],
+      "metadata": "components/expressive/blob/blob.component.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "shape.path.blob-1",
+        "shape.path.blob-2",
+        "shape.path.blob-3",
+        "semantic.color.feature-1",
+        "semantic.color.on-feature-1",
+        "semantic.illustration.stroke",
+        "semantic.motion.ease-emphasis"
+      ]
+    },
+    {
+      "id": "sticker",
+      "title": "Sticker",
+      "kind": "component",
+      "category": "expressive",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "components/expressive/sticker/Sticker - Component.md",
+      "html": "components/expressive/sticker/reference/sticker-reference.html",
+      "css": "components/expressive/sticker/reference/sticker.css",
+      "dependencies": [],
+      "metadata": "components/expressive/sticker/sticker.component.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.color.sticker",
+        "semantic.color.on-sticker",
+        "semantic.radius.sticker",
+        "semantic.rotate.sticker",
+        "semantic.font.display"
+      ]
+    },
+    {
+      "id": "marquee",
+      "title": "Marquee",
+      "kind": "component",
+      "category": "expressive",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "components/expressive/marquee/Marquee - Component.md",
+      "html": "components/expressive/marquee/reference/marquee-reference.html",
+      "css": "components/expressive/marquee/reference/marquee.css",
+      "dependencies": [],
+      "js": "components/expressive/marquee/reference/marquee.js",
+      "metadata": "components/expressive/marquee/marquee.component.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.motion.marquee-duration",
+        "semantic.color.action",
+        "semantic.color.on-action",
+        "semantic.color.inverse",
+        "semantic.color.on-inverse",
+        "semantic.color.feature-1",
+        "semantic.color.on-feature-1"
+      ]
+    },
+    {
+      "id": "scroll-reveal",
+      "title": "Scroll reveal",
+      "kind": "component",
+      "category": "expressive",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "components/expressive/scroll-reveal/Scroll Reveal - Component.md",
+      "html": "components/expressive/scroll-reveal/reference/scroll-reveal-reference.html",
+      "css": "components/expressive/scroll-reveal/reference/scroll-reveal.css",
+      "dependencies": [],
+      "js": "components/expressive/scroll-reveal/reference/scroll-reveal.js",
+      "metadata": "components/expressive/scroll-reveal/scroll-reveal.component.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.motion.reveal-duration",
+        "semantic.motion.reveal-distance",
+        "semantic.motion.ease-emphasis",
+        "semantic.motion.personality"
+      ]
+    },
+    {
+      "id": "layered-hero",
+      "title": "Layered hero",
+      "kind": "pattern",
+      "category": "marketing",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "patterns/marketing/layered-hero/Layered Hero - Pattern.md",
+      "html": "patterns/marketing/layered-hero/reference/layered-hero-reference.html",
+      "css": "patterns/marketing/layered-hero/reference/layered-hero.css",
+      "dependencies": [
+        "grid",
+        "button",
+        "image",
+        "link"
+      ],
+      "metadata": "patterns/marketing/layered-hero/layered-hero.pattern.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.color.feature-1",
+        "semantic.color.on-feature-1",
+        "semantic.display.hero",
+        "semantic.font.display",
+        "semantic.color.sticker",
+        "semantic.rotate.sticker",
+        "semantic.radius.feature"
+      ]
+    },
+    {
+      "id": "color-block-card",
+      "title": "Colour-block product card",
+      "kind": "pattern",
+      "category": "commerce",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "patterns/commerce/color-block-card/Colour-Block Product Card - Pattern.md",
+      "html": "patterns/commerce/color-block-card/reference/color-block-card-reference.html",
+      "css": "patterns/commerce/color-block-card/reference/color-block-card.css",
+      "dependencies": [
+        "button",
+        "price",
+        "image"
+      ],
+      "metadata": "patterns/commerce/color-block-card/color-block-card.pattern.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.color.feature-1",
+        "semantic.color.on-feature-1",
+        "semantic.color.sticker",
+        "semantic.radius.feature",
+        "semantic.rotate.card"
+      ]
+    },
+    {
+      "id": "category-carousel",
+      "title": "Category carousel",
+      "kind": "pattern",
+      "category": "commerce",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "patterns/commerce/category-carousel/Category Carousel - Pattern.md",
+      "html": "patterns/commerce/category-carousel/reference/category-carousel-reference.html",
+      "css": "patterns/commerce/category-carousel/reference/category-carousel.css",
+      "dependencies": [
+        "link",
+        "image"
+      ],
+      "js": "patterns/commerce/category-carousel/reference/category-carousel.js",
+      "metadata": "patterns/commerce/category-carousel/category-carousel.pattern.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.color.feature-1",
+        "semantic.color.on-feature-1",
+        "semantic.radius.feature",
+        "semantic.display.section"
+      ]
+    },
+    {
+      "id": "variant-showcase",
+      "title": "Variant showcase",
+      "kind": "pattern",
+      "category": "commerce",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "patterns/commerce/variant-showcase/Variant Showcase - Pattern.md",
+      "html": "patterns/commerce/variant-showcase/reference/variant-showcase-reference.html",
+      "css": "patterns/commerce/variant-showcase/reference/variant-showcase.css",
+      "dependencies": [
+        "link",
+        "image"
+      ],
+      "metadata": "patterns/commerce/variant-showcase/variant-showcase.pattern.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.color.feature-1",
+        "semantic.color.on-feature-1",
+        "semantic.font.display",
+        "semantic.display.section",
+        "semantic.radius.feature"
+      ]
+    },
+    {
+      "id": "testimonial-set",
+      "title": "Testimonial set",
+      "kind": "pattern",
+      "category": "marketing",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "patterns/marketing/testimonial-set/Testimonial Set - Pattern.md",
+      "html": "patterns/marketing/testimonial-set/reference/testimonial-set-reference.html",
+      "css": "patterns/marketing/testimonial-set/reference/testimonial-set.css",
+      "dependencies": [
+        "rating"
+      ],
+      "metadata": "patterns/marketing/testimonial-set/testimonial-set.pattern.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.color.feature-1",
+        "semantic.color.on-feature-1",
+        "semantic.shape.divider-height",
+        "semantic.display.section",
+        "semantic.rotate.card"
+      ]
+    },
+    {
+      "id": "rich-footer",
+      "title": "Rich footer",
+      "kind": "pattern",
+      "category": "marketing",
+      "status": "reference",
+      "version": "0.5.0",
+      "doc": "patterns/marketing/rich-footer/Rich Footer - Pattern.md",
+      "html": "patterns/marketing/rich-footer/reference/rich-footer-reference.html",
+      "css": "patterns/marketing/rich-footer/reference/rich-footer.css",
+      "dependencies": [
+        "button",
+        "text-input",
+        "link"
+      ],
+      "metadata": "patterns/marketing/rich-footer/rich-footer.pattern.json",
+      "styleFormat": "tailwindcss-4.1.14",
+      "tokenRoles": [
+        "semantic.color.inverse",
+        "semantic.color.on-inverse",
+        "semantic.display.hero",
+        "semantic.shape.divider-height"
+      ]
     }
   ]
 }

@@ -1,0 +1,172 @@
+{
+  "$description": "Loud direct-to-consumer: cream paper, black ink, orange/sun colour blocks, condensed uppercase display type, wave dividers, tilted stickers, snappy motion, light grain.",
+  "semantic": {
+    "color": {
+      "canvas": {
+        "$value": "{palette.dtc-cream}"
+      },
+      "surface": {
+        "$value": "{palette.white}"
+      },
+      "surface-subtle": {
+        "$value": "{palette.dtc-sand}"
+      },
+      "text": {
+        "$value": "{palette.dtc-black}"
+      },
+      "text-muted": {
+        "$value": "{palette.dtc-muted}"
+      },
+      "border": {
+        "$value": "{palette.dtc-line}"
+      },
+      "border-strong": {
+        "$value": "{palette.dtc-line-strong}"
+      },
+      "action": {
+        "$value": "{palette.dtc-black}"
+      },
+      "action-hover": {
+        "$value": "{palette.dtc-black-hover}"
+      },
+      "on-action": {
+        "$value": "{palette.white}"
+      },
+      "focus": {
+        "$value": "{palette.dtc-black}"
+      },
+      "accent-subtle": {
+        "$value": "{palette.dtc-peach}"
+      },
+      "feature-1": {
+        "$value": "{palette.dtc-orange}"
+      },
+      "on-feature-1": {
+        "$value": "{palette.dtc-black}"
+      },
+      "feature-2": {
+        "$value": "{palette.dtc-black}"
+      },
+      "on-feature-2": {
+        "$value": "{palette.dtc-cream}"
+      },
+      "feature-3": {
+        "$value": "{palette.dtc-sun}"
+      },
+      "on-feature-3": {
+        "$value": "{palette.dtc-black}"
+      },
+      "feature-4": {
+        "$value": "{palette.dtc-tomato}"
+      },
+      "on-feature-4": {
+        "$value": "{palette.white}"
+      },
+      "sticker": {
+        "$value": "{palette.dtc-sun}"
+      },
+      "on-sticker": {
+        "$value": "{palette.dtc-black}"
+      },
+      "inverse": {
+        "$value": "{palette.dtc-black}"
+      },
+      "on-inverse": {
+        "$value": "{palette.dtc-cream}"
+      }
+    },
+    "font": {
+      "display": {
+        "$value": "{family.display-condensed}"
+      }
+    },
+    "display": {
+      "hero": {
+        "$value": "{display.2xl}"
+      },
+      "section": {
+        "$value": "{display.m}"
+      },
+      "feature": {
+        "$value": "{display.l}"
+      },
+      "weight": {
+        "$value": "{weight.black}"
+      },
+      "leading": {
+        "$value": "{leading.display}"
+      },
+      "tracking": {
+        "$value": "{display-tracking.open}"
+      },
+      "transform": {
+        "$type": "keyword",
+        "$value": "uppercase"
+      }
+    },
+    "radius": {
+      "control": {
+        "$value": "{radius.pill}"
+      },
+      "card": {
+        "$value": "{radius.xl}"
+      },
+      "feature": {
+        "$value": "{radius.2xl}"
+      },
+      "media": {
+        "$value": "{radius.xl}"
+      }
+    },
+    "shape": {
+      "divider-height": {
+        "$value": "{shape.divider.m}"
+      },
+      "divider": {
+        "$type": "keyword",
+        "$value": "wave"
+      }
+    },
+    "illustration": {
+      "stroke": {
+        "$value": "{illustration.stroke.bold}"
+      },
+      "style": {
+        "$value": "{illustration.style.photo-cutout}"
+      }
+    },
+    "texture": {
+      "grain": {
+        "$value": "{texture.grain.subtle}"
+      },
+      "frequency": {
+        "$value": "{texture.frequency.fine}"
+      }
+    },
+    "rotate": {
+      "sticker": {
+        "$value": "{rotate.tilt}"
+      },
+      "card": {
+        "$value": "{rotate.none}"
+      }
+    },
+    "motion": {
+      "personality": {
+        "$value": "{motion.personality.snappy}"
+      },
+      "ease": {
+        "$value": "{ease.snappy}"
+      },
+      "ease-emphasis": {
+        "$value": "{ease.snappy}"
+      },
+      "duration": {
+        "$value": "{duration.fast}"
+      },
+      "marquee-duration": {
+        "$value": "{duration.marquee-fast}"
+      }
+    }
+  }
+}

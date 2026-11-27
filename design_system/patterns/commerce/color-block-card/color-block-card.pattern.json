@@ -1,0 +1,56 @@
+{
+  "id": "color-block-card",
+  "title": "Colour-block product card",
+  "kind": "pattern",
+  "category": "commerce",
+  "status": "reference",
+  "version": "0.5.0",
+  "doc": "patterns/commerce/color-block-card/Colour-Block Product Card - Pattern.md",
+  "html": "patterns/commerce/color-block-card/reference/color-block-card-reference.html",
+  "css": "patterns/commerce/color-block-card/reference/color-block-card.css",
+  "dependencies": [
+    "button",
+    "price",
+    "image"
+  ],
+  "metadata": "patterns/commerce/color-block-card/color-block-card.pattern.json",
+  "styleFormat": "tailwindcss-4.1.14",
+  "tokenRoles": [
+    "semantic.color.feature-1",
+    "semantic.color.on-feature-1",
+    "semantic.color.sticker",
+    "semantic.radius.feature",
+    "semantic.rotate.card"
+  ],
+  "schemaVersion": 1,
+  "order": 401,
+  "aliases": [
+    "color block card",
+    "colour block card",
+    "flavour card",
+    "flavor card",
+    "tinted product card"
+  ],
+  "summary": "Product card with media on a solid colour block, variant name, price, plan options and a pill action; one title link plus separate controls.",
+  "industries": [
+    "beverage",
+    "food",
+    "beauty",
+    "furniture",
+    "apparel",
+    "dtc"
+  ],
+  "mood": [
+    "bold",
+    "playful"
+  ],
+  "expressiveness": "expressive",
+  "preview": {
+    "html": "patterns/commerce/color-block-card/reference/color-block-card-reference.html",
+    "variants": [
+      "media-block",
+      "full-tone"
+    ],
+    "screenshots": "previews/qa/screenshots/color-block-card--{variant}--{brand}-{mode}.png"
+  }
+}

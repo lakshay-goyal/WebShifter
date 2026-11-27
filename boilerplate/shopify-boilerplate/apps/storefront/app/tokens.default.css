@@ -1,0 +1,39 @@
+/*
+  Agency default token baseline (design_system agency-default-light).
+
+  NOT imported at runtime. This is the parity contract: the roles below are what
+  `bun run check:design-system` compares against design_system/, and what the
+  agency core in tokens.css must keep. Clients never edit this file or the
+  matching values in tokens.css; client brand tokens go in client-theme.css
+  (selector `:root`), which layers on top and is excluded from the parity check.
+
+  Regenerate after a design-system release:
+    node scripts/check-design-system-parity.mjs --write-baseline
+*/
+:root {
+  --color-canvas: #f8f7f3;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f2f0eb;
+  --color-on-surface: #17231d;
+  --color-on-surface-secondary: #5a665e;
+  --color-border: #e2dfd8;
+  --color-border-strong: #8a928c;
+  --color-primary: #126747;
+  --color-interactive-text: #ffffff;
+  --color-danger: #b42318;
+  --color-warning: #b54708;
+  --color-info: #175cd3;
+  --color-success: #087443;
+  --color-sale: #c2410c;
+  --color-rating: #946200;
+  --color-rating-ink: #8a5a00;
+  --color-rating-star: #f2b01e;
+  --radius-button: 0.5rem;
+  --radius-card: 0.75rem;
+  --spacing-control-height: 2.75rem;
+  --spacing-page: 76rem;
+  --spacing-margin: 1.25rem;
+  --shadow-sm: 0 1px 3px 0 rgb(23 35 29 / 0.07);
+  --shadow: 0 12px 32px 0 rgb(23 35 29 / 0.14);
+  --font-body: "Inter", "SF Pro Text", -apple-system, "BlinkMacSystemFont", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}

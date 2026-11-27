@@ -23,7 +23,7 @@
   --color-input-border: var(--color-border-strong);
 
   /* ─── Brand: the single source of truth ────────────────────────────────
-     Change THIS one value to recolor the entire storefront. Every interactive
+     Clients: override it in client-theme.css (:root), not here. Every interactive
      surface below — buttons, the cart-icon count badge, focus rings, selected
      filter swatches and variant option pills — is DERIVED from it with modern
      CSS: color-mix() in perceptual oklab space for the hover/active state

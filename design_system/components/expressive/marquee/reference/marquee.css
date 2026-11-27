@@ -1,0 +1,27 @@
+/* Component: Marquee. Static by default; motion only after JS confirms motion is allowed. */
+.ss-marquee { @apply relative; @apply [min-inline-size:0]; @apply [background:var(--ss-marquee-background,var(--ss-color-surface-subtle))]; @apply [color:var(--ss-marquee-color,var(--ss-color-text))]; }
+.ss-marquee[data-tone="surface"] { --ss-marquee-background: var(--ss-color-surface); --ss-marquee-color: var(--ss-color-text); }
+.ss-marquee[data-tone="brand"] { --ss-marquee-background: var(--ss-color-action); --ss-marquee-color: var(--ss-color-on-action); --ss-marquee-focus: var(--ss-color-on-action); }
+.ss-marquee[data-tone="inverse"] { --ss-marquee-background: var(--ss-color-inverse); --ss-marquee-color: var(--ss-color-on-inverse); --ss-marquee-focus: var(--ss-color-on-inverse); }
+.ss-marquee[data-tone="feature-1"] { --ss-marquee-background: var(--ss-color-feature-1); --ss-marquee-color: var(--ss-color-on-feature-1); --ss-marquee-focus: var(--ss-color-on-feature-1); }
+.ss-marquee[data-tone="feature-3"] { --ss-marquee-background: var(--ss-color-feature-3); --ss-marquee-color: var(--ss-color-on-feature-3); --ss-marquee-focus: var(--ss-color-on-feature-3); }
+.ss-marquee-layout { @apply flex; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; @apply [min-inline-size:0]; }
+.ss-marquee-viewport { @apply [flex:1_1_auto]; @apply [min-inline-size:0]; @apply [padding:var(--ss-marquee-block-padding,var(--ss-space-3))_var(--ss-marquee-inline-padding,var(--ss-space-4))]; }
+.ss-marquee-viewport:focus-visible { @apply [outline-color:var(--ss-marquee-focus,var(--ss-color-focus))]; @apply [outline-offset:-4px]; }
+.ss-marquee-list { @apply flex; @apply [flex-wrap:wrap]; @apply [justify-content:center]; @apply [align-items:center]; @apply [gap:var(--ss-space-2)_var(--ss-marquee-gap,var(--ss-space-8))]; @apply [margin:0]; @apply [padding:0]; @apply [list-style:none]; }
+.ss-marquee-item { @apply inline-flex; @apply [align-items:center]; @apply [gap:var(--ss-space-2)]; @apply [font-family:var(--ss-marquee-font,var(--ss-font-heading))]; @apply [font-size:var(--ss-marquee-font-size,var(--ss-type-small))]; @apply [font-weight:var(--ss-weight-strong)]; @apply [overflow-wrap:anywhere]; }
+.ss-marquee-glyph { @apply [inline-size:1em]; @apply [block-size:1em]; @apply [flex:none]; @apply [fill:currentColor]; }
+.ss-marquee[data-mode="scroll"] .ss-marquee-viewport { @apply [overflow-x:auto]; @apply [overscroll-behavior-x:contain]; @apply [scrollbar-width:thin]; @apply [scroll-snap-type:x_proximity]; }
+.ss-marquee[data-mode="scroll"] .ss-marquee-list { @apply [flex-wrap:nowrap]; @apply [justify-content:flex-start]; @apply [inline-size:max-content]; }
+.ss-marquee[data-mode="scroll"] .ss-marquee-item { @apply [white-space:nowrap]; @apply [scroll-snap-align:start]; }
+.ss-marquee [data-marquee-repeat] { @apply hidden; }
+.ss-marquee[data-mode="motion"][data-state="running"] .ss-marquee-viewport, .ss-marquee[data-mode="motion"][data-state="paused"] .ss-marquee-viewport { @apply overflow-hidden; @apply [padding-inline:0]; }
+.ss-marquee[data-mode="motion"][data-state="running"] .ss-marquee-track, .ss-marquee[data-mode="motion"][data-state="paused"] .ss-marquee-track { @apply flex; @apply [inline-size:max-content]; animation: ss-marquee var(--ss-marquee-duration,var(--ss-motion-marquee-duration)) linear infinite; }
+.ss-marquee[data-mode="motion"][data-state="running"] .ss-marquee-list, .ss-marquee[data-mode="motion"][data-state="paused"] .ss-marquee-list { @apply [flex-wrap:nowrap]; @apply [flex:none]; @apply [padding-inline-end:var(--ss-marquee-gap,var(--ss-space-8))]; }
+.ss-marquee[data-mode="motion"][data-state="running"] .ss-marquee-item, .ss-marquee[data-mode="motion"][data-state="paused"] .ss-marquee-item { @apply [white-space:nowrap]; }
+.ss-marquee[data-mode="motion"][data-state="running"] [data-marquee-repeat], .ss-marquee[data-mode="motion"][data-state="paused"] [data-marquee-repeat] { @apply flex; }
+.ss-marquee[data-state="paused"] .ss-marquee-track, .ss-marquee[data-state="running"]:hover .ss-marquee-track, .ss-marquee[data-state="running"]:focus-within .ss-marquee-track { animation-play-state: paused; }
+@keyframes ss-marquee { to { transform: translate3d(-50%,0,0); } }
+@media (prefers-reduced-motion: reduce) { .ss-marquee .ss-marquee-track { animation: none !important; } }
+.ss-marquee-toggle { @apply inline-flex; @apply [flex:none]; @apply [align-items:center]; @apply [justify-content:center]; @apply [min-block-size:2.75rem]; @apply [margin-inline-end:var(--ss-space-2)]; @apply [padding:var(--ss-space-2)_var(--ss-space-3)]; @apply [border:var(--ss-border-thin)_solid_var(--ss-color-border-strong)]; @apply [border-radius:var(--ss-radius-control)]; @apply [background:var(--ss-color-surface)]; @apply [color:var(--ss-color-text)]; @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [white-space:nowrap]; }
+.ss-marquee-toggle:focus-visible { @apply [outline-color:var(--ss-marquee-focus,var(--ss-color-focus))]; }

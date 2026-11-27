@@ -80,6 +80,17 @@ def main():
         if core&optional or core|optional!=set(byid):errors.append('Profile partition mismatch')
         for id in core:
             if set(byid[id]['dependencies'])-core:errors.append('Core dependency outside profile: '+id)
+    themes_cfg=json.loads((ROOT/'tokens/design-tokens.build.json').read_text())['themes']
+    for path in sorted((ROOT/'archetypes').glob('*/archetype.json')):
+        a=json.loads(path.read_text());rel=str(path.relative_to(ROOT));checks['archetypes']+=1
+        for key in ('id','title','summary','industries','tokenPreset','pages','imagery','copy','references'):
+            if key not in a:errors.append(rel+': missing '+key)
+        if a.get('tokenPreset',{}).get('theme') not in themes_cfg:errors.append(rel+': unknown preset theme '+str(a.get('tokenPreset',{}).get('theme')))
+        for page,sections in a.get('pages',{}).items():
+            for section in sections:
+                for use in section.get('uses',[]):
+                    if not use.startswith('bespoke:') and use not in byid:errors.append(f'{rel}: {page}/{section.get("id")} uses unknown ID {use}')
+        if len(a.get('references',[]))<2:errors.append(rel+': needs at least two reference URLs')
     registry=json.loads((ROOT/'registry/component-source-registry.generated.json').read_text())
     if registry['systemVersion']!=catalog['version'] or {x['id'] for x in registry['items']}!=set(byid):errors.append('Registry is stale')
     expected_registry={'format':'starter-shifter-source-registry-1','systemVersion':catalog['version'],'items':[{'id':e['id'],'type':e['kind'],'dependencies':e['dependencies'],'files':[e[k] for k in ('doc','html','css','js','metadata') if e.get(k)],'status':e['status']} for e in entries]}
@@ -130,7 +141,7 @@ def main():
         return sum(x*y for x,y in zip(linear,[.2126,.7152,.0722]))
     def ratio(a,b):
         a,b=sorted([luminance(rgb(a)),luminance(rgb(b))]);return (b+.05)/(a+.05)
-    pairs=[('text','canvas',4.5),('text','surface',4.5),('text','surface-subtle',4.5),('text-muted','canvas',4.5),('text-muted','surface',4.5),('text-muted','surface-subtle',4.5),('on-action','action',4.5),('on-action','action-hover',4.5),('action','surface',4.5),('border-strong','surface',3),('focus','surface',3),('focus','canvas',3)]+[(k,k+'-subtle',4.5) for k in ('info','danger','success','warning','sale','rating')]+[('sale','surface',4.5),('sale','canvas',4.5),('sale','surface-subtle',4.5),('rating','surface',4.5),('rating','canvas',4.5),('rating','surface-subtle',4.5),('rating-ink','rating-subtle',4.5),('on-action','sale',4.5)]
+    pairs=[('text','canvas',4.5),('text','surface',4.5),('text','surface-subtle',4.5),('text-muted','canvas',4.5),('text-muted','surface',4.5),('text-muted','surface-subtle',4.5),('on-action','action',4.5),('on-action','action-hover',4.5),('action','surface',4.5),('border-strong','surface',3),('focus','surface',3),('focus','canvas',3)]+[(k,k+'-subtle',4.5) for k in ('info','danger','success','warning','sale','rating')]+[('sale','surface',4.5),('sale','canvas',4.5),('sale','surface-subtle',4.5),('rating','surface',4.5),('rating','canvas',4.5),('rating','surface-subtle',4.5),('rating-ink','rating-subtle',4.5),('on-action','sale',4.5)]+[('on-feature-'+n,'feature-'+n,4.5) for n in '1234']+[('on-sticker','sticker',4.5),('on-inverse','inverse',4.5),('text','accent-subtle',4.5),('text-muted','accent-subtle',4.5)]
     results=[]
     for theme,values in resolved.items():
         for fg,bg,target in pairs:

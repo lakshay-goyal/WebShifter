@@ -14,6 +14,18 @@
     "editorial": {
       "light": "themes/editorial/editorial-light.tokens.json",
       "dark": "themes/editorial/editorial-dark.tokens.json"
+    },
+    "bold-dtc": {
+      "light": "themes/bold-dtc/bold-dtc-light.tokens.json",
+      "dark": "themes/bold-dtc/bold-dtc-dark.tokens.json"
+    },
+    "playful-pop": {
+      "light": "themes/playful-pop/playful-pop-light.tokens.json",
+      "dark": "themes/playful-pop/playful-pop-dark.tokens.json"
+    },
+    "furniture-warm": {
+      "light": "themes/furniture-warm/furniture-warm-light.tokens.json",
+      "dark": "themes/furniture-warm/furniture-warm-dark.tokens.json"
     }
   },
   "densities": {

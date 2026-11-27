@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "furniture",
+  "title": "Furniture and office seating",
+  "summary": "Considered, high-ticket furniture with an office-seating focus: room-scene heroes, material swatches, ergonomic callouts, dimension diagrams, shop-the-room lookbooks, a configurator slot and a B2B fit-out quote path.",
+  "aliases": ["office chairs", "office furniture", "office seating", "ergonomic chairs", "home furniture", "seating", "interiors", "workplace furniture", "home office"],
+  "industries": ["furniture", "office-furniture", "home-furnishings", "interiors"],
+  "mood": ["warm", "crafted", "confident", "architectural", "calm"],
+  "expressiveness": "signature",
+  "tokenPreset": {
+    "theme": "furniture-warm",
+    "overrides": {
+      "semantic.display.hero": "{display.xl} — the chair name or room headline at room-scene scale; never capped at the h1 size",
+      "semantic.font.display": "Replace the serif fallback stack with the client's licensed display face (serif or tight grotesk) once rights are confirmed",
+      "semantic.color.feature-1": "Sample the dominant upholstery or wood tone from approved photography; keep on-feature-1 at 4.5:1",
+      "semantic.color.feature-2": "Deep espresso or graphite band for the specification and fit-out sections",
+      "semantic.color.action": "Brand action hue; keep terracotta only if it matches the brand, otherwise use the logo hue at 4.5:1 on surface",
+      "semantic.shape.divider": "curve for home and lookbook; use none on PDP specification bands",
+      "semantic.texture.grain": "{texture.grain.subtle} on colour fields behind cutouts only, never over product photography",
+      "semantic.motion.personality": "{motion.personality.calm} — slow reveals, no bouncy easing on high-ticket purchase paths"
+    },
+    "rationale": "Furniture is bought on material, proportion and trust. The warm preset gives linen/espresso/oak fields, a serif display role and calm motion; overrides tune it to the client's real upholstery and wood palette so the site is not a recoloured template."
+  },
+  "pages": {
+    "home": [
+      {"id": "room-hero", "uses": ["layered-hero", "display-heading", "image", "button"], "intent": "Show the hero chair in a believable workplace or study, with the product name in oversized display type behind or beside the cutout.", "content": ["room-scene photograph or product cutout over a feature-1 field", "display headline (product or collection name)", "one-line benefit", "primary action to the collection", "secondary action to the fit-out quote"], "art_direction": "Product cutout over a warm colour field, display type at display.xl partially behind the chair back; the photograph carries the room, the type carries the brand. No stock office of smiling people."},
+      {"id": "benefits-ribbon", "uses": ["marquee"], "intent": "Compact proof points directly below the hero.", "content": ["verified benefit messages: warranty years, trial period, delivery/assembly, certifications"], "art_direction": "Static by default; thin espresso band with linen text and small material-dot separators. Motion only with approval and always pausable."},
+      {"id": "shop-by-need", "uses": ["category-carousel", "color-block-card"], "intent": "Route by job-to-be-done, not by SKU taxonomy.", "content": ["collections: executive, task, ergonomic, lounge/visitor, desks", "one cutout image per collection", "count or starting price when real"], "art_direction": "Colour-block cards in feature-1..3 with chair cutouts breaking the top edge of the card; scroll-snap carousel on mobile."},
+      {"id": "material-story", "uses": ["variant-showcase", "image"], "intent": "Sell upholstery, mesh, leather and wood finishes as tactile choices.", "content": ["finish swatches (name, material, image)", "macro texture photography", "care or durability fact per finish (verified)"], "art_direction": "Large swatch discs with macro photography; selecting a swatch swaps the hero chair image. Grain texture on the field, never on swatches."},
+      {"id": "ergonomics", "uses": ["bespoke:feature-callouts", "image", "display-heading"], "intent": "Explain adjustability with labelled callouts on a single hero angle.", "content": ["3-6 numbered callouts (lumbar, armrest, recline, seat depth, height range)", "verified specs per callout", "text list fallback with the same content"], "art_direction": "Hairline leader lines from numbered dots to short captions; on mobile collapse to a numbered list under the image."},
+      {"id": "shop-the-room", "uses": ["bespoke:shop-the-room", "product-card"], "intent": "Lookbook teaser linking one styled room to its products.", "content": ["styled room photograph", "2-5 product hotspots with name, price, link", "link to the full lookbook"], "art_direction": "Full-bleed room photo, curve divider into the next section; hotspots are buttons listed in DOM order."},
+      {"id": "fit-out", "uses": ["color-block-card", "button", "stat"], "intent": "Make the B2B / office fit-out path visible on the home page.", "content": ["fit-out promise (volume pricing, space planning, installation) — verified", "proof numbers only when real (offices fitted, seats delivered)", "action to the quote request"], "art_direction": "Espresso feature-2 band with linen display type; the only dark band on the page so it reads as a different audience."},
+      {"id": "reviews", "uses": ["testimonial-set", "rating"], "intent": "Genuine reviews with sitting-hours context.", "content": ["approved reviews with name/role/company when permitted", "aggregate rating from the review provider"], "art_direction": "Three cards with slight stagger; omit the section entirely if there are no genuine reviews."},
+      {"id": "trust-delivery", "uses": ["delivery-promise", "trust-signals"], "intent": "Delivery, assembly, warranty and trial in one scannable row.", "content": ["delivery window by region", "assembly included or optional", "warranty years", "trial / returns policy"], "art_direction": "Line icons in illustration-ink at stroke.hairline; no badges that imply certifications the client lacks."},
+      {"id": "showroom", "uses": ["bespoke:showroom-visit", "button"], "intent": "Invite a sit-test at a showroom or experience centre when one exists.", "content": ["showroom address and hours", "booking or directions link"], "art_direction": "Photograph of the actual space; omit if there is no physical showroom."},
+      {"id": "footer", "uses": ["rich-footer", "shape-divider"], "intent": "Deep navigation plus B2B contact.", "content": ["collections", "fit-out / corporate contact", "care and warranty", "newsletter when provider-owned"], "art_direction": "Curve divider into an espresso footer with an oversized wordmark in display type."}
+    ],
+    "collection": [
+      {"id": "collection-hero", "uses": ["display-heading", "image"], "intent": "Name the category in display type over a room crop.", "content": ["collection title", "short guidance (who it is for)", "room or detail image"], "art_direction": "Shorter than the home hero; display.l type, image cropped to the chair silhouette."},
+      {"id": "filters", "uses": ["collection-filters"], "intent": "Filter by attributes buyers actually compare.", "content": ["price", "material", "colour/finish", "adjustability features", "max user weight", "in stock / delivery time"], "art_direction": "Swatch filters for finish; facet counts from the real catalogue."},
+      {"id": "grid", "uses": ["product-grid", "product-card", "color-block-card"], "intent": "Scannable products with finish swatches on cards.", "content": ["live product summaries", "finish swatch count", "price and compare-at when real"], "art_direction": "Cutouts on feature-1 tinted tiles so every chair sits on the same floor line; every 8th tile may be an editorial colour-block card linking to the lookbook."},
+      {"id": "fit-out-strip", "uses": ["color-block-card", "button"], "intent": "Catch bulk buyers browsing the category.", "content": ["bulk pricing message", "quote action"], "art_direction": "Single feature-2 strip after the first two rows."}
+    ],
+    "product": [
+      {"id": "gallery-purchase", "uses": ["media-gallery", "purchase-panel", "variant-picker", "price", "delivery-promise"], "intent": "Gallery plus purchase panel with finish swatches.", "content": ["front, back, side, detail and in-room images", "finish/colour variants as swatches", "price, stock and delivery estimate", "add to cart", "request a bulk quote link"], "art_direction": "Gallery on a feature-1 field; swatch selection swaps the gallery; the quote link is a visible secondary action, not hidden in the footer."},
+      {"id": "configurator", "uses": ["bespoke:configurator"], "intent": "Optional configurator slot for base, arms, headrest, upholstery.", "content": ["option groups from the catalogue or app", "live price", "summary of choices"], "art_direction": "Panel that replaces the swatch row when the product is configurable; preview image updates with choices. Omit when the client has no configurable products."},
+      {"id": "ergonomic-callouts", "uses": ["bespoke:feature-callouts", "image"], "intent": "Same callout system as home, product-specific.", "content": ["numbered callouts with verified values", "list fallback"], "art_direction": "One clean angle on canvas; callouts in illustration-ink hairline."},
+      {"id": "dimensions", "uses": ["bespoke:dimension-diagram", "table"], "intent": "Make size and fit unambiguous before purchase.", "content": ["front and side line drawings", "seat height range, overall height, width, depth, seat depth, armrest height", "units (cm and in when the market needs both)", "max user weight"], "art_direction": "Inline SVG line drawing with labelled dimension arrows on canvas; an accessible data table with identical values follows (the drawing is aria-hidden or has a short title, the table is the source of truth)."},
+      {"id": "materials", "uses": ["variant-showcase", "accordion"], "intent": "Material, care and sustainability details.", "content": ["material composition", "care instructions", "certifications (verified only)"], "art_direction": "Macro texture tiles beside an accordion; no invented eco claims."},
+      {"id": "shop-the-room", "uses": ["bespoke:shop-the-room", "product-card"], "intent": "Show the chair styled with desks and storage.", "content": ["room photo", "hotspots to related products"], "art_direction": "Reuse lookbook rooms where this product appears."},
+      {"id": "reviews", "uses": ["testimonial-set", "rating"], "intent": "Product reviews.", "content": ["review provider data or omit"], "art_direction": "Highlight sitting-hours and body-size context when the provider supplies it."},
+      {"id": "faq", "uses": ["faq"], "intent": "Assembly, warranty, returns, delivery questions.", "content": ["approved answers"], "art_direction": "Plain accordion; this is reassurance, not decoration."}
+    ],
+    "lookbook": [
+      {"id": "lookbook-hero", "uses": ["display-heading", "image", "shape-divider"], "intent": "Introduce styled rooms (home office, boardroom, open-plan).", "content": ["lookbook title", "room selector"], "art_direction": "Full-bleed room photography, display type overlaid on a solid band (never directly on busy photo)."},
+      {"id": "rooms", "uses": ["bespoke:shop-the-room", "product-card", "scroll-reveal"], "intent": "One room per section, each with hotspots and a product list.", "content": ["room photo", "hotspots", "product list mirroring hotspots in the same order"], "art_direction": "Alternate full-bleed and inset rooms; gentle scroll-reveal on product lists only."}
+    ],
+    "b2b-quote": [
+      {"id": "quote-intro", "uses": ["display-heading", "stat", "image"], "intent": "Explain the office fit-out service.", "content": ["service steps (consult, plan, deliver, install)", "verified proof points", "client logos only with permission"], "art_direction": "Espresso band with linen display type; process as a numbered 4-step row."},
+      {"id": "quote-form", "uses": ["form-validation", "field", "text-input", "select", "textarea", "button"], "intent": "Capture a qualified B2B lead.", "content": ["company", "contact name, email, phone", "number of seats / workstations", "product interest", "timeline", "location / delivery city", "floor plan upload (optional, file-input)", "consent text"], "art_direction": "Two-column on desktop with a sticky summary of what happens next; inline validation; the submit goes to the client's real CRM or email provider."}
+    ]
+  },
+  "imagery": {
+    "brief": "Real chairs in real rooms: natural daylight, warm materials, desks and plants at believable scale, plus clean cutouts of every chair on a transparent background for layered heroes and colour-block cards.",
+    "shots": ["front, back, side and three-quarter cutouts per finish", "macro of upholstery, mesh, stitching, base and mechanism", "in-room: home office, executive cabin, open-plan, boardroom", "detail of adjustment levers in use (hands, no faces needed)", "line-drawing-friendly side and front elevations for the dimension diagram", "flat-lay finish swatches"],
+    "avoid": ["stock photos of smiling office workers", "AI-generated chairs that change the real product's geometry", "busy photos under display type without a solid band", "white-box catalogue shots as the only imagery"]
+  },
+  "copy": {
+    "tone": "Assured and specific: a knowledgeable showroom consultant, not a discount flyer.",
+    "voice": ["concrete numbers over adjectives", "short declarative headlines", "material vocabulary (top-grain leather, high-density foam, aluminium base)", "separate warm retail voice from precise B2B voice"],
+    "do": ["state verified specs and warranty terms", "name the sitting problem a chair solves", "use the same dimension units as the product data"],
+    "dont": ["claim certifications or ergonomic outcomes without evidence", "use 'best chair ever' superlatives", "hide the bulk/fit-out path"],
+    "sample_headlines": ["Sit for eight hours. Feel like two.", "Built for the long meeting.", "Furnish the whole floor, one quote."]
+  },
+  "references": {
+    "note": "Art-direction references only. Agents must re-crawl every reference, verify it is live and current, and record observations before citing it; never copy assets, copy or layouts verbatim.",
+    "sites": [
+      {"name": "Herman Miller", "url": "https://www.hermanmiller.com", "why": "Ergonomic storytelling, material/finish selectors and confident product photography on calm fields."},
+      {"name": "Steelcase", "url": "https://www.steelcase.com", "why": "Workplace/fit-out narrative alongside retail, research-led feature callouts."},
+      {"name": "Branch", "url": "https://www.branchfurniture.com", "why": "DTC office furniture with clear bulk/teams path, warm colour blocks and simple configurators."}
+    ]
+  },
+  "compositionRecipe": {
+    "source": "boilerplate/shopify-boilerplate/packages/components/contracts/composition-recipes.json",
+    "recipe": "restrained-editorial",
+    "kitSections": [
+      {"section": "room-hero", "kit": {"family": "hero", "variant": "split"}},
+      {"section": "benefits-ribbon", "kit": {"family": "marquee", "variant": "static"}},
+      {"section": "shop-by-need", "kit": {"family": "collection_grid", "variant": "rail"}},
+      {"section": "material-story", "kit": {"family": "product_spotlight", "variant": "editorial"}},
+      {"section": "ergonomics", "kit": null},
+      {"section": "shop-the-room", "kit": null},
+      {"section": "fit-out", "kit": {"family": "campaign", "variant": "split"}},
+      {"section": "reviews", "kit": {"family": "reviews_section", "variant": "cards"}},
+      {"section": "trust-delivery", "kit": null},
+      {"section": "showroom", "kit": null},
+      {"section": "footer", "kit": null}
+    ]
+  },
+  "accessibility": [
+    "Dimension diagrams must be backed by a real data table with the same values; the SVG drawing alone is not accessible.",
+    "Shop-the-room hotspots are focusable buttons announced with product name and price, listed in the same order as the product list beside the image.",
+    "Finish swatches expose the finish name as text (not colour alone) and keep a 3:1 boundary against the field.",
+    "Configurator option changes announce the updated price in a polite live region; never rely on the preview image to convey the choice.",
+    "Display type over room photography sits on a solid colour band to keep 4.5:1 (3:1 only for display sizes above 24px bold).",
+    "B2B quote form: labelled fields, inline errors linked with aria-describedby, file upload optional with a non-upload alternative."
+  ],
+  "antiPatterns": [
+    "Neutral template with the brand colour swapped in (the first furniture client's failure mode).",
+    "White-box product grid with no rooms, materials or scale cues.",
+    "Hiding bulk/office fit-out behind a footer link.",
+    "Dimensions only inside product description prose.",
+    "Bouncy or playful motion on a high-ticket purchase path."
+  ]
+}

@@ -1,1 +1,17 @@
-.ss-hero { @apply items-center; --ss-grid-min:20rem; }
+/* Pattern: Hero section. Baseline offer hero; for oversized display type and layered cutouts use
+   the layered-hero pattern. Composes the grid and stack layouts. */
+.ss-hero { --ss-grid-min:20rem; --ss-grid-gap:clamp(var(--ss-space-6),4vw,var(--ss-space-12)); @apply items-center; @apply [padding:clamp(var(--ss-space-6),5vw,var(--ss-space-12))_clamp(var(--ss-space-4),4vw,var(--ss-space-10))]; @apply [border-radius:var(--ss-radius-card)]; @apply [background:var(--ss-color-canvas)]; @apply [color:var(--ss-color-text)]; @apply [overflow-wrap:anywhere]; }
+.ss-hero + .ss-hero { @apply [margin-block-start:var(--ss-space-6)]; }
+.ss-hero[data-tone="soft"] { @apply [background:var(--ss-color-surface-subtle)]; }
+.ss-hero[data-tone="brand"] { @apply [background:var(--ss-color-feature-4)]; @apply [color:var(--ss-color-on-feature-4)]; }
+.ss-hero[data-tone="brand"] .ss-hero-eyebrow, .ss-hero[data-tone="brand"] .ss-hero-description, .ss-hero[data-tone="brand"] .ss-link { @apply [color:inherit]; }
+.ss-hero-copy { --ss-stack-gap:var(--ss-space-4); @apply [max-inline-size:38rem]; }
+.ss-hero-eyebrow { @apply [font-size:var(--ss-type-small)]; @apply [font-weight:var(--ss-weight-strong)]; @apply [letter-spacing:.1em]; @apply uppercase; }
+.ss-hero-title { @apply [font-size:clamp(var(--ss-type-h2),3vw_+_1rem,var(--ss-type-h1))]; @apply [line-height:var(--ss-leading-heading)]; @apply [text-wrap:balance]; }
+.ss-hero-description { @apply [font-size:var(--ss-type-lead)]; @apply [color:var(--ss-color-text-muted)]; @apply [max-inline-size:var(--ss-layout-reading)]; }
+.ss-hero-actions { @apply flex; @apply flex-wrap; @apply [align-items:center]; @apply [gap:var(--ss-space-4)]; }
+.ss-hero-media { @apply [inline-size:100%]; @apply [block-size:auto]; @apply [aspect-ratio:4_/_3]; @apply [object-fit:cover]; @apply [border-radius:var(--ss-radius-media)]; @apply [background:var(--ss-color-surface-subtle)]; }
+.ss-hero[data-media="start"] .ss-hero-media { @apply [order:-1]; }
+.ss-hero[data-variant="centered"] { @apply [grid-template-columns:minmax(0,1fr)]; @apply [justify-items:center]; @apply [text-align:center]; }
+.ss-hero[data-variant="centered"] .ss-hero-copy { @apply [align-items:center]; }
+.ss-hero[data-variant="centered"] .ss-hero-actions { @apply [justify-content:center]; }
