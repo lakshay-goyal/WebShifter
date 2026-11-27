@@ -4,7 +4,9 @@ This repository ships WordPress service blocks. Read `AGENTS.md` at the root and
 `docs/architecture/module-contract.md` before changing code.
 
 - Work in small, verifiable units.
-- Prefer the smallest composition that satisfies the client.
+- Select only the service blocks the client needs, but never ship the starter
+  look: the default starter composition is a failing outcome. Every client gets a
+  signature system (`.agents/harness/DESIGN.md`).
 - Put durable behaviour in `modules/<id>/`, presentation in the theme.
 - Never edit generated files: `wordpress/site/web/app/mu-plugins/agency/` or
   `agency-loader.php`.

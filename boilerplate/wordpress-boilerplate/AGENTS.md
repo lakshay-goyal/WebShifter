@@ -99,8 +99,11 @@ useful. The catalogue is allowed to be larger than any one client.
 ## Working in parallel
 
 - Stay inside your assigned `modules/<id>/` directory.
-- Do not edit shared files (`bin/agency.mjs`, `agency.config.json`, theme,
+- Do not edit shared files (`bin/agency.mjs`, `agency.config.json`,
   infrastructure) unless the task explicitly owns them.
+- The client theme (`wordpress/themes/<theme>/`, including its per-client
+  `signature/` layer) is owned by the `ecom-design` and `ecom-implement` stages
+  of a client build. Other workstreams leave it to them.
 - If you need a shared change, report it instead of racing another workstream.
 - Run `git status` before and after to spot unexpected changes.
 
@@ -125,7 +128,7 @@ genuine organisational network.
 - Keep all client PRD/toolbook, questions, assets, product data, inventories, decisions and evidence in `context/`. Use a separate client repository; never store another client's private inputs in this template.
 - Query `python3 .agents/harness/inventory.py --find <term> --limit 5` before broad source exploration; scan on source drift. Static extraction is not behavioral proof.
 - Track every PRD service and selected web/native/admin surface, including non-commerce scope. Research current official marketplace options before building equivalent custom functionality.
-- Client-controlled content, branding, assets and business settings require real dashboard persistence and runtime consumers. Gate delivery on source audit, admin save/readback and cross-surface propagation evidence. Existing template literals are not automatically compliant.
+- Merchant content (copy, media, products, section order/visibility, a small palette) and business settings require real dashboard persistence and runtime consumers. Agency-owned art direction (fonts, SVG motifs, shape language, signature sections, decorative layers) lives in the theme's `signature/` layer, is declared `agency_owned` in `context/design/editability.json` and is exempt from the admin-editor gate; it must not carry content claims. The default starter composition is a failing outcome: every client gets a signature system. Gate delivery on source audit, admin save/readback and cross-surface propagation evidence. Existing template literals are not automatically compliant.
 - Run `bun run harness:check` and `bun run harness:test` after harness changes. Stage state and worker leases use the local CLI; only the coordinator writes shared state.
 
 - Client-specific design and parametric reuse follow `.agents/harness/DESIGN.md`; run `bun run harness:design` and retain audience, brand differentiation and responsive/state evidence.

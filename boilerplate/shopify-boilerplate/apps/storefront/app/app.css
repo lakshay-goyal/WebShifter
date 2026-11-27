@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "@agency/components/styles.css";
+/* Per-client signature layer (agency-owned art direction). Imported last so it
+ * can restyle the starter; see .agents/harness/PLATFORM.md. */
+@import "./signature/signature.css";
 
 /* Scan the shared component package so its Tailwind utilities are emitted. */
 @source "../../../packages/components/src";
@@ -14,6 +17,9 @@
  *
  * Do NOT add web fonts or @theme font overrides here: the core tokens lock the
  * example typography to an Inter-first system stack (no network font request).
+ * A client's display/text faces are agency-owned art direction: self-host them
+ * under public/signature/ and declare @font-face plus the font token overrides
+ * in app/signature/signature.css.
  */
 
 /* Drawer slide-in animation.

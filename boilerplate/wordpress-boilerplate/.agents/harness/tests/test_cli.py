@@ -177,7 +177,8 @@ class HarnessTests(unittest.TestCase):
         seed_readiness(self.root)
         self.write('context/acceptance.json',{'fixture':True})
         self.write('context/review.json',{'reviewer_id':'independent-fixture','independent':True,'findings':[]})
-        contract=h.read_json(Path(h.__file__).parent/'templates/client-design.example.json');contract['client_id']='acme';contract['components'][0]['source']='context/design/brief.md'
+        contract=h.read_json(Path(h.__file__).parent/'templates/client-design.example.json');contract['client_id']='acme'
+        for component in contract['components']:component['source']='context/design/brief.md'
         self.write('context/design/client-design.json',contract)
         for file in ['brief.md','tokens.json','page-map.json','component-map.json','state-matrix.md']:
          path=self.root/'context/design'/file

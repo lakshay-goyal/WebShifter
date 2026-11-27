@@ -67,11 +67,27 @@
       "id": "product-card",
       "source": "REPLACE_WITH_PLATFORM_COMPONENT_SOURCE",
       "approach": "configure",
+      "region": "utility",
       "parameters": {
         "variant": "horizontal"
       },
       "token_bindings": {},
       "rationale": "Prioritize product information"
+    },
+    {
+      "id": "signature-hero",
+      "source": "REPLACE_WITH_SIGNATURE_LAYER_SOURCE",
+      "approach": "custom",
+      "region": "signature",
+      "parameters": {
+        "layers": [
+          "display-type",
+          "product-cutout",
+          "organic-divider"
+        ]
+      },
+      "token_bindings": {},
+      "rationale": "Replace with the client's signature system: the bespoke display type, product-in-scene composite, motif and divider that make this storefront unmistakably this brand. Copy and media stay merchant-editable; the art direction lives in the signature layer."
     }
   ],
   "responsive": [

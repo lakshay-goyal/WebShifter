@@ -4,7 +4,10 @@
 2. Rename `name` to the client slug.
 3. Select blocks with `include` / `exclude`; never copy unrelated blocks.
 4. Choose presets for security/CDN/analytics where appropriate.
-5. Tune only the values the client actually needs.
+5. Configure the service settings the selected blocks need. This step composes
+   services, not the storefront's look: the default starter composition is a
+   failing outcome. Every client gets a signature system in its theme's
+   `signature/` layer (`.agents/harness/DESIGN.md`, "Signature system").
 6. Run `plan` and read the dependencies and resolved settings with the client.
 7. `scaffold` the standalone repository.
 8. Run `setup`, then test the selected services end to end.

@@ -63,12 +63,38 @@ selected page/section/component, requirement and platform source to **actual sup
 variants, props/slots and semantic token bindings**, plus live data reader, admin
 persistence and responsive/state behavior. Search inventory first and read the source;
 record exact variant/slot/token names and composition values rather than aspirational
-prop names. Use reuse -> configure -> extend -> custom, with reasons for gaps; if the
-library cannot express the primary direction, plan a bounded parametric extension or
-client-specific composition instead of silently flattening the design into a default.
+prop names. Classify every mapped region as `signature` or `utility` (see "Signature
+system" below). Signature regions are expected to be `custom` or `extend`: build them
+in the per-client signature layer instead of configuring the starter. `reuse` or
+`configure` alone is acceptable only for utility regions (cart, checkout, filters,
+account, forms, legal), and even there the signature tokens and motifs still apply.
+Never silently flatten the direction into a default.
 The machine-readable contract records selected reusable component families;
 component-map.json records full compositions and adapter differences. New custom
 component sources may be planned at design time; they must exist by implementation.
+
+## Signature system
+
+The default starter composition is a failing outcome. Every client gets a signature
+system: agency-owned art direction that makes the storefront recognisably this
+brand in its industry. It includes a display face (licensed and self-hosted) paired
+with a text face, a motif or illustration language (SVG), a shape language (radii,
+cut corners, blobs, organic dividers), at least one signature section (for example
+a hero with the product composited into the scene, a marquee, colour-blocked
+product cards, sticker callouts) and the decorative layers that tie them together.
+
+- `client-design.json` must contain at least one component with `region: "signature"`
+  and `approach` `custom` or `extend`. `validate-design` rejects a contract whose
+  signature regions only reuse or configure the starter, or that has none.
+- Signature source lives in the per-client signature layer: WordPress
+  `wordpress/themes/<theme>/signature/`, Shopify `apps/storefront/app/signature/`
+  (and `apps/storefront/public/signature/` for fonts and static art). See PLATFORM.md.
+- Declare those files under `agency_owned` in `editability.json`. They are exempt
+  from the admin-editor gate but need an owner, paths and a rationale. Signature
+  sections still render merchant copy, media and products from the admin, and the
+  layer must never carry reviews, ratings, prices, offers, urgency or signup claims.
+- Keep accessibility stable under the signature: contrast, focus, reduced motion,
+  decorative SVG hidden from assistive technology and readable text over imagery.
 
 ## Parametric component rules
 
@@ -85,7 +111,8 @@ component sources may be planned at design time; they must exist by implementati
 - Shared components have stable IDs, typed props/manifest validation, defaults,
   slots, token hooks, responsive rules, examples, version and platform mapping.
   Extend the central library for reusable gaps; isolate genuinely client-specific
-  compositions. Client-owned values require the existing admin editability gate.
+  compositions. Merchant content requires the existing admin editability gate;
+  agency-owned art direction lives in the signature layer (CONTRACT.md).
 - Do not assume a DOM React component works in native mobile, Liquid, or Gutenberg.
   Map behavior to each adapter and record unsupported props/platform constraints.
 

@@ -9,9 +9,13 @@ Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress own
 
 Require trustworthy red evidence, contracts and owned paths. Query registry entries before reading relevant source. Reuse component renderers, live sections and commerce classes; business behavior lives in owning modules and presentation in theme. Preserve native Woo session/checkout/variation behavior, use Woo CRUD/HPOS and server-only credentials. Generate the MU loader with agency sync; never hand edit it.
 
-Delegate only independent tasks with path ownership and bounded worker leases. Workers must not recursively exceed the global cap. Serialize shared files/state and integrate patches one at a time. Use ecom-service for custom plugins/integrations and ecom-mobile for native apps; satisfy all selected PRD services. Wire client fields to the agreed admin store and runtime readers, including assets and design values.
+Delegate only independent tasks with path ownership and bounded worker leases. Workers must not recursively exceed the global cap. Serialize shared files/state and integrate patches one at a time. Use ecom-service for custom plugins/integrations and ecom-mobile for native apps; satisfy all selected PRD services. Wire merchant fields to the agreed admin store and runtime readers, including assets and palette values.
 
 Run red tests to green, refactor and execute affected integration/regression checks after merge. Capture evidence and update inventory for new components/classes/services. Record actual provider activation separately; no placeholder newsletter/payment/CRM success. Run editability checks before review and report remaining blockers honestly.
+
+## Client theme ownership
+
+This stage owns and builds the client theme `wordpress/themes/<theme>/`, including its signature layer `signature/`. Build signature sections, fonts, motifs and decorative layers there; signature sections render merchant content from blocks, Woo or settings. Keep the `agency_owned` paths in editability.json in step with the files.
 
 ## Complexity budget
 
