@@ -39,7 +39,7 @@ Open the contact sheet and each candidate at full size with your file-reading to
 ## Gate 1: Factual (`--factual pass|fail|na`)
 - Every number or claim drawn on the image traces to a **verified** attribute. Check the sidecar's `facts_rendered`, and check the value matches the variant.
 - Copy text is approved copy (the overlay guard enforces the wording; you check it suits this image and channel).
-- The image tool added no text, numbers or logos of its own (garbled pseudo-text, invented badges, spec-like digits).
+- The image tool added no text, numbers or logos of its own (garbled pseudo-text, invented badges, spec-like digits), and no shot labels or annotations baked into the pixels ("1 Hero", "Front + Back", dimension lines, "(Estimated)"). For storefront jobs, `scripts/harness_bridge.py qa-text` also checks this with OCR or a recorded review.
 - The scene doesn't imply false facts: wrong scale against verified dimensions, a different colour variant, extra included items, certifications or badges that aren't real.
 - Industry compliance from the brief and `../product-creative/genres.md`: required disclosures present (e.g. "Virtually staged", disclaimers), no forbidden claims (health, financial, efficacy), no minors/alcohol/unsafe-use issues, no logos, characters or real people without rights or consent, nothing that could pass as real news, documents or evidence.
 - `na` only if the image has no added text, makes no implicit claims and has no compliance cues. The script refuses `na` when facts or copy were drawn.

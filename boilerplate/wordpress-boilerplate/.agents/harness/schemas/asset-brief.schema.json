@@ -1,0 +1,328 @@
+{
+  "title": "Harness asset brief (context/media/asset-brief.json)",
+  "description": "Written by ecom-assets from the APPROVED design direction. agents/image_agent/scripts/harness_bridge.py turns it into image_agent jobs (design/global.json format plus per-product design.json layers). Factual product photos are the only subject references; generated images are art-directed merchandising derivatives.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "client_id",
+    "platform",
+    "direction",
+    "products"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "client_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "platform": {
+      "enum": [
+        "shopify",
+        "wordpress"
+      ]
+    },
+    "direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "approval",
+        "signature"
+      ],
+      "properties": {
+        "source": {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^context/\\S.*[^/]$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "description": "The approved direction record, normally context/design/client-design.json. The hash binds the brief to that approval."
+        },
+        "approval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approved_by",
+            "approved_at"
+          ],
+          "properties": {
+            "approved_by": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "approved_at": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "theme",
+            "medium",
+            "backgrounds",
+            "plinth",
+            "crop",
+            "room_scene",
+            "treatment"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "theme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "medium": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "backgrounds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              "description": "Colour fields behind cutouts, in order of use."
+            },
+            "accent": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              }
+            },
+            "plinth": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "crop": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "room_scene": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "treatment": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Imagery treatment, e.g. cutout on a flat colour field, splash, oversized type set BEHIND the product in HTML/CSS (never drawn by the image tool)."
+            },
+            "lighting": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "shadows": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "mood": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "camera": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "variations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "must_avoid": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "identity_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "factual_images",
+          "deliverables"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "industry": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "fidelity": {
+            "const": "exact"
+          },
+          "factual_images": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^context/\\S.*[^/]$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "description": "Client-supplied product photos under context/data/products/. Never a generated mockup."
+            }
+          },
+          "must_keep": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "deliverables": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "aspect",
+                "width",
+                "height"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "hero",
+                    "category",
+                    "card",
+                    "lifestyle",
+                    "room_scene"
+                  ]
+                },
+                "aspect": {
+                  "type": "string",
+                  "pattern": "^\\d+(\\.\\d+)?:\\d+(\\.\\d+)?$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 16
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 16
+                },
+                "background": {
+                  "type": "string",
+                  "pattern": "^#[0-9A-Fa-f]{6}$"
+                },
+                "variations": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "notes": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

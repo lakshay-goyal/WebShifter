@@ -5,7 +5,7 @@ Version 2.3: follow [the three-input build contract](THREE-INPUTS.md) for the re
 
 Read [the version 2 workflow](WORKFLOW.md) for six milestones, immutable slice history, current acceptance records and required output contracts.
 
-This repository includes 18 executable-agent skill workflows and a dependency-free Python CLI for context, inventory, validation, evidence gates and worker accounting. The agent executes the skills; the CLI does not spawn language models, automatically choose providers, run a browser or deploy a client on its own. No client-specific application or provider is installed until its PRD and target environment are supplied.
+This repository includes 19 executable-agent skill workflows and a dependency-free Python CLI for context, inventory, validation, evidence gates and worker accounting. The agent executes the skills; the CLI does not spawn language models, automatically choose providers, run a browser or deploy a client on its own. No client-specific application or provider is installed until its PRD and target environment are supplied.
 
 ## Start a new client
 
@@ -66,6 +66,7 @@ The supplied template context is an unstarted baseline, not a pretend client. In
 | marketplace | ecom-marketplace | Current official options, total cost, fit and selection | 2–3 |
 | scaffold | ecom-scaffold | Isolated client code, runtime and context | 1–2 |
 | design | ecom-design | Responsive page/section map, moodboard rationale and tokens | 2–3 |
+| assets (after design approval, before implement) | ecom-assets | Art-directed hero/category/card/room-scene imagery via agents/image_agent; asset manifest with factual/art_directed roles | 1–2 |
 | admin-model | ecom-admin-model | Dashboard field contracts and implementation tasks | 2–3 |
 | plan | ecom-plan | Vertical slices, ownership and complete scenario plan | 1–2 |
 | test | ecom-test | Expected red tests for the next slice | 1–2 |

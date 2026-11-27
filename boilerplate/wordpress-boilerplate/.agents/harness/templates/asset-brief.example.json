@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "client_id": "example-client",
+  "platform": "shopify",
+  "direction": {
+    "source": {
+      "path": "context/design/client-design.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "approval": {
+      "approved_by": "Replace with the named client approver",
+      "approved_at": "2026-01-01",
+      "evidence": "context/evidence/design/approval.json"
+    },
+    "signature": {
+      "name": "colour-field-cutouts",
+      "theme": "Replace with the approved direction in one sentence, e.g. confident cutouts on saturated colour fields with oversized type behind the product.",
+      "medium": "studio photography",
+      "backgrounds": ["#F2C14E", "#2F5D50"],
+      "accent": ["#E4572E"],
+      "plinth": "Low matte plinth in a darker tone of the colour field, soft contact shadow.",
+      "crop": "Product fills 70% of frame height, cropped tight at the base, generous headroom for type set behind it in HTML.",
+      "room_scene": "Replace with the approved room style, e.g. warm oak workspace, late afternoon daylight, one plant, no people.",
+      "treatment": "Cutout on flat colour field; oversized headline set BEHIND the product in CSS, never drawn by the image tool.",
+      "lighting": "Large soft key from camera left, gentle fill.",
+      "mood": "Bold, warm, confident."
+    }
+  },
+  "generation": {
+    "max_attempts": 3,
+    "variations": 1,
+    "must_avoid": ["props that suggest features the product does not have"],
+    "identity_constraints": ["Keep the exact armrest and base construction visible in the factual photo."]
+  },
+  "products": [
+    {
+      "id": "example-product",
+      "name": "Replace with the catalog product name",
+      "category": "Replace with the category",
+      "industry": "Replace with the client industry",
+      "fidelity": "exact",
+      "factual_images": [
+        {
+          "path": "context/data/products/example-product/01-front.jpg",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "must_keep": ["Replace with the details that must be identical, e.g. stitching colour, base finish"],
+      "deliverables": [
+        {"role": "hero", "aspect": "4:5", "width": 1600, "height": 2000, "background": "#F2C14E", "alt": "Replace with customer-facing alt text"},
+        {"role": "card", "aspect": "1:1", "width": 1200, "height": 1200},
+        {"role": "category", "aspect": "3:2", "width": 1800, "height": 1200},
+        {"role": "room_scene", "aspect": "16:9", "width": 2400, "height": 1350}
+      ]
+    }
+  ]
+}

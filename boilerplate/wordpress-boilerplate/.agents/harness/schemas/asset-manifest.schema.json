@@ -1,0 +1,303 @@
+{
+  "title": "Asset manifest (context/media/asset-manifest.json)",
+  "description": "Every storefront image with its role. factual = the client's own product photo (PDP truth). art_directed = an image_agent derivative for merchandising, with source hash, brief hash, QA result and a NON-VISIBLE provenance record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "client_id",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "client_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "brief": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^context/\\S.*[^/]$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "product_id",
+          "path",
+          "sha256",
+          "role",
+          "usage",
+          "alt",
+          "qa"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "product_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^context/\\S.*[^/]$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "role": {
+            "enum": [
+              "factual",
+              "art_directed"
+            ]
+          },
+          "usage": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "pdp_primary",
+                "pdp_gallery",
+                "pdp_context",
+                "hero",
+                "category",
+                "card",
+                "lifestyle",
+                "room_scene",
+                "editorial"
+              ]
+            }
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "caption": {
+            "type": "string",
+            "description": "Optional visible caption. Customer copy only; provenance/generation wording is rejected."
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^context/\\S.*[^/]$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "generation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tool",
+              "job",
+              "mockup",
+              "brief_sha256"
+            ],
+            "properties": {
+              "tool": {
+                "const": "image_agent"
+              },
+              "job": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "mockup": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "brief_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "listing": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^context/\\S.*[^/]$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "engine": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          },
+          "qa": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "baked_text"
+            ],
+            "properties": {
+              "approved": {
+                "type": "boolean"
+              },
+              "factual": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "na"
+                ]
+              },
+              "fidelity": {
+                "enum": [
+                  "pass",
+                  "fail"
+                ],
+                "description": "image_agent visual gate: product geometry, colour and materials unchanged."
+              },
+              "creative": {
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              },
+              "record": {
+                "type": "object",
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^context/\\S.*[^/]$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              },
+              "baked_text": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "result",
+                  "method",
+                  "checked_by"
+                ],
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "none",
+                      "detected"
+                    ]
+                  },
+                  "method": {
+                    "enum": [
+                      "ocr",
+                      "visual_review"
+                    ]
+                  },
+                  "checked_by": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "tokens": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "visible",
+              "record"
+            ],
+            "properties": {
+              "visible": {
+                "type": "boolean"
+              },
+              "record": {
+                "enum": [
+                  "admin_metadata",
+                  "alt_context"
+                ]
+              },
+              "admin_field": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

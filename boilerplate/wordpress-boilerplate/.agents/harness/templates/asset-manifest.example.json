@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "client_id": "example-client",
+  "brief": {
+    "path": "context/media/asset-brief.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "assets": [
+    {
+      "id": "example-product-factual-01",
+      "product_id": "example-product",
+      "path": "context/data/products/example-product/01-front.jpg",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "role": "factual",
+      "usage": ["pdp_primary"],
+      "alt": "Replace with what the photo shows",
+      "qa": {"baked_text": {"result": "none", "method": "visual_review", "checked_by": "Replace with reviewer"}}
+    },
+    {
+      "id": "example-product-hero",
+      "product_id": "example-product",
+      "path": "context/media/art-directed/example-product/example-product-hero-01.png",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "role": "art_directed",
+      "usage": ["hero"],
+      "alt": "Replace with customer-facing alt text describing the scene",
+      "source": {
+        "path": "context/data/products/example-product/01-front.jpg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "generation": {
+        "tool": "image_agent",
+        "job": "example-client-example-product",
+        "mockup": "hero",
+        "brief_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "qa": {
+        "approved": true,
+        "factual": "na",
+        "fidelity": "pass",
+        "creative": "pass",
+        "baked_text": {"result": "none", "method": "ocr", "checked_by": "harness_bridge qa-text (tesseract)", "tokens": []}
+      },
+      "provenance": {
+        "visible": false,
+        "record": "admin_metadata",
+        "admin_field": "Replace with the media metafield / attachment meta key",
+        "note": "Art-directed derivative of the factual photo; product geometry and colour unchanged per image_agent fidelity gate."
+      }
+    }
+  ]
+}

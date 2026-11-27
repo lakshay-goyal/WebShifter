@@ -63,8 +63,9 @@ A reference image cannot become production art just by changing its status.
 ## Asset-aware design and originality
 
 When actual images are missing, generate hierarchy, responsive layouts, reusable
-components and labeled previews. State which compositions remain provisional.
-Use a dimensionally correct, labeled placeholder that already carries the committed
+components and previews. State which compositions remain provisional in the plan,
+alt context or admin metadata, never as visible captions on the page.
+Use a dimensionally correct placeholder that already carries the committed
 signature system from [ART-DIRECTION.md](ART-DIRECTION.md) (palette surface, shape
 language, motif, original authorized decoration), never a grey box. A missing photo
 lowers asset fidelity, not ambition. Never invent a merchant product photo, finish,

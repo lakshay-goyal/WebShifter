@@ -74,6 +74,11 @@ not niche presets. Map unsupported signature work to bounded custom compositions
 and real admin fields. Include a representative PDP/purchase state and signature
 scene alongside the required hero/grid previews; identify provisional media and
 required final-media review. Never invent photos, product details or client approval.
+Provisional or generated status is review metadata: record it in the asset plan, alt
+context or admin media metadata, never as a visible caption on the page or preview. After
+approval, hand the imagery signature (colour fields, plinths, crop, room-scene style,
+treatment) to [ecom-assets](../ecom-assets/SKILL.md) to regenerate merchandising imagery
+before implementation.
 
 ## Commit suggestion
 

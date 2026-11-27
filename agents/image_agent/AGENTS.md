@@ -43,6 +43,8 @@ Never write code that calls a model or image API, and never ask for an API key. 
 ## CLI
 `uv run scripts/studio.py <command> <path> ...` — commands: `init status intake skip fetch add-source sources extract verify override facts design metadata refs preflight register overlay inspect contact-sheet qa-mark qa-set export` (`-h` on any).
 
+Storefront bridge: `uv run scripts/harness_bridge.py prepare|qa-text|collect <client-root>` turns a boilerplate `context/media/asset-brief.json` into jobs and collects approved exports into the client's asset manifest (see README).
+
 Tests: `uv run pytest` (no network, no model, no image tool: the agent's parts are faked, every script gate runs for real). Run them after changing anything in `scripts/` or `schemas/`.
 
 ## Layout
