@@ -1,6 +1,6 @@
 # Skill — WooCommerce work
 
-- Declare HPOS compatibility in a block's `before_woocommerce_init` hook.
+- Declare HPOS compatibility in a service module's `before_woocommerce_init` hook.
 - Use `wc_get_orders`, `wc_get_product`, CRUD objects and `save()`.
 - Use the Store API for shopper/session data; `/wc/v3` is privileged only.
 - Never embed consumer keys in a frontend or mobile bundle.

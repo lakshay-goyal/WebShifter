@@ -5,6 +5,23 @@ description: Create responsive WordPress art direction and parametric page compo
 
 # WordPress design
 
+## Reading list
+
+Read these two documents before anything else in this skill:
+
+1. `.agents/harness/ART-DIRECTION.md` — how to art-direct this client. Read it first; skip it only if this harness version does not ship it yet.
+2. [Design brief](../../harness/DESIGN-BRIEF.md) — the quality bar, visual targets, page types, what failing looks like and the essential workflow.
+
+Appendix — enforced by validators; consult only when a validator fails or you need an exact field, schema or command. Every other harness link in this skill points into this list:
+
+- [CONTRACT.md](../../harness/CONTRACT.md) — context folder, scope, editability, evidence
+- [PLATFORM.md](../../harness/PLATFORM.md) — platform ownership and checks
+- [WORKFLOW.md](../../harness/WORKFLOW.md) — milestones, evidence protocol, output contracts
+- [DESIGN.md](../../harness/DESIGN.md) — design artifacts and approval (`harness:design`)
+- [THREE-INPUTS.md](../../harness/THREE-INPUTS.md) — asset plan and build readiness (`harness:readiness`)
+- [REFERENCE-RESEARCH.md](../../harness/REFERENCE-RESEARCH.md) — URL research records
+- [QUALITY.md](../../harness/QUALITY.md) — quality plan, observations and review (`harness:quality`)
+
 Read [the shared harness contract](../../harness/CONTRACT.md) and [WordPress ownership and verification](../../harness/PLATFORM.md). All client inputs, outputs, evidence and state live under repository-root `context/`. Read `context/project.json`, `state/run.json` and `handoff.md`, then retrieve only the relevant inventory entries and source. Respect `AGENTS.md` and owning module instructions. Update state, evidence, questions and handoff after meaningful progress; workers return results to the sole state-writing coordinator.
 
 Follow [URL reference research](../../harness/REFERENCE-RESEARCH.md) first. Read

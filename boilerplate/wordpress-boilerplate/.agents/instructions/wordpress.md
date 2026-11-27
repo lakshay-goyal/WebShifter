@@ -1,8 +1,8 @@
 # Agent instructions — WordPress
 
-- Blocks load as must-use plugins through `agency-loader.php`.
+- Service modules load as must-use plugins through `agency-loader.php`.
   `register_activation_hook()` does not fire; create options lazily.
-- Register post types, taxonomies, blocks, REST routes and shortcodes on `init`
+- Register post types, taxonomies, Gutenberg blocks, REST routes and shortcodes on `init`
   (or `rest_api_init` for routes).
 - Use `agency_config()` for behaviour on the current request and
   `agency_setting()` when an environment override is required.

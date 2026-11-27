@@ -6,6 +6,11 @@ from pathlib import Path
 
 root=Path(__file__).resolve().parents[2]
 errors=[]
+# Context budget: each stage's required reading must stay within context-budget.json.
+import importlib.util as _budget_util
+_budget_spec=_budget_util.spec_from_file_location('harness_context_budget',Path(__file__).with_name('context_budget.py'))
+_budget=_budget_util.module_from_spec(_budget_spec);_budget_spec.loader.exec_module(_budget)
+errors+=['context budget: '+e for e in _budget.check(root)[1]]
 skills=sorted((root/'.agents/skills').glob('ecom-*/SKILL.md'))
 for p in skills:
     data=p.read_text()

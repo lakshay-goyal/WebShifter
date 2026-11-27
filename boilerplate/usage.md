@@ -187,3 +187,50 @@ Start prompt:
 New session: **“Use ecom-resume and continue the next ready task.”** Inputs/code changed: use `ecom-reconcile`.
 
 Detail: [Shopify harness](shopify-boilerplate/.agents/harness/README.md) · [wordpress-boilerplate harness](wordpress-boilerplate/.agents/harness/README.md).
+
+## Maintaining the shared harness (agency maintainers only)
+
+The skill and harness Markdown is about 97% the same in both boilerplates, so it has a
+single source in `boilerplate/harness-src/`. That folder mirrors `.agents/`:
+`harness-src/skills/<skill>/SKILL.md` (with any `references/`), `harness-src/skills/*.md`
+and `harness-src/harness/*.md`. Each boilerplate must stay self-contained, because
+`create-client.sh` copies only one of them. So the generated files stay committed in
+both boilerplates, and the generator lives outside them. Python files, schemas and
+templates under `.agents/harness/` aren't managed by the generator; `version.json`
+`shared_files` and `runtime_pack.py --check-peer` cover their parity.
+
+Lines shared by both platforms are written once. Platform-specific lines go inside
+whole-line markers:
+
+```markdown
+<!-- platform:shopify -->
+Hydrogen-only text
+<!-- /platform -->
+<!-- platform:wordpress -->
+Block-theme-only text
+<!-- /platform -->
+```
+
+A file that exists for only one platform starts with
+`<!-- harness-src platforms=wordpress -->`, for example `skills/block-development.md`.
+
+```bash
+python3 harness-src/build.py                      # edit harness-src, then write both boilerplates
+python3 harness-src/build.py --check              # fail if any generated file has drifted
+python3 harness-src/build.py --seed-from-targets  # rebuild harness-src from both boilerplates
+python3 -m unittest discover -s tests             # includes the drift and byte-for-byte round-trip tests
+```
+
+Edit `harness-src`, not the generated files. If a branch or merge edited generated
+files directly, run `--seed-from-targets` once. It reverse-merges the Shopify and
+WordPress copies into the source: common lines become shared, and differing lines
+become platform blocks. Then run `--check`. Seeding overwrites the source, so commit
+or re-apply any unbuilt source edits first.
+
+Each stage's required reading is capped. `.agents/harness/context_budget.py` reads
+the `## Reading list` section of each `ecom-*/SKILL.md` and estimates its tokens.
+Documents listed after the "Appendix" line are excluded, because validators enforce
+them. A skill without a reading list counts every document it links. The check
+compares the estimate with `.agents/harness/context-budget.json` (target 4,000 tokens
+per stage) and runs as part of `bun run harness:check`. To see the table, run
+`python3 .agents/harness/context_budget.py` inside either boilerplate.

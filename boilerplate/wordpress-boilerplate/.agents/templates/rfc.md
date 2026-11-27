@@ -14,9 +14,9 @@ Out of scope:
 
 - …
 
-## Blocks affected
+## Service modules affected
 
-Which existing blocks change? Which new block is required? Why does the
+Which existing service modules change? Which new module is required? Why does the
 behaviour belong there rather than in the theme?
 
 ## Settings

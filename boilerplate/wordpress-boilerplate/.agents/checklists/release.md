@@ -3,7 +3,7 @@
 - [ ] `bun run blocks:validate` passes.
 - [ ] `bun run agency lint --all` passes.
 - [ ] PHP syntax check passes for touched files.
-- [ ] `bun run blocks:plan --config <client>` reviewed; no unexpected blocks.
+- [ ] `bun run blocks:plan --config <client>` reviewed; no unexpected service modules.
 - [ ] Generated loader synced and health endpoint 200.
 - [ ] Forms/email tested.
 - [ ] Consent gates analytics.
