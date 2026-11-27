@@ -11,6 +11,11 @@
  *
  * The full WordPress smoke remains render-smoke.php (bun run components:smoke).
  */
+// CLI only: this file defines ABSPATH itself and is copied into mu-plugins with the
+// module, so refuse any web request before anything else runs.
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
 define('ABSPATH', '/tmp/');
 define('AGENCY_COMPONENTS_URL', 'https://example.test/components');
 $GLOBALS['uid'] = 0;

@@ -6,6 +6,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# This workflow runs with shopify-boilerplate as the repository root, where the agency-monorepo peers
+# (../wordpress-boilerplate contracts and ../../design_system tokens) are not checked out. With CI=true
+# the parity scripts would otherwise require them and always fail. The cross-platform and design-system
+# parity checks still run as required in the agency monorepo's own CI and local runs.
+env:
+  DESIGN_SYSTEM_PARITY: optional
 jobs:
   validate:
     runs-on: ubuntu-latest

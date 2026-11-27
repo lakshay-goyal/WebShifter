@@ -30,7 +30,7 @@ if (!defined('ABSPATH')) { exit; }
 		<!-- /wp:column -->
 		<!-- wp:column {"verticalAlignment":"center","width":"45%","className":"agency-layer-stage"} -->
 		<div class="wp-block-column is-vertically-aligned-center agency-layer-stage" style="flex-basis:45%">
-			<!-- wp:agency-ui/layered-media {"fieldShape":"blob","tone":"accent","tilt":-6,"eager":true,"productAlt":"[Slot: describe the product cutout]"} /-->
+			<!-- wp:agency-ui/layered-media {"fieldShape":"blob","tone":"accent","tilt":-6,"productAlt":"[Slot: describe the product cutout]"} /-->
 			<!-- wp:agency-ui/sticker {"shape":"burst","tone":"surface","rotate":12,"placement":"top-end","value":"[Slot: stat]","label":"[Slot: verified product fact]"} /-->
 		</div>
 		<!-- /wp:column -->

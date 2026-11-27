@@ -63,7 +63,8 @@
   color: var(--agency-ui-layered-media-type-color, var(--agency-ui-color-surface));
   font-family: var(--agency-ui-font-display);
   font-size: var(--agency-ui-layered-media-type-size, clamp(4rem, 18vw, 14rem));
-  font-weight: 800;
+  font-weight: var(--wp--custom--display-weight, 800);
+  font-synthesis-weight: none;
   line-height: 0.8;
   letter-spacing: -0.04em;
   text-transform: uppercase;

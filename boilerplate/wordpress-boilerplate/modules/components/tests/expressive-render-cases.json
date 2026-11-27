@@ -7,6 +7,8 @@
   {"id": "sticker", "args": {"label": "", "value": ""}, "absent": ["agency-ui-sticker"]},
   {"id": "layered-media", "args": {"productId": 12, "productAlt": "Can of citrus soda", "eager": true, "backdropText": "Zest"}, "contains": ["srcset=", "fetchpriority=\"high\"", "loading=\"eager\"", "alt=\"Can of citrus soda\"", "__type\" aria-hidden=\"true\">Zest", "--agency-ui-layered-media-tilt: 0deg;"]},
   {"id": "layered-media", "args": {"variant": "scene", "sceneSrc": "https://example.test/scene.jpg", "productSrc": "https://example.test/p.png", "productAlt": "Bottle"}, "contains": ["agency-ui-layered-media__scene\" src=\"https://example.test/scene.jpg\" alt=\"\" loading=\"lazy\"", "loading=\"lazy\""], "absent": ["fetchpriority=\"high\"", "__field"]},
+  {"id": "layered-media", "args": {"eager": true, "productAlt": "[Slot: describe the product cutout]"}, "absent": ["product-placeholder.svg", "<figure", "fetchpriority"]},
+  {"id": "layered-media", "args": {"variant": "scene", "sceneSrc": "https://example.test/scene.jpg"}, "contains": ["agency-ui-layered-media__scene"], "absent": ["product-placeholder.svg", "agency-ui-layered-media__product"]},
   {"id": "image", "args": {"attachmentId": 5, "alt": "Chair", "sizes": "50vw", "eager": true}, "contains": ["srcset=", "sizes=\"50vw\"", "fetchpriority=\"high\"", "alt=\"Chair\""]},
   {"id": "image", "args": {"src": "https://example.test/x.jpg", "alt": "X"}, "contains": ["src=\"https://example.test/x.jpg\""], "absent": ["srcset="]},
   {"id": "product-card", "args": {"tone": "accent", "imageId": 9, "imageSrc": "https://example.test/t.jpg", "title": "Chair"}, "contains": ["data-tone=\"accent\"", "srcset=\"https://example.test/a9-300.jpg"]},

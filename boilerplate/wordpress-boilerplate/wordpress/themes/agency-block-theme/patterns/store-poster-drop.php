@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) { exit; }
 	<div class="wp-block-columns are-vertically-aligned-center" style="margin-top:var(--wp--preset--spacing--60)">
 		<!-- wp:column {"verticalAlignment":"center","width":"50%","className":"agency-layer-stage"} -->
 		<div class="wp-block-column is-vertically-aligned-center agency-layer-stage" style="flex-basis:50%">
-			<!-- wp:agency-ui/layered-media {"variant":"field","fieldShape":"arch","tone":"accent","ratio":"portrait","eager":true,"productAlt":"[Slot: describe the product cutout]"} /-->
+			<!-- wp:agency-ui/layered-media {"variant":"field","fieldShape":"arch","tone":"accent","ratio":"portrait","productAlt":"[Slot: describe the product cutout]"} /-->
 			<!-- wp:agency-ui/sticker {"shape":"pill","tone":"surface","rotate":-4,"placement":"bottom-start","label":"[Slot: verified material or origin fact]"} /-->
 		</div>
 		<!-- /wp:column -->

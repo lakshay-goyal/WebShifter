@@ -45,19 +45,21 @@ for (const recipe of recipes.recipes) {
   }
 }
 // The Shopify twin lives beside this repo in the agency monorepo: boilerplate/shopify-boilerplate.
-// A missing peer FAILS in CI for the template (scaffolded clients and local runs warn); override with
+// A missing peer FAILS in CI only inside the monorepo layout (boilerplate/create-client.sh beside this
+// repo); a standalone boilerplate checkout, scaffolded clients and local runs warn. Override with
 // PEER_BOILERPLATE_DIR, or DESIGN_SYSTEM_PARITY=optional|required.
 const peerRoot = process.env.PEER_BOILERPLATE_DIR ?? resolve(root, '../shopify-boilerplate');
 const peer = resolve(peerRoot, 'packages/components/contracts/commerce-ui.json');
 const peerRecipes = resolve(peerRoot, 'packages/components/contracts/composition-recipes.json');
 const parityMode = process.env.DESIGN_SYSTEM_PARITY;
-const peerRequired = parityMode === 'required' || (parityMode !== 'optional' && process.env.CI === 'true' && !existsSync(resolve(root, 'CLIENT.md')));
+const inMonorepo = existsSync(resolve(root, '../create-client.sh'));
+const peerRequired = parityMode === 'required' || (parityMode !== 'optional' && process.env.CI === 'true' && inMonorepo && !existsSync(resolve(root, 'CLIENT.md')));
 if (existsSync(peer) && existsSync(peerRecipes)) {
   assert.deepEqual(JSON.parse(readFileSync(peerRecipes, 'utf8')), recipes, 'Cross-platform composition recipe drift');
   assert.deepEqual(JSON.parse(readFileSync(peer, 'utf8')), contract, 'Cross-platform intent contract drift');
   console.log(`Cross-platform contracts match ${peerRoot}.`);
 } else if (peerRequired) {
-  throw new Error(`Shopify peer contracts not found under ${peerRoot} (CI=true in the agency template). Set PEER_BOILERPLATE_DIR or DESIGN_SYSTEM_PARITY=optional.`);
+  throw new Error(`Shopify peer contracts not found under ${peerRoot} (CI=true in the agency monorepo). Set PEER_BOILERPLATE_DIR or DESIGN_SYSTEM_PARITY=optional.`);
 } else {
   console.warn(`warning: Shopify peer contracts not found under ${peerRoot}; cross-platform drift check skipped.`);
 }

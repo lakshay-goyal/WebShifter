@@ -50,8 +50,14 @@ $layered_image = static function (int $id, string $src, string $alt, string $cla
 
 $layered_product_src = trim((string) ($args['productSrc'] ?? ''));
 $layered_product_alt = trim((string) ($args['productAlt'] ?? ''));
-if ((int) ($args['productId'] ?? 0) <= 0 && $layered_product_src === '' && defined('AGENCY_COMPONENTS_URL') && AGENCY_COMPONENTS_URL !== '') {
-    // Editor preview only: the bundled neutral illustration, never client media.
+// Editor preview only (wp-admin, or the REST block-renderer that ServerSideRender
+// calls): the bundled neutral illustration, never client media. On the front end
+// a block without a product renders no product layer, so the placeholder can
+// never become the storefront's LCP image or carry slot alt text.
+$layered_editor_preview = (function_exists('is_admin') && is_admin())
+    || (defined('REST_REQUEST') && REST_REQUEST)
+    || (function_exists('wp_is_json_request') && wp_is_json_request());
+if ($layered_editor_preview && (int) ($args['productId'] ?? 0) <= 0 && $layered_product_src === '' && defined('AGENCY_COMPONENTS_URL') && AGENCY_COMPONENTS_URL !== '') {
     $layered_product_src = rtrim(AGENCY_COMPONENTS_URL, '/') . '/assets/product-placeholder.svg';
 }
 

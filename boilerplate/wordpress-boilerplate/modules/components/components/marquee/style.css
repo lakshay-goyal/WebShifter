@@ -161,24 +161,48 @@ a.agency-ui-marquee__content:focus-visible,
 [dir="rtl"] .agency-ui-marquee__track,
 .agency-ui-marquee[dir="rtl"] .agency-ui-marquee__track { animation-name: agency-ui-marquee-ticker-rtl; }
 
-/* Reduced motion: no ticker. The original list wraps statically, the clone and
-   the now pointless pause toggle are removed. */
-[data-agency-ui-motion="reduced"] .agency-ui-marquee__track,
-[data-agency-ui-motion="none"] .agency-ui-marquee__track,
-.agency-ui-motion-reduced .agency-ui-marquee__track,
-.agency-ui-motion-none .agency-ui-marquee__track { animation: none; inline-size: auto; }
-[data-agency-ui-motion="reduced"] .agency-ui-marquee__items--clone,
-[data-agency-ui-motion="none"] .agency-ui-marquee__items--clone,
-.agency-ui-motion-reduced .agency-ui-marquee__items--clone,
-.agency-ui-motion-none .agency-ui-marquee__items--clone,
-[data-agency-ui-motion="reduced"] .agency-ui-marquee__pause,
-[data-agency-ui-motion="none"] .agency-ui-marquee__pause,
-.agency-ui-motion-reduced .agency-ui-marquee__pause,
-.agency-ui-motion-none .agency-ui-marquee__pause { display: none; }
+/* Reduced motion: no ticker. The original list wraps statically inside the
+   viewport, so narrow screens never clip items out of reach; the clone, the
+   pause toggle and its label are removed (the hidden checkbox also leaves the
+   tab order). The same rules apply to the motion presets on an ancestor or on
+   the marquee itself. */
+:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"], .agency-ui-motion-reduced, .agency-ui-motion-none) .agency-ui-marquee[data-autoplay="true"],
+.agency-ui-marquee[data-autoplay="true"]:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"]) { grid-template-columns: minmax(0, 1fr); }
+:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"], .agency-ui-motion-reduced, .agency-ui-motion-none) .agency-ui-marquee__track,
+.agency-ui-marquee:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"]) .agency-ui-marquee__track { animation: none; inline-size: auto; }
+:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"], .agency-ui-motion-reduced, .agency-ui-motion-none) .agency-ui-marquee__viewport,
+.agency-ui-marquee:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"]) .agency-ui-marquee__viewport { overflow: visible; }
+:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"], .agency-ui-motion-reduced, .agency-ui-motion-none) .agency-ui-marquee[data-autoplay="true"] .agency-ui-marquee__items,
+.agency-ui-marquee[data-autoplay="true"]:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"]) .agency-ui-marquee__items {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  padding-inline-end: 0;
+}
+:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"], .agency-ui-motion-reduced, .agency-ui-motion-none) .agency-ui-marquee[data-autoplay="true"] .agency-ui-marquee__item,
+.agency-ui-marquee[data-autoplay="true"]:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"]) .agency-ui-marquee__item { flex: 0 1 auto; }
+:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"], .agency-ui-motion-reduced, .agency-ui-motion-none) .agency-ui-marquee[data-autoplay="true"] .agency-ui-marquee__content,
+.agency-ui-marquee[data-autoplay="true"]:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"]) .agency-ui-marquee__content { white-space: normal; }
+:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"], .agency-ui-motion-reduced, .agency-ui-motion-none) .agency-ui-marquee__items--clone,
+:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"], .agency-ui-motion-reduced, .agency-ui-motion-none) .agency-ui-marquee__toggle,
+:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"], .agency-ui-motion-reduced, .agency-ui-motion-none) .agency-ui-marquee__pause,
+.agency-ui-marquee:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"]) .agency-ui-marquee__items--clone,
+.agency-ui-marquee:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"]) .agency-ui-marquee__toggle,
+.agency-ui-marquee:is([data-agency-ui-motion="reduced"], [data-agency-ui-motion="none"]) .agency-ui-marquee__pause { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  .agency-ui-marquee[data-autoplay="true"] { grid-template-columns: minmax(0, 1fr); }
   .agency-ui-marquee__track { animation: none; inline-size: auto; }
-  .agency-ui-marquee[data-autoplay="true"] .agency-ui-marquee__items { flex-wrap: wrap; }
+  .agency-ui-marquee__viewport { overflow: visible; }
+  .agency-ui-marquee[data-autoplay="true"] .agency-ui-marquee__items {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    padding-inline-end: 0;
+  }
+  .agency-ui-marquee[data-autoplay="true"] .agency-ui-marquee__item { flex: 0 1 auto; }
+  .agency-ui-marquee[data-autoplay="true"] .agency-ui-marquee__content { white-space: normal; }
   .agency-ui-marquee__items--clone,
+  .agency-ui-marquee__toggle,
   .agency-ui-marquee__pause { display: none; }
 }

@@ -34,7 +34,10 @@
   margin: 0;
   font-family: var(--agency-ui-display-heading-font, var(--agency-ui-font-display));
   font-size: var(--agency-ui-display-heading-size, clamp(2.75rem, 7vw, 6rem));
-  font-weight: var(--agency-ui-display-heading-weight, 800);
+  /* Single-weight display faces (Anton, Shrikhand, DM Serif Display) set
+     --wp--custom--display-weight: 400 in their style variation; never faux-bold. */
+  font-weight: var(--agency-ui-display-heading-weight, var(--wp--custom--display-weight, 800));
+  font-synthesis-weight: none;
   line-height: var(--agency-ui-display-heading-leading, 0.92);
   letter-spacing: var(--agency-ui-display-heading-tracking, -0.03em);
   overflow-wrap: anywhere;

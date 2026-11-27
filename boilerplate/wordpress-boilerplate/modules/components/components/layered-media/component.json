@@ -69,7 +69,7 @@
       "label": "Above the fold (LCP)",
       "type": "boolean",
       "default": false,
-      "description": "Loads the product image eagerly with high fetch priority. Leave off below the fold: scene and product then lazy-load."
+      "description": "Loads the product image eagerly with high fetch priority. Turn it on only once a real product image is set, and leave it off below the fold: scene and product then lazy-load."
     }
   ],
   "slots": {

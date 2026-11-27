@@ -21,7 +21,10 @@ if (process.argv.includes('--template-reference')) {
 const designSystemDir = process.env.DESIGN_SYSTEM_DIR ?? resolve(root, '../../design_system');
 const resolvedTokens = join(designSystemDir, 'tokens/resolved-design-tokens.generated.json');
 const parityMode = process.env.DESIGN_SYSTEM_PARITY;
-const designSystemRequired = parityMode === 'required' || (parityMode !== 'optional' && process.env.CI === 'true' && !existsSync(join(root, 'CLIENT.md')));
+// Required in CI only inside the agency monorepo (boilerplate/create-client.sh beside this repo). A
+// standalone boilerplate checkout (its own .github/workflows/validate.yml) has no design_system/ sibling.
+const inMonorepo = existsSync(resolve(root, '../create-client.sh'));
+const designSystemRequired = parityMode === 'required' || (parityMode !== 'optional' && process.env.CI === 'true' && inMonorepo && !existsSync(join(root, 'CLIENT.md')));
 const DS_COLORS = { base: 'surface', contrast: 'text', primary: 'action', 'primary-hover': 'action-hover', secondary: 'surface-subtle', tertiary: 'rating-star', muted: 'text-muted', surface: 'canvas', border: 'border', 'border-strong': 'border-strong', success: 'success', danger: 'danger' };
 const DS_RADIUS = { sm: 'radius.small', md: 'radius.medium', lg: 'radius.large', pill: 'radius.pill' };
 const rgbOf = value => {
@@ -48,7 +51,7 @@ if (existsSync(resolvedTokens)) {
   assert.equal(drift.length, 0, 'Default token baseline (config/storefront-parity.json) drifted from design_system agency-default-light:\n  ' + drift.join('\n  ') + '\nReview the design-system release and update the baseline and packages/design-tokens defaults; client palettes stay in their fragment.');
   designSystemNote = `default baseline matches design_system agency-default-light (${Object.keys(DS_COLORS).length} colors, ${Object.keys(DS_RADIUS).length} radii)`;
 } else if (designSystemRequired) {
-  throw new Error(`Design system not found at ${designSystemDir} (CI=true in the agency template). Check out design_system/ beside boilerplate/, set DESIGN_SYSTEM_DIR, or set DESIGN_SYSTEM_PARITY=optional for a deliberate standalone build.`);
+  throw new Error(`Design system not found at ${designSystemDir} (CI=true in the agency monorepo). Check out design_system/ beside boilerplate/, set DESIGN_SYSTEM_DIR, or set DESIGN_SYSTEM_PARITY=optional for a deliberate standalone build.`);
 } else {
   console.warn(`warning: design system not found at ${designSystemDir}; skipped default-baseline vs design-system check.`);
 }

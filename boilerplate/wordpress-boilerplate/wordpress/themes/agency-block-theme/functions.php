@@ -34,7 +34,6 @@ function agency_signature_enqueue_style(): void {
 }
 
 add_action('wp_enqueue_scripts', 'agency_signature_enqueue_style', 20);
-add_action('enqueue_block_editor_assets', 'agency_signature_enqueue_style', 20);
 
 add_action('after_setup_theme', static function (): void {
     add_theme_support('wp-block-styles');
@@ -53,6 +52,11 @@ add_action('after_setup_theme', static function (): void {
         'flex-width' => true,
     ]);
     add_editor_style('style.css');
+    // The iframed (api_version 3) editor canvas only receives editor styles, so
+    // the signature layer is added here rather than on enqueue_block_editor_assets.
+    if (is_readable(get_theme_file_path('/signature/signature.css'))) {
+        add_editor_style('signature/signature.css');
+    }
 });
 
 add_action('wp_enqueue_scripts', static function (): void {

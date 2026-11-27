@@ -371,7 +371,8 @@ Tags: block-theme, full-site-editing, accessibility-ready, custom-colors, wide-b
 	color: var(--wp--preset--color--contrast);
 	font-family: var(--wp--preset--font-family--display);
 	font-size: var(--wp--preset--font-size--small);
-	font-weight: 800;
+	font-weight: var(--wp--custom--display-weight, 800);
+	font-synthesis-weight: none;
 	line-height: 1.05;
 	text-align: center;
 	text-transform: uppercase;
@@ -410,6 +411,7 @@ Tags: block-theme, full-site-editing, accessibility-ready, custom-colors, wide-b
 /* Display headings. */
 .wp-block-heading.is-style-agency-oversized {
 	font-family: var(--wp--preset--font-family--display);
+	font-synthesis-weight: none;
 	font-size: clamp(3rem, 11vw, 9.5rem);
 	line-height: 0.88;
 	letter-spacing: -0.03em;
@@ -418,6 +420,7 @@ Tags: block-theme, full-site-editing, accessibility-ready, custom-colors, wide-b
 
 .wp-block-heading.is-style-agency-outline {
 	font-family: var(--wp--preset--font-family--display);
+	font-synthesis-weight: none;
 	color: transparent;
 	-webkit-text-stroke: max(2px, 0.03em) var(--wp--preset--color--contrast);
 }

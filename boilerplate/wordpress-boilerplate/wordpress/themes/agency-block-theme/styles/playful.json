@@ -110,6 +110,7 @@
       ]
     },
     "custom": {
+      "displayWeight": "400",
       "radius": {
         "sm": "12px",
         "md": "22px",

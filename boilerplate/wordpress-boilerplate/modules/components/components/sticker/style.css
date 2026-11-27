@@ -19,6 +19,7 @@
   color: var(--agency-ui-sticker-color, var(--agency-ui-color-text));
   box-shadow: var(--agency-ui-sticker-shadow, 3px 3px 0 0 var(--agency-ui-color-text));
   font-family: var(--agency-ui-sticker-font, var(--agency-ui-font-display));
+  font-synthesis-weight: none;
   line-height: 1;
   text-align: center;
   transform: rotate(var(--agency-ui-sticker-rotate));
@@ -33,7 +34,7 @@
 
 .agency-ui-sticker__value {
   font-size: 1.75em;
-  font-weight: 800;
+  font-weight: var(--wp--custom--display-weight, 800);
   line-height: 0.9;
 }
 
