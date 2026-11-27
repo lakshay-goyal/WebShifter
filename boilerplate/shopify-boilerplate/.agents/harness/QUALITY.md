@@ -104,17 +104,22 @@ Use at least one narrow mobile and one desktop viewport. Include 320/390/768/102
 1440 widths when relevant to the agreed surface; add actual breakpoint boundaries,
 200% zoom and long/localized text. Capture a concrete design composition sheet for
 each planned width, covering the selected hero/cards/discovery/purchase/details/
-content roles. The plan's `previews` binds screenshot hashes. The separate approval
-at `context/evidence/quality/design-approval.json` binds the exact plan hash:
+content roles. The plan's `previews` binds screenshot hashes. Previews must be real PNGs at
+least 360×300 px at the planned width. The gate inflates and reconstructs the pixels, so it
+rejects a header-only, blank or near-uniform file. The separate approval at
+`context/evidence/quality/design-approval.json` binds the exact plan hash. Only the human
+approver records it, with a token from outside the agent run:
 
-```json
-{"schema_version":1,"client_id":"<actual client>","recorded_at":"<ISO with timezone>",
- "actor_kind":"human","reviewer":"<actual reviewer>","status":"approved",
- "subject_hashes":["<quality-plan.json SHA-256>"]}
+```sh
+python3 .agents/harness/cli.py register-approver --name "<approver>"   # once, on a TTY
+python3 .agents/harness/cli.py approve --design --reviewer "<approver>" # TTY prompt, or AGENCY_APPROVAL_TOKEN in CI
 ```
 
-Approval is external to the plan to avoid circular hashes. A revised plan or preview
-requires reapproval. A validator checks the record, not the identity of its author.
+The record stores the token's SHA-256 (never the token), which must match a registered
+approver (`~/.config/agency/approvers.json` or `AGENCY_APPROVER_SHA256`). The record is also
+HMAC-signed with the runner key. A hand-typed `actor_kind: "human"` JSON is rejected.
+Approval is external to the plan to avoid circular hashes. A revised plan or preview requires
+reapproval. Public catalog values use the same `approve --subject-hash ... --out` record.
 
 For every selected reference, complete REFERENCE-RESEARCH.md first. Translate
 primary reference observations into `adapt` / `avoid` decisions and actual page
@@ -186,6 +191,16 @@ a real screenshot and an interaction JSON (`recorded_at`, `state`, `action`,
 The collector output gets the current `source_fingerprint` added when saving it.
 Do not annotate a screenshot-only observation as a completed interaction test.
 
+Use `node packages/verify/capture.mjs` to produce this record (see
+[packages/verify/README.md](../../packages/verify/README.md)). It drives the real storefront
+in Playwright at every planned viewport (plan 390/768/1440) and state, runs this collector
+in the page, writes axe JSON, also captures the empty cart, filled cart and open menu, and
+signs the record with an HMAC runner key (`AGENCY_RUNNER_KEY` or a key file outside the
+repository). The gate rejects unsigned records, records edited after signing and records
+signed with a different key. Screenshots must be PNGs at least 360×300 px at the viewport
+width. The stdlib decoder checks chunk CRCs, inflates all image data, reconstructs the
+scanline filters and rejects images where one colour covers about 98% or more.
+
 The validator checks exact coverage/URLs/viewports, no page-width overflow or
 broken/offscreen images, required rendered content/roles, declared control-group
 sizes/alignment, actual resolved text contrast and computed font roles. Transparent,
@@ -205,15 +220,36 @@ use a genuine human review or leave the review pending. Plans and preview work c
 continue without asserting final acceptance.
 
 Scores run 0 absent/broken, 1 major gap, 2 partial, 3 good, 4 refined; half-points
-are allowed. Weights: reference translation 15, brand 10, home 10, discovery 10,
-product 20, media 10, content 10, responsive 5, behavior 5, editability 5.
+are allowed. Weights: art direction 15, starter distinctiveness 10, reference
+translation 10, brand 5, home 5, discovery 5, product 15, media 10, content 10,
+responsive 5, behavior 5, editability 5.
 Explicitly justified non-applicable categories are removed from the denominator;
 selected product/article/home/listing/reference/editability work cannot waive its
-category. Brand/content/responsive/behavior always apply to web output.
+category. Brand, content, responsive, behavior, art direction and starter
+distinctiveness always apply to web output.
+
+Art direction, starter distinctiveness, reference translation and brand are
+**judge-owned**. `review.json` must not score them. The gate reads them from the signed
+`context/evidence/quality/judge.json` that `packages/verify/visual-judge.mjs` writes. That
+script runs three or more independent sessions of a vision model (`claude-opus-5-5`, with no
+builder context) on the build and reference contact sheets from `reference-diff.mjs`. The
+gate recomputes the median and derives the scores:
+
+- art direction = the average of typography, imagery and rhythm, rounded down to a half point
+- distinctiveness = the judge's distinctiveness score, capped at 2 when a majority of runs
+  sees any starter-template sign
+- reference translation and brand (industry fit) are taken directly
+
+The review gate also needs a signed `starter-similarity.json` from
+`packages/verify/starter-similarity.mjs`. That script compares a perceptual hash and the DOM
+section sequence of every planned page and viewport with the unmodified boilerplate baseline.
+Any page at or above the thresholds fails (default 0.88 visual / 0.90 structure; the gate
+refuses thresholds looser than 0.90 / 0.92). The `ecom-visual-qa` skill runs capture →
+reference-diff → judge → similarity → fix, for at most three rounds.
 
 The CLI calculates the score; a supplied total is ignored. Acceptance needs at least
-80/100, all applicable categories at least 2.5/4 and reference/product/media/content
-at least 3/4. It also needs current passing hard-check evidence for reference match,
+80/100, all applicable categories at least 2.5/4 and art direction, distinctiveness,
+reference, product, media and content at least 3/4. It also needs current passing hard-check evidence for reference match,
 content completeness, keyboard/focus/zoom, media accuracy, fixture/live parity and
 admin propagation. These are agency acceptance thresholds, not Shopify/Baymard/WCAG
 certification. The stricter 44px control target is separate from WCAG's minimum.
@@ -223,6 +259,11 @@ Existing real admin/commerce/provider/launch gates cannot be waived by this scor
 
 No deterministic validator proves an aesthetic claim or genuine human identity.
 Checks reject specific known bad outputs; independent review remains essential.
+Runner signatures and approval tokens make forging evidence cost a stolen secret
+instead of a typed JSON file. Keep the runner key and approver tokens out of the agent's
+reach (CI secrets, the OS keychain). Performance budgets (mobile Lighthouse: LCP 2.5 s,
+CLS 0.05, TBT 200 ms, JS 170 KB gzip, CSS 50 KB gzip, home images 1 MB) live in
+`packages/verify/lighthouserc.json` and are enforced in `ecom-verify` and CI.
 Synthetic tests include seating attributes, apparel fit, skincare ingredients and
 industrial compatibility, plus source loss, media exclusions, summary-only pages,
 unsupported parameters, geometry, contrast, stale evidence and score inflation.

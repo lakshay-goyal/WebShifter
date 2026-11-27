@@ -55,3 +55,22 @@ Read [QUALITY.md](../../harness/QUALITY.md) for the executable output acceptance
 contracts, evidence formats, platform-neutral rubric and current limitations.
 
 Run `bun run harness:quality --phase implementation` and `--phase review` as well as existing platform/editability/launch checks. Exercise exact route × viewport × state coverage, long/empty/error cases, filter reset/back, full rich content, product data/media projection, control geometry, computed fonts/contrast, keyboard/focus/zoom, crops and real admin propagation. Unit tests and screenshot hashes are separate from actual visual review; missing browser/provider evidence cannot become passed.
+
+## Browser gates and performance budgets
+
+Start verify only after `ecom-visual-qa` has produced a current signed capture, judge and
+starter-similarity record for this candidate. Do not write visual scores yourself.
+Then run the mobile Lighthouse CI budgets from
+[packages/verify/lighthouserc.json](../../../packages/verify/lighthouserc.json) against the
+built preview, covering the home page and at least one listing, product and cart route:
+
+```sh
+"${AGENCY_VERIFY_TOOLS:-$HOME/.cache/agency-verify}/node_modules/.bin/lhci" autorun \
+  --config=packages/verify/lighthouserc.json --collect.url="$AGENCY_BASE_URL/" --collect.url="$AGENCY_BASE_URL/<listing>"
+```
+
+The budgets are: LCP 2.5 s or less, CLS 0.05 or less, TBT (the lab proxy for INP) 200 ms or
+less, JavaScript 170 KB gzip or less, CSS 50 KB gzip or less, home-page images 1 MB or less.
+A failed budget blocks verify. Fix the cause instead of raising the budget. Keep the
+Lighthouse reports in `context/evidence/quality/lighthouse/`, and the axe JSON that
+`capture.mjs` writes, as verification evidence.

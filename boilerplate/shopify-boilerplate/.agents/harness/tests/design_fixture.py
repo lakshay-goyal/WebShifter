@@ -47,10 +47,10 @@ def seed_design_signature(root, h, selected='a'):
          'signature': axes, 'preview': {'home': paths['home'].format(id=ident), 'pdp': paths['pdp'].format(id=ident), 'files': [ref]}}
         for ident, axes in AXES.items()]}
     concept['selection'] = {'direction_id': selected, 'rationale': 'Synthetic pick', 'approval': {'path': 'context/evidence/concept-approval.json', 'sha256': '0' * 64}}
-    approval = root/'context/evidence/concept-approval.json'; approval.parent.mkdir(parents=True, exist_ok=True)
-    approval.write_text(json.dumps({'schema_version': 1, 'client_id': project['client_id'], 'recorded_at': h.now(), 'actor_kind': 'human',
-                                    'reviewer': 'Synthetic protocol actor; NOT an actual human approval', 'status': 'approved',
-                                    'subject_hashes': [dr.concept_subject(concept)]}))
+    from tests.quality_fixture import use_test_keys
+    use_test_keys()
+    h.record_approval(root, 'Synthetic protocol actor; NOT an actual human approval', [dr.concept_subject(concept)], 'context/evidence/concept-approval.json')
+    approval = root/'context/evidence/concept-approval.json'
     concept['selection']['approval']['sha256'] = h.digest(approval.read_bytes())
     h.atomic_json(root/dr.CONCEPT, concept)
     approve_design(root, h)
@@ -60,8 +60,8 @@ def seed_design_signature(root, h, selected='a'):
 def approve_design(root, h):
     """Restamp and write the synthetic human design approval from the stamp-design template."""
     dr = h.design_record_module()
+    from tests.quality_fixture import use_test_keys
+    use_test_keys()
     template = dr.stamp(root)['approval_template']
-    template.update(recorded_at=h.now(), reviewer='Synthetic protocol actor; NOT an actual human approval', status='approved')
-    template.pop('note', None)
-    h.atomic_json(Path(root)/dr.APPROVAL, template)
+    h.record_approval(root, 'Synthetic protocol actor; NOT an actual human approval', template['subject_hashes'], dr.APPROVAL, {'preview': template['preview']} if 'preview' in template else None)
     return template

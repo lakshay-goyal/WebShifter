@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "5bcba0e8dd817aadd89cafc44ec9d03ac34f9f1a535600bb7d7ee0d38b187ad0",
+  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e",
   "tests": [
     {
       "execution": "not_run",
@@ -37,7 +37,7 @@
       "id": ".agents/harness/tests/quality_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "7e12b6c9ba09b3c0626dabe9e7fe9851d7e4faa3e23c815fbf718625de4b7a82",
+      "sha256": "49e5dc8a34fc293612ada9809a95acb1084a50043787b1611084d08b8cdac6aa",
       "source": ".agents/harness/tests/quality_fixture.py",
       "verified": false
     },
@@ -55,7 +55,7 @@
       "id": ".agents/harness/tests/test_cli.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "e0be5507195883a1a5340ee45cf55aa4cc8aa5ae40a87f46d41a57a69bcbe347",
+      "sha256": "cd9c000c3db6cbe95f3071ef63803cf1663910e9f62aaed6d25c92e623c116bc",
       "source": ".agents/harness/tests/test_cli.py",
       "verified": false
     },
@@ -309,6 +309,123 @@
       "review_depth": "static-extraction",
       "sha256": "e684cc39083270aeb74a86c54af40d07d991e27e6ff05a71d98b27a363759271",
       "source": "tests/client-readiness/settings-persistence.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/email-agent-premium/bridge.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e0c7809c3984249c615ca108a0d01a5ee6c7da1e480dc302e2c3807e3af61e8f",
+      "source": "tests/email-agent-premium/bridge.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/email-agent-premium/routes.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "2744bc2c141d1e3b83d902bbc354f95dba1ab456193d75d165aee468534221a1",
+      "source": "tests/email-agent-premium/routes.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/email-automation/email-automation-package.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "775992c9e00c997d272b9adcfd5dc920e54478f2372b9f7bf4cc7f9b62b6a9ce",
+      "source": "tests/email-automation/email-automation-package.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/email-automation/email-automation-runtime.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "fad0b6d6914288f9c82ff28f4b54c5f077af5cf62439cb1b68f75504f98364e5",
+      "source": "tests/email-automation/email-automation-runtime.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/email-automation/email-editor-model.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "4292d0b28aeb45b567f8a6be3813c88179bebde9ab34af26ea88b6523359877e",
+      "source": "tests/email-automation/email-editor-model.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/email-automation/storefront-bridge.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "ca7f3e2b83ccc4685b6615edbbffe0a3ca5fb27be927e484df0cde8eea7d4e27",
+      "source": "tests/email-automation/storefront-bridge.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/pinterest-agent/pinterest-plugin-contracts.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "271a29eb5fb3b324c1a8cd5884a6d7141fd4e48ec6ca74b7c518a86adea56586",
+      "source": "tests/pinterest-agent/pinterest-plugin-contracts.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/pinterest-agent/pinterest-portable-archive.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "9e30c8e9c03dfe18ac41c26c0486cb401f82bf98a226b8591d9e966c3fe1be40",
+      "source": "tests/pinterest-agent/pinterest-portable-archive.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/pinterest-agent/pinterest-route-permissions.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "9f6e74cd6ae178fa1bc07dc26a35f9bf5925f2eedd0dfc472a0c42817df969b1",
+      "source": "tests/pinterest-agent/pinterest-route-permissions.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/plugin-dashboard/workflow-layout.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e1167d0a4b04a838340daa3fdbefabf034d9a5d395b14f45234329bc5a56493b",
+      "source": "tests/plugin-dashboard/workflow-layout.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/plugin-dashboard/workspace-registry.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "52dceb6b208d8c9c27c506093d5112dfbb881bec0b88cf18df5aec13517c9c38",
+      "source": "tests/plugin-dashboard/workspace-registry.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/whatsapp-agent-premium/premium-plugin-boundaries.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "f4c686e795f602b804ac07c8fb3ab0e8684b347587ccb7d3ddacbda5b617eee3",
+      "source": "tests/whatsapp-agent-premium/premium-plugin-boundaries.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/whatsapp-automation/runtime.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "6de7211da4e79e3bb5e1de48738bac66127afb486a7cdb030d47b11070797068",
+      "source": "tests/whatsapp-automation/runtime.test.ts",
       "verified": false
     }
   ]

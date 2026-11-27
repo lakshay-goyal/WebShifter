@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "d9ee99026c5d91e2fae721a7ef5e624ad8159b3332dd592ae757f4978e3e80bd",
+  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009",
   "tests": [
     {
       "execution": "not_run",
@@ -37,7 +37,7 @@
       "id": ".agents/harness/tests/quality_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "7e12b6c9ba09b3c0626dabe9e7fe9851d7e4faa3e23c815fbf718625de4b7a82",
+      "sha256": "49e5dc8a34fc293612ada9809a95acb1084a50043787b1611084d08b8cdac6aa",
       "source": ".agents/harness/tests/quality_fixture.py",
       "verified": false
     },
@@ -55,7 +55,7 @@
       "id": ".agents/harness/tests/test_cli.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "e0be5507195883a1a5340ee45cf55aa4cc8aa5ae40a87f46d41a57a69bcbe347",
+      "sha256": "cd9c000c3db6cbe95f3071ef63803cf1663910e9f62aaed6d25c92e623c116bc",
       "source": ".agents/harness/tests/test_cli.py",
       "verified": false
     },
@@ -147,6 +147,141 @@
       "review_depth": "static-extraction",
       "sha256": "127c98ea746771a2d82252e5f6295ffe5c1b8f23fef384aaa6d03ddb9b6763f9",
       "source": "modules/components/tests/variants-smoke.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/email-agent-premium/tests/fixtures/wordpress-snapshot.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "ce2cf057771e7c3eca306330a3ebb0584a3c3028b1919e458f3df3934502311c",
+      "source": "modules/email-agent-premium/tests/fixtures/wordpress-snapshot.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/email-agent-premium/tests/premium-integration-regression-tests.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "0b13dfcc6fe7fd2eb5771db3bf03a8a34eb67db927da2f459c6cc935067dbd96",
+      "source": "modules/email-agent-premium/tests/premium-integration-regression-tests.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/email-agent-premium/tests/serve-dashboard-fixture.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "a13c7c64f3530f97b341199b63e2a9e2148d5daa56a093c0312cce5559e97f07",
+      "source": "modules/email-agent-premium/tests/serve-dashboard-fixture.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/email-agent-premium/tests/wordpress-boundary-fixture.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "00242c9f029d12af6577dd6fc16b2a12e2763851a697c4e1deb4531a61552a99",
+      "source": "modules/email-agent-premium/tests/wordpress-boundary-fixture.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/email-automation/tests/email-editor-and-delivery-regression-tests.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "2c308d1b045800ef4419bd1f22a25ec7a33290bde122cb9b0581c3ee2b7f6c96",
+      "source": "modules/email-automation/tests/email-editor-and-delivery-regression-tests.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/email-automation/tests/email-sequence-runtime-regression-tests.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "ba8ace0efe2ac8b87f6738db3ca557ef06ff33daa8452ed51437d7aacd90b5bd",
+      "source": "modules/email-automation/tests/email-sequence-runtime-regression-tests.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/marketing-data/tests/email-engagement-and-account-linking-regression-tests.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "b6b1fdf11f9e9e66a8a0215ab09ad5d41ebc9b4b7b4d97766c099ac1433d781b",
+      "source": "modules/marketing-data/tests/email-engagement-and-account-linking-regression-tests.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/marketing-data/tests/in-memory-marketing-history-repository.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "eabcc352a3cf889875360122c01c682d696ef85e4a8e4ec2d50b6daca8c348c5",
+      "source": "modules/marketing-data/tests/in-memory-marketing-history-repository.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/pinterest-agent/tests/evidence-example.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "9221d75db3272c9b79bd90f1e3eff5813e1c8f55d08d37ba190c2e71244332d6",
+      "source": "modules/pinterest-agent/tests/evidence-example.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/pinterest-agent/tests/pinterest-plugin-boundary-tests.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "5b6baa052b0c6aed1524b99343df403609e239cdaf7fe04c6d0c03329e45e5b9",
+      "source": "modules/pinterest-agent/tests/pinterest-plugin-boundary-tests.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/whatsapp-agent-premium/tests/isolated-wordpress-premium-runtime-check.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "a79a7d7c815398b3af7dbd63de6e3dbf22bb0a5ba005383cfb8023cd661828fd",
+      "source": "modules/whatsapp-agent-premium/tests/isolated-wordpress-premium-runtime-check.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/whatsapp-agent-premium/tests/premium-plugin-boundary-tests.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "d719aecea3786da7a055fbc038ec9e39db034d681a9fc2284bb48958eba2f362",
+      "source": "modules/whatsapp-agent-premium/tests/premium-plugin-boundary-tests.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/whatsapp-automation/tests/fixture.json",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "e6dded4c45da1946c186b031e3362c2ce5439f314bf3c0b5b79396678ef823ea",
+      "source": "modules/whatsapp-automation/tests/fixture.json",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/whatsapp-automation/tests/whatsapp-native-wordpress-integration-tests.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "d24cc039fc3355bd73abf6a94e2b235149ff88086549e6907ff9e6f846b2397f",
+      "source": "modules/whatsapp-automation/tests/whatsapp-native-wordpress-integration-tests.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "modules/whatsapp-automation/tests/whatsapp-workflow-engine-regression-tests.php",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "ba78ce8ab4ae48c2e2439efbb4a550673dbd40758737e8694df0a654b8cbb368",
+      "source": "modules/whatsapp-automation/tests/whatsapp-workflow-engine-regression-tests.php",
       "verified": false
     },
     {

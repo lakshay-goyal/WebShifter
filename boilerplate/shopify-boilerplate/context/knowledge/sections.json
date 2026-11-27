@@ -198,7 +198,7 @@
       ],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "6411a6ac5e130facef2ab65ff9090000867ed569e258cdac54e01c7382ac6729",
+      "sha256": "911235dba888fc65e64272663eeebf89ec4b638562fc82335707e1c5c75b9f49",
       "source": "apps/storefront/app/components/sections/cart-summary-section.tsx",
       "verified": false
     },
@@ -580,5 +580,5 @@
     }
   ],
   "source_file_count": 21,
-  "source_fingerprint": "5bcba0e8dd817aadd89cafc44ec9d03ac34f9f1a535600bb7d7ee0d38b187ad0"
+  "source_fingerprint": "8dd47b7e41d1045391a76fb11191e9d4ef61b1165b4cb916d0b7847d3470468e"
 }

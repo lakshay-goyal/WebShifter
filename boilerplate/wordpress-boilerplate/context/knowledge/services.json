@@ -1,5 +1,5 @@
 {
-  "count": 28,
+  "count": 35,
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
@@ -1945,6 +1945,154 @@
     {
       "activation": "unknown",
       "conflicts": [],
+      "description": "Connect tenant-isolated premium email intelligence, reports, campaigns, experiments and approved sending to the Python email_agent_premium service.",
+      "entry": "email-agent-premium.php",
+      "id": "email-agent-premium",
+      "implementation": "present-unreviewed",
+      "name": "Email Agent Premium",
+      "presets": {},
+      "recommends": [
+        "consent"
+      ],
+      "requires": [
+        "core",
+        "email-automation",
+        "marketing-data",
+        "woocommerce"
+      ],
+      "requiresPlugins": [
+        "woocommerce"
+      ],
+      "review_depth": "static-extraction",
+      "settings": {
+        "capture_browse_events": {
+          "default": false,
+          "description": "Capture signed-in product views only with marketing email opt-in and explicit marketing cookie consent.",
+          "label": "Consented product views",
+          "type": "boolean"
+        },
+        "complete_email_ledger": {
+          "default": false,
+          "description": "Assert true only after confirming every marketing sender records messages in this site ledger; otherwise premium frequency-dependent sending is blocked.",
+          "label": "Complete marketing send ledger",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Allow configured premium integration; dashboard enablement is also required.",
+          "env": "AGENCY_EMAIL_AGENT_PREMIUM_ENABLED",
+          "label": "Server enable gate",
+          "type": "boolean"
+        },
+        "history_days": {
+          "default": 180,
+          "description": "Days of WooCommerce order and retained email/event history exposed to the premium service.",
+          "label": "History window",
+          "maximum": 3650,
+          "minimum": 14,
+          "type": "integer"
+        },
+        "operator_token": {
+          "default": "",
+          "description": "Site-specific server-only operator token for the assigned Python tenant.",
+          "env": "AGENCY_EMAIL_AGENT_PREMIUM_OPERATOR_TOKEN",
+          "label": "Premium operator token",
+          "sensitive": true,
+          "type": "string"
+        },
+        "record_limit": {
+          "default": 5000,
+          "description": "Maximum records per stream; larger datasets return an explicit failure, never partial complete coverage.",
+          "label": "Feed record cap",
+          "maximum": 20000,
+          "minimum": 10,
+          "type": "integer"
+        },
+        "service_url": {
+          "default": "",
+          "description": "Credential-free HTTPS base URL of the separately deployed Python premium service.",
+          "env": "AGENCY_EMAIL_AGENT_PREMIUM_SERVICE_URL",
+          "label": "Premium service URL",
+          "type": "string"
+        },
+        "snapshot_token": {
+          "default": "",
+          "description": "Independent random token of at least 32 bytes for this site\u2019s normalized source feed.",
+          "env": "AGENCY_EMAIL_AGENT_PREMIUM_SNAPSHOT_TOKEN",
+          "label": "Snapshot feed token",
+          "sensitive": true,
+          "type": "string"
+        },
+        "tenant_id": {
+          "default": "",
+          "description": "Fixed tenant assigned to this WordPress site; never supplied by browser commands.",
+          "env": "AGENCY_EMAIL_AGENT_PREMIUM_TENANT_ID",
+          "label": "Premium tenant ID",
+          "type": "string"
+        }
+      },
+      "sha256": "dcc3efc16aff73adf259e6c00cd1e78d6ae6823196de5602fce06996cdbbe58b",
+      "source": "modules/email-agent-premium/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Client-owned email content, template design and sequence editor with versioned publishing and authenticated deterministic delivery.",
+      "entry": "email-automation.php",
+      "id": "email-automation",
+      "implementation": "present-unreviewed",
+      "name": "Email Automation",
+      "presets": {},
+      "recommends": [
+        "woocommerce"
+      ],
+      "requires": [
+        "core",
+        "email",
+        "marketing-data"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "enabled": {
+          "default": false,
+          "description": "Enable the email service; editor-published packages also require dashboard activation.",
+          "label": "Enabled",
+          "type": "boolean"
+        },
+        "inactivity_delay_seconds": {
+          "default": 3600,
+          "description": "Seconds without authenticated cart or checkout activity before entering a recovery sequence.",
+          "label": "Abandonment inactivity delay",
+          "maximum": 2592000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "package_path": {
+          "default": "",
+          "description": "Legacy private canonical source / initial editor seed. Dashboard bundle imports do not require this path.",
+          "label": "Package path",
+          "type": "string"
+        },
+        "postal_address": {
+          "default": "",
+          "description": "Real business postal address required for commercial emails.",
+          "label": "Sender postal address",
+          "type": "string"
+        }
+      },
+      "sha256": "ff954b08bd6b512ba38cdf0f00492f08c194932c58d007d5ca6ac7488256f0d5",
+      "source": "modules/email-automation/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
       "description": "Accessible contact forms with REST and no-JS submission paths, nonce and signed-token protection, rate limiting, honeypot, private submission storage and retention cleanup.",
       "entry": "forms.php",
       "id": "forms",
@@ -2277,6 +2425,56 @@
       },
       "sha256": "7f6a84ab963569866000cc35edbeb3320ae27212dd4a235ecac62eafd36970aa",
       "source": "modules/maintenance/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Durable email engagement records, signed Resend callbacks, customer histories and delegated marketing access.",
+      "entry": "marketing-data.php",
+      "id": "marketing-data",
+      "implementation": "present-unreviewed",
+      "name": "Customer Marketing History",
+      "presets": {},
+      "recommends": [],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "resend_api_key": {
+          "default": "",
+          "description": "Optional API delivery with correlated engagement events; blank preserves SMTP.",
+          "env": "AGENCY_MARKETING_DATA_RESEND_API_KEY",
+          "label": "Resend API key",
+          "sensitive": true,
+          "type": "string"
+        },
+        "tracking_state": {
+          "default": "unknown",
+          "description": "Declare enabled only after configuring provider open/click tracking.",
+          "enum": [
+            "enabled",
+            "disabled",
+            "unknown"
+          ],
+          "label": "Provider tracking state",
+          "type": "string"
+        },
+        "webhook_secret": {
+          "default": "",
+          "description": "Per-site whsec_ secret for signature verification.",
+          "env": "AGENCY_MARKETING_DATA_WEBHOOK_SECRET",
+          "label": "Resend webhook signing secret",
+          "sensitive": true,
+          "type": "string"
+        }
+      },
+      "sha256": "baf489ee6efe38cd0727cfabe52a88e9c5b709327b0b7a3f0e3e71cea2f0cb50",
+      "source": "modules/marketing-data/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
       "verified": false
@@ -2688,6 +2886,135 @@
       },
       "sha256": "99d2fc30bda0e691ffa845ca555366af19a56501b3b0f7f6975ae3b7af9edbbf",
       "source": "modules/performance/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Connect the Pinterest Agent Python service to merchant catalog, evidence, reports and individually approved publication.",
+      "entry": "pinterest-agent.php",
+      "id": "pinterest-agent",
+      "implementation": "present-unreviewed",
+      "name": "Pinterest Agent",
+      "presets": {},
+      "recommends": [],
+      "requires": [
+        "core",
+        "woocommerce"
+      ],
+      "requiresPlugins": [
+        "woocommerce"
+      ],
+      "review_depth": "static-extraction",
+      "settings": {
+        "feed_token": {
+          "default": "",
+          "description": "Independent read-only product feed token.",
+          "env": "AGENCY_PINTEREST_AGENT_FEED_TOKEN",
+          "label": "Feed Token",
+          "sensitive": true,
+          "type": "string"
+        },
+        "operator_token": {
+          "default": "",
+          "description": "Independent server-only command token.",
+          "env": "AGENCY_PINTEREST_AGENT_OPERATOR_TOKEN",
+          "label": "Operator Token",
+          "sensitive": true,
+          "type": "string"
+        },
+        "service_url": {
+          "default": "",
+          "description": "Credential-free HTTPS origin for the Python agent.",
+          "env": "AGENCY_PINTEREST_AGENT_SERVICE_URL",
+          "label": "Service Url",
+          "type": "string"
+        },
+        "tenant_id": {
+          "default": "",
+          "description": "Fixed tenant configured on the Python service.",
+          "env": "AGENCY_PINTEREST_AGENT_TENANT_ID",
+          "label": "Tenant Id",
+          "type": "string"
+        },
+        "viewer_token": {
+          "default": "",
+          "description": "Independent server-only read token.",
+          "env": "AGENCY_PINTEREST_AGENT_VIEWER_TOKEN",
+          "label": "Viewer Token",
+          "sensitive": true,
+          "type": "string"
+        }
+      },
+      "sha256": "b2c45d22a46009cb47b14e61a0267d3f2243cebc478877604e9cd47856359e6f",
+      "source": "modules/pinterest-agent/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Connect the Pinterest Agent Premium Python service to merchant catalog, evidence, reports and individually approved publication.",
+      "entry": "pinterest-agent-premium.php",
+      "id": "pinterest-agent-premium",
+      "implementation": "present-unreviewed",
+      "name": "Pinterest Agent Premium",
+      "presets": {},
+      "recommends": [],
+      "requires": [
+        "core",
+        "woocommerce",
+        "pinterest-agent"
+      ],
+      "requiresPlugins": [
+        "woocommerce"
+      ],
+      "review_depth": "static-extraction",
+      "settings": {
+        "feed_token": {
+          "default": "",
+          "description": "Independent read-only product feed token.",
+          "env": "AGENCY_PINTEREST_AGENT_PREMIUM_FEED_TOKEN",
+          "label": "Feed Token",
+          "sensitive": true,
+          "type": "string"
+        },
+        "operator_token": {
+          "default": "",
+          "description": "Independent server-only command token.",
+          "env": "AGENCY_PINTEREST_AGENT_PREMIUM_OPERATOR_TOKEN",
+          "label": "Operator Token",
+          "sensitive": true,
+          "type": "string"
+        },
+        "service_url": {
+          "default": "",
+          "description": "Credential-free HTTPS origin for the Python agent.",
+          "env": "AGENCY_PINTEREST_AGENT_PREMIUM_SERVICE_URL",
+          "label": "Service Url",
+          "type": "string"
+        },
+        "tenant_id": {
+          "default": "",
+          "description": "Fixed tenant configured on the Python service.",
+          "env": "AGENCY_PINTEREST_AGENT_PREMIUM_TENANT_ID",
+          "label": "Tenant Id",
+          "type": "string"
+        },
+        "viewer_token": {
+          "default": "",
+          "description": "Independent server-only read token.",
+          "env": "AGENCY_PINTEREST_AGENT_PREMIUM_VIEWER_TOKEN",
+          "label": "Viewer Token",
+          "sensitive": true,
+          "type": "string"
+        }
+      },
+      "sha256": "3188b6141dbd8aaae2f8122846584ee0d67688b4ad1b625c517ccf5d01f05fbe",
+      "source": "modules/pinterest-agent-premium/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
       "verified": false
@@ -3202,6 +3529,102 @@
     {
       "activation": "unknown",
       "conflicts": [],
+      "description": "Secure connection to the managed Python Premium agent for recurring reports, reviewed outreach and customer assistance.",
+      "entry": "whatsapp-agent-premium.php",
+      "id": "whatsapp-agent-premium",
+      "implementation": "present-unreviewed",
+      "name": "WhatsApp Agent Premium",
+      "presets": {},
+      "recommends": [
+        "woocommerce"
+      ],
+      "requires": [
+        "core",
+        "whatsapp-automation"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "api_url": {
+          "default": "",
+          "description": "Premium API HTTPS base URL. Configure on the server for this client installation.",
+          "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_API_URL",
+          "label": "Premium API HTTPS base URL",
+          "type": "string"
+        },
+        "feed_token": {
+          "default": "",
+          "description": "Independent store data feed token. Configure on the server for this client installation.",
+          "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_FEED_TOKEN",
+          "label": "Independent store data feed token",
+          "sensitive": true,
+          "type": "string"
+        },
+        "operator_token": {
+          "default": "",
+          "description": "Premium operator token. Configure on the server for this client installation.",
+          "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_OPERATOR_TOKEN",
+          "label": "Premium operator token",
+          "sensitive": true,
+          "type": "string"
+        },
+        "tenant_id": {
+          "default": "",
+          "description": "Premium client ID. Configure on the server for this client installation.",
+          "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_TENANT_ID",
+          "label": "Premium client ID",
+          "type": "string"
+        },
+        "viewer_token": {
+          "default": "",
+          "description": "Premium read-only token. Configure on the server for this client installation.",
+          "env": "AGENCY_WHATSAPP_AGENT_PREMIUM_VIEWER_TOKEN",
+          "label": "Premium read-only token",
+          "sensitive": true,
+          "type": "string"
+        }
+      },
+      "sha256": "14a5445b6598a0faff5d1252074979bea1f47c6545bce3ec1ec0878a5f6ccccd",
+      "source": "modules/whatsapp-agent-premium/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Client-owned WhatsApp Cloud API connection, editable deterministic chatbot workflows and a conversation inbox.",
+      "entry": "whatsapp-automation.php",
+      "id": "whatsapp-automation",
+      "implementation": "present-unreviewed",
+      "name": "WhatsApp Support Automation",
+      "presets": {},
+      "recommends": [],
+      "requires": [
+        "core",
+        "marketing-data"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "worker_batch_size": {
+          "default": 20,
+          "description": "Maximum queued WhatsApp replies considered per scheduler invocation.",
+          "label": "Messages per worker run",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "sha256": "3f6b414e4de2a8052519a7a2d971389341a7e13b769c9ec9691880a026f12f68",
+      "source": "modules/whatsapp-automation/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
       "description": "Store integration block: HPOS compatibility, lean checkout fields, cart-fragment control, currency/country defaults, COD and shipping-threshold policy.",
       "entry": "woocommerce.php",
       "id": "woocommerce",
@@ -3321,5 +3744,5 @@
       "verified": false
     }
   ],
-  "source_fingerprint": "d9ee99026c5d91e2fae721a7ef5e624ad8159b3332dd592ae757f4978e3e80bd"
+  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009"
 }

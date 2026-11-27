@@ -61,6 +61,8 @@
         "build": "bun run blocks:sync && bun run components:catalog",
         "check": "bun run blocks:validate && node bin/components.mjs check --strict && node bin/storefront-parity.mjs && node bin/component-contracts.mjs && bun test tests/cli",
         "check:design-system": "node bin/storefront-parity.mjs && node bin/component-contracts.mjs",
+        "code:find": "node bin/show-repository-code-map.mjs --find",
+        "code:map": "node bin/show-repository-code-map.mjs",
         "components:catalog": "node bin/components.mjs catalog",
         "components:check": "node bin/components.mjs check",
         "components:check:strict": "node bin/components.mjs check --strict",
@@ -88,7 +90,7 @@
         "typecheck": "bun run check",
         "wp": "bun bin/agency.mjs wp"
       },
-      "sha256": "e38849fed53cb66255b2988f361b73f46a5fbdb0874a02bed661b2a84b8d1302",
+      "sha256": "fa78c36d90c4d9a67d13786ddb54dbfdf8babef25359338a550e82532854a596",
       "source": "package.json",
       "verified": false
     },
@@ -291,6 +293,27 @@
       "verified": false
     },
     {
+      "id": "modules/email-agent-premium/src/premium-wordpress-plugin.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency-email-premium/v1",
+          "/snapshot"
+        ]
+      ],
+      "sha256": "9215715540c54b6ce1c03b047cfdeca4af63a4e12cf32a2a5637c81ab2cea46b",
+      "source": "modules/email-agent-premium/src/premium-wordpress-plugin.php",
+      "verified": false
+    },
+    {
+      "id": "modules/email-agent-premium/tests/wordpress-boundary-fixture.php",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "00242c9f029d12af6577dd6fc16b2a12e2763851a697c4e1deb4531a61552a99",
+      "source": "modules/email-agent-premium/tests/wordpress-boundary-fixture.php",
+      "verified": false
+    },
+    {
       "id": "modules/forms/forms.php",
       "review_depth": "static-extraction",
       "route_literals": [
@@ -321,14 +344,66 @@
       "verified": false
     },
     {
+      "id": "modules/marketing-data/src/customer-marketing-history-wordpress-plugin.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency-marketing/v1",
+          "/receipts"
+        ]
+      ],
+      "sha256": "0e488ff351c4ef2f390963cf14ee791eebc9975c8c84f0260949f5f9b6f8d070",
+      "source": "modules/marketing-data/src/customer-marketing-history-wordpress-plugin.php",
+      "verified": false
+    },
+    {
       "id": "modules/mcp/mcp.php",
       "review_depth": "static-extraction",
       "route_literals": [],
       "sha256": "0ee0b3c11ebbf932fac69353533af7943224174ef70d3136ff560fbf642641b2",
       "source": "modules/mcp/mcp.php",
       "verified": false
+    },
+    {
+      "id": "modules/pinterest-agent/src/pinterest-wordpress-plugin.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency/v1",
+          "/pinterest/snapshot"
+        ]
+      ],
+      "sha256": "e8afe0fc68500574287f1db7140a2b6f92e67ca823f9dd45862a7388f5604285",
+      "source": "modules/pinterest-agent/src/pinterest-wordpress-plugin.php",
+      "verified": false
+    },
+    {
+      "id": "modules/whatsapp-agent-premium/src/premium-wordpress-plugin.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency-whatsapp-premium/v1",
+          "/feed"
+        ]
+      ],
+      "sha256": "632515fa358af83fb691a081c11efbb4d703629273d2bafc237dca27ed85fe97",
+      "source": "modules/whatsapp-agent-premium/src/premium-wordpress-plugin.php",
+      "verified": false
+    },
+    {
+      "id": "modules/whatsapp-automation/src/whatsapp-automation-wordpress-plugin.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency-whatsapp/v1",
+          "/webhook"
+        ]
+      ],
+      "sha256": "ca6aa6d5e881dd4896b8f1db697bfdf73c8a4fb57af2e29b66f4a645208574e3",
+      "source": "modules/whatsapp-automation/src/whatsapp-automation-wordpress-plugin.php",
+      "verified": false
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "d9ee99026c5d91e2fae721a7ef5e624ad8159b3332dd592ae757f4978e3e80bd"
+  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009"
 }

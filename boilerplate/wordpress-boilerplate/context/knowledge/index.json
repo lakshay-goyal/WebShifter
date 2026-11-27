@@ -4,9 +4,9 @@
     "features": 20,
     "section_source_files": 11,
     "section_types": 39,
-    "services": 28,
-    "source_files": 641,
-    "tests": 19
+    "services": 35,
+    "source_files": 776,
+    "tests": 34
   },
   "files": [
     "components.json",
@@ -23,5 +23,5 @@
   "platform": "wordpress",
   "read_first": "Use find <query> for a small packet; load individual records then owning source.",
   "schema_version": 1,
-  "source_fingerprint": "d9ee99026c5d91e2fae721a7ef5e624ad8159b3332dd592ae757f4978e3e80bd"
+  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009"
 }

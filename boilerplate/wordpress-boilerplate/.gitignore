@@ -49,3 +49,6 @@ infrastructure/backup/artifacts/
 
 # Local inventory readers/writers coordinate through this transient lock.
 context/state/inventory.lock
+
+# Lighthouse CI scratch output (reports are copied to context/evidence/quality/lighthouse)
+.lighthouseci/

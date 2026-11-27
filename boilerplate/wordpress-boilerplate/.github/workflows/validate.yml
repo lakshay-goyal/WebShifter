@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   composition:
@@ -57,3 +58,84 @@ jobs:
       - name: Install PHP dependencies
         working-directory: wordpress/site
         run: composer install --no-interaction --prefer-dist --no-progress
+
+  # Browser-based gates. The self-test needs no WordPress stack or secrets and runs on every PR.
+  browser-gates:
+    name: Browser gates self-test (Playwright, axe, Lighthouse)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser-gate tools (outside the bun workspace)
+        run: node packages/verify/install-tools.mjs --with-deps
+      - name: Real Chromium captures, stdlib PNG decode, JS/Python signatures, Lighthouse budgets
+        run: node packages/verify/self-test.mjs --lighthouse
+
+  # Real storefront gates need the WordPress Docker stack, so they run only on manual dispatch
+  # and only when the runner key secret is configured.
+  storefront-gates:
+    name: Storefront gates on the compose stack (manual)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    needs: [browser-gates]
+    env:
+      AGENCY_RUNNER_KEY: ${{ secrets.AGENCY_RUNNER_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AGENCY_BASE_URL: http://127.0.0.1:8080
+    steps:
+      - name: Check credentials
+        id: creds
+        run: |
+          if [ -n "$AGENCY_RUNNER_KEY" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "ready=false" >> "$GITHUB_OUTPUT"; echo "::notice::Storefront gates skipped: set the AGENCY_RUNNER_KEY secret (and ANTHROPIC_API_KEY for the judge)."; fi
+      - uses: actions/checkout@v4
+        if: steps.creds.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.creds.outputs.ready == 'true'
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        if: steps.creds.outputs.ready == 'true'
+        with:
+          bun-version: 1.3.14
+      - uses: actions/setup-python@v5
+        if: steps.creds.outputs.ready == 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.creds.outputs.ready == 'true'
+        run: bun install --frozen-lockfile
+      - if: steps.creds.outputs.ready == 'true'
+        run: node packages/verify/install-tools.mjs --with-deps
+      - name: Start the WordPress stack
+        if: steps.creds.outputs.ready == 'true'
+        run: |
+          docker compose up -d --wait
+          bun run setup
+          for i in $(seq 1 60); do curl -fsS "$AGENCY_BASE_URL/wp-json/agency/v1/health" > /dev/null && exit 0; sleep 5; done
+          docker compose logs wordpress | tail -100; exit 1
+      - name: Capture every planned page, viewport and state (signed) with axe
+        if: steps.creds.outputs.ready == 'true' && hashFiles('context/design/quality-plan.json') != ''
+        run: node packages/verify/capture.mjs
+      - name: Starter similarity
+        if: steps.creds.outputs.ready == 'true' && hashFiles('context/design/quality-plan.json') != '' && hashFiles('packages/verify/baselines/wordpress/baseline.json') != ''
+        run: node packages/verify/starter-similarity.mjs
+      - name: Reference contact sheets and independent visual judge
+        if: steps.creds.outputs.ready == 'true' && env.ANTHROPIC_API_KEY != '' && hashFiles('context/design/quality-plan.json') != ''
+        run: |
+          node packages/verify/reference-diff.mjs
+          node packages/verify/visual-judge.mjs
+      - name: Lighthouse mobile budgets
+        if: steps.creds.outputs.ready == 'true'
+        run: |
+          "$HOME/.cache/agency-verify/node_modules/.bin/lhci" autorun --config=packages/verify/lighthouserc.json \
+            --collect.url="$AGENCY_BASE_URL/" --collect.url="$AGENCY_BASE_URL/shop/" --collect.url="$AGENCY_BASE_URL/cart/"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.creds.outputs.ready == 'true'
+        with:
+          name: storefront-gate-evidence
+          path: context/evidence/quality
+          if-no-files-found: ignore

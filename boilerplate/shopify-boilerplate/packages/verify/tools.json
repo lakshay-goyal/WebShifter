@@ -1,0 +1,9 @@
+{
+  "note": "Pinned browser-gate tools. Installed outside the workspace by install-tools.mjs so bun.lock stays unchanged.",
+  "dependencies": {
+    "playwright": "1.65.1",
+    "@axe-core/playwright": "4.14.1",
+    "@anthropic-ai/sdk": "1.14.0",
+    "@lhci/cli": "0.16.1"
+  }
+}

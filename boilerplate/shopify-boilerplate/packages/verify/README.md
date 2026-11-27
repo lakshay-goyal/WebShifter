@@ -1,0 +1,125 @@
+# packages/verify: browser-based quality gates
+
+> **Sync note.** This directory is shared code. It is byte-identical in
+> `boilerplate/shopify-boilerplate/packages/verify` and
+> `boilerplate/wordpress-boilerplate/packages/verify`. Change both copies in the same commit
+> (`diff -r` the two directories before you push). Platform differences live only in
+> runtime defaults (`projectInfo`, `defaultBaseUrl`, `STARTER_ROUTES`).
+
+These runners turn "the UI looks right" from paperwork into evidence. They drive the real
+storefront in Chromium, decode real pixels, ask a separate vision-model session to judge the
+result, and sign every record with a runner key that lives outside `context/`. The harness
+gate (`.agents/harness/quality.py`) rejects unsigned or edited records, fake or blank PNGs,
+typed human approvals and self-scored visual categories.
+
+The directory has no `package.json` on purpose: the tools are installed outside the bun
+workspace, so `bun.lock` stays unchanged.
+
+## Setup (once per machine or CI job)
+
+```sh
+node packages/verify/install-tools.mjs          # playwright, @axe-core/playwright, @anthropic-ai/sdk, @lhci/cli
+python3 .agents/harness/cli.py runner-key --init  # ~/.config/agency/runner.key (0600), or set AGENCY_RUNNER_KEY
+python3 .agents/harness/cli.py register-approver --name "Jane Client"   # human only, on a TTY
+```
+
+| Variable | Purpose |
+| --- | --- |
+| `AGENCY_RUNNER_KEY` / `AGENCY_RUNNER_KEY_FILE` | HMAC key shared by the runners and the gate. Keep it in CI secrets or the operator keychain, never in the repo. |
+| `AGENCY_APPROVAL_TOKEN`, `AGENCY_APPROVER_SHA256` | CI-only alternative to the TTY prompt: the approver token, and the registered SHA-256 of it. |
+| `AGENCY_BASE_URL` | Storefront URL. Defaults: Shopify `http://localhost:4173` (`vite preview`), WordPress `http://127.0.0.1:${AGENCY_HTTP_PORT:-8080}` (compose). |
+| `ANTHROPIC_API_KEY` | Used by `visual-judge.mjs` only. |
+| `AGENCY_VERIFY_TOOLS` | Tool install directory (default `~/.cache/agency-verify`). |
+| `AGENCY_CHROMIUM_PATH` | Optional Chromium executable override. |
+
+## The loop (`ecom-visual-qa` skill)
+
+```sh
+node packages/verify/capture.mjs            # plan pages x viewports x states + key states, axe, signed observations
+node packages/verify/reference-diff.mjs     # references at the same widths -> contact sheets per page type
+node packages/verify/visual-judge.mjs       # 3 independent claude-opus-5-5 runs -> median -> signed judge.json
+node packages/verify/starter-similarity.mjs # perceptual hash + DOM sections vs the unmodified starter
+python3 .agents/harness/cli.py validate-quality --phase review
+```
+
+`capture.mjs` reads `context/design/quality-plan.json`. Route templates (`/products/:handle`)
+and states other than `default`, `focus`, `menu_open`, `cart_empty` and `cart_filled` need
+`context/design/capture-recipes.json`:
+
+```json
+{
+  "product_url": "/products/oak-chair",
+  "cart_url": "/cart",
+  "pages": {
+    "/products/:handle": {
+      "url": "/products/oak-chair",
+      "states": {
+        "unavailable": {"steps": [{"goto": "/products/sold-out-stool"}], "expect": {"text": "Sold out"}}
+      }
+    }
+  },
+  "key_states": {"menu_open": {"steps": [{"click": "[data-quality-action=menu]"}], "expect": {"selector": "nav[aria-label=Main]"}}}
+}
+```
+
+Steps are `goto`, `click`, `fill: [selector, text]`, `select: [selector, value]`, `press` and
+`wait`. A state whose `expect` is not visible is recorded as a failed interaction, and the gate
+rejects it.
+
+## Judge
+
+`visual-judge.mjs` calls the Anthropic Messages API (`claude-opus-5-5`, adaptive thinking,
+structured JSON output, server-side refusal fallback enabled) once per run, in a new
+stateless request each time. It sends only the contact-sheet panels, the client's industry,
+positioning, locale and audience facts, and `judge-prompt.md`. It sends no plans, code or
+builder transcript. The categories are distinctiveness, industry fit, reference translation,
+typography, imagery and rhythm, plus a checklist of ten starter-template signs. The record
+stores every run, the per-category median and the majority template signs. The gate derives:
+
+- art direction = typography, imagery and rhythm averaged, rounded down to a half point
+- starter distinctiveness = distinctiveness, capped at 2 when any template sign holds
+- reference translation and brand (industry fit), taken directly
+
+Exit code 2 means the record was written but the bar (3/4 for art direction, distinctiveness
+and references, 2.5 for brand) was not cleared. Use `--dry-run` to see the request without
+calling the API.
+
+## Starter similarity
+
+The baseline is captured once from a clean boilerplate checkout with the starter running:
+
+```sh
+node packages/verify/starter-similarity.mjs --capture-baseline [--base-url URL] [--routes routes.json]
+```
+
+This writes `baselines/<platform>/baseline.json` with hashes and section sequences, not
+screenshots. Recapture it whenever the starter UI changes. A build page is compared with the
+baseline page of the same kind (home as the fallback) at the nearest width. The defaults fail
+at visual similarity 0.88 or structure similarity 0.90. The gate refuses thresholds looser
+than 0.90 / 0.92.
+
+## Performance budgets
+
+`lighthouserc.json` (mobile, three runs, median) sets these limits: LCP 2.5 s or less, CLS 0.05
+or less, TBT 200 ms or less (the lab proxy for INP), script transfer 170 KB or less, CSS
+transfer 50 KB or less, home-page images 1 MB or less, accessibility score 0.9 or more.
+
+```sh
+"$AGENCY_VERIFY_TOOLS/node_modules/.bin/lhci" autorun --config=packages/verify/lighthouserc.json \
+  --collect.url=http://localhost:4173/ --collect.url=http://localhost:4173/collections/all
+```
+
+## Self-test
+
+`node packages/verify/self-test.mjs [--lighthouse]` needs no storefront and no credentials. It
+captures a fixture page at 390, 768 and 1440 px, checks that the Python gate decodes the real
+Chromium PNGs, and checks that a record signed in JavaScript verifies in Python. CI runs it
+on every pull request.
+
+## Limits
+
+An HMAC raises the cost of forging evidence: a forger now has to steal a secret instead of
+typing JSON. Anyone who can read the runner key or an approver token can still forge records.
+Keep both outside the agent's reach (CI secrets, the OS keychain, a separate user account).
+The judge is a model and can be wrong. A human review of the contact sheets is still part of
+acceptance.

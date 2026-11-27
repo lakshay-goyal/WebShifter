@@ -53,6 +53,13 @@
     },
     {
       "imports": [
+        "node:fs/promises"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "bin/show-repository-code-map.mjs"
+    },
+    {
+      "imports": [
         "node:assert/strict",
         "node:crypto",
         "node:fs",
@@ -73,6 +80,27 @@
     },
     {
       "imports": [
+        "./email-template-and-sequence-visual-editor.mjs"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "modules/email-automation/assets/initialize-email-template-and-sequence-editor.mjs"
+    },
+    {
+      "imports": [
+        "./whatsapp-chatbot-visual-workflow-editor.mjs"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "modules/whatsapp-automation/assets/initialize-whatsapp-workflow-editor.mjs"
+    },
+    {
+      "imports": [
+        "./whatsapp-chatbot-workflow-engine.mjs"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "modules/whatsapp-automation/assets/whatsapp-chatbot-visual-workflow-editor.mjs"
+    },
+    {
+      "imports": [
         "node:fs",
         "node:path",
         "node:url"
@@ -88,6 +116,100 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "packages/design-tokens/bin/generate.mjs"
+    },
+    {
+      "imports": [
+        "./lib/browser.mjs",
+        "./lib/common.mjs",
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/capture.mjs"
+    },
+    {
+      "imports": [
+        "./lib/common.mjs",
+        "node:child_process",
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/install-tools.mjs"
+    },
+    {
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/lib/browser.mjs"
+    },
+    {
+      "imports": [
+        "node:child_process",
+        "node:crypto",
+        "node:fs",
+        "node:module",
+        "node:os",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/lib/common.mjs"
+    },
+    {
+      "imports": [
+        "node:zlib"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/lib/png.mjs"
+    },
+    {
+      "imports": [
+        "./lib/browser.mjs",
+        "./lib/common.mjs",
+        "./lib/png.mjs",
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/reference-diff.mjs"
+    },
+    {
+      "imports": [
+        "./lib/browser.mjs",
+        "./lib/common.mjs",
+        "./lib/png.mjs",
+        "node:child_process",
+        "node:crypto",
+        "node:fs",
+        "node:http",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/self-test.mjs"
+    },
+    {
+      "imports": [
+        "./lib/browser.mjs",
+        "./lib/common.mjs",
+        "./lib/png.mjs",
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/starter-similarity.mjs"
+    },
+    {
+      "imports": [
+        "./lib/common.mjs",
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "packages/verify/visual-judge.mjs"
     },
     {
       "imports": [
@@ -128,5 +250,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "d9ee99026c5d91e2fae721a7ef5e624ad8159b3332dd592ae757f4978e3e80bd"
+  "source_fingerprint": "40522052842b7cd1d437114d5f8723433ce63174658afb657488cd72e5fe5009"
 }
