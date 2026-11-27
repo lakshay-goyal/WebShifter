@@ -37,6 +37,14 @@ composition with the same editable fields. Do not silently reduce it to the star
 hero. On WordPress, native PHP/Gutenberg remains the default; a requested headless
 TypeScript consumer is explicit additional implementation scope.
 
+Bind media slots by role from `context/media/asset-manifest.json` (written by
+[ecom-assets](../ecom-assets/SKILL.md)). PDP primary and gallery slots take only
+`factual` images. Hero, category, card and room-scene slots take the `art_directed`
+derivatives. Store each derivative's provenance in admin media metadata (or alt
+context) and never render it as a caption, badge or overlay. Set oversized type,
+prices and specs in HTML/CSS, never in pixels. `validate-assets` runs at this
+checkpoint.
+
 ## Commit suggestion
 
 End your final response with a `Suggested commit` block. Do not run git commit yourself — the user reviews and commits.

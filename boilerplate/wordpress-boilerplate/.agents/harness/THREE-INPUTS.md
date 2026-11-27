@@ -61,7 +61,8 @@ A reference image cannot become production art just by changing its status.
 ## Asset-aware design and originality
 
 When actual images are missing, generate hierarchy, responsive layouts, reusable
-components and labeled previews. State which compositions remain provisional.
+components and previews. State which compositions remain provisional in the plan,
+alt context or admin metadata, never as visible captions on the page.
 Use a dimensionally correct placeholder or an original neutral decoration;
 never invent a merchant product photo, finish, certification, customer review,
 price, delivery promise or stock quantity. Generate decorative media only when

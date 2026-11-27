@@ -142,6 +142,24 @@ output/<product-id>/
 
 `uv run scripts/studio.py -h`. Commands: `init status intake skip fetch add-source sources extract verify override facts design metadata refs preflight register overlay inspect contact-sheet qa-mark qa-set export`.
 
+## Storefront bridge (agency boilerplates)
+
+The boilerplates' `ecom-assets` skill (Shopify and WordPress) writes `context/media/asset-brief.json` in a client
+repository from its approved design direction. `scripts/harness_bridge.py` connects that brief to this studio:
+
+```bash
+uv run scripts/harness_bridge.py prepare <client-root>   # brief -> context/media/jobs/<client>-<product>/ (photos, brief.md, design.json) + an image_agent global design
+/product-studio <client-root>/context/media/jobs/<client>-<product> autopilot, no research   # one job per session
+uv run scripts/harness_bridge.py qa-text <client-root>   # baked-in text: tesseract OCR, else --reviewed-by WHO [--seen FILE=TEXT]
+uv run scripts/harness_bridge.py collect <client-root>   # approved exports -> context/media/art-directed/ + context/media/asset-manifest.json
+```
+
+Jobs are written outside `assets/`. The factual photo hashes are checked on every step. `collect` refuses stale
+briefs, forced exports and images with shot or spec labels ("1 Hero", "Estimated") or text that is not on the factual
+photo. Each manifest entry records its role (`factual` or `art_directed`), source hash, brief hash, QA gates and a
+non-visible provenance record. The boilerplate harness then enforces that the PDP uses only factual images
+(`validate-assets`).
+
 ## Tests
 
 ```bash
@@ -155,6 +173,6 @@ uv run pytest
 - **One file per boundary.** `intake.json` → `facts.verified.json` → `design.resolved.json` → `product.json` → `vN.json` → `qa.json` → `listing.json`. Each records the hash of what it was built from, so a change upstream makes everything downstream visibly stale instead of silently wrong.
 - **Global design is required, product design never is.** A missing per-product file is the normal case and resolves to the global look.
 - **Locks instead of priorities.** "Which instruction wins" is answered by one list in the global file, not by wording in a prompt.
-- **Not checked by code (know the limits):** whether a render really matches the subject or the design (the agent's eye, plus an optional second-opinion subagent); whether the image tool sneaked text into a picture; whether a source tagged `manufacturer` really is the official one (the report names every source treated as authoritative); whether the "independent" checker is truly independent (it gets the claims without quotes, but it is the same kind of model); design contradictions written in prose are only flagged when a style text names an avoided term.
+- **Not checked by code (know the limits):** whether a render really matches the subject or the design (the agent's eye, plus an optional second-opinion subagent); whether the image tool sneaked text into a picture (`harness_bridge.py qa-text` OCRs it when tesseract is installed, else records a human review); whether a source tagged `manufacturer` really is the official one (the report names every source treated as authoritative); whether the "independent" checker is truly independent (it gets the claims without quotes, but it is the same kind of model); design contradictions written in prose are only flagged when a style text names an avoided term.
 - **Fact-check is strict on purpose.** Text values must contain the same words to agree, so near-matches ("oak" / "oak veneer") surface as conflicts for a person to settle rather than merging.
 - **One subject per session.** Consistency across subjects comes from the shared `design/global.json`, not from batching.

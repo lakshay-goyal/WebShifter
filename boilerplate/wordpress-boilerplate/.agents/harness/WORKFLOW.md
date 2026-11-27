@@ -9,7 +9,7 @@ Use Python 3.10+ on macOS/Linux. Canonical skills remain in `.agents/skills`; al
 
 1. Bootstrap: export a clean isolated client, allocate runtime identity, install its locked dependencies, validate and boot it. Record `context/bootstrap.json` with template/export provenance and checks. Then explore/reconcile its inventory.
 2. Intake/scope: read every document and image; preserve questions/answers; validate catalog, classify all requirements and evaluate official marketplace/native/custom choices. Unanswered facts block only dependent work. Do not drop a named provider.
-3. Editable solution: create responsive design and a complete client-field model with editors, persisted keys, consumers, permissions, publication and cache behavior. Plan all selected services and web/native surfaces.
+3. Editable solution: create responsive design and a complete client-field model with editors, persisted keys, consumers, permissions, publication and cache behavior. After the design direction is approved and before implement, run `ecom-assets` to produce art-directed imagery in that direction (see below). Plan all selected services and web/native surfaces.
 4. Slices: execute task test → implement → independent review. Use `slice` for immutable per-task history; global test/implement/review checkpoints describe the final integrated candidate. Workers need disjoint owned paths and one coordinator.
 5. Staging acceptance: current evidence for every selected task/service/surface, complete admin save/reload/denied-role/invalid-value and render/cache/revert checks; resolve blocking review findings.
 6. Authorized release: deploy the tested candidate, verify target identity and post-deploy behavior, demonstrate rollback/restore and operational handoff. Staging readiness is not `released`.
@@ -48,6 +48,7 @@ All paths below are relative to `context`. Empty placeholder files do not establ
 | marketplace | services/marketplace-decisions.json {decisions:[{requirement_ids,selected,rationale,checked_at}]}; third-party selections also need official_sources, mandatory_coverage, cost_model, compatibility; cover every selected requirement, including native-only rationale; preserve explicit requirement.provider_id |
 | scaffold | bootstrap.json: isolated runtime, dependency and startup checks |
 | design | URL research + reference-design-system.html under REFERENCE-RESEARCH.md when URLs are supplied; design/brief.md, tokens.json, page-map.json; design/reference-observations.json covering exactly every supported moodboard image when present (optional or explicit empty for no images); one primary direction, real variant/slot/token mappings, desktop/mobile hero and product/collection grid approval before full page generation, responsive states |
+| assets (ecom-assets; after design approval, before implement) | media/asset-brief.json (approved direction + factual sources by hash), media/asset-manifest.json (every storefront image with role `factual` or `art_directed`, source hash, brief hash, image_agent QA, non-visible provenance), media/art-directed/, media/qa/; `validate-assets --require` passes |
 | admin-model | design/editability.json; each field has id, requirement_id, kind, source_of_truth, admin_surface, read_paths, surfaces; planned readers may be absent |
 | plan | test-plan.md and schema-valid tasks.json with requirement_ids, depends_on, status, owned_paths, scenario IDs |
 | review | review.json {reviewer_id,independent:true,findings:[{severity,status,...}]}; unresolved P0/P1/critical/high blocks delivery |
@@ -77,6 +78,33 @@ coverage, hashes and safe paths; reviewers judge observation/provenance truth an
 human approval. Verification and release must prove the implementation matches the
 approved primary direction and responsive/state rules.
 
+
+## Art-directed asset production (ecom-assets)
+
+Imagery sets the visual ceiling. A catalog in one neutral studio style forces a neutral
+site. Once the primary direction and key previews are approved, and before `implement`,
+run [ecom-assets](../skills/ecom-assets/SKILL.md). It reads the approved signature system
+(colour fields, plinths, crop, room-scene style, treatment) and writes
+`context/media/asset-brief.json`. `agents/image_agent/scripts/harness_bridge.py prepare`
+turns the brief into Product Studio jobs (an image_agent global design plus a per-product
+`design.json` with one mockup per role). The agent runs `/product-studio` per job. After
+that, `qa-text` checks for baked-in text and `collect` writes
+`context/media/asset-manifest.json`.
+
+Truth rules, enforced by `validate-assets` and by every checkpoint from `implement` on:
+- PDP primary and gallery images are `factual` client originals.
+- `art_directed` derivatives trace to a hashed factual photo of the same product and to the
+  current brief.
+- They carry a passing image_agent fidelity gate: geometry, colour and materials unchanged.
+- No image carries baked-in text (shot labels such as "1 Hero", spec callouts,
+  "Estimated").
+- Provenance lives in admin media metadata or alt context, never as a visible caption.
+- Rendered source and design previews must not show internal provenance wording such as
+  "generated room concept".
+
+`context/media/` is outside the input-drift domains, so producing assets does not reset
+intake or design. Pixel fidelity remains a recorded judgement, not something code can
+prove.
 
 ## Output quality acceptance (2.5)
 

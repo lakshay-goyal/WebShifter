@@ -417,6 +417,14 @@ def validate_build_readiness(root, launch=False):
         raise HarnessError(str(exc)) from exc
 
 
+def validate_assets(root, require=False):
+    """ecom-assets gate: factual PDP truth, art-directed provenance/QA records and no visible provenance captions."""
+    spec=importlib.util.spec_from_file_location('harness_assets',Path(__file__).with_name('assets.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    try: return module.validate(root, schema_errors, inside, read_json, require=require)
+    except (ValueError, OSError, KeyError, TypeError) as exc: raise HarnessError('asset gate: '+str(exc)) from exc
+
+
 def quality_module():
     spec=importlib.util.spec_from_file_location('harness_quality',Path(__file__).with_name('quality.py'))
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
@@ -773,6 +781,7 @@ def checkpoint(root,stage,status,evidence=None):
             if STAGES.index(stage)>STAGES.index('design'):
                 validate_stage_outputs(root,'design')
                 if STAGES.index(stage)>=STAGES.index('implement'): validate_design_contract(root,implemented=True)
+                if STAGES.index(stage)>=STAGES.index('implement'): validate_assets(root)
             if stage in {'verify','release'}:
                 validate_catalog_gate(root, launch=True)
                 validate_build_readiness(root,launch=True)
@@ -880,6 +889,8 @@ def main(argv=None):
     for command in ['scan','status','resume','validate','fingerprint','validate-editability-plan','validate-design']: sub.add_parser(command)
     readiness=sub.add_parser('validate-readiness')
     readiness.add_argument('--launch',action='store_true',help='Reject prototype targets and unresolved launch inputs')
+    assets=sub.add_parser('validate-assets')
+    assets.add_argument('--require',action='store_true',help='Fail when context/design/asset-manifest.json is missing')
     quality=sub.add_parser('validate-quality')
     quality.add_argument('--phase',choices=['catalog','design','implementation','review'],default='implementation')
     quality.add_argument('--approved',action='store_true',help='Require actual human design approval; passed design checkpoints always require it')
@@ -911,6 +922,7 @@ def main(argv=None):
                 atomic_json(dest,result)
             result={'outcome':'inventoried','path':q.COVERAGE,'products':len(result['products']),'next':'Resolve every pending field/media with its runtime/review destination or a specific withholding/exclusion reason. No input or runtime source was changed.'}
         elif args.command=='validate-readiness': result=validate_build_readiness(root,launch=args.launch)
+        elif args.command=='validate-assets': result=validate_assets(root,require=args.require)
         elif args.command=='validate-design':
             validate_stage_outputs(root,'design');result={'outcome':'passed'}
         elif args.command in {'validate','validate-editability-plan'}:
