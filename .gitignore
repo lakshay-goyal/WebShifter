@@ -12,4 +12,6 @@
 !/boilerplate/shopify-boilerplate/
 !/boilerplate/usage.md
 !/boilerplate/create-client.sh
+!/boilerplate/harness-src/
+__pycache__/
 !/boilerplate/tests/

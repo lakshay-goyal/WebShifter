@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "description": "Token budgets for each skill stage's required reading, checked by context_budget.py (run from validate_pack.py). Estimates are heuristic: max(words*4/3, chars/4).",
+  "target_stage_tokens": 4000,
+  "default_stage_budget_tokens": 4000,
+  "pending_files": {
+    ".agents/harness/ART-DIRECTION.md": {
+      "reserve_tokens": 2500,
+      "note": "Written by the art-direction branch (fix #3). Counted at its real size once present; remove this entry after the merge."
+    }
+  },
+  "session_baseline": {
+    "files": [
+      "AGENTS.md"
+    ],
+    "budget_tokens": 3000,
+    "note": "Root AGENTS.md is loaded into every session by AGENTS.md-aware runners; reported separately from stage budgets."
+  },
+  "stages": {
+    "ecom-admin-model": {
+      "budget_tokens": 10000,
+      "note": "Ceiling = 2026-11-28 measurement (~9751 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-catalog": {
+      "budget_tokens": 15500,
+      "note": "Ceiling = 2026-11-28 measurement (~15114 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-design": {
+      "budget_tokens": 7000,
+      "note": "Reading list declared. SKILL.md + DESIGN-BRIEF.md measure ~4.3k (target 4k once the SKILL.md body is trimmed); 2.5k of the ceiling is reserved for ART-DIRECTION.md (fix #3). If ART-DIRECTION.md is larger, move detail into an appendix rather than raising this."
+    },
+    "ecom-explode": {
+      "budget_tokens": 8500,
+      "note": "Ceiling = 2026-11-28 measurement (~8467 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-implement": {
+      "budget_tokens": 18500,
+      "note": "Ceiling = 2026-11-28 measurement (~18218 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-intake": {
+      "budget_tokens": 19500,
+      "note": "Ceiling = 2026-11-28 measurement (~19500 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-marketplace": {
+      "budget_tokens": 9500,
+      "note": "Ceiling = 2026-11-28 measurement (~9155 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-mobile": {
+      "budget_tokens": 9500,
+      "note": "Ceiling = 2026-11-28 measurement (~9030 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-plan": {
+      "budget_tokens": 16000,
+      "note": "Ceiling = 2026-11-28 measurement (~15647 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-reconcile": {
+      "budget_tokens": 13000,
+      "note": "Ceiling = 2026-11-28 measurement (~12529 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-release": {
+      "budget_tokens": 16000,
+      "note": "Ceiling = 2026-11-28 measurement (~15646 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-resume": {
+      "budget_tokens": 8500,
+      "note": "Ceiling = 2026-11-28 measurement (~8452 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-review": {
+      "budget_tokens": 16000,
+      "note": "Ceiling = 2026-11-28 measurement (~15837 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-scaffold": {
+      "budget_tokens": 8500,
+      "note": "Ceiling = 2026-11-28 measurement (~8467 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-scope": {
+      "budget_tokens": 8500,
+      "note": "Ceiling = 2026-11-28 measurement (~8471 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-service": {
+      "budget_tokens": 9500,
+      "note": "Ceiling = 2026-11-28 measurement (~9254 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-test": {
+      "budget_tokens": 8500,
+      "note": "Ceiling = 2026-11-28 measurement (~8448 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    },
+    "ecom-verify": {
+      "budget_tokens": 16000,
+      "note": "Ceiling = 2026-11-28 measurement (~15883 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this."
+    }
+  }
+}

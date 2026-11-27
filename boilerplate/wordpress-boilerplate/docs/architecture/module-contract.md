@@ -1,6 +1,9 @@
 # Module contract
 
-Every service in this boilerplate is a **block**: a self-contained directory under
+> **Terminology.** A **service module** is a directory under `modules/<id>/` (`module.json`, a PHP entry file and a `README.md`) that is selected per client. Older docs and the `blocks:*` CLI scripts (`bun run blocks:list`, `blocks:plan`, `blocks:validate`, `blocks:sync`) call it a "block"; those command names are unchanged. A **Gutenberg block** is a WordPress editor block, such as `agency-ui/*`, `agency-storefront/*` or a core/WooCommerce block, registered by the theme or the components module. Design and theme work always means Gutenberg blocks.
+
+Every service in this boilerplate is a **service module** (called a **block** in
+older docs and in the `blocks:*` CLI scripts): a self-contained directory under
 `modules/<id>/` with a `module.json` manifest, a PHP entry file, and a README.
 The CLI reads the manifest to build a client-specific WordPress loader. Nothing
 in a block may assume another block is present except the ones it declares in

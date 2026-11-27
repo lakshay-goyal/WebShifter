@@ -2,6 +2,8 @@
 
 Operating instructions for AI agents and new engineers in this repository.
 
+> **Terminology.** A **service module** is a directory under `modules/<id>/` (`module.json`, a PHP entry file and a `README.md`) that is selected per client. Older docs and the `blocks:*` CLI scripts (`bun run blocks:list`, `blocks:plan`, `blocks:validate`, `blocks:sync`) call it a "block"; those command names are unchanged. A **Gutenberg block** is a WordPress editor block, such as `agency-ui/*`, `agency-storefront/*` or a core/WooCommerce block, registered by the theme or the components module. Design and theme work always means Gutenberg blocks.
+
 ## Repository knowledge vault
 
 - If `wordpress-vault/` is present, start at [the vault home](wordpress-vault/00-Start/Home.md), then use [the task router](wordpress-vault/00-Start/Task%20Router.md) and [index](wordpress-vault/index.md) to read the relevant context.
@@ -11,13 +13,14 @@ Operating instructions for AI agents and new engineers in this repository.
 
 ## The model
 
-- A **block** is a directory under `modules/<id>/` with `module.json`, a PHP
-  entry file and a `README.md`. Blocks are selected per client.
+- A **service module** (a "block" in the `blocks:*` CLI scripts) is a directory
+  under `modules/<id>/` with `module.json`, a PHP entry file and a `README.md`.
+  Service modules are selected per client.
 - `agency.config.json` is the current composition. `config/clients/*.json` are
   examples that extend it.
 - `bun run agency sync` regenerates `wordpress/site/web/app/mu-plugins/agency/`
   and `agency-loader.php`. Those files are generated. Never hand-edit them.
-- Business behaviour belongs in a block, not the theme.
+- Business behaviour belongs in a service module, not the theme.
 - The theme owns presentation: `theme.json`, templates, parts, patterns, CSS.
 
 ## Commands
@@ -34,7 +37,7 @@ bun run blocks:list                  # catalogue + enabled state
 bun run agency show <id>             # settings and presets
 bun run blocks:plan                  # resolved composition, settings, deps
 bun run blocks:validate              # registry + composition validation
-bun run agency lint <id> [...]       # one or more blocks
+bun run agency lint <id> [...]       # one or more service modules
 bun run blocks:sync                  # write generated loader/config
 bun run agency setup                 # full Docker + WP-CLI bootstrap
 bun run agency wp <args>             # WP-CLI passthrough
@@ -48,16 +51,16 @@ docker run --rm -v "$PWD":/app -w /app php:8.3-cli sh -c \
   'find modules -name "*.php" -print0 | xargs -0 -n1 php -l'
 ```
 
-## Before changing a block
+## Before changing a service module
 
 1. Read `docs/architecture/module-contract.md`.
-2. Read the block's `module.json` and README.
-3. Check whether the setting belongs in this block or another block.
+2. Read the module's `module.json` and README.
+3. Check whether the setting belongs in this module or another module.
 4. Add a typed setting rather than hard-coding a client value.
 5. Update the README settings table.
 6. Run `bun run agency lint <id>` and `php -l`.
 
-## Adding a block
+## Adding a service module
 
 ```bash
 bun run agency new-module my-service
@@ -75,13 +78,13 @@ useful. The catalogue is allowed to be larger than any one client.
 - Do not put durable business logic in the theme.
 - Do not edit `wordpress/site/web/wp/` or `vendor/`; they are Composer output.
 - Do not commit `wordpress/site/.env`, generated secrets or database dumps.
-- Do not call `error_log()` directly in a block; use `agency_log()`.
+- Do not call `error_log()` directly in a service module; use `agency_log()`.
 - Do not expose WooCommerce `/wc/v3` credentials to a browser or mobile app.
 - Do not write orders with raw `wp_posts`/`postmeta`; use Woo CRUD/HPOS.
 - Do not add a setting that the code never reads.
 - Do not make `permission_callback => '__return_true'` for mutating routes.
-- Do not assume a block is activated normally; blocks load through the loader,
-  so activation hooks do not fire.
+- Do not assume a service module is activated normally; modules load through the
+  loader, so activation hooks do not fire.
 - Do not let one client's code become a dependency of every other client.
 
 ## Verification is evidence
