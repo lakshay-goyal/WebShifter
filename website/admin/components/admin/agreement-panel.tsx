@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { PlusIcon, SaveIcon, Trash2Icon } from "lucide-react";
+import { CheckCircle2Icon, CircleAlertIcon, PlusIcon, SaveIcon, Trash2Icon } from "lucide-react";
+import { cn } from "cn";
 import type { ClientDetail } from "@/lib/admin/types";
 import {
   arrayToLines,
@@ -26,7 +27,7 @@ import { Field } from "@/components/admin/admin-ui";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
+import { TONE_TEXT } from "@/components/admin/status-badges";
 import { useToastManager } from "@/components/ui/toast";
 
 type Engagement = NonNullable<ClientDetail["engagement"]>;
@@ -54,8 +55,24 @@ export function AgreementPanel({ client }: { client: ClientDetail }) {
   const updateEngagement = useMutation(api.clients.updateEngagement);
   const toast = useToastManager();
   const engagement = client.engagement;
-  const [form, setForm] = useState<FormState>(() => initialForm(engagement));
+  const [baseline, setBaseline] = useState<FormState>(() => initialForm(engagement));
+  const [form, setForm] = useState<FormState>(baseline);
   const [saving, setSaving] = useState(false);
+  const dirty = JSON.stringify(form) !== JSON.stringify(baseline);
+  const empty = {
+    agreement: !form.signedAgreementRef.trim(),
+    advance: !form.advancePaymentRef.trim(),
+    scope: !linesToArray(form.scope).length,
+    currency: !form.currency.trim(),
+    legalName: !form.legalName.trim(),
+    billingEmail: !form.billingEmail.trim(),
+  };
+  const checklist = [
+    { label: "Signed agreement", ok: !empty.agreement },
+    { label: "40% advance verified", ok: !empty.advance },
+    { label: "Scope & fees", ok: !empty.scope && !empty.currency },
+    { label: "Billing details", ok: !empty.legalName && !empty.billingEmail },
+  ];
 
   function set<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((current) => ({ ...current, [key]: value }));
@@ -88,6 +105,9 @@ export function AgreementPanel({ client }: { client: ClientDetail }) {
           }))
           .filter((item) => item.label),
       });
+      const saved = normalizeForm(form);
+      setForm(saved);
+      setBaseline(saved);
       toast.add({
         title: "Agreement updated",
         description: "The client's agreement and billing record is now live.",
@@ -110,34 +130,48 @@ export function AgreementPanel({ client }: { client: ClientDetail }) {
         <CardHeader>
           <CardTitle>Agreement & billing</CardTitle>
           <CardDescription>
-            This is the commercial record shown in the client&apos;s workspace.
-            It is not a payment system.
+            The commercial record the client sees in their workspace. It
+            records references only — no payments are taken here.
+            {engagement
+              ? ` Last saved ${relativeTime(engagement.updatedAt)}.`
+              : ""}
           </CardDescription>
           <CardAction>
-            <Button size="sm" onClick={save} disabled={saving}>
+            <Button size="sm" onClick={save} disabled={saving || !dirty}>
               <SaveIcon data-icon="inline-start" />
-              {saving ? "Saving…" : "Save agreement"}
+              {saving ? "Saving…" : "Save changes"}
             </Button>
           </CardAction>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
+          <div className="grid gap-2 rounded-lg border p-3 sm:grid-cols-2 lg:grid-cols-4">
+            {checklist.map((item) => (
+              <div key={item.label} className="flex items-center gap-2 text-sm">
+                {item.ok ? (
+                  <CheckCircle2Icon className={cn("size-4 shrink-0", TONE_TEXT.success)} />
+                ) : (
+                  <CircleAlertIcon className={cn("size-4 shrink-0", TONE_TEXT.warning)} />
+                )}
+                <span className={item.ok ? "" : "font-medium"}>{item.label}</span>
+              </div>
+            ))}
+          </div>
           {engagement ? (
-            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Badge variant="secondary">
+            <p className="text-sm">
+              <span className="font-medium">{engagement.plan || "No plan"}</span>
+              <span className="text-muted-foreground">
+                {" · "}
                 {formatMoney(engagement.currency, engagement.setupFee)} setup
-              </Badge>
-              {engagement.recurringFee ? (
-                <Badge variant="outline">
-                  {formatMoney(engagement.currency, engagement.recurringFee)} / mo
-                </Badge>
-              ) : null}
-              <span>Updated {relativeTime(engagement.updatedAt)}</span>
-            </div>
+                {engagement.recurringFee
+                  ? ` + ${formatMoney(engagement.currency, engagement.recurringFee)} per month`
+                  : ""}
+              </span>
+            </p>
           ) : (
-            <div className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
-              No engagement record exists yet. Complete the fields and save to
-              create one.
-            </div>
+            <p className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
+              No agreement recorded yet. Fill in what you have and save — you
+              can complete the rest later.
+            </p>
           )}
 
           <section className="flex flex-col gap-3">
@@ -154,7 +188,7 @@ export function AgreementPanel({ client }: { client: ClientDetail }) {
                   <option value="Pro" />
                 </datalist>
               </Field>
-              <Field label="Currency" hint="Three-letter code, e.g. INR, USD, GBP.">
+              <Field label="Currency" hint="Three-letter code, e.g. INR, USD, GBP." missing={empty.currency}>
                 <Input
                   value={form.currency}
                   maxLength={3}
@@ -202,7 +236,7 @@ export function AgreementPanel({ client }: { client: ClientDetail }) {
               />
             </Field>
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label="Scope items" hint="One item per line.">
+              <Field label="Scope items" hint="One item per line." missing={empty.scope}>
                 <Textarea
                   rows={5}
                   value={form.scope}
@@ -222,20 +256,20 @@ export function AgreementPanel({ client }: { client: ClientDetail }) {
           <section className="flex flex-col gap-3">
             <h3 className="text-sm font-medium">Billing and verification</h3>
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label="Legal name">
+              <Field label="Legal name" hint="As it should appear on invoices." missing={empty.legalName}>
                 <Input
                   value={form.legalName}
                   onChange={(event) => set("legalName", event.target.value)}
                 />
               </Field>
-              <Field label="Billing email">
+              <Field label="Billing email" missing={empty.billingEmail}>
                 <Input
                   type="email"
                   value={form.billingEmail}
                   onChange={(event) => set("billingEmail", event.target.value)}
                 />
               </Field>
-              <Field label="Signed agreement reference">
+              <Field label="Signed agreement reference" missing={empty.agreement}>
                 <Input
                   value={form.signedAgreementRef}
                   onChange={(event) =>
@@ -244,7 +278,7 @@ export function AgreementPanel({ client }: { client: ClientDetail }) {
                   placeholder="AG-2026-014"
                 />
               </Field>
-              <Field label="Advance payment reference">
+              <Field label="Advance payment reference" hint="Invoice or transaction reference for the 40% advance." missing={empty.advance}>
                 <Input
                   value={form.advancePaymentRef}
                   onChange={(event) =>
@@ -357,20 +391,48 @@ export function AgreementPanel({ client }: { client: ClientDetail }) {
             )}
           </section>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-xs text-muted-foreground">
-            <span>
-              Last saved{" "}
-              {engagement ? formatDateTime(engagement.updatedAt) : "not yet"}
+          <div
+            className={cn(
+              "sticky bottom-0 -mx-4 -mb-4 flex flex-wrap items-center justify-between gap-3 border-t bg-card/95 px-4 py-3 text-sm backdrop-blur",
+              dirty && "bg-amber-50/95 dark:bg-amber-500/10",
+            )}
+          >
+            <span className={dirty ? "font-medium text-amber-800 dark:text-amber-200" : "text-xs text-muted-foreground"}>
+              {dirty
+                ? "You have unsaved changes"
+                : `Last saved ${engagement ? formatDateTime(engagement.updatedAt) : "— not yet"}`}
             </span>
-            <Button size="sm" onClick={save} disabled={saving}>
-              <SaveIcon data-icon="inline-start" />
-              {saving ? "Saving…" : "Save agreement"}
-            </Button>
+            <div className="flex gap-2">
+              {dirty ? (
+                <Button size="sm" variant="ghost" onClick={() => setForm(baseline)} disabled={saving}>
+                  Discard
+                </Button>
+              ) : null}
+              <Button size="sm" onClick={save} disabled={saving || !dirty}>
+                <SaveIcon data-icon="inline-start" />
+                {saving ? "Saving…" : "Save changes"}
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
     </div>
   );
+}
+
+/** The form as it reads back after saving, so "unsaved changes" clears correctly. */
+function normalizeForm(form: FormState): FormState {
+  return {
+    ...form,
+    scope: arrayToLines(linesToArray(form.scope)),
+    exclusions: arrayToLines(linesToArray(form.exclusions)),
+    verifiedEmails: arrayToLines(linesToArray(form.verifiedEmails)),
+    setupFee: String(Number(form.setupFee || 0)),
+    recurringFee: form.recurringFee ? String(Number(form.recurringFee)) : "",
+    dependencies: form.dependencies
+      .map((item) => ({ label: item.label.trim(), owner: item.owner.trim(), verified: item.verified }))
+      .filter((item) => item.label),
+  };
 }
 
 function initialForm(engagement: Engagement | null): FormState {

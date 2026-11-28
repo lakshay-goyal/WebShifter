@@ -71,17 +71,34 @@ export function MetaItem({
 export function Field({
   label,
   hint,
+  missing,
   children,
   className,
 }: {
   label: string;
   hint?: string;
+  /** Highlights a value the dashboard needs but that is still empty. */
+  missing?: boolean;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <label className={cn("flex flex-col gap-1.5", className)}>
-      <span className="text-sm font-medium">{label}</span>
+    <label
+      className={cn(
+        "flex flex-col gap-1.5",
+        missing &&
+          "[&_input]:border-amber-400 [&_input]:bg-amber-50/50 [&_textarea]:border-amber-400 [&_textarea]:bg-amber-50/50 dark:[&_input]:bg-amber-500/5 dark:[&_textarea]:bg-amber-500/5",
+        className,
+      )}
+    >
+      <span className="flex items-center gap-2 text-sm font-medium">
+        {label}
+        {missing ? (
+          <span className="rounded-full bg-amber-100 px-1.5 text-[11px] font-medium text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+            Missing
+          </span>
+        ) : null}
+      </span>
       {children}
       {hint ? <span className="text-xs text-muted-foreground">{hint}</span> : null}
     </label>

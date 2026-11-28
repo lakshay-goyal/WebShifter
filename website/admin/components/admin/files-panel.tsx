@@ -22,7 +22,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { DocumentStatusBadge } from "@/components/admin/status-badges";
+import {
+  DOCUMENT_STATUS_LABEL,
+  DocumentStatusBadge,
+  StatusPill,
+} from "@/components/admin/status-badges";
+import { titleCase } from "@/lib/admin/format";
 import { DocumentDialog } from "@/components/admin/document-dialog";
 
 type Document = ClientDetail["documents"][number];
@@ -57,12 +62,12 @@ export function FilesPanel({ client }: { client: ClientDetail }) {
           {(["received", "reviewed", "needs-update", "approved"] as const).map(
             (status) =>
               counts[status] ? (
-                <Badge
+                <StatusPill
                   key={status}
-                  variant={status === "needs-update" ? "destructive" : "outline"}
+                  tone={status === "received" ? "warning" : status === "needs-update" ? "danger" : "neutral"}
                 >
-                  {status.replace("-", " ")}: {counts[status]}
-                </Badge>
+                  {DOCUMENT_STATUS_LABEL[status]}: {counts[status]}
+                </StatusPill>
               ) : null,
           )}
           {!client.documents.length ? (
@@ -87,11 +92,12 @@ export function FilesPanel({ client }: { client: ClientDetail }) {
                       {document.fileName}
                     </span>
                     <DocumentStatusBadge status={document.status} />
-                    <Badge variant="ghost">{document.category}</Badge>
+                    <Badge variant="ghost">{titleCase(document.category)}</Badge>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {formatFileSize(document.size)} · Uploaded by{" "}
-                    {document.uploadedBy} · {formatDateTime(document.uploadedAt)}
+                    {formatFileSize(document.size)} · uploaded by{" "}
+                    {document.uploadedBy === "agency" ? "the agency" : "the client"} ·{" "}
+                    {formatDateTime(document.uploadedAt)}
                   </p>
                   {document.description ? (
                     <p className="text-sm text-muted-foreground">

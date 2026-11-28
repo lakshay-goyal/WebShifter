@@ -52,6 +52,8 @@ export default defineSchema({
     updatedAt: v.number(),
     submittedAt: v.optional(v.number()),
     privacyVersion: v.string(),
+    /** Question ID → time an administrator last supplied that answer. Cleared when the client changes it. */
+    agencyAnswers: v.optional(v.record(v.string(), v.number())),
   }).index("by_authUserId", ["authUserId"]),
   onboardingPreviewDrafts: defineTable({
     sessionId: v.string(),

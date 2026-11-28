@@ -2,33 +2,32 @@
 
 import Link from "next/link";
 import {
-  AlertTriangleIcon,
-  ArrowUpRightIcon,
+  ClipboardListIcon,
   SearchIcon,
   UsersIcon,
 } from "lucide-react";
 import type { ClientRow } from "@/lib/admin/types";
 import { initials, relativeTime } from "@/lib/admin/format";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "cn";
 import { SignOutButton } from "@/components/sign-out-button";
 import { MiniProgress } from "@/components/admin/admin-ui";
+import { PROJECT_STATUS_LABEL, TONE_DOT, TONE_TEXT, type Tone } from "@/components/admin/status-badges";
 
 export type ClientFilter =
   | "all"
   | "attention"
-  | "draft"
+  | "onboarding"
   | "active"
   | "complete";
 
 export const CLIENT_FILTERS: { value: ClientFilter; label: string }[] = [
   { value: "all", label: "All" },
-  { value: "attention", label: "Attention" },
-  { value: "draft", label: "Drafts" },
-  { value: "active", label: "Active" },
-  { value: "complete", label: "Done" },
+  { value: "attention", label: "Needs attention" },
+  { value: "onboarding", label: "Onboarding open" },
+  { value: "active", label: "In delivery" },
+  { value: "complete", label: "Completed" },
 ];
 
 export function ClientSidebar({
@@ -56,40 +55,49 @@ export function ClientSidebar({
 }) {
   return (
     <div className="flex h-full min-h-0 flex-col bg-sidebar text-sidebar-foreground">
-      <div className="flex items-center gap-2.5 border-b px-4 py-4">
+      <div className="flex items-center gap-2.5 px-4 pt-4 pb-3">
         <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <UsersIcon className="size-4" />
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">Agency Desk</p>
           <p className="truncate text-xs text-muted-foreground">
-            Client workspace
+            {totalCount} client{totalCount === 1 ? "" : "s"}
           </p>
         </div>
-        <Badge variant="outline" className="ml-auto">
-          {totalCount}
-        </Badge>
       </div>
 
-      <Link href="/dashboard/questionnaires" className="mx-3 mt-3 flex min-h-11 items-center rounded-lg border px-3 py-2.5 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">Manage onboarding questionnaires</Link>
-      <div className="flex flex-col gap-2 px-3 pt-3">
+      <nav className="flex flex-col gap-0.5 px-2" aria-label="Admin sections">
+        <span className="flex h-9 items-center gap-2 rounded-md bg-sidebar-accent px-2.5 text-sm font-medium">
+          <UsersIcon className="size-4" /> Clients
+        </span>
+        <Link
+          href="/dashboard/questionnaires"
+          className="flex h-9 items-center gap-2 rounded-md px-2.5 text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <ClipboardListIcon className="size-4" /> Onboarding questions
+        </Link>
+      </nav>
+
+      <div className="mt-3 flex flex-col gap-2 border-t px-3 pt-3">
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
-            placeholder="Search clients…"
+            placeholder="Search by name, email or plan"
+            aria-label="Search clients"
             className="bg-background pl-8"
           />
         </div>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Filter clients">
           {CLIENT_FILTERS.map((option) => (
             <button
               key={option.value}
               type="button"
               onClick={() => onFilterChange(option.value)}
               className={cn(
-                "rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring",
                 filter === option.value
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -97,9 +105,7 @@ export function ClientSidebar({
               aria-pressed={filter === option.value}
             >
               {option.label}
-              {counts[option.value] ? (
-                <span className="ml-1 opacity-70">{counts[option.value]}</span>
-              ) : null}
+              <span className="ml-1 tabular-nums opacity-70">{counts[option.value]}</span>
             </button>
           ))}
         </div>
@@ -125,7 +131,7 @@ export function ClientSidebar({
               <p className="text-xs text-muted-foreground">
                 {totalCount
                   ? "Try a different search or filter."
-                  : "Client briefs appear here once the admin app is connected to the client Convex deployment."}
+                  : "Clients appear here once they open the client portal."}
               </p>
             </div>
           )}
@@ -148,6 +154,37 @@ export function ClientSidebar({
   );
 }
 
+/** One plain-language line about where the client is. */
+function clientStatus(client: ClientRow): { tone: Tone; text: string; progress: number; label: string } {
+  const remaining = Math.max(0, client.totalQuestions - client.completedQuestions);
+  if (client.briefStatus !== "submitted") {
+    return {
+      tone: client.briefStatus ? "warning" : "neutral",
+      label: "Onboarding",
+      text: client.briefStatus
+        ? `${remaining} question${remaining === 1 ? "" : "s"} left`
+        : "Not started",
+      progress: client.briefProgressPercent,
+    };
+  }
+  if (!client.projectStatus) {
+    return { tone: "warning", label: "Onboarding", text: "Submitted · no project yet", progress: 100 };
+  }
+  return {
+    tone:
+      client.projectStatus === "blocked"
+        ? "danger"
+        : client.projectStatus === "complete"
+          ? "success"
+          : "info",
+    label: "Delivery",
+    text: client.currentStage
+      ? `${PROJECT_STATUS_LABEL[client.projectStatus]} · ${client.currentStage}`
+      : PROJECT_STATUS_LABEL[client.projectStatus],
+    progress: client.deliveryProgressPercent,
+  };
+}
+
 function ClientItem({
   client,
   selected,
@@ -157,66 +194,53 @@ function ClientItem({
   selected: boolean;
   onSelect: () => void;
 }) {
+  const status = clientStatus(client);
   return (
     <button
       type="button"
       onClick={onSelect}
       className={cn(
-        "group flex w-full flex-col gap-2 rounded-xl border border-transparent p-2.5 text-left transition-colors",
-        selected
-          ? "border-border bg-background shadow-sm"
-          : "hover:bg-muted/70",
+        "flex w-full flex-col gap-2 rounded-lg border border-transparent p-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+        selected ? "border-border bg-background shadow-sm" : "hover:bg-muted/70",
       )}
       aria-current={selected ? "true" : undefined}
     >
-      <div className="flex items-start gap-2">
-        <div className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold">
+      <div className="flex items-start gap-2.5">
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold">
           {initials(client.businessName || client.contactName || client.email)}
-          {client.needsAttention ? (
-            <span className="absolute -top-0.5 -right-0.5 flex size-2.5 rounded-full bg-amber-500 ring-2 ring-background" />
-          ) : null}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium">{client.businessName}</p>
+          <div className="flex items-center gap-2">
+            <p className="min-w-0 flex-1 truncate text-sm font-medium">{client.businessName}</p>
+            {client.needsAttention ? (
+              <span
+                className={cn("shrink-0 text-xs font-medium tabular-nums", TONE_TEXT.warning)}
+                title={`To do: ${client.attentionReasons.join(", ")}${client.attentionCount > client.attentionReasons.length ? "…" : ""}`}
+              >
+                {client.attentionCount} to do
+              </span>
+            ) : null}
+          </div>
           <p className="truncate text-xs text-muted-foreground">
-            {client.contactName || client.contactEmail || client.email || "No contact"}
+            {client.contactName || client.contactEmail || client.email || "No contact yet"}
           </p>
         </div>
-        <ArrowUpRightIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
       </div>
-
-      <div className="grid grid-cols-2 gap-2">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-            <span>Brief</span>
-            <span className="tabular-nums">{client.briefProgressPercent}%</span>
-          </div>
-          <MiniProgress value={client.briefProgressPercent} />
-        </div>
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-            <span>Delivery</span>
-            <span className="tabular-nums">
-              {client.deliveryProgressPercent}%
+      <div className="flex flex-col gap-1 pl-[42px]">
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className={cn("size-1.5 shrink-0 rounded-full", TONE_DOT[status.tone])} aria-hidden />
+            <span className="truncate">
+              <span className="text-muted-foreground">{status.label}:</span> {status.text}
             </span>
-          </div>
-          <MiniProgress value={client.deliveryProgressPercent} />
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-1 text-[10px] text-muted-foreground">
-        {client.plan ? <span className="font-medium">{client.plan}</span> : null}
-        {client.projectStatus ? (
-          <span>· {client.projectStatus.replace("-", " ")}</span>
-        ) : null}
-        {client.needsAttention ? (
-          <span className="ml-auto flex items-center gap-1 text-amber-600 dark:text-amber-400">
-            <AlertTriangleIcon className="size-3" />
-            {client.attentionCount}
           </span>
-        ) : (
-          <span className="ml-auto">{relativeTime(client.updatedAt)}</span>
-        )}
+          <span className="shrink-0 text-muted-foreground tabular-nums">{status.progress}%</span>
+        </div>
+        <MiniProgress value={status.progress} />
+        <p className="text-[11px] text-muted-foreground">
+          {client.plan ? `${client.plan} · ` : ""}
+          {client.updatedAt ? `active ${relativeTime(client.updatedAt)}` : "no activity yet"}
+        </p>
       </div>
     </button>
   );

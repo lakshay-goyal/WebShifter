@@ -3,15 +3,15 @@
 import { useMemo, useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { getOptionLabel } from "@/lib/onboarding/engine";
+import { ArrowRightIcon, InfoIcon } from "lucide-react";
+import { getOptionLabel, isAnswerEmpty } from "@/lib/onboarding/engine";
 import type { Answer, AnswerState, Question } from "@/lib/onboarding/types";
 import {
   DISPLAY_STATE_LABELS,
   defaultValueForQuestion,
-  formatQuestionAnswer,
   getAllowedStates,
 } from "@/lib/admin/onboarding";
-import { errorMessage } from "@/lib/admin/format";
+import { errorMessage, relativeTime } from "@/lib/admin/format";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -24,6 +24,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Field } from "@/components/admin/admin-ui";
+import { AnswerValue } from "@/components/admin/answer-value";
+import { StatusPill } from "@/components/admin/status-badges";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Switch } from "@/components/ui/switch";
@@ -37,6 +39,14 @@ const ASSET_STATUS_OPTIONS = [
   { value: "not-available", label: "Not available" },
 ];
 
+const STATE_HINTS: Record<AnswerState, string> = {
+  answered: "Record the answer",
+  unknown: "Client hasn't decided",
+  deferred: "Client will send it later",
+  help: "Talk it through together",
+  "not-applicable": "Doesn't apply to them",
+};
+
 function isRecord(value: Answer["value"]): value is Record<string, string> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -45,14 +55,27 @@ export function AnswerDialog({
   authUserId,
   questionnaireVersion,
   question,
+  pageTitle,
   answer,
+  agencyAt,
+  briefStarted,
+  nextMissingId,
+  onNext,
   open,
   onOpenChange,
 }: {
   authUserId: string;
   questionnaireVersion: string;
   question: Question | null;
+  pageTitle?: string;
   answer: Answer | undefined;
+  /** When the agency last supplied this answer, if it did. */
+  agencyAt?: number | null;
+  /** False when the client has not saved any onboarding answers yet. */
+  briefStarted: boolean;
+  /** The next unanswered question after this one, for quick gap-filling. */
+  nextMissingId?: string | null;
+  onNext?: (questionId: string) => void;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -65,6 +88,7 @@ export function AnswerDialog({
   const [detail, setDetail] = useState(answer?.detail ?? "");
   const [priority, setPriority] = useState(answer?.priority ?? "");
   const [saving, setSaving] = useState(false);
+  const [problem, setProblem] = useState("");
 
   const states = useMemo(
     () => (question ? getAllowedStates(question) : []),
@@ -72,36 +96,38 @@ export function AnswerDialog({
   );
 
   if (!question) return null;
+  const current = question;
+  const hasSavedAnswer = Boolean(answer) && !isAnswerEmpty(answer);
 
-  async function save() {
+  async function save(andNext: boolean) {
+    const draft: Answer = {
+      state,
+      value,
+      ...(detail.trim() ? { detail: detail.trim() } : {}),
+      ...(priority ? { priority } : {}),
+    };
+    if (state === "answered" && isAnswerEmpty(draft)) {
+      setProblem("Add an answer, or choose a different status above.");
+      return;
+    }
+    setProblem("");
     setSaving(true);
     try {
       await updateAnswer({
         authUserId,
         questionnaireVersion,
-        questionId: question!.id,
-        answer: {
-          state,
-          value,
-          ...(detail.trim() ? { detail: detail.trim() } : {}),
-          ...(priority ? { priority } : {}),
-        },
+        questionId: current.id,
+        answer: draft,
       });
       toast.add({
         title: "Answer saved",
-        description: `${question!.id} now reads: ${formatQuestionAnswer(question!, {
-          state,
-          value,
-        })}`,
+        description: `“${current.label}” is updated in the client's brief.`,
         type: "success",
       });
-      onOpenChange(false);
+      if (andNext && nextMissingId && onNext) onNext(nextMissingId);
+      else onOpenChange(false);
     } catch (error) {
-      toast.add({
-        title: "Could not save the answer",
-        description: errorMessage(error),
-        type: "error",
-      });
+      setProblem(errorMessage(error));
     } finally {
       setSaving(false);
     }
@@ -111,31 +137,79 @@ export function AnswerDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>{question.label}</DialogTitle>
-          <DialogDescription>
-            {question.id} · {question.required ? "Required" : "Optional"} · edits
-            are saved to the client&apos;s brief and remain visible in their
-            workspace.
-          </DialogDescription>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            {pageTitle ? <span>{pageTitle}</span> : null}
+            <span aria-hidden>·</span>
+            <span>{question.required ? "Required" : "Optional"}</span>
+            <span aria-hidden>·</span>
+            <span className="font-mono">{question.id}</span>
+          </div>
+          <DialogTitle className="text-lg leading-snug">{question.label}</DialogTitle>
+          {question.help ? (
+            <DialogDescription className="flex items-start gap-1.5">
+              <InfoIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+              {question.help}
+            </DialogDescription>
+          ) : (
+            <DialogDescription className="sr-only">
+              Edit this answer in the client&apos;s brief.
+            </DialogDescription>
+          )}
         </DialogHeader>
 
-        <div className="flex flex-col gap-4">
-          <Field
-            label="Answer status"
-            hint="A follow-up state keeps the question visible as an open item."
-          >
-            <NativeSelect
-              className="w-full"
-              value={state}
-              onChange={(event) => setState(event.target.value as AnswerState)}
-            >
+        {!briefStarted ? (
+          <p className="rounded-lg bg-sky-50 p-3 text-sm text-sky-800 dark:bg-sky-500/10 dark:text-sky-200">
+            This client hasn&apos;t started onboarding. Saving starts their brief
+            with this answer filled in, and they&apos;ll see it when they open
+            onboarding.
+          </p>
+        ) : null}
+
+        <div className="flex flex-col gap-5">
+          {hasSavedAnswer ? (
+            <div className="flex flex-col gap-1.5 rounded-lg border bg-muted/30 p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-medium text-muted-foreground">
+                  Currently saved
+                </span>
+                {agencyAt ? (
+                  <StatusPill tone="agency">
+                    Added by agency {relativeTime(agencyAt)}
+                  </StatusPill>
+                ) : (
+                  <StatusPill tone="neutral">From the client</StatusPill>
+                )}
+              </div>
+              <AnswerValue question={question} answer={answer} />
+            </div>
+          ) : null}
+
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-2 text-sm font-medium">Status</legend>
+            <div className="grid gap-2 sm:grid-cols-3">
               {states.map((option) => (
-                <NativeSelectOption key={option} value={option}>
-                  {DISPLAY_STATE_LABELS[option]}
-                </NativeSelectOption>
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={state === option}
+                  onClick={() => setState(option)}
+                  className={cn(
+                    "flex flex-col items-start gap-0.5 rounded-lg border px-3 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+                    state === option
+                      ? "border-primary bg-primary/5 ring-1 ring-primary"
+                      : "hover:bg-muted/60",
+                  )}
+                >
+                  <span className="text-sm font-medium">
+                    {DISPLAY_STATE_LABELS[option]}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {STATE_HINTS[option]}
+                  </span>
+                </button>
               ))}
-            </NativeSelect>
-          </Field>
+            </div>
+          </fieldset>
 
           {state === "answered" ? (
             <AnswerValueEditor
@@ -144,13 +218,14 @@ export function AnswerDialog({
               onChange={setValue}
             />
           ) : (
-            <div className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
-              The saved value is retained but marked as{" "}
+            <p className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
+              This question will show as{" "}
               <span className="font-medium text-foreground">
                 {DISPLAY_STATE_LABELS[state].toLowerCase()}
-              </span>
-              . Add context below so the team knows what is needed.
-            </div>
+              </span>{" "}
+              and stay on the follow-up list. Use the note below to say what is
+              needed.
+            </p>
           )}
 
           {question.priority && state === "answered" && Array.isArray(value) ? (
@@ -163,7 +238,7 @@ export function AnswerDialog({
                 <NativeSelectOption value="">No priority chosen</NativeSelectOption>
                 {value.map((item) => (
                   <NativeSelectOption key={item} value={item}>
-                    {item}
+                    {getOptionLabel(question, item)}
                   </NativeSelectOption>
                 ))}
               </NativeSelect>
@@ -171,31 +246,48 @@ export function AnswerDialog({
           ) : null}
 
           <Field
-            label="Admin note / client context"
-            hint="Optional. This is stored on the answer and shown in the brief."
+            label="Note"
+            hint="Optional. Saved with the answer — the client can see it in their onboarding."
           >
             <Textarea
               value={detail}
               onChange={(event) => setDetail(event.target.value)}
               rows={3}
-              placeholder="Add clarification, a source, or the next follow-up."
+              placeholder="e.g. Confirmed on our call on 12 Nov"
             />
           </Field>
         </div>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
-          </Button>
-          <Button onClick={save} disabled={saving}>
-            {saving ? "Saving…" : "Save answer"}
-          </Button>
+        {problem ? (
+          <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
+            {problem}
+          </p>
+        ) : null}
+        <p className="text-xs text-muted-foreground">
+          Saving updates the client&apos;s brief straight away. It doesn&apos;t
+          change whether they have submitted it.
+        </p>
+
+        <DialogFooter className="gap-2">
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button variant="outline" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
+            {nextMissingId && onNext ? (
+              <Button variant="outline" onClick={() => save(true)} disabled={saving}>
+                Save &amp; next missing
+                <ArrowRightIcon data-icon="inline-end" />
+              </Button>
+            ) : null}
+            <Button onClick={() => save(false)} disabled={saving}>
+              {saving ? "Saving…" : "Save answer"}
+            </Button>
+          </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   );
 }
-
 
 function AnswerValueEditor({
   question,
@@ -230,7 +322,7 @@ function AnswerValueEditor({
     return (
       <Field
         label="Selected options"
-        hint={question.help ?? "Toggle every option that applies."}
+        hint="Select every option that applies."
       >
         <div className="flex flex-wrap gap-2 rounded-lg border p-3">
           {options.map((option) => {
@@ -365,7 +457,7 @@ function AnswerValueEditor({
     return (
       <Field
         label="Details"
-        hint={question.help ?? "Update the individual fields below."}
+        hint="Fill in the fields you know; leave the rest blank."
       >
         <div className="grid gap-3 sm:grid-cols-2">
           {question.fields.map((field) => {
@@ -482,7 +574,7 @@ function AnswerValueEditor({
             : "text";
 
   return (
-    <Field label="Answer" hint={question.help}>
+    <Field label="Answer">
       <Input
         type={inputType}
         value={

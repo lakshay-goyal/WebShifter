@@ -58,8 +58,8 @@ export function DeliveryPanel({
             Delivery summary
           </CardTitle>
           <CardDescription>
-            Progress is persisted in the database and shown to the client as
-            soon as you save.
+            What the client sees on their project page. Changes show up for
+            them as soon as you save.
           </CardDescription>
           <CardAction>
             <Button
@@ -76,7 +76,7 @@ export function DeliveryPanel({
           <div className="flex flex-wrap items-center gap-2">
             <ProjectStatusBadge status={client.project?.status ?? null} />
             {client.project?.currentStage ? (
-              <Badge variant="outline">Current: {client.project.currentStage}</Badge>
+              <Badge variant="outline">Now: {client.project.currentStage}</Badge>
             ) : null}
             <span className="text-xs text-muted-foreground">
               Updated {relativeTime(client.project?.updatedAt)}
@@ -100,8 +100,8 @@ export function DeliveryPanel({
               <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                 Next step
               </span>
-              <span className="text-sm font-medium">
-                {client.project?.nextStepTitle || "No next step set"}
+              <span className={client.project?.nextStepTitle ? "text-sm font-medium" : "text-sm font-medium text-amber-600 dark:text-amber-400"}>
+                {client.project?.nextStepTitle || "Not set — the client has no clear next step"}
               </span>
               <span className="text-sm text-muted-foreground">
                 {client.project?.nextStepDetail || "—"}
@@ -110,11 +110,11 @@ export function DeliveryPanel({
             <dl className="grid gap-3 text-sm sm:grid-cols-2">
               <div className="flex flex-col gap-1">
                 <dt className="text-xs text-muted-foreground">Start</dt>
-                <dd>{client.project?.startDate || "Not set"}</dd>
+                <dd>{client.project?.startDate ? formatDay(client.project.startDate) : "Not set"}</dd>
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="text-xs text-muted-foreground">Target</dt>
-                <dd>{client.project?.targetDate || "Not set"}</dd>
+                <dd>{client.project?.targetDate ? formatDay(client.project.targetDate) : "Not set"}</dd>
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="text-xs text-muted-foreground">Stages</dt>

@@ -1,23 +1,19 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import {
-  AlertTriangleIcon,
-  CalendarClockIcon,
-  CheckCircle2Icon,
-  CircleAlertIcon,
-  FileTextIcon,
   MenuIcon,
   MessageSquarePlusIcon,
   SparklesIcon,
   UsersIcon,
 } from "lucide-react";
+import { cn } from "cn";
 import type { ClientDetail, ClientTab } from "@/lib/admin/types";
 import { CLIENT_TABS } from "@/lib/admin/types";
-import { relativeTime } from "@/lib/admin/format";
-import { Badge } from "@/components/ui/badge";
+import { initials, relativeTime } from "@/lib/admin/format";
+import { buildBriefModel, findQuestion } from "@/lib/admin/brief-model";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -37,14 +33,18 @@ import {
   BriefStatusBadge,
   PlanBadge,
   ProjectStatusBadge,
+  TONE_DOT,
+  TONE_TEXT,
+  type Tone,
 } from "@/components/admin/status-badges";
 import { OverviewPanel } from "@/components/admin/overview-panel";
-import { BriefPanel } from "@/components/admin/brief-panel";
+import { BriefPanel, type BriefFilter } from "@/components/admin/brief-panel";
 import { DeliveryPanel } from "@/components/admin/delivery-panel";
 import { AgreementPanel } from "@/components/admin/agreement-panel";
 import { FilesPanel } from "@/components/admin/files-panel";
 import { ActivityPanel } from "@/components/admin/activity-panel";
 import { CopyOnboardingButton } from "@/components/admin/copy-onboarding-button";
+import { AnswerDialog } from "@/components/admin/answer-dialog";
 
 type Admin = { name: string; email: string; username?: string | null };
 
@@ -71,7 +71,7 @@ export function AdminWorkspace({ admin }: { admin: Admin }) {
     return {
       all: rows.length,
       attention: rows.filter((client) => client.needsAttention).length,
-      draft: rows.filter((client) => client.briefStatus === "draft").length,
+      onboarding: rows.filter((client) => client.briefStatus !== "submitted").length,
       active: rows.filter(
         (client) =>
           client.projectStatus === "in-progress" ||
@@ -86,7 +86,7 @@ export function AdminWorkspace({ admin }: { admin: Admin }) {
     const search = query.trim().toLowerCase();
     return rows.filter((client) => {
       if (filter === "attention" && !client.needsAttention) return false;
-      if (filter === "draft" && client.briefStatus !== "draft") return false;
+      if (filter === "onboarding" && client.briefStatus === "submitted") return false;
       if (
         filter === "active" &&
         client.projectStatus !== "in-progress" &&
@@ -206,14 +206,44 @@ function ClientWorkspace({
   onTabChange: (tab: ClientTab) => void;
 }) {
   const [projectOpenSignal, setProjectOpenSignal] = useState(0);
-  const openChecks = client.checks.filter(
-    (check) => check.status !== "complete",
-  );
+  const [briefFilter, setBriefFilter] = useState<BriefFilter>("all");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const model = useMemo(() => buildBriefModel(client), [client]);
+
+  const engagement = client.engagement;
+  const agreementChecks = client.checks.filter((check) => check.group === "Commercial");
+  const agreementOpen = agreementChecks.filter((check) => check.status !== "complete");
+  const filesToReview = client.documents.filter((document) => document.status === "received").length;
+  const briefOpen = model.counts.missing + model.counts.followUp;
+  const stagesDone = client.stages.filter((stage) => stage.status === "complete").length;
+
+  function navigate(next: ClientTab, filter?: BriefFilter) {
+    if (filter) setBriefFilter(filter);
+    onTabChange(next);
+  }
 
   function editProject() {
     onTabChange("delivery");
     setProjectOpenSignal((value) => value + 1);
   }
+
+  const editing = editingId ? findQuestion(client, editingId) : null;
+  const editingRow = editingId
+    ? [...model.phases.flatMap((phase) => [...phase.rows, ...phase.optionalTopics.flatMap((topic) => topic.rows)]),
+       ...model.inactive.flatMap((page) => page.rows)].find((row) => row.question.id === editingId)
+    : undefined;
+  const nextMissingId = editingId
+    ? (() => {
+        const index = model.missingIds.indexOf(editingId);
+        const rest = index >= 0
+          ? [...model.missingIds.slice(index + 1), ...model.missingIds.slice(0, index)]
+          : model.missingIds;
+        return rest.find((id) => id !== editingId) ?? null;
+      })()
+    : null;
+
+  const contactName = client.summary.contactName || client.user?.name || "";
+  const contactEmail = client.summary.contactEmail || client.user?.email || "";
 
   return (
     <Tabs
@@ -221,123 +251,141 @@ function ClientWorkspace({
       onValueChange={(value) => onTabChange(value as ClientTab)}
       className="flex min-h-0 flex-1 flex-col gap-0"
     >
-      <header className="border-b bg-background px-4 py-4 md:px-6">
+      <header className="border-b bg-background px-4 pt-4 md:px-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-3">
             <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-              {(client.summary.businessName || client.summary.contactName || "?")
-                .split(/\s+/)
-                .slice(0, 2)
-                .map((part) => part[0]?.toUpperCase())
-                .join("")}
+              {initials(client.summary.businessName || contactName || "?")}
             </div>
-            <div className="flex min-w-0 flex-col gap-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-heading text-xl font-semibold tracking-tight">
-                  {client.summary.businessName}
-                </h1>
+            <div className="flex min-w-0 flex-col gap-1">
+              <h1 className="truncate font-heading text-xl font-semibold tracking-tight">
+                {client.summary.businessName}
+              </h1>
+              <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+                {contactName ? <span>{contactName}</span> : null}
+                {contactName && contactEmail ? <span aria-hidden>·</span> : null}
+                {contactEmail ? (
+                  <a href={`mailto:${contactEmail}`} className="hover:text-foreground hover:underline">
+                    {contactEmail}
+                  </a>
+                ) : null}
+                {!contactName && !contactEmail ? <span>No contact details yet</span> : null}
+              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-1.5">
                 <BriefStatusBadge status={client.draft?.status ?? null} />
                 <ProjectStatusBadge status={client.project?.status ?? null} />
-                <PlanBadge plan={client.engagement?.plan ?? null} />
-              </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                <span>{client.summary.contactName || client.user?.name || "No contact name"}</span>
-                <span>{client.summary.contactEmail || client.user?.email || "No email"}</span>
-                <span className="flex items-center gap-1">
-                  <CalendarClockIcon className="size-3" />
-                  Brief saved {relativeTime(client.draft?.updatedAt)}
-                </span>
+                <PlanBadge plan={engagement?.plan || null} />
               </div>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <CopyOnboardingButton client={client} />
-            {openChecks.length ? (
-              <Badge variant="destructive">
-                <AlertTriangleIcon data-icon="inline-start" />
-                {openChecks.length} open
-              </Badge>
-            ) : (
-              <Badge variant="secondary">
-                <CheckCircle2Icon data-icon="inline-start" />
-                Up to date
-              </Badge>
-            )}
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => onTabChange("activity")}
-            >
+            <Button size="sm" variant="outline" onClick={() => onTabChange("activity")}>
               <MessageSquarePlusIcon data-icon="inline-start" />
-              Add update
+              Post update
             </Button>
           </div>
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          <MiniStat
-            label="Brief"
+          <SummaryTile
+            label="Onboarding"
             value={`${client.progress.percent}%`}
-            detail={`${client.progress.completed}/${client.progress.total} answers`}
             progress={client.progress.percent}
-          />
-          <MiniStat
-            label="Delivery"
-            value={`${client.deliveryAverage}%`}
+            tone={briefOpen ? "warning" : "success"}
             detail={
-              client.stages.length
-                ? `${client.stages.filter((stage) => stage.status === "complete").length}/${client.stages.length} stages`
-                : "No stages"
+              !model.started
+                ? "Not started by the client"
+                : briefOpen
+                  ? [
+                      model.counts.missing ? `${model.counts.missing} not answered` : "",
+                      model.counts.followUp ? `${model.counts.followUp} follow-up` : "",
+                    ].filter(Boolean).join(" · ")
+                  : client.draft?.status === "submitted"
+                    ? "Submitted"
+                    : "All answered, not submitted"
             }
-            progress={client.deliveryAverage}
+            onClick={() => navigate("brief", model.counts.missing ? "missing" : "all")}
           />
-          <MiniStat
-            label="Open items"
-            value={String(openChecks.length)}
-            detail="missing data & follow-ups"
-            icon={<CircleAlertIcon className="size-3.5" />}
+          <SummaryTile
+            label="Agreement"
+            value={`${agreementChecks.length - agreementOpen.length}/${agreementChecks.length}`}
+            tone={agreementOpen.length ? "warning" : "success"}
+            detail={agreementOpen.length ? `Missing: ${agreementOpen.map((check) => check.label.toLowerCase()).join(", ")}` : "Everything recorded"}
+            onClick={() => navigate("agreement")}
           />
-          <MiniStat
+          <SummaryTile
+            label="Delivery"
+            value={client.project ? `${client.deliveryAverage}%` : "—"}
+            progress={client.project ? client.deliveryAverage : undefined}
+            tone={client.project?.status === "blocked" ? "danger" : client.project ? "info" : "neutral"}
+            detail={
+              client.project
+                ? client.stages.length
+                  ? `${stagesDone} of ${client.stages.length} stages${client.project.currentStage ? ` · ${client.project.currentStage}` : ""}`
+                  : "No stages yet"
+                : "No project yet"
+            }
+            onClick={() => navigate("delivery")}
+          />
+          <SummaryTile
             label="Files"
             value={String(client.documents.length)}
+            tone={filesToReview ? "warning" : "neutral"}
             detail={
               client.documents.length
-                ? `Latest ${relativeTime(client.documents[0]?.uploadedAt)}`
+                ? filesToReview
+                  ? `${filesToReview} waiting for review`
+                  : `All reviewed · latest ${relativeTime(client.documents[0]?.uploadedAt)}`
                 : "Nothing uploaded"
             }
-            icon={<FileTextIcon className="size-3.5" />}
+            onClick={() => navigate("files")}
           />
         </div>
 
-        <TabsList
-          variant="line"
-          className="mt-4 w-full justify-start overflow-x-auto"
-        >
-          {CLIENT_TABS.map((item) => (
-            <TabsTrigger key={item.value} value={item.value}>
-              {item.label}
-              {item.value === "brief" && client.openItems.length ? (
-                <Badge variant="destructive">{client.openItems.length}</Badge>
-              ) : null}
-              {item.value === "files" && client.documents.length ? (
-                <Badge variant="outline">{client.documents.length}</Badge>
-              ) : null}
-            </TabsTrigger>
-          ))}
+        <TabsList variant="line" className="mt-3 w-full justify-start overflow-x-auto">
+          {CLIENT_TABS.map((item) => {
+            const count =
+              item.value === "brief"
+                ? briefOpen
+                : item.value === "agreement"
+                  ? agreementOpen.length
+                  : item.value === "files"
+                    ? filesToReview
+                    : 0;
+            return (
+              <TabsTrigger key={item.value} value={item.value} className="flex-none px-3">
+                {item.label}
+                {count ? (
+                  <span className="ml-1 rounded-full bg-amber-100 px-1.5 text-[11px] font-semibold text-amber-800 tabular-nums dark:bg-amber-500/15 dark:text-amber-300">
+                    {count}
+                  </span>
+                ) : null}
+              </TabsTrigger>
+            );
+          })}
         </TabsList>
       </header>
 
       <ScrollArea className="min-h-0 flex-1">
-        <div className="p-4 md:p-6">
+        <div className="mx-auto w-full max-w-6xl p-4 md:p-6">
           <TabsContent value="overview" className="outline-none">
             <OverviewPanel
               client={client}
-              onNavigate={onTabChange}
+              model={model}
+              onNavigate={navigate}
+              onEdit={setEditingId}
               onEditProject={editProject}
             />
           </TabsContent>
           <TabsContent value="brief" className="outline-none">
-            <BriefPanel client={client} />
+            <BriefPanel
+              client={client}
+              model={model}
+              filter={briefFilter}
+              onFilterChange={setBriefFilter}
+              onEdit={setEditingId}
+            />
           </TabsContent>
           <TabsContent value="delivery" className="outline-none">
             <DeliveryPanel
@@ -357,37 +405,68 @@ function ClientWorkspace({
           </TabsContent>
         </div>
       </ScrollArea>
+
+      {editing ? (
+        <AnswerDialog
+          key={`${client.questionnaire.version}:${editing.question.id}`}
+          authUserId={client.authUserId}
+          questionnaireVersion={client.questionnaire.version}
+          question={editing.question}
+          pageTitle={editingRow?.pageTitle ?? editing.pageTitle}
+          answer={client.draft?.answers[editing.question.id]}
+          agencyAt={editingRow?.agencyAt ?? null}
+          briefStarted={model.started}
+          nextMissingId={nextMissingId}
+          onNext={setEditingId}
+          open
+          onOpenChange={(open) => {
+            if (!open) setEditingId(null);
+          }}
+        />
+      ) : null}
     </Tabs>
   );
 }
 
-function MiniStat({
+function SummaryTile({
   label,
   value,
   detail,
   progress,
-  icon,
+  tone,
+  onClick,
 }: {
   label: string;
   value: string;
   detail: string;
   progress?: number;
-  icon?: ReactNode;
+  tone: Tone;
+  onClick: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-1 rounded-lg border bg-background p-2.5">
-      <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1">
-          {icon}
+    <button
+      type="button"
+      onClick={onClick}
+      className="group flex min-w-0 flex-col gap-1.5 rounded-lg border bg-background p-3 text-left transition-colors hover:border-foreground/20 hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      <span className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          <span className={cn("size-2 rounded-full", TONE_DOT[tone])} aria-hidden />
           {label}
         </span>
-        <span className="text-sm font-semibold text-foreground tabular-nums">
-          {value}
-        </span>
-      </div>
+        <span className="text-base font-semibold tabular-nums">{value}</span>
+      </span>
       {progress !== undefined ? <MiniProgress value={progress} /> : null}
-      <span className="truncate text-[11px] text-muted-foreground">{detail}</span>
-    </div>
+      <span
+        className={cn(
+          "line-clamp-1 text-xs",
+          tone === "warning" ? TONE_TEXT.warning : "text-muted-foreground",
+        )}
+        title={detail}
+      >
+        {detail}
+      </span>
+    </button>
   );
 }
 

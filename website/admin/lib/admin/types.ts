@@ -14,7 +14,7 @@ export type ClientTab =
 
 export const CLIENT_TABS: { value: ClientTab; label: string }[] = [
   { value: "overview", label: "Overview" },
-  { value: "brief", label: "Project brief" },
+  { value: "brief", label: "Onboarding brief" },
   { value: "delivery", label: "Delivery" },
   { value: "agreement", label: "Agreement" },
   { value: "files", label: "Files" },

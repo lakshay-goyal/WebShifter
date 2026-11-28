@@ -15,12 +15,21 @@ The dashboard reads and writes the client workspace tables that the public app a
 
 | Table | What the admin sees and edits |
 | --- | --- |
-| `onboarding` | Every saved onboarding answer, its state, priority, and admin note. The brief is grouped into phases and can be filtered by missing answers or follow-ups. |
+| `onboarding` | Every saved onboarding answer, its state, priority, note, and whether the agency supplied it. The brief is grouped into phases and can be filtered by missing answers, follow-ups, or agency answers. |
 | `engagements` | Plan, fees, currency, scope, exclusions, third-party costs, billing details, agreement/advance references, verified emails, and dependencies. |
 | `projects` | Client-facing project name, summary, status, current stage, overall progress, next step, and dates. |
 | `projectStages` | Each delivery stage's status, progress, dates, note, and client visibility. Saving a stage recalculates overall progress and the current stage. |
 | `documents` | File metadata, category, review status, and the note shown to the client. File bytes stay in Convex storage. |
 | `projectActivity` | The client-visible timeline. Admins can publish new updates directly from the Activity tab. |
+
+### Filling gaps in a client's brief
+
+The **Onboarding brief** tab highlights every unanswered question (amber) and every answer that needs a follow-up (blue). Filter chips narrow the list to *Not answered*, *Needs follow-up*, *Answered* or *Added by agency*; **Save & next missing** in the editor walks through the gaps one by one. Overview's **What's left to do** and **Client profile** open the same editor directly.
+
+- Admins can answer for clients who have **not started onboarding**. The first saved answer creates their brief on their assigned questionnaire version with an empty privacy version, so the client is still asked for privacy consent and still confirms and submits the brief themselves.
+- Clients who have opened the portal but saved nothing are listed too (from `questionnaireAssignments`).
+- Each admin-supplied answer is recorded in `onboarding.agencyAnswers` (question ID → time) and shown as **Added by agency**. The mark is removed automatically when the client changes that answer (`onboarding.saveDraft`).
+- Contact name, project email, workspace email and the final confirmations stay client-only; the dashboard shows them as locked.
 
 Client account details (name, email, verification) come from Better Auth and are read-only in this dashboard. Project record edits, stage progress, agreement changes, answer corrections, file reviews, and activity updates are persisted immediately and appear in the client workspace through Convex subscriptions.
 
