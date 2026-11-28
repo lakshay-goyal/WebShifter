@@ -25,6 +25,18 @@ there is no raw-HTML form.
 Everything else in Liquid — assignments, captures, includes, other filters, `elsif`,
 `unless`, `and`/`or`, logic nested more than two levels — is rejected.
 
+## Plugin runtime subset
+
+When the plan has `runtime_profile` (the package ships with an agency boilerplate), the
+runtime executes a smaller language, defined in
+`agents/contracts/email/runtime-profile.v2.json` and checked as **P-09**:
+`{{ v }}`, then at most one of `| url`, `| money`, `| date: "short"` / `"long"`, then an
+optional final `| default: "…"`; and one loop form,
+`{% for item in cart.line_items limit: 3 %} … {% endfor %}` (also `checkout.` and
+`order.line_items`; limit 1–12; no nesting; item fields `title`, `variant_title`,
+`quantity`, `price`, `image_url`, `url`). No `{% if %}`, no `conditional` blocks, no
+`upcase` or `truncate`: give optional values a default instead.
+
 ## Rules for copy
 
 - Use only variables the email's workflow declares. Never invent one; never write a value that looks real in place of a variable.

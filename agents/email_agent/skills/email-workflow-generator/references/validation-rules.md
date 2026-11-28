@@ -69,3 +69,31 @@ length of the longest sequence through it; branch alternatives share a position;
 durations are excluded. It changes nothing else, rewrites no file whose summary is
 already right, and refuses a file whose step graph is broken (reported as WF-02).
 `--check` only reports files whose summary is out of date.
+
+## RT-01 to RT-19 — the agency plugin runtime profile
+
+`node kit/cli.mjs validate runtime --store <store_id>` checks the workflows and their
+compiled templates against `agents/contracts/email/runtime-profile.v2.json`, the profile
+both plugin runtimes (Shopify app, WordPress module) execute. It applies when the plan
+has `runtime_profile`; `export-plugin` always runs it. Every finding is critical unless
+noted: the import would be rejected, or a send would exit at send time.
+
+| ID | Rule | Usual fix |
+|---|---|---|
+| RT-01 | The runtime executes the trigger | Mark the scenario `blocked_on_runtime` in the plan (PLAN-13); do not export it |
+| RT-02 | No unsupported field (`send_window`, `priority`, `mutually_exclusive_with`, `audience.segment`, `min_gap_between_marketing_emails`, `min_interval`, `trigger.offset`, `at_local_time`); schema 1-0-0; safe IDs | Remove it; the client sets quiet hours and the cap in admin |
+| RT-03 | `trigger.derivation` only where the trigger has one; `inactive_days` / `unengaged_days` 30–365 for win-back and sunset | Abandonment uses the client inactivity setting |
+| RT-04 | Entry filter is exactly `<scope>.line_items_count gt 0`, recovery only | Remove other filters |
+| RT-05 | Exit conditions are only the canonical `order_placed` (since `trigger_time`, match `customer.id`), and only on triggers that allow it | Consent and suppression are rechecked before every send |
+| RT-06 | Guard is `all` of `consent.marketing_email eq true` / `recipient.suppressed eq false`; commercial needs consent, transactional must not use it | — |
+| RT-07 | Suppression states `unsubscribed`, `bounced`, `complained`; transactional not `unsubscribed` | — |
+| RT-08 | `dedupe_key` is `<scope>.id`; re-entry `once_per_subject`; scope per trigger | — |
+| RT-09 | `error_handling` is exactly the runtime policy (`late_wake.then: exit`, idempotency key on the trigger scope) | Copy the skeleton's policy |
+| RT-11 | 1–30 linear steps (`wait`, `send_email`, `exit`); waits 1 s–30 days, elapsed only, 30 days in total | — |
+| RT-12 | Every declared or referenced variable is a runtime built-in for the trigger (warning when optional) | The silent send-time failure: use a built-in, or implement and test a client adapter first |
+| RT-13 | A required variable is guaranteed at send time | Make it optional with a fallback |
+| RT-14 | A value that can be empty (optional or non-guaranteed, including `item.image_url` and `item.variant_title`) is displayed with `\| default` | Add `\| default: "…"` |
+| RT-15 | Templates use only the runtime language (render with the runtime renderer); subject is one line | No `if`, `upcase`, `truncate`; `date` takes `short` or `long` |
+| RT-16 | Commercial HTML references and declares `store.postal_address`, `unsubscribe_url`, `preferences_url` | Use the standard footer |
+| RT-18 | Package limits: 30 workflows, 100 emails, 500,000 characters per part, 5 MB bundle | Split the package |
+| RT-19 | Arrays only for `cart|checkout|order.line_items` | — |

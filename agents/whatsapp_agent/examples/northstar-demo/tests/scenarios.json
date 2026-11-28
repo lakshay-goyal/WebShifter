@@ -74,16 +74,14 @@
         }
       ],
       "mocks": {
-        "verify_order": "verified",
-        "lookup_order": "success"
+        "order_status": "found"
       },
       "expected_node": "closed",
       "expected_status": "closed",
       "intent_id": "order",
       "expected_visited": [
         "order_reference",
-        "verify_order",
-        "lookup_order",
+        "order_status",
         "order_result"
       ]
     },
@@ -104,84 +102,8 @@
       "expected_node": "human",
       "expected_status": "handed_off",
       "expected_visited": [
-        "verify_order"
+        "order_status"
       ]
-    },
-    {
-      "id": "verify_not_verified",
-      "description": "verify not verified",
-      "events": [
-        {
-          "kind": "choice",
-          "value": "order"
-        },
-        {
-          "kind": "text",
-          "value": "DEMO-100"
-        }
-      ],
-      "mocks": {
-        "verify_order": "not_verified"
-      },
-      "expected_node": "human",
-      "expected_status": "handed_off"
-    },
-    {
-      "id": "verify_expired",
-      "description": "verify expired",
-      "events": [
-        {
-          "kind": "choice",
-          "value": "order"
-        },
-        {
-          "kind": "text",
-          "value": "DEMO-100"
-        }
-      ],
-      "mocks": {
-        "verify_order": "expired"
-      },
-      "expected_node": "human",
-      "expected_status": "handed_off"
-    },
-    {
-      "id": "verify_error",
-      "description": "verify error",
-      "events": [
-        {
-          "kind": "choice",
-          "value": "order"
-        },
-        {
-          "kind": "text",
-          "value": "DEMO-100"
-        }
-      ],
-      "mocks": {
-        "verify_order": "error"
-      },
-      "expected_node": "human",
-      "expected_status": "handed_off"
-    },
-    {
-      "id": "verify_unavailable",
-      "description": "verify unavailable",
-      "events": [
-        {
-          "kind": "choice",
-          "value": "order"
-        },
-        {
-          "kind": "text",
-          "value": "DEMO-100"
-        }
-      ],
-      "mocks": {
-        "verify_order": "unavailable"
-      },
-      "expected_node": "human",
-      "expected_status": "handed_off"
     },
     {
       "id": "lookup_not_found",
@@ -197,11 +119,13 @@
         }
       ],
       "mocks": {
-        "verify_order": "verified",
-        "lookup_order": "not_found"
+        "order_status": "not_found"
       },
       "expected_node": "human",
-      "expected_status": "handed_off"
+      "expected_status": "handed_off",
+      "expected_visited": [
+        "order_not_found"
+      ]
     },
     {
       "id": "lookup_error",
@@ -217,8 +141,7 @@
         }
       ],
       "mocks": {
-        "verify_order": "verified",
-        "lookup_order": "error"
+        "order_status": "error"
       },
       "expected_node": "human",
       "expected_status": "handed_off"
@@ -237,28 +160,7 @@
         }
       ],
       "mocks": {
-        "verify_order": "verified",
-        "lookup_order": "unavailable"
-      },
-      "expected_node": "human",
-      "expected_status": "handed_off"
-    },
-    {
-      "id": "lookup_unauthorized",
-      "description": "lookup unauthorized",
-      "events": [
-        {
-          "kind": "choice",
-          "value": "order"
-        },
-        {
-          "kind": "text",
-          "value": "DEMO-100"
-        }
-      ],
-      "mocks": {
-        "verify_order": "verified",
-        "lookup_order": "unauthorized"
+        "order_status": "unavailable"
       },
       "expected_node": "human",
       "expected_status": "handed_off"
@@ -439,7 +341,7 @@
     },
     {
       "id": "stop_global",
-      "description": "stop global",
+      "description": "STOP sends one confirmation, then nothing (even for a later choice)",
       "events": [
         {
           "kind": "text",
@@ -452,7 +354,7 @@
       ],
       "mocks": {},
       "expected_node": "stop",
-      "expected_status": "closed"
+      "expected_status": "suppressed"
     },
     {
       "id": "human_global",
@@ -615,19 +517,15 @@
     },
     {
       "id": "expired_window",
-      "description": "expired window",
+      "description": "Past the 24-hour window the session closes at expired without sending",
       "events": [
         {
           "kind": "expired"
-        },
-        {
-          "kind": "text",
-          "value": "MENU"
         }
       ],
       "mocks": {},
       "expected_node": "expired",
-      "expected_status": "suppressed"
+      "expected_status": "closed"
     },
     {
       "id": "unknown_to_menu",
@@ -737,6 +635,64 @@
         {
           "kind": "choice",
           "value": "menu"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "main",
+      "expected_status": "waiting"
+    },
+    {
+      "id": "expired_then_new_message",
+      "description": "A customer message after expiry opens a new window and a new session",
+      "events": [
+        {
+          "kind": "expired"
+        },
+        {
+          "kind": "text",
+          "value": "MENU"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "main",
+      "expected_status": "waiting"
+    },
+    {
+      "id": "language_switch",
+      "description": "Choosing Hindi switches the rest of the conversation",
+      "events": [
+        {
+          "kind": "choice",
+          "value": "language"
+        },
+        {
+          "kind": "choice",
+          "value": "hi"
+        },
+        {
+          "kind": "choice",
+          "value": "faq"
+        }
+      ],
+      "mocks": {},
+      "expected_node": "resolution",
+      "expected_status": "waiting",
+      "expected_visited": [
+        "language",
+        "faq"
+      ]
+    },
+    {
+      "id": "start_resubscribes",
+      "description": "START after STOP re-subscribes and restarts at the main menu",
+      "events": [
+        {
+          "kind": "text",
+          "value": "STOP"
+        },
+        {
+          "kind": "text",
+          "value": "START"
         }
       ],
       "mocks": {},

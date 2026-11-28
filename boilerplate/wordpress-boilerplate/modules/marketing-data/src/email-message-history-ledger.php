@@ -13,6 +13,15 @@ final class EmailMessageHistoryLedger
     {
     }
 
+    /** Client Setup value first (Agency Agents, encrypted per site), then the composition/env agency default. */
+    public static function readMarketingSetting(string $key, mixed $default = ''): mixed
+    {
+        if (function_exists('agency_agents_setting')) {
+            return agency_agents_setting('marketing-data', $key, $default);
+        }
+        return function_exists('agency_setting') ? agency_setting('marketing-data', $key, $default) : $default;
+    }
+
     public static function getCurrentTimeInMilliseconds(): int
     {
         return (int)(microtime(true) * 1000);
@@ -98,7 +107,7 @@ final class EmailMessageHistoryLedger
 
     public function recordEmailSnapshotBeforeSending(array $input): void
     {
-        $tracking = (string)agency_setting('marketing-data', 'tracking_state', 'unknown');
+        $tracking = (string)self::readMarketingSetting('tracking_state', 'unknown');
         $this->store->insertRecordIfMissing('email:'.$input['id'], 'email', (string)$input['customerId'], $input + ['createdAt' => self::getCurrentTimeInMilliseconds(),'sentAt' => null,'providerId' => null,'tracking' => $tracking,'status' => 'submitting','deliveredAt' => null,'firstOpenedAt' => null,'lastOpenedAt' => null,'lastClickedAt' => null,'opens' => 0,'clicks' => 0,'bounced' => false,'complained' => false]);
     }
 
@@ -139,7 +148,8 @@ final class EmailMessageHistoryLedger
             $rows = $this->store->listRecords('receipt', $providerId, 100);
             $progress = 0;
             foreach ($rows as $row) {
-                $this->store->runInDatabaseTransaction(function () use ($row, $providerId, &$progress) {
+                $applied = null;
+                $this->store->runInDatabaseTransaction(function () use ($row, $providerId, &$progress, &$applied) {
                     $pending = $this->store->listRecords('receipt', $providerId, 100);
                     if (!in_array($row['id'], array_column($pending, 'id'), true)) {
                         return;
@@ -157,7 +167,11 @@ final class EmailMessageHistoryLedger
                     if (in_array($e['type'], ['bounced','complained','suppressed'], true)) {
                         update_user_meta((int)$m['customerId'], 'agency_email_suppressed', 'yes');
                     }$progress++;
+                    $applied = [$m, $e, $id];
                 });
+                if ($applied) {
+                    self::recordEngagementTelemetry(...$applied);
+                }
             }
         } while ($rows && $progress);
     }
@@ -217,9 +231,42 @@ final class EmailMessageHistoryLedger
         }
     }
 
-    public function sendProviderMessage(array $payload, string $id): ?string
+    /** Ledger event types reported as agent telemetry (one row per message and type, so counts stay unique). */
+    private const TELEMETRY_TYPES = ['delivered', 'opened', 'clicked', 'bounced', 'complained'];
+
+    /** Record an applied provider receipt as an agent_event; recorded after the database transaction commits. */
+    public static function recordEngagementTelemetry(array $m, array $e, string $messageId): void
     {
-        $key = (string)agency_setting('marketing-data', 'resend_api_key', '');
+        if (!function_exists('agency_record_agent_event') || !in_array($e['type'] ?? '', self::TELEMETRY_TYPES, true)) {
+            return;
+        }
+        $customer = (string)($m['customerId'] ?? '');
+        $attrs = ['template' => $m['templateId'] ?? null];
+        if ($e['type'] === 'clicked' && !empty($e['link'])) {
+            $attrs['link_host'] = (string)parse_url((string)$e['link'], PHP_URL_HOST);
+        }
+        agency_record_agent_event([
+            'id' => 'email:'.$e['type'].':'.$messageId,
+            'agent' => 'email',
+            'type' => $e['type'],
+            'workflow_id' => $m['workflowId'] ?? null,
+            'step_id' => $m['stepId'] ?? null,
+            'package_rev' => $m['revision'] ?? null,
+            'customer' => ctype_digit($customer) ? ['user' => (int)$customer] : ['email' => (string)($m['to'] ?? '')],
+            'occurred_at' => (int)floor(((int)$e['at']) / 1000),
+            'attrs' => array_filter($attrs, static fn ($v) => $v !== null && $v !== ''),
+        ]);
+    }
+
+    /**
+     * The single Resend submission path (sequence delivery, test sends and any other caller).
+     * 429/5xx are classified as retryable; the Idempotency-Key makes a retry safe.
+     * @return array{status:'accepted',id:string}|array{status:'retry',retry_after:?string,http:int}|null null when no provider is configured
+     * @throws \RuntimeException 'Provider submission uncertain' (transport error) or 'Provider submission not accepted'
+     */
+    public static function submitProviderEmail(array $payload, string $id): ?array
+    {
+        $key = (string)self::readMarketingSetting('resend_api_key', '');
         if ($key === '') {
             return null;
         }
@@ -227,10 +274,29 @@ final class EmailMessageHistoryLedger
         $r = wp_remote_post('https://api.resend.com/emails', ['timeout' => 15,'headers' => ['Authorization' => 'Bearer '.$key,'Content-Type' => 'application/json','Idempotency-Key' => $id],'body' => wp_json_encode($payload)]);
         if (is_wp_error($r)) {
             throw new \RuntimeException('Provider submission uncertain');
-        }$data = json_decode(wp_remote_retrieve_body($r),true);
-        $status = wp_remote_retrieve_response_code($r);
+        }
+        $status = (int)wp_remote_retrieve_response_code($r);
+        if ($status === 429 || ($status >= 500 && $status <= 599)) {
+            $retryAfter = wp_remote_retrieve_header($r, 'retry-after');
+            return ['status' => 'retry','retry_after' => is_string($retryAfter) && $retryAfter !== '' ? $retryAfter : null,'http' => $status];
+        }
+        $data = json_decode((string)wp_remote_retrieve_body($r), true);
         if ($status < 200 || $status >= 300 || empty($data['id'])) {
             throw new \RuntimeException('Provider submission not accepted');
-        }return (string)$data['id'];
+        }
+        return ['status' => 'accepted','id' => (string)$data['id']];
+    }
+
+    /** Thin wrapper over submitProviderEmail(): the provider id, or null when no provider is configured. */
+    public function sendProviderMessage(array $payload, string $id): ?string
+    {
+        $result = self::submitProviderEmail($payload, $id);
+        if ($result === null) {
+            return null;
+        }
+        if ($result['status'] !== 'accepted') {
+            throw new \RuntimeException('Provider submission not accepted');
+        }
+        return $result['id'];
     }
 }

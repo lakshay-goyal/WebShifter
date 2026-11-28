@@ -1,0 +1,25 @@
+# Example: /etc/systemd/system/pinterest-agent.service (bare-metal alternative to Docker).
+# Secrets live in /etc/pinterest-agent/env (mode 0600, owner root). Put Caddy or nginx with
+# TLS in front; the API itself listens on loopback only.
+[Unit]
+Description=Pinterest agent API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pinterest
+Group=pinterest
+WorkingDirectory=/opt/pinterest-agent
+EnvironmentFile=/etc/pinterest-agent/env
+ExecStart=/opt/pinterest-agent/.venv/bin/pinterest-launch-api --connections /etc/pinterest-agent/service-connections.json --host 127.0.0.1 --port 8093
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/pinterest-agent
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,843 @@
+{
+  "schema": "agency-email-bundle/v1",
+  "meta": {
+    "tenant": "northwind-b1-runtime",
+    "package_revision": "sha256:94302742e99aad77f6293d3fce36a3cf8f6c90267974088b738ec83c88a86bb4",
+    "agent": {
+      "name": "email_agent",
+      "version": "1.0.0"
+    },
+    "generated_at": "2026-11-28T00:00:00.000Z",
+    "runtime_profile": "email/2"
+  },
+  "workflows": [
+    {
+      "schema": "urn:emailkit:workflow",
+      "schema_version": "1-0-0",
+      "workflow_id": "wf_abandoned_checkout",
+      "revision": 2,
+      "name": "Abandoned checkout recovery",
+      "scenario": "abandoned_checkout",
+      "status": "validated",
+      "objective": "Recover checkouts where the shopper entered an email address but did not complete the order.",
+      "legal_class": "commercial",
+      "audience": {
+        "business_model": "b2c"
+      },
+      "consent": {
+        "by_market": [
+          {
+            "market": "US",
+            "basis": "opt_out_regime",
+            "evidence": "LG-1"
+          }
+        ],
+        "unsubscribe": "required",
+        "footer_requirements": [
+          "sender_identity",
+          "postal_address",
+          "unsubscribe_link",
+          "preferences_link"
+        ]
+      },
+      "trigger": {
+        "event": "checkout.abandoned",
+        "subject": "checkout",
+        "availability": "native"
+      },
+      "entry": {
+        "filter": {
+          "all": [
+            {
+              "fact": "checkout.line_items_count",
+              "op": "gt",
+              "value": 0
+            }
+          ]
+        },
+        "dedupe_key": "checkout.id",
+        "reentry": {
+          "policy": "once_per_subject",
+          "scope": "subject"
+        }
+      },
+      "guard": {
+        "all": [
+          {
+            "fact": "consent.marketing_email",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "recipient.suppressed",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "exit_conditions": [
+        {
+          "id": "order_placed",
+          "description": "Any new order by the customer stops the sequence.",
+          "when": {
+            "event_occurred": {
+              "event": "order.placed",
+              "since": "trigger_time",
+              "match": {
+                "customer.id": "$customer.id"
+              }
+            }
+          },
+          "outcome": "converted"
+        }
+      ],
+      "suppression": {
+        "states": [
+          "unsubscribed",
+          "bounced",
+          "complained"
+        ]
+      },
+      "frequency": {
+        "respect_global_cap": true
+      },
+      "start_at": "wait_1",
+      "steps": [
+        {
+          "id": "wait_1",
+          "type": "wait",
+          "duration": "PT1H",
+          "next": "send_1",
+          "timing_source": {
+            "kind": "vendor_recommendation",
+            "evidence": "KL-2",
+            "confirmed": true
+          }
+        },
+        {
+          "id": "send_1",
+          "type": "send_email",
+          "email_id": "em_abandoned_checkout_1",
+          "next": "wait_2"
+        },
+        {
+          "id": "wait_2",
+          "type": "wait",
+          "duration": "P1D",
+          "next": "send_2",
+          "timing_source": {
+            "kind": "vendor_recommendation",
+            "evidence": "KL-2",
+            "confirmed": true
+          }
+        },
+        {
+          "id": "send_2",
+          "type": "send_email",
+          "email_id": "em_abandoned_checkout_2",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "type": "exit",
+          "outcome": "completed"
+        }
+      ],
+      "sequence_summary": [
+        {
+          "step": "send_1",
+          "email_id": "em_abandoned_checkout_1",
+          "position": 1,
+          "of": 2
+        },
+        {
+          "step": "send_2",
+          "email_id": "em_abandoned_checkout_2",
+          "position": 2,
+          "of": 2
+        }
+      ],
+      "variables": [
+        {
+          "path": "customer.id",
+          "type": "string",
+          "required": true,
+          "source": "customer_profile",
+          "pii": "personal",
+          "context": [],
+          "example": "cus_1001"
+        },
+        {
+          "path": "customer.first_name",
+          "type": "string",
+          "required": false,
+          "source": "customer_profile",
+          "pii": "personal",
+          "context": [
+            "html_text",
+            "subject"
+          ],
+          "fallback": "there",
+          "example": "Sam"
+        },
+        {
+          "path": "checkout.id",
+          "type": "string",
+          "required": true,
+          "source": "event",
+          "pii": "none",
+          "context": [],
+          "example": "chk_1001"
+        },
+        {
+          "path": "checkout.recovery_url",
+          "type": "url",
+          "required": true,
+          "source": "event",
+          "pii": "personal",
+          "context": [
+            "url"
+          ],
+          "example": "https://example-store.test/checkouts/abc/recover"
+        },
+        {
+          "path": "checkout.line_items",
+          "type": "array",
+          "required": true,
+          "source": "event",
+          "pii": "none",
+          "context": [
+            "html_text"
+          ],
+          "items": [
+            {
+              "path": "title",
+              "type": "string",
+              "example": "Example product"
+            },
+            {
+              "path": "image_url",
+              "type": "url",
+              "example": "https://example-store.test/cdn/product.png"
+            },
+            {
+              "path": "price",
+              "type": "money",
+              "example": 14.5
+            },
+            {
+              "path": "quantity",
+              "type": "number",
+              "example": 1
+            }
+          ]
+        },
+        {
+          "path": "checkout.line_items_count",
+          "type": "number",
+          "required": true,
+          "source": "event",
+          "pii": "none",
+          "context": [],
+          "example": 1
+        },
+        {
+          "path": "checkout.total_price",
+          "type": "money",
+          "required": true,
+          "source": "event",
+          "pii": "none",
+          "context": [
+            "html_text"
+          ],
+          "example": 14.5
+        },
+        {
+          "path": "customer.email",
+          "type": "string",
+          "required": true,
+          "source": "customer_profile",
+          "pii": "personal",
+          "context": [],
+          "example": "sam@example.test"
+        },
+        {
+          "path": "store.name",
+          "type": "string",
+          "required": true,
+          "source": "store",
+          "pii": "none",
+          "context": [
+            "html_text",
+            "subject"
+          ],
+          "example": "Northwind Coffee"
+        },
+        {
+          "path": "store.postal_address",
+          "type": "string",
+          "required": true,
+          "source": "store",
+          "pii": "none",
+          "context": [
+            "html_text"
+          ],
+          "example": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA"
+        },
+        {
+          "path": "unsubscribe_url",
+          "type": "url",
+          "required": true,
+          "source": "computed",
+          "pii": "personal",
+          "context": [
+            "url"
+          ],
+          "example": "https://example-store.test/unsubscribe?t=abc"
+        },
+        {
+          "path": "preferences_url",
+          "type": "url",
+          "required": true,
+          "source": "computed",
+          "pii": "personal",
+          "context": [
+            "url"
+          ],
+          "example": "https://example-store.test/preferences?t=abc"
+        }
+      ],
+      "integration": {
+        "required_events": [
+          "checkout.abandoned",
+          "checkout.started",
+          "order.placed"
+        ],
+        "required_capabilities": [
+          "delay",
+          "event_based_exit",
+          "marketing_consent_state"
+        ],
+        "notes": "The recovery URL must be supplied by the commerce platform. Runtime: abandonment derived after the client inactivity setting; quiet hours and the global cap come from client settings; any new order by the customer stops recovery."
+      },
+      "error_handling": {
+        "missing_required_variable": "skip_send_and_exit",
+        "send_failure": {
+          "retry": {
+            "max_attempts": 3,
+            "backoff": "exponential",
+            "initial": "PT1M"
+          },
+          "then": "exit"
+        },
+        "late_wake": {
+          "max_lateness": "PT6H",
+          "then": "exit"
+        },
+        "idempotency_key": "{workflow_id}:{step_id}:{checkout.id}"
+      },
+      "expected_outcome": {
+        "primary_metric": "recovered_orders",
+        "definition": "Orders placed by the same shopper after entering the abandoned checkout sequence."
+      },
+      "provenance": {
+        "scenario_library_version": "1.0.0",
+        "skeleton": "abandoned_checkout",
+        "generated_by": "email-workflow-generator@1.0.0"
+      }
+    },
+    {
+      "schema": "urn:emailkit:workflow",
+      "schema_version": "1-0-0",
+      "workflow_id": "wf_order_confirmation",
+      "revision": 2,
+      "name": "Order confirmation",
+      "scenario": "order_confirmation",
+      "status": "validated",
+      "objective": "Confirm that the order was received and show what was bought.",
+      "legal_class": "transactional",
+      "audience": {
+        "business_model": "b2c"
+      },
+      "consent": {
+        "by_market": [
+          {
+            "market": "US",
+            "basis": "not_required",
+            "evidence": "LG-1"
+          }
+        ],
+        "unsubscribe": "not_required",
+        "footer_requirements": []
+      },
+      "trigger": {
+        "event": "order.placed",
+        "subject": "order",
+        "availability": "native"
+      },
+      "entry": {
+        "dedupe_key": "order.id",
+        "reentry": {
+          "policy": "once_per_subject",
+          "scope": "subject"
+        }
+      },
+      "guard": {
+        "all": [
+          {
+            "fact": "recipient.suppressed",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "exit_conditions": [],
+      "suppression": {
+        "states": [
+          "bounced"
+        ],
+        "note": "Transactional: marketing unsubscribes do not suppress this email."
+      },
+      "start_at": "send_1",
+      "steps": [
+        {
+          "id": "send_1",
+          "type": "send_email",
+          "email_id": "em_order_confirmation_1",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "type": "exit",
+          "outcome": "completed"
+        }
+      ],
+      "sequence_summary": [
+        {
+          "step": "send_1",
+          "email_id": "em_order_confirmation_1",
+          "position": 1,
+          "of": 1
+        }
+      ],
+      "variables": [
+        {
+          "path": "customer.first_name",
+          "type": "string",
+          "required": false,
+          "source": "customer_profile",
+          "pii": "personal",
+          "context": [
+            "html_text",
+            "subject"
+          ],
+          "fallback": "there",
+          "example": "Sam"
+        },
+        {
+          "path": "order.id",
+          "type": "string",
+          "required": true,
+          "source": "event",
+          "pii": "none",
+          "context": [],
+          "example": "ord_5001"
+        },
+        {
+          "path": "order.number",
+          "type": "string",
+          "required": true,
+          "source": "event",
+          "pii": "none",
+          "context": [
+            "html_text",
+            "subject"
+          ],
+          "example": "#1042"
+        },
+        {
+          "path": "order.status_url",
+          "type": "url",
+          "required": true,
+          "source": "event",
+          "pii": "personal",
+          "context": [
+            "url"
+          ],
+          "example": "https://example-store.test/orders/abc/status"
+        },
+        {
+          "path": "order.line_items",
+          "type": "array",
+          "required": true,
+          "source": "event",
+          "pii": "none",
+          "context": [
+            "html_text"
+          ],
+          "items": [
+            {
+              "path": "title",
+              "type": "string",
+              "example": "Example product"
+            },
+            {
+              "path": "image_url",
+              "type": "url",
+              "example": "https://example-store.test/cdn/product.png"
+            },
+            {
+              "path": "price",
+              "type": "money",
+              "example": 14.5
+            },
+            {
+              "path": "quantity",
+              "type": "number",
+              "example": 1
+            }
+          ]
+        },
+        {
+          "path": "order.total_price",
+          "type": "money",
+          "required": true,
+          "source": "event",
+          "pii": "none",
+          "context": [
+            "html_text"
+          ],
+          "example": 29
+        },
+        {
+          "path": "store.name",
+          "type": "string",
+          "required": true,
+          "source": "store",
+          "pii": "none",
+          "context": [
+            "html_text",
+            "subject"
+          ],
+          "example": "Northwind Coffee"
+        }
+      ],
+      "integration": {
+        "required_events": [
+          "order.placed"
+        ],
+        "required_capabilities": [
+          "transactional_send"
+        ]
+      },
+      "error_handling": {
+        "missing_required_variable": "skip_send_and_exit",
+        "send_failure": {
+          "retry": {
+            "max_attempts": 3,
+            "backoff": "exponential",
+            "initial": "PT1M"
+          },
+          "then": "exit"
+        },
+        "late_wake": {
+          "max_lateness": "PT6H",
+          "then": "exit"
+        },
+        "idempotency_key": "{workflow_id}:{step_id}:{order.id}"
+      },
+      "expected_outcome": {
+        "primary_metric": "delivered_confirmations",
+        "definition": "Share of placed orders for which the confirmation was delivered."
+      },
+      "provenance": {
+        "scenario_library_version": "1.0.0",
+        "skeleton": "order_confirmation",
+        "generated_by": "email-workflow-generator@1.0.0"
+      }
+    },
+    {
+      "schema": "urn:emailkit:workflow",
+      "schema_version": "1-0-0",
+      "workflow_id": "wf_welcome_series",
+      "revision": 2,
+      "name": "Welcome series",
+      "scenario": "welcome_series",
+      "status": "validated",
+      "objective": "Welcome a new subscriber and explain, over three emails, what the roastery does, how delivery works and what the returns policy is.",
+      "legal_class": "commercial",
+      "audience": {
+        "business_model": "b2c"
+      },
+      "consent": {
+        "by_market": [
+          {
+            "market": "US",
+            "basis": "opt_out_regime",
+            "evidence": "LG-1"
+          }
+        ],
+        "unsubscribe": "required",
+        "footer_requirements": [
+          "sender_identity",
+          "postal_address",
+          "unsubscribe_link",
+          "preferences_link"
+        ]
+      },
+      "trigger": {
+        "event": "customer.subscribed",
+        "subject": "customer",
+        "availability": "native"
+      },
+      "entry": {
+        "dedupe_key": "customer.id",
+        "reentry": {
+          "policy": "once_per_subject",
+          "scope": "customer"
+        }
+      },
+      "guard": {
+        "all": [
+          {
+            "fact": "consent.marketing_email",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "recipient.suppressed",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "exit_conditions": [],
+      "suppression": {
+        "states": [
+          "unsubscribed",
+          "bounced",
+          "complained"
+        ]
+      },
+      "frequency": {
+        "respect_global_cap": true
+      },
+      "start_at": "send_1",
+      "steps": [
+        {
+          "id": "send_1",
+          "type": "send_email",
+          "email_id": "em_welcome_series_1",
+          "next": "wait_1"
+        },
+        {
+          "id": "wait_1",
+          "type": "wait",
+          "duration": "P3D",
+          "next": "send_2",
+          "timing_source": {
+            "kind": "vendor_recommendation",
+            "evidence": "KL-10",
+            "confirmed": true
+          }
+        },
+        {
+          "id": "send_2",
+          "type": "send_email",
+          "email_id": "em_welcome_series_2",
+          "next": "wait_2"
+        },
+        {
+          "id": "wait_2",
+          "type": "wait",
+          "duration": "P1D",
+          "next": "send_3",
+          "timing_source": {
+            "kind": "vendor_recommendation",
+            "evidence": "KL-10",
+            "confirmed": true
+          }
+        },
+        {
+          "id": "send_3",
+          "type": "send_email",
+          "email_id": "em_welcome_series_3",
+          "next": "end"
+        },
+        {
+          "id": "end",
+          "type": "exit",
+          "outcome": "completed"
+        }
+      ],
+      "sequence_summary": [
+        {
+          "step": "send_1",
+          "email_id": "em_welcome_series_1",
+          "position": 1,
+          "of": 3
+        },
+        {
+          "step": "send_2",
+          "email_id": "em_welcome_series_2",
+          "position": 2,
+          "of": 3
+        },
+        {
+          "step": "send_3",
+          "email_id": "em_welcome_series_3",
+          "position": 3,
+          "of": 3
+        }
+      ],
+      "variables": [
+        {
+          "path": "customer.first_name",
+          "type": "string",
+          "required": false,
+          "source": "customer_profile",
+          "pii": "personal",
+          "context": [
+            "html_text",
+            "subject"
+          ],
+          "fallback": "there",
+          "example": "Sam"
+        },
+        {
+          "path": "customer.id",
+          "type": "string",
+          "required": true,
+          "source": "customer_profile",
+          "pii": "personal",
+          "context": [],
+          "example": "cus_1001"
+        },
+        {
+          "path": "store.url",
+          "type": "url",
+          "required": true,
+          "source": "store",
+          "pii": "none",
+          "context": [
+            "url"
+          ],
+          "example": "http://localhost:4173/"
+        },
+        {
+          "path": "store.name",
+          "type": "string",
+          "required": true,
+          "source": "store",
+          "pii": "none",
+          "context": [
+            "html_text",
+            "subject"
+          ],
+          "example": "Northwind Coffee"
+        },
+        {
+          "path": "store.postal_address",
+          "type": "string",
+          "required": true,
+          "source": "store",
+          "pii": "none",
+          "context": [
+            "html_text"
+          ],
+          "example": "Northwind Coffee, 100 Roastery Lane, Portland, OR 97201, USA"
+        },
+        {
+          "path": "unsubscribe_url",
+          "type": "url",
+          "required": true,
+          "source": "computed",
+          "pii": "personal",
+          "context": [
+            "url"
+          ],
+          "example": "https://example-store.test/unsubscribe?t=abc"
+        },
+        {
+          "path": "preferences_url",
+          "type": "url",
+          "required": true,
+          "source": "computed",
+          "pii": "personal",
+          "context": [
+            "url"
+          ],
+          "example": "https://example-store.test/preferences?t=abc"
+        }
+      ],
+      "integration": {
+        "required_events": [
+          "customer.subscribed",
+          "customer.unsubscribed"
+        ],
+        "required_capabilities": [
+          "delay",
+          "event_based_exit",
+          "marketing_consent_state"
+        ]
+      },
+      "error_handling": {
+        "missing_required_variable": "skip_send_and_exit",
+        "send_failure": {
+          "retry": {
+            "max_attempts": 3,
+            "backoff": "exponential",
+            "initial": "PT1M"
+          },
+          "then": "exit"
+        },
+        "late_wake": {
+          "max_lateness": "PT6H",
+          "then": "exit"
+        },
+        "idempotency_key": "{workflow_id}:{step_id}:{customer.id}"
+      },
+      "expected_outcome": {
+        "primary_metric": "first_orders",
+        "definition": "Share of new subscribers who place a first order after entering the series."
+      },
+      "provenance": {
+        "scenario_library_version": "1.0.0",
+        "skeleton": "welcome_series",
+        "generated_by": "email-workflow-generator@1.0.0"
+      }
+    }
+  ],
+  "emails": {
+    "em_abandoned_checkout_1": {
+      "subject": "Your coffee is still in the basket",
+      "html": "<!doctype html>\n<html lang=\"en\" dir=\"ltr\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n  <head>\n    <title>Your coffee is still in the basket</title>\n    <!--[if !mso]><!-->\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <!--<![endif]-->\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <style type=\"text/css\">\n      #outlook a { padding:0; }\n      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%; }\n      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }\n      img { border:0;height:auto;line-height:100%; outline:none;text-decoration:none;-ms-interpolation-mode:bicubic; }\n      p { display:block;margin:13px 0; }\n    </style>\n    <!--[if mso]>\n    <noscript>\n    <xml>\n    <o:OfficeDocumentSettings>\n      <o:AllowPNG/>\n      <o:PixelsPerInch>96</o:PixelsPerInch>\n    </o:OfficeDocumentSettings>\n    </xml>\n    </noscript>\n    <![endif]-->\n    <!--[if lte mso 11]>\n    <style type=\"text/css\">\n      .mj-outlook-group-fix { width:100% !important; }\n    </style>\n    <![endif]-->\n    \n    \n    <style type=\"text/css\">\n      @media only screen and (min-width:480px) {\n        .mj-column-per-100 { width:100% !important; max-width: 100%; }\n      }\n    </style>\n    <style media=\"screen and (min-width:480px)\">\n      .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }\n    </style>\n    \n    \n  \n    \n     \n    <style type=\"text/css\">\n:root { color-scheme: light dark; supported-color-schemes: light dark; }\n      .ek-btn-primary a:hover, .ek-btn-secondary a:hover { opacity: 0.9; }\n      @media (prefers-reduced-motion: no-preference) {\n        .ek-motion-fade { animation: ek-fade 0.6s ease-out both; }\n        @keyframes ek-fade { from { opacity: 0; } to { opacity: 1; } }\n      }\n      @media (prefers-color-scheme: dark) {\n        body, .ek-page { background-color: #111827 !important; }\n        .ek-section, .ek-section-header, .ek-section-tight, .ek-section-letter, .ek-section-cards, .ek-section > table, .ek-section-header > table, .ek-section-tight > table, .ek-section-letter > table, .ek-section-cards > table, .ek-section td, .ek-section-header td, .ek-section-tight td, .ek-section-letter td, .ek-section-cards td { background-color: #1f2937 !important; }\n        .ek-section-footer, .ek-section-footer > table, .ek-section-footer td, .ek-section-band, .ek-section-band > table, .ek-section-band td { background-color: #111827 !important; }\n        .ek-h1 div, .ek-h2 div, .ek-h3 div, .ek-h1 h1, .ek-h2 h2, .ek-h3 h3, .ek-value div, .ek-price div, .ek-code div, .ek-wordmark { color: #f9fafb !important; }\n        .ek-text div, .ek-lead div, .ek-text p, .ek-lead p, .ek-text li, .ek-table td, .ek-table th { color: #e5e7eb !important; }\n        .ek-small div, .ek-muted div, .ek-label div, .ek-note { color: #9ca3af !important; }\n        .ek-footer-text div, .ek-footer-text p, a.ek-footer-link { color: #9ca3af !important; }\n        a.ek-link, .ek-text a, .ek-lead a, .ek-small a { color: #93c5fd !important; }\n        .ek-btn-primary td, .ek-btn-primary a, .ek-btn-primary p, a.ek-vml-btn { background-color: #2563eb !important; color: #ffffff !important; }\n        .ek-btn-secondary td, .ek-btn-secondary a, .ek-btn-secondary p { background-color: #1f2937 !important; color: #93c5fd !important; border-color: #93c5fd !important; }\n        .ek-divider p, .ek-table td, .ek-table th { border-color: #374151 !important; }\n        .ek-table td.ek-cell-label { color: #9ca3af !important; }\n        .ek-table td.ek-cell-value { color: #f9fafb !important; }\n      }\n      [data-ogsb] body, [data-ogsb] .ek-page { background-color: #111827 !important; }\n      [data-ogsb] .ek-section, [data-ogsb] .ek-section-header, [data-ogsb] .ek-section-tight, [data-ogsb] .ek-section-letter, [data-ogsb] .ek-section-cards, [data-ogsb] .ek-section > table, [data-ogsb] .ek-section-header > table, [data-ogsb] .ek-section-tight > table, [data-ogsb] .ek-section-letter > table, [data-ogsb] .ek-section-cards > table, [data-ogsb] .ek-section td, [data-ogsb] .ek-section-header td, [data-ogsb] .ek-section-tight td, [data-ogsb] .ek-section-letter td, [data-ogsb] .ek-section-cards td { background-color: #1f2937 !important; }\n      [data-ogsb] .ek-section-footer, [data-ogsb] .ek-section-footer > table, [data-ogsb] .ek-section-footer td, [data-ogsb] .ek-section-band, [data-ogsb] .ek-section-band > table, [data-ogsb] .ek-section-band td { background-color: #111827 !important; }\n      [data-ogsc] .ek-h1 div, [data-ogsc] .ek-h2 div, [data-ogsc] .ek-h3 div, [data-ogsc] .ek-h1 h1, [data-ogsc] .ek-h2 h2, [data-ogsc] .ek-h3 h3, [data-ogsc] .ek-value div, [data-ogsc] .ek-price div, [data-ogsc] .ek-code div, [data-ogsc] .ek-wordmark { color: #f9fafb !important; }\n      [data-ogsc] .ek-text div, [data-ogsc] .ek-lead div, [data-ogsc] .ek-text p, [data-ogsc] .ek-lead p, [data-ogsc] .ek-text li, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { color: #e5e7eb !important; }\n      [data-ogsc] .ek-small div, [data-ogsc] .ek-muted div, [data-ogsc] .ek-label div, [data-ogsc] .ek-note { color: #9ca3af !important; }\n      [data-ogsc] .ek-footer-text div, [data-ogsc] .ek-footer-text p, [data-ogsc] a.ek-footer-link { color: #9ca3af !important; }\n      [data-ogsc] a.ek-link, [data-ogsc] .ek-text a, [data-ogsc] .ek-lead a, [data-ogsc] .ek-small a { color: #93c5fd !important; }\n      [data-ogsb] .ek-btn-primary td, [data-ogsb] .ek-btn-primary a, [data-ogsb] .ek-btn-primary p, [data-ogsb] a.ek-vml-btn { background-color: #2563eb !important; }\n      [data-ogsc] .ek-btn-primary td, [data-ogsc] .ek-btn-primary a, [data-ogsc] .ek-btn-primary p, [data-ogsc] a.ek-vml-btn { color: #ffffff !important; }\n      [data-ogsb] .ek-btn-secondary td, [data-ogsb] .ek-btn-secondary a, [data-ogsb] .ek-btn-secondary p { background-color: #1f2937 !important; }\n      [data-ogsc] .ek-btn-secondary td, [data-ogsc] .ek-btn-secondary a, [data-ogsc] .ek-btn-secondary p { color: #93c5fd !important; border-color: #93c5fd !important; }\n      [data-ogsc] .ek-divider p, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { border-color: #374151 !important; }\n      [data-ogsc] .ek-table td.ek-cell-label { color: #9ca3af !important; }\n      [data-ogsc] .ek-table td.ek-cell-value { color: #f9fafb !important; }\n    </style>\n    <meta name=\"color-scheme\" content=\"light dark\">\n      <meta name=\"supported-color-schemes\" content=\"light dark\">\n  </head>\n  \n      <body class=\"ek-page\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n    <div style=\"display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;\">Pick up where you left off. Your items are saved.</div>\n  \n        <div aria-label=\"Your coffee is still in the basket\" aria-roledescription=\"email\" role=\"article\" lang=\"en\" dir=\"ltr\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-header-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-header\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 8px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h3\" style=\"font-size:0px;padding:4px 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:18px;font-weight:600;line-height:22px;text-align:left;color:#111827;\"><span class=\"ek-wordmark\" style=\"font-family: 'Fraunces', 'Georgia', 'Times New Roman', serif; font-size: 18px; font-weight: 600; color: #111827; text-decoration: none;\">{{ store.name }}</span></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h1\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:28px;font-weight:600;line-height:34px;text-align:left;color:#111827;\"><h1 style=\"margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; font-family: inherit; color: inherit;\">Still thinking it over?</h1></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">Hi {{ customer.first_name | default: \"there\" }}, the items below are saved for you.</p></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    {% for item in checkout.line_items limit: 5 %}\n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-tight-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-tight\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-table\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <table cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\" border=\"0\" style=\"color:#1f2937;font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;line-height:24px;table-layout:auto;width:100%;border:none;\">\n        <tr>\n            <td class=\"ek-cell-thumb\" style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; text-align: left; vertical-align: top; width: 72px;\" width=\"72\" align=\"left\" valign=\"top\"><img class=\"ek-thumb-img\" src=\"{{ item.image_url | url | default: \"https://example-store.test/images/placeholder.png\" }}\" alt width=\"64\" style=\"display: block; border: 0; width: 64px; height: auto; border-radius: 4px;\" height=\"auto\"></td>\n            <td style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; text-align: left; vertical-align: top;\" align=\"left\" valign=\"top\">{{ item.title }}<br><span class=\"ek-note\" style=\"font-size: 14px; line-height: 21px; font-weight: 400; color: #6b7280;\">&times; {{ item.quantity }}</span></td>\n            <td class=\"ek-cell-value\" style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; vertical-align: top; color: #111827; font-weight: 600; text-align: right; padding-left: 8px;\" valign=\"top\" align=\"right\">{{ item.price | money }}</td>\n          </tr>\n      </table>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    {% endfor %}\n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-btn-primary\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"border-collapse:separate;line-height:100%;\">\n        <tbody>\n          <tr>\n            <td align=\"center\" bgcolor=\"#1e3a8a\" role=\"presentation\" style=\"border:none;border-radius:6px;cursor:auto;mso-padding-alt:14px 28px;background:#1e3a8a;\" valign=\"middle\">\n              <a href=\"{{ checkout.recovery_url | url }}\" style=\"display:inline-block;background:#1e3a8a;color:#ffffff;font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:0px;margin:0;text-decoration:none;text-transform:none;padding:14px 28px;mso-padding-alt:0px;border-radius:6px;\" target=\"_blank\">\n                Return to checkout\n              </a>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td class=\"ek-spacer\" style=\"font-size:0px;word-break:break-word;\">\n                  \n      <div style=\"height:16px;line-height:16px;\">&#8202;</div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-footer-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#f6f6f7\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-footer\" style=\"background:#f6f6f7;background-color:#f6f6f7;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#f6f6f7;background-color:#f6f6f7;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 16px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\">{{ store.name }}<br>{{ store.postal_address }}</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\"><a class=\"ek-footer-link\" href=\"{{ unsubscribe_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Unsubscribe</a> &nbsp;&middot;&nbsp; <a class=\"ek-footer-link\" href=\"{{ preferences_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Email preferences</a></p></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    \n      </div>\n      </body>\n    \n</html>\n  ",
+      "text": "Hi {{ customer.first_name | default: \"there\" }},\n\nThe items below are saved for you.\n\n{% for item in checkout.line_items limit: 5 %}- {{ item.title }} x {{ item.quantity }}\n{% endfor %}\nReturn to checkout: {{ checkout.recovery_url | url }}\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}\n"
+    },
+    "em_abandoned_checkout_2": {
+      "subject": "Your basket is waiting",
+      "html": "<!doctype html>\n<html lang=\"en\" dir=\"ltr\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n  <head>\n    <title>Your basket is waiting</title>\n    <!--[if !mso]><!-->\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <!--<![endif]-->\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <style type=\"text/css\">\n      #outlook a { padding:0; }\n      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%; }\n      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }\n      img { border:0;height:auto;line-height:100%; outline:none;text-decoration:none;-ms-interpolation-mode:bicubic; }\n      p { display:block;margin:13px 0; }\n    </style>\n    <!--[if mso]>\n    <noscript>\n    <xml>\n    <o:OfficeDocumentSettings>\n      <o:AllowPNG/>\n      <o:PixelsPerInch>96</o:PixelsPerInch>\n    </o:OfficeDocumentSettings>\n    </xml>\n    </noscript>\n    <![endif]-->\n    <!--[if lte mso 11]>\n    <style type=\"text/css\">\n      .mj-outlook-group-fix { width:100% !important; }\n    </style>\n    <![endif]-->\n    \n    \n    <style type=\"text/css\">\n      @media only screen and (min-width:480px) {\n        .mj-column-per-100 { width:100% !important; max-width: 100%; }\n      }\n    </style>\n    <style media=\"screen and (min-width:480px)\">\n      .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }\n    </style>\n    \n    \n  \n    \n     \n    <style type=\"text/css\">\n:root { color-scheme: light dark; supported-color-schemes: light dark; }\n      .ek-btn-primary a:hover, .ek-btn-secondary a:hover { opacity: 0.9; }\n      @media (prefers-reduced-motion: no-preference) {\n        .ek-motion-fade { animation: ek-fade 0.6s ease-out both; }\n        @keyframes ek-fade { from { opacity: 0; } to { opacity: 1; } }\n      }\n      @media (prefers-color-scheme: dark) {\n        body, .ek-page { background-color: #111827 !important; }\n        .ek-section, .ek-section-header, .ek-section-tight, .ek-section-letter, .ek-section-cards, .ek-section > table, .ek-section-header > table, .ek-section-tight > table, .ek-section-letter > table, .ek-section-cards > table, .ek-section td, .ek-section-header td, .ek-section-tight td, .ek-section-letter td, .ek-section-cards td { background-color: #1f2937 !important; }\n        .ek-section-footer, .ek-section-footer > table, .ek-section-footer td, .ek-section-band, .ek-section-band > table, .ek-section-band td { background-color: #111827 !important; }\n        .ek-h1 div, .ek-h2 div, .ek-h3 div, .ek-h1 h1, .ek-h2 h2, .ek-h3 h3, .ek-value div, .ek-price div, .ek-code div, .ek-wordmark { color: #f9fafb !important; }\n        .ek-text div, .ek-lead div, .ek-text p, .ek-lead p, .ek-text li, .ek-table td, .ek-table th { color: #e5e7eb !important; }\n        .ek-small div, .ek-muted div, .ek-label div, .ek-note { color: #9ca3af !important; }\n        .ek-footer-text div, .ek-footer-text p, a.ek-footer-link { color: #9ca3af !important; }\n        a.ek-link, .ek-text a, .ek-lead a, .ek-small a { color: #93c5fd !important; }\n        .ek-btn-primary td, .ek-btn-primary a, .ek-btn-primary p, a.ek-vml-btn { background-color: #2563eb !important; color: #ffffff !important; }\n        .ek-btn-secondary td, .ek-btn-secondary a, .ek-btn-secondary p { background-color: #1f2937 !important; color: #93c5fd !important; border-color: #93c5fd !important; }\n        .ek-divider p, .ek-table td, .ek-table th { border-color: #374151 !important; }\n        .ek-table td.ek-cell-label { color: #9ca3af !important; }\n        .ek-table td.ek-cell-value { color: #f9fafb !important; }\n      }\n      [data-ogsb] body, [data-ogsb] .ek-page { background-color: #111827 !important; }\n      [data-ogsb] .ek-section, [data-ogsb] .ek-section-header, [data-ogsb] .ek-section-tight, [data-ogsb] .ek-section-letter, [data-ogsb] .ek-section-cards, [data-ogsb] .ek-section > table, [data-ogsb] .ek-section-header > table, [data-ogsb] .ek-section-tight > table, [data-ogsb] .ek-section-letter > table, [data-ogsb] .ek-section-cards > table, [data-ogsb] .ek-section td, [data-ogsb] .ek-section-header td, [data-ogsb] .ek-section-tight td, [data-ogsb] .ek-section-letter td, [data-ogsb] .ek-section-cards td { background-color: #1f2937 !important; }\n      [data-ogsb] .ek-section-footer, [data-ogsb] .ek-section-footer > table, [data-ogsb] .ek-section-footer td, [data-ogsb] .ek-section-band, [data-ogsb] .ek-section-band > table, [data-ogsb] .ek-section-band td { background-color: #111827 !important; }\n      [data-ogsc] .ek-h1 div, [data-ogsc] .ek-h2 div, [data-ogsc] .ek-h3 div, [data-ogsc] .ek-h1 h1, [data-ogsc] .ek-h2 h2, [data-ogsc] .ek-h3 h3, [data-ogsc] .ek-value div, [data-ogsc] .ek-price div, [data-ogsc] .ek-code div, [data-ogsc] .ek-wordmark { color: #f9fafb !important; }\n      [data-ogsc] .ek-text div, [data-ogsc] .ek-lead div, [data-ogsc] .ek-text p, [data-ogsc] .ek-lead p, [data-ogsc] .ek-text li, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { color: #e5e7eb !important; }\n      [data-ogsc] .ek-small div, [data-ogsc] .ek-muted div, [data-ogsc] .ek-label div, [data-ogsc] .ek-note { color: #9ca3af !important; }\n      [data-ogsc] .ek-footer-text div, [data-ogsc] .ek-footer-text p, [data-ogsc] a.ek-footer-link { color: #9ca3af !important; }\n      [data-ogsc] a.ek-link, [data-ogsc] .ek-text a, [data-ogsc] .ek-lead a, [data-ogsc] .ek-small a { color: #93c5fd !important; }\n      [data-ogsb] .ek-btn-primary td, [data-ogsb] .ek-btn-primary a, [data-ogsb] .ek-btn-primary p, [data-ogsb] a.ek-vml-btn { background-color: #2563eb !important; }\n      [data-ogsc] .ek-btn-primary td, [data-ogsc] .ek-btn-primary a, [data-ogsc] .ek-btn-primary p, [data-ogsc] a.ek-vml-btn { color: #ffffff !important; }\n      [data-ogsb] .ek-btn-secondary td, [data-ogsb] .ek-btn-secondary a, [data-ogsb] .ek-btn-secondary p { background-color: #1f2937 !important; }\n      [data-ogsc] .ek-btn-secondary td, [data-ogsc] .ek-btn-secondary a, [data-ogsc] .ek-btn-secondary p { color: #93c5fd !important; border-color: #93c5fd !important; }\n      [data-ogsc] .ek-divider p, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { border-color: #374151 !important; }\n      [data-ogsc] .ek-table td.ek-cell-label { color: #9ca3af !important; }\n      [data-ogsc] .ek-table td.ek-cell-value { color: #f9fafb !important; }\n    </style>\n    <meta name=\"color-scheme\" content=\"light dark\">\n      <meta name=\"supported-color-schemes\" content=\"light dark\">\n  </head>\n  \n      <body class=\"ek-page\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n    <div style=\"display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;\">Your items are still saved, with our returns policy below.</div>\n  \n        <div aria-label=\"Your basket is waiting\" aria-roledescription=\"email\" role=\"article\" lang=\"en\" dir=\"ltr\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-header-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-header\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 8px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h3\" style=\"font-size:0px;padding:4px 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:18px;font-weight:600;line-height:22px;text-align:left;color:#111827;\"><span class=\"ek-wordmark\" style=\"font-family: 'Fraunces', 'Georgia', 'Times New Roman', serif; font-size: 18px; font-weight: 600; color: #111827; text-decoration: none;\">{{ store.name }}</span></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h1\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:28px;font-weight:600;line-height:34px;text-align:left;color:#111827;\"><h1 style=\"margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; font-family: inherit; color: inherit;\">Your basket is waiting</h1></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">Hi {{ customer.first_name | default: \"there\" }}, your items are still saved. You can finish your order whenever you are ready.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">We accept returns of unopened items within 30 days of delivery.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-btn-primary\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"border-collapse:separate;line-height:100%;\">\n        <tbody>\n          <tr>\n            <td align=\"center\" bgcolor=\"#1e3a8a\" role=\"presentation\" style=\"border:none;border-radius:6px;cursor:auto;mso-padding-alt:14px 28px;background:#1e3a8a;\" valign=\"middle\">\n              <a href=\"{{ checkout.recovery_url | url }}\" style=\"display:inline-block;background:#1e3a8a;color:#ffffff;font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:0px;margin:0;text-decoration:none;text-transform:none;padding:14px 28px;mso-padding-alt:0px;border-radius:6px;\" target=\"_blank\">\n                Return to checkout\n              </a>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td class=\"ek-spacer\" style=\"font-size:0px;word-break:break-word;\">\n                  \n      <div style=\"height:16px;line-height:16px;\">&#8202;</div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-footer-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#f6f6f7\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-footer\" style=\"background:#f6f6f7;background-color:#f6f6f7;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#f6f6f7;background-color:#f6f6f7;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 16px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\">{{ store.name }}<br>{{ store.postal_address }}</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\"><a class=\"ek-footer-link\" href=\"{{ unsubscribe_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Unsubscribe</a> &nbsp;&middot;&nbsp; <a class=\"ek-footer-link\" href=\"{{ preferences_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Email preferences</a></p></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    \n      </div>\n      </body>\n    \n</html>\n  ",
+      "text": "Hi {{ customer.first_name | default: \"there\" }},\n\nYour items are still saved. You can finish your order whenever you are ready.\n\nWe accept returns of unopened items within 30 days of delivery.\n\nReturn to checkout: {{ checkout.recovery_url | url }}\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}\n"
+    },
+    "em_order_confirmation_1": {
+      "subject": "Order {{ order.number }} confirmed",
+      "html": "<!doctype html>\n<html lang=\"en\" dir=\"ltr\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n  <head>\n    <title>Order {{ order.number }} confirmed</title>\n    <!--[if !mso]><!-->\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <!--<![endif]-->\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <style type=\"text/css\">\n      #outlook a { padding:0; }\n      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%; }\n      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }\n      img { border:0;height:auto;line-height:100%; outline:none;text-decoration:none;-ms-interpolation-mode:bicubic; }\n      p { display:block;margin:13px 0; }\n    </style>\n    <!--[if mso]>\n    <noscript>\n    <xml>\n    <o:OfficeDocumentSettings>\n      <o:AllowPNG/>\n      <o:PixelsPerInch>96</o:PixelsPerInch>\n    </o:OfficeDocumentSettings>\n    </xml>\n    </noscript>\n    <![endif]-->\n    <!--[if lte mso 11]>\n    <style type=\"text/css\">\n      .mj-outlook-group-fix { width:100% !important; }\n    </style>\n    <![endif]-->\n    \n    \n    <style type=\"text/css\">\n      @media only screen and (min-width:480px) {\n        .mj-column-per-100 { width:100% !important; max-width: 100%; }\n      }\n    </style>\n    <style media=\"screen and (min-width:480px)\">\n      .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }\n    </style>\n    \n    \n  \n    \n     \n    <style type=\"text/css\">\n:root { color-scheme: light dark; supported-color-schemes: light dark; }\n      .ek-btn-primary a:hover, .ek-btn-secondary a:hover { opacity: 0.9; }\n      @media (prefers-reduced-motion: no-preference) {\n        .ek-motion-fade { animation: ek-fade 0.6s ease-out both; }\n        @keyframes ek-fade { from { opacity: 0; } to { opacity: 1; } }\n      }\n      @media (prefers-color-scheme: dark) {\n        body, .ek-page { background-color: #111827 !important; }\n        .ek-section, .ek-section-header, .ek-section-tight, .ek-section-letter, .ek-section-cards, .ek-section > table, .ek-section-header > table, .ek-section-tight > table, .ek-section-letter > table, .ek-section-cards > table, .ek-section td, .ek-section-header td, .ek-section-tight td, .ek-section-letter td, .ek-section-cards td { background-color: #1f2937 !important; }\n        .ek-section-footer, .ek-section-footer > table, .ek-section-footer td, .ek-section-band, .ek-section-band > table, .ek-section-band td { background-color: #111827 !important; }\n        .ek-h1 div, .ek-h2 div, .ek-h3 div, .ek-h1 h1, .ek-h2 h2, .ek-h3 h3, .ek-value div, .ek-price div, .ek-code div, .ek-wordmark { color: #f9fafb !important; }\n        .ek-text div, .ek-lead div, .ek-text p, .ek-lead p, .ek-text li, .ek-table td, .ek-table th { color: #e5e7eb !important; }\n        .ek-small div, .ek-muted div, .ek-label div, .ek-note { color: #9ca3af !important; }\n        .ek-footer-text div, .ek-footer-text p, a.ek-footer-link { color: #9ca3af !important; }\n        a.ek-link, .ek-text a, .ek-lead a, .ek-small a { color: #93c5fd !important; }\n        .ek-btn-primary td, .ek-btn-primary a, .ek-btn-primary p, a.ek-vml-btn { background-color: #2563eb !important; color: #ffffff !important; }\n        .ek-btn-secondary td, .ek-btn-secondary a, .ek-btn-secondary p { background-color: #1f2937 !important; color: #93c5fd !important; border-color: #93c5fd !important; }\n        .ek-divider p, .ek-table td, .ek-table th { border-color: #374151 !important; }\n        .ek-table td.ek-cell-label { color: #9ca3af !important; }\n        .ek-table td.ek-cell-value { color: #f9fafb !important; }\n      }\n      [data-ogsb] body, [data-ogsb] .ek-page { background-color: #111827 !important; }\n      [data-ogsb] .ek-section, [data-ogsb] .ek-section-header, [data-ogsb] .ek-section-tight, [data-ogsb] .ek-section-letter, [data-ogsb] .ek-section-cards, [data-ogsb] .ek-section > table, [data-ogsb] .ek-section-header > table, [data-ogsb] .ek-section-tight > table, [data-ogsb] .ek-section-letter > table, [data-ogsb] .ek-section-cards > table, [data-ogsb] .ek-section td, [data-ogsb] .ek-section-header td, [data-ogsb] .ek-section-tight td, [data-ogsb] .ek-section-letter td, [data-ogsb] .ek-section-cards td { background-color: #1f2937 !important; }\n      [data-ogsb] .ek-section-footer, [data-ogsb] .ek-section-footer > table, [data-ogsb] .ek-section-footer td, [data-ogsb] .ek-section-band, [data-ogsb] .ek-section-band > table, [data-ogsb] .ek-section-band td { background-color: #111827 !important; }\n      [data-ogsc] .ek-h1 div, [data-ogsc] .ek-h2 div, [data-ogsc] .ek-h3 div, [data-ogsc] .ek-h1 h1, [data-ogsc] .ek-h2 h2, [data-ogsc] .ek-h3 h3, [data-ogsc] .ek-value div, [data-ogsc] .ek-price div, [data-ogsc] .ek-code div, [data-ogsc] .ek-wordmark { color: #f9fafb !important; }\n      [data-ogsc] .ek-text div, [data-ogsc] .ek-lead div, [data-ogsc] .ek-text p, [data-ogsc] .ek-lead p, [data-ogsc] .ek-text li, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { color: #e5e7eb !important; }\n      [data-ogsc] .ek-small div, [data-ogsc] .ek-muted div, [data-ogsc] .ek-label div, [data-ogsc] .ek-note { color: #9ca3af !important; }\n      [data-ogsc] .ek-footer-text div, [data-ogsc] .ek-footer-text p, [data-ogsc] a.ek-footer-link { color: #9ca3af !important; }\n      [data-ogsc] a.ek-link, [data-ogsc] .ek-text a, [data-ogsc] .ek-lead a, [data-ogsc] .ek-small a { color: #93c5fd !important; }\n      [data-ogsb] .ek-btn-primary td, [data-ogsb] .ek-btn-primary a, [data-ogsb] .ek-btn-primary p, [data-ogsb] a.ek-vml-btn { background-color: #2563eb !important; }\n      [data-ogsc] .ek-btn-primary td, [data-ogsc] .ek-btn-primary a, [data-ogsc] .ek-btn-primary p, [data-ogsc] a.ek-vml-btn { color: #ffffff !important; }\n      [data-ogsb] .ek-btn-secondary td, [data-ogsb] .ek-btn-secondary a, [data-ogsb] .ek-btn-secondary p { background-color: #1f2937 !important; }\n      [data-ogsc] .ek-btn-secondary td, [data-ogsc] .ek-btn-secondary a, [data-ogsc] .ek-btn-secondary p { color: #93c5fd !important; border-color: #93c5fd !important; }\n      [data-ogsc] .ek-divider p, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { border-color: #374151 !important; }\n      [data-ogsc] .ek-table td.ek-cell-label { color: #9ca3af !important; }\n      [data-ogsc] .ek-table td.ek-cell-value { color: #f9fafb !important; }\n    </style>\n    <meta name=\"color-scheme\" content=\"light dark\">\n      <meta name=\"supported-color-schemes\" content=\"light dark\">\n  </head>\n  \n      <body class=\"ek-page\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n    <div style=\"display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;\">A summary of what you ordered and a link to its status.</div>\n  \n        <div aria-label=\"Order {{ order.number }} confirmed\" aria-roledescription=\"email\" role=\"article\" lang=\"en\" dir=\"ltr\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-header-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-header\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 8px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h3\" style=\"font-size:0px;padding:4px 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:18px;font-weight:600;line-height:22px;text-align:left;color:#111827;\"><span class=\"ek-wordmark\" style=\"font-family: 'Fraunces', 'Georgia', 'Times New Roman', serif; font-size: 18px; font-weight: 600; color: #111827; text-decoration: none;\">{{ store.name }}</span></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h1\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:28px;font-weight:600;line-height:34px;text-align:left;color:#111827;\"><h1 style=\"margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; font-family: inherit; color: inherit;\">Thanks for your order</h1></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">Hi {{ customer.first_name | default: \"there\" }}, we have received order {{ order.number }}.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-table\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <table cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\" border=\"0\" style=\"color:#1f2937;font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;line-height:24px;table-layout:auto;width:100%;border:none;\">\n        <tr><td class=\"ek-cell-label\" style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; text-align: left; vertical-align: top; color: #6b7280; padding-right: 16px;\" align=\"left\" valign=\"top\">Order number</td><td class=\"ek-cell-value\" style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; vertical-align: top; color: #111827; font-weight: 600; text-align: right; padding-left: 8px;\" valign=\"top\" align=\"right\">{{ order.number }}</td></tr>\n          <tr><td class=\"ek-cell-label\" style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; text-align: left; vertical-align: top; color: #6b7280; padding-right: 16px;\" align=\"left\" valign=\"top\">Total</td><td class=\"ek-cell-value\" style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; vertical-align: top; color: #111827; font-weight: 600; text-align: right; padding-left: 8px;\" valign=\"top\" align=\"right\">{{ order.total_price | money }}</td></tr>\n      </table>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    {% for item in order.line_items limit: 5 %}\n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-tight-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-tight\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-table\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <table cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\" border=\"0\" style=\"color:#1f2937;font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;line-height:24px;table-layout:auto;width:100%;border:none;\">\n        <tr>\n            <td class=\"ek-cell-thumb\" style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; text-align: left; vertical-align: top; width: 72px;\" width=\"72\" align=\"left\" valign=\"top\"><img class=\"ek-thumb-img\" src=\"{{ item.image_url | url | default: \"https://example-store.test/images/placeholder.png\" }}\" alt width=\"64\" style=\"display: block; border: 0; width: 64px; height: auto; border-radius: 4px;\" height=\"auto\"></td>\n            <td style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; text-align: left; vertical-align: top;\" align=\"left\" valign=\"top\">{{ item.title }}<br><span class=\"ek-note\" style=\"font-size: 14px; line-height: 21px; font-weight: 400; color: #6b7280;\">&times; {{ item.quantity }}</span></td>\n            <td class=\"ek-cell-value\" style=\"padding: 8px 0; border-bottom: 1px solid #e4e5e7; vertical-align: top; color: #111827; font-weight: 600; text-align: right; padding-left: 8px;\" valign=\"top\" align=\"right\">{{ item.price | money }}</td>\n          </tr>\n      </table>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    {% endfor %}\n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-btn-primary\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"border-collapse:separate;line-height:100%;\">\n        <tbody>\n          <tr>\n            <td align=\"center\" bgcolor=\"#1e3a8a\" role=\"presentation\" style=\"border:none;border-radius:6px;cursor:auto;mso-padding-alt:14px 28px;background:#1e3a8a;\" valign=\"middle\">\n              <a href=\"{{ order.status_url | url }}\" style=\"display:inline-block;background:#1e3a8a;color:#ffffff;font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:0px;margin:0;text-decoration:none;text-transform:none;padding:14px 28px;mso-padding-alt:0px;border-radius:6px;\" target=\"_blank\">\n                View your order\n              </a>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td class=\"ek-spacer\" style=\"font-size:0px;word-break:break-word;\">\n                  \n      <div style=\"height:16px;line-height:16px;\">&#8202;</div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-footer-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#f6f6f7\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-footer\" style=\"background:#f6f6f7;background-color:#f6f6f7;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#f6f6f7;background-color:#f6f6f7;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 16px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\">{{ store.name }}</p></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    \n      </div>\n      </body>\n    \n</html>\n  ",
+      "text": "Hi {{ customer.first_name | default: \"there\" }},\n\nWe have received order {{ order.number }}.\n\nTotal: {{ order.total_price | money }}\n\n{% for item in order.line_items limit: 5 %}- {{ item.title }} x {{ item.quantity }}\n{% endfor %}\nView your order: {{ order.status_url | url }}\n\n{{ store.name }}\n"
+    },
+    "em_welcome_series_1": {
+      "subject": "Welcome to {{ store.name }}",
+      "html": "<!doctype html>\n<html lang=\"en\" dir=\"ltr\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n  <head>\n    <title>Welcome to {{ store.name }}</title>\n    <!--[if !mso]><!-->\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <!--<![endif]-->\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <style type=\"text/css\">\n      #outlook a { padding:0; }\n      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%; }\n      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }\n      img { border:0;height:auto;line-height:100%; outline:none;text-decoration:none;-ms-interpolation-mode:bicubic; }\n      p { display:block;margin:13px 0; }\n    </style>\n    <!--[if mso]>\n    <noscript>\n    <xml>\n    <o:OfficeDocumentSettings>\n      <o:AllowPNG/>\n      <o:PixelsPerInch>96</o:PixelsPerInch>\n    </o:OfficeDocumentSettings>\n    </xml>\n    </noscript>\n    <![endif]-->\n    <!--[if lte mso 11]>\n    <style type=\"text/css\">\n      .mj-outlook-group-fix { width:100% !important; }\n    </style>\n    <![endif]-->\n    \n    \n    <style type=\"text/css\">\n      @media only screen and (min-width:480px) {\n        .mj-column-per-100 { width:100% !important; max-width: 100%; }\n      }\n    </style>\n    <style media=\"screen and (min-width:480px)\">\n      .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }\n    </style>\n    \n    \n  \n    \n     \n    <style type=\"text/css\">\n:root { color-scheme: light dark; supported-color-schemes: light dark; }\n      .ek-btn-primary a:hover, .ek-btn-secondary a:hover { opacity: 0.9; }\n      @media (prefers-reduced-motion: no-preference) {\n        .ek-motion-fade { animation: ek-fade 0.6s ease-out both; }\n        @keyframes ek-fade { from { opacity: 0; } to { opacity: 1; } }\n      }\n      @media (prefers-color-scheme: dark) {\n        body, .ek-page { background-color: #111827 !important; }\n        .ek-section, .ek-section-header, .ek-section-tight, .ek-section-letter, .ek-section-cards, .ek-section > table, .ek-section-header > table, .ek-section-tight > table, .ek-section-letter > table, .ek-section-cards > table, .ek-section td, .ek-section-header td, .ek-section-tight td, .ek-section-letter td, .ek-section-cards td { background-color: #1f2937 !important; }\n        .ek-section-footer, .ek-section-footer > table, .ek-section-footer td, .ek-section-band, .ek-section-band > table, .ek-section-band td { background-color: #111827 !important; }\n        .ek-h1 div, .ek-h2 div, .ek-h3 div, .ek-h1 h1, .ek-h2 h2, .ek-h3 h3, .ek-value div, .ek-price div, .ek-code div, .ek-wordmark { color: #f9fafb !important; }\n        .ek-text div, .ek-lead div, .ek-text p, .ek-lead p, .ek-text li, .ek-table td, .ek-table th { color: #e5e7eb !important; }\n        .ek-small div, .ek-muted div, .ek-label div, .ek-note { color: #9ca3af !important; }\n        .ek-footer-text div, .ek-footer-text p, a.ek-footer-link { color: #9ca3af !important; }\n        a.ek-link, .ek-text a, .ek-lead a, .ek-small a { color: #93c5fd !important; }\n        .ek-btn-primary td, .ek-btn-primary a, .ek-btn-primary p, a.ek-vml-btn { background-color: #2563eb !important; color: #ffffff !important; }\n        .ek-btn-secondary td, .ek-btn-secondary a, .ek-btn-secondary p { background-color: #1f2937 !important; color: #93c5fd !important; border-color: #93c5fd !important; }\n        .ek-divider p, .ek-table td, .ek-table th { border-color: #374151 !important; }\n        .ek-table td.ek-cell-label { color: #9ca3af !important; }\n        .ek-table td.ek-cell-value { color: #f9fafb !important; }\n      }\n      [data-ogsb] body, [data-ogsb] .ek-page { background-color: #111827 !important; }\n      [data-ogsb] .ek-section, [data-ogsb] .ek-section-header, [data-ogsb] .ek-section-tight, [data-ogsb] .ek-section-letter, [data-ogsb] .ek-section-cards, [data-ogsb] .ek-section > table, [data-ogsb] .ek-section-header > table, [data-ogsb] .ek-section-tight > table, [data-ogsb] .ek-section-letter > table, [data-ogsb] .ek-section-cards > table, [data-ogsb] .ek-section td, [data-ogsb] .ek-section-header td, [data-ogsb] .ek-section-tight td, [data-ogsb] .ek-section-letter td, [data-ogsb] .ek-section-cards td { background-color: #1f2937 !important; }\n      [data-ogsb] .ek-section-footer, [data-ogsb] .ek-section-footer > table, [data-ogsb] .ek-section-footer td, [data-ogsb] .ek-section-band, [data-ogsb] .ek-section-band > table, [data-ogsb] .ek-section-band td { background-color: #111827 !important; }\n      [data-ogsc] .ek-h1 div, [data-ogsc] .ek-h2 div, [data-ogsc] .ek-h3 div, [data-ogsc] .ek-h1 h1, [data-ogsc] .ek-h2 h2, [data-ogsc] .ek-h3 h3, [data-ogsc] .ek-value div, [data-ogsc] .ek-price div, [data-ogsc] .ek-code div, [data-ogsc] .ek-wordmark { color: #f9fafb !important; }\n      [data-ogsc] .ek-text div, [data-ogsc] .ek-lead div, [data-ogsc] .ek-text p, [data-ogsc] .ek-lead p, [data-ogsc] .ek-text li, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { color: #e5e7eb !important; }\n      [data-ogsc] .ek-small div, [data-ogsc] .ek-muted div, [data-ogsc] .ek-label div, [data-ogsc] .ek-note { color: #9ca3af !important; }\n      [data-ogsc] .ek-footer-text div, [data-ogsc] .ek-footer-text p, [data-ogsc] a.ek-footer-link { color: #9ca3af !important; }\n      [data-ogsc] a.ek-link, [data-ogsc] .ek-text a, [data-ogsc] .ek-lead a, [data-ogsc] .ek-small a { color: #93c5fd !important; }\n      [data-ogsb] .ek-btn-primary td, [data-ogsb] .ek-btn-primary a, [data-ogsb] .ek-btn-primary p, [data-ogsb] a.ek-vml-btn { background-color: #2563eb !important; }\n      [data-ogsc] .ek-btn-primary td, [data-ogsc] .ek-btn-primary a, [data-ogsc] .ek-btn-primary p, [data-ogsc] a.ek-vml-btn { color: #ffffff !important; }\n      [data-ogsb] .ek-btn-secondary td, [data-ogsb] .ek-btn-secondary a, [data-ogsb] .ek-btn-secondary p { background-color: #1f2937 !important; }\n      [data-ogsc] .ek-btn-secondary td, [data-ogsc] .ek-btn-secondary a, [data-ogsc] .ek-btn-secondary p { color: #93c5fd !important; border-color: #93c5fd !important; }\n      [data-ogsc] .ek-divider p, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { border-color: #374151 !important; }\n      [data-ogsc] .ek-table td.ek-cell-label { color: #9ca3af !important; }\n      [data-ogsc] .ek-table td.ek-cell-value { color: #f9fafb !important; }\n    </style>\n    <meta name=\"color-scheme\" content=\"light dark\">\n      <meta name=\"supported-color-schemes\" content=\"light dark\">\n  </head>\n  \n      <body class=\"ek-page\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n    <div style=\"display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;\">Thanks for signing up. Here is what to expect from our emails.</div>\n  \n        <div aria-label=\"Welcome to {{ store.name }}\" aria-roledescription=\"email\" role=\"article\" lang=\"en\" dir=\"ltr\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-header-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-header\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 8px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h3\" style=\"font-size:0px;padding:4px 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:18px;font-weight:600;line-height:22px;text-align:left;color:#111827;\"><span class=\"ek-wordmark\" style=\"font-family: 'Fraunces', 'Georgia', 'Times New Roman', serif; font-size: 18px; font-weight: 600; color: #111827; text-decoration: none;\">{{ store.name }}</span></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h1\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:28px;font-weight:600;line-height:34px;text-align:left;color:#111827;\"><h1 style=\"margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; font-family: inherit; color: inherit;\">Welcome</h1></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">Hi {{ customer.first_name | default: \"there\" }}, thanks for signing up.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">We will follow this with two short notes: one on how an order reaches you, and one on what to do if something is not right.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-btn-primary\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"border-collapse:separate;line-height:100%;\">\n        <tbody>\n          <tr>\n            <td align=\"center\" bgcolor=\"#1e3a8a\" role=\"presentation\" style=\"border:none;border-radius:6px;cursor:auto;mso-padding-alt:14px 28px;background:#1e3a8a;\" valign=\"middle\">\n              <a href=\"{{ store.url | url }}\" style=\"display:inline-block;background:#1e3a8a;color:#ffffff;font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:0px;margin:0;text-decoration:none;text-transform:none;padding:14px 28px;mso-padding-alt:0px;border-radius:6px;\" target=\"_blank\">\n                Visit the store\n              </a>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td class=\"ek-spacer\" style=\"font-size:0px;word-break:break-word;\">\n                  \n      <div style=\"height:16px;line-height:16px;\">&#8202;</div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-footer-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#f6f6f7\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-footer\" style=\"background:#f6f6f7;background-color:#f6f6f7;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#f6f6f7;background-color:#f6f6f7;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 16px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\">{{ store.name }}<br>{{ store.postal_address }}</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\"><a class=\"ek-footer-link\" href=\"{{ unsubscribe_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Unsubscribe</a> &nbsp;&middot;&nbsp; <a class=\"ek-footer-link\" href=\"{{ preferences_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Email preferences</a></p></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    \n      </div>\n      </body>\n    \n</html>\n  ",
+      "text": "Hi {{ customer.first_name | default: \"there\" }},\n\nThanks for signing up.\n\nWe will follow this with two short notes: one on how an order reaches you, and\none on what to do if something is not right.\n\nVisit the store: {{ store.url | url }}\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}\n"
+    },
+    "em_welcome_series_2": {
+      "subject": "How your order reaches you",
+      "html": "<!doctype html>\n<html lang=\"en\" dir=\"ltr\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n  <head>\n    <title>How your order reaches you</title>\n    <!--[if !mso]><!-->\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <!--<![endif]-->\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <style type=\"text/css\">\n      #outlook a { padding:0; }\n      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%; }\n      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }\n      img { border:0;height:auto;line-height:100%; outline:none;text-decoration:none;-ms-interpolation-mode:bicubic; }\n      p { display:block;margin:13px 0; }\n    </style>\n    <!--[if mso]>\n    <noscript>\n    <xml>\n    <o:OfficeDocumentSettings>\n      <o:AllowPNG/>\n      <o:PixelsPerInch>96</o:PixelsPerInch>\n    </o:OfficeDocumentSettings>\n    </xml>\n    </noscript>\n    <![endif]-->\n    <!--[if lte mso 11]>\n    <style type=\"text/css\">\n      .mj-outlook-group-fix { width:100% !important; }\n    </style>\n    <![endif]-->\n    \n    \n    <style type=\"text/css\">\n      @media only screen and (min-width:480px) {\n        .mj-column-per-100 { width:100% !important; max-width: 100%; }\n      }\n    </style>\n    <style media=\"screen and (min-width:480px)\">\n      .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }\n    </style>\n    \n    \n  \n    \n     \n    <style type=\"text/css\">\n:root { color-scheme: light dark; supported-color-schemes: light dark; }\n      .ek-btn-primary a:hover, .ek-btn-secondary a:hover { opacity: 0.9; }\n      @media (prefers-reduced-motion: no-preference) {\n        .ek-motion-fade { animation: ek-fade 0.6s ease-out both; }\n        @keyframes ek-fade { from { opacity: 0; } to { opacity: 1; } }\n      }\n      @media (prefers-color-scheme: dark) {\n        body, .ek-page { background-color: #111827 !important; }\n        .ek-section, .ek-section-header, .ek-section-tight, .ek-section-letter, .ek-section-cards, .ek-section > table, .ek-section-header > table, .ek-section-tight > table, .ek-section-letter > table, .ek-section-cards > table, .ek-section td, .ek-section-header td, .ek-section-tight td, .ek-section-letter td, .ek-section-cards td { background-color: #1f2937 !important; }\n        .ek-section-footer, .ek-section-footer > table, .ek-section-footer td, .ek-section-band, .ek-section-band > table, .ek-section-band td { background-color: #111827 !important; }\n        .ek-h1 div, .ek-h2 div, .ek-h3 div, .ek-h1 h1, .ek-h2 h2, .ek-h3 h3, .ek-value div, .ek-price div, .ek-code div, .ek-wordmark { color: #f9fafb !important; }\n        .ek-text div, .ek-lead div, .ek-text p, .ek-lead p, .ek-text li, .ek-table td, .ek-table th { color: #e5e7eb !important; }\n        .ek-small div, .ek-muted div, .ek-label div, .ek-note { color: #9ca3af !important; }\n        .ek-footer-text div, .ek-footer-text p, a.ek-footer-link { color: #9ca3af !important; }\n        a.ek-link, .ek-text a, .ek-lead a, .ek-small a { color: #93c5fd !important; }\n        .ek-btn-primary td, .ek-btn-primary a, .ek-btn-primary p, a.ek-vml-btn { background-color: #2563eb !important; color: #ffffff !important; }\n        .ek-btn-secondary td, .ek-btn-secondary a, .ek-btn-secondary p { background-color: #1f2937 !important; color: #93c5fd !important; border-color: #93c5fd !important; }\n        .ek-divider p, .ek-table td, .ek-table th { border-color: #374151 !important; }\n        .ek-table td.ek-cell-label { color: #9ca3af !important; }\n        .ek-table td.ek-cell-value { color: #f9fafb !important; }\n      }\n      [data-ogsb] body, [data-ogsb] .ek-page { background-color: #111827 !important; }\n      [data-ogsb] .ek-section, [data-ogsb] .ek-section-header, [data-ogsb] .ek-section-tight, [data-ogsb] .ek-section-letter, [data-ogsb] .ek-section-cards, [data-ogsb] .ek-section > table, [data-ogsb] .ek-section-header > table, [data-ogsb] .ek-section-tight > table, [data-ogsb] .ek-section-letter > table, [data-ogsb] .ek-section-cards > table, [data-ogsb] .ek-section td, [data-ogsb] .ek-section-header td, [data-ogsb] .ek-section-tight td, [data-ogsb] .ek-section-letter td, [data-ogsb] .ek-section-cards td { background-color: #1f2937 !important; }\n      [data-ogsb] .ek-section-footer, [data-ogsb] .ek-section-footer > table, [data-ogsb] .ek-section-footer td, [data-ogsb] .ek-section-band, [data-ogsb] .ek-section-band > table, [data-ogsb] .ek-section-band td { background-color: #111827 !important; }\n      [data-ogsc] .ek-h1 div, [data-ogsc] .ek-h2 div, [data-ogsc] .ek-h3 div, [data-ogsc] .ek-h1 h1, [data-ogsc] .ek-h2 h2, [data-ogsc] .ek-h3 h3, [data-ogsc] .ek-value div, [data-ogsc] .ek-price div, [data-ogsc] .ek-code div, [data-ogsc] .ek-wordmark { color: #f9fafb !important; }\n      [data-ogsc] .ek-text div, [data-ogsc] .ek-lead div, [data-ogsc] .ek-text p, [data-ogsc] .ek-lead p, [data-ogsc] .ek-text li, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { color: #e5e7eb !important; }\n      [data-ogsc] .ek-small div, [data-ogsc] .ek-muted div, [data-ogsc] .ek-label div, [data-ogsc] .ek-note { color: #9ca3af !important; }\n      [data-ogsc] .ek-footer-text div, [data-ogsc] .ek-footer-text p, [data-ogsc] a.ek-footer-link { color: #9ca3af !important; }\n      [data-ogsc] a.ek-link, [data-ogsc] .ek-text a, [data-ogsc] .ek-lead a, [data-ogsc] .ek-small a { color: #93c5fd !important; }\n      [data-ogsb] .ek-btn-primary td, [data-ogsb] .ek-btn-primary a, [data-ogsb] .ek-btn-primary p, [data-ogsb] a.ek-vml-btn { background-color: #2563eb !important; }\n      [data-ogsc] .ek-btn-primary td, [data-ogsc] .ek-btn-primary a, [data-ogsc] .ek-btn-primary p, [data-ogsc] a.ek-vml-btn { color: #ffffff !important; }\n      [data-ogsb] .ek-btn-secondary td, [data-ogsb] .ek-btn-secondary a, [data-ogsb] .ek-btn-secondary p { background-color: #1f2937 !important; }\n      [data-ogsc] .ek-btn-secondary td, [data-ogsc] .ek-btn-secondary a, [data-ogsc] .ek-btn-secondary p { color: #93c5fd !important; border-color: #93c5fd !important; }\n      [data-ogsc] .ek-divider p, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { border-color: #374151 !important; }\n      [data-ogsc] .ek-table td.ek-cell-label { color: #9ca3af !important; }\n      [data-ogsc] .ek-table td.ek-cell-value { color: #f9fafb !important; }\n    </style>\n    <meta name=\"color-scheme\" content=\"light dark\">\n      <meta name=\"supported-color-schemes\" content=\"light dark\">\n  </head>\n  \n      <body class=\"ek-page\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n    <div style=\"display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;\">When we roast, when we ship, and how long delivery takes.</div>\n  \n        <div aria-label=\"How your order reaches you\" aria-roledescription=\"email\" role=\"article\" lang=\"en\" dir=\"ltr\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-header-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-header\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 8px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h3\" style=\"font-size:0px;padding:4px 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:18px;font-weight:600;line-height:22px;text-align:left;color:#111827;\"><span class=\"ek-wordmark\" style=\"font-family: 'Fraunces', 'Georgia', 'Times New Roman', serif; font-size: 18px; font-weight: 600; color: #111827; text-decoration: none;\">{{ store.name }}</span></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h1\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:28px;font-weight:600;line-height:34px;text-align:left;color:#111827;\"><h1 style=\"margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; font-family: inherit; color: inherit;\">How your order reaches you</h1></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">Hi {{ customer.first_name | default: \"there\" }}, here is what happens after you order.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">Orders are roasted and shipped within 2 business days.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">Standard delivery within the contiguous United States takes 3 to 5 business days after dispatch.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-btn-primary\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"border-collapse:separate;line-height:100%;\">\n        <tbody>\n          <tr>\n            <td align=\"center\" bgcolor=\"#1e3a8a\" role=\"presentation\" style=\"border:none;border-radius:6px;cursor:auto;mso-padding-alt:14px 28px;background:#1e3a8a;\" valign=\"middle\">\n              <a href=\"{{ store.url | url }}\" style=\"display:inline-block;background:#1e3a8a;color:#ffffff;font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:0px;margin:0;text-decoration:none;text-transform:none;padding:14px 28px;mso-padding-alt:0px;border-radius:6px;\" target=\"_blank\">\n                Browse the coffee\n              </a>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td class=\"ek-spacer\" style=\"font-size:0px;word-break:break-word;\">\n                  \n      <div style=\"height:16px;line-height:16px;\">&#8202;</div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-footer-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#f6f6f7\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-footer\" style=\"background:#f6f6f7;background-color:#f6f6f7;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#f6f6f7;background-color:#f6f6f7;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 16px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\">{{ store.name }}<br>{{ store.postal_address }}</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\"><a class=\"ek-footer-link\" href=\"{{ unsubscribe_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Unsubscribe</a> &nbsp;&middot;&nbsp; <a class=\"ek-footer-link\" href=\"{{ preferences_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Email preferences</a></p></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    \n      </div>\n      </body>\n    \n</html>\n  ",
+      "text": "Hi {{ customer.first_name | default: \"there\" }},\n\nHere is what happens after you order.\n\nOrders are roasted and shipped within 2 business days.\n\nStandard delivery within the contiguous United States takes 3 to 5 business\ndays after dispatch.\n\nBrowse the coffee: {{ store.url | url }}\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}\n"
+    },
+    "em_welcome_series_3": {
+      "subject": "If something is not right",
+      "html": "<!doctype html>\n<html lang=\"en\" dir=\"ltr\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n  <head>\n    <title>If something is not right</title>\n    <!--[if !mso]><!-->\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <!--<![endif]-->\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <style type=\"text/css\">\n      #outlook a { padding:0; }\n      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%; }\n      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }\n      img { border:0;height:auto;line-height:100%; outline:none;text-decoration:none;-ms-interpolation-mode:bicubic; }\n      p { display:block;margin:13px 0; }\n    </style>\n    <!--[if mso]>\n    <noscript>\n    <xml>\n    <o:OfficeDocumentSettings>\n      <o:AllowPNG/>\n      <o:PixelsPerInch>96</o:PixelsPerInch>\n    </o:OfficeDocumentSettings>\n    </xml>\n    </noscript>\n    <![endif]-->\n    <!--[if lte mso 11]>\n    <style type=\"text/css\">\n      .mj-outlook-group-fix { width:100% !important; }\n    </style>\n    <![endif]-->\n    \n    \n    <style type=\"text/css\">\n      @media only screen and (min-width:480px) {\n        .mj-column-per-100 { width:100% !important; max-width: 100%; }\n      }\n    </style>\n    <style media=\"screen and (min-width:480px)\">\n      .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }\n    </style>\n    \n    \n  \n    \n     \n    <style type=\"text/css\">\n:root { color-scheme: light dark; supported-color-schemes: light dark; }\n      .ek-btn-primary a:hover, .ek-btn-secondary a:hover { opacity: 0.9; }\n      @media (prefers-reduced-motion: no-preference) {\n        .ek-motion-fade { animation: ek-fade 0.6s ease-out both; }\n        @keyframes ek-fade { from { opacity: 0; } to { opacity: 1; } }\n      }\n      @media (prefers-color-scheme: dark) {\n        body, .ek-page { background-color: #111827 !important; }\n        .ek-section, .ek-section-header, .ek-section-tight, .ek-section-letter, .ek-section-cards, .ek-section > table, .ek-section-header > table, .ek-section-tight > table, .ek-section-letter > table, .ek-section-cards > table, .ek-section td, .ek-section-header td, .ek-section-tight td, .ek-section-letter td, .ek-section-cards td { background-color: #1f2937 !important; }\n        .ek-section-footer, .ek-section-footer > table, .ek-section-footer td, .ek-section-band, .ek-section-band > table, .ek-section-band td { background-color: #111827 !important; }\n        .ek-h1 div, .ek-h2 div, .ek-h3 div, .ek-h1 h1, .ek-h2 h2, .ek-h3 h3, .ek-value div, .ek-price div, .ek-code div, .ek-wordmark { color: #f9fafb !important; }\n        .ek-text div, .ek-lead div, .ek-text p, .ek-lead p, .ek-text li, .ek-table td, .ek-table th { color: #e5e7eb !important; }\n        .ek-small div, .ek-muted div, .ek-label div, .ek-note { color: #9ca3af !important; }\n        .ek-footer-text div, .ek-footer-text p, a.ek-footer-link { color: #9ca3af !important; }\n        a.ek-link, .ek-text a, .ek-lead a, .ek-small a { color: #93c5fd !important; }\n        .ek-btn-primary td, .ek-btn-primary a, .ek-btn-primary p, a.ek-vml-btn { background-color: #2563eb !important; color: #ffffff !important; }\n        .ek-btn-secondary td, .ek-btn-secondary a, .ek-btn-secondary p { background-color: #1f2937 !important; color: #93c5fd !important; border-color: #93c5fd !important; }\n        .ek-divider p, .ek-table td, .ek-table th { border-color: #374151 !important; }\n        .ek-table td.ek-cell-label { color: #9ca3af !important; }\n        .ek-table td.ek-cell-value { color: #f9fafb !important; }\n      }\n      [data-ogsb] body, [data-ogsb] .ek-page { background-color: #111827 !important; }\n      [data-ogsb] .ek-section, [data-ogsb] .ek-section-header, [data-ogsb] .ek-section-tight, [data-ogsb] .ek-section-letter, [data-ogsb] .ek-section-cards, [data-ogsb] .ek-section > table, [data-ogsb] .ek-section-header > table, [data-ogsb] .ek-section-tight > table, [data-ogsb] .ek-section-letter > table, [data-ogsb] .ek-section-cards > table, [data-ogsb] .ek-section td, [data-ogsb] .ek-section-header td, [data-ogsb] .ek-section-tight td, [data-ogsb] .ek-section-letter td, [data-ogsb] .ek-section-cards td { background-color: #1f2937 !important; }\n      [data-ogsb] .ek-section-footer, [data-ogsb] .ek-section-footer > table, [data-ogsb] .ek-section-footer td, [data-ogsb] .ek-section-band, [data-ogsb] .ek-section-band > table, [data-ogsb] .ek-section-band td { background-color: #111827 !important; }\n      [data-ogsc] .ek-h1 div, [data-ogsc] .ek-h2 div, [data-ogsc] .ek-h3 div, [data-ogsc] .ek-h1 h1, [data-ogsc] .ek-h2 h2, [data-ogsc] .ek-h3 h3, [data-ogsc] .ek-value div, [data-ogsc] .ek-price div, [data-ogsc] .ek-code div, [data-ogsc] .ek-wordmark { color: #f9fafb !important; }\n      [data-ogsc] .ek-text div, [data-ogsc] .ek-lead div, [data-ogsc] .ek-text p, [data-ogsc] .ek-lead p, [data-ogsc] .ek-text li, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { color: #e5e7eb !important; }\n      [data-ogsc] .ek-small div, [data-ogsc] .ek-muted div, [data-ogsc] .ek-label div, [data-ogsc] .ek-note { color: #9ca3af !important; }\n      [data-ogsc] .ek-footer-text div, [data-ogsc] .ek-footer-text p, [data-ogsc] a.ek-footer-link { color: #9ca3af !important; }\n      [data-ogsc] a.ek-link, [data-ogsc] .ek-text a, [data-ogsc] .ek-lead a, [data-ogsc] .ek-small a { color: #93c5fd !important; }\n      [data-ogsb] .ek-btn-primary td, [data-ogsb] .ek-btn-primary a, [data-ogsb] .ek-btn-primary p, [data-ogsb] a.ek-vml-btn { background-color: #2563eb !important; }\n      [data-ogsc] .ek-btn-primary td, [data-ogsc] .ek-btn-primary a, [data-ogsc] .ek-btn-primary p, [data-ogsc] a.ek-vml-btn { color: #ffffff !important; }\n      [data-ogsb] .ek-btn-secondary td, [data-ogsb] .ek-btn-secondary a, [data-ogsb] .ek-btn-secondary p { background-color: #1f2937 !important; }\n      [data-ogsc] .ek-btn-secondary td, [data-ogsc] .ek-btn-secondary a, [data-ogsc] .ek-btn-secondary p { color: #93c5fd !important; border-color: #93c5fd !important; }\n      [data-ogsc] .ek-divider p, [data-ogsc] .ek-table td, [data-ogsc] .ek-table th { border-color: #374151 !important; }\n      [data-ogsc] .ek-table td.ek-cell-label { color: #9ca3af !important; }\n      [data-ogsc] .ek-table td.ek-cell-value { color: #f9fafb !important; }\n    </style>\n    <meta name=\"color-scheme\" content=\"light dark\">\n      <meta name=\"supported-color-schemes\" content=\"light dark\">\n  </head>\n  \n      <body class=\"ek-page\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n    <div style=\"display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;\">Our returns policy in plain words, and how to reach us.</div>\n  \n        <div aria-label=\"If something is not right\" aria-roledescription=\"email\" role=\"article\" lang=\"en\" dir=\"ltr\" style=\"word-spacing:normal;background-color:#f3f4f6;\">\n        \n      \n      <!--[if mso | IE]><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-header-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-header\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 8px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h3\" style=\"font-size:0px;padding:4px 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:18px;font-weight:600;line-height:22px;text-align:left;color:#111827;\"><span class=\"ek-wordmark\" style=\"font-family: 'Fraunces', 'Georgia', 'Times New Roman', serif; font-size: 18px; font-weight: 600; color: #111827; text-decoration: none;\">{{ store.name }}</span></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#ffffff\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section\" style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:0 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-h1\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Fraunces', 'Georgia', 'Times New Roman', serif;font-size:28px;font-weight:600;line-height:34px;text-align:left;color:#111827;\"><h1 style=\"margin: 0; font-size: inherit; line-height: inherit; font-weight: inherit; font-family: inherit; color: inherit;\">If something is not right</h1></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">Hi {{ customer.first_name | default: \"there\" }}, a last note before we leave you to it.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">We accept returns of unopened items within 30 days of delivery. Opened coffee cannot be returned.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-text\" style=\"font-size:0px;padding:0 0 16px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:400;line-height:24px;text-align:left;color:#1f2937;\"><p style=\"margin: 0;\">To reach us, email support@northwind-coffee.test.</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-btn-primary\" style=\"font-size:0px;padding:8px 0 16px 0;word-break:break-word;\">\n                  \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"border-collapse:separate;line-height:100%;\">\n        <tbody>\n          <tr>\n            <td align=\"center\" bgcolor=\"#1e3a8a\" role=\"presentation\" style=\"border:none;border-radius:6px;cursor:auto;mso-padding-alt:14px 28px;background:#1e3a8a;\" valign=\"middle\">\n              <a href=\"{{ store.url | url }}\" style=\"display:inline-block;background:#1e3a8a;color:#ffffff;font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:16px;font-weight:600;line-height:120%;letter-spacing:0px;margin:0;text-decoration:none;text-transform:none;padding:14px 28px;mso-padding-alt:0px;border-radius:6px;\" target=\"_blank\">\n                Visit the store\n              </a>\n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td class=\"ek-spacer\" style=\"font-size:0px;word-break:break-word;\">\n                  \n      <div style=\"height:16px;line-height:16px;\">&#8202;</div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" class=\"ek-section-footer-outlook\" role=\"presentation\" style=\"width:600px;\" width=\"600\" bgcolor=\"#f6f6f7\" ><tr><td style=\"line-height:0px;font-size:0px;mso-line-height-rule:exactly;\"><![endif]-->\n    \n      \n      <div class=\"ek-section-footer\" style=\"background:#f6f6f7;background-color:#f6f6f7;margin:0px auto;max-width:600px;\">\n        \n        <table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#f6f6f7;background-color:#f6f6f7;width:100%;\">\n          <tbody>\n            <tr>\n              <td style=\"direction:ltr;font-size:0px;padding:24px 24px 16px 24px;text-align:center;\">\n                <!--[if mso | IE]><table role=\"presentation\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tr><td class=\"\" style=\"vertical-align:top;width:552px;\" ><![endif]-->\n            \n      <div class=\"mj-column-per-100 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\">\n        \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" width=\"100%\">\n        <tbody>\n          <tr>\n            <td style=\"vertical-align:top;padding:0;\">\n              \n      <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style width=\"100%\">\n        <tbody>\n          \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\">{{ store.name }}<br>{{ store.postal_address }}</p></div>\n    \n                </td>\n              </tr>\n            \n              <tr>\n                <td align=\"left\" class=\"ek-footer-text\" style=\"font-size:0px;padding:0 0 8px 0;word-break:break-word;\">\n                  \n      <div style=\"font-family:'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;font-size:14px;font-weight:400;line-height:21px;text-align:left;color:#3f4854;\"><p style=\"margin: 0;\"><a class=\"ek-footer-link\" href=\"{{ unsubscribe_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Unsubscribe</a> &nbsp;&middot;&nbsp; <a class=\"ek-footer-link\" href=\"{{ preferences_url | url }}\" style=\"color: #3f4854; text-decoration: underline;\">Email preferences</a></p></div>\n    \n                </td>\n              </tr>\n            \n        </tbody>\n      </table>\n    \n            </td>\n          </tr>\n        </tbody>\n      </table>\n    \n      </div>\n    \n          <!--[if mso | IE]></td></tr></table><![endif]-->\n              </td>\n            </tr>\n          </tbody>\n        </table>\n        \n      </div>\n    \n      \n      <!--[if mso | IE]></td></tr></table><![endif]-->\n    \n    \n      </div>\n      </body>\n    \n</html>\n  ",
+      "text": "Hi {{ customer.first_name | default: \"there\" }},\n\nA last note before we leave you to it.\n\nWe accept returns of unopened items within 30 days of delivery. Opened coffee\ncannot be returned.\n\nTo reach us, email support@northwind-coffee.test.\n\nVisit the store: {{ store.url | url }}\n\n{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}\n"
+    }
+  }
+}

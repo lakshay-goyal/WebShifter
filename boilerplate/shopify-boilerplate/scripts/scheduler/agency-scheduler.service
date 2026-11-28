@@ -1,0 +1,27 @@
+# Agency scheduler as a systemd service (alternative to the crontab example).
+# A single long-running process runs the built-in schedule (`--loop`): email and WhatsApp
+# every minute, Pinterest events every 15 minutes, rollup daily 02:30 UTC, derive daily
+# 03:10 UTC. It never overlaps a job with itself and keeps going after a failed call.
+# agency-scheduler.timer only (re)starts this service at boot and after a crash window.
+#
+# Install:
+#   sudo install -m 0644 agency-scheduler.service agency-scheduler.timer /etc/systemd/system/
+#   sudo install -m 0600 /dev/null /etc/agency/scheduler.env   # then fill the three variables
+#   sudo systemctl daemon-reload && sudo systemctl enable --now agency-scheduler.timer
+[Unit]
+Description=Agency worker scheduler (email, WhatsApp, Pinterest events, rollup)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agency
+EnvironmentFile=/etc/agency/scheduler.env
+WorkingDirectory=/srv/client
+ExecStart=/usr/bin/env node scripts/agency-scheduler.mjs --loop
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

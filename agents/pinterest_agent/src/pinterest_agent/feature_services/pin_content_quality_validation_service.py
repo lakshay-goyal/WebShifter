@@ -3,9 +3,7 @@
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pinterest_agent.domain_models.merchant_catalog_models import calculate_record_digest
-from pinterest_agent.feature_services.grounded_pin_draft_creation_service import (
-    GroundedPinDraftCreationService,
-)
+from pinterest_agent.feature_services.pin_copy_template_catalog import PinCopyTemplateCatalog
 
 
 class PinContentQualityValidationService:
@@ -41,14 +39,36 @@ class PinContentQualityValidationService:
         if not set(draft.selected_fact_keys).issubset(product.verified_facts):
             raise ValueError("Pin refers to unknown product fact keys")
         facts = " ".join(product.verified_facts[key] for key in draft.selected_fact_keys)
-        intro = GroundedPinDraftCreationService.FORMAT_INTRODUCTION[draft.creative_format]
-        expected_description = (
-            f"{intro}: {product.title}. {facts} Theme: {draft.selected_keyword}. "
-            f"View current product details at {merchant.brand_name}."
-        ).strip()
+        expected_description = PinCopyTemplateCatalog.render_description(
+            draft.copy_locale,
+            draft.creative_format,
+            product.title,
+            facts,
+            draft.selected_keyword,
+            merchant.brand_name,
+        )
         if draft.description != expected_description:
             raise ValueError("Pin description includes unverified or modified text")
-        if draft.alt_text != f"Merchant-provided photograph of {product.title}.":
+        if draft.alt_text != PinCopyTemplateCatalog.render_alt_text(
+            draft.copy_locale, product.title, draft.creative_variant
+        ):
             raise ValueError("Pin alt text includes unverified or modified text")
-        if draft.image_width != product.image_width or draft.image_height != product.image_height:
+        if draft.creative_variant == "source" and (
+            draft.image_width != product.image_width or draft.image_height != product.image_height
+        ):
             raise ValueError("Pin image dimensions differ from merchant evidence")
+
+    @staticmethod
+    def read_verified_creative_bytes(creative_root, draft) -> bytes | None:
+        """Return rendered creative bytes only when they still match the approved digest."""
+        import hashlib
+
+        if draft.creative_variant == "source":
+            return None
+        target = (creative_root / draft.creative_path).resolve()
+        if target.parent != (creative_root / "creatives").resolve() or not target.is_file():
+            raise ValueError("Approved creative file is unavailable")
+        content = target.read_bytes()
+        if hashlib.sha256(content).hexdigest() != draft.creative_sha256:
+            raise ValueError("Approved creative file changed after approval")
+        return content

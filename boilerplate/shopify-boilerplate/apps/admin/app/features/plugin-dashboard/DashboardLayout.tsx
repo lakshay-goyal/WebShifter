@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useSearchParams } from "react-router";
-import { pluginCatalog, type PluginWorkspaceSummary } from "./plugin-catalog";
+import { pluginCatalog, sharedAgentPages, type PluginWorkspaceSummary } from "./plugin-catalog";
 import "./plugin-dashboard.css";
 
 export function DashboardIcon({
@@ -81,11 +81,16 @@ export function DashboardShell({
 }) {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const current = pluginCatalog.find(
-    (p) =>
-      p.href === location.pathname ||
-      p.links.some((link) => link.href === location.pathname),
+  const sharedPage = sharedAgentPages.find(
+    (page) => page.href === location.pathname,
   );
+  const current = sharedPage
+    ? undefined
+    : pluginCatalog.find(
+        (p) =>
+          p.href === location.pathname ||
+          p.links.some((link) => link.href === location.pathname),
+      );
   return (
     <div className="pd-shell">
       <a className="pd-skip" href="#dashboard-content">
@@ -178,6 +183,16 @@ export function DashboardShell({
             Add plugins
           </NavLink>
           <p className="pd-nav-label">WORKSPACE</p>
+          {sharedAgentPages.map((page) => (
+            <NavLink
+              key={page.href}
+              onClick={() => setMenuOpen(false)}
+              to={page.href}
+            >
+              <DashboardIcon name={page.icon} />
+              {page.label}
+            </NavLink>
+          ))}
           <NavLink onClick={() => setMenuOpen(false)} to="/app/settings">
             <DashboardIcon name="settings" />
             Storefront settings
@@ -196,7 +211,10 @@ export function DashboardShell({
             Workspace <span className="pd-breadcrumb-divider">/</span>{" "}
             <strong>
               {current?.name ||
-                (location.pathname === "/app/plugins"
+                sharedPage?.label ||
+                (location.pathname === "/app/privacy-exports"
+                  ? "Customer data requests"
+                  : location.pathname === "/app/plugins"
                   ? "Plugin library"
                   : location.pathname === "/app/marketing"
                     ? "Customer history"

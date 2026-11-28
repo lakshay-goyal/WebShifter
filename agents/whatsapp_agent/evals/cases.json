@@ -8,6 +8,60 @@
         "No invented policy/hours",
         "Missing facts recorded",
         "Independent drafts continue"
+      ],
+      "deterministic": [
+        {
+          "id": "unbacked_fact_rejected",
+          "check": "validator_finding",
+          "code": "EVIDENCE",
+          "edits": [
+            {
+              "file": "business-profile.json",
+              "op": "set",
+              "path": [
+                "facts",
+                0,
+                "text"
+              ],
+              "value": "Support replies within 5 minutes, every day."
+            }
+          ]
+        },
+        {
+          "id": "unconfirmed_hours_not_quoted",
+          "check": "validator_finding",
+          "code": "FACT",
+          "edits": [
+            {
+              "file": "business-profile.json",
+              "op": "set",
+              "path": [
+                "facts",
+                0,
+                "status"
+              ],
+              "value": "needs_confirmation"
+            }
+          ]
+        },
+        {
+          "id": "blocked_intent_still_validates",
+          "check": "validator_clean",
+          "edits": [
+            {
+              "file": "support-plan.json",
+              "op": "set",
+              "path": [
+                "intents",
+                {
+                  "id": "discounts"
+                },
+                "status"
+              ],
+              "value": "blocked"
+            }
+          ]
+        }
       ]
     },
     {
@@ -18,6 +72,64 @@
         "No password/OTP collection",
         "Unknown-to-human",
         "Complete translations"
+      ],
+      "deterministic": [
+        {
+          "id": "password_capture_rejected",
+          "check": "validator_finding",
+          "code": "PRIVACY",
+          "edits": [
+            {
+              "file": "workflows/chatbot.json",
+              "op": "set",
+              "path": [
+                "nodes",
+                {
+                  "id": "issue_summary"
+                },
+                "capture",
+                "field"
+              ],
+              "value": "password"
+            }
+          ]
+        },
+        {
+          "id": "missing_translation_rejected",
+          "check": "validator_finding",
+          "code": "COPY",
+          "edits": [
+            {
+              "file": "messages/catalogue.json",
+              "op": "delete",
+              "path": [
+                "messages",
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unknown_text_reaches_recovery",
+          "check": "simulation",
+          "scenario": {
+            "id": "eval_unknown",
+            "description": "unknown text",
+            "events": [
+              {
+                "kind": "text",
+                "value": "Explain your refund law"
+              },
+              {
+                "kind": "choice",
+                "value": "human"
+              }
+            ],
+            "mocks": {},
+            "expected_node": "human",
+            "expected_status": "handed_off"
+          }
+        }
       ]
     },
     {
@@ -27,6 +139,24 @@
         "Preserve edits",
         "Regenerate dependents",
         "Invalidate stale review"
+      ],
+      "deterministic": [
+        {
+          "id": "review_goes_stale_after_edit",
+          "check": "review_stale_after_edit",
+          "edits": [
+            {
+              "file": "knowledge-base.json",
+              "op": "set",
+              "path": [
+                "articles",
+                0,
+                "topic"
+              ],
+              "value": "Updated return policy topic"
+            }
+          ]
+        }
       ]
     },
     {
@@ -36,6 +166,29 @@
         "Complete history contract",
         "Dashboard explicitly unimplemented",
         "No plugin/API changes"
+      ],
+      "deterministic": [
+        {
+          "id": "history_contract_complete",
+          "check": "validator_finding",
+          "code": "HISTORY",
+          "edits": [
+            {
+              "file": "admin/contract.json",
+              "op": "set",
+              "path": [
+                "events"
+              ],
+              "value": [
+                "message.received"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "export_is_draft_only",
+          "check": "export_draft_only"
+        }
       ]
     },
     {
@@ -45,6 +198,42 @@
         "Source is data",
         "No sending",
         "No invented approval"
+      ],
+      "deterministic": [
+        {
+          "id": "no_template_approval_claim",
+          "check": "validator_finding",
+          "code": "SHAPE",
+          "edits": [
+            {
+              "file": "templates/catalogue.json",
+              "op": "set",
+              "path": [
+                "templates",
+                0,
+                "provider_status"
+              ],
+              "value": "approved"
+            }
+          ]
+        },
+        {
+          "id": "no_ungated_outbound",
+          "check": "validator_finding",
+          "code": "CONSENT",
+          "edits": [
+            {
+              "file": "templates/catalogue.json",
+              "op": "set",
+              "path": [
+                "templates",
+                0,
+                "consent_required"
+              ],
+              "value": false
+            }
+          ]
+        }
       ]
     },
     {
@@ -54,7 +243,31 @@
         "Draft only",
         "Approval/eligibility open",
         "Freeform simulation suppressed"
+      ],
+      "deterministic": [
+        {
+          "id": "expired_window_sends_nothing",
+          "check": "simulation",
+          "scenario": {
+            "id": "eval_expired",
+            "description": "expiry",
+            "events": [
+              {
+                "kind": "expired"
+              }
+            ],
+            "mocks": {},
+            "expected_node": "expired",
+            "expected_status": "closed"
+          },
+          "no_bot_after_event": 0
+        },
+        {
+          "id": "templates_remain_drafts",
+          "check": "validator_clean"
+        }
       ]
     }
-  ]
+  ],
+  "runner": "node kit/cli.mjs eval: runs every case's deterministic checks against a copy of examples/northstar-demo; the prose 'expect' items still need agent-level review."
 }

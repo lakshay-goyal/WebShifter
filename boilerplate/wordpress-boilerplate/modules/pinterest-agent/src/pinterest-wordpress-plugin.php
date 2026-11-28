@@ -21,6 +21,8 @@ final class PinterestPluginFactory
 }
 final class PinterestWordPressPlugin
 {
+    /** @var array<string,string> canonical product ID => event type, flushed on shutdown */
+    private array $pendingProductChanges = [];
     public function __construct(
         private string $profile,
         private PinterestConnectionResolver $connections,
@@ -37,6 +39,27 @@ final class PinterestWordPressPlugin
         ]);
         if ($this->profile === "launch") {
             add_action("rest_api_init", [$this, "registerFeed"]);
+            // Product/stock changes mark stale drafts and queue live-Pin follow-ups.
+            add_action("woocommerce_update_product", [$this, "queueProductUpdate"]);
+            add_action("woocommerce_update_product_variation", [
+                $this,
+                "queueProductUpdate",
+            ]);
+            add_action(
+                "woocommerce_product_set_stock_status",
+                [$this, "queueStockStatus"],
+                10,
+                2,
+            );
+            add_action(
+                "woocommerce_variation_set_stock_status",
+                [$this, "queueStockStatus"],
+                10,
+                2,
+            );
+            add_action("wp_trash_post", [$this, "queueProductRemoval"]);
+            add_action("before_delete_post", [$this, "queueProductRemoval"]);
+            add_action("shutdown", fn () => $this->flushProductChanges()); // shutdown passes "" as its first argument
         }
         if ($this->profile === "premium") {
             add_action("agency_pinterest_premium_hourly", [
@@ -45,6 +68,17 @@ final class PinterestWordPressPlugin
             ]);
             add_action("init", [$this, "configureSchedule"]);
         }
+    }
+    /** One capability for the page, its forms and every POST (filterable). */
+    public function capability(): string
+    {
+        return function_exists("apply_filters")
+            ? (string) apply_filters(
+                "agency_pinterest_capability",
+                "manage_woocommerce",
+                $this->profile,
+            )
+            : "manage_woocommerce";
     }
     public function registerMenu(): void
     {
@@ -56,14 +90,14 @@ final class PinterestWordPressPlugin
             $this->profile === "premium"
                 ? "Pinterest Agent Premium"
                 : "Pinterest Agent",
-            "manage_woocommerce",
+            $this->capability(),
             "agency-pinterest-" . $this->profile,
             [$this, "renderDashboard"],
         );
     }
     public function renderDashboard(): void
     {
-        if (!current_user_can("manage_woocommerce")) {
+        if (!current_user_can($this->capability())) {
             wp_die("Forbidden", 403);
         }
         $configured = false;
@@ -85,11 +119,12 @@ final class PinterestWordPressPlugin
             $this->workspace->catalogPreview(),
             is_array($notice) ? $notice : null,
             $this->operations,
+            $this->capability(),
         );
     }
     public function handlePost(): void
     {
-        if (!current_user_can("manage_options")) {
+        if (!current_user_can($this->capability())) {
             wp_die("Forbidden", 403);
         }
         check_admin_referer("agency_pinterest_" . $this->profile);
@@ -364,6 +399,115 @@ final class PinterestWordPressPlugin
                 ["status" => 409],
             );
         }
+    }
+    private function canonicalProductIds($product): array
+    {
+        if (!$product || !is_object($product)) {
+            return [];
+        }
+        $ids =
+            method_exists($product, "is_type") && $product->is_type("variable")
+                ? $product->get_children()
+                : [$product->get_id()];
+        return array_map(fn($id) => "woo_" . (int) $id, $ids);
+    }
+    private function queueProductChange(array $ids, string $type): void
+    {
+        // A removal outranks a sell-out, which outranks a plain update, within one request.
+        $rank = [
+            "product.updated" => 1,
+            "product.out_of_stock" => 2,
+            "product.deleted" => 3,
+        ];
+        foreach ($ids as $id) {
+            $current = $this->pendingProductChanges[$id] ?? "";
+            if (($rank[$current] ?? 0) < $rank[$type]) {
+                $this->pendingProductChanges[$id] = $type;
+            }
+        }
+    }
+    public function queueProductUpdate($productId): void
+    {
+        $product = function_exists("wc_get_product")
+            ? wc_get_product($productId)
+            : null;
+        $this->queueProductChange(
+            $this->canonicalProductIds($product),
+            "product.updated",
+        );
+    }
+    public function queueStockStatus($productId, $status = ""): void
+    {
+        $this->queueProductChange(
+            ["woo_" . (int) $productId],
+            $status === "outofstock" ? "product.out_of_stock" : "product.updated",
+        );
+    }
+    public function queueProductRemoval($postId): void
+    {
+        if (!function_exists("get_post_type")) {
+            return;
+        }
+        $type = get_post_type($postId);
+        if (!in_array($type, ["product", "product_variation"], true)) {
+            return;
+        }
+        $product = function_exists("wc_get_product")
+            ? wc_get_product($postId)
+            : null;
+        $ids = $this->canonicalProductIds($product) ?: ["woo_" . (int) $postId];
+        $this->queueProductChange($ids, "product.deleted");
+    }
+    /** Send queued changes once per request, non-blocking; failures never affect saves. */
+    public function flushProductChanges(?PinterestAgentApiClient $api = null): array
+    {
+        $changes = $this->pendingProductChanges;
+        $this->pendingProductChanges = [];
+        if (
+            !$changes ||
+            empty($this->workspace->settings("launch")["enabled"])
+        ) {
+            return [];
+        }
+        $sent = [];
+        try {
+            $api ??= new PinterestAgentApiClient($this->connections->resolve("launch"));
+            $byType = [];
+            foreach ($changes as $id => $type) {
+                $byType[$type][] = $id;
+            }
+            foreach ($byType as $type => $ids) {
+                sort($ids);
+                foreach (array_chunk($ids, 250) as $chunk) {
+                    $event = [
+                        "event_id" =>
+                            "woo:" .
+                            substr(
+                                hash(
+                                    "sha256",
+                                    $type . "|" . implode(",", $chunk) . "|" . microtime(true),
+                                ),
+                                0,
+                                40,
+                            ),
+                        "type" => $type,
+                        "product_ids" => $chunk,
+                        "occurred_at" => gmdate("c"),
+                        "source" => "woocommerce_hooks",
+                    ];
+                    $api->productEvent($event, false);
+                    $sent[] = $event;
+                }
+            }
+        } catch (\Throwable $error) {
+            if (function_exists("agency_log")) {
+                agency_log(
+                    "pinterest-agent",
+                    "Pinterest product event could not be sent; the agent re-validates products before publishing.",
+                );
+            }
+        }
+        return $sent;
     }
     public function configureSchedule(): void
     {

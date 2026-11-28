@@ -56,4 +56,21 @@ Read this when the requested mode is unclear or unusual. Source: PRD §17.3.
 ## Non-interactive use
 
 `validation-only` and `export-only` need no operator input and are safe to run unattended. Every other mode
-contains a gate and is interactive.
+contains a gate and is interactive in chat.
+
+**Headless mode (agency harness).** The harness collects each gate approval from a person outside the chat (a
+review screen), and signs it into an approvals file with the key in `EMAILKIT_APPROVAL_KEY`:
+
+    node kit/cli.mjs build sign --store <store_id> --gate <profile|plan|release> --approver "<name>" --approvals <file>
+
+`build sign` refuses exactly what `manifest approve` refuses (incomplete stage, open critical findings, open review
+items) and binds the approval to the current hash of the gated artifacts. The package is then produced without
+chat gates:
+
+    node kit/cli.mjs build --store <store_id> --approvals <file> [--only-passing] [--tenant <id>]
+
+`build` verifies the signature and that no approval is superseded, records the approvals in the manifest
+(`by: "<name> (signed approvals file)"`), runs the kit validation and the runtime-profile check, and writes
+`export/agency-email-bundle.json` (`agency-email-bundle/v1`, status `validated` only for workflows that pass).
+A wrong key, a tampered file or a changed plan refuses the build (exit 1); a missing key is exit 2. The key belongs
+to the approval step, never to the agent runner. Interactive runs keep using `manifest approve`.

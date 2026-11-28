@@ -205,7 +205,7 @@
     },
     "late_wake": {
       "max_lateness": "PT6H",
-      "then": "skip_send"
+      "then": "exit"
     },
     "idempotency_key": "{workflow_id}:{step_id}:{company.id}"
   },

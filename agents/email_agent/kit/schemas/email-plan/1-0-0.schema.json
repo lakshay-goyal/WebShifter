@@ -58,6 +58,12 @@
         }
       }
     },
+    "runtime_profile": {
+      "enum": [
+        "email/2"
+      ],
+      "description": "Set when the package targets the agency plugin runtimes; scenarios whose triggers that runtime cannot execute are blocked_on_runtime."
+    },
     "markets": {
       "type": "array",
       "items": {
@@ -94,7 +100,8 @@
             "enum": [
               "included",
               "excluded",
-              "blocked_on_integration"
+              "blocked_on_integration",
+              "blocked_on_runtime"
             ]
           },
           "reason": {

@@ -8,10 +8,14 @@ Run `uv sync --frozen --extra dev`, then `pinterest-launch-api --connections /pr
 
 Routes:
 
-- `GET /health`: non-sensitive protocol health.
-- `GET /v1/tenants/{tenant}/dashboard`: viewer/operator role; reports, immutable drafts, jobs, cached handoff and command statuses.
-- `GET /v1/tenants/{tenant}/reports/{id}`: saved premium review, scoped to the binding.
-- `POST /v1/tenants/{tenant}/commands/{command}`: operator role and an `Idempotency-Key` of 16–100 letters, digits, underscores or hyphens.
+- `GET /health`: non-sensitive readiness per tenant (by index, never ID): database writable, token status, scheduler heartbeat. `status` is `ok`, `degraded` (token missing/expired/refresh failing, or an enabled scheduler that has not run for 15 minutes) or `failing` (HTTP 503: storage not writable).
+- `GET /v1/tenants/{tenant}/dashboard`: viewer/operator role; reports index, immutable drafts, jobs (state, attempts, next retry), `summary` counts (drafts, scheduled, pending, rate-limited, published, …), `token_health`, `scheduler`, `analytics`, queued `live_actions`, recent `product_events`, cached handoff and command statuses.
+- `GET /v1/tenants/{tenant}/reports/{id}`: saved launch report (each `prepare` stores one) or premium review, scoped to the binding.
+- `GET /v1/tenants/{tenant}/token-health`, `GET …/analytics`, `GET …/events?after=SEQ&limit=500`: viewer role.
+- `POST /v1/tenants/{tenant}/commands/{command}`: operator role and an `Idempotency-Key` of 16–100 letters, digits, underscores or hyphens. Launch commands: `prepare`, `approve-pin`, `publish-pin`, `reconcile-accepted`, `enable-scheduler`, `disable-scheduler`, `apply-live-action`, `pause`, `resume`.
+- `POST /v1/tenants/{tenant}/events/product`: operator role; `{"event_id","type","product_ids":[canonical ids],"occurred_at"?,"source"?}`; 202, deduplicated by `event_id` (same id with different content → 409). Processed after the response or by the next scheduler cycle.
+- `POST /v1/tenants/{tenant}/scheduler/run`: operator role; one idempotent scheduler cycle for the tenant.
+- `POST /v1/tenants/{tenant}/oauth`: operator role; installs an OAuth grant (write-only; returns token health).
 
 Commands are an allowlist. Actor identity comes from the verified platform owner/admin through its server-side bridge. Every Pin still requires exact individual selection and approval; API access does not bypass current-source validation, duplicate reservations, dry/live separation or uncertain-outcome holds.
 
@@ -38,6 +42,6 @@ Plugin-owned board/category mappings and normal setup verification records are r
 
 ## Activation and limits
 
-The plugin guide in each boilerplate, `docs/pinterest-agent-integration.md`, covers module selection, server mapping, role tokens, merchant review, source coverage and scheduling. Native integration installation, account claiming, tracking validation, image synthesis, OAuth refresh and ad mutations are not added by this bridge. Normal cached ZIP deliverables remain readable after the Python service is disconnected. Premium store-side attribution requires canonical input/source integration; no unconfigured GA4 or order-attribution connector is implied.
+The plugin guide in each boilerplate, `docs/pinterest-agent-integration.md`, covers module selection, server mapping, role tokens, merchant review, source coverage and scheduling. Native integration installation, account claiming, tracking validation, image synthesis and ad mutations are not added by this bridge (2:3 creatives only frame the merchant photo; OAuth refresh lives in the agent). Normal cached ZIP deliverables remain readable after the Python service is disconnected. Premium store-side attribution requires canonical input/source integration; no unconfigured GA4 or order-attribution connector is implied.
 
 HTTP tests use temporary databases and fake network/model boundaries. A connected loopback fixture additionally exercises real plugin handlers, catalog projections and Python workflows with synthetic Shopify identity and dry-run publication. No live credentials, models, account reads, posts or advertising spend were used.

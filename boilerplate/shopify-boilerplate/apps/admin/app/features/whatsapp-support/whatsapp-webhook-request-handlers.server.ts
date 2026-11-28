@@ -11,16 +11,46 @@ import {
   verifyMetaWhatsAppWebhookSignature,
   type WhatsAppBusinessAccountConnection,
 } from "./whatsapp-cloud-api-client.server";
-import { recordIncomingWhatsAppWebhookEvents } from "./whatsapp-workflow-and-message-orchestration.server";
+import {
+  processPendingWhatsAppMessages,
+  recordIncomingWhatsAppWebhookEvents,
+} from "./whatsapp-workflow-and-message-orchestration.server";
 function requireValidWhatsAppWebhookShop(shop: string | undefined) {
   if (!shop || !/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(shop))
     throw new Response("Not found", { status: 404 });
   return shop;
 }
+export type WhatsAppInlineProcessingMode = "background" | "await" | "off";
+/**
+ * Reply inline: once events are durably stored, process them straight away instead of waiting
+ * for the scheduled worker. "background" acknowledges Meta first; the worker stays the fallback
+ * (a busy lock or crash simply leaves the inbound pending for the next run).
+ */
 export function createVerifiedWhatsAppWebhookRouteHandlers(
   createStore: (shop: string) => WhatsAppConversationRecordStorage = (shop) =>
     new WhatsAppConversationRecordRepository(shop),
+  {
+    inline = "background",
+    processInline = (store: WhatsAppConversationRecordStorage, shop: string) =>
+      processPendingWhatsAppMessages(store, shop, undefined, { sweep: false }),
+  }: {
+    inline?: WhatsAppInlineProcessingMode;
+    processInline?: (
+      store: WhatsAppConversationRecordStorage,
+      shop: string,
+    ) => Promise<unknown>;
+  } = {},
 ) {
+  const runInline = async (
+    store: WhatsAppConversationRecordStorage,
+    shop: string,
+  ) => {
+    try {
+      await processInline(store, shop);
+    } catch {
+      // Busy lock or provider failure: the scheduled worker retries pending inbound events.
+    }
+  };
   return {
     async loader({ request, params }: LoaderFunctionArgs) {
       const shop = requireValidWhatsAppWebhookShop(params.shop),
@@ -84,11 +114,15 @@ export function createVerifiedWhatsAppWebhookRouteHandlers(
       )
         return new Response(null, { status: 403 });
       try {
-        await recordIncomingWhatsAppWebhookEvents(
+        const stored = await recordIncomingWhatsAppWebhookEvents(
           store,
           JSON.parse(raw),
           credentials,
         );
+        if (stored && connection.active && inline !== "off") {
+          if (inline === "await") await runInline(store, shop);
+          else void runInline(store, shop);
+        }
         return new Response("EVENT_RECEIVED");
       } catch (error) {
         if (

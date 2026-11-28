@@ -133,17 +133,87 @@ export class WhatsAppConversationRecordRepository implements WhatsAppConversatio
     fn: (store: WhatsAppConversationRecordStorage) => Promise<T>,
   ): Promise<T> {
     if (this.transactional) return fn(this);
-    return (this.database as PrismaClient).$transaction((tx) =>
-      fn(new WhatsAppConversationRecordRepository(this.shop, tx, true)),
+    // Order-status lookups (Admin API) can run inside an inbound turn; allow more than Prisma's 5 s default.
+    return (this.database as PrismaClient).$transaction(
+      (tx) => fn(new WhatsAppConversationRecordRepository(this.shop, tx, true)),
+      { maxWait: 5_000, timeout: 20_000 },
     );
   }
+}
+/** A worker lease older than this is treated as abandoned (crashed process or killed request). */
+export const WHATSAPP_WORKER_LEASE_MS = 120_000;
+type WhatsAppWorkerLease = { token: string; acquiredAt: number; expiresAt?: number };
+const pauseBeforeLockRetry = (ms: number) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+/**
+ * Hold uncertain sends from an abandoned lease, then release it. Never retried automatically:
+ * a send that was in flight may have reached Meta.
+ */
+export async function releaseAbandonedWhatsAppWorkerLease(
+  store: WhatsAppConversationRecordStorage,
+  stale: WhatsAppWorkerLease,
+) {
+  await store.runInDatabaseTransaction(async (tx) => {
+    const current = await tx.findRecordById<WhatsAppWorkerLease>("lock");
+    if (!current || current.token !== stale.token) return;
+    for (const row of await tx.listRecords<{
+      state: string;
+      messageId: string;
+    }>("outbox", "sending", 1000)) {
+      await tx.saveRecord(row.id, "outbox", "held", {
+        ...row.value,
+        state: "held",
+      });
+      const message = await tx.findRecordById<{
+        id: string;
+        conversationId: string;
+        status: string;
+        error?: string;
+      }>(row.value.messageId);
+      if (message)
+        await tx.saveRecord(message.id, "message", message.conversationId, {
+          ...message,
+          status: "held",
+          error:
+            "Held after an abandoned worker lease; check Meta before any manual retry.",
+        });
+    }
+    await tx.deleteRecordById("lock", current);
+    await tx.saveRecord(`audit:lease-${stale.token}`, "audit", "", {
+      action: "worker.lease_expired",
+      actor: "system",
+      details: { acquiredAt: stale.acquiredAt },
+      at: Date.now(),
+    });
+  });
 }
 export async function runWithExclusiveWhatsAppWorkerLock<T>(
   store: WhatsAppConversationRecordStorage,
   fn: () => Promise<T>,
+  { attempts = 5, retryMs = 100, now = () => Date.now() } = {},
 ): Promise<T> {
-  const lease = { token: randomUUID(), acquiredAt: Date.now() };
-  if (!(await store.insertRecordIfMissing("lock", "lock", "", lease)))
+  let lease: WhatsAppWorkerLease | null = null;
+  for (let attempt = 0; attempt < attempts && !lease; attempt++) {
+    const candidate = {
+      token: randomUUID(),
+      acquiredAt: now(),
+      expiresAt: now() + WHATSAPP_WORKER_LEASE_MS,
+    };
+    if (await store.insertRecordIfMissing("lock", "lock", "", candidate)) {
+      lease = candidate;
+      break;
+    }
+    const existing = await store.findRecordById<WhatsAppWorkerLease>("lock");
+    const expiresAt =
+      existing?.expiresAt ??
+      (existing?.acquiredAt ?? 0) + WHATSAPP_WORKER_LEASE_MS;
+    if (existing && expiresAt <= now()) {
+      await releaseAbandonedWhatsAppWorkerLease(store, existing);
+      continue;
+    }
+    if (attempt < attempts - 1) await pauseBeforeLockRetry(retryMs);
+  }
+  if (!lease)
     throw new Error(
       "WhatsApp is busy or a previous worker stopped. Check the worker before recovering its lock.",
     );

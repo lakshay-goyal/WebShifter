@@ -38,8 +38,12 @@ export default function App() {
             </s-link>
           ))}
         <s-link href="/app/plugins">Add plugins</s-link>
+        <s-link href="/app/agents">Agents</s-link>
+        <s-link href="/app/setup">Agents setup</s-link>
+        <s-link href="/app/agent-packages">Agent packages</s-link>
         <s-link href="/app/marketing">Customer history</s-link>
         <s-link href="/app/settings">Storefront settings</s-link>
+        <s-link href="/app/privacy-exports">Customer data requests</s-link>
       </s-app-nav>
       <DashboardShell shop={shop} plugins={plugins}>
         <Outlet />

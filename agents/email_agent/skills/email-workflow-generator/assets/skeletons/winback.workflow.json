@@ -28,7 +28,8 @@
     "derivation": {
       "from": "order.placed",
       "absent": "order.placed",
-      "description": "No order within the average repurchase cycle. The window comes from the business's order history."
+      "description": "No order within the average repurchase cycle. The window comes from the business's order history.",
+      "inactive_days": 90
     }
   },
   "entry": {
@@ -59,7 +60,7 @@
       "when": {
         "event_occurred": {
           "event": "order.placed",
-          "since": "run_start",
+          "since": "trigger_time",
           "match": {
             "customer.id": "$customer.id"
           }
@@ -251,7 +252,7 @@
     },
     "late_wake": {
       "max_lateness": "PT6H",
-      "then": "skip_send"
+      "then": "exit"
     },
     "idempotency_key": "{workflow_id}:{step_id}:{customer.id}"
   },

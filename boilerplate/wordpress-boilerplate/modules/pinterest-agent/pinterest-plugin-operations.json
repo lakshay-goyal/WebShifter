@@ -24,6 +24,23 @@
       "confirm": true
     },
     {
+      "id": "enable-scheduler",
+      "label": "Publish approved Pins automatically when due",
+      "fields": [],
+      "confirm": true
+    },
+    {
+      "id": "disable-scheduler",
+      "label": "Stop automatic scheduled publishing",
+      "fields": []
+    },
+    {
+      "id": "apply-live-action",
+      "label": "Apply a queued live-Pin update or withdrawal",
+      "fields": ["identifier"],
+      "confirm": true
+    },
+    {
       "id": "pause",
       "label": "Pause launch operations",
       "fields": []

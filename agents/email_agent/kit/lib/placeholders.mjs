@@ -144,3 +144,42 @@ export function contentStrings(content) {
   walk(content?.blocks ?? [], '/blocks');
   return out;
 }
+
+// Runtime subset (agency plugin runtime profile email/2). When the plan targets the plugin runtimes
+// (plan.runtime_profile), copy and templates may use only:
+//   {{ path }}  | url  | money  | date: "short"|"long"  then optionally | default: "text"  (one format filter, default last)
+//   {% for item in <cart|checkout|order>.line_items limit: N %} … {% endfor %}   N 1–12, no nesting, no if/else.
+export const RUNTIME_FILTERS = ['default', 'url', 'money', 'date'];
+export const RUNTIME_DATE_FORMATS = ['short', 'long'];
+export const RUNTIME_LOOP_SOURCES = ['cart.line_items', 'checkout.line_items', 'order.line_items'];
+export const RUNTIME_LOOP_LIMIT = 12;
+
+/** Problems with a text under the runtime subset (empty when it is runtime-safe). */
+export function runtimeSyntaxProblems(text) {
+  const { nodes, errors } = parsePlaceholders(text);
+  const problems = errors.map((e) => e.message);
+  let depth = 0;
+  for (const n of nodes) {
+    if (n.kind === 'output') {
+      const names = n.filters.map((f) => f.name);
+      const bad = names.find((f) => !RUNTIME_FILTERS.includes(f));
+      if (bad) problems.push(`Filter "${bad}" is not executed by the plugin runtime: ${n.raw}`);
+      const formats = names.filter((f) => f !== 'default');
+      if (formats.length > 1) problems.push(`Only one of url, money, date may be applied: ${n.raw}`);
+      if (names.includes('default') && names.indexOf('default') !== names.length - 1) problems.push(`default must be the last filter: ${n.raw}`);
+      if (names.filter((f) => f === 'default').length > 1) problems.push(`default may appear once: ${n.raw}`);
+      const date = n.filters.find((f) => f.name === 'date');
+      if (date && !RUNTIME_DATE_FORMATS.includes(date.arg)) problems.push(`date takes "short" or "long" in the plugin runtime: ${n.raw}`);
+      if (n.path.startsWith('item.') && depth === 0) problems.push(`item.* is only available inside a loop: ${n.raw}`);
+    } else if (n.kind === 'if' || n.kind === 'else' || n.kind === 'endif') {
+      problems.push(`Conditionals are not executed by the plugin runtime; use | default instead: ${n.raw}`);
+    } else if (n.kind === 'for') {
+      if (depth > 0) problems.push(`Loops cannot nest in the plugin runtime: ${n.raw}`);
+      if (n.item !== 'item') problems.push(`The loop variable must be named item: ${n.raw}`);
+      if (!RUNTIME_LOOP_SOURCES.includes(n.source)) problems.push(`The plugin runtime loops only over ${RUNTIME_LOOP_SOURCES.join(', ')}: ${n.raw}`);
+      if (!(n.limit >= 1 && n.limit <= RUNTIME_LOOP_LIMIT)) problems.push(`A loop needs limit: 1–${RUNTIME_LOOP_LIMIT}: ${n.raw}`);
+      depth++;
+    } else if (n.kind === 'endfor') depth = Math.max(0, depth - 1);
+  }
+  return problems;
+}

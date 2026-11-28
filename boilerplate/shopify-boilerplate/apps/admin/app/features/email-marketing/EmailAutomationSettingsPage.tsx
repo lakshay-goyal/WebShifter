@@ -77,6 +77,51 @@ export default function EmailAutomationSettingsPage() {
             </button>
           </Form>
         </details>
+        <h2>Expired steps</h2>
+        <p>
+          Steps more than six hours late (for example after a worker outage)
+          are kept here instead of being dropped. Re-queue the ones that are
+          still relevant.
+        </p>
+        {state.expiredJobs.length ? (
+          <Form method="post">
+            <table>
+              <caption>Expired email automation steps</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Re-queue</th>
+                  <th scope="col">Workflow</th>
+                  <th scope="col">Step</th>
+                  <th scope="col">Was due</th>
+                  <th scope="col">Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                {state.expiredJobs.map((job) => (
+                  <tr key={job.id}>
+                    <td>
+                      <input
+                        type="checkbox"
+                        name="jobId"
+                        value={job.id}
+                        aria-label={`Re-queue ${job.workflowId} ${job.stepId}`}
+                      />
+                    </td>
+                    <td>{job.workflowId}</td>
+                    <td>{job.stepId}</td>
+                    <td>{new Date(job.dueAt).toISOString()}</td>
+                    <td>{job.error}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <button type="submit" name="intent" value="requeue">
+              Re-queue selected
+            </button>
+          </Form>
+        ) : (
+          <p>No expired steps.</p>
+        )}
         <h2>Recent jobs</h2>
         <table>
           <caption>Latest 30 email automation steps</caption>

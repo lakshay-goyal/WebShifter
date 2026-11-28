@@ -1,4 +1,6 @@
 /** Authorize and process marketing-history dashboard reads and writes. */
+import { getAgentReportingTimezone } from "../agent-telemetry/agent-telemetry.server";
+import { getEmailDeliveryCredentials } from "../email-marketing/email-runtime-settings.server";
 import {
   data,
   type ActionFunctionArgs,
@@ -24,7 +26,10 @@ export async function loader({ request }: LoaderFunctionArgs) {
   const { session } = await authenticate.admin(request);
   await requireAuthorizedMarketingDashboardAccess(session);
   const url = new URL(request.url),
-    filters = parseMarketingReportFilters(url);
+    filters = parseMarketingReportFilters(
+      url,
+      await getAgentReportingTimezone(session.shop),
+    );
   if (url.searchParams.get("export") === "yes") {
     const store = new MarketingHistoryRecordRepository(session.shop);
     async function* streamMatchingMarketingHistoryRecords() {
@@ -107,7 +112,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
         retentionDays: number;
         nativeSync?: boolean;
       }>("settings"),
-      providerReady: !!process.env.EMAIL_AUTOMATION_WEBHOOK_SECRET,
+      providerReady: !!(await getEmailDeliveryCredentials(session.shop))
+        .webhookSecret,
       incoming: (
         await listIncomingEmailQueriesForReport(
           session.shop,

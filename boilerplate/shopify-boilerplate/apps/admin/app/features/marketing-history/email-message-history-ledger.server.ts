@@ -4,6 +4,7 @@ import db from "../../db.server";
 import { MarketingHistoryRecordRepository } from "./marketing-history-record-repository.server";
 import { hashMarketingRecordIdentifier } from "./marketing-record-identifier-hashing.server";
 import { applyEngagementEventToEmailHistory } from "./email-engagement-event-processing";
+import { getEmailDeliveryCredentials } from "../email-marketing/email-runtime-settings.server";
 import type {
   RecordedEmailMessage,
   EmailEngagementProviderEvent,
@@ -31,6 +32,11 @@ export class EmailMessageHistoryLedger {
       | "text"
     >,
   ) {
+    // Tracking declaration: the client's setup wizard value, else the env agency default.
+    const { trackingEnabled } = await getEmailDeliveryCredentials(
+      this.shop,
+      this.database,
+    );
     await this.store.insertRecordIfMissing(
       `email:${input.id}`,
       "email",
@@ -41,9 +47,9 @@ export class EmailMessageHistoryLedger {
         sentAt: null,
         providerId: null,
         tracking:
-          process.env.EMAIL_TRACKING_ENABLED === "true"
+          trackingEnabled === "true"
             ? "enabled"
-            : process.env.EMAIL_TRACKING_ENABLED === "false"
+            : trackingEnabled === "false"
               ? "disabled"
               : "unknown",
         status: "submitting",

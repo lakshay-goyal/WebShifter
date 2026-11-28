@@ -1,5 +1,6 @@
 /** Apply customer/date/workflow filters and query retained email histories, incoming queries and WhatsApp selections. */
 import db from "../../db.server";
+import { zonedDayBounds } from "../agent-telemetry/agent-telemetry.server";
 import { MarketingHistoryRecordRepository } from "./marketing-history-record-repository.server";
 import { WhatsAppConversationRecordRepository } from "../whatsapp-support/whatsapp-conversation-record-repository.server";
 import { calculateObservedEmailEngagementTimes } from "./email-engagement-event-processing";
@@ -17,12 +18,20 @@ export async function listIncomingEmailQueriesForReport(
     AND createdAt>=${f.from} AND createdAt<=${f.to} ORDER BY createdAt DESC,id DESC LIMIT ${limit} OFFSET ${offset}`;
   return rows.map((row) => ({ id: row.id, value: JSON.parse(row.payload) }));
 }
-export function parseMarketingReportFilters(url: URL) {
-  const to = url.searchParams.get("to")
-    ? Date.parse(url.searchParams.get("to")! + "T23:59:59.999Z")
-    : Date.now();
-  const from = url.searchParams.get("from")
-    ? Date.parse(url.searchParams.get("from")! + "T00:00:00Z")
+/** Date filters are whole days in the store timezone (not UTC). */
+export function parseMarketingReportFilters(url: URL, timezone = "UTC") {
+  const day = (name: string) => {
+    const value = url.searchParams.get(name);
+    return value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
+  };
+  if (
+    (url.searchParams.get("to") && !day("to")) ||
+    (url.searchParams.get("from") && !day("from"))
+  )
+    throw new Response("Invalid date range", { status: 400 });
+  const to = day("to") ? zonedDayBounds(day("to")!, timezone)[1] - 1 : Date.now();
+  const from = day("from")
+    ? zonedDayBounds(day("from")!, timezone)[0]
     : to - 30 * 86400000;
   if (!Number.isFinite(from) || !Number.isFinite(to) || from > to)
     throw new Response("Invalid date range", { status: 400 });
@@ -32,7 +41,7 @@ export function parseMarketingReportFilters(url: URL) {
     0,
     Math.min(100000, Number(url.searchParams.get("page")) || 0),
   );
-  return { from, to, customer, workflow, page: Math.floor(page) };
+  return { from, to, customer, workflow, page: Math.floor(page), timezone };
 }
 export async function listRecordedEmailsForReport(
   shop: string,

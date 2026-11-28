@@ -27,8 +27,10 @@ storefront change, advertising spend or deployment was performed.
 Account claiming, native synchronization and tag/Conversions API verification
 remain external evidence tasks. SVG layouts require reviewed raster exports for
 publication of the composed design. Advertising output is a proposal, not an ad
-execution adapter. OAuth refresh and distributed multi-host persistence are not
-implemented. Fixture and HTTP-mock verification does not establish real account
+execution adapter. Distributed multi-host persistence is not implemented. OAuth
+refresh, 429 backoff, the due-Pin scheduler, product events, analytics pulls and
+2:3 creatives (2026-11-28) are verified only against mocked Pinterest/plugin
+transports and synthetic images. Fixture and HTTP-mock verification does not establish real account
 eligibility or production API compatibility.
 
 Reproduce from this directory:

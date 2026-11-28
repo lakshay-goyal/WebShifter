@@ -1,0 +1,79 @@
+# Per-client VPS kit: Pinterest agent API + scheduler + Caddy (automatic TLS).
+#
+#   cp deploy/.env.example deploy/.env        # fill secrets; never commit it
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#
+# Config: mount a private directory at /config holding service-connections.json and each
+# tenant's agent config (see examples/). Point all state at the volume, e.g.
+#   service-connections.json: "state_directory": "/data/state/client-one"
+#   client-agent.json: "output_directory": "/data/handoff",
+#                      "publishing_database_path": "/data/client-one/publication.sqlite3"
+# The OAuth store is created beside it as /data/client-one/pinterest-oauth.sqlite3.
+#
+# Backups: everything durable lives in the `pinterest-data` volume (SQLite databases with
+# WAL, encrypted OAuth store, handoff files, rendered creatives). Back it up at least daily
+# with an online-safe copy, e.g.:
+#   docker compose exec pinterest-agent sh -c \
+#     'for f in $(find /data -name "*.sqlite3"); do python -c "import sqlite3,sys; \
+#      s=sqlite3.connect(sys.argv[1]); d=sqlite3.connect(sys.argv[1]+\".bak\"); s.backup(d)" "$f"; done'
+# then copy /data/**/*.bak off-host (restic/rclone). Keep PINTEREST_TOKEN_ENCRYPTION_KEY in
+# a separate secret store: the OAuth backup is useless (and safe) without it.
+name: pinterest-agent
+
+x-agent-environment: &agent-environment
+  PINTEREST_LAUNCH_VIEWER_TOKEN: ${PINTEREST_LAUNCH_VIEWER_TOKEN:?viewer token required}
+  PINTEREST_LAUNCH_OPERATOR_TOKEN: ${PINTEREST_LAUNCH_OPERATOR_TOKEN:?operator token required}
+  CLIENT_PINTEREST_FEED: ${CLIENT_PINTEREST_FEED:-}
+  PINTEREST_APP_ID: ${PINTEREST_APP_ID:-}
+  PINTEREST_APP_SECRET: ${PINTEREST_APP_SECRET:-}
+  PINTEREST_TOKEN_ENCRYPTION_KEY: ${PINTEREST_TOKEN_ENCRYPTION_KEY:?encryption key required}
+  PINTEREST_ACCESS_TOKEN: ${PINTEREST_ACCESS_TOKEN:-}
+  OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+
+services:
+  pinterest-agent:
+    build: ..
+    image: agency/pinterest-agent:local
+    restart: unless-stopped
+    environment: *agent-environment
+    volumes:
+      - ${PINTEREST_CONFIG_DIR:-./config}:/config:ro
+      - pinterest-data:/data
+    expose:
+      - "8093"
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+
+  pinterest-scheduler:
+    image: agency/pinterest-agent:local
+    depends_on: [pinterest-agent]
+    restart: unless-stopped
+    environment: *agent-environment
+    command: ["python", "-m", "pinterest_agent.scheduler", "--connections",
+              "/config/service-connections.json", "--interval", "60"]
+    volumes:
+      - ${PINTEREST_CONFIG_DIR:-./config}:/config:ro
+      - pinterest-data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      disable: true
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [pinterest-agent]
+    ports: ["80:80", "443:443"]
+    environment:
+      PINTEREST_AGENT_DOMAIN: ${PINTEREST_AGENT_DOMAIN:?public agent domain required}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  pinterest-data:
+  caddy-data:
+  caddy-config:

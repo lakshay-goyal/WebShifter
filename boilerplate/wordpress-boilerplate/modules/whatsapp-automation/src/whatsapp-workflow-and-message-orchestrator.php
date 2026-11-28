@@ -8,12 +8,123 @@ require_once __DIR__ . '/../../marketing-data/src/whatsapp-customer-account-link
 
 require_once __DIR__ . '/approved-whatsapp-template-campaigns.php';
 
+require_once __DIR__ . '/woocommerce-order-status-lookup.php';
+
 /** Coordinate chatbot revisions, support interactions, incoming queues, approved campaigns and message dispatch. */
 final class WhatsAppConversationOrchestrator
 {
 
+    /** @var null|callable(array, string): array Test seam for the order_status adapter. */
+    public $orderStatusLookup = null;
+
+    /** @var null|callable(string): mixed Test seam: conversation id -> linked WordPress user id (marketing-data 'link' record). */
+    public $linkedCustomerLookup = null;
+
+    /** Agency Agents telemetry collected inside a transaction; recorded only after it commits. */
+    private array $pendingTelemetry = [];
+
     public function __construct(public readonly WhatsAppConversationRecordRepository $store)
     {
+    }
+
+    /** Queue one telemetry event; no-op unless Agency Agents telemetry is loaded. */
+    private function queueTelemetry(string $type, string $id, array $chat, array $attrs = [], ?string $step = null): void
+    {
+        if (!function_exists('agency_record_agent_event')) {
+            return;
+        }
+        $this->pendingTelemetry[] = ['type' => $type, 'id' => $id, 'conversation' => (string) ($chat['id'] ?? ''), 'revision' => (string) ($chat['revision'] ?? ''), 'phone' => (string) ($chat['phone'] ?? ''), 'contact' => (string) ($chat['contact'] ?? ''), 'attrs' => $attrs, 'step' => $step];
+    }
+
+    /** Run $fn, then record the telemetry it queued; on failure the queued events are discarded. Nesting-safe. */
+    private function withTelemetry(callable $fn): mixed
+    {
+        $outer = $this->pendingTelemetry;
+        $this->pendingTelemetry = [];
+        try {
+            $result = $fn();
+        } catch (\Throwable $error) {
+            $this->pendingTelemetry = $outer;
+            throw $error;
+        }
+        $events = $this->pendingTelemetry;
+        $this->pendingTelemetry = $outer;
+        $linked = [];
+        foreach ($events as $event) {
+            try {
+                $conversation = $event['conversation'];
+                if (!array_key_exists($conversation, $linked)) {
+                    $linked[$conversation] = $this->findLinkedWordPressUserId($conversation);
+                }
+                $row = ['id' => $event['id'], 'agent' => 'whatsapp', 'type' => $event['type'], 'package_rev' => $event['revision'] !== '' ? $event['revision'] : null, 'attrs' => ['c' => substr(substr($conversation, strlen('conversation:')), 0, 16)] + $event['attrs'], 'customer' => $linked[$conversation] > 0 ? $linked[$conversation] : ['phone' => $event['phone'] !== '' ? $event['phone'] : $event['contact']]];
+                if ($event['step'] !== null) {
+                    $row['step_id'] = $event['step'];
+                }
+                agency_record_agent_event($row);
+            } catch (\Throwable) {
+            }
+        }
+        return $result;
+    }
+
+    private function findLinkedWordPressUserId(string $conversationId): int
+    {
+        try {
+            if ($this->linkedCustomerLookup !== null) {
+                return (int) ($this->linkedCustomerLookup)($conversationId);
+            }
+            if ($conversationId === '' || !class_exists(\Agency\Modules\MarketingData\MarketingHistoryRecordRepository::class)) {
+                return 0;
+            }
+            $link = (new \Agency\Modules\MarketingData\MarketingHistoryRecordRepository())->findRecordById($conversationId);
+            return is_array($link) && is_numeric($link['customerId'] ?? null) ? (int) $link['customerId'] : 0;
+        } catch (\Throwable) {
+            return 0;
+        }
+    }
+
+    /** node_entered / fallback_hit / window_expired / resolved / handoff / consent events for one engine turn. */
+    private function queueTurnTelemetry(string $key, ?array $previous, array $chat, array $transitions, ?array $bundle, array $lookups = []): void
+    {
+        if (!function_exists('agency_record_agent_event')) {
+            return;
+        }
+        $handlers = $bundle['graph']['handlers'] ?? [];
+        $nodes = array_column($bundle['graph']['nodes'] ?? [], null, 'id');
+        $afterHours = false;
+        $resolved = false;
+        foreach ($transitions as $i => $node) {
+            if ($node === 'expired') {
+                $this->queueTelemetry('window_expired', 'wa:expired:' . $key, $chat);
+                continue;
+            }
+            if (in_array($node, ['opted_out', 'opted_in', 'timeout'], true)) {
+                continue;
+            }
+            $this->queueTelemetry('node_entered', 'wa:node:' . $key . ':' . $i, $chat, [], (string) $node);
+            if ($node === ($handlers['unknown'] ?? null) || $node === ($handlers['unsupported'] ?? null)) {
+                $this->queueTelemetry('fallback_hit', 'wa:fallback:' . $key . ':' . $i, $chat, ['reason' => $node === ($handlers['unknown'] ?? null) ? 'unknown' : 'unsupported'], (string) $node);
+            }
+            $afterHours = $afterHours || $node === ($handlers['after_hours'] ?? null);
+            $resolved = $resolved || (($nodes[$node]['type'] ?? '') === 'end' && !in_array($node, [$handlers['stop'] ?? null, $handlers['expired'] ?? null], true));
+        }
+        foreach ($lookups as $n => $lookup) {
+            if (in_array($lookup['outcome'], ['error', 'not_found'], true)) {
+                $this->queueTelemetry('fallback_hit', 'wa:lookup:' . $key . ':' . $n, $chat, ['reason' => 'lookup_' . $lookup['outcome']], (string) $lookup['node']);
+            }
+        }
+        if (($chat['status'] ?? '') === 'waiting_for_human' && ($previous['status'] ?? null) !== 'waiting_for_human') {
+            $this->queueTelemetry('handoff', 'wa:handoff:' . $key, $chat, ['by' => 'bot', 'after_hours' => $afterHours], (string) ($chat['node'] ?? ''));
+        }
+        if ($resolved) {
+            $this->queueTelemetry('resolved', 'wa:resolved:' . $key, $chat, ['by' => 'bot']);
+        }
+        $consent = $chat['consent']['status'] ?? null;
+        if ($consent !== ($previous['consent']['status'] ?? null) && in_array($consent, ['opted_out', 'opted_in'], true)) {
+            $this->queueTelemetry($consent === 'opted_out' ? 'opt_out' : 'opt_in', 'wa:consent:' . $key, $chat);
+        } elseif (($chat['status'] ?? '') === 'suppressed' && ($previous['status'] ?? null) !== 'suppressed') {
+            $this->queueTelemetry('opt_out', 'wa:consent:' . $key, $chat);
+        }
     }
 
     public static function hashWhatsAppRecordIdentifier(string $value): string
@@ -29,6 +140,56 @@ final class WhatsAppConversationOrchestrator
     public function recordWhatsAppAuditEvent(string $action, string $actor = 'owner', array $details = []): void
     {
         $this->store->saveRecord('audit:' . bin2hex(random_bytes(16)), 'audit', '', ['action' => $action, 'actor' => $actor, 'details' => $details, 'at' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds()]);
+    }
+
+    /** Client-entered runtime settings (business hours, timeout, STOP/START copy, order lookup, store name). */
+    public function loadWhatsAppRuntimeSettings(): array
+    {
+        $stored = $this->store->findRecordById('runtime-settings');
+        try {
+            return WhatsAppChatbotWorkflowEngine::normalizeWhatsAppRuntimeSettings($stored['settings'] ?? []);
+        } catch (\InvalidArgumentException) {
+            return WhatsAppChatbotWorkflowEngine::normalizeWhatsAppRuntimeSettings([]);
+        }
+    }
+
+    public function saveWhatsAppRuntimeSettings(array $settings): array
+    {
+        $normalized = WhatsAppChatbotWorkflowEngine::normalizeWhatsAppRuntimeSettings($settings);
+        $this->store->runWithExclusiveWorkerLock(function () use ($normalized): void {
+            $this->store->saveRecord('runtime-settings', 'settings', '', ['settings' => $normalized, 'updatedAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds()]);
+            $this->recordWhatsAppAuditEvent('settings.saved');
+        });
+        return $normalized;
+    }
+
+    /** Engine options for one turn: settings, provider profile context and available lookup adapters. */
+    private function buildWhatsAppEngineOptions(array $settings, array $event): array
+    {
+        $lookup = $this->orderStatusLookup !== null || WooCommerceOrderStatusLookup::isAvailable();
+        return ['settings' => $settings, 'context' => ['customer_first_name' => $event['event']['profileName'] ?? '', 'locale' => ''], 'lookups' => ['order_status' => $settings['order_lookup_enabled'] && $lookup]];
+    }
+
+    /** Run engine turns until no lookup is pending; the adapter verifies order number plus phone/email. */
+    private function advanceWhatsAppConversationWithLookups(array $bundle, ?array $previous, array $runtimeEvent, string $revisionId, string $token, array $options, string $phone): array
+    {
+        $result = WhatsAppChatbotWorkflowEngine::advanceWhatsAppChatbotConversation($bundle, $previous, $runtimeEvent, $revisionId, $token, null, $options);
+        $outgoing = $result['outgoing'];
+        $transitions = $result['transitions'];
+        $lookups = [];
+        for ($n = 1; isset($result['lookup']) && $n <= 5; $n++) {
+            $lookup = $result['lookup'];
+            try {
+                $answer = $this->orderStatusLookup !== null ? ($this->orderStatusLookup)($lookup['inputs'], $phone) : WooCommerceOrderStatusLookup::lookUpOrderStatus($lookup['inputs'], $phone);
+            } catch (\Throwable) {
+                $answer = ['outcome' => 'error', 'values' => []];
+            }
+            $lookups[] = ['node' => $lookup['node'] ?? '', 'outcome' => in_array($answer['outcome'] ?? null, ['found', 'not_found', 'error'], true) ? $answer['outcome'] : 'error'];
+            $result = WhatsAppChatbotWorkflowEngine::advanceWhatsAppChatbotConversation($bundle, $result['conversation'], ['kind' => 'lookup_result', 'outcome' => $answer['outcome'] ?? 'error', 'values' => $answer['values'] ?? [], 'contact' => $runtimeEvent['contact'], 'timestamp' => $runtimeEvent['timestamp']], $revisionId, $token . '_l' . $n, null, $options);
+            $outgoing = array_merge($outgoing, $result['outgoing']);
+            $transitions = array_merge($transitions, $result['transitions']);
+        }
+        return ['conversation' => $result['conversation'], 'outgoing' => $outgoing, 'transitions' => $transitions, 'lookups' => $lookups];
     }
 
     private function updateSupportQueryResolutionFromConversation(array $chat): void
@@ -131,12 +292,12 @@ final class WhatsAppConversationOrchestrator
         $counter['value']++;
         $this->store->saveRecord('sequence', 'sequence', '', $counter);
         $this->store->saveRecord($message['id'], 'message', $chat['id'], $message);
-        $this->store->saveRecord('outbox:' . $message['id'], 'outbox', 'pending', ['campaignId' => $message['campaignId'] ?? null, 'messageId' => $message['id'], 'conversationId' => $chat['id'], 'actor' => $message['actor'], 'epoch' => $chat['epoch'], 'generation' => $connection['generation'], 'state' => 'queued', 'payload' => $message['payload'], 'sequence' => $counter['value'], 'createdAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds()]);
+        $this->store->saveRecord('outbox:' . $message['id'], 'outbox', 'pending', ['campaignId' => $message['campaignId'] ?? null, 'messageId' => $message['id'], 'conversationId' => $chat['id'], 'actor' => $message['actor'], 'epoch' => $chat['epoch'], 'generation' => $connection['generation'], 'state' => 'queued', 'purpose' => $message['purpose'] ?? null, 'payload' => $message['payload'], 'sequence' => $counter['value'], 'createdAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds()]);
     }
 
     private function processIncomingWhatsAppCustomerEvent(string $key, array $event): void
     {
-        $this->store->runInDatabaseTransaction(function () use ($key, $event): void {
+        $this->withTelemetry(fn () => $this->store->runInDatabaseTransaction(function () use ($key, $event): void {
             if ($event['kind'] === 'status') {
                 $map = $this->store->findRecordById('provider:' . self::hashWhatsAppRecordIdentifier($event['providerId']));
                 if (!$map) {
@@ -166,12 +327,17 @@ final class WhatsAppConversationOrchestrator
                 $runtimeEvent = $event['event'];
                 if ($linking) {
                     $runtimeEvent['text'] = $revision['bundle']['graph']['keywords']['menu'][0];
-                } $result = WhatsAppChatbotWorkflowEngine::advanceWhatsAppChatbotConversation(WhatsAppChatbotWorkflowEngine::validateWhatsAppChatbotWorkflowPackage($revision['bundle']), $previous, $runtimeEvent, $revisionId, bin2hex(random_bytes(8)));
+                } $bundleForTelemetry = WhatsAppChatbotWorkflowEngine::validateWhatsAppChatbotWorkflowPackage($revision['bundle']);
+                $result = $this->advanceWhatsAppConversationWithLookups($bundleForTelemetry, $previous, $runtimeEvent, $revisionId, bin2hex(random_bytes(8)), $this->buildWhatsAppEngineOptions($this->loadWhatsAppRuntimeSettings(), $event), (string) ($event['phone'] ?? ($previous['phone'] ?? '')));
                 $chat = $result['conversation'] + ['id' => $id, 'contact' => $event['contact'], 'phone' => $event['phone'] ?? '', 'userId' => $event['userId'] ?? ''];
                 foreach ($result['outgoing'] as $outgoing) {
-                    $message = ['id' => 'message:' . bin2hex(random_bytes(16)), 'conversationId' => $id, 'actor' => 'bot', 'body' => $outgoing['body'], 'status' => 'queued', 'occurredAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds(), 'receivedAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds(), 'payload' => $outgoing['payload'], 'epoch' => $outgoing['epoch']];
+                    $message = ['id' => 'message:' . bin2hex(random_bytes(16)), 'conversationId' => $id, 'actor' => 'bot', 'body' => $outgoing['body'], 'status' => 'queued', 'occurredAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds(), 'receivedAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds(), 'payload' => $outgoing['payload'], 'epoch' => $outgoing['epoch'], 'purpose' => $outgoing['purpose'] ?? null];
                     $this->queueWhatsAppOutgoingMessage($chat, $message, $connection);
-                } $this->store->saveRecord('transition:' . self::hashWhatsAppRecordIdentifier($event['id']), 'transition', $id, ['nodes' => $result['transitions'], 'at' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds()]);
+                }
+                if (($result['conversation']['consent'] ?? null) !== ($previous['consent'] ?? null) && !empty($result['conversation']['consent'])) {
+                    $this->store->saveRecord('consent-evidence:' . self::hashWhatsAppRecordIdentifier($event['id']), 'consent-evidence', $id, $result['conversation']['consent'] + ['eventId' => $event['id'], 'revision' => $revisionId, 'recordedAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds()]);
+                }
+                $this->store->saveRecord('transition:' . self::hashWhatsAppRecordIdentifier($event['id']), 'transition', $id, ['nodes' => $result['transitions'], 'at' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds()]);
             } else {
                 $chat = $previous ?? ['node' => $revision['bundle']['graph']['entry'] ?? '', 'status' => 'waiting_for_human', 'locale' => $revision['bundle']['profile']['default_language'] ?? 'en', 'attempts' => [], 'values' => [], 'epoch' => 0, 'lastProcessedAt' => 0, 'assignedTo' => '', 'resolution' => ''];
                 $chat = array_merge($chat, ['id' => $id, 'contact' => $event['contact'], 'phone' => $event['phone'] ?? '', 'userId' => $event['userId'] ?? '', 'revision' => $revisionId, 'lastCustomerAt' => max($previous['lastCustomerAt'] ?? 0, $event['timestamp'])]);
@@ -191,7 +357,16 @@ final class WhatsAppConversationOrchestrator
             $this->store->saveRecord('interaction:' . self::hashWhatsAppRecordIdentifier($event['id']), 'interaction', $id, ['id' => $event['id'], 'kind' => $event['event']['kind'], 'metadata' => $event['event']['metadata'] ?? null, 'text' => $received['body'], 'selection' => $selection, 'sourceNode' => $previous['node'] ?? '', 'destinationNode' => $chat['node'], 'revision' => $chat['revision'], 'occurredAt' => $event['timestamp'], 'receivedAt' => $received['receivedAt'], 'contextId' => $event['event']['context'] ?? '']);
             $this->updateSupportQueryResolutionFromConversation($chat);
             $this->store->saveRecord($key, 'inbound', 'done', ['id' => $event['id'], 'kind' => 'inbound', 'conversationId' => $id, 'timestamp' => $event['timestamp']]);
-        });
+            $hash = self::hashWhatsAppRecordIdentifier($event['id']);
+            if ($previous === null || ($previous['status'] ?? '') === 'closed') {
+                $this->queueTelemetry('conversation_started', 'wa:start:' . $hash, $chat);
+            }
+            $this->queueTelemetry('message_in', 'wa:in:' . $hash, $chat, ['kind' => (string) ($event['event']['kind'] ?? '')]);
+            if (!empty($selection['accepted'])) {
+                $this->queueTelemetry('choice_selected', 'wa:choice:' . $hash, $chat, ['option' => (string) $selection['optionId']], (string) $selection['sourceNode']);
+            }
+            $this->queueTurnTelemetry($hash, $previous, $chat, $result['transitions'] ?? [], $bundleForTelemetry ?? null, $result['lookups'] ?? []);
+        }));
     }
 
     public function processPendingProviderMessages(?callable $deliver = null): array
@@ -204,7 +379,8 @@ final class WhatsAppConversationOrchestrator
                 $this->processIncomingWhatsAppCustomerEvent($row['id'], $row['value']);
             } foreach ($this->store->listRecords('inbound', 'unmatched', 20, 0, true) as $row) {
                 $this->processIncomingWhatsAppCustomerEvent($row['id'], $row['value']);
-            } $pending = $this->store->listRecords('outbox', 'pending', max(1, min(50, (int) agency_setting('whatsapp-automation', 'worker_batch_size', 20))), 0, true);
+            } $this->sweepIdleWhatsAppConversations();
+            $pending = $this->store->listRecords('outbox', 'pending', max(1, min(50, (int) agency_setting('whatsapp-automation', 'worker_batch_size', 20))), 0, true);
             usort($pending, static fn ($a, $b) => ($a['value']['sequence'] ?? 0) <=> ($b['value']['sequence'] ?? 0));
             $accepted = 0;
             $held = 0;
@@ -220,12 +396,15 @@ final class WhatsAppConversationOrchestrator
                 }
                 $campaign = !empty($job['campaignId']) ? $this->store->findRecordById('campaign:'.$job['campaignId']) : null;
                 $consent = !empty($job['campaignId']) ? $this->store->findRecordById('consent:'.$job['conversationId']) : null;
-                $permitted = $chat && !empty($connection['active']) && $connection['accountKey'] === $chat['account'] && $connection['generation'] === $job['generation'] && (!empty($job['campaignId']) ? ($job['payload']['type'] === 'template' && !empty($campaign['active']) && !empty($consent['optedIn']) && $consent['account'] === $chat['account'] && $chat['status'] !== 'suppressed') : WhatsAppChatbotWorkflowEngine::canSendWhatsAppCustomerServiceReply($chat) && ($job['actor'] === 'human' ? !empty($chat['assignedTo']) && in_array($chat['status'], ['human_active', 'closed'], true) : $chat['epoch'] === $job['epoch'] && !in_array($chat['status'], ['human_active', 'suppressed'], true)));
+                $permitted = $chat && !empty($connection['active']) && $connection['accountKey'] === $chat['account'] && $connection['generation'] === $job['generation'] && (!empty($job['campaignId']) ? ($job['payload']['type'] === 'template' && !empty($campaign['active']) && !empty($consent['optedIn']) && $consent['account'] === $chat['account'] && $chat['status'] !== 'suppressed') : WhatsAppChatbotWorkflowEngine::canSendWhatsAppCustomerServiceReply(($job['purpose'] ?? null) === 'opt_out_confirmation' ? array_merge($chat, ['status' => 'bot_active']) : $chat) && ($job['actor'] === 'human' ? !empty($chat['assignedTo']) && in_array($chat['status'], ['human_active', 'closed'], true) : $chat['epoch'] === $job['epoch'] && (!in_array($chat['status'], ['human_active', 'suppressed'], true) || (($job['purpose'] ?? null) === 'opt_out_confirmation' && $chat['status'] === 'suppressed'))));
                 if (!$permitted) {
                     $job['state'] = 'cancelled';
                     $message['status'] = 'cancelled';
                     $this->store->saveRecord($message['id'], 'message', $message['conversationId'], $message);
                     $this->store->saveRecord($row['id'], 'outbox', 'done', $job);
+                    if ($chat && empty($job['campaignId']) && !WhatsAppChatbotWorkflowEngine::canSendWhatsAppCustomerServiceReply(($job['purpose'] ?? null) === 'opt_out_confirmation' ? array_merge($chat, ['status' => 'bot_active']) : $chat)) {
+                        $this->withTelemetry(fn () => $this->queueTelemetry('window_expired', 'wa:window:' . self::hashWhatsAppRecordIdentifier($chat['id'] . ':' . ($job['epoch'] ?? '')), $chat, ['cancelled' => true]));
+                    }
                     continue;
                 }
                 $job['state'] = 'sending';
@@ -245,6 +424,7 @@ final class WhatsAppConversationOrchestrator
                         $this->store->saveRecord($row['id'], 'outbox', 'done', $job);
                     });
                     $accepted++;
+                    $this->withTelemetry(fn () => $this->queueTelemetry('message_out', 'wa:out:' . self::hashWhatsAppRecordIdentifier($message['id']), $chat, array_filter(['actor' => (string) ($job['actor'] ?? ''), 'purpose' => $job['purpose'] ?? null, 'campaign' => !empty($job['campaignId'])], static fn ($v) => $v !== null && $v !== '' && $v !== false)));
                 } catch (\Throwable $error) {
                     $job['state'] = 'held';
                     $message['status'] = 'held';
@@ -259,12 +439,50 @@ final class WhatsAppConversationOrchestrator
         });
     }
 
+    /** Close conversations past the 24-hour window (no send) and run handlers.timeout for idle sessions. */
+    private function sweepIdleWhatsAppConversations(): void
+    {
+        $connection = $this->store->findRecordById('connection');
+        if (empty($connection['active'])) {
+            return;
+        }
+        $settings = $this->loadWhatsAppRuntimeSettings();
+        $position = $this->store->findRecordById('idle-cursor') ?? ['offset' => 0];
+        $rows = $this->store->listRecords('conversation', null, 100, (int) $position['offset'], true);
+        foreach ($rows as $row) {
+            if (($row['value']['status'] ?? '') !== 'bot_active') {
+                continue;
+            }
+            $this->withTelemetry(fn () => $this->store->runInDatabaseTransaction(function () use ($row, $settings, $connection): void {
+                $chat = $this->store->findRecordById($row['id']);
+                $revision = $chat ? $this->store->findRecordById('revision:' . ($chat['revision'] ?? '')) : null;
+                if (!$chat || !$revision || ($chat['status'] ?? '') !== 'bot_active') {
+                    return;
+                }
+                $bundle = WhatsAppChatbotWorkflowEngine::validateWhatsAppChatbotWorkflowPackage($revision['bundle']);
+                $result = WhatsAppChatbotWorkflowEngine::expireIdleWhatsAppChatbotConversation($bundle, $chat, ['token' => bin2hex(random_bytes(8)), 'settings' => $settings, 'contact' => $chat['contact'] ?? '']);
+                if (!$result['transitions']) {
+                    return;
+                }
+                $next = array_merge($chat, $result['conversation']);
+                foreach ($result['outgoing'] as $outgoing) {
+                    $this->queueWhatsAppOutgoingMessage($next, ['id' => 'message:' . bin2hex(random_bytes(16)), 'conversationId' => $chat['id'], 'actor' => 'bot', 'body' => $outgoing['body'], 'status' => 'queued', 'occurredAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds(), 'receivedAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds(), 'payload' => $outgoing['payload'], 'epoch' => $outgoing['epoch']], $connection);
+                }
+                $this->store->saveRecord($chat['id'], 'conversation', '', $next);
+                $this->store->saveRecord('transition:sweep:' . bin2hex(random_bytes(8)), 'transition', $chat['id'], ['nodes' => $result['transitions'], 'at' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds()]);
+                $this->updateSupportQueryResolutionFromConversation($next);
+                $this->queueTurnTelemetry(self::hashWhatsAppRecordIdentifier($chat['id'] . ':sweep:' . ($chat['lastCustomerAt'] ?? 0) . ':' . ($next['idleHandledAt'] ?? '') . ':' . ($next['status'] ?? '')), $chat, $next, $result['transitions'], $bundle);
+            }));
+        }
+        $this->store->saveRecord('idle-cursor', 'maintenance', '', ['offset' => count($rows) < 100 ? 0 : (int) $position['offset'] + count($rows)]);
+    }
+
     public function applyWhatsAppSupportInboxAction(string $id, string $action, string $actor, string $text = ''): void
     {
         if (!preg_match('/^conversation:[a-f0-9]{64}$/D', $id)) {
             throw new \InvalidArgumentException('Invalid conversation');
         }
-        $this->store->runWithExclusiveWorkerLock(fn () => $this->store->runInDatabaseTransaction(function () use ($id, $action, $actor, $text): void {
+        $this->withTelemetry(fn () => $this->store->runWithExclusiveWorkerLock(fn () => $this->store->runInDatabaseTransaction(function () use ($id, $action, $actor, $text): void {
             $c = $this->store->findRecordById($id);
             if (!$c) {
                 throw new \RuntimeException('Conversation not found');
@@ -305,7 +523,10 @@ final class WhatsAppConversationOrchestrator
             } $this->store->saveRecord($id, 'conversation', '', $c);
             $this->updateSupportQueryResolutionFromConversation($c);
             $this->recordWhatsAppAuditEvent('conversation.' . $action, $actor, ['id' => $id]);
-        }));
+            if ($action === 'takeover' || $action === 'resolve') {
+                $this->queueTelemetry($action === 'takeover' ? 'handoff' : 'resolved', 'wa:inbox:' . $action . ':' . self::hashWhatsAppRecordIdentifier($id . ':' . $c['epoch']), $c, ['by' => 'staff']);
+            }
+        })));
     }
 
     public function eraseStoredCustomerHistory(string $id, ?int $before = null): void

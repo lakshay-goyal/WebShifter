@@ -9,7 +9,10 @@ from pinterest_agent.domain_models.merchant_catalog_models import (
     CatalogSnapshot,
     KeywordOpportunity,
 )
-from pinterest_agent.domain_models.pinterest_launch_models import LaunchDeliverables
+from pinterest_agent.domain_models.pinterest_launch_models import (
+    LaunchDeliverables,
+    QualityFinding,
+)
 
 
 class PinterestLaunchWorkflowState(TypedDict, total=False):
@@ -74,12 +77,34 @@ class PinterestCommerceLaunchWorkflow:
         merchant = self.configuration.merchant
         catalog, opportunities, now = state["catalog"], state["opportunities"], state["now"]
         findings = self.catalog_validator.inspect_catalog(merchant, catalog, now)
-        products = self.catalog_validator.select_eligible_products(catalog, findings)
-        products = products[: self.configuration.max_pin_drafts]
-        drafts = [
-            self.drafting_service.create_product_pin_draft(merchant, product, opportunities)
-            for product in products
-        ]
+        eligible = self.catalog_validator.select_eligible_products(catalog, findings)
+        cap = self.configuration.max_pin_drafts
+        per_product = self.configuration.pins_per_product
+        # At most one model selection per product; the run cap counts every creative variant.
+        products = eligible[: max(1, -(-cap // per_product))]
+        allowed_hosts = self.catalog_validator.approved_image_hosts(merchant)
+        drafts = []
+        for product in products:
+            remaining = cap - len(drafts)
+            if remaining <= 0:
+                break
+            created, warnings = self.drafting_service.create_product_pin_drafts(
+                merchant,
+                product,
+                opportunities,
+                self.configuration.creative_variants[: min(per_product, remaining)],
+                allowed_hosts,
+            )
+            drafts.extend(created[:remaining])
+            findings.extend(
+                QualityFinding(
+                    code="creative_unavailable",
+                    severity="warning",
+                    message=message[:300],
+                    product_id=product.product_id,
+                )
+                for message in warnings
+            )
         self.drafting_service.validate_unique_pin_media(drafts)
         result = LaunchDeliverables(
             tenant_id=merchant.tenant_id,

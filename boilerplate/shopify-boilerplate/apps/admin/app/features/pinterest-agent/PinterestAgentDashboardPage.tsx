@@ -62,6 +62,192 @@ export function PinterestEvidenceView({
     </dl>
   );
 }
+const cell = { padding: "6px 10px", borderBottom: "1px solid #e3e3e3", textAlign: "left" as const };
+function formatValue(value: unknown) {
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  return String(value);
+}
+export function PinterestTable({
+  columns,
+  rows,
+  empty,
+}: {
+  columns: [string, string][];
+  rows: Record<string, unknown>[];
+  empty: string;
+}) {
+  if (!rows.length) return <p>{empty}</p>;
+  return (
+    <div style={{ overflowX: "auto" }}>
+      <table style={{ borderCollapse: "collapse", width: "100%" }}>
+        <thead>
+          <tr>
+            {columns.map(([key, label]) => (
+              <th key={key} style={cell} scope="col">
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.slice(0, 200).map((row, index) => (
+            <tr key={index}>
+              {columns.map(([key]) => (
+                <td key={key} style={{ ...cell, overflowWrap: "anywhere" }}>
+                  {formatValue(row[key])}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+export function PinterestRawDisclosure({ value }: { value: unknown }) {
+  return (
+    <details>
+      <summary>Raw data</summary>
+      <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontSize: 12 }}>
+        {JSON.stringify(value ?? null, null, 2)}
+      </pre>
+    </details>
+  );
+}
+export function PinterestServiceStatusView({ remote }: { remote: any }) {
+  if (!remote?.summary && !remote?.token_health) return null;
+  const token = remote.token_health || {};
+  const summary = remote.summary || {};
+  return (
+    <>
+      <PinterestTable
+        empty="No status yet."
+        columns={[
+          ["status", "Pinterest token"],
+          ["source", "Source"],
+          ["access_expires_at", "Access expires"],
+          ["refresh_expires_at", "Refresh expires"],
+          ["last_refresh_at", "Last refresh"],
+        ]}
+        rows={[token]}
+      />
+      <PinterestTable
+        empty="No Pins yet."
+        columns={[
+          ["drafts", "Drafts"],
+          ["scheduled", "Scheduled"],
+          ["pending", "Due / pending"],
+          ["rate_limited", "Rate limited"],
+          ["published", "Published"],
+          ["dry_run", "Dry runs"],
+          ["uncertain", "Needs reconciling"],
+          ["stale", "Stale"],
+        ]}
+        rows={[summary]}
+      />
+      <p>
+        Automatic scheduled publishing:{" "}
+        {remote.scheduler?.enabled ? "On" : "Off"} · Last scheduler run:{" "}
+        {formatValue(remote.scheduler?.last_heartbeat_at)}
+      </p>
+    </>
+  );
+}
+export function PinterestPublicationJobsView({ jobs }: { jobs: any[] }) {
+  const rows = (jobs || []).map((job) => ({
+    pin_id: job.pin_id,
+    title: job.title,
+    variant: job.creative_variant,
+    state: job.state,
+    scheduled_at: job.approval?.scheduled_at,
+    expires_at: job.approval?.expires_at,
+    next_attempt_at: job.next_attempt_at,
+    provider_pin_id: job.outcome?.provider_pin_id,
+    message: job.outcome?.message,
+  }));
+  return (
+    <>
+      <PinterestTable
+        empty="No Pins prepared yet."
+        columns={[
+          ["pin_id", "Pin"],
+          ["title", "Title"],
+          ["variant", "Creative"],
+          ["state", "State"],
+          ["scheduled_at", "Publish from"],
+          ["expires_at", "Approval expires"],
+          ["next_attempt_at", "Next retry"],
+          ["provider_pin_id", "Pinterest ID"],
+          ["message", "Last outcome"],
+        ]}
+        rows={rows}
+      />
+      <PinterestRawDisclosure value={jobs} />
+    </>
+  );
+}
+export function PinterestAnalyticsView({ analytics }: { analytics: any }) {
+  if (!analytics) return null;
+  if (analytics.coverage === "none")
+    return (
+      <p>
+        No Pinterest analytics yet. Metrics are pulled nightly for Pins published
+        live by this service; unknown values stay unknown, not zero.
+      </p>
+    );
+  return (
+    <>
+      <PinterestTable
+        empty="No analytics."
+        columns={[
+          ["impressions", "Impressions"],
+          ["saves", "Saves"],
+          ["outbound_clicks", "Outbound clicks"],
+          ["first_date", "From"],
+          ["last_date", "To"],
+          ["last_pulled_at", "Last pulled"],
+        ]}
+        rows={[analytics]}
+      />
+      <PinterestTable
+        empty="No per-Pin analytics."
+        columns={[
+          ["pin_id", "Pin"],
+          ["provider_pin_id", "Pinterest ID"],
+          ["impressions", "Impressions"],
+          ["saves", "Saves"],
+          ["outbound_clicks", "Outbound clicks"],
+        ]}
+        rows={analytics.pins || []}
+      />
+      <PinterestRawDisclosure value={analytics} />
+    </>
+  );
+}
+export function PinterestLiveActionsView({ actions }: { actions: any[] }) {
+  if (!actions?.length) return null;
+  return (
+    <>
+      <p>
+        These live Pins changed in your store. Review each proposal, then use
+        "Apply a queued live-Pin update or withdrawal" with its action ID.
+      </p>
+      <PinterestTable
+        empty=""
+        columns={[
+          ["action_id", "Action ID"],
+          ["action", "Action"],
+          ["provider_pin_id", "Pinterest ID"],
+          ["reason", "Reason"],
+          ["state", "State"],
+        ]}
+        rows={actions}
+      />
+      <PinterestRawDisclosure value={actions} />
+    </>
+  );
+}
 export function PinterestReportView({ report }: { report: any }) {
   if (!report) return null;
   const measured = report.metrics || report.baseline || {};
@@ -176,9 +362,23 @@ export default function PinterestAgentDashboardPage() {
               </article>
             ))}
           </DashboardSection>
+          {(remote?.summary || remote?.token_health) && (
+            <DashboardSection heading="Service health and publishing">
+              <PinterestServiceStatusView remote={remote} />
+            </DashboardSection>
+          )}
           <DashboardSection heading="Approved publication status">
-            <PinterestEvidenceView value={remote?.jobs || []} />
+            {profile === "launch" ? (
+              <PinterestPublicationJobsView jobs={remote?.jobs || []} />
+            ) : (
+              <PinterestEvidenceView value={remote?.jobs || []} />
+            )}
           </DashboardSection>
+          {remote?.live_actions?.length > 0 && (
+            <DashboardSection heading="Live Pins needing review">
+              <PinterestLiveActionsView actions={remote.live_actions} />
+            </DashboardSection>
+          )}
           {state.owner && state.settings.enabled && (
             <DashboardSection heading="Actions">
               {pinterestOperations[profile].map((spec) => (
@@ -264,8 +464,19 @@ export default function PinterestAgentDashboardPage() {
               </Form>
             </DashboardSection>
           )}
+          {profile === "launch" && remote?.analytics && (
+            <DashboardSection heading="Pinterest analytics">
+              <PinterestAnalyticsView analytics={remote.analytics} />
+            </DashboardSection>
+          )}
           {remote?.reports?.length > 0 && (
-            <DashboardSection heading="Saved growth reviews">
+            <DashboardSection
+              heading={
+                profile === "premium"
+                  ? "Saved growth reviews"
+                  : "Saved launch reports"
+              }
+            >
               {remote.reports.map((report: any) => (
                 <Form key={report.id} method="post">
                   <input type="hidden" name="operation" value="view-report" />
@@ -485,6 +696,23 @@ export default function PinterestAgentDashboardPage() {
                     Enable this connection and its store feed
                   </label>
                 </p>
+                {profile === "launch" && (
+                  <p>
+                    <label>
+                      Headless storefront URL (only for products without an
+                      Online Store page, e.g. Hydrogen)
+                      <br />
+                      <input
+                        name="storefrontBaseUrl"
+                        type="url"
+                        placeholder="https://shop.example.com"
+                        pattern="https://.*"
+                        maxLength={200}
+                        defaultValue={state.settings.storefrontBaseUrl || ""}
+                      />
+                    </label>
+                  </p>
+                )}
                 {profile === "premium" && (
                   <p>
                     <label>
@@ -515,6 +743,8 @@ export default function PinterestAgentDashboardPage() {
         <DashboardSection heading="Last action result">
           {result.result.report ? (
             <p>Report saved above. Download its files when ready.</p>
+          ) : result.result.pin_drafts || result.result.setup_tasks ? (
+            <PinterestReportView report={result.result} />
           ) : (
             <PinterestEvidenceView value={result.result} />
           )}

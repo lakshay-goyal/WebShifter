@@ -8,6 +8,7 @@ import {
   createEmptyEmailMarketingDraft,
   type EmailMarketingEditorDraft,
 } from "./email-template-and-sequence-draft-model";
+import { recordAgentEvent } from "../agent-telemetry/agent-telemetry.server";
 type DB = PrismaClient | Prisma.TransactionClient;
 type Row = { shop: string; version: number; draft: string };
 export class EmailMarketingWorkspaceRepository {
@@ -88,16 +89,41 @@ export class EmailMarketingWorkspaceRepository {
         "Your draft is preserved. Confirm replacement before importing another agent package.",
       );
     const d = createEmailEditorDraftFromAgentPackage(bundle);
-    return this.saveEmailEditorDraft(version, d);
+    const saved = await this.saveEmailEditorDraft(version, d);
+    await recordAgentEvent({
+      tenant: this.shop,
+      agent: "email",
+      type: "package_imported",
+      id: `email:imported:${this.shop}:${saved.version}`,
+      package_rev: d.base.meta?.package_revision ?? null,
+      attrs: { workflows: d.base.workflows.length, status: "draft" },
+    });
+    return saved;
   }
   async publishSavedEmailWorkflowDraft(version: number) {
-    await this.runInEmailWorkspaceTransaction(async (s) => {
+    const published = await this.runInEmailWorkspaceTransaction(async (s) => {
       const current = await s.loadEmailEditorWorkspace();
       if (current.version !== version)
         throw Error("This draft changed. Reload before publishing.");
       const bundle = compileEmailEditorDraftForDelivery(current.document);
       await s.saveDraftIfVersionMatches(version, current.document);
       const id = randomUUID();
+      // Running enrollments stay pinned to the revision they started on: retain the outgoing live payload.
+      const outgoing = await s.database.emailAutomationPackage.findUnique({
+        where: { shop: s.shop },
+      });
+      if (outgoing)
+        await s.database.emailAutomationPackageRevision.upsert({
+          where: {
+            shop_revision: { shop: s.shop, revision: outgoing.revision },
+          },
+          create: {
+            shop: s.shop,
+            revision: outgoing.revision,
+            payload: outgoing.payload,
+          },
+          update: {},
+        });
       await s.database
         .$executeRaw`INSERT INTO EmailAutomationRevision(id,shop,document,payload,createdAt) VALUES(${id},${s.shop},${JSON.stringify(current.document)},${JSON.stringify(bundle)},${Date.now()})`;
       await s.database.emailAutomationPackage.upsert({
@@ -114,10 +140,18 @@ export class EmailMarketingWorkspaceRepository {
           active: false,
         },
       });
-      await s.database.emailAutomationJob.updateMany({
-        where: { shop: s.shop, status: { in: ["pending", "processing"] } },
-        data: { status: "cancelled" },
-      });
+      // Publishing pauses new sending until activation; queued work is kept (status paused by the worker) and
+      // resumes on its pinned revision when the client activates again.
+      return { id, packageRevision: bundle.meta?.package_revision ?? null, workflows: bundle.workflows.length };
+    });
+    await recordAgentEvent({
+      tenant: this.shop,
+      agent: "email",
+      type: "package_published",
+      id: `email:published:${published.id}`,
+      workflow_id: null,
+      package_rev: published.packageRevision ?? published.id,
+      attrs: { revision: published.id, workflows: published.workflows },
     });
     return this.loadEmailEditorWorkspace();
   }

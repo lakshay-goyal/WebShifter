@@ -11,7 +11,7 @@
       "type": "string",
       "minLength": 1,
       "pattern": "^[a-z][a-z0-9_-]*$",
-      "maxLength": 100
+      "maxLength": 80
     },
     "handlers": {
       "type": "object",
@@ -20,49 +20,49 @@
           "type": "string",
           "minLength": 1,
           "pattern": "^[a-z][a-z0-9_-]*$",
-          "maxLength": 100
+          "maxLength": 80
         },
         "human": {
           "type": "string",
           "minLength": 1,
           "pattern": "^[a-z][a-z0-9_-]*$",
-          "maxLength": 100
+          "maxLength": 80
         },
         "stop": {
           "type": "string",
           "minLength": 1,
           "pattern": "^[a-z][a-z0-9_-]*$",
-          "maxLength": 100
+          "maxLength": 80
         },
         "unknown": {
           "type": "string",
           "minLength": 1,
           "pattern": "^[a-z][a-z0-9_-]*$",
-          "maxLength": 100
+          "maxLength": 80
         },
         "timeout": {
           "type": "string",
           "minLength": 1,
           "pattern": "^[a-z][a-z0-9_-]*$",
-          "maxLength": 100
+          "maxLength": 80
         },
         "expired": {
           "type": "string",
           "minLength": 1,
           "pattern": "^[a-z][a-z0-9_-]*$",
-          "maxLength": 100
+          "maxLength": 80
         },
         "after_hours": {
           "type": "string",
           "minLength": 1,
           "pattern": "^[a-z][a-z0-9_-]*$",
-          "maxLength": 100
+          "maxLength": 80
         },
         "unsupported": {
           "type": "string",
           "minLength": 1,
           "pattern": "^[a-z][a-z0-9_-]*$",
-          "maxLength": 100
+          "maxLength": 80
         }
       },
       "required": [
@@ -84,25 +84,41 @@
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 40
           },
-          "minItems": 1
+          "minItems": 1,
+          "maxItems": 20
         },
         "human": {
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 40
           },
-          "minItems": 1
+          "minItems": 1,
+          "maxItems": 20
         },
         "stop": {
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 40
           },
-          "minItems": 1
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "opt_in": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "minItems": 1,
+          "maxItems": 20
         }
       },
       "required": [
@@ -121,7 +137,7 @@
             "type": "string",
             "minLength": 1,
             "pattern": "^[a-z][a-z0-9_-]*$",
-            "maxLength": 100
+            "maxLength": 80
           },
           "type": {
             "type": "string",
@@ -139,13 +155,13 @@
             "type": "string",
             "minLength": 1,
             "pattern": "^[a-z][a-z0-9_-]*$",
-            "maxLength": 100
+            "maxLength": 80
           },
           "next": {
             "type": "string",
             "minLength": 1,
             "pattern": "^[a-z][a-z0-9_-]*$",
-            "maxLength": 100
+            "maxLength": 80
           },
           "options": {
             "type": "array",
@@ -156,13 +172,17 @@
                   "type": "string",
                   "minLength": 1,
                   "pattern": "^[a-z][a-z0-9_-]*$",
-                  "maxLength": 100
+                  "maxLength": 80
                 },
                 "to": {
                   "type": "string",
                   "minLength": 1,
                   "pattern": "^[a-z][a-z0-9_-]*$",
-                  "maxLength": 100
+                  "maxLength": 80
+                },
+                "locale": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "required": [
@@ -180,7 +200,7 @@
               "type": "string",
               "minLength": 1,
               "pattern": "^[a-z][a-z0-9_-]*$",
-              "maxLength": 100
+              "maxLength": 80
             }
           },
           "capture": {
@@ -190,7 +210,7 @@
                 "type": "string",
                 "minLength": 1,
                 "pattern": "^[a-z][a-z0-9_-]*$",
-                "maxLength": 100
+                "maxLength": 80
               },
               "validation": {
                 "type": "string",
@@ -216,12 +236,39 @@
             "type": "string",
             "minLength": 1,
             "pattern": "^[a-z][a-z0-9_-]*$",
-            "maxLength": 100
+            "maxLength": 80
           },
           "max_attempts": {
             "type": "integer",
             "minimum": 1,
             "maximum": 5
+          },
+          "lookup": {
+            "type": "string",
+            "enum": [
+              "order_status"
+            ]
+          },
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "order_number": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9_-]*$",
+                "maxLength": 80
+              },
+              "email": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9_-]*$",
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "order_number"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -230,12 +277,13 @@
         ],
         "additionalProperties": false
       },
-      "minItems": 1
+      "minItems": 1,
+      "maxItems": 200
     },
     "max_auto_steps": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 100
+      "maximum": 50
     }
   },
   "required": [

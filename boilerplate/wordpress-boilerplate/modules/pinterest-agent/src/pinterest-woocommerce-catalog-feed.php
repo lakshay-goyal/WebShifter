@@ -3,6 +3,8 @@ declare(strict_types=1);
 namespace Agency\Modules\PinterestAgent;
 final class PinterestWooCommerceCatalogFeed
 {
+    /** Matches the agent's CatalogSnapshot bound; larger catalogs fail instead of truncating. */
+    public const MAX_VARIANTS = 5000;
     public function __construct(
         private PinterestWorkspaceRepository $workspace,
     ) {}
@@ -14,14 +16,15 @@ final class PinterestWooCommerceCatalogFeed
         $evidence = $this->workspace->evidence();
         $products = [];
         $launch = [];
-        for ($page = 1; $page <= 6; $page++) {
+        $maxPages = intdiv(self::MAX_VARIANTS, 100);
+        for ($page = 1; $page <= $maxPages + 1; $page++) {
             $batch = wc_get_products([
                 "status" => "publish",
                 "limit" => 100,
                 "page" => $page,
                 "paginate" => true,
             ]);
-            if ($page === 6 && count($batch->products)) {
+            if ($page > $maxPages && count($batch->products)) {
                 throw new \RuntimeException(
                     "Catalog cap exceeded; no partial complete export produced",
                 );
@@ -34,7 +37,7 @@ final class PinterestWooCommerceCatalogFeed
                     if (!$product || $product->get_price() === "") {
                         continue;
                     }
-                    if (count($products) >= 500) {
+                    if (count($products) >= self::MAX_VARIANTS) {
                         throw new \RuntimeException(
                             "Variant cap exceeded; configure a larger adapter",
                         );
@@ -89,7 +92,8 @@ final class PinterestWooCommerceCatalogFeed
                     $normal["in_stock"] = $product->is_in_stock();
                     $normal["image_rights_confirmed"] =
                         $record["image_rights_verified"];
-                    $normal["verified_facts"] = new \stdClass();
+                    $facts = self::verifiedFacts($product, $parent);
+                    $normal["verified_facts"] = $facts ?: new \stdClass();
                     $launch[] = $normal;
                 }
             }
@@ -123,5 +127,58 @@ final class PinterestWooCommerceCatalogFeed
                     (object) ($evidence["setup_evidence"] ?? []),
             ],
         ];
+    }
+    /** Merchant-entered facts only (brand, attributes); bounded like the agent contract. */
+    public static function verifiedFacts($product, $parent): array
+    {
+        $facts = [];
+        $add = static function (string $key, string $value) use (&$facts): void {
+            $key = substr(
+                trim((string) preg_replace("/[^a-z0-9]+/", "_", strtolower($key)), "_"),
+                0,
+                50,
+            );
+            $value = mb_substr(trim((string) preg_replace("/\\s+/", " ", $value)), 0, 200);
+            if ($key !== "" && $value !== "" && !isset($facts[$key]) && count($facts) < 20) {
+                $facts[$key] = $value;
+            }
+        };
+        if (function_exists("wp_get_post_terms")) {
+            $brands = wp_get_post_terms($parent->get_id(), "product_brand", [
+                "fields" => "names",
+            ]);
+            if (is_array($brands) && count($brands)) {
+                $add("brand", "Brand: " . $brands[0] . ".");
+            }
+        }
+        foreach ((array) $product->get_attributes() as $name => $attribute) {
+            $label = function_exists("wc_attribute_label")
+                ? wc_attribute_label((string) $name, $product)
+                : (string) $name;
+            if (is_object($attribute) && method_exists($attribute, "get_visible")) {
+                if (!$attribute->get_visible()) {
+                    continue;
+                }
+                $values = $attribute->is_taxonomy() && function_exists("wc_get_product_terms")
+                    ? wc_get_product_terms($product->get_id(), $attribute->get_name(), [
+                        "fields" => "names",
+                    ])
+                    : $attribute->get_options();
+                $value = implode(", ", array_map("strval", (array) $values));
+            } else {
+                $value = (string) $attribute;
+                if (
+                    str_starts_with((string) $name, "pa_") &&
+                    function_exists("get_term_by") &&
+                    ($term = get_term_by("slug", $value, (string) $name))
+                ) {
+                    $value = $term->name;
+                }
+            }
+            if ($value !== "") {
+                $add("attribute_" . $name, $label . ": " . $value . ".");
+            }
+        }
+        return $facts;
     }
 }

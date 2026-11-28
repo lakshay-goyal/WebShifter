@@ -1,0 +1,12 @@
+# Starts agency-scheduler.service at boot and re-checks every 10 minutes that it is running
+# (starting an already active service is a no-op). See agency-scheduler.service.
+[Unit]
+Description=Keep the agency worker scheduler running
+
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=10min
+Unit=agency-scheduler.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "agency-agents",
+  "name": "Agency Agents",
+  "version": "1.0.0",
+  "description": "Client setup wizard, encrypted per-site credentials, starter-package import and raw JSON editing, agent telemetry with nightly rollups and attribution, and the Agents dashboard for the email, WhatsApp and Pinterest agents. Also builds the installable Agency Agents plugin.",
+  "category": "marketing",
+  "type": "mu-plugin",
+  "entry": "agency-agents.php",
+  "requires": ["core"],
+  "recommends": ["marketing-data", "email-automation", "whatsapp-automation", "pinterest-agent"],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": ["agents", "setup", "telemetry", "dashboard"],
+  "docs": "README.md",
+  "settings": {
+    "telemetry_retention_days": {
+      "type": "integer",
+      "default": 400,
+      "minimum": 30,
+      "maximum": 3650,
+      "label": "Telemetry retention (days)",
+      "description": "Raw agent_event rows older than this are deleted by the nightly rollup; daily metrics are kept."
+    }
+  },
+  "presets": {}
+}

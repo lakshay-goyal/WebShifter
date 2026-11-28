@@ -1,0 +1,275 @@
+{
+  "$comment": "Machine-readable email runtime profile. Canonical copy: agents/contracts/email/. Vendored byte-identical by agents/contracts/sync.mjs. The email agent validates against it; both plugin runtimes test their allow-lists against it.",
+  "profile": "email/2",
+  "version": "2.0.0",
+  "bundle": {
+    "schema": "agency-email-bundle/v1",
+    "workflow_schema": "urn:emailkit:workflow",
+    "workflow_schema_version": "1-0-0",
+    "required_workflow_status": "validated",
+    "import_lands_as": "draft",
+    "meta": {
+      "optional": true,
+      "fields": {
+        "tenant": { "type": "string", "max_length": 200 },
+        "package_revision": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "sha256 of the RFC 8785 canonical JSON of the bundle with the meta key removed. Plugins check the format only; the agent computes and verifies it." },
+        "agent": { "type": "object", "fields": { "name": { "type": "string", "max_length": 100 }, "version": { "type": "string", "max_length": 50 } } },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "runtime_profile": { "type": "string", "enum": ["email/1", "email/2"] }
+      }
+    },
+    "optional_top_level": ["meta", "delivery"]
+  },
+  "limits": {
+    "workflows": 30,
+    "steps_per_workflow": 30,
+    "emails": 100,
+    "template_max_chars": 500000,
+    "bundle_max_bytes": 5000000,
+    "wait_min_seconds": 1,
+    "wait_max_seconds": 2592000,
+    "total_wait_max_seconds": 2592000,
+    "loop_limit_max": 12,
+    "id_pattern": "^[a-zA-Z0-9_-]{1,100}$",
+    "variable_path_pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$",
+    "forbidden_path_segments": ["__proto__", "constructor", "prototype"],
+    "duration_pattern": "^P(?:(\\d+)D)?(?:T(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+)S)?)?$"
+  },
+  "steps": {
+    "types": ["wait", "send_email", "exit"],
+    "wait_calendars": ["elapsed"],
+    "graph": "acyclic reachable linear chain from start_at; exit has no next; every other step has next"
+  },
+  "legal_classes": ["commercial", "transactional"],
+  "triggers": {
+    "customer.login": {
+      "scope": "customer", "since_profile": "email/1", "legal_classes": ["commercial", "transactional"],
+      "reentry_scopes": ["subject", "customer"], "derivation": null, "entry_filter": null, "order_exit": false, "line_items": false,
+      "platforms": { "shopify": "signed-in storefront activity event", "wordpress": "wp_login" }
+    },
+    "customer.created": {
+      "scope": "customer", "since_profile": "email/1", "legal_classes": ["commercial", "transactional"],
+      "reentry_scopes": ["subject", "customer"], "derivation": null, "entry_filter": null, "order_exit": false, "line_items": false,
+      "platforms": { "shopify": "webhook customers/create", "wordpress": "user_register, woocommerce_created_customer" }
+    },
+    "customer.subscribed": {
+      "scope": "customer", "since_profile": "email/1", "legal_classes": ["commercial", "transactional"],
+      "reentry_scopes": ["subject", "customer"], "derivation": null, "entry_filter": null, "order_exit": false, "line_items": false,
+      "platforms": { "shopify": "webhook customers/update when email marketing consent becomes subscribed", "wordpress": "consent save" }
+    },
+    "cart.abandoned": {
+      "scope": "cart", "since_profile": "email/1", "legal_classes": ["commercial"],
+      "reentry_scopes": ["subject"], "derivation": "inactivity", "entry_filter": "line_items_count_gt_0", "order_exit": true, "line_items": true,
+      "platforms": { "shopify": "authenticated cart activity + inactivitySeconds", "wordpress": "woocommerce_cart_updated + inactivity" }
+    },
+    "checkout.abandoned": {
+      "scope": "checkout", "since_profile": "email/1", "legal_classes": ["commercial"],
+      "reentry_scopes": ["subject"], "derivation": "inactivity", "entry_filter": "line_items_count_gt_0", "order_exit": true, "line_items": true,
+      "platforms": { "shopify": "authenticated checkout activity + inactivitySeconds", "wordpress": "checkout activity + inactivity" }
+    },
+    "order.placed": {
+      "scope": "order", "since_profile": "email/1", "legal_classes": ["commercial", "transactional"],
+      "reentry_scopes": ["subject"], "derivation": null, "entry_filter": null, "order_exit": false, "line_items": true,
+      "platforms": { "shopify": "webhook orders/create", "wordpress": "woocommerce_checkout_order_processed (guests included)" }
+    },
+    "fulfillment.shipped": {
+      "scope": "fulfillment", "since_profile": "email/2", "legal_classes": ["commercial", "transactional"],
+      "reentry_scopes": ["subject"], "derivation": null, "entry_filter": null, "order_exit": false, "line_items": false,
+      "platforms": { "shopify": "webhook fulfillments/create", "wordpress": "woocommerce_order_status_completed" }
+    },
+    "customer.inactive": {
+      "scope": "customer", "since_profile": "email/2", "legal_classes": ["commercial"],
+      "reentry_scopes": ["subject", "customer"], "derivation": { "required": true, "field": "inactive_days", "min": 30, "max": 365, "scan": "daily", "measure": "days since the customer's last order" },
+      "runtime_subject_key": "{customer_id}:{last_order_id}", "entry_filter": null, "order_exit": true, "line_items": false,
+      "platforms": { "shopify": "daily scan of customers with orders (read_orders)", "wordpress": "daily scan of wc orders" }
+    },
+    "customer.unengaged": {
+      "scope": "customer", "since_profile": "email/2", "legal_classes": ["commercial"],
+      "reentry_scopes": ["subject", "customer"], "derivation": { "required": true, "field": "unengaged_days", "min": 30, "max": 365, "scan": "daily", "measure": "days without an email open or click while receiving marketing email" },
+      "runtime_subject_key": "{customer_id}:{window_start_date}", "entry_filter": null, "order_exit": false, "line_items": false,
+      "platforms": { "shopify": "daily scan of the delivery ledger", "wordpress": "daily scan of the delivery log" }
+    },
+    "customer.birthday": {
+      "scope": "customer", "since_profile": "email/2", "legal_classes": ["commercial"],
+      "reentry_scopes": ["subject", "customer"], "derivation": { "required": false, "scan": "daily", "measure": "birth date month and day equal today in the store timezone" },
+      "runtime_subject_key": "{customer_id}:{year}", "entry_filter": null, "order_exit": false, "line_items": false,
+      "platforms": { "shopify": "customer metafield facts.birth_date (YYYY-MM-DD)", "wordpress": "user meta birth_date (YYYY-MM-DD)" }
+    },
+    "inventory.back_in_stock": {
+      "scope": "inventory", "since_profile": "email/2", "legal_classes": ["commercial"],
+      "reentry_scopes": ["subject"], "derivation": null, "entry_filter": null, "order_exit": true, "line_items": false,
+      "runtime_subject_key": "{subscription_id}",
+      "platforms": { "shopify": "notify-me storefront endpoint + webhook inventory_levels/update (0 -> >0)", "wordpress": "notify-me REST endpoint + woocommerce_product_set_stock_status instock" }
+    },
+    "product.viewed": {
+      "scope": "product", "since_profile": "email/2", "legal_classes": ["commercial"],
+      "reentry_scopes": ["subject"], "derivation": "inactivity", "entry_filter": null, "order_exit": true, "line_items": false,
+      "suppressed_by": ["cart activity containing the product", "order containing the product"],
+      "platforms": { "shopify": "view beacon endpoint for identified customers + inactivitySeconds", "wordpress": "view beacon REST endpoint for logged-in users + inactivity" }
+    }
+  },
+  "derivation_object": {
+    "descriptive_keys": ["from", "absent", "window", "description"],
+    "rule": "trigger.derivation is rejected unless the trigger's derivation is an object. Then it may hold only the descriptive keys (ignored by the runtime) plus the trigger's field; when required is true the field must be an integer within min..max."
+  },
+  "unsupported_catalogue_events_policy": "Every other catalogue event is unsupported. The planner marks it blocked_on_runtime at gate 2 and does not emit the workflow.",
+  "entry": {
+    "dedupe_key": "{scope}.id",
+    "reentry_policies": ["once_per_subject"],
+    "entry_filters": {
+      "line_items_count_gt_0": { "all": [{ "fact": "{scope}.line_items_count", "op": "gt", "value": 0 }] }
+    }
+  },
+  "exit_conditions": {
+    "order_placed": {
+      "when": { "event_occurred": { "event": "order.placed", "since": "trigger_time", "match": { "customer.id": "$customer.id" } } },
+      "allowed_when_trigger_order_exit": true,
+      "semantics": "Any new order by the same customer after the trigger time stops the sequence (customer-wide)."
+    }
+  },
+  "guards": {
+    "shape": "all",
+    "allowed": [
+      { "fact": "consent.marketing_email", "op": "eq", "value": true },
+      { "fact": "recipient.suppressed", "op": "eq", "value": false }
+    ],
+    "commercial_requires": ["consent.marketing_email"],
+    "transactional_forbids": ["consent.marketing_email"]
+  },
+  "suppression": {
+    "states": ["unsubscribed", "bounced", "complained"],
+    "transactional_forbids": ["unsubscribed"]
+  },
+  "unsupported_fields": [
+    "trigger.offset",
+    "trigger.at_local_time",
+    "priority",
+    "mutually_exclusive_with",
+    "entry.reentry.min_interval",
+    "audience.segment",
+    "send_window",
+    "frequency.min_gap_between_marketing_emails"
+  ],
+  "frequency": {
+    "respect_global_cap": [true, false],
+    "semantics": "true: the commercial send counts against and is limited by the plugin's global cap (globalCapCount marketing emails per globalCapDays days, across workflows). A send over the cap is deferred to when the cap frees, never dropped. false or omitted: the send is not limited by the cap but still counts. Transactional sends are never capped and do not count. Quiet hours apply to every commercial send regardless of this flag."
+  },
+  "settings": {
+    "boundary": "getEmailRuntimeSettings(shop|site) -> settings; wave B moves storage to the DB",
+    "timezone": { "type": "IANA zone", "default": "UTC" },
+    "global_cap_count": { "type": "integer", "min": 0, "max": 50, "default": 0, "note": "0 disables the cap" },
+    "global_cap_days": { "type": "integer", "min": 1, "max": 30, "default": 7 },
+    "quiet_hours_start": { "type": "HH:MM or empty", "default": "" },
+    "quiet_hours_end": { "type": "HH:MM or empty", "default": "", "note": "a window may cross midnight; a commercial send due inside is deferred to the window end in the store timezone" }
+  },
+  "templates": {
+    "output_grammar": "{{ path }} | {{ path | FMT }} | {{ path | default: \"text\" }} | {{ path | FMT | default: \"text\" }}; FMT is one of url, money, date: \"short\", date: \"long\"",
+    "filters": {
+      "default": { "arg": "double-quoted string without \"", "semantics": "used when the value is missing or empty; not formatted by money/date; url still checks it" },
+      "url": { "arg": null, "semantics": "value must start with https:// (case-insensitive) or the render fails with unsafe_url" },
+      "money": { "arg": null, "semantics": "value is a decimal string ^-?\\d{1,15}(\\.\\d+)?$; currency from <scope>.currency then store.currency (loop items use the loop scope); rounded half away from zero to the currency's decimals; comma thousands separator; known symbols prefix, unknown codes suffix after a space; a minus sign precedes the symbol and is dropped when the rounded amount is zero" },
+      "date": { "arg": ["short", "long"], "semantics": "value is ISO 8601 date-time with Z or offset (converted to store.timezone, default UTC) or a YYYY-MM-DD calendar date (no conversion). short: 'Nov 28, 2026'. long: 'Saturday, November 28, 2026'" }
+    },
+    "money_symbols": { "USD": "$", "EUR": "€", "GBP": "£", "INR": "₹", "JPY": "¥", "AUD": "A$", "CAD": "CA$", "NZD": "NZ$" },
+    "money_zero_decimal_currencies": ["JPY", "KRW", "VND", "CLP", "ISK"],
+    "loop": {
+      "form": "{% for item in <scope>.line_items limit:N %}...{% endfor %}",
+      "variable": "item",
+      "sources": ["cart.line_items", "checkout.line_items", "order.line_items"],
+      "limit_required": true,
+      "limit_min": 1,
+      "limit_max": 12,
+      "nesting": false,
+      "item_fields": ["title", "variant_title", "quantity", "price", "image_url", "url"],
+      "item_guaranteed": ["title", "quantity", "price", "url"],
+      "semantics": "a missing list fails with missing_variable; an empty list renders nothing; item fields follow the output grammar; item.price | money uses the loop scope currency"
+    },
+    "html_escape": { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" },
+    "unresolved_tokens": "any remaining {{ or {% after rendering fails with syntax",
+    "error_codes": ["missing_variable", "unsafe_url", "invalid_money", "invalid_date", "syntax"]
+  },
+  "variables": {
+    "array_variables": ["cart.line_items", "checkout.line_items", "order.line_items"],
+    "global": {
+      "customer.id": { "guaranteed": true },
+      "customer.email": { "guaranteed": true },
+      "customer.first_name": { "guaranteed": false },
+      "store.name": { "guaranteed": true },
+      "store.url": { "guaranteed": true },
+      "store.postal_address": { "guaranteed": true },
+      "store.currency": { "guaranteed": false },
+      "store.timezone": { "guaranteed": true },
+      "unsubscribe_url": { "guaranteed": true },
+      "preferences_url": { "guaranteed": true }
+    },
+    "by_trigger": {
+      "customer.login": {},
+      "customer.created": {},
+      "customer.subscribed": {},
+      "cart.abandoned": {
+        "cart.id": { "guaranteed": true }, "cart.line_items_count": { "guaranteed": true }, "cart.recovery_url": { "guaranteed": true },
+        "cart.total_price": { "guaranteed": true }, "cart.currency": { "guaranteed": true }, "cart.line_items": { "guaranteed": true, "type": "array" }
+      },
+      "checkout.abandoned": {
+        "checkout.id": { "guaranteed": true }, "checkout.line_items_count": { "guaranteed": true }, "checkout.recovery_url": { "guaranteed": true },
+        "checkout.total_price": { "guaranteed": true }, "checkout.currency": { "guaranteed": true }, "checkout.line_items": { "guaranteed": true, "type": "array" }
+      },
+      "order.placed": {
+        "order.id": { "guaranteed": true }, "order.number": { "guaranteed": true }, "order.status_url": { "guaranteed": true },
+        "order.total_price": { "guaranteed": true }, "order.currency": { "guaranteed": true }, "order.created_at": { "guaranteed": true },
+        "order.line_items": { "guaranteed": true, "type": "array" }
+      },
+      "fulfillment.shipped": {
+        "fulfillment.id": { "guaranteed": true }, "fulfillment.order_id": { "guaranteed": true }, "fulfillment.order_number": { "guaranteed": true },
+        "fulfillment.status_url": { "guaranteed": false }, "fulfillment.tracking_company": { "guaranteed": false },
+        "fulfillment.tracking_number": { "guaranteed": false }, "fulfillment.tracking_url": { "guaranteed": false }
+      },
+      "customer.inactive": {
+        "customer.last_order_at": { "guaranteed": true }, "customer.days_since_last_order": { "guaranteed": true }
+      },
+      "customer.unengaged": {
+        "customer.last_engaged_at": { "guaranteed": false }
+      },
+      "customer.birthday": {
+        "customer.birth_date": { "guaranteed": true }
+      },
+      "inventory.back_in_stock": {
+        "inventory.id": { "guaranteed": true }, "inventory.product_title": { "guaranteed": true }, "inventory.variant_title": { "guaranteed": false },
+        "inventory.product_url": { "guaranteed": true }, "inventory.image_url": { "guaranteed": false }, "inventory.price": { "guaranteed": false },
+        "inventory.currency": { "guaranteed": true }
+      },
+      "product.viewed": {
+        "product.id": { "guaranteed": true }, "product.product_id": { "guaranteed": true }, "product.title": { "guaranteed": true },
+        "product.url": { "guaranteed": true }, "product.image_url": { "guaranteed": false }, "product.price": { "guaranteed": false },
+        "product.currency": { "guaranteed": true }
+      }
+    },
+    "rules": [
+      "Every referenced variable must be declared in the workflow.",
+      "A declared variable must be a runtime built-in for the workflow's trigger (global or by_trigger). Anything else needs a client adapter and makes every send exit at send time.",
+      "A variable declared required must be guaranteed. A non-guaranteed built-in must be optional, and every display of it needs | default.",
+      "type array is allowed only for <scope>.line_items of a trigger with line_items: true."
+    ]
+  },
+  "commercial_footer": ["unsubscribe_url", "preferences_url", "store.postal_address"],
+  "error_policy": {
+    "error_handling": {
+      "missing_required_variable": "skip_send_and_exit",
+      "send_failure": { "retry": { "max_attempts": 3, "backoff": "exponential", "initial": "PT1M" }, "then": "exit" },
+      "late_wake": { "max_lateness": "PT6H", "then": "exit" },
+      "idempotency_key": "{workflow_id}:{step_id}:{{scope}.id}"
+    },
+    "late_jobs": "a job more than 6 hours late is recorded as status expired in the ledger, shown in admin, and can be re-queued by the client",
+    "processing_lease_seconds": 600,
+    "retryable_http_statuses": "429 and 500-599; honour Retry-After (seconds or HTTP date), else exponential from 60s; after the third attempt the job is held",
+    "ambiguous_submission": "never replayed automatically; held for operator review",
+    "republish": "running enrollments stay pinned to the package revision they started on; new enrollments use the newest published revision"
+  },
+  "links": {
+    "applies_to": "href attributes in HTML and bare http(s) URLs in text whose host equals the store URL host (a leading www. is ignored on both sides)",
+    "params": ["utm_source=agency", "utm_medium=email", "utm_campaign={workflow_id}", "utm_content={step_id}", "amid={message_id}"],
+    "existing_params": "a parameter already present on the link is not overwritten",
+    "separator": "& in text, &amp; in HTML; inserted before any #fragment",
+    "agents_add_utms": false
+  }
+}

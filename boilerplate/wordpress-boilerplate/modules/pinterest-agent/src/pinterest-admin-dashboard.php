@@ -72,6 +72,172 @@ final class PinterestAdminDashboard
         }
         echo "</dl>";
     }
+    private static function cellValue(mixed $value): string
+    {
+        if ($value === null || $value === "") {
+            return "—";
+        }
+        if (is_bool($value)) {
+            return $value ? "Yes" : "No";
+        }
+        return is_scalar($value) ? (string) $value : wp_json_encode($value);
+    }
+    /** @param array<string,string> $columns key => heading */
+    public function renderTable(array $columns, array $rows, string $empty): void
+    {
+        if (!$rows) {
+            echo "<p>" . esc_html($empty) . "</p>";
+            return;
+        }
+        echo '<table class="widefat striped" style="max-width:1100px"><thead><tr>';
+        foreach ($columns as $heading) {
+            echo '<th scope="col">' . esc_html($heading) . "</th>";
+        }
+        echo "</tr></thead><tbody>";
+        foreach (array_slice($rows, 0, 200) as $row) {
+            echo "<tr>";
+            foreach (array_keys($columns) as $key) {
+                echo '<td style="overflow-wrap:anywhere">' .
+                    esc_html(self::cellValue($row[$key] ?? null)) .
+                    "</td>";
+            }
+            echo "</tr>";
+        }
+        echo "</tbody></table>";
+    }
+    public function renderRaw(mixed $value): void
+    {
+        echo '<details><summary>Raw data</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">' .
+            esc_html((string) wp_json_encode($value, JSON_PRETTY_PRINT)) .
+            "</pre></details>";
+    }
+    public function renderServiceStatus(array $remote): void
+    {
+        if (empty($remote["summary"]) && empty($remote["token_health"])) {
+            return;
+        }
+        echo "<h2>Service health and publishing</h2>";
+        $this->renderTable(
+            [
+                "status" => "Pinterest token",
+                "source" => "Source",
+                "access_expires_at" => "Access expires",
+                "refresh_expires_at" => "Refresh expires",
+                "last_refresh_at" => "Last refresh",
+            ],
+            [$remote["token_health"] ?? []],
+            "No token status yet.",
+        );
+        $this->renderTable(
+            [
+                "drafts" => "Drafts",
+                "scheduled" => "Scheduled",
+                "pending" => "Due / pending",
+                "rate_limited" => "Rate limited",
+                "published" => "Published",
+                "dry_run" => "Dry runs",
+                "uncertain" => "Needs reconciling",
+                "stale" => "Stale",
+            ],
+            [$remote["summary"] ?? []],
+            "No Pins yet.",
+        );
+        echo "<p>" .
+            esc_html(
+                "Automatic scheduled publishing: " .
+                    (!empty($remote["scheduler"]["enabled"]) ? "On" : "Off") .
+                    " · Last scheduler run: " .
+                    self::cellValue($remote["scheduler"]["last_heartbeat_at"] ?? null),
+            ) .
+            "</p>";
+    }
+    public function renderJobs(array $jobs): void
+    {
+        $rows = array_map(
+            fn($job) => [
+                "pin_id" => $job["pin_id"] ?? null,
+                "title" => $job["title"] ?? null,
+                "variant" => $job["creative_variant"] ?? null,
+                "state" => $job["state"] ?? null,
+                "scheduled_at" => $job["approval"]["scheduled_at"] ?? null,
+                "expires_at" => $job["approval"]["expires_at"] ?? null,
+                "next_attempt_at" => $job["next_attempt_at"] ?? null,
+                "provider_pin_id" => $job["outcome"]["provider_pin_id"] ?? null,
+                "message" => $job["outcome"]["message"] ?? null,
+            ],
+            $jobs,
+        );
+        $this->renderTable(
+            [
+                "pin_id" => "Pin",
+                "title" => "Title",
+                "variant" => "Creative",
+                "state" => "State",
+                "scheduled_at" => "Publish from",
+                "expires_at" => "Approval expires",
+                "next_attempt_at" => "Next retry",
+                "provider_pin_id" => "Pinterest ID",
+                "message" => "Last outcome",
+            ],
+            $rows,
+            "No Pins prepared yet.",
+        );
+        $this->renderRaw($jobs);
+    }
+    public function renderAnalytics(?array $analytics): void
+    {
+        if (!$analytics) {
+            return;
+        }
+        echo "<h2>Pinterest analytics</h2>";
+        if (($analytics["coverage"] ?? "none") === "none") {
+            echo "<p>No Pinterest analytics yet. Metrics are pulled nightly for Pins published live by this service; unknown values stay unknown, not zero.</p>";
+            return;
+        }
+        $this->renderTable(
+            [
+                "impressions" => "Impressions",
+                "saves" => "Saves",
+                "outbound_clicks" => "Outbound clicks",
+                "first_date" => "From",
+                "last_date" => "To",
+                "last_pulled_at" => "Last pulled",
+            ],
+            [$analytics],
+            "No analytics.",
+        );
+        $this->renderTable(
+            [
+                "pin_id" => "Pin",
+                "provider_pin_id" => "Pinterest ID",
+                "impressions" => "Impressions",
+                "saves" => "Saves",
+                "outbound_clicks" => "Outbound clicks",
+            ],
+            $analytics["pins"] ?? [],
+            "No per-Pin analytics.",
+        );
+        $this->renderRaw($analytics);
+    }
+    public function renderLiveActions(array $actions): void
+    {
+        if (!$actions) {
+            return;
+        }
+        echo "<h2>Live Pins needing review</h2><p>These live Pins changed in your store. Review each proposal, then use “Apply a queued live-Pin update or withdrawal” with its action ID.</p>";
+        $this->renderTable(
+            [
+                "action_id" => "Action ID",
+                "action" => "Action",
+                "provider_pin_id" => "Pinterest ID",
+                "reason" => "Reason",
+                "state" => "State",
+            ],
+            $actions,
+            "",
+        );
+        $this->renderRaw($actions);
+    }
     public function renderReport(?array $report): void
     {
         if (!$report) {
@@ -116,6 +282,7 @@ final class PinterestAdminDashboard
         array $catalog,
         ?array $notice,
         PinterestOperationRequestFactory $operations,
+        string $capability = "manage_woocommerce",
     ): void {
         $remote = $cache["value"] ?? null;
         echo '<div class="wrap"><h1>' .
@@ -138,7 +305,7 @@ final class PinterestAdminDashboard
                 esc_html($notice["message"]) .
                 "</p></div>";
         }
-        if ($configured && current_user_can("manage_options")) {
+        if ($configured && current_user_can($capability)) {
             $this->form($profile, "activation");
             echo '<p><label><input type="checkbox" name="enabled" value="yes" ' .
                 (!empty($settings["enabled"]) ? "checked" : "") .
@@ -157,12 +324,20 @@ final class PinterestAdminDashboard
                 esc_html($remote["publication_mode"] ?? "unknown") .
                 " · " .
                 esc_html(!empty($remote["paused"]) ? "Paused" : "Ready") .
-                "</p><h2>Latest report or handoff</h2>";
+                "</p>";
+            $this->renderServiceStatus($remote);
+            echo "<h2>Latest report or handoff</h2>";
             $this->renderReport($remote["latest_report"] ?? null);
             echo "<h2>Pin drafts</h2>";
             $this->renderEvidence($remote["drafts"] ?? []);
             echo "<h2>Publication jobs</h2>";
-            $this->renderEvidence($remote["jobs"] ?? []);
+            if ($profile === "launch") {
+                $this->renderJobs($remote["jobs"] ?? []);
+            } else {
+                $this->renderEvidence($remote["jobs"] ?? []);
+            }
+            $this->renderLiveActions($remote["live_actions"] ?? []);
+            $this->renderAnalytics($remote["analytics"] ?? null);
             $this->form($profile, "download-handoff");
             echo '<button class="button">Download saved report and editable templates</button></form>';
         }
@@ -184,7 +359,7 @@ final class PinterestAdminDashboard
         }
         if (
             !empty($settings["enabled"]) &&
-            current_user_can("manage_options")
+            current_user_can($capability)
         ) {
             $this->form($profile, "refresh");
             echo '<button class="button">Refresh reports and status</button></form>';
@@ -229,7 +404,7 @@ final class PinterestAdminDashboard
                     "</button></form></details>";
             }
         }
-        if (current_user_can("manage_options")) {
+        if (current_user_can($capability)) {
             echo "<h2>Catalog and setup review</h2>";
             $this->form($profile, "preview-catalog");
             echo '<button class="button">Load current store catalog</button></form>';

@@ -23,7 +23,7 @@ export interface WhatsAppChatbotStep {
     "message" | "menu" | "input" | "lookup" | "decision" | "handoff" | "end";
   message_id?: string;
   next?: string;
-  options?: { id: string; to: string }[];
+  options?: { id: string; to: string; locale?: string }[];
   outcomes?: Record<string, string>;
   capture?: {
     field: string;
@@ -32,6 +32,8 @@ export interface WhatsAppChatbotStep {
   };
   max_attempts?: number;
   capability?: string;
+  lookup?: "order_status";
+  inputs?: { order_number?: string; email?: string };
 }
 export interface WhatsAppChatbotWorkflowPackage {
   version: "1.0.0";
@@ -50,6 +52,59 @@ export interface WhatsAppChatbotWorkflowPackage {
   };
   messages: WhatsAppChatbotMessageTemplate[];
   templates: unknown[];
+  meta?: {
+    tenant?: string;
+    package_revision?: string;
+    agent?: { name: string; version: string };
+    generated_at?: string;
+    runtime_profile?: "whatsapp/1" | "whatsapp/2";
+  };
+}
+export interface WhatsAppRuntimeSettings {
+  business_hours: {
+    timezone: string;
+    weekly: Partial<
+      Record<"sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat", [string, string][]>
+    >;
+  } | null;
+  session_timeout_minutes: number;
+  stop_confirmation: string;
+  start_keywords: string[];
+  order_lookup_enabled: boolean;
+  store_name: string;
+}
+export interface WhatsAppConsentEvidence {
+  status: "opted_out" | "opted_in";
+  at: number;
+  source: "keyword";
+  keyword: string;
+}
+export interface WhatsAppPendingLookup {
+  node: string;
+  lookup: "order_status";
+  inputs: { order_number?: string; email?: string };
+}
+export interface WhatsAppTurnOptions {
+  revision?: string;
+  token: string;
+  now?: number;
+  settings?: Partial<WhatsAppRuntimeSettings>;
+  context?: { customer_first_name?: string; locale?: string };
+  lookups?: { order_status?: boolean };
+  contact?: string;
+}
+export interface WhatsAppTurnOutgoing {
+  node: string;
+  body: string;
+  payload: WhatsAppCloudApiMessagePayload;
+  epoch: number;
+  purpose?: "opt_out_confirmation";
+}
+export interface WhatsAppTurnResult {
+  conversation: WhatsAppConversationState;
+  outgoing: WhatsAppTurnOutgoing[];
+  transitions: string[];
+  lookup?: WhatsAppPendingLookup;
 }
 export interface WhatsAppConversationState {
   id?: string;
@@ -71,6 +126,11 @@ export interface WhatsAppConversationState {
   assignedTo: string;
   resolution: string;
   choiceToken?: string;
+  localeSource?: "customer" | "profile" | "default";
+  vars?: Record<string, string>;
+  consent?: WhatsAppConsentEvidence | null;
+  idleHandledAt?: number;
+  pendingLookup?: WhatsAppPendingLookup;
 }
 export interface WhatsAppCustomerInteractionEvent {
   kind: string;
@@ -85,6 +145,9 @@ export interface WhatsAppCustomerInteractionEvent {
   context?: string;
   contact: string;
   timestamp: number;
+  profileName?: string;
+  outcome?: string;
+  values?: Record<string, string>;
 }
 export interface WhatsAppCloudApiMessagePayload {
   messaging_product: string;
@@ -144,17 +207,36 @@ export function advanceWhatsAppChatbotConversation(
   bundle: WhatsAppChatbotWorkflowPackage,
   previous: WhatsAppConversationState | null,
   event: WhatsAppCustomerInteractionEvent,
-  options: { revision: string; token: string; now?: number },
-): {
-  conversation: WhatsAppConversationState;
-  outgoing: {
-    node: string;
-    body: string;
-    payload: WhatsAppCloudApiMessagePayload;
-    epoch: number;
-  }[];
-  transitions: string[];
-};
+  options: WhatsAppTurnOptions,
+): WhatsAppTurnResult;
+export function expireIdleWhatsAppChatbotConversation(
+  bundle: WhatsAppChatbotWorkflowPackage,
+  conversation: WhatsAppConversationState | null,
+  options: WhatsAppTurnOptions,
+): WhatsAppTurnResult;
+export const WHATSAPP_RUNTIME_PROFILE: "whatsapp/2";
+export const WHATSAPP_RUNTIME_LIMITS: Readonly<Record<string, number>>;
+export const WHATSAPP_RUNTIME_VARIABLE_KEYS: readonly string[];
+export const WHATSAPP_RUNTIME_LOOKUPS: Readonly<Record<string, unknown>>;
+export const DEFAULT_WHATSAPP_RUNTIME_SETTINGS: Readonly<WhatsAppRuntimeSettings>;
+export function normalizeWhatsAppRuntimeSettings(
+  input?: Partial<WhatsAppRuntimeSettings> | null,
+): WhatsAppRuntimeSettings;
+export function isWithinWhatsAppBusinessHours(
+  hours: WhatsAppRuntimeSettings["business_hours"],
+  now?: number,
+): boolean;
+export function resolveSupportedWhatsAppLocale(
+  languages: string[],
+  candidate: unknown,
+): string | null;
+export function sanitizeWhatsAppCustomerFirstName(name: unknown): string;
+export function buildWhatsAppRuntimeVariableValues(
+  bundle: WhatsAppChatbotWorkflowPackage,
+  conversation: WhatsAppConversationState | null,
+  settings: WhatsAppRuntimeSettings,
+  context?: { customer_first_name?: string },
+): Record<string, string>;
 export function parseMetaWhatsAppWebhookEvents(
   input: unknown,
   wabaId: string,

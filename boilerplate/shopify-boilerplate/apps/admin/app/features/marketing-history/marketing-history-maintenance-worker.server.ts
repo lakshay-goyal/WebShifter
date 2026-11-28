@@ -3,6 +3,7 @@ import db from "../../db.server";
 import { MarketingHistoryRecordRepository } from "./marketing-history-record-repository.server";
 import { EmailMessageHistoryLedger } from "./email-message-history-ledger.server";
 import { retrieveNextPendingIncomingEmailBody } from "./incoming-email-query-capture.server";
+import { getEmailDeliveryCredentials } from "../email-marketing/email-runtime-settings.server";
 import { saveAndVerifyShopifyCustomerMarketingSummary } from "./shopify-customer-summary-synchronization.server";
 export async function runMarketingHistoryRetentionAndSynchronization(
   shop: string,
@@ -89,7 +90,7 @@ export async function runMarketingHistoryRetentionAndSynchronization(
   }
   await retrieveNextPendingIncomingEmailBody(
     store,
-    process.env.RESEND_API_KEY || "",
+    (await getEmailDeliveryCredentials(shop)).resendApiKey,
   );
   if (settings?.nativeSync)
     for (const row of await db.$queryRaw<

@@ -670,7 +670,9 @@ test("real webhook handlers reject bad signatures/tokens and return exact valid 
   const { store, sql } = database();
   try {
     await configured(store);
-    const handlers = createVerifiedWhatsAppWebhookRouteHandlers(() => store),
+    const handlers = createVerifiedWhatsAppWebhookRouteHandlers(() => store, {
+        inline: "off",
+      }),
       params = { shop: "client.myshopify.com" };
     const request = new Request(
       "https://local.test/api/whatsapp/client.myshopify.com?hub.mode=subscribe&hub.verify_token=test-verify-token&hub.challenge=12345",
@@ -893,7 +895,17 @@ test("late messages preserve a closed session while late opt-outs are still hono
     { revision: "v2", token: "stop" },
   );
   expect(stop.conversation.status).toBe("suppressed");
-  expect(stop.outgoing).toEqual([]);
+  // Runtime v2: one opt-out confirmation, then suppression.
+  expect(stop.outgoing.map((o) => o.purpose)).toEqual([
+    "opt_out_confirmation",
+  ]);
+  const again = advanceWhatsAppChatbotConversation(
+    b,
+    stop.conversation,
+    { ...event, text: "STOP", timestamp: now + 1000 },
+    { revision: "v2", token: "stop2" },
+  );
+  expect(again.outgoing).toEqual([]);
 });
 test("publishing rejects a human fallback that depends on unavailable runtime values", () => {
   const b = bundle(),

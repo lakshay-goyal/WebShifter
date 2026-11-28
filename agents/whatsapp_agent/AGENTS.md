@@ -13,6 +13,7 @@ For generating, resuming, updating, validating or exporting a client's chatbot, 
 - No messages, template submissions, API connections or plugin changes belong to this authoring harness.
 - Future Shopify/WordPress dashboard support is a contract, not a working dashboard.
 - On resume, use manifest plan and re-read the current files. Record stages only after validation; never invent operator review.
-- Toolkit development: `cd kit && npm test`. No install or network access is required (Node 22+).
+- Toolkit development: `cd kit && npm test`. No install or network access is required (Node 22+). The runtime contract is `../contracts/whatsapp/`; never weaken it to make a package pass.
+- Headless builds use `build --approvals <file>`; the approval file is signed by the agency harness. Never create or sign approvals yourself.
 
 Broader agency context, when installed: Starter Shifter's personal skill at `~/.codex/skills/starter-shifter/SKILL.md`. Client-supplied facts take priority; no preset packages or service guarantees are implied.

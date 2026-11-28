@@ -18,7 +18,7 @@ Read `../../docs/CONTRACTS.md` for canonical files/commands.
    - scenarios: `../whatsapp-quality-auditor/SKILL.md`
 4. After each, run `node kit/cli.mjs manifest record --client <id> --stage <stage>`. Fix findings in the owning artifact, without weakening checks.
 5. Validate and simulate; inspect all failures/transcripts. Write reports/completion-report.md with counts/paths, coverage, missing facts, unavailable integrations, review state and next steps.
-6. Export if requested, using the named target or confirmed platform; ask for target only when it becomes necessary.
+6. Export if requested, using the named target or confirmed platform; ask for target only when it becomes necessary. The export contains `whatsapp-runtime-bundle.json`, which the client imports as a draft. Headless harness runs end with `node kit/cli.mjs build --client <id> --approvals <signed file>` instead; never sign approvals yourself.
 
 Modes: full creates all stages; resume/incremental follows staleness; audit validates/simulates/reviews existing files; export packages a current run. Copy-only edits still need downstream validation.
 

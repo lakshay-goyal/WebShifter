@@ -24,6 +24,26 @@ export default function PluginOverviewPage() {
           Explore plugins
         </Link>
       </div>
+      <section className="pd-welcome" aria-labelledby="agents-setup-heading">
+        <div>
+          <h2 id="agents-setup-heading">Set up your agents</h2>
+          <p>
+            Connect email sending, WhatsApp, Pinterest and the scheduler in one
+            checklist, then follow every agent's results on the Agents
+            dashboard.
+          </p>
+        </div>
+        <div>
+          <Link to="/app/setup" className="pd-button pd-light">
+            <DashboardIcon name="settings" size={16} />
+            Set up your agents
+          </Link>{" "}
+          <Link to="/app/agents" className="pd-button pd-light">
+            <DashboardIcon name="chart" size={16} />
+            View agents
+          </Link>
+        </div>
+      </section>
       <div className="pd-stat-grid">
         <div className="pd-stat">
           <span>Your plugins</span>

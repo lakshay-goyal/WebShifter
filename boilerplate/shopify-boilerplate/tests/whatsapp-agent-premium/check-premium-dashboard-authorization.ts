@@ -1,9 +1,10 @@
+import { shopifyServerMock } from "../support/shopify-server-mock";
 /** Run in a separate Bun process: framework authentication is mocked, requests and permission helpers are real. */
 import { mock } from "bun:test";
 import assert from "node:assert/strict";
 let isOnline = true,
   owner = true;
-mock.module("../../apps/admin/app/shopify.server", () => ({
+mock.module("../../apps/admin/app/shopify.server", () => shopifyServerMock({
   authenticate: {
     admin: async () => ({
       session: {

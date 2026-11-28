@@ -11,15 +11,15 @@ import { loadPipeline } from '../lib/manifest.mjs';
 
 export const meta = {
   summary: 'Validate canonical files: schema, and semantic rules per artifact family',
-  usage: ['validate schema <file…>', 'validate <site|profile|tokens|plan|workflows|content|report|workbook|handoff|manifest> --store <id>'],
+  usage: ['validate schema <file…>', 'validate <site|profile|tokens|plan|workflows|content|report|workbook|handoff|manifest|runtime> --store <id>'],
 };
 
 const OWNER = {
   site: 'website-analyzer', profile: 'business-discovery', tokens: 'design-system-extractor', plan: 'email-strategy-planner',
   workflows: 'email-workflow-generator', content: 'email-copywriter', report: 'email-quality-auditor', workbook: 'excel-report-builder',
-  handoff: 'integration-handoff', manifest: 'ecommerce-email-automation',
+  handoff: 'integration-handoff', manifest: 'ecommerce-email-automation', runtime: 'email-workflow-generator',
 };
-const AREA = { site: 'site', profile: 'profile', tokens: 'tokens', plan: 'plan', workflows: 'workflow', content: 'content', report: 'package', workbook: 'workbook', handoff: 'handoff', manifest: 'package' };
+const AREA = { site: 'site', profile: 'profile', tokens: 'tokens', plan: 'plan', workflows: 'workflow', content: 'content', report: 'package', workbook: 'workbook', handoff: 'handoff', manifest: 'package', runtime: 'integration' };
 
 function schemaFindings(absFile, artifact, schemaName, family) {
   const res = validateFile(absFile, schemaName);

@@ -14,4 +14,4 @@ Specify secure-link identity scope/expiry. Retention stays needs_confirmation un
 
 List provider setup/approval, tenant auth, verification, signed/deduplicated webhooks, persistence/outbox, dashboard and adapters as gaps. Plain WordPress does not imply WooCommerce; no inbox is implemented here.
 
-Record stage contract. After audited/current stages, export with `node kit/cli.mjs export --client <id> --target <target>`. Draft export needs no approval. Never contact platforms, install plugins or record invented review.
+Record stage contract. After audited/current stages, export with `node kit/cli.mjs export --client <id> --target <target>`. Draft export needs no approval; it writes the plugin-importable runtime bundle. Never contact platforms, install plugins or record invented review.

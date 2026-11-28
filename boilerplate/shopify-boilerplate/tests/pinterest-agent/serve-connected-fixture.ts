@@ -1,3 +1,4 @@
+import { shopifyServerMock } from "../support/shopify-server-mock";
 /** Loopback-only synthetic UI fixture. Real route handlers, Prisma storage and Python APIs. */
 import { mock } from "bun:test";
 import { mkdtempSync, readFileSync } from "node:fs";
@@ -76,7 +77,7 @@ const admin = {
       },
     }),
 };
-mock.module("../../apps/admin/app/shopify.server", () => ({
+mock.module("../../apps/admin/app/shopify.server", () => shopifyServerMock({
   authenticate: {
     admin: async () => ({
       admin,

@@ -5,7 +5,7 @@
 // say that something looks like an uncited claim, never that a text is free of one. Rules are pure: read only.
 import { finding } from '../findings.mjs';
 import { globStore } from '../paths.mjs';
-import { parsePlaceholders, resolvePlaceholders, lookupVariable } from '../placeholders.mjs';
+import { parsePlaceholders, resolvePlaceholders, lookupVariable, runtimeSyntaxProblems } from '../placeholders.mjs';
 import { FOOTER_VARIABLES, COPY_ALLOWED_STATUSES } from '../reserved.mjs';
 import { requiredFooter } from '../workflow-compliance.mjs';
 
@@ -226,7 +226,10 @@ export function checkContent({ rel, content, plan, profile, workflows }) {
     if (!hit) add('P-01', 'critical', location, `${what} "${registryPath}" is not declared in the variables of workflow "${wf.workflow_id}".`, 'Use only declared variables. If the email needs a new value, the workflow generator must declare it; never invent one in copy.');
     return hit;
   };
+  const runtime = !!plan?.runtime_profile;
   for (const s of strings) {
+    // P-09 — the plan targets the plugin runtimes: only the runtime subset of the placeholder language.
+    if (runtime) for (const message of runtimeSyntaxProblems(s.text)) add('P-09', 'critical', s.location, message, 'Use only {{ v }}, | url, | money, | date: "short"|"long", | default and the single for-loop form (see references/placeholder-syntax.md).', 'content');
     const parsed = parsePlaceholders(s.text);
     for (const e of parsed.errors) add('P-02', 'critical', s.location, e.message, 'Use only the neutral placeholder syntax (see references/placeholder-syntax.md).');
     const resolved = resolvePlaceholders(parsed.nodes);
@@ -264,6 +267,7 @@ export function checkContent({ rel, content, plan, profile, workflows }) {
       const hit = resolveRef(b.source, `${f.location}/source`, 'Block source');
       if (hit && hit.variable.type !== 'array') add('P-02', 'critical', `${f.location}/source`, `Block source "${b.source}" is of type ${hit.variable.type}, not array.`, 'Point the block at an array variable.');
     }
+    if (b.type === 'conditional' && runtime) add('P-09', 'critical', `${f.location}/if`, 'Conditional blocks compile to {% if %}, which the plugin runtime does not execute.', 'Remove the conditional block; use | default for optional values.');
     if (b.type === 'conditional') {
       const node = parseIf(b.if);
       if (!node) add('P-02', 'critical', `${f.location}/if`, `Condition "${b.if}" is not a variable test or a single comparison to a literal.`, 'Use a variable name, or one comparison such as order.total_price >= 100.');

@@ -10,6 +10,7 @@ final class PinterestConnection
         public readonly string $viewerToken,
         public readonly string $operatorToken,
         public readonly string $feedToken,
+        public readonly bool $loopback = false,
     ) {}
 }
 final class PinterestConnectionResolver
@@ -21,6 +22,11 @@ final class PinterestConnectionResolver
                 ? "pinterest-agent-premium"
                 : "pinterest-agent";
         $read = static function (string $name) use ($module): string {
+            // Launch settings: the client's Setup values first (encrypted per site), agency defaults after.
+            // allow_loopback_service stays agency-only and is never read from the client store.
+            if ($module === "pinterest-agent" && $name !== "allow_loopback_service" && function_exists("agency_agents_setting")) {
+                return (string) agency_agents_setting($module, $name, "");
+            }
             if (function_exists("agency_setting")) {
                 return (string) agency_setting($module, $name, "");
             }
@@ -34,9 +40,17 @@ final class PinterestConnectionResolver
         $url = rtrim($read("service_url"), "/");
         $parts = parse_url($url);
         $tenant = $read("tenant_id");
+        $loopback = self::isAllowedLoopbackOrigin(
+            is_array($parts) ? $parts : [],
+            in_array(
+                strtolower($read("allow_loopback_service")),
+                ["1", "true", "yes"],
+                true,
+            ),
+        );
         if (
             !$parts ||
-            ($parts["scheme"] ?? "") !== "https" ||
+            (($parts["scheme"] ?? "") !== "https" && !$loopback) ||
             empty($parts["host"]) ||
             isset($parts["user"]) ||
             isset($parts["pass"]) ||
@@ -71,7 +85,25 @@ final class PinterestConnectionResolver
             $viewer,
             $operator,
             $feed,
+            $loopback,
         );
+    }
+    /**
+     * A same-VPS agent is reachable only through an explicitly enabled loopback origin.
+     * wp_safe_remote_request() refuses loopback hosts, so such connections use
+     * wp_remote_request() after this strict check (exact host, http(s), no credentials).
+     */
+    public static function isAllowedLoopbackOrigin(array $parts, bool $enabled): bool
+    {
+        return $enabled &&
+            in_array($parts["scheme"] ?? "", ["http", "https"], true) &&
+            in_array(
+                strtolower((string) ($parts["host"] ?? "")),
+                ["127.0.0.1", "localhost", "[::1]", "::1"],
+                true,
+            ) &&
+            !isset($parts["user"]) &&
+            !isset($parts["pass"]);
     }
 }
 final class PinterestAgentApiClient
@@ -98,6 +130,35 @@ final class PinterestAgentApiClient
         }
         return $this->request("reports/" . $id, "GET");
     }
+    /** Product/stock change notice; the agent deduplicates by event_id. */
+    public function productEvent(array $event, bool $blocking = true): array
+    {
+        if (!preg_match('/^[A-Za-z0-9_.:-]{8,120}$/D', (string) ($event["event_id"] ?? ""))) {
+            throw new \InvalidArgumentException("Invalid product event identity");
+        }
+        return $this->request("events/product", "POST", $event, "", $blocking ? 5 : 2, $blocking);
+    }
+    /** Telemetry feed: GET /v1/tenants/{t}/events?after=<seq>&limit=<n> (viewer role). */
+    public function events(int $after, int $limit = 500): array
+    {
+        return $this->request("events?after=" . max(0, $after) . "&limit=" . max(1, min(500, $limit)), "GET", [], "", 30);
+    }
+    /** GET /v1/tenants/{t}/token-health (viewer role). */
+    public function tokenHealth(): array
+    {
+        return $this->request("token-health", "GET", [], "", 15);
+    }
+    /**
+     * POST /v1/tenants/{t}/oauth (operator role): hand the authorization code to the agent, which exchanges and
+     * stores the Pinterest tokens. The plugin never stores Pinterest tokens.
+     */
+    public function installOAuthGrant(string $code, string $redirectUri): array
+    {
+        if (!preg_match('/^[A-Za-z0-9._~-]{8,512}$/D', $code) || !str_starts_with($redirectUri, "https://")) {
+            throw new \InvalidArgumentException("Invalid Pinterest authorization response");
+        }
+        return $this->request("oauth", "POST", ["grant" => "authorization_code", "code" => $code, "redirect_uri" => $redirectUri], "", 30);
+    }
     public function command(string $command, array $payload, string $key): array
     {
         if (
@@ -113,6 +174,8 @@ final class PinterestAgentApiClient
         string $method,
         array $payload = [],
         string $key = "",
+        int $timeout = 90,
+        bool $blocking = true,
     ): array {
         $url =
             $this->connection->baseUrl .
@@ -122,7 +185,8 @@ final class PinterestAgentApiClient
             $path;
         $options = [
             "method" => $method,
-            "timeout" => 90,
+            "timeout" => $timeout,
+            "blocking" => $blocking,
             "redirection" => 0,
             "limit_response_size" => 5000001,
             "headers" => [
@@ -136,20 +200,29 @@ final class PinterestAgentApiClient
             ],
         ];
         if ($method === "POST") {
-            $options["headers"]["Idempotency-Key"] = $key;
+            if ($key !== "") {
+                $options["headers"]["Idempotency-Key"] = $key;
+            }
             $options["body"] = wp_json_encode($payload);
         }
-        $response = $this->transport
-            ? ($this->transport)($url, $options)
-            : wp_safe_remote_request($url, $options);
+        if ($this->transport) {
+            $response = ($this->transport)($url, $options);
+        } elseif ($this->connection->loopback) {
+            $response = wp_remote_request($url, $options);
+        } else {
+            $response = wp_safe_remote_request($url, $options);
+        }
         if (is_wp_error($response)) {
             throw new \RuntimeException(
                 "Pinterest connection interrupted. Refresh status before repeating an operation.",
             );
         }
+        if (!$blocking) {
+            return ["queued" => true];
+        }
         $status = wp_remote_retrieve_response_code($response);
         $body = wp_remote_retrieve_body($response);
-        if ($status !== 200 || strlen($body) > 5000000) {
+        if (!in_array($status, [200, 202], true) || strlen($body) > 5000000) {
             throw new \RuntimeException(
                 "Pinterest service rejected the request. Refresh saved status and inspect the connection.",
             );

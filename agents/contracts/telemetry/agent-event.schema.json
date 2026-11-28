@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agency:telemetry:agent-event:1",
+  "title": "agent_event",
+  "description": "One row per observable interaction or agent operation. Same column names in Prisma (Shopify) and the WordPress dbDelta table {prefix}agency_agent_event. Rolled up nightly into agent_metric_daily {tenant, agent, metric, day, value}.",
+  "type": "object",
+  "required": ["id", "tenant", "agent", "type", "occurred_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "maxLength": 191, "description": "Provider event id when there is one (dedupe key), else a uuid. Unique per tenant."},
+    "tenant": {"type": "string", "maxLength": 191, "description": "Shopify shop domain or WordPress site id/home URL host."},
+    "agent": {"enum": ["email", "whatsapp", "pinterest"]},
+    "type": {"enum": [
+      "sent", "delivered", "opened", "clicked", "bounced", "complained", "unsubscribed", "expired", "held",
+      "conversation_started", "message_in", "message_out", "node_entered", "choice_selected", "handoff",
+      "fallback_hit", "opt_out", "opt_in", "window_expired", "resolved",
+      "pin_published", "pin_impression", "pin_save", "pin_click",
+      "package_imported", "package_published", "agent_run_started", "agent_run_finished",
+      "worker_heartbeat", "error", "order_attributed"
+    ]},
+    "package_rev": {"type": ["string", "null"], "maxLength": 100, "description": "meta.package_revision of the imported package, or the published revision id."},
+    "workflow_id": {"type": ["string", "null"], "maxLength": 191, "description": "Email workflow id, WhatsApp entry intent, or Pinterest run id."},
+    "step_id": {"type": ["string", "null"], "maxLength": 191, "description": "Email step id, WhatsApp node id, or Pin id."},
+    "customer_ref": {"type": ["string", "null"], "maxLength": 64, "description": "sha256(tenant + ':' + platform customer id or normalized email/phone). Never raw PII."},
+    "order_id": {"type": ["string", "null"], "maxLength": 191},
+    "revenue": {"type": ["number", "null"], "description": "Order total credited, store currency, only on order_attributed."},
+    "currency": {"type": ["string", "null"], "maxLength": 3},
+    "attrs": {"type": "object", "description": "Small JSON: choice id, error code, duration_ms, tokens, cost, utm, value counts for pulled analytics. Max 4 KB, no PII."},
+    "occurred_at": {"type": "string", "format": "date-time"}
+  },
+  "x-indexes": [["tenant", "id"], ["tenant", "agent", "type", "occurred_at"], ["tenant", "customer_ref"]],
+  "x-attribution": "Last-touch within 7 days: an order whose landing URL/note attributes carry amid=<message id> (email) or a customer_ref that clicked/chatted within 7 days gets one order_attributed event per order, agent = the touching channel.",
+  "x-daily-metrics": {
+    "email": ["sent", "delivered", "opened_unique", "clicked_unique", "bounced", "unsubscribed", "expired", "revenue"],
+    "whatsapp": ["conversations", "messages_in", "messages_out", "handoffs", "contained", "opt_outs", "window_expired", "revenue"],
+    "pinterest": ["pins_published", "impressions", "saves", "outbound_clicks", "revenue"],
+    "ops": ["heartbeats", "errors", "agent_runs"]
+  }
+}

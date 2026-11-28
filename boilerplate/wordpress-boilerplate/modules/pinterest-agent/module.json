@@ -52,6 +52,14 @@
       "description": "Independent read-only product feed token.",
       "env": "AGENCY_PINTEREST_AGENT_FEED_TOKEN",
       "sensitive": true
+    },
+    "allow_loopback_service": {
+      "type": "boolean",
+      "default": false,
+      "label": "Allow Loopback Service",
+      "description": "Allow an explicitly configured http://127.0.0.1, http://[::1] or http://localhost service_url (same-VPS agent). Every other origin must be HTTPS.",
+      "env": "AGENCY_PINTEREST_AGENT_ALLOW_LOOPBACK_SERVICE",
+      "clientEditable": false
     }
   },
   "presets": {}

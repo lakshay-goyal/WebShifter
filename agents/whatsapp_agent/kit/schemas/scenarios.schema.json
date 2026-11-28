@@ -16,7 +16,7 @@
             "type": "string",
             "minLength": 1,
             "pattern": "^[a-z][a-z0-9_-]*$",
-            "maxLength": 100
+            "maxLength": 80
           },
           "description": {
             "type": "string",
@@ -26,7 +26,7 @@
             "type": "string",
             "minLength": 1,
             "pattern": "^[a-z][a-z0-9_-]*$",
-            "maxLength": 100
+            "maxLength": 80
           },
           "events": {
             "type": "array",
@@ -38,7 +38,6 @@
                   "enum": [
                     "text",
                     "choice",
-                    "outcome",
                     "timeout",
                     "expired",
                     "after_hours",
@@ -53,7 +52,7 @@
                   "type": "string",
                   "minLength": 1,
                   "pattern": "^[a-z][a-z0-9_-]*$",
-                  "maxLength": 100
+                  "maxLength": 80
                 }
               },
               "required": [
@@ -67,14 +66,19 @@
             "type": "object",
             "additionalProperties": {
               "type": "string",
-              "minLength": 1
+              "enum": [
+                "found",
+                "not_found",
+                "error",
+                "unavailable"
+              ]
             }
           },
           "expected_node": {
             "type": "string",
             "minLength": 1,
             "pattern": "^[a-z][a-z0-9_-]*$",
-            "maxLength": 100
+            "maxLength": 80
           },
           "expected_status": {
             "type": "string",
@@ -91,9 +95,27 @@
               "type": "string",
               "minLength": 1,
               "pattern": "^[a-z][a-z0-9_-]*$",
-              "maxLength": 100
+              "maxLength": 80
             },
             "minItems": 0
+          },
+          "context": {
+            "type": "object",
+            "properties": {
+              "customer_first_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locale": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "settings": {
+            "type": "object"
           }
         },
         "required": [

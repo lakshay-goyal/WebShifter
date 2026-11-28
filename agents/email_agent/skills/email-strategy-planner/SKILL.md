@@ -82,6 +82,19 @@ the ones that belong to the other business model (`excluded`, "Business model is
 | `included` | Prerequisites are met, the trigger event is available on the platform (`native` or `derivable`, or confirmed by the operator), and the operator has not excluded it |
 | `excluded` | The operator excluded it (reason "Operator exclusion."), it does not fit the business model, or a prerequisite cannot be met |
 | `blocked_on_integration` | It fits, but the trigger is `custom` or `unknown` on the platform and not confirmed, or a data prerequisite is missing; say what is needed |
+| `blocked_on_runtime` | The package targets the agency plugin runtime (`runtime_profile` is set) and that runtime does not execute the trigger; list no workflows or emails, name the missing trigger in the reason |
+
+**Agency plugin runtime.** When the brief or profile says the package ships with an
+agency boilerplate (Shopify app or WordPress module), set `"runtime_profile": "email/2"`
+in the plan. The runtime executes only the triggers in
+`agents/contracts/email/runtime-profile.v2.json` (`customer.login`, `customer.created`,
+`customer.subscribed`, `cart.abandoned`, `checkout.abandoned`, `order.placed`,
+`fulfillment.shipped`, `customer.inactive`, `customer.unengaged`, `customer.birthday`,
+`inventory.back_in_stock`, `product.viewed`). Every other scenario (price drop, review
+request, shipping out-for-delivery or delivered, loyalty, B2B quote and invoice flows,
+verification and password reset, …) is `blocked_on_runtime`, not emitted; `validate plan`
+reports **PLAN-13** until it is. Win-back and sunset need the inactivity window in days
+(30–365) as a timing to confirm at Gate 2.
 
 Look up each trigger event in `kit/catalogue/events.json`
 (`events[name].platforms[<commerce platform>].availability`, otherwise
@@ -217,7 +230,8 @@ the list to show at Gate 2.
 **Gate 2 — plan approval.** After recording, show the operator, in this order and
 nothing else: the number of workflows and emails; scenarios with decision and reason;
 emails with legal class and tier; assumed timings to confirm; workflows and markets
-that need legal review; what is needed from them. Ask: "Approve this plan, or tell me
+that need legal review; scenarios `blocked_on_runtime` with the trigger the plugin
+runtime lacks; what is needed from them. Ask: "Approve this plan, or tell me
 what to change." Apply changes through this procedure and validate again. When the
 operator approves, first record each timing they confirmed or replaced (`confirmed: true`,
 or `basis: "operator"` with their value), validate and record the stage again. The

@@ -8,6 +8,20 @@ from pydantic import Field, model_validator
 from pinterest_agent.domain_models.merchant_catalog_models import StrictRecord
 
 CreativeFormat = Literal["product", "lifestyle", "educational", "collection", "promotional"]
+# "source" publishes the merchant photograph; other variants are rendered 1000x1500 creatives.
+CreativeVariant = Literal["source", "pad", "pad_title", "crop"]
+PublicationState = Literal[
+    "draft",
+    "approved",
+    "running",
+    "dry_run",
+    "published",
+    "rejected",
+    "uncertain",
+    "rate_limited",
+    "expired",
+    "stale",
+]
 
 
 class ProductCreativeSelection(StrictRecord):
@@ -63,6 +77,21 @@ class PinDraft(StrictRecord):
     image_width: int
     image_height: int
     provenance: list[str]
+    creative_variant: CreativeVariant = "source"
+    creative_path: str | None = None
+    creative_sha256: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+    copy_locale: str = Field(default="en", pattern=r"^[a-z]{2}(-[A-Z]{2})?$")
+
+    @model_validator(mode="after")
+    def validate_creative_reference(self):
+        if self.creative_variant == "source":
+            if self.creative_path or self.creative_sha256:
+                raise ValueError("Source-photo Pins cannot reference a rendered creative")
+        elif not self.creative_path or not self.creative_sha256:
+            raise ValueError("Rendered creative Pins require a creative path and digest")
+        elif (self.image_width, self.image_height) != (1000, 1500):
+            raise ValueError("Rendered creatives must be 1000x1500")
+        return self
 
 
 class LaunchDeliverables(StrictRecord):
@@ -101,6 +130,16 @@ class PinPublicationApproval(StrictRecord):
 
 
 class PublicationOutcome(StrictRecord):
-    status: Literal["dry_run", "published", "rejected", "uncertain", "rate_limited"]
+    status: Literal[
+        "dry_run", "published", "rejected", "uncertain", "rate_limited", "expired", "stale"
+    ]
     provider_pin_id: str | None = None
     message: str
+    retry_after_seconds: int | None = Field(default=None, ge=0, le=86400)
+    next_attempt_at: datetime | None = None
+
+
+class LivePinActionOutcome(StrictRecord):
+    status: Literal["dry_run", "applied", "rejected", "uncertain", "rate_limited"]
+    message: str
+    retry_after_seconds: int | None = Field(default=None, ge=0, le=86400)

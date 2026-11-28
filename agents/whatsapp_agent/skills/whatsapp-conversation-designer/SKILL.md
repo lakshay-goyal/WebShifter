@@ -10,7 +10,7 @@ Read `../../docs/CONTRACTS.md`, `../../docs/WHATSAPP_RULES.md` and workflow sche
 
 Create stable entry/topic subtrees. Use 1–3 buttons or <=10 list rows; paginate larger menus. Map choices by stable IDs rather than visible labels. Included intents need reachable entries and closure/human paths.
 
-Message nodes emit automatically; inputs capture bounded nonsensitive values; lookup nodes represent capabilities; decisions use explicit deterministic outcomes. Require unavailable/error paths and identity before private lookup. Acknowledgment is not a completed operation.
+Message nodes emit automatically; inputs capture bounded nonsensitive values; lookup nodes represent capabilities; decision nodes always follow unavailable at runtime. Require unavailable/error paths. For order tracking use one `order_status` lookup (`lookup`, `inputs.order_number` naming the captured field) with found/not_found/error/unavailable; the platform verifies the number against the WhatsApp phone, so no separate identity lookup. Offer a language menu (options with `locale`) when there are several languages. Respect the runtime profile limits: ids ≤80, keywords ≤40, max_auto_steps ≤50. Acknowledgment is not a completed operation.
 
 Implement all handlers and exact multilingual global command aliases. Bound retries. Unknown text/old choices recover; unsupported media never pretends to be understood. Expiry suppresses freeform copy; an eventual approved template is a separate future runtime behavior.
 

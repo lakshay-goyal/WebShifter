@@ -31,7 +31,7 @@ final class IncomingEmailQueryReceiver
 
     public function processPendingProviderMessages(): void
     {
-        $key = (string)agency_setting('marketing-data', 'resend_api_key', '');
+        $key = (string)EmailMessageHistoryLedger::readMarketingSetting('resend_api_key', '');
         if ($key === '') {
             return;
         }

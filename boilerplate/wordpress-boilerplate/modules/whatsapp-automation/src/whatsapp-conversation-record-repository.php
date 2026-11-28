@@ -124,12 +124,62 @@ final class WhatsAppConversationRecordRepository
         }
     }
 
+    public const WORKER_LEASE_MILLISECONDS = 120000;
+
+    /**
+     * Acquire the worker lease. An expired lease (stuck/crashed worker) is taken over after its
+     * uncertain sends are held for owner review; never blindly retried. Duck-typed $store for tests.
+     */
+    public static function acquireWhatsAppWorkerLease(object $store, int $now, int $attempts = 5, int $pauseMicroseconds = 100000): array
+    {
+        $lease = ['token' => bin2hex(random_bytes(16)), 'acquiredAt' => $now, 'expiresAt' => $now + self::WORKER_LEASE_MILLISECONDS];
+        for ($attempt = 0; $attempt < $attempts; $attempt++) {
+            if ($store->insertRecordIfMissing('lock', 'lock', '', $lease)) {
+                return $lease;
+            }
+            $existing = $store->findRecordById('lock');
+            $expiresAt = $existing ? (int) ($existing['expiresAt'] ?? (($existing['acquiredAt'] ?? 0) + self::WORKER_LEASE_MILLISECONDS)) : 0;
+            if ($existing && $expiresAt <= $now) {
+                $held = self::holdUncertainWhatsAppSends($store);
+                $store->saveRecord('audit:' . bin2hex(random_bytes(16)), 'audit', '', ['action' => 'worker.lease_expired', 'actor' => 'system', 'details' => ['expiredAt' => $expiresAt, 'heldSends' => $held], 'at' => $now]);
+                $store->deleteRecordById('lock', $existing);
+                if (function_exists('agency_record_agent_event')) {
+                    try {
+                        agency_record_agent_event(['id' => 'wa:lease_expired:' . hash('sha256', (string) ($existing['token'] ?? '') . ':' . $expiresAt), 'agent' => 'whatsapp', 'type' => 'error', 'attrs' => ['code' => 'worker_lease_expired', 'held_sends' => $held]]);
+                    } catch (\Throwable) {
+                    }
+                }
+                continue;
+            }
+            if ($attempt < $attempts - 1 && $pauseMicroseconds > 0) {
+                usleep($pauseMicroseconds);
+            }
+        }
+        throw new \RuntimeException('WhatsApp is busy or a previous worker stopped. Check the worker before recovering its lock.');
+    }
+
+    private static function holdUncertainWhatsAppSends(object $store): int
+    {
+        $held = 0;
+        foreach ($store->listRecords('outbox', 'sending', 1000) as $row) {
+            $job = $row['value'];
+            $job['state'] = 'held';
+            $store->saveRecord($row['id'], 'outbox', 'held', $job);
+            $message = $store->findRecordById($job['messageId']);
+            if ($message) {
+                $message['status'] = 'held';
+                $message['error'] = 'Recovered from an expired worker lease; check Meta before any manual retry.';
+                $store->saveRecord($message['id'], 'message', $message['conversationId'], $message);
+            }
+            $held++;
+        }
+        return $held;
+    }
+
     public function runWithExclusiveWorkerLock(callable $callback): mixed
     {
-        $lease = ['token' => bin2hex(random_bytes(16)), 'acquiredAt' => WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds()];
-        if (!$this->insertRecordIfMissing('lock', 'lock', '', $lease)) {
-            throw new \RuntimeException('WhatsApp is busy or a previous worker stopped. Check the worker before recovering its lock.');
-        } try {
+        $lease = self::acquireWhatsAppWorkerLease($this, WhatsAppChatbotWorkflowEngine::getCurrentTimeInMilliseconds());
+        try {
             return $callback();
         } finally {
             $this->deleteRecordById('lock', $lease);

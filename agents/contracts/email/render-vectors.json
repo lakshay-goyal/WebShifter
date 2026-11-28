@@ -1,0 +1,1063 @@
+{
+  "$comment": "Golden render and link-tagging vectors for runtime profile email/2. A case has expected (string) or error (code). Renderers throw an error whose message starts with the code. Generated from kit/lib/runtime-render.mjs and reviewed by hand; edit cases, not outputs.",
+  "profile": "email/2",
+  "version": 1,
+  "render_signature": "render(template, values, html) where values are flat dotted keys and <scope>.line_items is an array of objects",
+  "link_signature": "tag(body, {store_url, workflow_id, step_id, message_id, html})",
+  "cases": [
+    {
+      "id": "plain_output",
+      "description": "A declared scalar renders as-is.",
+      "template": "Hi {{ customer.first_name }}!",
+      "values": {
+        "customer.first_name": "Ana",
+        "store.name": "Northwind",
+        "store.timezone": "UTC"
+      },
+      "html": true,
+      "expected": "Hi Ana!"
+    },
+    {
+      "id": "html_escape_all",
+      "description": "HTML mode escapes & < > \" ' with &#39; for the apostrophe.",
+      "template": "<p>{{ customer.first_name }}</p>",
+      "values": {
+        "customer.first_name": "<b>\"O'Neil\" & co</b>"
+      },
+      "html": true,
+      "expected": "<p>&lt;b&gt;&quot;O&#39;Neil&quot; &amp; co&lt;/b&gt;</p>"
+    },
+    {
+      "id": "text_no_escape",
+      "description": "Text mode never escapes.",
+      "template": "Hi {{ customer.first_name }}",
+      "values": {
+        "customer.first_name": "<b>\"O'Neil\" & co</b>"
+      },
+      "html": false,
+      "expected": "Hi <b>\"O'Neil\" & co</b>"
+    },
+    {
+      "id": "default_missing",
+      "description": "Missing value uses the default.",
+      "template": "Hi {{ customer.first_name | default: \"there\" }}",
+      "values": {},
+      "html": true,
+      "expected": "Hi there"
+    },
+    {
+      "id": "default_empty",
+      "description": "Empty string counts as missing.",
+      "template": "Hi {{ customer.first_name | default: \"there\" }}",
+      "values": {
+        "customer.first_name": ""
+      },
+      "html": true,
+      "expected": "Hi there"
+    },
+    {
+      "id": "default_empty_literal",
+      "description": "default: \"\" renders nothing instead of failing.",
+      "template": "Hi{{ customer.first_name | default: \"\" }}.",
+      "values": {},
+      "html": true,
+      "expected": "Hi."
+    },
+    {
+      "id": "default_escaped_html",
+      "description": "Default text is HTML-escaped too.",
+      "template": "{{ customer.first_name | default: \"R&D <team>\" }}",
+      "values": {},
+      "html": true,
+      "expected": "R&amp;D &lt;team&gt;"
+    },
+    {
+      "id": "missing_no_default",
+      "description": "Missing value without default fails.",
+      "template": "Hi {{ customer.first_name }}",
+      "values": {},
+      "html": true,
+      "error": "missing_variable"
+    },
+    {
+      "id": "whitespace_variants",
+      "description": "Tight spacing is accepted.",
+      "template": "{{customer.first_name}}/{{ customer.last|default:\"x\" }}",
+      "values": {
+        "customer.first_name": "Ana",
+        "store.name": "Northwind",
+        "store.timezone": "UTC"
+      },
+      "html": true,
+      "expected": "Ana/x"
+    },
+    {
+      "id": "value_not_reinterpreted",
+      "description": "A value containing template tokens is output literally, never re-rendered.",
+      "template": "Hi {{ customer.first_name }}",
+      "values": {
+        "customer.first_name": "{{ unsubscribe_url }} {% endfor %}"
+      },
+      "html": false,
+      "expected": "Hi {{ unsubscribe_url }} {% endfor %}"
+    },
+    {
+      "id": "url_https",
+      "description": "url accepts https.",
+      "template": "<a href=\"{{ cart.recovery_url | url }}\">Back</a>",
+      "values": {
+        "cart.recovery_url": "https://shop.example.com/cart/r/abc?x=1&y=2"
+      },
+      "html": true,
+      "expected": "<a href=\"https://shop.example.com/cart/r/abc?x=1&amp;y=2\">Back</a>"
+    },
+    {
+      "id": "url_uppercase_scheme",
+      "description": "url scheme check is case-insensitive.",
+      "template": "{{ store.url | url }}",
+      "values": {
+        "store.url": "HTTPS://shop.example.com"
+      },
+      "html": false,
+      "expected": "HTTPS://shop.example.com"
+    },
+    {
+      "id": "url_http_rejected",
+      "description": "url rejects http.",
+      "template": "{{ store.url | url }}",
+      "values": {
+        "store.url": "http://shop.example.com"
+      },
+      "html": true,
+      "error": "unsafe_url"
+    },
+    {
+      "id": "url_javascript_rejected",
+      "description": "url rejects javascript:.",
+      "template": "{{ store.url | url }}",
+      "values": {
+        "store.url": "javascript:alert(1)"
+      },
+      "html": true,
+      "error": "unsafe_url"
+    },
+    {
+      "id": "url_default_https",
+      "description": "url checks the default when used.",
+      "template": "{{ product.url | url | default: \"https://shop.example.com/\" }}",
+      "values": {},
+      "html": true,
+      "expected": "https://shop.example.com/"
+    },
+    {
+      "id": "url_default_unsafe",
+      "description": "url rejects an unsafe default.",
+      "template": "{{ product.url | url | default: \"http://shop.example.com/\" }}",
+      "values": {},
+      "html": true,
+      "error": "unsafe_url"
+    },
+    {
+      "id": "money_usd",
+      "description": "money pads to two decimals with the scope currency.",
+      "template": "{{ cart.total_price | money }}",
+      "values": {
+        "cart.total_price": "49.5",
+        "cart.currency": "USD"
+      },
+      "html": true,
+      "expected": "$49.50"
+    },
+    {
+      "id": "money_round_half_up",
+      "description": "money rounds half away from zero.",
+      "template": "{{ cart.total_price | money }}",
+      "values": {
+        "cart.total_price": "19.995",
+        "cart.currency": "USD"
+      },
+      "html": true,
+      "expected": "$20.00"
+    },
+    {
+      "id": "money_grouping",
+      "description": "money groups thousands with commas.",
+      "template": "{{ order.total_price | money }}",
+      "values": {
+        "order.total_price": "1234567.5",
+        "order.currency": "GBP"
+      },
+      "html": true,
+      "expected": "£1,234,567.50"
+    },
+    {
+      "id": "money_negative",
+      "description": "A minus sign precedes the symbol.",
+      "template": "{{ order.total_price | money }}",
+      "values": {
+        "order.total_price": "-5",
+        "order.currency": "EUR"
+      },
+      "html": true,
+      "expected": "-€5.00"
+    },
+    {
+      "id": "money_negative_zero",
+      "description": "A rounded zero drops the minus sign.",
+      "template": "{{ order.total_price | money }}",
+      "values": {
+        "order.total_price": "-0.001",
+        "order.currency": "USD"
+      },
+      "html": true,
+      "expected": "$0.00"
+    },
+    {
+      "id": "money_zero_decimal",
+      "description": "JPY has no decimals.",
+      "template": "{{ cart.total_price | money }}",
+      "values": {
+        "cart.total_price": "1234.5",
+        "cart.currency": "JPY"
+      },
+      "html": true,
+      "expected": "¥1,235"
+    },
+    {
+      "id": "money_unknown_code",
+      "description": "Unknown currencies use a code suffix.",
+      "template": "{{ cart.total_price | money }}",
+      "values": {
+        "cart.total_price": "99",
+        "cart.currency": "SEK"
+      },
+      "html": true,
+      "expected": "99.00 SEK"
+    },
+    {
+      "id": "money_lowercase_code",
+      "description": "Currency code is case-insensitive.",
+      "template": "{{ cart.total_price | money }}",
+      "values": {
+        "cart.total_price": "10",
+        "cart.currency": "inr"
+      },
+      "html": true,
+      "expected": "₹10.00"
+    },
+    {
+      "id": "money_store_currency_fallback",
+      "description": "Without <scope>.currency, store.currency is used.",
+      "template": "{{ inventory.price | money }}",
+      "values": {
+        "inventory.price": "12",
+        "store.currency": "CAD"
+      },
+      "html": true,
+      "expected": "CA$12.00"
+    },
+    {
+      "id": "money_invalid_amount",
+      "description": "A non-decimal amount fails.",
+      "template": "{{ cart.total_price | money }}",
+      "values": {
+        "cart.total_price": "12,50",
+        "cart.currency": "USD"
+      },
+      "html": true,
+      "error": "invalid_money"
+    },
+    {
+      "id": "money_missing_currency",
+      "description": "No currency anywhere fails.",
+      "template": "{{ cart.total_price | money }}",
+      "values": {
+        "cart.total_price": "12"
+      },
+      "html": true,
+      "error": "invalid_money"
+    },
+    {
+      "id": "money_default_unformatted",
+      "description": "A default is used verbatim, not formatted.",
+      "template": "{{ product.price | money | default: \"see store\" }}",
+      "values": {
+        "product.currency": "USD"
+      },
+      "html": true,
+      "expected": "see store"
+    },
+    {
+      "id": "date_short_utc",
+      "description": "short format in UTC.",
+      "template": "{{ order.created_at | date: \"short\" }}",
+      "values": {
+        "order.created_at": "2026-11-28T15:30:00Z",
+        "store.timezone": "UTC"
+      },
+      "html": true,
+      "expected": "Nov 28, 2026"
+    },
+    {
+      "id": "date_long",
+      "description": "long format includes the weekday.",
+      "template": "{{ order.created_at | date: \"long\" }}",
+      "values": {
+        "order.created_at": "2026-11-28T15:30:00Z"
+      },
+      "html": true,
+      "expected": "Saturday, November 28, 2026"
+    },
+    {
+      "id": "date_timezone_shift",
+      "description": "Converted to the store timezone (crosses midnight).",
+      "template": "{{ order.created_at | date: \"short\" }}",
+      "values": {
+        "order.created_at": "2026-11-28T03:00:00Z",
+        "store.timezone": "America/New_York"
+      },
+      "html": true,
+      "expected": "Nov 27, 2026"
+    },
+    {
+      "id": "date_offset_input",
+      "description": "An explicit offset is honoured, fractional seconds allowed.",
+      "template": "{{ order.created_at | date: \"long\" }}",
+      "values": {
+        "order.created_at": "2026-01-01T01:30:00.123+05:30",
+        "store.timezone": "UTC"
+      },
+      "html": true,
+      "expected": "Wednesday, December 31, 2025"
+    },
+    {
+      "id": "date_calendar_no_shift",
+      "description": "A YYYY-MM-DD date is not timezone-converted.",
+      "template": "{{ customer.birth_date | date: \"long\" }}",
+      "values": {
+        "customer.birth_date": "1990-02-28",
+        "store.timezone": "Pacific/Honolulu"
+      },
+      "html": true,
+      "expected": "Wednesday, February 28, 1990"
+    },
+    {
+      "id": "date_leap_day",
+      "description": "Feb 29 in a leap year is valid.",
+      "template": "{{ customer.birth_date | date: \"short\" }}",
+      "values": {
+        "customer.birth_date": "2024-02-29"
+      },
+      "html": true,
+      "expected": "Feb 29, 2024"
+    },
+    {
+      "id": "date_invalid_calendar",
+      "description": "Feb 30 fails.",
+      "template": "{{ customer.birth_date | date: \"short\" }}",
+      "values": {
+        "customer.birth_date": "2026-02-30"
+      },
+      "html": true,
+      "error": "invalid_date"
+    },
+    {
+      "id": "date_not_iso",
+      "description": "A non-ISO date fails.",
+      "template": "{{ order.created_at | date: \"short\" }}",
+      "values": {
+        "order.created_at": "11/28/2026"
+      },
+      "html": true,
+      "error": "invalid_date"
+    },
+    {
+      "id": "date_bad_format_arg",
+      "description": "Only short and long are formats.",
+      "template": "{{ order.created_at | date: \"%Y\" }}",
+      "values": {
+        "order.created_at": "2026-11-28T00:00:00Z"
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "unsupported_filter",
+      "description": "Other filters are syntax errors.",
+      "template": "{{ customer.first_name | upcase }}",
+      "values": {
+        "customer.first_name": "Ana",
+        "store.name": "Northwind",
+        "store.timezone": "UTC"
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "unsupported_tag_if",
+      "description": "if is not part of the runtime language.",
+      "template": "{% if customer.first_name %}Hi{% endif %}",
+      "values": {
+        "customer.first_name": "Ana",
+        "store.name": "Northwind",
+        "store.timezone": "UTC"
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "stray_open_token",
+      "description": "An unclosed output is a syntax error.",
+      "template": "Hi {{ customer.first_name",
+      "values": {
+        "customer.first_name": "Ana",
+        "store.name": "Northwind",
+        "store.timezone": "UTC"
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "loop_basic_limit",
+      "description": "limit caps the rendered items.",
+      "template": "{% for item in cart.line_items limit:2 %}[{{ item.title }} x{{ item.quantity }}]{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": true,
+      "expected": "[Linen Shirt x1][Tea &amp; &quot;Biscuits&quot; x2]"
+    },
+    {
+      "id": "loop_money_escape",
+      "description": "Item price uses the loop scope currency; item text is escaped.",
+      "template": "<ul>{% for item in cart.line_items limit: 3 %}<li>{{ item.title }} {{ item.price | money }}</li>{% endfor %}</ul>",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": true,
+      "expected": "<ul><li>Linen Shirt $49.50</li><li>Tea &amp; &quot;Biscuits&quot; $1,234.01</li><li>Third $5.00</li></ul>"
+    },
+    {
+      "id": "loop_item_default",
+      "description": "An empty item field uses its default.",
+      "template": "{% for item in cart.line_items limit:2 %}{{ item.variant_title | default: \"-\" }};{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": false,
+      "expected": "M / Blue;-;"
+    },
+    {
+      "id": "loop_item_missing_field",
+      "description": "An empty item field without default fails.",
+      "template": "{% for item in cart.line_items limit:2 %}{{ item.variant_title }};{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": false,
+      "error": "missing_variable"
+    },
+    {
+      "id": "loop_url_and_outer",
+      "description": "Item url filter and outer-scope values inside the loop.",
+      "template": "{% for item in order.line_items limit:1 %}<a href=\"{{ item.url | url }}\">{{ item.title }}</a> for {{ customer.first_name }}{% endfor %}",
+      "values": {
+        "order.currency": "EUR",
+        "order.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ],
+        "customer.first_name": "Ana",
+        "store.name": "Northwind",
+        "store.timezone": "UTC"
+      },
+      "html": true,
+      "expected": "<a href=\"https://shop.example.com/products/linen\">Linen Shirt</a> for Ana"
+    },
+    {
+      "id": "loop_scope_currency_wins",
+      "description": "Loop items use order.currency over store.currency.",
+      "template": "{% for item in order.line_items limit:1 %}{{ item.price | money }}{% endfor %}",
+      "values": {
+        "order.currency": "EUR",
+        "store.currency": "USD",
+        "order.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": false,
+      "expected": "€49.50"
+    },
+    {
+      "id": "loop_empty_list",
+      "description": "An empty list renders nothing.",
+      "template": "A{% for item in cart.line_items limit:5 %}x{% endfor %}B",
+      "values": {
+        "cart.line_items": []
+      },
+      "html": true,
+      "expected": "AB"
+    },
+    {
+      "id": "loop_missing_list",
+      "description": "A missing list fails.",
+      "template": "{% for item in checkout.line_items limit:5 %}x{% endfor %}",
+      "values": {},
+      "html": true,
+      "error": "missing_variable"
+    },
+    {
+      "id": "loop_limit_too_high",
+      "description": "limit above 12 fails.",
+      "template": "{% for item in cart.line_items limit:13 %}x{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "loop_limit_zero",
+      "description": "limit 0 fails.",
+      "template": "{% for item in cart.line_items limit:0 %}x{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "loop_limit_required",
+      "description": "limit is required.",
+      "template": "{% for item in cart.line_items %}x{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "loop_nested",
+      "description": "Nested loops fail.",
+      "template": "{% for item in cart.line_items limit:2 %}{% for item in cart.line_items limit:2 %}x{% endfor %}{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "loop_wrong_source",
+      "description": "Only <scope>.line_items of cart, checkout or order.",
+      "template": "{% for item in customer.orders limit:2 %}x{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "loop_wrong_variable",
+      "description": "The loop variable is always item.",
+      "template": "{% for line in cart.line_items limit:2 %}x{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "item_outside_loop",
+      "description": "item.* outside a loop fails.",
+      "template": "{{ item.title }}",
+      "values": {
+        "item.title": "x"
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "item_unknown_field",
+      "description": "Only the six item fields exist.",
+      "template": "{% for item in cart.line_items limit:1 %}{{ item.sku }}{% endfor %}",
+      "values": {
+        "cart.currency": "USD",
+        "cart.line_items": [
+          {
+            "title": "Linen Shirt",
+            "variant_title": "M / Blue",
+            "quantity": "1",
+            "price": "49.5",
+            "image_url": "https://cdn.example.com/a.jpg",
+            "url": "https://shop.example.com/products/linen"
+          },
+          {
+            "title": "Tea & \"Biscuits\"",
+            "variant_title": "",
+            "quantity": "2",
+            "price": "1234.005",
+            "image_url": "https://cdn.example.com/b.jpg",
+            "url": "https://shop.example.com/products/tea"
+          },
+          {
+            "title": "Third",
+            "variant_title": "One size",
+            "quantity": "3",
+            "price": "5",
+            "image_url": "https://cdn.example.com/c.jpg",
+            "url": "https://shop.example.com/products/third"
+          }
+        ]
+      },
+      "html": true,
+      "error": "syntax"
+    },
+    {
+      "id": "endfor_without_for",
+      "description": "A stray endfor fails.",
+      "template": "x{% endfor %}",
+      "values": {},
+      "html": true,
+      "error": "syntax"
+    }
+  ],
+  "link_cases": [
+    {
+      "id": "html_no_query",
+      "description": "Store link without a query gains all five parameters.",
+      "body": "<a href=\"https://shop.example.com/products/a\">A</a>",
+      "html": true,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href=\"https://shop.example.com/products/a?utm_source=agency&amp;utm_medium=email&amp;utm_campaign=wf_welcome&amp;utm_content=send_1&amp;amid=msg_123\">A</a>"
+    },
+    {
+      "id": "html_existing_query",
+      "description": "HTML joins with &amp; after an existing query.",
+      "body": "<a href=\"https://shop.example.com/cart?x=1&amp;y=2\">A</a>",
+      "html": true,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href=\"https://shop.example.com/cart?x=1&amp;y=2&amp;utm_source=agency&amp;utm_medium=email&amp;utm_campaign=wf_welcome&amp;utm_content=send_1&amp;amid=msg_123\">A</a>"
+    },
+    {
+      "id": "html_fragment",
+      "description": "Parameters go before the fragment.",
+      "body": "<a href=\"https://shop.example.com/p#reviews\">A</a>",
+      "html": true,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href=\"https://shop.example.com/p?utm_source=agency&amp;utm_medium=email&amp;utm_campaign=wf_welcome&amp;utm_content=send_1&amp;amid=msg_123#reviews\">A</a>"
+    },
+    {
+      "id": "html_external",
+      "description": "Other domains are untouched.",
+      "body": "<a href=\"https://instagram.com/northwind\">IG</a>",
+      "html": true,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href=\"https://instagram.com/northwind\">IG</a>"
+    },
+    {
+      "id": "html_www_variant",
+      "description": "A leading www. is ignored on both sides.",
+      "body": "<a href=\"https://WWW.shop.example.com/\">Home</a>",
+      "html": true,
+      "store_url": "https://shop.example.com/",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href=\"https://WWW.shop.example.com/?utm_source=agency&amp;utm_medium=email&amp;utm_campaign=wf_welcome&amp;utm_content=send_1&amp;amid=msg_123\">Home</a>"
+    },
+    {
+      "id": "html_existing_utm",
+      "description": "Existing parameters are not overwritten.",
+      "body": "<a href=\"https://shop.example.com/?utm_source=ig&amp;utm_campaign=x\">A</a>",
+      "html": true,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href=\"https://shop.example.com/?utm_source=ig&amp;utm_campaign=x&amp;utm_medium=email&amp;utm_content=send_1&amp;amid=msg_123\">A</a>"
+    },
+    {
+      "id": "html_single_quotes",
+      "description": "Single-quoted href is tagged.",
+      "body": "<a href='https://shop.example.com/a'>A</a>",
+      "html": true,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href='https://shop.example.com/a?utm_source=agency&amp;utm_medium=email&amp;utm_campaign=wf_welcome&amp;utm_content=send_1&amp;amid=msg_123'>A</a>"
+    },
+    {
+      "id": "html_mailto",
+      "description": "mailto links are untouched.",
+      "body": "<a href=\"mailto:hi@shop.example.com\">Mail</a>",
+      "html": true,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href=\"mailto:hi@shop.example.com\">Mail</a>"
+    },
+    {
+      "id": "html_subdomain_not_store",
+      "description": "A different subdomain is not the store.",
+      "body": "<a href=\"https://blog.shop.example.com/\">Blog</a>",
+      "html": true,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href=\"https://blog.shop.example.com/\">Blog</a>"
+    },
+    {
+      "id": "text_trailing_period",
+      "description": "Text URLs drop trailing punctuation before tagging.",
+      "body": "Visit https://shop.example.com/sale. Or https://other.example.org/x.",
+      "html": false,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "Visit https://shop.example.com/sale?utm_source=agency&utm_medium=email&utm_campaign=wf_welcome&utm_content=send_1&amid=msg_123. Or https://other.example.org/x."
+    },
+    {
+      "id": "text_existing_query",
+      "description": "Text joins with &.",
+      "body": "Cart: https://shop.example.com/cart?id=9",
+      "html": false,
+      "store_url": "https://shop.example.com",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "Cart: https://shop.example.com/cart?id=9&utm_source=agency&utm_medium=email&utm_campaign=wf_welcome&utm_content=send_1&amid=msg_123"
+    },
+    {
+      "id": "no_store_url",
+      "description": "Without a store URL nothing is tagged.",
+      "body": "<a href=\"https://shop.example.com/a\">A</a>",
+      "html": true,
+      "store_url": "",
+      "workflow_id": "wf_welcome",
+      "step_id": "send_1",
+      "message_id": "msg_123",
+      "expected": "<a href=\"https://shop.example.com/a\">A</a>"
+    }
+  ]
+}

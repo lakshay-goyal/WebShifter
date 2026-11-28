@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Agency\Modules\EmailAutomation;
 
 require_once __DIR__ . '/email-template-and-sequence-draft-compiler.php';
+require_once __DIR__ . '/email-runtime-settings-and-send-policy.php';
 /** Save versioned client email drafts, imports, published revisions and restores without overwriting concurrent edits. */
 final class EmailMarketingWorkspaceRepository
 {
@@ -24,7 +25,7 @@ final class EmailMarketingWorkspaceRepository
         if ($path && (!$public || !str_starts_with($path.DIRECTORY_SEPARATOR, $public.DIRECTORY_SEPARATOR))) {
             try {
                 $draft = EmailTemplateAndSequenceDraftCompiler::createEmailEditorDraftFromAgentPackage(EmailWorkflowPackageValidator::loadEmailAutomationPackageFromDirectory($path));
-                $legacyActive = (bool)agency_config('email-automation', 'enabled', false);
+                $legacyActive = (bool)email_automation_setting('enabled', false);
             } catch (\Throwable) {
             }
         }
@@ -78,10 +79,27 @@ final class EmailMarketingWorkspaceRepository
 
     public function importAgentPackageIntoEmailDraft(int $version, array $bundle, bool $replace): array
     {
-        if (!empty($this->loadStoredEmailEditorWorkspace()['draft']['flows']) && !$replace) {
+        $current = $this->loadStoredEmailEditorWorkspace()['draft'];
+        if ((!empty($current['flows']) || !empty($current['base']['workflows'])) && !$replace) {
             throw new \RuntimeException('Your draft is preserved. Confirm replacement before importing another agent package.');
         }
-        return $this->saveEmailEditorDraft($version, EmailTemplateAndSequenceDraftCompiler::createEmailEditorDraftFromAgentPackage($bundle));
+        $result = $this->saveEmailEditorDraft($version, EmailTemplateAndSequenceDraftCompiler::createEmailEditorDraftFromAgentPackage($bundle));
+        $meta = is_array($bundle['meta'] ?? null) ? $bundle['meta'] : [];
+        $revision = is_string($meta['package_revision'] ?? null) && $meta['package_revision'] !== '' ? $meta['package_revision'] : 'sha256:'.hash('sha256', (string)json_encode($bundle));
+        self::recordTelemetry('package_imported', 'email:package_imported:'.$revision.':'.$result['version'], $revision, array_filter(['runtime_profile' => $meta['runtime_profile'] ?? null, 'agent_version' => $meta['agent']['version'] ?? null], static fn ($v) => is_string($v) && $v !== ''));
+        return $result;
+    }
+
+    /** Record one Agency Agents telemetry event; never changes or interrupts the editor flow. */
+    private static function recordTelemetry(string $type, string $id, string $packageRev, array $attrs): void
+    {
+        if (!function_exists('agency_record_agent_event')) {
+            return;
+        }
+        try {
+            agency_record_agent_event(['id' => $id, 'agent' => 'email', 'type' => $type, 'package_rev' => $packageRev, 'attrs' => $attrs]);
+        } catch (\Throwable) {
+        }
     }
 
     public function publishSavedWorkflowDraft(int $version): array
@@ -110,6 +128,7 @@ final class EmailMarketingWorkspaceRepository
                     delete_option('agency_email_revision_'.$id);
                     throw $e;
                 }
+                self::recordTelemetry('package_published', 'email:package_published:'.$id, $id, ['workflows' => count($bundle['workflows'])]);
                 return $this->loadEmailEditorWorkspace();
             }
         );
@@ -136,13 +155,14 @@ final class EmailMarketingWorkspaceRepository
                     throw new \RuntimeException('Published state changed. Reload before activation.');
                 }
                 if ($active) {
-                    if (!(bool)agency_config('email-automation', 'enabled', false)) {
+                    if (!(bool)email_automation_setting('enabled', false)) {
                         throw new \RuntimeException('Enable the email-automation module in this client composition first');
                     }
                     if (empty($s['published'])) {
                         throw new \RuntimeException('Publish a draft before activation');
                     }
-                    EmailTemplateAndSequenceDraftCompiler::validateEmailSenderAndDeliverySettings($s['published']['bundle']['delivery'] ?? [], true);
+                    // Client Setup sender values count: resolve Setup > package delivery > agency default before validating.
+                    EmailTemplateAndSequenceDraftCompiler::validateEmailSenderAndDeliverySettings(get_email_sender_identity($s['published']['bundle']['delivery'] ?? []), true);
                     EmailWorkflowPackageValidator::validateEmailAutomationRuntimePackage($s['published']['bundle']);
                 }
                 $s['active'] = $active;

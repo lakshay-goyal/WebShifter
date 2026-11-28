@@ -9,6 +9,209 @@ const requireValidWhatsAppWorkflowCondition = (condition, message) => {
   if (!condition) throw new Error(message);
 };
 const countUnicodeCharacters = (x) => [...x].length;
+// Runtime profile whatsapp/2 (agents/contracts/whatsapp/runtime-profile.v2.json).
+// The agent simulator and the PHP engine must produce identical results; see conversation-vectors.json.
+export const WHATSAPP_RUNTIME_PROFILE = "whatsapp/2";
+export const WHATSAPP_RUNTIME_LIMITS = Object.freeze({
+  id_length: 80,
+  keyword_length: 40,
+  max_auto_steps: 50,
+  nodes: 200,
+  languages: 20,
+});
+const WHATSAPP_KEYWORD_COMMANDS = ["menu", "human", "stop", "opt_in"];
+export const WHATSAPP_RUNTIME_VARIABLE_KEYS = Object.freeze([
+  "customer.first_name",
+  "store.name",
+  "order.number",
+  "order.status",
+  "order.fulfillment_status",
+  "order.tracking_url",
+]);
+const WHATSAPP_LOOKUP_OUTPUT_KEYS = [
+  "order.number",
+  "order.status",
+  "order.fulfillment_status",
+  "order.tracking_url",
+];
+export const WHATSAPP_RUNTIME_LOOKUPS = Object.freeze({
+  order_status: Object.freeze({
+    outcomes: ["found", "not_found", "error", "unavailable"],
+    inputs: ["order_number", "email"],
+    required_inputs: ["order_number"],
+    outputs: WHATSAPP_LOOKUP_OUTPUT_KEYS,
+  }),
+});
+const WHATSAPP_WEEK_DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+export const DEFAULT_WHATSAPP_RUNTIME_SETTINGS = Object.freeze({
+  business_hours: null,
+  session_timeout_minutes: 60,
+  stop_confirmation: "",
+  start_keywords: ["start"],
+  order_lookup_enabled: false,
+  store_name: "",
+});
+const normalizeWhatsAppCommandWord = (w) =>
+  String(w ?? "")
+    .trim()
+    .toLowerCase();
+function validateWhatsAppBundleMetadata(meta) {
+  requireValidWhatsAppWorkflowCondition(
+    isPlainWhatsAppWorkflowObject(meta) &&
+      Object.keys(meta).every((k) =>
+        [
+          "tenant",
+          "package_revision",
+          "agent",
+          "generated_at",
+          "runtime_profile",
+        ].includes(k),
+      ) &&
+      (meta.tenant === undefined ||
+        (typeof meta.tenant === "string" && meta.tenant.length <= 200)) &&
+      (meta.package_revision === undefined ||
+        (typeof meta.package_revision === "string" &&
+          /^sha256:[a-f0-9]{64}$/.test(meta.package_revision))) &&
+      (meta.agent === undefined ||
+        (isPlainWhatsAppWorkflowObject(meta.agent) &&
+          typeof meta.agent.name === "string" &&
+          meta.agent.name.length <= 80 &&
+          typeof meta.agent.version === "string" &&
+          meta.agent.version.length <= 40)) &&
+      (meta.generated_at === undefined ||
+        (typeof meta.generated_at === "string" &&
+          meta.generated_at.length <= 40)) &&
+      (meta.runtime_profile === undefined ||
+        ["whatsapp/1", "whatsapp/2"].includes(meta.runtime_profile)),
+    "Invalid bundle metadata",
+  );
+}
+const isValidClockTime = (t) =>
+  typeof t === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$|^24:00$/.test(t);
+function isValidTimeZone(zone) {
+  if (typeof zone !== "string" || !zone || zone.length > 64) return false;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: zone });
+    return true;
+  } catch {
+    return false;
+  }
+}
+/** Validate client-entered runtime settings; missing fields take profile defaults. */
+export function normalizeWhatsAppRuntimeSettings(input = {}) {
+  const s = { ...DEFAULT_WHATSAPP_RUNTIME_SETTINGS, ...(input ?? {}) };
+  requireValidWhatsAppWorkflowCondition(
+    s.business_hours === null ||
+      (isPlainWhatsAppWorkflowObject(s.business_hours) &&
+        isValidTimeZone(s.business_hours.timezone) &&
+        isPlainWhatsAppWorkflowObject(s.business_hours.weekly) &&
+        Object.entries(s.business_hours.weekly).every(
+          ([day, ranges]) =>
+            WHATSAPP_WEEK_DAYS.includes(day) &&
+            Array.isArray(ranges) &&
+            ranges.length <= 3 &&
+            ranges.every(
+              (r) =>
+                Array.isArray(r) &&
+                r.length === 2 &&
+                isValidClockTime(r[0]) &&
+                isValidClockTime(r[1]) &&
+                r[0] < r[1],
+            ),
+        )),
+    "Business hours need an IANA timezone and same-day HH:MM ranges",
+  );
+  requireValidWhatsAppWorkflowCondition(
+    Number.isInteger(s.session_timeout_minutes) &&
+      (s.session_timeout_minutes === 0 ||
+        (s.session_timeout_minutes >= 5 && s.session_timeout_minutes <= 1380)),
+    "Session timeout must be 0 (off) or 5–1380 minutes",
+  );
+  requireValidWhatsAppWorkflowCondition(
+    typeof s.stop_confirmation === "string" &&
+      countUnicodeCharacters(s.stop_confirmation) <= 1024 &&
+      !/[{}]/.test(s.stop_confirmation),
+    "STOP confirmation must be plain text up to 1024 characters",
+  );
+  requireValidWhatsAppWorkflowCondition(
+    Array.isArray(s.start_keywords) &&
+      s.start_keywords.length >= 1 &&
+      s.start_keywords.length <= 10 &&
+      s.start_keywords.every(
+        (w) =>
+          typeof w === "string" &&
+          w.trim() &&
+          countUnicodeCharacters(w) <= WHATSAPP_RUNTIME_LIMITS.keyword_length,
+      ),
+    "Add 1–10 START keywords of up to 40 characters",
+  );
+  requireValidWhatsAppWorkflowCondition(
+    typeof s.order_lookup_enabled === "boolean",
+    "Order lookup must be on or off",
+  );
+  requireValidWhatsAppWorkflowCondition(
+    typeof s.store_name === "string" && countUnicodeCharacters(s.store_name) <= 100,
+    "Store name must be up to 100 characters",
+  );
+  return {
+    business_hours: s.business_hours
+      ? {
+          timezone: s.business_hours.timezone,
+          weekly: Object.fromEntries(
+            WHATSAPP_WEEK_DAYS.filter((d) => s.business_hours.weekly[d]).map(
+              (d) => [d, s.business_hours.weekly[d].map((r) => [r[0], r[1]])],
+            ),
+          ),
+        }
+      : null,
+    session_timeout_minutes: s.session_timeout_minutes,
+    stop_confirmation: s.stop_confirmation.trim(),
+    start_keywords: s.start_keywords.map((w) => w.trim()),
+    order_lookup_enabled: s.order_lookup_enabled,
+    store_name: s.store_name.trim(),
+  };
+}
+/** True when `now` falls inside a configured weekly range in the business timezone. No hours means always open. */
+export function isWithinWhatsAppBusinessHours(hours, now = Date.now()) {
+  if (!hours) return true;
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: hours.timezone,
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date(now))
+      .map((p) => [p.type, p.value]),
+  );
+  const day = parts.weekday.slice(0, 3).toLowerCase(),
+    time = `${parts.hour.padStart(2, "0")}:${parts.minute.padStart(2, "0")}`;
+  return (hours.weekly[day] ?? []).some(([a, b]) => a <= time && time < b);
+}
+/** Map a WhatsApp/profile locale such as hi_IN or en-GB onto a bundle language. */
+export function resolveSupportedWhatsAppLocale(languages, candidate) {
+  if (typeof candidate !== "string" || !candidate.trim()) return null;
+  const wanted = candidate.trim().toLowerCase().replace(/-/g, "_");
+  const exact = languages.find(
+    (l) => l.toLowerCase().replace(/-/g, "_") === wanted,
+  );
+  if (exact) return exact;
+  const primary = wanted.split("_")[0];
+  return (
+    languages.find(
+      (l) => l.toLowerCase().replace(/-/g, "_").split("_")[0] === primary,
+    ) ?? null
+  );
+}
+/** Keep only a safe first name from a provider profile name. */
+export function sanitizeWhatsAppCustomerFirstName(name) {
+  const first = String(name ?? "")
+    .trim()
+    .split(/\s+/u)[0]
+    .replace(/[^\p{L}\p{M}'-]/gu, "");
+  return [...first].slice(0, 40).join("");
+}
 export function validateWhatsAppChatbotWorkflowPackage(input) {
   requireValidWhatsAppWorkflowCondition(
     isPlainWhatsAppWorkflowObject(input) && input.version === "1.0.0",
@@ -102,21 +305,31 @@ export function validateWhatsAppChatbotWorkflowPackage(input) {
     "Human must transfer; stop must end",
   );
   const words = [];
-  for (const k of ["menu", "human", "stop"]) {
+  requireValidWhatsAppWorkflowCondition(
+    Object.keys(g.keywords).every((k) => WHATSAPP_KEYWORD_COMMANDS.includes(k)),
+    "Global commands are menu, human, stop and optional opt_in",
+  );
+  for (const k of WHATSAPP_KEYWORD_COMMANDS) {
+    if (k === "opt_in" && g.keywords[k] === undefined) continue;
     requireValidWhatsAppWorkflowCondition(
       Array.isArray(g.keywords[k]) &&
         g.keywords[k].length > 0 &&
+        g.keywords[k].length <= 20 &&
         g.keywords[k].every(
-          (w) => typeof w === "string" && w.trim() && w.length <= 40,
+          (w) =>
+            typeof w === "string" &&
+            w.trim() &&
+            countUnicodeCharacters(w) <= WHATSAPP_RUNTIME_LIMITS.keyword_length,
         ),
       `Add ${k} command aliases`,
     );
-    words.push(...g.keywords[k].map((w) => w.trim().toLowerCase()));
+    words.push(...g.keywords[k].map(normalizeWhatsAppCommandWord));
   }
   requireValidWhatsAppWorkflowCondition(
     new Set(words).size === words.length,
     "Global commands must not overlap",
   );
+  if (b.meta !== undefined) validateWhatsAppBundleMetadata(b.meta);
   requireValidWhatsAppWorkflowCondition(
     Array.isArray(b.messages) && b.messages.length <= 4000,
     "Message catalogue is required",
@@ -271,7 +484,11 @@ export function validateWhatsAppChatbotWorkflowPackage(input) {
       requireValidWhatsAppWorkflowCondition(
         Array.isArray(n.options) &&
           n.options.length > 0 &&
-          n.options.every((o) => isValidWhatsAppWorkflowIdentifier(o.id)) &&
+          n.options.every(
+            (o) =>
+              isValidWhatsAppWorkflowIdentifier(o.id) &&
+              (o.locale === undefined || p.languages.includes(o.locale)),
+          ) &&
           new Set(n.options.map((o) => o.id)).size === n.options.length,
         "Invalid menu choices",
       );
@@ -297,6 +514,27 @@ export function validateWhatsAppChatbotWorkflowPackage(input) {
     if (["lookup", "decision"].includes(n.type)) {
       reference(n.outcomes?.unavailable);
       if (n.type === "lookup") reference(n.outcomes?.error);
+    }
+    if (n.type === "lookup" && n.lookup !== undefined) {
+      const spec = WHATSAPP_RUNTIME_LOOKUPS[n.lookup];
+      requireValidWhatsAppWorkflowCondition(
+        spec,
+        `${n.id} uses an unsupported lookup`,
+      );
+      for (const outcome of spec.outcomes) reference(n.outcomes?.[outcome]);
+      requireValidWhatsAppWorkflowCondition(
+        isPlainWhatsAppWorkflowObject(n.inputs) &&
+          Object.keys(n.inputs).every((k) => spec.inputs.includes(k)) &&
+          spec.required_inputs.every((k) => n.inputs[k] !== undefined) &&
+          Object.values(n.inputs).every(
+            (field) =>
+              isValidWhatsAppWorkflowIdentifier(field) &&
+              g.nodes.some(
+                (x) => x.type === "input" && x.capture?.field === field,
+              ),
+          ),
+        `${n.id} lookup inputs must name captured input fields`,
+      );
     }
     if (["handoff", "end"].includes(n.type))
       requireValidWhatsAppWorkflowCondition(
@@ -444,90 +682,382 @@ export function buildWhatsAppCloudApiMessagePayload(
     },
   };
 }
+function startWhatsAppChatbotSession(bundle, previous, context) {
+  const languages = bundle.profile.languages;
+  const keep =
+    previous?.localeSource === "customer" &&
+    languages.includes(previous.locale);
+  const profileLocale = resolveSupportedWhatsAppLocale(
+    languages,
+    context?.locale,
+  );
+  return {
+    node: bundle.graph.entry,
+    status: "bot_active",
+    locale: keep
+      ? previous.locale
+      : (profileLocale ?? bundle.profile.default_language),
+    localeSource: keep ? "customer" : profileLocale ? "profile" : "default",
+    attempts: {},
+    values: {},
+    vars: {},
+    epoch: previous?.epoch ?? 0,
+    lastCustomerAt: previous?.lastCustomerAt ?? 0,
+    lastProcessedAt: previous?.lastProcessedAt ?? 0,
+    assignedTo: "",
+    resolution: "",
+    consent: previous?.consent ?? null,
+  };
+}
+/** Values available to runtime message variables. Captured customer input is never rendered. */
+export function buildWhatsAppRuntimeVariableValues(
+  bundle,
+  conversation,
+  settings,
+  context = {},
+) {
+  const values = {};
+  const store = settings?.store_name || bundle.profile.name || "";
+  if (typeof store === "string" && store.trim()) values["store.name"] = store.trim();
+  const first = sanitizeWhatsAppCustomerFirstName(context?.customer_first_name);
+  if (first) values["customer.first_name"] = first;
+  for (const key of WHATSAPP_LOOKUP_OUTPUT_KEYS) {
+    const v = conversation?.vars?.[key];
+    if (typeof v === "string" && v) values[key] = v;
+  }
+  return values;
+}
+function sanitizeWhatsAppLookupOutputs(values) {
+  const result = {};
+  for (const key of WHATSAPP_LOOKUP_OUTPUT_KEYS) {
+    const v = values?.[key];
+    if (typeof v === "string" && v.trim())
+      result[key] = [...redactSensitiveWhatsAppCustomerText(v.trim())]
+        .slice(0, 500)
+        .join("");
+  }
+  return result;
+}
+function findWhatsAppCommand(bundle, settings, word) {
+  if (!word) return null;
+  const k = bundle.graph.keywords;
+  if (k.stop.some((w) => normalizeWhatsAppCommandWord(w) === word)) return "stop";
+  for (const command of ["menu", "human"])
+    if (k[command].some((w) => normalizeWhatsAppCommandWord(w) === word))
+      return command;
+  if (
+    [...settings.start_keywords, ...(k.opt_in ?? [])].some(
+      (w) => normalizeWhatsAppCommandWord(w) === word,
+    )
+  )
+    return "start";
+  return null;
+}
+function matchWhatsAppMenuTextReply(bundle, node, locale, word) {
+  if (!word) return null;
+  if (/^\d{1,2}$/.test(word)) {
+    const index = Number(word) - 1;
+    return node.options[index] ?? null;
+  }
+  const copy = bundle.messages.find(
+    (m) => m.id === node.message_id && m.locale === locale,
+  );
+  return (
+    node.options.find(
+      (o) => normalizeWhatsAppCommandWord(copy?.labels?.[o.id]) === word,
+    ) ?? null
+  );
+}
+function createWhatsAppConversationTurn(bundle, options, contact) {
+  const settings = normalizeWhatsAppRuntimeSettings(options.settings);
+  const g = bundle.graph;
+  const t = {
+    bundle,
+    g,
+    nodes: new Map(g.nodes.map((n) => [n.id, n])),
+    settings,
+    context: options.context ?? {},
+    lookups: options.lookups ?? {},
+    now: options.now ?? Date.now(),
+    token: options.token,
+    contact,
+    c: null,
+    prompt: 0,
+    outgoing: [],
+    transitions: [],
+  };
+  t.result = (extra = {}) => ({
+    conversation: t.c,
+    outgoing: t.outgoing,
+    transitions: t.transitions,
+    ...extra,
+  });
+  t.values = () =>
+    buildWhatsAppRuntimeVariableValues(bundle, t.c, settings, t.context);
+  t.send = (n, message, purpose) => {
+    if (n.options)
+      message.labels = Object.fromEntries(
+        n.options.map((o) => [o.id, message.labels[o.id]]),
+      );
+    t.c.choiceToken = `${t.token}_${t.prompt++}`;
+    t.outgoing.push({
+      node: n.id,
+      body: message.body,
+      payload: buildWhatsAppCloudApiMessagePayload(
+        message,
+        t.contact,
+        t.c.choiceToken,
+      ),
+      epoch: t.c.epoch,
+      ...(purpose ? { purpose } : {}),
+    });
+  };
+  // Follow automatic steps until the bot waits, ends, hands off or needs a lookup.
+  t.run = () => {
+    const c = t.c;
+    for (let i = 0; i < g.max_auto_steps; i++) {
+      const n = t.nodes.get(c.node);
+      requireValidWhatsAppWorkflowCondition(n, "Conversation step missing");
+      t.transitions.push(n.id);
+      if (n.type === "decision") {
+        c.node = n.outcomes.unavailable;
+        continue;
+      }
+      if (n.type === "lookup") {
+        if (n.lookup && t.lookups[n.lookup] === true) {
+          const inputs = {};
+          for (const [name, field] of Object.entries(n.inputs ?? {}))
+            if (c.values[field]) inputs[name] = c.values[field];
+          if (
+            WHATSAPP_RUNTIME_LOOKUPS[n.lookup].required_inputs.some(
+              (k) => !inputs[k],
+            )
+          ) {
+            c.node = n.outcomes.error;
+            continue;
+          }
+          c.pendingLookup = { node: n.id, lookup: n.lookup, inputs };
+          return { lookup: structuredClone(c.pendingLookup) };
+        }
+        c.node = n.outcomes.unavailable;
+        continue;
+      }
+      if (
+        n.type === "handoff" &&
+        n.id !== g.handlers.after_hours &&
+        !isWithinWhatsAppBusinessHours(settings.business_hours, t.now)
+      ) {
+        c.node = g.handlers.after_hours;
+        continue;
+      }
+      let message;
+      try {
+        message = renderWhatsAppChatbotMessage(bundle, n, c.locale, t.values());
+      } catch {
+        if (c.node === g.handlers.human)
+          throw new Error("Human support copy cannot be rendered");
+        c.node = g.handlers.human;
+        continue;
+      }
+      t.send(n, message);
+      if (n.type === "message") {
+        c.node = n.next;
+        continue;
+      }
+      if (n.type === "handoff") c.status = "waiting_for_human";
+      if (n.type === "end") {
+        c.status = "closed";
+        c.resolution = "workflow_completed";
+      }
+      return {};
+    }
+    throw new Error("Automatic step budget exceeded");
+  };
+  // Route an idle session through handlers.timeout; an ending timeout path restarts at entry when `restart`.
+  t.timeout = (at, restart) => {
+    t.transitions.push("timeout");
+    t.c.values = {};
+    t.c.attempts = {};
+    t.c.vars = {};
+    t.c.idleHandledAt = at;
+    t.c.node = g.handlers.timeout;
+    const paused = t.run();
+    if (!restart || paused.lookup || t.c.status !== "closed") return paused;
+    const prior = t.c;
+    t.c = {
+      ...startWhatsAppChatbotSession(bundle, prior, t.context),
+      epoch: prior.epoch,
+      lastCustomerAt: prior.lastCustomerAt,
+      lastProcessedAt: prior.lastProcessedAt,
+      revision: prior.revision,
+      idleHandledAt: at,
+      locale: prior.locale,
+      localeSource: prior.localeSource,
+    };
+    return t.run();
+  };
+  t.expire = () => {
+    t.c.status = "closed";
+    t.c.node = g.handlers.expired;
+    t.c.resolution = "window_expired";
+    t.transitions.push("expired", g.handlers.expired);
+  };
+  return t;
+}
+const consentEvidence = (status, event, word) => ({
+  status,
+  at: event.timestamp,
+  source: "keyword",
+  keyword: word,
+});
+/**
+ * Advance one conversation by one customer event (or one `lookup_result` continuation).
+ * Pure and deterministic: the same bundle, state, event and options give the same result.
+ * When an available lookup is reached the result carries `lookup`; the caller runs the
+ * platform adapter and calls again with { kind: "lookup_result", outcome, values }.
+ */
 export function advanceWhatsAppChatbotConversation(
   bundle,
   previous,
   event,
-  { revision, token, now = Date.now() } = {},
+  options = {},
 ) {
-  const stopCommand =
-    event.kind === "text" &&
-    bundle.graph.keywords.stop.some(
-      (word) =>
-        word.trim().toLowerCase() === (event.text ?? "").trim().toLowerCase(),
-    );
-  if (previous && event.timestamp < previous.lastProcessedAt && !stopCommand) {
+  const t = createWhatsAppConversationTurn(
+    bundle,
+    options,
+    event.contact || previous?.contact || "",
+  );
+  const g = t.g;
+  if (event.kind === "lookup_result") {
+    t.c = previous ? structuredClone(previous) : null;
+    const pending = t.c?.pendingLookup;
+    if (t.c) delete t.c.pendingLookup;
+    if (!pending || t.c.status !== "bot_active" || pending.node !== t.c.node)
+      return t.result();
+    const n = t.nodes.get(pending.node);
+    const outcome = ["found", "not_found", "error"].includes(event.outcome)
+      ? event.outcome
+      : "error";
+    if (outcome === "found")
+      t.c.vars = { ...t.c.vars, ...sanitizeWhatsAppLookupOutputs(event.values) };
+    t.c.node = n.outcomes[outcome] ?? n.outcomes.error;
+    return t.result(t.run());
+  }
+  const word =
+    event.kind === "text" ? normalizeWhatsAppCommandWord(event.text) : "";
+  const command = findWhatsAppCommand(bundle, t.settings, word);
+  if (
+    previous &&
+    event.timestamp < previous.lastProcessedAt &&
+    command !== "stop"
+  )
     return {
       conversation: structuredClone(previous),
       outgoing: [],
       transitions: [],
     };
-  }
-  const g = bundle.graph;
-  const nodes = new Map(g.nodes.map((n) => [n.id, n]));
   const fresh = !previous || previous.status === "closed";
-  const c = structuredClone(
-    fresh
-      ? {
-          node: g.entry,
-          status: "bot_active",
-          locale: bundle.profile.default_language,
-          attempts: {},
-          values: {},
-          epoch: previous?.epoch ?? 0,
-          lastCustomerAt: 0,
-          lastProcessedAt: 0,
-          assignedTo: "",
-          resolution: "",
-        }
-      : previous,
-  );
-  const outgoing = [],
-    transitions = [];
-  c.revision ??= revision;
-  c.lastCustomerAt = Math.max(
-    c.lastCustomerAt,
-    previous?.lastCustomerAt ?? 0,
+  const priorCustomerAt = previous?.lastCustomerAt ?? 0;
+  t.c = fresh
+    ? startWhatsAppChatbotSession(bundle, previous, t.context)
+    : structuredClone(previous);
+  delete t.c.pendingLookup;
+  t.c.revision ??= options.revision;
+  t.c.lastCustomerAt = Math.max(
+    t.c.lastCustomerAt,
+    priorCustomerAt,
     event.timestamp,
   );
-  c.lastProcessedAt = Math.max(
-    c.lastProcessedAt,
+  t.c.lastProcessedAt = Math.max(
+    t.c.lastProcessedAt,
     previous?.lastProcessedAt ?? 0,
     event.timestamp,
   );
-  const word =
-    event.kind === "text" ? (event.text ?? "").trim().toLowerCase() : "";
-  const command = Object.entries(g.keywords).find(([, aliases]) =>
-    aliases.some((w) => w.trim().toLowerCase() === word),
-  )?.[0];
   if (command === "stop") {
-    c.status = "suppressed";
-    c.epoch++;
-    c.resolution = "opted_out";
-    return { conversation: c, outgoing, transitions: ["opted_out"] };
+    const wasSuppressed = previous?.status === "suppressed";
+    const windowOpen = canSendWhatsAppCustomerServiceReply(
+      { ...t.c, status: "bot_active" },
+      t.now,
+    );
+    t.c.status = "suppressed";
+    t.c.epoch++;
+    t.c.resolution = "opted_out";
+    t.c.node = g.handlers.stop;
+    t.c.consent = consentEvidence("opted_out", event, word);
+    t.transitions.push("opted_out");
+    if (!wasSuppressed && windowOpen) {
+      const stop = t.nodes.get(g.handlers.stop);
+      let message = null;
+      if (t.settings.stop_confirmation)
+        message = {
+          kind: "text",
+          body: t.settings.stop_confirmation,
+          labels: {},
+        };
+      else
+        try {
+          message = renderWhatsAppChatbotMessage(
+            bundle,
+            stop,
+            t.c.locale,
+            t.values(),
+          );
+        } catch {
+          message = null;
+        }
+      if (message) t.send(stop, message, "opt_out_confirmation");
+    }
+    return t.result();
+  }
+  let resubscribed = false;
+  if (t.c.status === "suppressed") {
+    if (command !== "start") return t.result();
+    const prior = t.c;
+    t.c = {
+      ...startWhatsAppChatbotSession(bundle, prior, t.context),
+      lastCustomerAt: prior.lastCustomerAt,
+      lastProcessedAt: prior.lastProcessedAt,
+      revision: prior.revision,
+    };
+    resubscribed = true;
+  } else if (["human_active", "waiting_for_human"].includes(t.c.status))
+    return t.result();
+  if (!canSendWhatsAppCustomerServiceReply(t.c, t.now)) {
+    t.expire();
+    return t.result();
+  }
+  t.c.epoch++;
+  t.c.status = "bot_active";
+  if (resubscribed || command === "start") {
+    t.c.consent = consentEvidence("opted_in", event, word);
+    t.transitions.push("opted_in");
+    t.c.node = g.entry;
+    return t.result(t.run());
   }
   if (
-    c.status === "suppressed" ||
-    ["human_active", "waiting_for_human"].includes(c.status)
+    !fresh &&
+    !command &&
+    t.settings.session_timeout_minutes > 0 &&
+    priorCustomerAt > (t.c.idleHandledAt ?? 0) &&
+    event.timestamp - priorCustomerAt >
+      t.settings.session_timeout_minutes * 60_000
   )
-    return { conversation: c, outgoing, transitions };
-  if (!canSendWhatsAppCustomerServiceReply(c, now)) {
-    c.status = "closed";
-    return { conversation: c, outgoing, transitions: ["expired"] };
-  }
-  c.epoch++;
-  c.status = "bot_active";
-  if (command) c.node = g.handlers[command];
-  else if (fresh) c.node = g.entry;
+    return t.result(t.timeout(event.timestamp, true));
+  if (command) t.c.node = g.handlers[command];
+  else if (fresh) t.c.node = g.entry;
   else {
-    const n = nodes.get(c.node);
+    const n = t.nodes.get(t.c.node);
+    let option = null;
     if (event.kind === "choice" && n.type === "menu") {
       const match = event.choice?.match(/^([^:]+):(\d+)$/);
-      const index = match ? Number(match[2]) : -1;
-      c.node =
-        match && match[1] === c.choiceToken && n.options[index]
-          ? n.options[index].to
-          : g.handlers.unknown;
+      option =
+        match && match[1] === t.c.choiceToken
+          ? (n.options[Number(match[2])] ?? null)
+          : null;
+      if (!option) t.c.node = g.handlers.unknown;
+    } else if (event.kind === "text" && n.type === "menu") {
+      option = matchWhatsAppMenuTextReply(bundle, n, t.c.locale, word);
+      if (!option) t.c.node = g.handlers.unknown;
     } else if (event.kind === "text" && n.type === "input") {
       const value = (event.text ?? "").trim(),
         capture = n.capture;
@@ -536,63 +1066,59 @@ export function advanceWhatsAppChatbotConversation(
         countUnicodeCharacters(value) <= capture.max_length &&
         (capture.validation !== "reference" || /^[a-zA-Z0-9_-]+$/.test(value));
       if (valid) {
-        c.values[capture.field] = redactSensitiveWhatsAppCustomerText(value);
-        c.node = n.next;
+        t.c.values[capture.field] = redactSensitiveWhatsAppCustomerText(value);
+        t.c.node = n.next;
       } else {
-        c.attempts[n.id] = (c.attempts[n.id] ?? 0) + 1;
-        c.node =
-          c.attempts[n.id] >= n.max_attempts
+        t.c.attempts[n.id] = (t.c.attempts[n.id] ?? 0) + 1;
+        t.c.node =
+          t.c.attempts[n.id] >= n.max_attempts
             ? n.outcomes.exhausted
             : n.outcomes.invalid;
       }
     } else
-      c.node =
+      t.c.node =
         g.handlers[event.kind === "unsupported" ? "unsupported" : "unknown"];
+    if (option) {
+      if (option.locale) {
+        t.c.locale = option.locale;
+        t.c.localeSource = "customer";
+      }
+      t.c.node = option.to;
+    }
   }
-  for (let i = 0; i < g.max_auto_steps; i++) {
-    const n = nodes.get(c.node);
-    requireValidWhatsAppWorkflowCondition(n, "Conversation step missing");
-    transitions.push(n.id);
-    if (["lookup", "decision"].includes(n.type)) {
-      c.node = n.outcomes.unavailable;
-      continue;
-    }
-    let message;
-    try {
-      message = renderWhatsAppChatbotMessage(bundle, n, c.locale, {});
-    } catch {
-      if (c.node === g.handlers.human)
-        throw new Error("Human support copy cannot be rendered");
-      c.node = g.handlers.human;
-      continue;
-    }
-    if (n.options)
-      message.labels = Object.fromEntries(
-        n.options.map((o) => [o.id, message.labels[o.id]]),
-      );
-    c.choiceToken = `${token}_${i}`;
-    outgoing.push({
-      node: n.id,
-      body: message.body,
-      payload: buildWhatsAppCloudApiMessagePayload(
-        message,
-        event.contact,
-        c.choiceToken,
-      ),
-      epoch: c.epoch,
-    });
-    if (n.type === "message") {
-      c.node = n.next;
-      continue;
-    }
-    if (n.type === "handoff") c.status = "waiting_for_human";
-    if (n.type === "end") {
-      c.status = "closed";
-      c.resolution = "workflow_completed";
-    }
-    return { conversation: c, outgoing, transitions };
+  return t.result(t.run());
+}
+/**
+ * Scheduled sweep for one bot-owned conversation. Past the 24-hour window it closes at
+ * handlers.expired without sending anything; past the inactivity timeout it runs handlers.timeout.
+ */
+export function expireIdleWhatsAppChatbotConversation(
+  bundle,
+  conversation,
+  options = {},
+) {
+  if (!conversation || conversation.status !== "bot_active")
+    return { conversation, outgoing: [], transitions: [] };
+  const t = createWhatsAppConversationTurn(
+    bundle,
+    options,
+    conversation.contact || options.contact || "",
+  );
+  t.c = structuredClone(conversation);
+  delete t.c.pendingLookup;
+  if (!canSendWhatsAppCustomerServiceReply(t.c, t.now)) {
+    t.expire();
+    return t.result();
   }
-  throw new Error("Automatic step budget exceeded");
+  const minutes = t.settings.session_timeout_minutes;
+  if (
+    minutes === 0 ||
+    t.c.lastCustomerAt <= (t.c.idleHandledAt ?? 0) ||
+    t.now - t.c.lastCustomerAt <= minutes * 60_000
+  )
+    return { conversation, outgoing: [], transitions: [] };
+  t.c.epoch++;
+  return t.result(t.timeout(t.now, false));
 }
 export function parseMetaWhatsAppWebhookEvents(
   input,
@@ -679,6 +1205,12 @@ export function parseMetaWhatsAppWebhookEvents(
             context: m.context?.id ?? "",
             contact,
             timestamp,
+            profileName: sanitizeWhatsAppCustomerFirstName(
+              value.contacts?.find((c) => c.wa_id === m.from)?.profile?.name ??
+                value.contacts?.find((c) => c.user_id === contact)?.profile
+                  ?.name ??
+                "",
+            ),
           },
         });
       }

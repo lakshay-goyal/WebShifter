@@ -8,6 +8,11 @@ An optional must-use service block that executes a reviewed `email_agent` packag
 | `package_path` | `""` | Legacy source / initial editor seed: private directory containing `workflows/`, `content/` and `templates/`. Not needed for dashboard bundle import. The public WordPress tree is rejected. |
 | `inactivity_delay_seconds` | `3600` | Legacy abandonment threshold, 1–2592000 seconds; editor-published inactivity overrides it. Workflow waits run afterward. |
 | `postal_address` | `""` | Legacy sender address; editor-published postal address overrides it. |
+| `timezone` | `""` | Store timezone for quiet hours, dates and daily scans; empty uses the site timezone. |
+| `global_cap_count` / `global_cap_days` | `0` / `7` | Global marketing cap per customer for workflows with `frequency.respect_global_cap: true`; 0 disables. Over-cap sends are deferred. |
+| `quiet_hours_start` / `quiet_hours_end` | `""` | `HH:MM` window (store timezone) in which commercial sends are deferred to the window end. |
+
+Clients enter these settings, the Resend credentials and the sender identity in **Agency Agents → Setup** ([client setup](../../docs/client-setup.md)). Values saved there win over constants `AGENCY_EMAIL_AUTOMATION_<KEY>` and composition/environment values, which act only as agency defaults.
 
 Read [the runtime profile](../../docs/email-runtime-profile.md) before generating the package. The module reads canonical agent output, not vendor-transpiled handoff templates. Every workflow must have `status: validated`; that field does not replace the agent's release approval process. Invalid or unsupported packages fail closed as a whole and log a rejection through `agency_log`.
 
@@ -31,9 +36,13 @@ For deployments still using the legacy file source, replacing package files chan
 | `checkout.abandoned` | Signed-in checkout page entry, then the configured inactivity delay without newer activity |
 | `order.placed` | Classic and Store API checkout order processing, with current user/order ownership checked |
 | `customer.subscribed` | A signed-in customer explicitly opts in through WooCommerce account settings |
-| `customer.created` | A client registration adapter must emit it after establishing the new user's authenticated session |
+| `customer.created` | `user_register` and `woocommerce_created_customer` (one enrollment per signup) |
+| `fulfillment.shipped` | `woocommerce_order_status_completed` |
+| `customer.inactive`, `customer.unengaged`, `customer.birthday` | Daily derivation job (`agency_email_automation_daily_v2`) |
+| `inventory.back_in_stock` | `POST /wp-json/agency-email/v1/notify-me` subscription, fired when the product returns to stock |
+| `product.viewed` | `POST /wp-json/agency-email/v1/product-view` beacon for signed-in customers, then the inactivity delay |
 
-A guest cart, guest checkout or arbitrary customer ID never starts a sequence. `order.placed` means order submission, not successful payment. Payment completion can cancel reminders without enrolling a new recipient. Recovery jobs stop after new activity, an empty cart or a later order. Custom/headless checkout surfaces need equivalent authenticated capture before claiming parity. A queue job retains the identity verified at event time; the customer need not remain logged in for every delayed send.
+See [runtime profile v2](../../docs/email-runtime-profile.md) for the full contract. Guest carts and arbitrary customer IDs never start a sequence. Guest **orders** enroll by billing email: transactional workflows always, commercial ones only after the checkout opt-in. `order.placed` means order submission, not successful payment. Payment completion can cancel reminders without enrolling a new recipient. Recovery jobs stop after new activity, an empty cart or a later order. Custom/headless checkout surfaces need equivalent authenticated capture before claiming parity. A queue job retains the identity verified at event time; the customer need not remain logged in for every delayed send.
 
 Trusted server extensions can call `do_action('agency_email_automation_event', $event, $userId, $subject, $values)`. The module verifies that `$userId` is the current signed-in user. Use authoritative event data and a stable subject ID. Never forward browser-provided customer identity or order data without ownership checks.
 
@@ -43,9 +52,9 @@ Commercial sends require current `agency_email_marketing_consent=yes` user meta.
 
 The module supplies customer/store variables, the configured postal address, and signed preference/unsubscribe URLs. Visiting a link displays a confirmation form; only a token-authorized POST opts out. A link is bound to the current customer email and site auth salt. Account settings are required to opt in again. Optional `agency_email_automation_variables` filters receive values, user ID, subject and email ID; supply additional verified scalar event values there. Missing values fail closed. HTML values are escaped.
 
-Jobs use WooCommerce Action Scheduler where available, otherwise WP-Cron. A persistent step record prevents duplicate sends. Rejected SMTP calls retry three times total with 1- and 2-minute backoff. If sending throws or the process dies during submission, the step is held for operator review to avoid duplicates. A recorded send can advance after a scheduling failure without resending. Work more than six hours late exits. Inspect `agency_email_step_*` options and `agency_log` when recovering jobs; check the provider first. Provider acceptance does not prove inbox delivery. Keep dedupe records for the campaign lifetime and include this feature's account metadata, options, scheduled jobs and provider logs in client-specific privacy/export/deletion and retention procedures.
+Jobs use WooCommerce Action Scheduler where available, otherwise WP-Cron. A persistent step record prevents duplicate sends. Rejected SMTP calls and provider 429/5xx responses retry three times total (Retry-After honoured, else 1- and 2-minute backoff), then the step is held. If sending throws during submission, the step is held for operator review to avoid duplicates; a step stuck before submission past a 10-minute lease is reclaimed by the maintenance job. A recorded send can advance after a scheduling failure without resending. Work more than six hours late is recorded as expired and can be re-queued from Tools → Email Marketing. Republishing keeps running enrollments on their pinned revision. Inspect `agency_email_step_*` options and `agency_log` when recovering jobs; check the provider first. Provider acceptance does not prove inbox delivery. Keep dedupe records for the campaign lifetime and include this feature's account metadata, options, scheduled jobs and provider logs in client-specific privacy/export/deletion and retention procedures.
 
-Local tests: `php modules/email-automation/tests/email-editor-and-delivery-regression-tests.php` (includes the runtime checks), `bun run agency lint email-automation`, `bun run blocks:validate`, and PHP syntax lint. The runtime test uses boundary doubles; it does not certify live WooCommerce checkout or SMTP delivery.
+Local tests: `php modules/email-automation/tests/email-runtime-v2-regression-tests.php` (includes the editor and runtime checks), `php modules/email-automation/tests/email-runtime-contract-vector-tests.php` (shared contract vectors and agent fixtures), `bun run agency lint email-automation`, `bun run blocks:validate`, and PHP syntax lint. The runtime test uses boundary doubles; it does not certify live WooCommerce checkout or SMTP delivery.
 
 ## Local verification record — 2026-11-21
 
@@ -66,5 +75,9 @@ The stable `email-automation.php` entry loads the named WordPress implementation
 | [email-template-and-sequence-dashboard.php](src/email-template-and-sequence-dashboard.php) | Register the WordPress email editor screen and authorize draft editing, preview, publishing and activation. |
 | [email-template-and-sequence-draft-compiler.php](src/email-template-and-sequence-draft-compiler.php) | Validate editable email templates/design and compile deterministic sequence definitions for delivery. |
 | [email-workflow-package-validation.php](src/email-workflow-package-validation.php) | Validate the supported static email package and safely render customer template values. |
+| [email-runtime-template-renderer.php](src/email-runtime-template-renderer.php) | Render the email/2 template language and tag store links (port of the agent's reference renderer). |
+| [email-runtime-settings-and-send-policy.php](src/email-runtime-settings-and-send-policy.php) | `get_email_runtime_settings()` boundary, quiet hours, global cap and retry delays. |
+| [email-woocommerce-event-adapters.php](src/email-woocommerce-event-adapters.php) | Build cart, order, fulfillment, inventory and product values (with line items) from WooCommerce. |
+| [email-sequence-job-queue.php](src/email-sequence-job-queue.php) | Schedule jobs, record and re-queue expired jobs, submit to the HTTP provider with retry classification. |
 
 Browser editor files live in `assets/`; regression checks live in `tests/`; package validation/export tools live in `bin/` where present. Use `bun run code:find email` from the root. Read [the naming guide](../../docs/code-organization-and-naming.md).

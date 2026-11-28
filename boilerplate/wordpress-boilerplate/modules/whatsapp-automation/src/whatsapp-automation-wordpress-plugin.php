@@ -33,6 +33,7 @@ final class WhatsAppAutomationWordPressPlugin
         add_action('init', [$this, 'initializeDatabaseAndScheduledJobs']);
         add_action('rest_api_init', [$this, 'registerMarketingRestApiRoutes']);
         add_action('agency_whatsapp_worker', [$this, 'processPendingProviderMessages']);
+        add_action('agency_whatsapp_worker_now', [$this, 'processPendingProviderMessages']);
         add_action('agency_whatsapp_retention', [$this, 'runWhatsAppHistoryRetention']);
         add_filter('cron_schedules', static function (array $schedules): array {
             $schedules['agency_whatsapp_minute'] = ['interval' => 60, 'display' => 'Every minute (WhatsApp)'];
@@ -127,12 +128,31 @@ final class WhatsAppAutomationWordPressPlugin
             $connection = $this->service->store->findRecordById('connection');
             $c = WhatsAppCloudApiClient::decryptWhatsAppCloudApiCredentials($connection['credentials']);
             $this->service->recordIncomingWhatsAppWebhookEvents(json_decode($request->get_body(), true, 512, JSON_THROW_ON_ERROR), $c);
-            return new \WP_REST_Response(['received' => true], 200);
         } catch (\InvalidArgumentException | \JsonException $error) {
             return new \WP_REST_Response(['error' => 'Invalid webhook scope or payload'], 400);
         } catch (\Throwable $error) {
             agency_log('whatsapp-automation', 'Webhook persistence failed');
             return new \WP_REST_Response(['error' => 'Persistence unavailable'], 503);
+        }
+        $this->processRepliesInlineAfterWebhook();
+        return new \WP_REST_Response(['received' => true], 200);
+    }
+
+    /**
+     * Reply right after the event is durably stored instead of waiting for WP-Cron. A busy or failed
+     * inline run is handed to Action Scheduler (or a single cron event); the minute cron stays as fallback.
+     */
+    public function processRepliesInlineAfterWebhook(): void
+    {
+        try {
+            $this->service->processPendingProviderMessages();
+        } catch (\Throwable $error) {
+            agency_log('whatsapp-automation', 'Inline reply processing deferred to the background worker');
+            if (function_exists('as_enqueue_async_action')) {
+                as_enqueue_async_action('agency_whatsapp_worker', [], 'agency-whatsapp');
+            } elseif (!wp_next_scheduled('agency_whatsapp_worker_now')) {
+                wp_schedule_single_event(time(), 'agency_whatsapp_worker_now');
+            }
         }
     }
 

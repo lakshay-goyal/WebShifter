@@ -1,70 +1,54 @@
-# Email agent → boilerplate runtime profile v1
+# Email agent → boilerplate runtime profile v2 (`email/2`)
 
-Use this profile as a requirement in the client's email brief **before** generating the package. The email agent's authoring schema is broader than these application runtimes. Do not delete conditions, downgrade status or remove consent requirements merely to make an existing package import. If client requirements need an unsupported feature, implement and test that adapter first, or select a different execution service.
+The machine-readable profile is [`contracts/agency/email/runtime-profile.v2.json`](../contracts/agency/email/runtime-profile.v2.json), vendored byte-identically from `agents/contracts/email/` by `node agents/contracts/sync.mjs` (never edit the vendored copy). The email agent validates against it; this app's allow-lists live in `apps/admin/app/features/email-marketing/email-runtime-profile.ts` and `tests/email-automation/email-runtime-contract.test.ts` fails if they drift. The WordPress plugin implements the same profile and passes the same vectors. This page is the human summary.
 
-The agency workflow is: client requirements → agent profile/plan approval → canonical workflow JSON and MJML → compiled HTML/text → audit and release approval → client runtime compatibility check → application installation and live acceptance. No model runs inside the client's application. Different client requirements produce different static packages.
+No model runs in the client application. The agency runs the email agent once per client; its exported bundle ships as a starter package that the client imports (always into a **draft**), edits, publishes and activates in the admin.
 
-## Accepted package
+## Bundle
 
-The canonical directory contains `workflows/*.workflow.json`, `content/<email_id>.en.content.json`, `templates/<email_id>/en/email.html`, and `email.txt`. English only in v1. Shopify's exporter embeds the subject, HTML and text in `agency-email-bundle/v1`; WordPress accepts the same bundle in its dashboard and retains private canonical-directory compatibility. Use `schema: urn:emailkit:workflow`, `schema_version: 1-0-0`, unique canonical IDs and `status: validated` only after validation. Both applications check runtime compatibility; neither can establish author approval from a status string.
+`schema: "agency-email-bundle/v1"` with `workflows[]`, `emails{id: {subject, html, text}}`, optional `delivery` (editor sender and runtime settings) and optional `meta` (`tenant`, `package_revision` = `sha256:<64 hex>` of the canonical JSON without `meta`, `agent {name, version}`, `generated_at`, `runtime_profile` `email/1|email/2`). The app checks meta formats only. Workflows keep `schema: urn:emailkit:workflow`, `schema_version: 1-0-0` and `status: validated`; unknown authoring fields (consent, integration, provenance, …) are ignored. Limits: 30 workflows, 30 steps each, 100 emails, 500,000 characters per template, 5 MB per bundle, waits 1 s–30 days. Each workflow is an acyclic linear chain of `wait`, `send_email`, `exit`.
 
-Up to 30 workflows, 30 steps per workflow and 100 referenced emails. Each template is at most 500,000 characters/bytes as enforced by its adapter. Keep Shopify bundles below 5 MB. Each workflow is an acyclic, reachable linear chain of `wait`, `send_email`, `exit`, with explicit `start_at`/`next`. Wait durations use days/hours/minutes/seconds, from one second to 30 days. Optional `max_duration` uses the same bounded duration syntax.
+## Triggers
 
-## Events, subjects and conditions
+| Trigger | Scope | Classes | Source in this app |
+| --- | --- | --- | --- |
+| `customer.login` | customer | both | signed storefront bridge (account view) |
+| `customer.created` | customer | both | webhook `customers/create` |
+| `customer.subscribed` | customer | both | webhook `customers/update` when email consent becomes subscribed |
+| `cart.abandoned` / `checkout.abandoned` | cart / checkout | commercial | signed bridge activity + `inactivitySeconds` |
+| `order.placed` | order | both | webhook `orders/create` (customer orders; guests without a customer record are skipped) |
+| `fulfillment.shipped` | fulfillment | both | webhook `fulfillments/create` |
+| `customer.inactive` | customer | commercial | daily scan: orders placed exactly `trigger.derivation.inactive_days` (30–365) store days ago whose customer has not ordered since |
+| `customer.unengaged` | customer | commercial | daily scan of the delivery ledger: no open/click for `trigger.derivation.unengaged_days` (30–365); needs provider tracking |
+| `customer.birthday` | customer | commercial | daily scan of customer metafield `facts.birth_date` (YYYY-MM-DD) in the store timezone |
+| `inventory.back_in_stock` | inventory | commercial | `POST /api/email-automation/notify-me` subscription + webhook `inventory_levels/update` (≤0 → >0), one notice per subscription |
+| `product.viewed` | product | commercial | `POST /api/email-automation/product-view` beacon for an identified customer + `inactivitySeconds`; a newer view, carting or ordering the product cancels it |
 
-Allowed workflow triggers: `customer.login`, `customer.created`, `customer.subscribed`, `cart.abandoned`, `checkout.abandoned`, `order.placed`. See the platform integration README for which are automatically captured and which need a client adapter. The login event was added to the agent catalogue for these integrations; it is a custom application event.
+Every other catalogue event is unsupported; the agent's planner marks it `blocked_on_runtime`. `trigger.derivation` is rejected except on the three derived customer triggers (descriptive `from/absent/window/description` keys are ignored). `entry.dedupe_key` is `<scope>.id`, reentry `once_per_subject` (scope `subject`, or `customer` for customer triggers). Derived enrollments use period subjects (`customer:<id>:<lastOrderId|anchor date|year>`), so re-running a daily scan is a no-op.
 
-Use `entry.dedupe_key: <trigger-subject>.id`, e.g. `customer.id`, `cart.id`, `checkout.id`, `order.id`. Use `entry.reentry.policy: once_per_subject`; scope is `subject` (or `customer` for customer triggers). Recovery subjects are immutable activity snapshots; a new authenticated activity cancels the old snapshot. They are not platform bearer cart IDs. The runtime derives abandonment after the configured inactivity interval (one hour by default); its entry time is the authenticated source activity. A sequence's additional `wait` steps run after that interval. Explicit `trigger.derivation` is unsupported in v1; document the adapter's configured inactivity derivation in `integration.notes`.
+The entry filter `all: [{fact: "<scope>.line_items_count", op: "gt", value: 0}]` is allowed for cart and checkout only. The canonical `order.placed` exit (`since: trigger_time`, `match customer.id`) is allowed for cart, checkout, `customer.inactive`, `inventory.back_in_stock` and `product.viewed`; any later order by the customer stops the sequence. Guards: `all` of `consent.marketing_email eq true` (required for commercial, forbidden for transactional) and/or `recipient.suppressed eq false`. Suppression states: `unsubscribed`, `bounced`, `complained`. Still unsupported: trigger offsets/local times, priorities, mutual exclusion, `min_interval`, audience segments, send windows and `frequency.min_gap_between_marketing_emails`.
 
-Recovery is always commercial. A recovery entry filter may be exactly `all: [{fact: "cart.line_items_count", op: "gt", value: 0}]`, or the equivalent checkout fact. Other filters and audience segments are unsupported.
+## Frequency, quiet hours and links
 
-Recovery can declare the following canonical conversion exit (additional descriptive `id`, `description`, `outcome` fields are retained):
+`frequency.respect_global_cap: true` is allowed. The client sets, under **Agents setup → Email** (`/app/setup`, which overrides the package values from **Email editor → Sender → Sending limits and quiet hours**): store timezone (defaults to the Shopify store timezone), a global cap of `globalCapCount` commercial emails per `globalCapDays` days (0 = off) and quiet hours `HH:MM–HH:MM` (may cross midnight). A commercial send over the cap (for workflows that opt in) or inside quiet hours is **deferred** to the earliest allowed time, never dropped. Transactional sends ignore both. Settings are read only through `getEmailRuntimeSettings(shop)`.
 
-```json
-{
-  "id": "order_placed",
-  "when": {
-    "event_occurred": {
-      "event": "order.placed",
-      "since": "trigger_time",
-      "match": {"customer.id": "$customer.id"}
-    }
-  },
-  "outcome": "converted"
-}
-```
-
-Declare `customer.id` in the variable registry. Any new order by that customer after the initial activity stops recovery; this is customer-wide cancellation, not attribution to one exact checkout. More specific event matching, historical unsubscribe exits, inventory exits, event branches and wait-for-event steps require an adapter. Suppression/consent are also rechecked at send time.
-
-Allowed guards are an `all` array containing `consent.marketing_email eq true` and/or `recipient.suppressed eq false`. Commercial workflows must include the consent guard. Supported suppression states are `unsubscribed`, `bounced`, `complained`. Business-day calendars, trigger offsets/local times, workflow priorities and mutual exclusion groups are unsupported. There are no send windows or frequency caps in v1. Omit `frequency` or set only `respect_global_cap: false`; there is no implicit global cap. Scope campaign volume in the client's brief.
+At send time the app appends `utm_source=agency&utm_medium=email&utm_campaign=<workflow_id>&utm_content=<step_id>&amid=<message id>` to links on the store's own domain (`store.url` host, `www.` ignored), without overwriting existing parameters. Agents do not add UTMs.
 
 ## Templates and variables
 
-Supported output syntax is `{{ variable }}`, `{{ variable | default: "text" }}`, and `{{ variable | url }}`. Declare every referenced scalar variable in the workflow. Runtime HTML values are escaped; `url` requires HTTPS. No Liquid tags, loops, money/date/truncate filters, nested objects or arrays. If the client needs product tables or other richer dynamic content, implement that rendering/data adapter before generating those templates. Client-authored static HTML layouts are supported.
+`{{ v }}`, `{{ v | default: "x" }}`, `{{ v | url }}` (HTTPS only), `{{ v | money }}` (scope currency, then `store.currency`), `{{ v | date: "short" }}` / `"long"` (store timezone), a format filter followed by `| default`, and one loop form `{% for item in <cart|checkout|order>.line_items limit:N %}…{% endfor %}` (N 1–12, no nesting, fields `title`, `variant_title`, `quantity`, `price`, `image_url`, `url`; `variant_title` and `image_url` may be empty, so use `| default`). Declare every variable; `type: array` only for the trigger's own `line_items`. HTML output values are escaped. Exact semantics and golden outputs: `contracts/agency/email/render-vectors.json`.
 
-Built-in current customer/store values: `customer.id`, `customer.email`, `customer.first_name`, `store.name`, `store.url`, `store.postal_address`, `unsubscribe_url`, `preferences_url`. Built-in cart/checkout adapters supply snapshot `id`, `line_items_count`, `recovery_url`, `total_price`, and `currency` under their event scope. The WordPress order adapter supplies `order.id`, `order.number`, `order.status_url`, `order.total_price`, and `order.currency`. Other values need a client adapter; do not require checkout email or product arrays that these adapters do not supply. Missing required values exit the sequence. Optional variables need a fallback when displayed. Commercial HTML must reference postal address, unsubscribe and preference variables, with working client endpoints.
+Built-ins per trigger are listed in the profile's `variables` section (global: customer id/email/first name, store name/url/postal address/timezone, unsubscribe and preferences URLs; plus the trigger scope's values such as `order.number`, `order.status_url`, `order.line_items`, `fulfillment.tracking_url`, `inventory.product_url`, `product.title`). A required variable the runtime does not supply makes every send exit, so the agent rejects it. Commercial HTML must reference `unsubscribe_url`, `preferences_url` and `store.postal_address`.
 
-## Error policy
+## Error policy and lifecycle
 
-The application enforces three send attempts total, exponential backoff starting at one minute, no send more than six hours late, and no automatic replay of an ambiguous in-flight submission. For canonical `error_handling`, use:
+`error_handling` must be exactly the profile's canonical block (3 attempts, exponential from `PT1M`, `late_wake` `PT6H` then `exit`, idempotency key `{workflow_id}:{step_id}:{<scope>.id}`). Runtime behaviour:
 
-```json
-{
-  "missing_required_variable": "skip_send_and_exit",
-  "send_failure": {
-    "retry": {"max_attempts": 3, "backoff": "exponential", "initial": "PT1M"},
-    "then": "exit"
-  },
-  "late_wake": {"max_lateness": "PT6H", "then": "exit"},
-  "idempotency_key": "{workflow_id}:{step_id}:{customer.id}"
-}
-```
+- Provider 429/5xx retry with exponential backoff honouring `Retry-After`; after the third attempt the step is **held**. Other errors fail after three attempts.
+- A step more than six hours late is recorded as **expired**, listed on **Email automation**, and can be re-queued by the client.
+- A step left `processing` longer than the 10-minute lease is reclaimed; if a provider submission had started without an acknowledgement it is held for review instead of being replayed.
+- Publishing pauses sending but keeps queued work: running enrollments stay pinned to the revision they started on (`EmailAutomationPackageRevision`) and resume on activation; new enrollments use the newest published revision.
 
-Replace the final subject placeholder for cart, checkout or order workflows. Other error policies are rejected. SMTP cannot provide the same provider-level idempotency contract as an HTTP sending API; WordPress holds uncertain sends for operator review. Both adapters require operational monitoring and a reliable scheduler. Native authentication emails and overlapping platform notifications need separate ownership decisions.
+## Protected customer data
 
-
-## Merchant editing and published runtime extensions
-
-After the initial reviewed authoring handoff, [the client editor](email-editor.md) persists editable drafts and immutable published revisions. The optional workflow `enabled` boolean controls new enrollment. The optional bundle `delivery` object supplies `storeName`, `storeUrl`, `fromName`, `fromAddress`, `replyTo`, `postalAddress`, `preferencesUrl` and integer `inactivitySeconds` (1–2592000). Published editor values feed the actual runtime; provider secrets remain server-only. Existing packages without these extensions keep legacy behavior.
-
-The editor compiles linear commercial workflows with protected consent/suppression/recovery exits. It validates templates and ensures at most 30 days of total waits, without exceeding an imported `max_duration`. Trigger changes require compatible template variables; templates shared across workflows remain shared, so duplicate a template when different scopes need different copy/URLs. Publish pauses sending and invalidates old work; it never establishes email-agent release approval from a status string.
+Customer, order and fulfillment webhooks and the eligibility lookup need `read_customers`, `read_orders`, `read_fulfillments` and `read_inventory` (already requested in `shopify.app.toml`) plus Shopify's protected customer data approval. Shopify returns only the last 60 days of orders without `read_all_orders`, so win-back thresholds above 60 days need that additional approval.

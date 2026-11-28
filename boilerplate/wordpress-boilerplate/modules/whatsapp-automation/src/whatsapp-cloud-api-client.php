@@ -15,8 +15,15 @@ final class WhatsAppCloudApiClient
         } return hash('sha256', AUTH_KEY . SECURE_AUTH_KEY . get_current_blog_id(), true);
     }
 
+    /**
+     * Agency Agents key ('v2.' prefix) when available, so credentials survive WordPress salt rotation; otherwise the
+     * legacy salt-derived AES-GCM format. Decryption accepts both, so existing sites keep working.
+     */
     public static function encryptWhatsAppCloudApiCredentials(array $credentials): string
     {
+        if (class_exists(\Agency\Agents\AgentSecretBox::class)) {
+            return 'v2.' . \Agency\Agents\AgentSecretBox::encrypt((string) json_encode($credentials, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES), 'whatsapp.credentials');
+        }
         $iv = random_bytes(12);
         $tag = '';
         $body = openssl_encrypt(wp_json_encode($credentials), 'aes-256-gcm', self::deriveWhatsAppCredentialEncryptionKey(), OPENSSL_RAW_DATA, $iv, $tag, (string) get_current_blog_id());
@@ -27,6 +34,17 @@ final class WhatsAppCloudApiClient
 
     public static function decryptWhatsAppCloudApiCredentials(string $value): array
     {
+        if (str_starts_with($value, 'v2.')) {
+            if (!class_exists(\Agency\Agents\AgentSecretBox::class)) {
+                throw new \RuntimeException('Saved credentials need the Agency Agents encryption key; reinstall Agency Agents');
+            }
+            try {
+                $plain = \Agency\Agents\AgentSecretBox::decrypt(substr($value, 3), 'whatsapp.credentials');
+            } catch (\Throwable) {
+                throw new \RuntimeException('Saved credentials cannot be decrypted; reconnect WhatsApp');
+            }
+            return json_decode($plain, true, 512, JSON_THROW_ON_ERROR);
+        }
         $parts = array_map(static fn ($s) => base64_decode($s, true), explode('.', $value));
         if (count($parts) !== 3 || in_array(false, $parts, true)) {
             throw new \RuntimeException('Saved credentials cannot be decrypted');

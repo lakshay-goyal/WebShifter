@@ -1,3 +1,4 @@
+import { shopifyServerMock } from "../support/shopify-server-mock";
 import { afterAll, expect, mock, test } from "bun:test";
 import { Database } from "bun:sqlite";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
@@ -19,7 +20,7 @@ for (const migration of readdirSync(migrations).sort()) {
 }
 database.close();
 let owner = true;
-mock.module("../../apps/admin/app/shopify.server", () => ({
+mock.module("../../apps/admin/app/shopify.server", () => shopifyServerMock({
   authenticate: {
     admin: async () => ({
       session: {

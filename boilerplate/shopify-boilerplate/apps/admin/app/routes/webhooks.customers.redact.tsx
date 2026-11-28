@@ -2,6 +2,13 @@ import { MarketingHistoryRecordRepository } from "../features/marketing-history/
 import { WhatsAppConversationRecordRepository } from "../features/whatsapp-support/whatsapp-conversation-record-repository.server";
 import { eraseWhatsAppConversationAndHistory } from "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server";
 import { EmailMessageHistoryLedger } from "../features/marketing-history/email-message-history-ledger.server";
+import { agentCustomerRefsFor } from "../features/agent-telemetry/agent-telemetry.server";
+import {
+  customerGidFrom,
+  eraseCustomerDataExports,
+  findCustomerWhatsAppConversations,
+} from "../features/privacy/customer-data-request-export.server";
+import { runOptionalPluginLifecycleHook } from "../lib/optional-plugin-hooks.server";
 import db from "../db.server";
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -11,7 +18,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   console.log(`Received ${topic} webhook for ${shop}`);
 
-  const customerId = `gid://shopify/Customer/${payload.customer?.id}`;
+  const customerId =
+    customerGidFrom(payload.customer?.id) ?? `gid://shopify/Customer/${payload.customer?.id}`;
+  const email: string | null = payload.customer?.email ?? null;
+  const phone: string | null = payload.customer?.phone ?? null;
   for (;;) {
     const links = await new MarketingHistoryRecordRepository(shop).listRecords(
       "link",
@@ -25,17 +35,27 @@ export const action = async ({ request }: ActionFunctionArgs) => {
         link.id,
       );
   }
+  // Conversations never linked to a customer account still belong to them when the phone matches.
+  const { unlinkedIds } = await findCustomerWhatsAppConversations(shop, customerId, phone);
+  for (const id of unlinkedIds)
+    await eraseWhatsAppConversationAndHistory(new WhatsAppConversationRecordRepository(shop), id);
+
   await new EmailMessageHistoryLedger(shop).eraseCustomerEmailHistory(
     customerId,
   );
+  await eraseCustomerDataExports(shop, customerId);
+  const refs = agentCustomerRefsFor(shop, [customerId, email, phone]);
   await db.$transaction([
     db.emailAutomationActivity.deleteMany({ where: { shop, customerId } }),
     db.emailAutomationJob.deleteMany({ where: { shop, customerId } }),
     db.emailAutomationSuppression.deleteMany({ where: { shop, customerId } }),
+    db.emailAutomationBackInStockSubscription.deleteMany({ where: { shop, customerId } }),
+    db.agentEvent.deleteMany({ where: { tenant: shop, customer_ref: { in: refs } } }),
   ]);
 
-  const { queuePremiumCustomerErasure } =
-    await import("../features/email-agent-premium/premium-lifecycle-integration.server");
-  await queuePremiumCustomerErasure(shop, customerId);
+  await runOptionalPluginLifecycleHook("queuePremiumCustomerErasure", shop, customerId);
+  console.log(
+    `Customer redaction for ${shop}: ${unlinkedIds.length} unlinked conversation(s) matched by phone`,
+  );
   return new Response(null, { status: 200 });
 };

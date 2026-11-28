@@ -33,6 +33,24 @@ Inside a loop, `item.title` means the `title` field of the array's `items` in th
 registry (`order.line_items[].title`). The loop variable may have any name except
 `forloop`. Use only fields the registry lists for that array.
 
+## Plugin runtime subset
+
+When the plan has `runtime_profile`, templates are executed by the agency plugin runtime,
+which implements only part of this language (`agents/contracts/email/runtime-profile.v2.json`,
+golden cases in `render-vectors.json`, reference renderer `kit/lib/runtime-render.mjs`):
+
+| Construct | Runtime form |
+|---|---|
+| Output | `{{ path }}`, then at most one of `\| url`, `\| money`, `\| date: "short"` or `"long"`, then optionally `\| default: "…"` last |
+| Loop | `{% for item in cart.line_items limit: N %} … {% endfor %}` (or `checkout.` / `order.line_items`), N 1–12, no nesting; item fields `title`, `variant_title`, `quantity`, `price`, `image_url`, `url` |
+| Not available | `{% if %}`, `else`, `upcase`, `truncate`, other loop sources |
+
+`money` uses `<scope>.currency` (loop items: the loop's scope); `date` formats in the store
+timezone. `item.image_url` and `item.variant_title` can be empty, so write
+`{{ item.image_url | url | default: "<hosted https placeholder>" }}`. The runtime appends UTM
+and `amid` parameters to store links at send time; never add UTMs in a template.
+`validate runtime` (RT-14, RT-15) and `export-plugin` enforce this.
+
 ## Semantics: escaped by default
 
 Every output is HTML-escaped unless the registry marks the variable `trusted_html`.

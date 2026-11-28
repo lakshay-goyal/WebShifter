@@ -1,3 +1,10 @@
+/** Pages shared by every agent; a plugin's "Setup" link points here, so they never mark one plugin current. */
+export const sharedAgentPages = [
+  { label: "Agents", href: "/app/agents", icon: "chart" },
+  { label: "Agents setup", href: "/app/setup", icon: "settings" },
+  { label: "Agent packages", href: "/app/agent-packages", icon: "book" },
+] as const;
+
 /** Supported first-party workspaces; adding one never enables provider delivery. */
 export const pluginCatalog = [
   {
@@ -10,6 +17,7 @@ export const pluginCatalog = [
     links: [
       { label: "Templates & sequences", href: "/app/email-editor" },
       { label: "Sending & activity", href: "/app/email-automation" },
+      { label: "Setup", href: "/app/setup" },
     ],
   },
   {
@@ -20,7 +28,10 @@ export const pluginCatalog = [
     href: "/app/whatsapp",
     icon: "chat",
     category: "Customer support",
-    links: [],
+    links: [
+      { label: "Flow & inbox", href: "/app/whatsapp" },
+      { label: "Setup", href: "/app/setup" },
+    ],
   },
   {
     id: "pinterest",
@@ -29,7 +40,10 @@ export const pluginCatalog = [
     href: "/app/pinterest-agent",
     icon: "pin",
     category: "Marketing",
-    links: [],
+    links: [
+      { label: "Launch workspace", href: "/app/pinterest-agent" },
+      { label: "Setup", href: "/app/setup" },
+    ],
   },
   {
     id: "email-premium",

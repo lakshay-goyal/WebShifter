@@ -20,6 +20,17 @@
 | `workflow_graphs/pinterest_commerce_launch_workflow.py` | LangGraph collect → prepare → export coordination |
 | `application_factories/pinterest_launch_application_factory.py` | Construction, dependency injection and provider/feature registration |
 | `entrypoints/pinterest_launch_cli.py` | Argument parsing and output only |
+| `feature_services/pin_copy_template_catalog.py` | Per-locale copy templates shared by drafting and final validation |
+| `feature_services/rate_limit_retry_policy.py` | Retry-After parsing and bounded exponential backoff with jitter |
+| `feature_services/due_pin_scheduler_service.py` | Publish approved due Pins, expire lapsed approvals, opt-in auto-withdraw |
+| `feature_services/product_change_reconciliation_service.py` | Product/stock events: stale drafts, queued live-Pin update/withdraw |
+| `feature_services/pin_analytics_collection_service.py` | Nightly `/v5/pins/{id}/analytics` pull for published Pins |
+| `infrastructure_adapters/pinterest_oauth_token_provider.py` | Encrypted per-tenant OAuth tokens, refresh, token health |
+| `infrastructure_adapters/pillow_pin_creative_renderer.py` | Deterministic 1000x1500 creatives from the merchant photo |
+| `infrastructure_adapters/sqlite_pin_analytics_repository.py` | Daily Pin metrics and the telemetry event feed |
+| `entrypoints/pinterest_due_pin_scheduler_loop.py` | `python -m pinterest_agent.scheduler` loop / `--once` |
+| `observability/structured_json_logging.py` | JSON log formatter for API, scheduler and uvicorn |
+| `http_service/` | Authenticated plugin bridge, tenant service, idempotency and event inbox |
 
 All paths above are relative to `src/pinterest_agent/`. For a new provider start
 at its port, implement the contract in an adapter and register its constructor in

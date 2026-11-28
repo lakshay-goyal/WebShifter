@@ -4,14 +4,20 @@ import {
   parseEmailSenderAndDeliverySettings,
   type EmailSenderAndDeliverySettings,
 } from "./email-sender-and-delivery-settings";
+import type { EmailRuntimeValues } from "./email-runtime-template-renderer";
 import {
   validateEmailAutomationRuntimePackage,
   renderEmailTemplateWithCustomerValues,
   parseEmailSequenceDelayInMilliseconds,
   SUPPORTED_EMAIL_AUTOMATION_EVENTS,
+  EMAIL_RECOVERY_AUTOMATION_EVENTS,
   type EmailAutomationRuntimePackage,
   type EmailAutomationWorkflowDefinition,
 } from "./email-workflow-package-validation";
+import {
+  EMAIL_ORDER_EXIT_CONDITION,
+  EMAIL_TRIGGER_PROFILES,
+} from "./email-runtime-profile";
 export type EmailTemplateDesignSettings = {
   background: string;
   surface: string;
@@ -111,10 +117,8 @@ export function createEmailEditorDraftFromAgentPackage(
     bundle.delivery || createEmptyEmailSenderSettings(),
   );
   for (const w of bundle.workflows) {
-    if (w.legal_class !== "commercial")
-      throw Error(
-        "This editor manages commercial marketing workflows; service notifications retain their existing owner.",
-      );
+    // Service notifications are carried through unchanged in `base`; the editor manages marketing sequences.
+    if (w.legal_class !== "commercial") continue;
     const steps: EditableEmailSequenceStep[] = [];
     let next = w.start_at;
     for (let i = 0; i < 30; i++) {
@@ -251,7 +255,10 @@ function validateEmailTemplateDesign(
 }
 const footerText =
   "{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}";
-function compileEditableEmailTemplate(t: EditableEmailTemplate) {
+function compileEditableEmailTemplate(
+  t: EditableEmailTemplate,
+  commercialFooter = true,
+) {
   if (!["html", "designer"].includes(t.mode))
     throw Error("Choose an editor mode");
   const subject = validateEmailEditorText(t.subject, 150);
@@ -269,7 +276,8 @@ function compileEditableEmailTemplate(t: EditableEmailTemplate) {
         "store.postal_address",
         "unsubscribe_url",
         "preferences_url",
-      ].every((v) => plain.includes("{{ " + v))
+      ].every((v) => plain.includes("{{ " + v)) &&
+      commercialFooter
     )
       plain += "\n\n" + footerText;
     return { subject, html, text: plain };
@@ -336,9 +344,29 @@ export function compileEmailEditorDraftForDelivery(
   )
     throw Error("Invalid email draft");
   const emails: EmailAutomationRuntimePackage["emails"] = Object.create(null);
+  const flowTemplateIds = new Set(
+    d.flows.flatMap((f) =>
+      Array.isArray(f?.steps) ? f.steps.map((s) => s?.emailId) : [],
+    ),
+  );
+  const serviceOnlyTemplateIds = new Set(
+    d.base.workflows
+      .filter((w) => w?.legal_class === "transactional")
+      .flatMap((w) => (Array.isArray(w.steps) ? w.steps : []))
+      .map((s) => s?.email_id)
+      .filter(
+        (id): id is string =>
+          typeof id === "string" && !flowTemplateIds.has(id),
+      ),
+  );
   for (const [id, t] of Object.entries(d.templates)) {
     if (!validId(id)) throw Error("Invalid template ID");
-    emails[id] = compileEditableEmailTemplate(t);
+    // Service-only templates (sent solely by carried transactional workflows) keep their text without the
+    // commercial unsubscribe/postal footer, whose variables those workflows do not declare.
+    emails[id] = compileEditableEmailTemplate(
+      t,
+      !serviceOnlyTemplateIds.has(id),
+    );
   }
   if (Object.keys(emails).length > 100) throw Error("Too many templates");
   const workflows: EmailAutomationWorkflowDefinition[] = d.flows.map((f) => {
@@ -357,8 +385,23 @@ export function compileEmailEditorDraftForDelivery(
       throw Error(
         "Marketing workflows require an existing commercial definition",
       );
-    const scope = f.trigger.split(".")[0],
-      recovery = ["cart.abandoned", "checkout.abandoned"].includes(f.trigger);
+    const profile = EMAIL_TRIGGER_PROFILES[f.trigger];
+    const scope = profile.scope,
+      recovery = EMAIL_RECOVERY_AUTOMATION_EVENTS.includes(f.trigger),
+      sameTrigger = base.trigger?.event === f.trigger;
+    const derivation =
+      sameTrigger && base.trigger.derivation
+        ? base.trigger.derivation
+        : undefined;
+    if (
+      profile.derivation &&
+      typeof profile.derivation === "object" &&
+      profile.derivation.required &&
+      !derivation
+    )
+      throw Error(
+        `${f.trigger} needs its ${profile.derivation.field} setting from an agent package; keep the sequence's original trigger.`,
+      );
     let total = 0,
       lastWasSend = false;
     const ids = new Set<string>();
@@ -407,7 +450,7 @@ export function compileEmailEditorDraftForDelivery(
       dedupe_key: scope + ".id",
       reentry: { policy: "once_per_subject", scope: "subject" },
     };
-    if (recovery)
+    if (profile.entryFilter === "line_items_count_gt_0")
       entry.filter = {
         all: [{ fact: scope + ".line_items_count", op: "gt", value: 0 }],
       };
@@ -417,7 +460,10 @@ export function compileEmailEditorDraftForDelivery(
       .join("");
     const variables = [...(base.variables || [])].filter((v) => {
       const prefix = v.path.split(".")[0];
-      if (["cart", "checkout", "order"].includes(prefix) && prefix !== scope) {
+      if (
+        ["cart", "checkout", "order", "fulfillment", "inventory", "product"].includes(prefix) &&
+        prefix !== scope
+      ) {
         if (
           new RegExp(
             "{{\\s*" + v.path.replaceAll(".", "\\.") + "(?:\\s|[|}])",
@@ -461,7 +507,7 @@ export function compileEmailEditorDraftForDelivery(
       variables,
       name: f.name,
       enabled: f.enabled,
-      trigger: { event: f.trigger },
+      trigger: { event: f.trigger, ...(derivation ? { derivation } : {}) },
       entry,
       guard: {
         all: [
@@ -470,17 +516,15 @@ export function compileEmailEditorDraftForDelivery(
         ],
       },
       suppression: { states: ["unsubscribed", "bounced", "complained"] },
-      exit_conditions: recovery
+      exit_conditions: !profile.orderExit
+        ? []
+        : sameTrigger && base.exit_conditions?.length
+          ? base.exit_conditions
+          : recovery
         ? [
             {
               id: "order_placed",
-              when: {
-                event_occurred: {
-                  event: "order.placed",
-                  since: "trigger_time",
-                  match: { "customer.id": "$customer.id" },
-                },
-              },
+              when: EMAIL_ORDER_EXIT_CONDITION,
               outcome: "converted",
             },
           ]
@@ -496,8 +540,13 @@ export function compileEmailEditorDraftForDelivery(
       status: "validated",
     } as EmailAutomationWorkflowDefinition;
   });
+  const edited = new Set(workflows.map((w) => w.workflow_id));
+  for (const w of d.base.workflows)
+    if (w.legal_class === "transactional" && !edited.has(w.workflow_id))
+      workflows.push(w);
   const bundle = validateEmailAutomationRuntimePackage({
     schema: "agency-email-bundle/v1",
+    ...(d.base.meta ? { meta: d.base.meta } : {}),
     workflows,
     emails,
     delivery: parseEmailSenderAndDeliverySettings(d.delivery),
@@ -513,7 +562,9 @@ export function renderEmailTemplateDraftPreview(input: unknown, id: string) {
   const delivery = parseEmailSenderAndDeliverySettings(
     (input as EmailMarketingEditorDraft).delivery,
   );
-  const values: Record<string, string> = {
+  const values: EmailRuntimeValues = {
+    "store.currency": "USD",
+    "store.timezone": delivery.timezone || "UTC",
     "store.name": delivery.storeName || "Your store",
     "store.postal_address":
       delivery.postalAddress || "[Preview postal address]",
@@ -525,8 +576,29 @@ export function renderEmailTemplateDraftPreview(input: unknown, id: string) {
     preferences_url: "https://example.org/preferences",
   };
   for (const v of w.variables || []) {
-    if (!values[v.path])
-      values[v.path] =
+    if (values[v.path]) continue;
+    if (v.type === "array") {
+      values[v.path] = [
+        {
+          title: "Preview product",
+          variant_title: "Default",
+          quantity: "1",
+          price: "19.99",
+          image_url: "https://example.org/preview.jpg",
+          url: "https://example.org/products/preview",
+        },
+      ];
+      continue;
+    }
+    if (/\.currency$/.test(v.path)) {
+      values[v.path] = "USD";
+      continue;
+    }
+    if (/(price|_at|_date)$/.test(v.path) && !v.fallback) {
+      values[v.path] = /price$/.test(v.path) ? "19.99" : "2026-01-01T00:00:00Z";
+      continue;
+    }
+    values[v.path] =
         v.fallback ||
         (v.type === "url"
           ? "https://example.org/preview"

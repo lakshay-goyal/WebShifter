@@ -71,6 +71,8 @@ model EmailAutomationJob {
   providerId      String?
   sendStartedAt   DateTime?
   error           String?
+  claimedAt       DateTime?
+  commercial      Boolean  @default(false)
   id         String   @id
   shop       String
   workflowId String
@@ -85,6 +87,7 @@ model EmailAutomationJob {
 
   @@index([status, dueAt])
   @@index([shop, customerId])
+  @@index([shop, customerId, commercial, sendStartedAt])
 }
 
 model EmailAutomationSuppression {
@@ -102,6 +105,47 @@ model EmailAutomationActivity {
   occurredAt DateTime
 
   @@id([shop, customerId])
+}
+
+// Payload of every live revision, so running enrollments stay pinned after a republish.
+model EmailAutomationPackageRevision {
+  shop      String
+  revision  String
+  payload   String
+  createdAt DateTime @default(now())
+
+  @@id([shop, revision])
+}
+
+model EmailAutomationWebhookReceipt {
+  shop       String
+  webhookId  String
+  topic      String
+  receivedAt DateTime @default(now())
+
+  @@id([shop, webhookId])
+}
+
+model EmailAutomationBackInStockSubscription {
+  id         String    @id
+  shop       String
+  customerId String
+  productId  String
+  variantId  String
+  createdAt  DateTime  @default(now())
+  notifiedAt DateTime?
+
+  @@unique([shop, customerId, variantId])
+  @@index([shop, variantId])
+}
+
+model EmailAutomationInventoryLevel {
+  shop            String
+  inventoryItemId String
+  available       Int
+  updatedAt       DateTime @default(now())
+
+  @@id([shop, inventoryItemId])
 }
 
 model EmailAutomationWorkspace {
@@ -130,4 +174,48 @@ model MarketingRecord {
   @@id([shop, id])
   @@index([shop, kind, parent, createdAt])
   @@index([shop, kind, createdAt])
+}
+
+// Client-entered per-shop agent settings (setup wizard). Secrets are AES-256-GCM ciphertext, never sent to the browser.
+model AgencyChannelSettings {
+  shop      String
+  channel   String
+  settings  String   @default("{}")
+  secrets   String   @default("{}")
+  updatedAt DateTime @updatedAt
+
+  @@id([shop, channel])
+}
+
+// Telemetry contract agents/contracts/telemetry/agent-event.schema.json (same column names as the WordPress table).
+model AgentEvent {
+  tenant       String
+  id           String
+  agent        String
+  type         String
+  package_rev  String?
+  workflow_id  String?
+  step_id      String?
+  customer_ref String?
+  order_id     String?
+  revenue      Float?
+  currency     String?
+  attrs        String   @default("{}")
+  occurred_at  DateTime
+
+  @@id([tenant, id])
+  @@index([tenant, agent, type, occurred_at])
+  @@index([tenant, customer_ref])
+}
+
+// Nightly rollup of AgentEvent per store-timezone day (YYYY-MM-DD).
+model AgentMetricDaily {
+  tenant String
+  agent  String
+  metric String
+  day    String
+  value  Float
+
+  @@id([tenant, agent, metric, day])
+  @@index([tenant, day])
 }

@@ -1,0 +1,15 @@
+# Agency scheduler crontab (example). Install with `crontab -e` as the deploy user.
+# /etc/agency/scheduler.env (mode 0600) holds:
+#   AGENCY_APP_URL=https://admin.example.com
+#   AGENCY_SHOP=client.myshopify.com
+#   AGENCY_SCHEDULER_SECRET=<shown once in /app/setup -> Scheduler>
+# APP is the client repository root. flock -n skips a run while the previous one is still going.
+APP=/srv/client
+ENVF=/etc/agency/scheduler.env
+RUN="set -a; . $ENVF; set +a; cd $APP && node scripts/agency-scheduler.mjs"
+
+* * * * *    flock -n /tmp/agency-email.lock     sh -c "$RUN email"     >> /var/log/agency-scheduler.log 2>&1
+* * * * *    flock -n /tmp/agency-whatsapp.lock  sh -c "$RUN whatsapp"  >> /var/log/agency-scheduler.log 2>&1
+*/15 * * * * flock -n /tmp/agency-pinterest.lock sh -c "$RUN pinterest" >> /var/log/agency-scheduler.log 2>&1
+30 2 * * *   flock -n /tmp/agency-rollup.lock    sh -c "$RUN rollup"    >> /var/log/agency-scheduler.log 2>&1
+10 3 * * *   flock -n /tmp/agency-derive.lock    sh -c "$RUN derive"    >> /var/log/agency-scheduler.log 2>&1

@@ -74,8 +74,9 @@ wa_check($store->findRecordById($id)['revision'] === $nextRevision['id'], 'Reope
 $rows = $store->listRecords('message', $id);
 wa_check(count(array_filter($rows, static fn ($r) => $r['value']['body'] === 'Changed by the client in the integration test')) === 1, 'Edited copy reaches real PHP runtime');
 $service->recordIncomingWhatsAppWebhookEvents($event('integration-stop', 'STOP'), $c);
-$service->processPendingProviderMessages();
+wa_check($service->processPendingProviderMessages()['accepted'] === 1, 'STOP sends exactly one opt-out confirmation (runtime v2)');
 wa_check($store->findRecordById($id)['status'] === 'suppressed', 'STOP is stored');
+wa_check(count($store->listRecords('consent-evidence', $id)) === 1, 'STOP records consent evidence');
 try {
     $service->applyWhatsAppSupportInboxAction($id, 'resume', '1');
     throw new RuntimeException('Suppressed contact resumed');

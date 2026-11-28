@@ -28,7 +28,8 @@
     "derivation": {
       "from": "customer.subscribed",
       "absent": "customer.engaged",
-      "description": "No engagement within a period the business defines."
+      "description": "No engagement within a period the business defines.",
+      "unengaged_days": 120
     }
   },
   "entry": {
@@ -193,7 +194,7 @@
     },
     "late_wake": {
       "max_lateness": "PT6H",
-      "then": "skip_send"
+      "then": "exit"
     },
     "idempotency_key": "{workflow_id}:{step_id}:{customer.id}"
   },

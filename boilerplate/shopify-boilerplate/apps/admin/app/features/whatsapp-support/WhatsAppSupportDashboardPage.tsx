@@ -10,7 +10,14 @@ import type {
 /** Connect the client WhatsApp workflow editor, inbox, connection setup and reviewed campaign forms. */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Form, Link, useActionData, useLoaderData } from "react-router";
-import type { WhatsAppChatbotWorkflowPackage } from "./whatsapp-chatbot-workflow-engine.mjs";
+import type {
+  WhatsAppChatbotWorkflowPackage,
+  WhatsAppRuntimeSettings,
+} from "./whatsapp-chatbot-workflow-engine.mjs";
+import {
+  WHATSAPP_SETTINGS_WEEK_DAYS,
+  formatWhatsAppBusinessHoursRanges,
+} from "./whatsapp-runtime-settings-form";
 
 function WhatsAppWorkflowEditorHost({
   bundle,
@@ -39,6 +46,117 @@ function WhatsAppWorkflowEditorHost({
     };
   }, [bundle, onChange]);
   return <div ref={root} aria-label="WhatsApp workflow editor" />;
+}
+function WhatsAppRuntimeSettingsSection({
+  settings,
+}: {
+  settings: WhatsAppRuntimeSettings;
+}) {
+  const hours = settings.business_hours;
+  const field = { display: "block", width: "100%" } as const;
+  return (
+    <DashboardSection heading="Chatbot hours, opt-out and order lookup">
+      <p>
+        These settings apply to every published workflow. Handoffs outside
+        business hours go to the workflow&apos;s after-hours step; idle chats
+        go to its timeout step.
+      </p>
+      <Form method="post">
+        <input type="hidden" name="intent" value="runtime-settings" />
+        <label>
+          <input
+            type="checkbox"
+            name="alwaysOpen"
+            value="yes"
+            defaultChecked={!hours}
+          />{" "}
+          Always open (no business hours)
+        </label>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))",
+            gap: 12,
+            marginTop: 12,
+          }}
+        >
+          <label>
+            Timezone (IANA, for example Asia/Kolkata)
+            <input
+              name="timezone"
+              defaultValue={hours?.timezone ?? "UTC"}
+              style={field}
+            />
+          </label>
+          {WHATSAPP_SETTINGS_WEEK_DAYS.map(([day, label]) => (
+            <label key={day}>
+              {label} hours (blank = closed)
+              <input
+                name={`hours_${day}`}
+                placeholder="09:00-18:00"
+                defaultValue={formatWhatsAppBusinessHoursRanges(
+                  hours?.weekly[day],
+                )}
+                style={field}
+              />
+            </label>
+          ))}
+          <label>
+            Inactivity timeout (minutes, 0 = off)
+            <input
+              type="number"
+              name="sessionTimeoutMinutes"
+              min="0"
+              max="1380"
+              defaultValue={settings.session_timeout_minutes}
+              style={field}
+            />
+          </label>
+          <label>
+            Store name used in messages
+            <input
+              name="storeName"
+              maxLength={100}
+              defaultValue={settings.store_name}
+              style={field}
+            />
+          </label>
+          <label>
+            Re-subscribe keywords (comma separated)
+            <input
+              name="startKeywords"
+              defaultValue={settings.start_keywords.join(", ")}
+              required
+              style={field}
+            />
+          </label>
+        </div>
+        <label style={{ display: "block", marginTop: 12 }}>
+          STOP confirmation (blank uses the workflow&apos;s stop message)
+          <textarea
+            name="stopConfirmation"
+            maxLength={1024}
+            rows={2}
+            defaultValue={settings.stop_confirmation}
+            style={field}
+          />
+        </label>
+        <p>
+          <label>
+            <input
+              type="checkbox"
+              name="orderLookupEnabled"
+              value="yes"
+              defaultChecked={settings.order_lookup_enabled}
+            />{" "}
+            Let customers check an order by number. The order&apos;s phone or
+            email must match the customer. Requires the read_orders permission.
+          </label>
+        </p>
+        <button type="submit">Save chatbot settings</button>
+      </Form>
+    </DashboardSection>
+  );
 }
 export default function WhatsAppSupportDashboardPage() {
   const state = useLoaderData<typeof loader>(),
@@ -543,6 +661,9 @@ export default function WhatsAppSupportDashboardPage() {
                 {connection?.webhookVerifiedAt ? "verified" : "pending"}
               </p>
             </DashboardSection>
+          ) : null}
+          {state.owner ? (
+            <WhatsAppRuntimeSettingsSection settings={state.runtimeSettings} />
           ) : null}
         </div>
       </DashboardTasks>

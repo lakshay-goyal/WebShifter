@@ -143,13 +143,28 @@ the reviewer. Customer and order examples stay synthetic.
 - `entry.reentry`: `policy` and `scope`; `after_interval` needs `min_interval`.
 - Commercial workflows only: `frequency` (keep `respect_global_cap: true`) and, when the operator has given or confirmed allowed hours, `send_window` with an IANA `fallback_timezone`. Transactional workflows have neither.
 - `priority` or `mutually_exclusive_with` when another workflow shares the trigger event.
-- `error_handling`: keep the skeleton's policy; the idempotency key is `{workflow_id}:{step_id}:{<dedupe key>}`.
+- `error_handling`: keep the skeleton's policy (`late_wake.then` is `exit`); the idempotency key is `{workflow_id}:{step_id}:{<dedupe key>}`.
 - `integration`: `required_events` (trigger, derivation and exit events), `required_capabilities`, `notes`.
+- `frequency.respect_global_cap: true` means the send counts against, and waits for, the client's global cap of marketing emails; quiet hours always apply to commercial sends. Neither is ever a drop.
+
+**Plugin runtime target** (the plan has `runtime_profile`). The workflow must also pass
+`node kit/cli.mjs validate runtime --store <store_id>` (rules RT-01 … RT-19,
+`references/validation-rules.md`). In practice: no `send_window`, `priority`,
+`mutually_exclusive_with`, `audience.segment`, `min_gap_between_marketing_emails` or
+`min_interval` (the client sets quiet hours and the cap in their admin); no
+`trigger.derivation` on cart, checkout or browse abandonment (the client's inactivity
+setting derives it); `trigger.derivation.inactive_days` / `unengaged_days` (30–365) on
+win-back and sunset; exit conditions only the canonical `order_placed` (since
+`trigger_time`, match `customer.id`) and only where the profile allows it; declare only
+runtime built-ins for the trigger, and make non-guaranteed ones optional with a fallback.
+A variable the runtime never supplies (for example `store.collection_url`) passes the
+authoring rules but exits every send at send time: RT-12 is critical for that reason.
 
 ### 9. Summarise and validate
 
     node kit/cli.mjs workflow summarize --store <store_id>
     node kit/cli.mjs validate workflows --store <store_id>
+    node kit/cli.mjs validate runtime --store <store_id>    # only when the plan has runtime_profile
 
 `workflow summarize` derives `sequence_summary` from the steps; never write it by hand.
 Fix critical findings and re-run both commands, at most three rounds per workflow

@@ -1,7 +1,8 @@
-import { expect, test, mock } from "bun:test";
+import { shopifyServerMock } from "../support/shopify-server-mock";
+import { afterAll, expect, test, mock } from "bun:test";
 let owner = true;
 let online = true;
-mock.module("../../apps/admin/app/shopify.server", () => ({
+mock.module("../../apps/admin/app/shopify.server", () => shopifyServerMock({
   authenticate: {
     admin: async () => ({
       session: {
@@ -16,31 +17,64 @@ mock.module("../../apps/admin/app/shopify.server", () => ({
   },
   unauthenticated: { admin: async () => ({}) },
 }));
+// Bun shares mocked modules with every later test file, so the fakes extend the real classes and only
+// short-circuit while this file runs; afterwards they behave exactly like the real repositories.
+const realPinterestRepositoryModule = await import(
+  "../../apps/admin/app/features/pinterest-agent/pinterest-workspace-repository.server"
+);
+const realMarketingRepositoryModule = await import(
+  "../../apps/admin/app/features/marketing-history/marketing-history-record-repository.server"
+);
+const { PinterestWorkspaceRepository: RealPinterestWorkspaceRepository } =
+  realPinterestRepositoryModule;
+const { MarketingHistoryRecordRepository: RealMarketingHistoryRecordRepository } =
+  realMarketingRepositoryModule;
+let fakeRepositories = true;
+afterAll(() => {
+  fakeRepositories = false;
+});
+class FakePinterestWorkspaceRepository extends RealPinterestWorkspaceRepository {
+  constructor(shop: string) {
+    super(shop);
+    const records = this.records;
+    (this as { records: unknown }).records = new Proxy(records, {
+      get(target, property, receiver) {
+        if (fakeRepositories && property === "findRecordById") return async () => [];
+        return Reflect.get(target, property, receiver);
+      },
+    });
+  }
+  override settings(...args: Parameters<InstanceType<typeof RealPinterestWorkspaceRepository>["settings"]>) {
+    if (!fakeRepositories) return super.settings(...args);
+    return Promise.resolve({ enabled: false, automaticReviews: false });
+  }
+  override cached(...args: Parameters<InstanceType<typeof RealPinterestWorkspaceRepository>["cached"]>) {
+    if (!fakeRepositories) return super.cached(...args);
+    return Promise.resolve(null) as ReturnType<InstanceType<typeof RealPinterestWorkspaceRepository>["cached"]>;
+  }
+  override evidence() {
+    if (!fakeRepositories) return super.evidence();
+    return Promise.resolve({});
+  }
+}
+class FakeMarketingHistoryRecordRepository extends RealMarketingHistoryRecordRepository {
+  override findRecordById<T>(id: string): Promise<T | null> {
+    if (!fakeRepositories) return super.findRecordById<T>(id);
+    return Promise.resolve(null);
+  }
+}
 mock.module(
   "../../apps/admin/app/features/pinterest-agent/pinterest-workspace-repository.server",
   () => ({
-    PinterestWorkspaceRepository: class {
-      settings() {
-        return Promise.resolve({ enabled: false, automaticReviews: false });
-      }
-      cached() {
-        return Promise.resolve(null);
-      }
-      evidence() {
-        return Promise.resolve({});
-      }
-      records = { findRecordById: async () => [] };
-    },
+    ...realPinterestRepositoryModule,
+    PinterestWorkspaceRepository: FakePinterestWorkspaceRepository,
   }),
 );
 mock.module(
   "../../apps/admin/app/features/marketing-history/marketing-history-record-repository.server",
   () => ({
-    MarketingHistoryRecordRepository: class {
-      findRecordById() {
-        return Promise.resolve(null);
-      }
-    },
+    ...realMarketingRepositoryModule,
+    MarketingHistoryRecordRepository: FakeMarketingHistoryRecordRepository,
   }),
 );
 const { createPinterestDashboardHandlers } = await import(

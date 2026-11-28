@@ -37,6 +37,21 @@ plan, distribution, and review steps. Use this list before promising a feature.
    set the app URL/OAuth redirects/webhook routes, and host the backend separately
    from `shopify app deploy` (which deploys config/extensions only).
 
+## Agents (email, WhatsApp, Pinterest)
+
+The client sets up the agents in their own admin at **Agents setup** (`/app/setup`). Credentials and settings are
+stored per shop and encrypted. The agency only sets `SHOPIFY_APP_URL` and `AGENCY_SETTINGS_ENCRYPTION_KEY`, and can
+ship starter packages with `create-client.sh --agent-packages <dir>`. Other agent environment variables are
+optional agency defaults. Precedence: setup value > published package `delivery` > environment default.
+
+1. The client completes the Email, WhatsApp, Pinterest and Scheduler steps in `/app/setup`.
+2. The client imports packages as drafts in `/app/agent-packages`, publishes them in the email editor and the
+   WhatsApp workflow page, then activates them.
+3. A scheduler calls the five worker jobs with the per-shop scheduler secret (`scripts/agency-scheduler.mjs`).
+4. Results appear in `/app/agents`.
+
+Full steps: [client-setup.md](client-setup.md).
+
 ## Extensions
 
 Each extension is under `apps/admin/extensions`. Build all of them with:
@@ -71,7 +86,8 @@ activate a discount, validation, pixel, app block, or Flow workflow.
 ## Webhooks and background work
 
 The template handles `app/uninstalled`, `app/scopes_update`, a product update
-event, and the three privacy compliance topics. Before production:
+event, and the three privacy compliance topics. `customers/data_request` stores an export the store owner
+downloads at `/app/privacy-exports`. `orders/create` attributes orders to agents. Before production:
 
 1. Deduplicate by Shopify delivery identifier and persist work before acknowledging.
 2. Move CRM/ERP/warehouse/AI work to durable jobs with retry, backoff, and a

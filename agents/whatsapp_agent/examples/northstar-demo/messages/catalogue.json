@@ -14,11 +14,24 @@
         "faq": "About us",
         "privacy": "Privacy",
         "help": "Talk to a person",
+        "language": "Language / भाषा",
         "done": "Finish"
       },
       "variables": [],
       "fact_ids": [],
       "list_button": "Choose a topic"
+    },
+    {
+      "id": "language",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "Choose your language.",
+      "labels": {
+        "en": "English",
+        "hi": "हिन्दी"
+      },
+      "variables": [],
+      "fact_ids": []
     },
     {
       "id": "main",
@@ -33,11 +46,24 @@
         "faq": "हमारे बारे में",
         "privacy": "गोपनीयता",
         "help": "व्यक्ति से बात",
+        "language": "भाषा / Language",
         "done": "समाप्त"
       },
       "variables": [],
       "fact_ids": [],
       "list_button": "विषय चुनें"
+    },
+    {
+      "id": "language",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "अपनी भाषा चुनें।",
+      "labels": {
+        "en": "English",
+        "hi": "हिन्दी"
+      },
+      "variables": [],
+      "fact_ids": []
     },
     {
       "id": "account_menu",
@@ -113,7 +139,7 @@
       "id": "order_reference",
       "locale": "en",
       "kind": "text",
-      "body": "Enter your order reference only. Ownership will need verification through a secure link. Do not send passwords or codes.",
+      "body": "Send your order number only, for example DEMO-100. We check it against the phone number on the order. Do not send passwords or codes.",
       "labels": {},
       "variables": [],
       "fact_ids": []
@@ -122,7 +148,7 @@
       "id": "order_reference",
       "locale": "hi",
       "kind": "text",
-      "body": "केवल ऑर्डर संदर्भ लिखें। सुरक्षित लिंक से स्वामित्व सत्यापन आवश्यक होगा। पासवर्ड या कोड न भेजें।",
+      "body": "केवल अपना ऑर्डर नंबर भेजें, जैसे DEMO-100. हम इसे ऑर्डर पर दर्ज फ़ोन नंबर से मिलाते हैं। पासवर्ड या कोड न भेजें।",
       "labels": {},
       "variables": [],
       "fact_ids": []
@@ -131,36 +157,102 @@
       "id": "order_result",
       "locale": "en",
       "kind": "text",
-      "body": "Your order status is {{order_state}}. Do you need anything else?",
+      "body": "Order {{number}}: {{status}}, {{fulfillment}}. Details: {{tracking}}",
       "labels": {},
       "variables": [
         {
-          "name": "order_state",
+          "name": "number",
           "source": "runtime",
-          "runtime_key": "verified_order.display_status",
-          "example": "processing (synthetic example)",
-          "max_length": 80,
+          "runtime_key": "order.number",
+          "example": "#DEMO-100",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "status",
+          "source": "runtime",
+          "runtime_key": "order.status",
+          "example": "paid",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "fulfillment",
+          "source": "runtime",
+          "runtime_key": "order.fulfillment_status",
+          "example": "unfulfilled",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "tracking",
+          "source": "runtime",
+          "runtime_key": "order.tracking_url",
+          "example": "https://example.invalid/track",
+          "max_length": 300,
           "sensitive": false
         }
       ],
       "fact_ids": []
     },
     {
+      "id": "order_not_found",
+      "locale": "en",
+      "kind": "text",
+      "body": "We could not match that order number to this WhatsApp number. A person will check it for you.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
       "id": "order_result",
       "locale": "hi",
       "kind": "text",
-      "body": "आपके ऑर्डर की स्थिति: {{order_state}}। क्या और सहायता चाहिए?",
+      "body": "ऑर्डर {{number}}: {{status}}, {{fulfillment}}. विवरण: {{tracking}}",
       "labels": {},
       "variables": [
         {
-          "name": "order_state",
+          "name": "number",
           "source": "runtime",
-          "runtime_key": "verified_order.display_status",
-          "example": "processing (synthetic example)",
-          "max_length": 80,
+          "runtime_key": "order.number",
+          "example": "#DEMO-100",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "status",
+          "source": "runtime",
+          "runtime_key": "order.status",
+          "example": "paid",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "fulfillment",
+          "source": "runtime",
+          "runtime_key": "order.fulfillment_status",
+          "example": "unfulfilled",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "tracking",
+          "source": "runtime",
+          "runtime_key": "order.tracking_url",
+          "example": "https://example.invalid/track",
+          "max_length": 300,
           "sensitive": false
         }
       ],
+      "fact_ids": []
+    },
+    {
+      "id": "order_not_found",
+      "locale": "hi",
+      "kind": "text",
+      "body": "हम उस ऑर्डर नंबर को इस व्हाट्सऐप नंबर से नहीं मिला सके। एक व्यक्ति इसकी जाँच करेगा।",
+      "labels": {},
+      "variables": [],
       "fact_ids": []
     },
     {
@@ -555,7 +647,7 @@
       "id": "stop",
       "locale": "en",
       "kind": "text",
-      "body": "You have opted out. Automated messages are stopped.",
+      "body": "You have opted out. Automated messages are stopped. Reply START to receive messages again.",
       "labels": {},
       "variables": [],
       "fact_ids": []
@@ -564,7 +656,7 @@
       "id": "stop",
       "locale": "hi",
       "kind": "text",
-      "body": "आपने संदेश बंद करने का विकल्प चुना है। स्वचालित संदेश बंद हैं।",
+      "body": "आपने सदस्यता छोड़ दी है। स्वचालित संदेश बंद हैं। फिर से संदेश पाने के लिए START भेजें।",
       "labels": {},
       "variables": [],
       "fact_ids": []

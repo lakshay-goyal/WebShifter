@@ -68,7 +68,7 @@ describe("email automation package", () => {
         key === "exit_conditions"
           ? [{ event: "order.placed" }]
           : key === "frequency"
-            ? { respect_global_cap: true }
+            ? { respect_global_cap: true, min_gap_between_marketing_emails: "P1D" }
             : key === "audience"
               ? { segment: {} }
               : { unsupported: true };

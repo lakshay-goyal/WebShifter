@@ -1,9 +1,11 @@
 {
   "ok": true,
-  "case_count": 38,
+  "case_count": 36,
   "locale_count": 2,
-  "simulation_count": 76,
+  "simulation_count": 72,
   "failed": 0,
+  "engine": "reference runtime engine (runtime profile whatsapp/2)",
+  "generated_by": "node kit/cli.mjs simulate --client northstar-demo",
   "synthetic": true,
   "go_live": false
 }

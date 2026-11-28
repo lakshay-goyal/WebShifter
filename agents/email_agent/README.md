@@ -71,6 +71,9 @@ Other requests the orchestrator handles: "continue", "I changed X — update wha
 | `audit`, `links check` | Read-only audit and validation report; link and image checks (network) |
 | `workbook build \| import-review` | Excel review workbook; reviewer feedback back as data |
 | `handoff check \| build` | Capability gaps and the target package |
+| `validate runtime --store <id>` | Runtime-profile rules RT-01 … RT-19 against `agents/contracts/email/runtime-profile.v2.json` |
+| `export-plugin --store <id>` | `agency-email-bundle/v1` for the agency Shopify and WordPress runtimes; `validated` only after kit + runtime checks |
+| `build [sign]` | Headless mode: signed approvals file → validate → export-plugin (see `skills/ecommerce-email-automation/references/modes.md`) |
 
 ## Harness notes
 
@@ -88,7 +91,16 @@ Other requests the orchestrator handles: "continue", "I changed X — update wha
 cd kit && npm test                 # node:test; every test uses its own temporary outputs directory
 node kit/scripts/check-skills.mjs  # frontmatter keys, line limits, headings, referenced files
 node kit/test/fixtures/store-b1/serve.mjs --port 4173   # local fixture store (variants: default, challenge, sparse)
+node kit/scripts/run-evals.mjs check                    # structural check of every eval case (no model)
+node kit/scripts/run-evals.mjs setup-all                # run every case's setup in a throwaway workspace (no model)
+node kit/scripts/build-runtime-fixtures.mjs             # re-export examples → agents/contracts/email/fixtures, then vendor
 ```
+
+Evals: `run-evals.mjs setup --case <id>` prepares an isolated workspace and prints the prompt; a harness runs the
+prompt there; `run-evals.mjs grade --case <id> --workspace <dir> [--response f] [--transcript f] [--server-log f]`
+grades it. File, JSON and command assertions are deterministic; `response_*`, `transcript_*` and `server_log_*`
+need the harness's final message, transcript or the fixture server log and are reported `needs_model` without them;
+cases with prose setup (their `notes`) and `manual` cases need a person.
 
 Schemas are generated once by `kit/scripts/build-schemas.mjs`; the fixture package by `kit/scripts/build-fixture.mjs`.
 
@@ -102,4 +114,4 @@ Schemas are generated once by `kit/scripts/build-schemas.mjs`; the fixture packa
 
 ## Agency boilerplate execution
 
-The WordPress and Shopify boilerplates now have optional deterministic execution adapters. This workspace remains the authoring system. Read [`docs/BOILERPLATE_RUNTIME.md`](docs/BOILERPLATE_RUNTIME.md) before generating a package for those adapters; it defines their supported events, rendering syntax and queue policy. Complete the normal review gates before handing output to a client application.
+The WordPress and Shopify boilerplates execute packages deterministically. This workspace remains the authoring system. The machine-readable contract is [`agents/contracts/email/runtime-profile.v2.json`](../contracts/email/runtime-profile.v2.json) (summary: [`docs/BOILERPLATE_RUNTIME.md`](docs/BOILERPLATE_RUNTIME.md)). Set `runtime_profile: "email/2"` in the plan, pass `validate runtime`, and produce the starter package with `export-plugin` (or `build` in headless mode). Imports land as drafts that the client publishes.

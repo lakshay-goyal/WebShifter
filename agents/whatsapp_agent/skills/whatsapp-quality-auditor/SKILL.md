@@ -8,7 +8,7 @@ description: Audit and simulate static WhatsApp workflows for support coverage, 
 Inputs: complete package. Outputs: tests/scenarios.json, simulation report, semantic review.
 Read `../../docs/CONTRACTS.md` and `references/audit-checklist.md`.
 
-Create synthetic scenarios for each included intent with visited-entry assertions, all choices, global commands, invalid input/retry exhaustion and every lookup outcome. Cover private-data denial, errors/unavailable, stale choices, unsupported media, timeout, after-hours, expiry and human ownership. Explicit node-ID mocks are fixtures only; no mock means unavailable.
+Create synthetic scenarios for each included intent with visited-entry assertions, all choices, global commands, invalid input/retry exhaustion and every lookup outcome. Cover private-data denial, errors/unavailable, stale choices, unsupported media, timeout, after-hours, expiry and human ownership. Explicit node-ID mocks (found/not_found/error/unavailable, order_status lookups only) are fixtures only; no mock means unavailable. Simulations run the plugins' reference engine, so a pass predicts plugin behaviour.
 
 Use invented references, never actual customer messages. Cover successful and unresolved paths, repeated navigation and all locales. Assert no freeform output after expiry and no bot reply during human ownership.
 

@@ -4,7 +4,9 @@ from pathlib import Path
 root = Path(__file__).parent / "schemas"
 root.mkdir(exist_ok=True)
 S = {"type":"string","minLength":1}
-ID = {**S,"pattern":"^[a-z][a-z0-9_-]*$","maxLength":100}
+# Identifier and limit values follow agents/contracts/whatsapp/runtime-profile.v2.json.
+ID = {**S,"pattern":"^[a-z][a-z0-9_-]*$","maxLength":80}
+KEYWORD = {**S,"maxLength":40}
 B = {"type":"boolean"}
 def arr(item, minimum=0, maximum=None):
     out={"type":"array","items":item,"minItems":minimum}
@@ -32,22 +34,24 @@ doc("knowledge",obj({"version":version,"articles":arr(obj({
     "fact_ids":arr(ID,1),"status":enum("confirmed","needs_confirmation")
 }))}))
 cap=obj({"id":ID,"description":S,"availability":enum("available","planned","unavailable"),
-         "requires_identity":B,"identity_scope":S,"kind":enum("identity_verification","read","request")},("identity_scope",))
+         "requires_identity":B,"identity_scope":S,"kind":enum("identity_verification","read","request"),
+         "runtime_lookup":enum("order_status")},("identity_scope","runtime_lookup"))
 doc("plan",obj({"version":version,"intents":arr(obj({
     "id":ID,"title":S,"status":enum("included","excluded","blocked"),"reason":S,"entry_node":ID,
     "knowledge_ids":arr(ID),"capabilities":arr(ID),"acceptance":arr(S,1)
 }),1),"capabilities":arr(cap),"non_goals":arr(S,1)}))
-option=obj({"id":ID,"to":ID})
+option=obj({"id":ID,"to":ID,"locale":S},("locale",))
 node=obj({
     "id":ID,"type":enum("message","menu","input","lookup","decision","handoff","end"),
     "message_id":ID,"next":ID,"options":arr(option,1,10),"outcomes":mapping(ID),
     "capture":obj({"field":ID,"validation":enum("reference","short_text"),"max_length":{"type":"integer","minimum":1,"maximum":500}}),
-    "capability":ID,"max_attempts":{"type":"integer","minimum":1,"maximum":5}
-},("message_id","next","options","outcomes","capture","capability","max_attempts"))
+    "capability":ID,"max_attempts":{"type":"integer","minimum":1,"maximum":5},
+    "lookup":enum("order_status"),"inputs":obj({"order_number":ID,"email":ID},("email",))
+},("message_id","next","options","outcomes","capture","capability","max_attempts","lookup","inputs"))
 handlers={k:ID for k in ["menu","human","stop","unknown","timeout","expired","after_hours","unsupported"]}
 doc("workflow",obj({"version":version,"entry":ID,"handlers":obj(handlers),
-    "keywords":obj({k:arr(S,1) for k in ["menu","human","stop"]}),
-    "nodes":arr(node,1),"max_auto_steps":{"type":"integer","minimum":1,"maximum":100}}))
+    "keywords":obj({k:arr(KEYWORD,1,20) for k in ["menu","human","stop","opt_in"]},("opt_in",)),
+    "nodes":arr(node,1,200),"max_auto_steps":{"type":"integer","minimum":1,"maximum":50}}))
 variable=obj({"name":ID,"source":enum("fact","runtime"),"fact_id":ID,"runtime_key":S,"example":S,
     "max_length":{"type":"integer","minimum":1,"maximum":500},"sensitive":B},("fact_id","runtime_key"))
 message=obj({"id":ID,"locale":S,"kind":enum("text","buttons","list"),"body":S,
@@ -68,9 +72,11 @@ doc("admin",obj({"version":version,"implementation_status":enum("contract_only")
       "source_fact_id":ID,"deletion":S},("days","source_fact_id")),
     "identity":obj({"method":enum("secure_link"),"scope":S,"expiry":S}),
     "controls":arr(S,1),"gaps":arr(S,1)}))
-event=obj({"kind":enum("text","choice","outcome","timeout","expired","after_hours","unsupported"),
+event=obj({"kind":enum("text","choice","timeout","expired","after_hours","unsupported"),
     "value":S,"node":ID},("value","node"))
 case=obj({"id":ID,"description":S,"intent_id":ID,"events":arr(event),
-    "mocks":mapping(S),"expected_node":ID,"expected_status":enum("waiting","handed_off","closed","suppressed"),
-    "expected_visited":arr(ID)},("intent_id","expected_visited"))
+    "mocks":mapping(enum("found","not_found","error","unavailable")),"expected_node":ID,
+    "expected_status":enum("waiting","handed_off","closed","suppressed"),
+    "expected_visited":arr(ID),"context":obj({"customer_first_name":S,"locale":S},("customer_first_name","locale")),
+    "settings":{"type":"object"}},("intent_id","expected_visited","context","settings"))
 doc("scenarios",obj({"version":version,"cases":arr(case,1)}))

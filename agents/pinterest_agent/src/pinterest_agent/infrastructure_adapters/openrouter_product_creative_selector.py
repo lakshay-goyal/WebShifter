@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
@@ -42,8 +43,9 @@ class OpenRouterProductCreativeSelector:
                 base_url="https://openrouter.ai/api/v1",
                 temperature=0,
                 max_tokens=700,
-                timeout=30,
-                max_retries=1,
+                # Bounded so a whole prepare fits the plugins' 90-second request timeout.
+                timeout=15,
+                max_retries=0,
                 default_headers={"X-Title": "Pinterest Commerce Launch Agent"},
             )
             self.structured_model = model.with_structured_output(
@@ -86,3 +88,33 @@ class OpenRouterProductCreativeSelector:
         if not set(choice.verified_fact_keys).issubset(product.verified_facts):
             raise ValueError("Model selected product claims without evidence")
         return choice
+
+
+class BudgetedProductCreativeSelector:
+    """Bound paid selection by a per-run wall-clock budget; fall back to offline selection.
+
+    A model timeout, an exhausted allowance or an ungrounded model answer must not fail the
+    whole preparation: the deterministic offline selector is grounded by construction.
+    """
+
+    def __init__(self, primary, fallback, budget_seconds: float, clock=time.monotonic):
+        self.primary = primary
+        self.fallback = fallback
+        self.budget_seconds = budget_seconds
+        self.clock = clock
+        self.started_at = None
+        self.model_selections = 0
+        self.fallback_selections = 0
+
+    def select_product_creative(self, product, opportunities):
+        if self.started_at is None:
+            self.started_at = self.clock()
+        if self.clock() - self.started_at < self.budget_seconds:
+            try:
+                choice = self.primary.select_product_creative(product, opportunities)
+                self.model_selections += 1
+                return choice
+            except Exception:  # noqa: BLE001 - any model failure falls back to grounded rules
+                pass
+        self.fallback_selections += 1
+        return self.fallback.select_product_creative(product, opportunities)

@@ -17,7 +17,10 @@ class PinterestHttpOperationRepository:
             db.executescript(
                 "CREATE TABLE IF NOT EXISTS commands (id TEXT PRIMARY KEY, "
                 "digest TEXT NOT NULL, state TEXT NOT NULL, result TEXT); "
-                "CREATE TABLE IF NOT EXISTS settings (id TEXT PRIMARY KEY,value TEXT NOT NULL)"
+                "CREATE TABLE IF NOT EXISTS settings (id TEXT PRIMARY KEY,value TEXT NOT NULL); "
+                "CREATE TABLE IF NOT EXISTS product_events (event_id TEXT PRIMARY KEY, "
+                "digest TEXT NOT NULL, payload TEXT NOT NULL, state TEXT NOT NULL, "
+                "received_at TEXT NOT NULL, processed_at TEXT, result TEXT)"
             )
 
     @contextmanager
@@ -78,3 +81,68 @@ class PinterestHttpOperationRepository:
                 dict(row)
                 for row in db.execute("SELECT id,state FROM commands ORDER BY rowid DESC LIMIT 50")
             ]
+
+    # Product/stock event inbox: one row per platform event id, processed at most once.
+
+    def enqueue_product_event(self, event_id: str, payload: dict, received_at: str) -> bool:
+        digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+        with self.connect() as db:
+            row = db.execute(
+                "SELECT digest FROM product_events WHERE event_id=?", (event_id,)
+            ).fetchone()
+            if row:
+                if row["digest"] != digest:
+                    raise ValueError("Event identity belongs to different content")
+                return False
+            db.execute(
+                "INSERT INTO product_events (event_id,digest,payload,state,received_at) "
+                "VALUES (?,?,?,'pending',?)",
+                (event_id, digest, json.dumps(payload), received_at),
+            )
+        return True
+
+    def claim_pending_product_events(self, limit: int = 50) -> list[dict]:
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            rows = db.execute(
+                "SELECT event_id,payload FROM product_events WHERE state='pending' "
+                "ORDER BY received_at LIMIT ?",
+                (limit,),
+            ).fetchall()
+            for row in rows:
+                db.execute(
+                    "UPDATE product_events SET state='processing' WHERE event_id=?",
+                    (row["event_id"],),
+                )
+        return [{"event_id": row["event_id"], **json.loads(row["payload"])} for row in rows]
+
+    def finish_product_event(self, event_id: str, state: str, result: dict, processed_at: str):
+        with self.connect() as db:
+            db.execute(
+                "UPDATE product_events SET state=?,result=?,processed_at=? WHERE event_id=?",
+                (state, json.dumps(result)[:20000], processed_at, event_id),
+            )
+
+    def release_stuck_product_events(self, older_than: str) -> None:
+        with self.connect() as db:
+            db.execute(
+                "UPDATE product_events SET state='pending' WHERE state='processing' "
+                "AND received_at<?",
+                (older_than,),
+            )
+
+    def product_event_status(self, limit: int = 20) -> list[dict]:
+        with self.connect() as db:
+            return [
+                {**dict(row), "result": json.loads(row["result"]) if row["result"] else None}
+                for row in db.execute(
+                    "SELECT event_id,state,received_at,processed_at,result FROM product_events "
+                    "ORDER BY received_at DESC LIMIT ?",
+                    (limit,),
+                )
+            ]
+
+    def check_writable(self) -> None:
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("SELECT 1 FROM settings LIMIT 1")

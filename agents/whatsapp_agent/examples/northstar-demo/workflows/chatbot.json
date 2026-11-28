@@ -57,12 +57,33 @@
           "to": "privacy_menu"
         },
         {
+          "id": "language",
+          "to": "language"
+        },
+        {
           "id": "help",
           "to": "human"
         },
         {
           "id": "done",
           "to": "closed"
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "type": "menu",
+      "message_id": "language",
+      "options": [
+        {
+          "id": "en",
+          "to": "main",
+          "locale": "en"
+        },
+        {
+          "id": "hi",
+          "to": "main",
+          "locale": "hi"
         }
       ]
     },
@@ -106,7 +127,7 @@
         "validation": "reference",
         "max_length": 80
       },
-      "next": "verify_order",
+      "next": "order_status",
       "max_attempts": 2,
       "outcomes": {
         "invalid": "order_reference",
@@ -114,25 +135,16 @@
       }
     },
     {
-      "id": "verify_order",
+      "id": "order_status",
       "type": "lookup",
-      "capability": "verify_identity",
+      "capability": "order_status",
+      "lookup": "order_status",
+      "inputs": {
+        "order_number": "order_reference"
+      },
       "outcomes": {
-        "verified": "lookup_order",
-        "not_verified": "human",
-        "expired": "human",
-        "error": "human",
-        "unavailable": "human"
-      }
-    },
-    {
-      "id": "lookup_order",
-      "type": "lookup",
-      "capability": "order_lookup",
-      "outcomes": {
-        "success": "order_result",
-        "not_found": "human",
-        "unauthorized": "human",
+        "found": "order_result",
+        "not_found": "order_not_found",
         "error": "human",
         "unavailable": "human"
       }
@@ -142,6 +154,12 @@
       "type": "message",
       "message_id": "order_result",
       "next": "resolution"
+    },
+    {
+      "id": "order_not_found",
+      "type": "message",
+      "message_id": "order_not_found",
+      "next": "human"
     },
     {
       "id": "billing_menu",

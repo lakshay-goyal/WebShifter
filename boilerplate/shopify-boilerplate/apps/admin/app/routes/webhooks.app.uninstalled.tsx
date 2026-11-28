@@ -1,6 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import db from "../db.server";
+import { runOptionalPluginLifecycleHook } from "../lib/optional-plugin-hooks.server";
 import { disableWhatsAppOnShopifyAppUninstall } from "../features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -24,8 +25,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   });
   await disableWhatsAppOnShopifyAppUninstall(shop);
 
-  const { disablePremiumOnUninstall } =
-    await import("../features/email-agent-premium/premium-lifecycle-integration.server");
-  await disablePremiumOnUninstall(shop);
+  await runOptionalPluginLifecycleHook("disablePremiumOnUninstall", shop);
   return new Response();
 };

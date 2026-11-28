@@ -1,6 +1,8 @@
 import { existsSync } from 'node:fs';
 import { read, safePath } from './files.mjs';
 import { validateShape } from './schema.mjs';
+import { runtimeProfile } from './runtime-profile.mjs';
+import { checkRuntimeBundle } from './bundle.mjs';
 export const artifacts = {
   profile: 'business-profile.json', knowledge: 'knowledge-base.json', plan: 'support-plan.json',
   workflow: 'workflows/chatbot.json', messages: 'messages/catalogue.json',
@@ -30,6 +32,8 @@ export function validatePackage(root, selected = families) {
     for (const item of items) { const value = key(item); if (seen.has(value)) add('DUPLICATE', file, value); seen.add(value); }
   };
   const p = d.profile, k = d.knowledge, plan = d.plan, g = d.workflow;
+  const profile = runtimeProfile();
+  const idPattern = new RegExp(profile.limits.id_pattern);
   const facts = new Map((p?.facts ?? []).map(x => [x.id, x]));
   function factRefs(ids, file) {
     for (const id of ids) if (facts.get(id)?.status !== 'confirmed') add('FACT', file, `Fact ${id} is missing or unconfirmed`);
@@ -73,22 +77,43 @@ export function validatePackage(root, selected = families) {
     for (const ref of refs) if (!nodes.has(ref)) add('EDGE', 'workflow', `Missing node ${ref}`);
     const allowed = { message: ['message_id','next'], menu: ['message_id','options'], input: ['message_id','capture','next','outcomes','max_attempts'],
       lookup: ['capability','outcomes'], decision: ['outcomes'], handoff: ['message_id'], end: ['message_id'] };
+    const optional = { lookup: ['lookup','inputs'] };
+    const captured = new Set(g.nodes.filter(n => n.type === 'input').map(n => n.capture?.field));
     for (const n of g.nodes) {
-      for (const key of Object.keys(n)) if (!['id','type',...allowed[n.type]].includes(key)) add('NODE', 'workflow', `${n.id}: ${key} is invalid for ${n.type}`);
+      for (const key of Object.keys(n)) if (!['id','type',...allowed[n.type],...(optional[n.type] ?? [])].includes(key)) add('NODE', 'workflow', `${n.id}: ${key} is invalid for ${n.type}`);
       for (const key of allowed[n.type]) if (!(key in n)) add('NODE', 'workflow', `${n.id}: missing ${key}`);
+      if (!idPattern.test(n.id)) add('RUNTIME_LIMIT', 'workflow', `${n.id}: ids are 1–${profile.limits.id_length} lowercase characters`);
+      for (const o of n.options ?? []) if (o.locale !== undefined && !p.languages.includes(o.locale)) add('LOCALE', 'workflow', `${n.id}.${o.id}: unknown locale ${o.locale}`);
+      if (n.type === 'decision' && !n.outcomes?.unavailable) add('FAILURE_PATH', 'workflow', `${n.id}: decision nodes require unavailable (the runtime always follows it)`);
       if (n.options) unique(n.options, x => x.id, `workflow.${n.id}`);
       if (n.type === 'input' && (!n.outcomes.invalid || !n.outcomes.exhausted)) add('RETRY', 'workflow', `${n.id}: invalid and exhausted paths required`);
+      if (n.type === 'input' && /pass(word|wd)|otp|\bpin\b|cvv|card|token|secret|verification_code/i.test(n.capture?.field ?? ''))
+        add('PRIVACY', 'workflow', `${n.id}: never collect passwords, codes or payment details in chat`);
       if (n.type === 'lookup') {
         const cap = plan.capabilities.find(c => c.id === n.capability);
         if (!cap) add('CAPABILITY', 'workflow', `${n.id}: unknown capability`);
         for (const outcome of ['error','unavailable']) if (!n.outcomes[outcome]) add('FAILURE_PATH', 'workflow', `${n.id}: missing ${outcome}`);
         if (cap?.requires_identity && !n.outcomes.unauthorized) add('IDENTITY', 'workflow', `${n.id}: missing unauthorized path`);
+        if (n.lookup !== undefined) {
+          const spec = profile.lookups[n.lookup];
+          if (!spec) add('RUNTIME_LOOKUP', 'workflow', `${n.id}: unsupported lookup ${n.lookup}`);
+          else {
+            for (const outcome of Object.keys(spec.outcomes)) if (!n.outcomes[outcome]) add('FAILURE_PATH', 'workflow', `${n.id}: ${n.lookup} requires ${outcome}`);
+            for (const outcome of Object.keys(n.outcomes)) if (!(outcome in spec.outcomes)) add('RUNTIME_LOOKUP', 'workflow', `${n.id}: ${n.lookup} never returns ${outcome}`);
+            for (const field of Object.values(n.inputs ?? {})) if (!captured.has(field)) add('RUNTIME_LOOKUP', 'workflow', `${n.id}: input ${field} is not captured by an input step`);
+            if (!n.inputs?.order_number) add('RUNTIME_LOOKUP', 'workflow', `${n.id}: order_status needs inputs.order_number`);
+            if (cap && cap.runtime_lookup !== n.lookup) add('RUNTIME_LOOKUP', 'workflow', `${n.id}: capability ${cap.id} must declare runtime_lookup ${n.lookup}`);
+            if (cap?.requires_identity) add('IDENTITY', 'workflow', `${n.id}: the ${n.lookup} adapter verifies the customer itself; set requires_identity false`);
+          }
+        } else if (n.inputs) add('RUNTIME_LOOKUP', 'workflow', `${n.id}: inputs need a runtime lookup`);
       }
     }
     if (nodes.get(g.handlers.human)?.type !== 'handoff') add('HANDOFF', 'workflow', 'Human handler must stop bot automation');
     if (nodes.get(g.handlers.stop)?.type !== 'end') add('STOP', 'workflow', 'Stop handler must end the conversation');
-    const words = Object.values(g.keywords).flat().map(x => x.trim().toLocaleLowerCase());
+    const words = Object.values(g.keywords).flat().map(x => x.trim().toLowerCase());
     if (new Set(words).size !== words.length) add('KEYWORDS', 'workflow', 'Global commands overlap');
+    for (const word of words) if ([...word].length > profile.limits.keyword_length) add('RUNTIME_LIMIT', 'workflow', `Keyword "${word}" exceeds ${profile.limits.keyword_length} characters`);
+    if (g.max_auto_steps > profile.limits.max_auto_steps.max) add('RUNTIME_LIMIT', 'workflow', `max_auto_steps exceeds ${profile.limits.max_auto_steps.max}`);
     // Every node must be reachable from the entry or a global handler.
     const reachable = new Set();
     function visit(id) { if (reachable.has(id) || !nodes.has(id)) return; reachable.add(id); targetsOf(nodes.get(id)).forEach(visit); }
@@ -126,6 +151,7 @@ export function validatePackage(root, selected = families) {
         if (!item.fact_ids.includes(v.fact_id)) add('FACT', file, `${v.name}: fact must be cited`);
         if (facts.get(v.fact_id)?.text !== v.example) add('EXAMPLE', file, `${v.name}: example differs from fact`);
       } else if (!v.runtime_key || v.fact_id) add('VARIABLE', file, `${v.name}: runtime key required; fact id forbidden`);
+      else if (!profile.runtime_variables.keys.includes(v.runtime_key)) add('RUNTIME_VARIABLE', file, `${v.name}: ${v.runtime_key} is not a runtime variable (${profile.runtime_variables.keys.join(', ')})`);
       if ([...v.example].length > v.max_length) add('VARIABLE', file, `${v.name}: example exceeds bound`);
     }
     const expanded = item.body.replace(/\{\{\s*([a-z][a-z0-9_]*)\s*\}\}/g, (_, name) => 'x'.repeat(vars.get(name)?.max_length ?? 0));
@@ -143,7 +169,7 @@ export function validatePackage(root, selected = families) {
       if (m.kind !== 'list' && m.list_button) add('LIST', file, 'List button on non-list message');
       unique(labels, x => x[1], file);
       for (const [id, text] of labels) {
-        if (!/^[a-z][a-z0-9_-]{0,99}$/.test(id)) add('CHOICE_ID', file, id);
+        if (!idPattern.test(id)) add('CHOICE_ID', file, id);
         if (!text.trim() || text.includes('{{') || [...text].length > (m.kind === 'buttons' ? 20 : 24)) add('LABEL', file, id);
       }
     }
@@ -153,6 +179,7 @@ export function validatePackage(root, selected = families) {
       const expected = (node.options ?? []).map(o => o.id).sort();
       if (JSON.stringify(expected) !== JSON.stringify(Object.keys(m.labels).sort())) add('CHOICE_MAPPING', 'messages', node.id);
       if ((node.type === 'menu') !== (m.kind !== 'text')) add('MESSAGE_KIND', 'messages', node.id);
+      if (node.type === 'handoff' && m.variables.some(v => v.source !== 'fact')) add('HANDOFF', 'messages', `${node.id}.${locale}: handoff copy may use only literal text and confirmed facts`);
     }
   }
   if (d.templates) {
@@ -194,11 +221,17 @@ export function validatePackage(root, selected = families) {
       const intent = plan.intents.find(i => i.id === test.intent_id);
       if (intent && !(test.expected_visited ?? []).includes(intent.entry_node)) add('COVERAGE', 'scenarios', `${test.id}: assert visitation of ${intent.entry_node}`);
       for (const event of test.events) {
-        if (['text','choice','outcome'].includes(event.kind) && !event.value) add('TEST', 'scenarios', `${test.id}: ${event.kind} needs value`);
+        if (['text','choice'].includes(event.kind) && !event.value) add('TEST', 'scenarios', `${test.id}: ${event.kind} needs value`);
       }
-      for (const node of Object.keys(test.mocks)) if (!g.nodes.some(n => n.id === node && n.type === 'lookup')) add('MOCK', 'scenarios', `${test.id}: ${node}`);
+      for (const [node, outcome] of Object.entries(test.mocks)) {
+        const lookup = g.nodes.find(n => n.id === node && n.type === 'lookup');
+        if (!lookup) add('MOCK', 'scenarios', `${test.id}: ${node}`);
+        else if (!lookup.lookup && outcome !== 'unavailable') add('MOCK', 'scenarios', `${test.id}: ${node} has no runtime adapter, so it is always unavailable`);
+      }
     }
     for (const intent of plan.intents.filter(i => i.status === 'included')) if (!d.scenarios.cases.some(c => c.intent_id === intent.id)) add('COVERAGE', 'scenarios', intent.id);
   }
+  // Runtime-profile check: the exported bundle must pass the plugins' own validator.
+  if (!findings.length && selected.length === families.length) findings.push(...checkRuntimeBundle(d));
   return { ok: !findings.length, findings, data: d };
 }

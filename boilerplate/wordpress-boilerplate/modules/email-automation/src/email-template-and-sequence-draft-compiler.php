@@ -9,7 +9,7 @@ require_once __DIR__ . '/email-workflow-package-validation.php';
 final class EmailTemplateAndSequenceDraftCompiler
 {
 
-    public const EVENTS = ['customer.login','customer.created','customer.subscribed','cart.abandoned','checkout.abandoned','order.placed'];
+    public const EVENTS = EmailWorkflowPackageValidator::TRIGGERS;
 
     public static function validateEmailSenderAndDeliverySettings(array $v = [], bool $required = false): array
     {
@@ -62,8 +62,10 @@ final class EmailTemplateAndSequenceDraftCompiler
         $d['delivery'] = self::validateEmailSenderAndDeliverySettings($b['delivery'] ?? []);
         $d['templates'] = [];
         foreach ($b['workflows'] as $w) {
-            if ($w['legal_class'] !== 'commercial') {
-                throw new \RuntimeException('This editor manages commercial marketing; native service notifications retain their owner');
+            // Service notifications (transactional) are carried through unchanged in `base`; the editor manages
+            // marketing sequences only. compileEmailEditorDraftForDelivery() re-appends them (Shopify parity).
+            if (($w['legal_class'] ?? '') !== 'commercial') {
+                continue;
             }
             $steps = [];
             $next = $w['start_at'];
@@ -140,6 +142,9 @@ final class EmailTemplateAndSequenceDraftCompiler
                 throw new \RuntimeException('CSS resource URLs must use HTTPS');
             }
         }
+        // Runtime profile email/2 allows `{{ path | url | default: "https://…" }}` (agent packages use it for image
+        // fallbacks). Accept it as a complete URL variable when the default is itself a plain HTTPS URL.
+        $decoded = (string)preg_replace('~{{\s*([a-z][a-z0-9_.]*)\s*\|\s*url\s*\|\s*default\s*:\s*"https://[^"\s\\\\<>{}]+"\s*}}~i', '{{ $1 | url }}', $decoded);
         preg_match_all('~\b(?:href|src|background)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))~i', $decoded, $attributes, PREG_SET_ORDER);
         foreach ($attributes as $attribute) {
             $value = $attribute[1] ?: ($attribute[2] ?: ($attribute[3] ?? ''));
@@ -159,7 +164,26 @@ final class EmailTemplateAndSequenceDraftCompiler
         return "{{ store.name }}\n{{ store.postal_address }}\nUnsubscribe: {{ unsubscribe_url | url }}\nEmail preferences: {{ preferences_url | url }}";
     }
 
-    private static function compileEditableEmailTemplate(array $t): array
+    /** Public validation entry for one editable template (raw JSON editor, package library); returns the compiled template. */
+    public static function validateEditableEmailTemplate(array $t): array
+    {
+        return self::compileEditableEmailTemplate($t, ($t['legal_class'] ?? null) !== 'transactional');
+    }
+
+    /** Base workflows the editor does not manage (transactional service notifications), carried through unchanged. */
+    private static function passthroughTransactionalWorkflows(array $baseWorkflows, array $edited): array
+    {
+        $out = [];
+        foreach ($baseWorkflows as $w) {
+            if (is_array($w) && ($w['legal_class'] ?? '') === 'transactional' && !isset($edited[$w['workflow_id'] ?? ''])) {
+                $out[] = $w;
+            }
+        }
+        return $out;
+    }
+
+    /** $marketing=false (templates sent only by transactional workflows) skips the marketing unsubscribe footer. */
+    private static function compileEditableEmailTemplate(array $t, bool $marketing = true): array
     {
         $subject = self::validateEmailEditorText($t['subject'] ?? null, 150);
         if (!trim($subject) || preg_match('/[\r\n]/', $subject)) {
@@ -171,7 +195,7 @@ final class EmailTemplateAndSequenceDraftCompiler
             if (!$html || !trim($plain)) {
                 throw new \RuntimeException('HTML and plain text are required');
             }
-            foreach (['store.name','store.postal_address','unsubscribe_url','preferences_url'] as $v) {
+            foreach ($marketing ? ['store.name','store.postal_address','unsubscribe_url','preferences_url'] : [] as $v) {
                 if (!str_contains($plain, '{{ '.$v)) {
                     $plain .= "\n\n".self::buildEmailUnsubscribeFooterText();
                     break;
@@ -231,13 +255,33 @@ final class EmailTemplateAndSequenceDraftCompiler
 
     public static function compileEmailEditorDraftForDelivery(array $d): array
     {
-        if (($d['schema'] ?? '') !== 'agency-email-editor/v1' || empty($d['flows']) || !is_array($d['flows']) || count($d['flows']) > 30 || !is_array($d['templates'] ?? null) || !is_array($d['base']['workflows'] ?? null) || strlen((string)json_encode($d)) > 10000000) {
+        // Shopify requires at least one marketing flow. WordPress also accepts a draft with no marketing flows when its
+        // base carries at least one transactional workflow, so a transactional-only agent package imports and publishes.
+        $transactional = is_array($d['base']['workflows'] ?? null) ? self::passthroughTransactionalWorkflows($d['base']['workflows'], []) : [];
+        if (($d['schema'] ?? '') !== 'agency-email-editor/v1' || !is_array($d['flows'] ?? null) || (!$d['flows'] && !$transactional) || count($d['flows']) > 30 || !is_array($d['templates'] ?? null) || !is_array($d['base']['workflows'] ?? null) || strlen((string)json_encode($d)) > 10000000) {
             throw new \RuntimeException('Invalid email draft');
+        }
+        // Templates sent only by carried-through transactional workflows are service notifications: no marketing footer.
+        $flowIds = [];
+        $marketingEmails = [];
+        foreach ($d['flows'] as $f) {
+            $flowIds[is_array($f) && is_string($f['id'] ?? null) ? $f['id'] : ''] = true;
+            foreach (is_array($f['steps'] ?? null) ? $f['steps'] : [] as $step) {
+                $marketingEmails[is_array($step) && is_string($step['emailId'] ?? null) ? $step['emailId'] : ''] = true;
+            }
+        }
+        $serviceEmails = [];
+        foreach (self::passthroughTransactionalWorkflows($d['base']['workflows'], $flowIds) as $w) {
+            foreach ($w['steps'] ?? [] as $step) {
+                if (is_string($step['email_id'] ?? null) && !isset($marketingEmails[$step['email_id']])) {
+                    $serviceEmails[$step['email_id']] = true;
+                }
+            }
         }
         $emails = [];
         foreach ($d['templates'] as $id => $t) {
             self::validateEmailEditorIdentifier($id);
-            $emails[$id] = self::compileEditableEmailTemplate($t);
+            $emails[$id] = self::compileEditableEmailTemplate($t, !isset($serviceEmails[$id]));
         }
         if (count($emails) > 100) {
             throw new \RuntimeException('Too many templates');
@@ -254,8 +298,9 @@ final class EmailTemplateAndSequenceDraftCompiler
             if (!$base || ($base['legal_class'] ?? '') !== 'commercial') {
                 throw new \RuntimeException('Marketing workflows require a commercial definition');
             }
-            $scope = explode('.', $f['trigger'])[0];
-            $recovery = in_array($f['trigger'], ['cart.abandoned','checkout.abandoned'], true);
+            $rule = EmailWorkflowPackageValidator::TRIGGER_RULES[$f['trigger']];
+            $scope = $rule['scope'];
+            $recovery = $rule['entry_filter'];
             $total = 0;
             $last = false;
             $steps = [];
@@ -303,7 +348,7 @@ final class EmailTemplateAndSequenceDraftCompiler
             $vars = [];
             foreach ($base['variables'] ?? [] as $v) {
                 $prefix = explode('.', $v['path'])[0];
-                if (in_array($prefix, ['cart','checkout','order'], true) && $prefix !== $scope) {
+                if (in_array($prefix, ['cart','checkout','order','fulfillment','inventory','product'], true) && $prefix !== $scope) {
                     if (preg_match('/{{\s*'.preg_quote($v['path'], '/').'(?:\s|[|}])/', $displayed)) {
                         throw new \RuntimeException('Template variable '.$v['path'].' requires a compatible trigger');
                     }
@@ -321,13 +366,20 @@ final class EmailTemplateAndSequenceDraftCompiler
                     $vars[] = array_merge(['path' => $path,'type' => $type,'required' => $path !== 'customer.first_name'], $path === 'customer.first_name' ? ['fallback' => 'there'] : []);
                 }
             }
-            $w = array_merge($base, ['name' => $f['name'],'enabled' => $f['enabled'],'trigger' => ['event' => $f['trigger']],'entry' => $entry,'guard' => ['all' => [['fact' => 'consent.marketing_email','op' => 'eq','value' => true],['fact' => 'recipient.suppressed','op' => 'eq','value' => false]]],'suppression' => ['states' => ['unsubscribed','bounced','complained']],'exit_conditions' => $recovery ? [['id' => 'order_placed','when' => ['event_occurred' => ['event' => 'order.placed','since' => 'trigger_time','match' => ['customer.id' => '$customer.id']]],'outcome' => 'converted']] : [],'start_at' => $steps[0]['id'],'steps' => array_merge($steps, [['id' => 'end','type' => 'exit']]),'variables' => $vars,'status' => 'validated']);
+            // Keep the authored trigger (including a daily-derivation threshold) when the client did not change the event.
+            $trigger = ($base['trigger']['event'] ?? '') === $f['trigger'] ? $base['trigger'] : ['event' => $f['trigger']];
+            $defaultExit = [['id' => 'order_placed','when' => ['event_occurred' => ['event' => 'order.placed','since' => 'trigger_time','match' => ['customer.id' => '$customer.id']]],'outcome' => 'converted']];
+            $exits = $recovery ? $defaultExit : ($rule['order_exit'] && ($base['trigger']['event'] ?? '') === $f['trigger'] ? ($base['exit_conditions'] ?? []) : []);
+            $w = array_merge($base, ['name' => $f['name'],'enabled' => $f['enabled'],'trigger' => $trigger,'entry' => $entry,'guard' => ['all' => [['fact' => 'consent.marketing_email','op' => 'eq','value' => true],['fact' => 'recipient.suppressed','op' => 'eq','value' => false]]],'suppression' => ['states' => ['unsubscribed','bounced','complained']],'exit_conditions' => $exits,'start_at' => $steps[0]['id'],'steps' => array_merge($steps, [['id' => 'end','type' => 'exit']]),'variables' => $vars,'status' => 'validated']);
             if (isset($w['error_handling'])) {
                 $w['error_handling']['idempotency_key'] = '{workflow_id}:{step_id}:{'.$scope.'.id}';
             }
             $workflows[] = $w;
         }
-        $bundle = EmailWorkflowPackageValidator::validateEmailAutomationRuntimePackage(['schema' => 'agency-email-bundle/v1','workflows' => $workflows,'emails' => $emails,'delivery' => self::validateEmailSenderAndDeliverySettings($d['delivery'] ?? [])]);
+        $edited = array_fill_keys(array_column($workflows, 'workflow_id'), true);
+        array_push($workflows, ...self::passthroughTransactionalWorkflows($d['base']['workflows'], $edited));
+        $meta = isset($d['base']['meta']) && is_array($d['base']['meta']) ? ['meta' => $d['base']['meta']] : [];
+        $bundle = EmailWorkflowPackageValidator::validateEmailAutomationRuntimePackage(['schema' => 'agency-email-bundle/v1'] + $meta + ['workflows' => $workflows,'emails' => $emails,'delivery' => self::validateEmailSenderAndDeliverySettings($d['delivery'] ?? [])]);
         if (strlen((string)json_encode($bundle)) > 5000000) {
             throw new \RuntimeException('Published package must be under 5 MB');
         }
@@ -349,12 +401,13 @@ final class EmailTemplateAndSequenceDraftCompiler
             throw new \RuntimeException('Choose a template used in a workflow');
         }
         $delivery = self::validateEmailSenderAndDeliverySettings($doc['delivery'] ?? []);
-        $values = ['store.name' => $delivery['storeName'] ?: 'Your store','store.postal_address' => $delivery['postalAddress'] ?: '[Preview postal address]','store.url' => $delivery['storeUrl'] ?: 'https://example.org','customer.id' => 'preview_customer','customer.email' => 'preview@example.org','customer.first_name' => 'Sam','unsubscribe_url' => 'https://example.org/unsubscribe','preferences_url' => 'https://example.org/preferences'];
+        $sampleItem = ['title' => 'Sample product','variant_title' => 'Default','quantity' => '1','price' => '24.00','image_url' => 'https://example.org/preview.png','url' => 'https://example.org/products/sample'];
+        $values = ['store.currency' => 'USD','store.timezone' => 'UTC','store.name' => $delivery['storeName'] ?: 'Your store','store.postal_address' => $delivery['postalAddress'] ?: '[Preview postal address]','store.url' => $delivery['storeUrl'] ?: 'https://example.org','customer.id' => 'preview_customer','customer.email' => 'preview@example.org','customer.first_name' => 'Sam','unsubscribe_url' => 'https://example.org/unsubscribe','preferences_url' => 'https://example.org/preferences'];
         foreach ($w['variables'] ?? [] as $v) {
             if (!isset($values[$v['path']])) {
                 $values[$v['path']] = (
                     $v['fallback'] ?? match($v['type'] ?? 'string') {
-                        'url' => 'https://example.org/preview','number','money' => '1','date' => '2026-01-01T00:00:00Z',default => 'Preview'
+                        'url' => 'https://example.org/preview','number','money' => '1','date' => '2026-01-01T00:00:00Z','array' => [$sampleItem, $sampleItem],default => 'Preview'
                     }
                 );
             }

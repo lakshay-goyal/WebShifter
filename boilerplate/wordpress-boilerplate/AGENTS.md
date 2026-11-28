@@ -150,7 +150,9 @@ When the client scope includes email marketing, read `docs/email-runtime-profile
 
 ## Client-owned WhatsApp support
 
-When scope includes a WhatsApp chatbot or support inbox, read `docs/whatsapp-runtime-profile.md` before generating output with whatsapp_agent and `docs/whatsapp-automation.md` for activation. Use the client-owned Cloud API credential setup, persisted draft/published editor and signed webhook runtime. Preserve client dashboard edits, pinned live versions, human takeover, service-window checks and tenant isolation. Lookup/identity/action boundaries remain unavailable-to-human until a separately reviewed server adapter exists; never substitute fixture values or claim template approval. Real Meta delivery and platform installation require client acceptance evidence.
+When scope includes a WhatsApp chatbot or support inbox, read `docs/whatsapp-runtime-profile.md` before generating output with whatsapp_agent and `docs/whatsapp-automation.md` for activation. Use the client-owned Cloud API credential setup, persisted draft/published editor and signed webhook runtime. Preserve client dashboard edits, pinned live versions, human takeover, service-window checks and tenant isolation. The `order_status` lookup is a real WooCommerce adapter (`modules/whatsapp-automation/src/woocommerce-order-status-lookup.php`): it verifies the order number plus the phone or email on the order and is unavailable only when not configured. Other lookups and identity/action boundaries still hand off to a human until a separately reviewed server adapter exists; never substitute fixture values or claim template approval. Real Meta delivery and platform installation require client acceptance evidence.
+
+- Client setup for email, WhatsApp and Pinterest happens in the client's own admin under Agency Agents → Setup (module `modules/agency-agents/`, also built as the installable plugin). See `docs/client-setup.md`.
 
 ## Code navigation and naming
 

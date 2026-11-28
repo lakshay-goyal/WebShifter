@@ -21,6 +21,8 @@ import {
   verifyWhatsAppBusinessAccountCredentials,
   type WhatsAppBusinessAccountConnection,
 } from "./whatsapp-cloud-api-client.server";
+import { parseWhatsAppRuntimeSettingsForm } from "./whatsapp-runtime-settings-form";
+import { readAgencyChannelSecret } from "../agency-setup/agency-channel-settings.server";
 import {
   WhatsAppConversationRecordRepository,
   runWithExclusiveWhatsAppWorkerLock,
@@ -28,6 +30,8 @@ import {
 import {
   applyWhatsAppSupportInboxAction,
   disconnectWhatsAppBusinessAccount,
+  loadWhatsAppRuntimeSettings,
+  saveWhatsAppRuntimeSettings,
   eraseWhatsAppConversationAndHistory,
   publishSavedWhatsAppWorkflowDraft,
   queueReviewedWhatsAppTemplateCampaign,
@@ -107,6 +111,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
       messages,
       queries,
       locked: !!(await store.findRecordById("lock")),
+      runtimeSettings: await loadWhatsAppRuntimeSettings(store),
       connection: connection
         ? {
             active: connection.active,
@@ -142,9 +147,14 @@ export async function action({ request }: ActionFunctionArgs) {
     form = await request.formData();
   const intent = String(form.get("intent") ?? "");
   if (
-    ["connection", "verify", "subscribe", "disconnect", "recover"].includes(
-      intent,
-    )
+    [
+      "connection",
+      "verify",
+      "subscribe",
+      "disconnect",
+      "recover",
+      "runtime-settings",
+    ].includes(intent)
   )
     requireSettingsOwner(session);
   try {
@@ -252,8 +262,14 @@ export async function action({ request }: ActionFunctionArgs) {
         store,
         JSON.parse(source),
         String(form.get("etag") ?? ""),
+        file instanceof File && file.size > 0 ? { importedFrom: `upload:${file.name}` } : {},
       );
-    } else if (intent === "publish")
+    } else if (intent === "runtime-settings")
+      await saveWhatsAppRuntimeSettings(
+        store,
+        parseWhatsAppRuntimeSettingsForm(form),
+      );
+    else if (intent === "publish")
       await publishSavedWhatsAppWorkflowDraft(
         store,
         String(form.get("etag") ?? ""),
@@ -268,11 +284,12 @@ export async function action({ request }: ActionFunctionArgs) {
         );
       if (
         intent === "activate" &&
+        !(await readAgencyChannelSecret(session.shop, "scheduler", "schedulerSecret")) &&
         ((process.env.WHATSAPP_WORKER_SECRET ?? "").length < 24 ||
           process.env.WHATSAPP_SHOP !== session.shop)
       )
         throw new Error(
-          "Configure the worker secret, matching WHATSAPP_SHOP and scheduler",
+          "Generate the scheduler secret in Agents setup and schedule the WhatsApp worker first",
         );
       await setWhatsAppChatbotSendingEnabled(store, intent === "activate");
     } else if (intent === "disconnect") {

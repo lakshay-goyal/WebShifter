@@ -6,8 +6,19 @@ from pinterest_agent.domain_models.pinterest_launch_models import QualityFinding
 
 
 class CatalogQualityValidationService:
+    # Platform CDNs that serve the merchant's own uploaded product media.
+    PLATFORM_IMAGE_HOSTS = {"shopify": ("cdn.shopify.com",)}
+
     def __init__(self, maximum_age_hours: int):
         self.maximum_age_hours = maximum_age_hours
+
+    @classmethod
+    def approved_image_hosts(cls, merchant: MerchantProfile) -> set[str]:
+        return {
+            urlsplit(merchant.storefront_url).hostname,
+            *merchant.image_hosts,
+            *cls.PLATFORM_IMAGE_HOSTS.get(merchant.store_platform, ()),
+        }
 
     def inspect_catalog(
         self, merchant: MerchantProfile, catalog: CatalogSnapshot, now: datetime
@@ -26,7 +37,7 @@ class CatalogQualityValidationService:
                 )
             )
         store_host = urlsplit(merchant.storefront_url).hostname
-        image_hosts = {store_host, *merchant.image_hosts}
+        image_hosts = self.approved_image_hosts(merchant)
         for product in catalog.products:
             issues = []
             if urlsplit(product.product_url).hostname != store_host:

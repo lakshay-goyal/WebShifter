@@ -138,7 +138,7 @@ final class MarketingHistoryDashboardController
 
     private static function formatMarketingTimestamp(?int $at): string
     {
-        return $at ? gmdate('c', (int)($at / 1000)) : '—';
+        return $at ? CustomerMarketingReportQueries::formatInSiteTimezone((int)($at / 1000), 'Y-m-d H:i') : '—';
     }
 
     private static function formatElapsedEmailEngagementTime(?float $seconds): string
@@ -160,17 +160,17 @@ final class MarketingHistoryDashboardController
         $campaigns = $r->summarizeEmailWorkflowEngagement($f);
         $wa = $r->summarizeWhatsAppSelectionsAndPaths($f);
         $store = $r->store;
-        echo '<div class="wrap"><h1>Customer marketing history</h1><p>Email engagement and WhatsApp selections. Dates use UTC. Opens/clicks are observed events and may include automated activity.</p>';
+        echo '<div class="wrap"><h1>Customer marketing history</h1><p>Email engagement and WhatsApp selections. Dates use the site timezone ('.esc_html(CustomerMarketingReportQueries::siteTimezone()->getName()).'). Opens/clicks are observed events and may include automated activity.</p>';
         $notice = get_transient('agency_marketing_notice_'.get_current_user_id());
         delete_transient('agency_marketing_notice_'.get_current_user_id());
         if ($notice) {
             echo '<p role="status">'.esc_html($notice).'</p>';
         }
-        echo '<form method="get"><input type="hidden" name="page" value="agency-marketing"><label>From <input type="date" name="from" value="'.esc_attr(gmdate('Y-m-d', (int)($f['from'] / 1000))).'"></label> <label>To <input type="date" name="to" value="'.esc_attr(gmdate('Y-m-d', (int)($f['to'] / 1000))).'"></label> <label>Customer user ID <input name="customer" value="'.esc_attr($f['customer']).'"></label> <label>Workflow ID <input name="workflow" value="'.esc_attr($f['workflow']).'"></label> <button class="button">Filter</button></form>';
-        if (!(string)agency_setting('marketing-data', 'webhook_secret', '')) {
+        echo '<form method="get"><input type="hidden" name="page" value="agency-marketing"><label>From <input type="date" name="from" value="'.esc_attr(CustomerMarketingReportQueries::formatInSiteTimezone((int)($f['from'] / 1000), 'Y-m-d')).'"></label> <label>To <input type="date" name="to" value="'.esc_attr(CustomerMarketingReportQueries::formatInSiteTimezone((int)($f['to'] / 1000), 'Y-m-d')).'"></label> <label>Customer user ID <input name="customer" value="'.esc_attr($f['customer']).'"></label> <label>Workflow ID <input name="workflow" value="'.esc_attr($f['workflow']).'"></label> <button class="button">Filter</button></form>';
+        if (!(string)EmailMessageHistoryLedger::readMarketingSetting('webhook_secret', '')) {
             echo '<p role="status">Email event collection needs a Resend webhook signing secret and provider setup. SMTP history remains available.</p>';
         }
-        $params = ['action' => 'agency_marketing_export','from' => gmdate('Y-m-d', (int)($f['from'] / 1000)),'to' => gmdate('Y-m-d', (int)($f['to'] / 1000)),'customer' => $f['customer'],'workflow' => $f['workflow']];
+        $params = ['action' => 'agency_marketing_export','from' => CustomerMarketingReportQueries::formatInSiteTimezone((int)($f['from'] / 1000), 'Y-m-d'),'to' => CustomerMarketingReportQueries::formatInSiteTimezone((int)($f['to'] / 1000), 'Y-m-d'),'customer' => $f['customer'],'workflow' => $f['workflow']];
         echo '<p><a href="'.esc_url(wp_nonce_url(add_query_arg($params, admin_url('admin-post.php')), 'agency_marketing_export')).'">Export all matching messages and events</a></p>';
         echo '<h2>Email customer history</h2><div style="overflow-x:auto"><table class="widefat striped"><caption>50 messages per page</caption><thead><tr>';
         foreach (['Customer','Workflow / template','Subject / status','Sent','First observed open','Without observed open','Clicks'] as $h) {

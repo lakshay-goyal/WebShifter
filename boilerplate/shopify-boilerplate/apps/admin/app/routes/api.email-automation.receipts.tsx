@@ -4,11 +4,20 @@ import type { ActionFunctionArgs } from "react-router";
 import { EmailMessageHistoryLedger } from "../features/marketing-history/email-message-history-ledger.server";
 import { parseResendEmailEngagementEvent } from "../features/marketing-history/email-engagement-event-processing";
 import { verifyResendWebhookSignatureAndTimestamp } from "../features/marketing-history/resend-webhook-signature-verification.server";
+import { getEmailDeliveryCredentials } from "../features/email-marketing/email-runtime-settings.server";
+import { SHOPIFY_SHOP_DOMAIN } from "../features/agency-setup/agency-worker-authorization.server";
+import { recordEmailEngagementTelemetry } from "../features/agent-telemetry/agent-telemetry-instrumentation.server";
+/**
+ * Resend webhook. The client registers `/api/email-automation/receipts?shop=<shop>` with that shop's signing
+ * secret (setup wizard). Without ?shop the env EMAIL_AUTOMATION_SHOP and EMAIL_AUTOMATION_WEBHOOK_SECRET apply.
+ */
 export async function action({ request }: ActionFunctionArgs) {
-  const secret = process.env.EMAIL_AUTOMATION_WEBHOOK_SECRET || "",
-    shop = process.env.EMAIL_AUTOMATION_SHOP || "";
-  if (!shop || !secret || request.method !== "POST")
+  const requested = new URL(request.url).searchParams.get("shop") || "";
+  const shop = requested || process.env.EMAIL_AUTOMATION_SHOP || "";
+  if (!SHOPIFY_SHOP_DOMAIN.test(shop) || request.method !== "POST")
     return new Response(null, { status: 503 });
+  const secret = (await getEmailDeliveryCredentials(shop)).webhookSecret;
+  if (!secret) return new Response(null, { status: 503 });
   if (Number(request.headers.get("content-length") || 0) > 1_000_000)
     return new Response(null, { status: 413 });
   const raw = await request.text();
@@ -27,10 +36,12 @@ export async function action({ request }: ActionFunctionArgs) {
       input,
       request.headers.get("svix-id")!,
     );
-    if (event)
+    if (event) {
       await new EmailMessageHistoryLedger(shop).recordEmailEngagementEvent(
         event,
       );
+      await recordEmailEngagementTelemetry(shop, event);
+    }
     return new Response(null, { status: 204 });
   } catch (error) {
     if (

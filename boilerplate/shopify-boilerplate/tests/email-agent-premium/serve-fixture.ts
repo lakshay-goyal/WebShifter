@@ -1,3 +1,4 @@
+import { shopifyServerMock } from "../support/shopify-server-mock";
 /** Local-only synthetic browser proof using the real route/controller and Python API. */
 import { mock } from "bun:test";
 import { mkdtempSync, readFileSync } from "node:fs";
@@ -19,7 +20,7 @@ Object.assign(process.env, {
     snapshot_token_env:"FIXTURE_PREMIUM_SOURCE",worker_token_env:"FIXTURE_PREMIUM_WORKER",
     ledger_complete:true,tracking_state:"enabled"}}),
 });
-mock.module("../../apps/admin/app/shopify.server",()=>({authenticate:{admin:async()=>({session:{
+mock.module("../../apps/admin/app/shopify.server", () => shopifyServerMock({authenticate:{admin:async()=>({session:{
   shop:"one.myshopify.com",isOnline:true,onlineAccessInfo:{associated_user:{account_owner:true,id:123}}
 }})}}));
 const {default:db} = await import("../../apps/admin/app/db.server");

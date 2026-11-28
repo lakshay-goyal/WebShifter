@@ -1,0 +1,1119 @@
+{
+  "version": "1.0.0",
+  "profile": {
+    "name": "Northstar Demo (fictional)",
+    "languages": [
+      "en",
+      "hi"
+    ],
+    "default_language": "en",
+    "facts": [
+      {
+        "id": "contact",
+        "text": "support@northstar.example",
+        "status": "confirmed"
+      },
+      {
+        "id": "recovery",
+        "text": "Open the app sign-in page and choose Reset password. Use the secure email link; never share your password or verification code in chat.",
+        "status": "confirmed"
+      },
+      {
+        "id": "app_steps",
+        "text": "Update the Northstar app, restart it, then retry. If the error remains, describe the screen and error text without sharing personal details.",
+        "status": "confirmed"
+      },
+      {
+        "id": "billing_policy",
+        "text": "Payment disputes and duplicate charges are reviewed by the support team. Do not share card details in chat.",
+        "status": "confirmed"
+      },
+      {
+        "id": "returns_policy",
+        "text": "For this fictional demo, return requests for unused physical goods can be reviewed within 14 days of delivery. Support confirms eligibility before approval.",
+        "status": "confirmed"
+      },
+      {
+        "id": "faq_policy",
+        "text": "Northstar is a fictional demo store with a companion order-management app.",
+        "status": "confirmed"
+      },
+      {
+        "id": "privacy_policy",
+        "text": "For this fictional demo, privacy and deletion requests are reviewed by support at support@northstar.example.",
+        "status": "confirmed"
+      }
+    ]
+  },
+  "graph": {
+    "version": "1.0.0",
+    "entry": "main",
+    "handlers": {
+      "menu": "main",
+      "human": "human",
+      "stop": "stop",
+      "unknown": "unknown",
+      "timeout": "timeout",
+      "expired": "expired",
+      "after_hours": "after_hours",
+      "unsupported": "unsupported"
+    },
+    "keywords": {
+      "menu": [
+        "menu",
+        "मेनू"
+      ],
+      "human": [
+        "human",
+        "agent",
+        "इंसान"
+      ],
+      "stop": [
+        "stop",
+        "बंद"
+      ]
+    },
+    "nodes": [
+      {
+        "id": "main",
+        "type": "menu",
+        "message_id": "main",
+        "options": [
+          {
+            "id": "account",
+            "to": "account_menu"
+          },
+          {
+            "id": "order",
+            "to": "order_reference"
+          },
+          {
+            "id": "billing",
+            "to": "billing_menu"
+          },
+          {
+            "id": "returns",
+            "to": "returns_menu"
+          },
+          {
+            "id": "faq",
+            "to": "faq"
+          },
+          {
+            "id": "privacy",
+            "to": "privacy_menu"
+          },
+          {
+            "id": "language",
+            "to": "language"
+          },
+          {
+            "id": "help",
+            "to": "human"
+          },
+          {
+            "id": "done",
+            "to": "closed"
+          }
+        ]
+      },
+      {
+        "id": "language",
+        "type": "menu",
+        "message_id": "language",
+        "options": [
+          {
+            "id": "en",
+            "to": "main",
+            "locale": "en"
+          },
+          {
+            "id": "hi",
+            "to": "main",
+            "locale": "hi"
+          }
+        ]
+      },
+      {
+        "id": "account_menu",
+        "type": "menu",
+        "message_id": "account_menu",
+        "options": [
+          {
+            "id": "recovery",
+            "to": "recovery"
+          },
+          {
+            "id": "app",
+            "to": "app_steps"
+          },
+          {
+            "id": "menu",
+            "to": "main"
+          }
+        ]
+      },
+      {
+        "id": "recovery",
+        "type": "message",
+        "message_id": "recovery",
+        "next": "resolution"
+      },
+      {
+        "id": "app_steps",
+        "type": "message",
+        "message_id": "app_steps",
+        "next": "resolution"
+      },
+      {
+        "id": "order_reference",
+        "type": "input",
+        "message_id": "order_reference",
+        "capture": {
+          "field": "order_reference",
+          "validation": "reference",
+          "max_length": 80
+        },
+        "next": "order_status",
+        "max_attempts": 2,
+        "outcomes": {
+          "invalid": "order_reference",
+          "exhausted": "human"
+        }
+      },
+      {
+        "id": "order_status",
+        "type": "lookup",
+        "capability": "order_status",
+        "lookup": "order_status",
+        "inputs": {
+          "order_number": "order_reference"
+        },
+        "outcomes": {
+          "found": "order_result",
+          "not_found": "order_not_found",
+          "error": "human",
+          "unavailable": "human"
+        }
+      },
+      {
+        "id": "order_result",
+        "type": "message",
+        "message_id": "order_result",
+        "next": "resolution"
+      },
+      {
+        "id": "order_not_found",
+        "type": "message",
+        "message_id": "order_not_found",
+        "next": "human"
+      },
+      {
+        "id": "billing_menu",
+        "type": "menu",
+        "message_id": "billing_menu",
+        "options": [
+          {
+            "id": "policy",
+            "to": "billing_policy"
+          },
+          {
+            "id": "dispute",
+            "to": "human"
+          },
+          {
+            "id": "menu",
+            "to": "main"
+          }
+        ]
+      },
+      {
+        "id": "billing_policy",
+        "type": "message",
+        "message_id": "billing_policy",
+        "next": "resolution"
+      },
+      {
+        "id": "returns_menu",
+        "type": "menu",
+        "message_id": "returns_menu",
+        "options": [
+          {
+            "id": "policy",
+            "to": "returns_policy"
+          },
+          {
+            "id": "request",
+            "to": "return_reference"
+          },
+          {
+            "id": "menu",
+            "to": "main"
+          }
+        ]
+      },
+      {
+        "id": "returns_policy",
+        "type": "message",
+        "message_id": "returns_policy",
+        "next": "resolution"
+      },
+      {
+        "id": "return_reference",
+        "type": "input",
+        "message_id": "return_reference",
+        "capture": {
+          "field": "return_reference",
+          "validation": "reference",
+          "max_length": 80
+        },
+        "next": "human",
+        "max_attempts": 2,
+        "outcomes": {
+          "invalid": "return_reference",
+          "exhausted": "human"
+        }
+      },
+      {
+        "id": "faq",
+        "type": "message",
+        "message_id": "faq",
+        "next": "resolution"
+      },
+      {
+        "id": "privacy_menu",
+        "type": "menu",
+        "message_id": "privacy_menu",
+        "options": [
+          {
+            "id": "policy",
+            "to": "privacy_policy"
+          },
+          {
+            "id": "erase",
+            "to": "human"
+          },
+          {
+            "id": "menu",
+            "to": "main"
+          }
+        ]
+      },
+      {
+        "id": "privacy_policy",
+        "type": "message",
+        "message_id": "privacy_policy",
+        "next": "resolution"
+      },
+      {
+        "id": "resolution",
+        "type": "menu",
+        "message_id": "resolution",
+        "options": [
+          {
+            "id": "yes",
+            "to": "closed"
+          },
+          {
+            "id": "no",
+            "to": "issue_summary"
+          },
+          {
+            "id": "menu",
+            "to": "main"
+          }
+        ]
+      },
+      {
+        "id": "issue_summary",
+        "type": "input",
+        "message_id": "issue_summary",
+        "capture": {
+          "field": "issue_summary",
+          "validation": "short_text",
+          "max_length": 300
+        },
+        "next": "human",
+        "max_attempts": 2,
+        "outcomes": {
+          "invalid": "issue_summary",
+          "exhausted": "human"
+        }
+      },
+      {
+        "id": "human",
+        "type": "handoff",
+        "message_id": "human"
+      },
+      {
+        "id": "after_hours",
+        "type": "handoff",
+        "message_id": "after_hours"
+      },
+      {
+        "id": "unknown",
+        "type": "menu",
+        "message_id": "unknown",
+        "options": [
+          {
+            "id": "menu",
+            "to": "main"
+          },
+          {
+            "id": "human",
+            "to": "human"
+          },
+          {
+            "id": "done",
+            "to": "closed"
+          }
+        ]
+      },
+      {
+        "id": "unsupported",
+        "type": "message",
+        "message_id": "unsupported",
+        "next": "unknown"
+      },
+      {
+        "id": "timeout",
+        "type": "end",
+        "message_id": "timeout"
+      },
+      {
+        "id": "expired",
+        "type": "end",
+        "message_id": "expired"
+      },
+      {
+        "id": "stop",
+        "type": "end",
+        "message_id": "stop"
+      },
+      {
+        "id": "closed",
+        "type": "end",
+        "message_id": "closed"
+      }
+    ],
+    "max_auto_steps": 30
+  },
+  "messages": [
+    {
+      "id": "main",
+      "locale": "en",
+      "kind": "list",
+      "body": "Welcome to Northstar support. Choose a topic. You can type MENU, HUMAN or STOP at any time.",
+      "labels": {
+        "account": "App/account help",
+        "order": "Track order",
+        "billing": "Payment help",
+        "returns": "Returns",
+        "faq": "About us",
+        "privacy": "Privacy",
+        "help": "Talk to a person",
+        "language": "Language / भाषा",
+        "done": "Finish"
+      },
+      "variables": [],
+      "fact_ids": [],
+      "list_button": "Choose a topic"
+    },
+    {
+      "id": "language",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "Choose your language.",
+      "labels": {
+        "en": "English",
+        "hi": "हिन्दी"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "main",
+      "locale": "hi",
+      "kind": "list",
+      "body": "नॉर्थस्टार सहायता में आपका स्वागत है। विषय चुनें। कभी भी मेनू, इंसान या बंद लिखें।",
+      "labels": {
+        "account": "ऐप और खाता",
+        "order": "ऑर्डर की स्थिति",
+        "billing": "भुगतान सहायता",
+        "returns": "वापसी",
+        "faq": "हमारे बारे में",
+        "privacy": "गोपनीयता",
+        "help": "व्यक्ति से बात",
+        "language": "भाषा / Language",
+        "done": "समाप्त"
+      },
+      "variables": [],
+      "fact_ids": [],
+      "list_button": "विषय चुनें"
+    },
+    {
+      "id": "language",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "अपनी भाषा चुनें।",
+      "labels": {
+        "en": "English",
+        "hi": "हिन्दी"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "account_menu",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "What do you need help with?",
+      "labels": {
+        "recovery": "Reset password",
+        "app": "App issue",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "account_menu",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "आपको किसमें सहायता चाहिए?",
+      "labels": {
+        "recovery": "पासवर्ड रीसेट",
+        "app": "ऐप की समस्या",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "recovery",
+      "locale": "en",
+      "kind": "text",
+      "body": "Open the app sign-in page and choose Reset password. Use the secure email link; never share your password or verification code in chat.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "recovery",
+      "locale": "hi",
+      "kind": "text",
+      "body": "ऐप के साइन-इन पेज पर Reset password चुनें और ईमेल में मिला सुरक्षित लिंक खोलें। पासवर्ड या सत्यापन कोड चैट में साझा न करें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "app_steps",
+      "locale": "en",
+      "kind": "text",
+      "body": "Update the Northstar app, restart it, then retry. If the error remains, describe the screen and error text without sharing personal details.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "app_steps"
+      ]
+    },
+    {
+      "id": "app_steps",
+      "locale": "hi",
+      "kind": "text",
+      "body": "नॉर्थस्टार ऐप अपडेट करें, दोबारा शुरू करें और फिर प्रयास करें। समस्या रहे तो निजी जानकारी हटाकर स्क्रीन और त्रुटि का विवरण दें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "app_steps"
+      ]
+    },
+    {
+      "id": "order_reference",
+      "locale": "en",
+      "kind": "text",
+      "body": "Send your order number only, for example DEMO-100. We check it against the phone number on the order. Do not send passwords or codes.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "order_reference",
+      "locale": "hi",
+      "kind": "text",
+      "body": "केवल अपना ऑर्डर नंबर भेजें, जैसे DEMO-100. हम इसे ऑर्डर पर दर्ज फ़ोन नंबर से मिलाते हैं। पासवर्ड या कोड न भेजें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "order_result",
+      "locale": "en",
+      "kind": "text",
+      "body": "Order {{number}}: {{status}}, {{fulfillment}}. Details: {{tracking}}",
+      "labels": {},
+      "variables": [
+        {
+          "name": "number",
+          "source": "runtime",
+          "runtime_key": "order.number",
+          "example": "#DEMO-100",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "status",
+          "source": "runtime",
+          "runtime_key": "order.status",
+          "example": "paid",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "fulfillment",
+          "source": "runtime",
+          "runtime_key": "order.fulfillment_status",
+          "example": "unfulfilled",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "tracking",
+          "source": "runtime",
+          "runtime_key": "order.tracking_url",
+          "example": "https://example.invalid/track",
+          "max_length": 300,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": []
+    },
+    {
+      "id": "order_not_found",
+      "locale": "en",
+      "kind": "text",
+      "body": "We could not match that order number to this WhatsApp number. A person will check it for you.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "order_result",
+      "locale": "hi",
+      "kind": "text",
+      "body": "ऑर्डर {{number}}: {{status}}, {{fulfillment}}. विवरण: {{tracking}}",
+      "labels": {},
+      "variables": [
+        {
+          "name": "number",
+          "source": "runtime",
+          "runtime_key": "order.number",
+          "example": "#DEMO-100",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "status",
+          "source": "runtime",
+          "runtime_key": "order.status",
+          "example": "paid",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "fulfillment",
+          "source": "runtime",
+          "runtime_key": "order.fulfillment_status",
+          "example": "unfulfilled",
+          "max_length": 40,
+          "sensitive": false
+        },
+        {
+          "name": "tracking",
+          "source": "runtime",
+          "runtime_key": "order.tracking_url",
+          "example": "https://example.invalid/track",
+          "max_length": 300,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": []
+    },
+    {
+      "id": "order_not_found",
+      "locale": "hi",
+      "kind": "text",
+      "body": "हम उस ऑर्डर नंबर को इस व्हाट्सऐप नंबर से नहीं मिला सके। एक व्यक्ति इसकी जाँच करेगा।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "billing_menu",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "Choose a payment topic.",
+      "labels": {
+        "policy": "Payment guidance",
+        "dispute": "Charge dispute",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "billing_menu",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "भुगतान का विषय चुनें।",
+      "labels": {
+        "policy": "भुगतान जानकारी",
+        "dispute": "भुगतान विवाद",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "billing_policy",
+      "locale": "en",
+      "kind": "text",
+      "body": "Payment disputes and duplicate charges are reviewed by the support team. Do not share card details in chat.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "billing_policy"
+      ]
+    },
+    {
+      "id": "billing_policy",
+      "locale": "hi",
+      "kind": "text",
+      "body": "भुगतान विवाद और दोहरे शुल्क की जाँच सहायता टीम करती है। कार्ड विवरण चैट में साझा न करें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "billing_policy"
+      ]
+    },
+    {
+      "id": "returns_menu",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "What would you like to do? A request is not an approved return.",
+      "labels": {
+        "policy": "Return policy",
+        "request": "Request a return",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "returns_menu",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "आप क्या करना चाहेंगे? अनुरोध का अर्थ स्वीकृत वापसी नहीं है।",
+      "labels": {
+        "policy": "वापसी नीति",
+        "request": "वापसी अनुरोध",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "returns_policy",
+      "locale": "en",
+      "kind": "text",
+      "body": "For this fictional demo, return requests for unused physical goods can be reviewed within 14 days of delivery. Support confirms eligibility before approval.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "returns_policy"
+      ]
+    },
+    {
+      "id": "returns_policy",
+      "locale": "hi",
+      "kind": "text",
+      "body": "इस काल्पनिक डेमो में, अप्रयुक्त भौतिक सामान के वापसी अनुरोध की समीक्षा डिलीवरी के 14 दिनों के भीतर की जा सकती है। सहायता टीम पात्रता की पुष्टि करेगी।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "returns_policy"
+      ]
+    },
+    {
+      "id": "return_reference",
+      "locale": "en",
+      "kind": "text",
+      "body": "Enter the order reference for a human to review. This does not approve a return.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "return_reference",
+      "locale": "hi",
+      "kind": "text",
+      "body": "समीक्षा के लिए ऑर्डर संदर्भ लिखें। इससे वापसी स्वीकृत नहीं होती।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "faq",
+      "locale": "en",
+      "kind": "text",
+      "body": "Northstar is a fictional demo store with a companion order-management app.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "faq_policy"
+      ]
+    },
+    {
+      "id": "faq",
+      "locale": "hi",
+      "kind": "text",
+      "body": "नॉर्थस्टार एक काल्पनिक डेमो स्टोर है जिसके साथ ऑर्डर प्रबंधन ऐप है।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "faq_policy"
+      ]
+    },
+    {
+      "id": "privacy_menu",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "Choose a privacy topic.",
+      "labels": {
+        "policy": "Privacy information",
+        "erase": "Deletion request",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "privacy_menu",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "गोपनीयता का विषय चुनें।",
+      "labels": {
+        "policy": "गोपनीयता जानकारी",
+        "erase": "डेटा हटाने का अनुरोध",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "privacy_policy",
+      "locale": "en",
+      "kind": "text",
+      "body": "For this fictional demo, privacy and deletion requests are reviewed by support at support@northstar.example.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "privacy_policy"
+      ]
+    },
+    {
+      "id": "privacy_policy",
+      "locale": "hi",
+      "kind": "text",
+      "body": "इस काल्पनिक डेमो में गोपनीयता और डेटा हटाने के अनुरोध की समीक्षा support@northstar.example पर सहायता टीम करती है।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": [
+        "privacy_policy"
+      ]
+    },
+    {
+      "id": "resolution",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "Did this resolve your question?",
+      "labels": {
+        "yes": "Yes, finish",
+        "no": "Still need help",
+        "menu": "Main menu"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "resolution",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "क्या आपका प्रश्न हल हुआ?",
+      "labels": {
+        "yes": "हाँ, समाप्त",
+        "no": "अभी सहायता चाहिए",
+        "menu": "मुख्य मेनू"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "issue_summary",
+      "locale": "en",
+      "kind": "text",
+      "body": "Describe the issue briefly without passwords, codes, payment or personal details. A person will review it.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "issue_summary",
+      "locale": "hi",
+      "kind": "text",
+      "body": "पासवर्ड, कोड, भुगतान या निजी जानकारी के बिना समस्या संक्षेप में लिखें। एक व्यक्ति इसकी समीक्षा करेगा।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "human",
+      "locale": "en",
+      "kind": "text",
+      "body": "This needs a person to review. Contact {{support_contact}} for help.",
+      "labels": {},
+      "variables": [
+        {
+          "name": "support_contact",
+          "source": "fact",
+          "fact_id": "contact",
+          "example": "support@northstar.example",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": [
+        "contact"
+      ]
+    },
+    {
+      "id": "human",
+      "locale": "hi",
+      "kind": "text",
+      "body": "इसके लिए व्यक्ति की समीक्षा आवश्यक है। सहायता के लिए {{support_contact}} पर संपर्क करें।",
+      "labels": {},
+      "variables": [
+        {
+          "name": "support_contact",
+          "source": "fact",
+          "fact_id": "contact",
+          "example": "support@northstar.example",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": [
+        "contact"
+      ]
+    },
+    {
+      "id": "after_hours",
+      "locale": "en",
+      "kind": "text",
+      "body": "This needs a person. Contact {{support_contact}}. No response time is confirmed.",
+      "labels": {},
+      "variables": [
+        {
+          "name": "support_contact",
+          "source": "fact",
+          "fact_id": "contact",
+          "example": "support@northstar.example",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": [
+        "contact"
+      ]
+    },
+    {
+      "id": "after_hours",
+      "locale": "hi",
+      "kind": "text",
+      "body": "व्यक्ति की सहायता आवश्यक है। {{support_contact}} पर संपर्क करें। उत्तर का समय निश्चित नहीं है।",
+      "labels": {},
+      "variables": [
+        {
+          "name": "support_contact",
+          "source": "fact",
+          "fact_id": "contact",
+          "example": "support@northstar.example",
+          "max_length": 80,
+          "sensitive": false
+        }
+      ],
+      "fact_ids": [
+        "contact"
+      ]
+    },
+    {
+      "id": "unknown",
+      "locale": "en",
+      "kind": "buttons",
+      "body": "I could not match that reply. Choose an option or ask a person.",
+      "labels": {
+        "menu": "Main menu",
+        "human": "Human support",
+        "done": "Finish"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "unknown",
+      "locale": "hi",
+      "kind": "buttons",
+      "body": "मैं उत्तर समझ नहीं पाया। विकल्प चुनें या व्यक्ति से सहायता लें।",
+      "labels": {
+        "menu": "मुख्य मेनू",
+        "human": "व्यक्ति की सहायता",
+        "done": "समाप्त"
+      },
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "unsupported",
+      "locale": "en",
+      "kind": "text",
+      "body": "This chatbot cannot interpret that media. Please choose a topic or ask a person.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "unsupported",
+      "locale": "hi",
+      "kind": "text",
+      "body": "यह चैटबॉट इस मीडिया को समझ नहीं सकता। विषय चुनें या व्यक्ति से सहायता लें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "timeout",
+      "locale": "en",
+      "kind": "text",
+      "body": "This session has paused. Send a new message when you need help.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "timeout",
+      "locale": "hi",
+      "kind": "text",
+      "body": "सत्र रुक गया है। सहायता के लिए नया संदेश भेजें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "expired",
+      "locale": "en",
+      "kind": "text",
+      "body": "Internal expired-window marker; this message is never sent.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "expired",
+      "locale": "hi",
+      "kind": "text",
+      "body": "आंतरिक समाप्त-सत्र संकेत; यह संदेश भेजा नहीं जाता।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "stop",
+      "locale": "en",
+      "kind": "text",
+      "body": "You have opted out. Automated messages are stopped. Reply START to receive messages again.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "stop",
+      "locale": "hi",
+      "kind": "text",
+      "body": "आपने सदस्यता छोड़ दी है। स्वचालित संदेश बंद हैं। फिर से संदेश पाने के लिए START भेजें।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "closed",
+      "locale": "en",
+      "kind": "text",
+      "body": "Thank you. This support conversation is closed.",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    },
+    {
+      "id": "closed",
+      "locale": "hi",
+      "kind": "text",
+      "body": "धन्यवाद। सहायता वार्तालाप समाप्त है।",
+      "labels": {},
+      "variables": [],
+      "fact_ids": []
+    }
+  ],
+  "templates": [
+    {
+      "id": "support_update",
+      "locale": "en",
+      "name": "support_update",
+      "category": "UTILITY",
+      "purpose": "Proposed support-case update; only after a real update and separate template approval/eligibility checks",
+      "body": "An update is available for your support request. Reply to continue.",
+      "variables": [],
+      "fact_ids": [],
+      "provider_status": "draft",
+      "consent_required": true,
+      "resume_node": "main"
+    },
+    {
+      "id": "support_update",
+      "locale": "hi",
+      "name": "support_update",
+      "category": "UTILITY",
+      "purpose": "Proposed support-case update; only after a real update and separate template approval/eligibility checks",
+      "body": "आपके सहायता अनुरोध पर नई जानकारी है। जारी रखने के लिए उत्तर दें।",
+      "variables": [],
+      "fact_ids": [],
+      "provider_status": "draft",
+      "consent_required": true,
+      "resume_node": "main"
+    }
+  ],
+  "meta": {
+    "tenant": "northstar-demo",
+    "package_revision": "sha256:180a82f4b57422ce62e95bba29d81d38e20fdc87fcfb1d91b0cbc5f385d5a023",
+    "agent": {
+      "name": "whatsapp_agent",
+      "version": "2.0.0"
+    },
+    "generated_at": "2026-11-28T13:12:04.347Z",
+    "runtime_profile": "whatsapp/2"
+  }
+}

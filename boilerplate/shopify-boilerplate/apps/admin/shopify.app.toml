@@ -13,7 +13,9 @@ redirect_urls = ["https://example.com/auth/callback"]
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 # Start with catalog reads; add writes/orders/customers only for implemented modules.
-scopes = "read_products,read_metaobjects,write_metaobjects,read_metaobject_definitions,write_metaobject_definitions"
+# read_customers/read_orders/read_fulfillments/read_inventory: email automation webhooks, consent and purchase checks
+# (read_orders is also used by WhatsApp order-status lookups). Win-back beyond 60 days needs read_all_orders approval.
+scopes = "read_products,read_metaobjects,write_metaobjects,read_metaobject_definitions,write_metaobject_definitions,read_customers,read_orders,read_fulfillments,read_inventory"
 
 [webhooks]
 api_version = "2026-10"
@@ -27,6 +29,28 @@ api_version = "2026-10"
   [[webhooks.subscriptions]]
   topics = [ "app/scopes_update" ]
   uri = "/webhooks/app/scopes_update"
+
+  # Email automation (runtime profile email/2). Handled by app/routes/webhooks.<topic>.tsx.
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/orders/create"
+  topics = ["orders/create"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers/create"
+  topics = ["customers/create"]
+
+  # Email marketing consent changes arrive as customers/update.
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers/update"
+  topics = ["customers/update"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/fulfillments/create"
+  topics = ["fulfillments/create"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/inventory_levels/update"
+  topics = ["inventory_levels/update"]
 
   # Mandatory compliance topics for public apps.
   # See: https://shopify.dev/docs/apps/build/privacy-law-compliance

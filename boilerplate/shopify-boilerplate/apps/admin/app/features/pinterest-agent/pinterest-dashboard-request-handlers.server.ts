@@ -1,7 +1,10 @@
 import { PinterestPortableHandoffArchive } from "./pinterest-portable-handoff-archive.server";
 /** Verified online identity, owner-only mutations, same-origin forms and persistent opt-in. */
 import { randomUUID } from "node:crypto";
-import { PinterestStoreCatalogFeed } from "./pinterest-store-catalog-feed.server";
+import {
+  normalizePinterestStorefrontBaseUrl,
+  PinterestStoreCatalogFeed,
+} from "./pinterest-store-catalog-feed.server";
 import {
   data,
   type LoaderFunctionArgs,
@@ -35,7 +38,7 @@ export function createPinterestDashboardHandlers(profile: PinterestProfile) {
         remote: any = null,
         message = "";
       try {
-        const connection = new PinterestConnectionFactory().resolve(
+        const connection = await new PinterestConnectionFactory().resolveForShop(
           session.shop,
           profile,
         );
@@ -108,6 +111,11 @@ export function createPinterestDashboardHandlers(profile: PinterestProfile) {
           const preview = await new PinterestStoreCatalogFeed(
             admin,
             await workspace.evidence(),
+            undefined,
+            {
+              storefrontBaseUrl: (await workspace.settings(profile))
+                .storefrontBaseUrl,
+            },
           ).collect("local-preview");
           await workspace.records.saveRecord(
             "pinterest:catalog-preview",
@@ -223,12 +231,15 @@ export function createPinterestDashboardHandlers(profile: PinterestProfile) {
             result: null,
           });
         }
-        const connection = new PinterestConnectionFactory().require(
+        const connection = await new PinterestConnectionFactory().requireForShop(
           session.shop,
           profile,
         );
         const api = new PinterestAgentApiClient(connection);
         if (fields.operation === "activation") {
+          const storefrontBaseUrl = normalizePinterestStorefrontBaseUrl(
+            fields.storefrontBaseUrl,
+          );
           if (fields.enabled !== "yes")
             await api.command(
               "pause",
@@ -241,6 +252,7 @@ export function createPinterestDashboardHandlers(profile: PinterestProfile) {
             enabled: fields.enabled === "yes",
             automaticReviews:
               profile === "premium" && fields.automaticReviews === "yes",
+            ...(profile === "launch" ? { storefrontBaseUrl } : {}),
           });
           return data({
             message:

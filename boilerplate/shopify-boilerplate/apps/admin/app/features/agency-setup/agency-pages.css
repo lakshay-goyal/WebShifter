@@ -1,0 +1,30 @@
+/* Shared styles for Agents setup, packages and dashboard pages. */
+.ag-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.ag-form { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
+.ag-form label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.ag-form label small, .ag-hint { font-weight: 400; color: #5c5f62; font-size: 0.82rem; }
+.ag-form input, .ag-form select, .ag-form textarea { font: inherit; padding: 8px 10px; border: 1px solid #c9cccf; border-radius: 8px; min-width: 0; }
+.ag-form .ag-wide { grid-column: 1 / -1; }
+.ag-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.ag-checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.ag-checklist li { display: flex; gap: 8px; align-items: center; }
+.ag-status { display: inline-block; min-width: 3.6em; text-align: center; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+.ag-status.is-pass { background: #d7f5e3; color: #0b5c32; }
+.ag-status.is-fail { background: #fde2e1; color: #8e1f0b; }
+.ag-status.is-optional { background: #eef0f2; color: #44474a; }
+.ag-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ag-table th, .ag-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e3e5e7; vertical-align: top; }
+.ag-table th { font-weight: 700; background: #f6f6f7; }
+.ag-table td.ag-num, .ag-table th.ag-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ag-scroll { overflow-x: auto; }
+.ag-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; word-break: break-all; background: #f6f6f7; padding: 2px 6px; border-radius: 6px; }
+.ag-revealed { border: 2px solid #2c6ecb; border-radius: 10px; padding: 12px; background: #f2f7fe; }
+.ag-errors { color: #8e1f0b; }
+.ag-json { width: 100%; min-height: 420px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+.ag-chart { width: 100%; height: auto; max-width: 720px; }
+.ag-chart text { font-size: 10px; fill: #5c5f62; }
+.ag-kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 12px 0; }
+.ag-kpi { border: 1px solid #e3e5e7; border-radius: 12px; padding: 12px; background: #fff; }
+.ag-kpi span { display: block; color: #5c5f62; font-size: 0.8rem; }
+.ag-kpi strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.ag-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin-bottom: 12px; }

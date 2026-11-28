@@ -1,3 +1,4 @@
+import { shopifyServerMock } from "../support/shopify-server-mock";
 import { afterAll, beforeEach, expect, mock, test } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -25,7 +26,7 @@ Object.assign(process.env, {
 let owner = true,
   shop = "one.myshopify.com",
   online = true;
-mock.module("../../apps/admin/app/shopify.server", () => ({
+mock.module("../../apps/admin/app/shopify.server", () => shopifyServerMock({
   authenticate: {
     admin: async () => ({
       session: {

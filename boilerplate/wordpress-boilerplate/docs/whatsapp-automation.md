@@ -27,19 +27,21 @@ The runtime bundle contains profile, graph, messages and templates; it is not th
 
 Enter the client's dedicated Meta app/account/registered phone-number IDs, API version, system-user token and app secret. Confirm retention against the privacy policy. Saving pauses sending. Verify credentials, subscribe the app, copy the exact generated callback URL/verify token into Meta and subscribe the messages field. Both pretty and plain permalink callback URLs work. Publish and activate after public HTTPS and provider setup.
 
-Access token/app secret are AES-GCM encrypted using this site's auth salts and blog identity; they are not printed in HTML or JavaScript. Changing salts requires re-entering credentials. Business/billing setup, number registration/migration/coexistence and any provider approvals remain in Meta; [connection analysis](whatsapp-connection-research.md) explains the boundary.
+Access token/app secret are AES-GCM encrypted using this site's auth salts and blog identity; they are not printed in HTML or JavaScript. Changing salts makes the saved credentials undecryptable: the dashboard shows **Reconnect required** (no fatal error) and the client re-enters the token and app secret, then copies the new verify token into Meta.
+
+In **Chatbot runtime settings** the client sets the timezone and weekly business hours (or always open), the idle timeout, the STOP confirmation text, START keywords, the store name and whether customers may check an order by number (WooCommerce only). These are stored per site and read by every chatbot turn. Business/billing setup, number registration/migration/coexistence and any provider approvals remain in Meta; [connection analysis](whatsapp-connection-research.md) explains the boundary.
 
 ## Scheduler and operations
 
-Configure real server cron to run due WP-Cron jobs at least once per minute. Site traffic alone is not a reliable worker. Hooks: agency_whatsapp_worker and agency_whatsapp_retention. The module's worker_batch_size setting defaults to 20 and bounds outgoing replies per invocation (1–50); up to 50 inbound events are processed per run. Retention cleanup is batched and must be monitored.
+Replies are processed inline right after a verified webhook is stored. If the worker is busy the run is handed to Action Scheduler (or a one-off cron event). Keep real server cron running due WP-Cron jobs at least once per minute as the fallback and for the idle/expiry sweep and retention. Hooks: agency_whatsapp_worker and agency_whatsapp_retention. The module's worker_batch_size setting defaults to 20 and bounds outgoing replies per invocation (1–50); up to 50 inbound events are processed per run. Retention cleanup is batched and must be monitored.
 
 Administrators can page through conversations/messages, inspect queries, take over, reply, resume at the pinned main menu, resolve, export and erase. Human ownership pauses bot work. Global pause/disconnect stops all outgoing messages; disconnect removes local credentials. Remove the dedicated app's Meta subscription before retiring the callback.
 
 Removing the selected module stops its hooks but deliberately leaves its data table for export/recovery. Perform the client's export/erasure procedure before removing it. No foreign client database, credentials or histories should be shared.
 
-Delivery timeouts/crashes are held for review, not automatically replayed. Recovery requires stopping the old worker and checking Meta records. Outside the service window the chatbot cannot send ordinary replies or auto-follow-ups. Draft templates are retained but not submitted/sent. There is no automatic WooCommerce identity matching or private commerce action.
+Delivery timeouts/crashes are held for review, not automatically replayed. Recovery requires stopping the old worker and checking Meta records. Outside the service window the chatbot cannot send ordinary replies or auto-follow-ups. Draft templates are retained but not submitted/sent. The only commerce read is the verified order_status lookup (order number plus phone or email); there is no automatic account matching or private commerce action.
 
-Local checks: PHP syntax, `php modules/whatsapp-automation/tests/whatsapp-workflow-engine-regression-tests.php`, module/all-module lint, blocks validation, isolated WordPress integration and browser save/readback. See [verification](whatsapp-verification.md). The isolated integration test is destructive to its own test table and refuses ordinary client URLs; never run it on a client site.
+Local checks: PHP syntax, `php modules/whatsapp-automation/tests/whatsapp-workflow-engine-regression-tests.php`, `php modules/whatsapp-automation/tests/whatsapp-conversation-vector-tests.php` (shared runtime vectors), `php modules/whatsapp-automation/tests/whatsapp-runtime-settings-and-adapter-tests.php`, module/all-module lint, blocks validation, isolated WordPress integration and browser save/readback. See [verification](whatsapp-verification.md). The isolated integration test is destructive to its own test table and refuses ordinary client URLs; never run it on a client site.
 
 ## Marketing history update — 2026-11-22
 

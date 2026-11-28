@@ -1,0 +1,24 @@
+# Example: /etc/systemd/system/pinterest-agent-scheduler.service
+# Publishes approved due Pins, processes product events and pulls analytics nightly.
+[Unit]
+Description=Pinterest agent scheduler
+After=network-online.target pinterest-agent.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pinterest
+Group=pinterest
+WorkingDirectory=/opt/pinterest-agent
+EnvironmentFile=/etc/pinterest-agent/env
+ExecStart=/opt/pinterest-agent/.venv/bin/python -m pinterest_agent.scheduler --connections /etc/pinterest-agent/service-connections.json --interval 60
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/pinterest-agent
+
+[Install]
+WantedBy=multi-user.target

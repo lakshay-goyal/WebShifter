@@ -224,12 +224,13 @@ write('email-plan', {
     scenario_library_version: str,
     business_model: en('b2c', 'b2b', 'both'),
     platform: obj({ commerce: str, email: str }, ['commerce', 'email']),
+    runtime_profile: { enum: ['email/2'], description: 'Set when the package targets the agency plugin runtimes; scenarios whose triggers that runtime cannot execute are blocked_on_runtime.' },
     markets: arr(MARKET, { minItems: 1, uniqueItems: true }),
     languages: arr(LANG, { minItems: 1, uniqueItems: true }),
     scenarios: {
       type: 'object', propertyNames: SCENARIO_ID,
       additionalProperties: obj({
-        decision: en('included', 'excluded', 'blocked_on_integration'), reason: str,
+        decision: en('included', 'excluded', 'blocked_on_integration', 'blocked_on_runtime'), reason: str,
         workflow_ids: arr(WORKFLOW_ID, { uniqueItems: true }),
         prerequisites: arr(obj({ name: str, met: { type: ['boolean', 'null'] }, note: anyStr }, ['name', 'met'])),
       }, ['decision', 'reason']),
@@ -294,7 +295,7 @@ write('email-plan', {
       }, ['by_market', 'unsubscribe', 'footer_requirements']),
       trigger: obj({
         event: EVENT, subject: en('customer', 'checkout', 'cart', 'order', 'fulfillment', 'refund', 'payment', 'product', 'company', 'invoice', 'quote', 'inquiry', 'lead', 'subscription'),
-        availability: AVAILABILITY, derivation: obj({ from: EVENT, absent: EVENT, window: DURATION, description: anyStr }, ['from']),
+        availability: AVAILABILITY, derivation: obj({ from: EVENT, absent: EVENT, window: DURATION, description: anyStr, inactive_days: { type: 'integer', minimum: 1, maximum: 730 }, unengaged_days: { type: 'integer', minimum: 1, maximum: 730 } }, ['from']),
         offset: { type: 'string', pattern: '^-?P' }, at_local_time: { type: 'string', pattern: '^[0-2][0-9]:[0-5][0-9]$' },
       }, ['event', 'subject', 'availability']),
       entry: obj({

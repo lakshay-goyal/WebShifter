@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Agency\Modules\EmailAutomation;
 
-/** The bounded runtime profile is intentionally smaller than emailkit's authoring schema. */
+require_once __DIR__ . '/email-runtime-template-renderer.php';
+
+/** Runtime profile email/2 (contracts/agency/email/runtime-profile.v2.json); intentionally smaller than emailkit's authoring schema. */
 /** Validate the supported static email package and safely render customer template values. */
 final class EmailWorkflowPackageValidator
 {
@@ -19,25 +21,10 @@ final class EmailWorkflowPackageValidator
     }
 
 
+    /** Render with runtime values (email/2 language); values may include <scope>.line_items lists. */
     public static function renderEmailTemplateWithCustomerValues(string $input, array $values, bool $html): string
     {
-        $out = preg_replace_callback('/{{\s*([a-zA-Z_][a-zA-Z0-9_.]*)(?:\s*\|\s*(?:default:\s*"([^"]*)"|(url)))?\s*}}/', static function (array $m) use ($values, $html): string {
-            $value = (string) ($values[$m[1]] ?? '');
-            if ($value === '') {
-                $value = $m[2] ?? '';
-            }
-            if ($value === '' && !preg_match('/\|\s*default:/', $m[0])) {
-                throw new \RuntimeException('Missing template variable: ' . $m[1]);
-            }
-            if (!empty($m[3]) && $value !== '' && !preg_match('~^https://~i', $value)) {
-                throw new \RuntimeException('Unsafe template URL');
-            }
-            return $html ? htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : $value;
-        }, $input);
-        if (str_contains((string) $out, '{{') || str_contains((string) $out, '{%')) {
-            throw new \RuntimeException('Unsupported template syntax');
-        }
-        return (string) $out;
+        return EmailRuntimeTemplateRenderer::render($input, $values, $html);
     }
 
 
@@ -79,18 +66,96 @@ final class EmailWorkflowPackageValidator
     }
 
 
+    public const BUNDLE_SCHEMA = 'agency-email-bundle/v1';
+    public const RUNTIME_PROFILES = ['email/1', 'email/2'];
+    public const LIMITS = ['workflows' => 30, 'steps_per_workflow' => 30, 'emails' => 100, 'template_max_chars' => 500000];
+    public const STEP_TYPES = ['wait', 'send_email', 'exit'];
+    public const SUPPRESSION_STATES = ['unsubscribed', 'bounced', 'complained'];
+    public const COMMERCIAL_FOOTER = ['unsubscribe_url', 'preferences_url', 'store.postal_address'];
+    public const DERIVATION_DESCRIPTIVE_KEYS = ['from', 'absent', 'window', 'description'];
+    private const BOTH = ['commercial', 'transactional'];
+    private const C = ['commercial'];
+    private const SC = ['subject', 'customer'];
+    private const S = ['subject'];
+    /** Per-trigger rules mirrored from the profile's `triggers` map; a contract test compares them. */
+    public const TRIGGER_RULES = [
+        'customer.login' => ['scope' => 'customer', 'legal_classes' => self::BOTH, 'reentry_scopes' => self::SC, 'entry_filter' => false, 'order_exit' => false, 'line_items' => false, 'derivation_object' => false],
+        'customer.created' => ['scope' => 'customer', 'legal_classes' => self::BOTH, 'reentry_scopes' => self::SC, 'entry_filter' => false, 'order_exit' => false, 'line_items' => false, 'derivation_object' => false],
+        'customer.subscribed' => ['scope' => 'customer', 'legal_classes' => self::BOTH, 'reentry_scopes' => self::SC, 'entry_filter' => false, 'order_exit' => false, 'line_items' => false, 'derivation_object' => false],
+        'cart.abandoned' => ['scope' => 'cart', 'legal_classes' => self::C, 'reentry_scopes' => self::S, 'entry_filter' => true, 'order_exit' => true, 'line_items' => true, 'derivation_object' => false],
+        'checkout.abandoned' => ['scope' => 'checkout', 'legal_classes' => self::C, 'reentry_scopes' => self::S, 'entry_filter' => true, 'order_exit' => true, 'line_items' => true, 'derivation_object' => false],
+        'order.placed' => ['scope' => 'order', 'legal_classes' => self::BOTH, 'reentry_scopes' => self::S, 'entry_filter' => false, 'order_exit' => false, 'line_items' => true, 'derivation_object' => false],
+        'fulfillment.shipped' => ['scope' => 'fulfillment', 'legal_classes' => self::BOTH, 'reentry_scopes' => self::S, 'entry_filter' => false, 'order_exit' => false, 'line_items' => false, 'derivation_object' => false],
+        'customer.inactive' => ['scope' => 'customer', 'legal_classes' => self::C, 'reentry_scopes' => self::SC, 'entry_filter' => false, 'order_exit' => true, 'line_items' => false, 'derivation_object' => true, 'derivation_field' => 'inactive_days', 'derivation_min' => 30, 'derivation_max' => 365],
+        'customer.unengaged' => ['scope' => 'customer', 'legal_classes' => self::C, 'reentry_scopes' => self::SC, 'entry_filter' => false, 'order_exit' => false, 'line_items' => false, 'derivation_object' => true, 'derivation_field' => 'unengaged_days', 'derivation_min' => 30, 'derivation_max' => 365],
+        'customer.birthday' => ['scope' => 'customer', 'legal_classes' => self::C, 'reentry_scopes' => self::SC, 'entry_filter' => false, 'order_exit' => false, 'line_items' => false, 'derivation_object' => true],
+        'inventory.back_in_stock' => ['scope' => 'inventory', 'legal_classes' => self::C, 'reentry_scopes' => self::S, 'entry_filter' => false, 'order_exit' => true, 'line_items' => false, 'derivation_object' => false],
+        'product.viewed' => ['scope' => 'product', 'legal_classes' => self::C, 'reentry_scopes' => self::S, 'entry_filter' => false, 'order_exit' => true, 'line_items' => false, 'derivation_object' => false],
+    ];
+    public const TRIGGERS = ['customer.login', 'customer.created', 'customer.subscribed', 'cart.abandoned', 'checkout.abandoned', 'order.placed', 'fulfillment.shipped', 'customer.inactive', 'customer.unengaged', 'customer.birthday', 'inventory.back_in_stock', 'product.viewed'];
+    private const ORDER_EXIT = ['event_occurred' => ['event' => 'order.placed', 'since' => 'trigger_time', 'match' => ['customer.id' => '$customer.id']]];
+
+    public static function triggerScope(string $event): string
+    {
+        return self::TRIGGER_RULES[$event]['scope'] ?? explode('.', $event)[0];
+    }
+
+    private static function validateBundleMeta(mixed $meta): void
+    {
+        if ($meta === null) {
+            return;
+        }
+        $isString = static fn ($v, int $max) => is_string($v) && $v !== '' && strlen($v) <= $max;
+        if (!is_array($meta) || ($meta && array_is_list($meta))
+            || (isset($meta['tenant']) && !$isString($meta['tenant'], 200))
+            || (isset($meta['package_revision']) && (!is_string($meta['package_revision']) || !preg_match('/^sha256:[0-9a-f]{64}$/D', $meta['package_revision'])))
+            || (isset($meta['agent']) && (!is_array($meta['agent']) || (isset($meta['agent']['name']) && !$isString($meta['agent']['name'], 100)) || (isset($meta['agent']['version']) && !$isString($meta['agent']['version'], 50))))
+            || (isset($meta['generated_at']) && (!is_string($meta['generated_at']) || !preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/D', $meta['generated_at'])))
+            || (isset($meta['runtime_profile']) && !in_array($meta['runtime_profile'], self::RUNTIME_PROFILES, true))) {
+            throw new \RuntimeException('Invalid bundle meta');
+        }
+    }
+
+    private static function validateTriggerDerivation(array $w, array $rule): void
+    {
+        $derivation = $w['trigger']['derivation'] ?? null;
+        if (!$rule['derivation_object']) {
+            if ($derivation) {
+                throw new \RuntimeException('Trigger derivation is unsupported for ' . $w['trigger']['event']);
+            }
+            return;
+        }
+        $field = $rule['derivation_field'] ?? null;
+        if ($derivation !== null && (!is_array($derivation) || ($derivation && array_is_list($derivation)))) {
+            throw new \RuntimeException('Invalid trigger derivation');
+        }
+        foreach (array_keys($derivation ?? []) as $key) {
+            if ($key !== $field && !in_array($key, self::DERIVATION_DESCRIPTIVE_KEYS, true)) {
+                throw new \RuntimeException('Unsupported derivation key: ' . $key);
+            }
+        }
+        if ($field !== null) {
+            $days = $derivation[$field] ?? null;
+            if (!is_int($days) || $days < $rule['derivation_min'] || $days > $rule['derivation_max']) {
+                throw new \RuntimeException("trigger.derivation.$field must be an integer from {$rule['derivation_min']} to {$rule['derivation_max']}");
+            }
+        }
+    }
+
     public static function validateEmailAutomationRuntimePackage(array $bundle): array
     {
-        if (($bundle['schema'] ?? '') !== 'agency-email-bundle/v1' || empty($bundle['workflows']) || !is_array($bundle['workflows']) || count($bundle['workflows']) > 30 || !is_array($bundle['emails'] ?? null) || count($bundle['emails']) > 100) {
+        if (($bundle['schema'] ?? '') !== self::BUNDLE_SCHEMA || empty($bundle['workflows']) || !is_array($bundle['workflows']) || !array_is_list($bundle['workflows']) || count($bundle['workflows']) > self::LIMITS['workflows'] || !is_array($bundle['emails'] ?? null) || count($bundle['emails']) > self::LIMITS['emails']) {
             throw new \RuntimeException('Invalid email bundle');
         }
+        self::validateBundleMeta($bundle['meta'] ?? null);
         $seenWorkflows = [];
         foreach ($bundle['workflows'] as $w) {
-            $id = $w['workflow_id'] ?? '';
-            if (!is_string($id) || !preg_match('/^[a-zA-Z0-9_-]{1,100}$/', $id) || isset($seenWorkflows[$id]) || ($w['schema'] ?? '') !== 'urn:emailkit:workflow' || ($w['schema_version'] ?? '') !== '1-0-0' || ($w['status'] ?? '') !== 'validated'
-                || !in_array($w['trigger']['event'] ?? '', ['customer.login', 'customer.created', 'customer.subscribed', 'cart.abandoned', 'checkout.abandoned', 'order.placed'], true)
-                || !in_array($w['legal_class'] ?? '', ['commercial', 'transactional'], true) || empty($w['steps']) || !is_array($w['steps']) || count($w['steps']) > 30) {
-                throw new \RuntimeException('Unsupported workflow: ' . (string) $id);
+            $id = is_array($w) ? ($w['workflow_id'] ?? '') : '';
+            $event = is_array($w) ? ($w['trigger']['event'] ?? '') : '';
+            $rule = is_string($event) ? (self::TRIGGER_RULES[$event] ?? null) : null;
+            if (!is_array($w) || !is_string($id) || !preg_match('/^[a-zA-Z0-9_-]{1,100}$/D', $id) || isset($seenWorkflows[$id]) || ($w['schema'] ?? '') !== 'urn:emailkit:workflow' || ($w['schema_version'] ?? '') !== '1-0-0' || ($w['status'] ?? '') !== 'validated'
+                || !$rule || !in_array($w['legal_class'] ?? '', self::BOTH, true) || empty($w['steps']) || !is_array($w['steps']) || count($w['steps']) > self::LIMITS['steps_per_workflow']) {
+                throw new \RuntimeException('Unsupported workflow: ' . (is_string($id) ? $id : ''));
             }
             if (isset($w['enabled']) && !is_bool($w['enabled'])) {
                 throw new \RuntimeException('Invalid workflow enabled flag');
@@ -99,24 +164,27 @@ final class EmailWorkflowPackageValidator
             if (isset($w['priority'])) {
                 throw new \RuntimeException('Priority is unsupported');
             }
-            foreach ([$w['trigger']['derivation'] ?? null, $w['trigger']['offset'] ?? null, $w['trigger']['at_local_time'] ?? null, $w['mutually_exclusive_with'] ?? null, $w['entry']['reentry']['min_interval'] ?? null, $w['audience']['segment'] ?? null, $w['send_window'] ?? null, $w['frequency']['respect_global_cap'] ?? null, $w['frequency']['min_gap_between_marketing_emails'] ?? null] as $unsupported) {
+            foreach ([$w['trigger']['offset'] ?? null, $w['trigger']['at_local_time'] ?? null, $w['mutually_exclusive_with'] ?? null, $w['entry']['reentry']['min_interval'] ?? null, $w['audience']['segment'] ?? null, $w['send_window'] ?? null, $w['frequency']['min_gap_between_marketing_emails'] ?? null] as $unsupported) {
                 if ($unsupported) {
                     throw new \RuntimeException('Unsupported workflow semantics: ' . $id);
                 }
             }
-            if (in_array($w['trigger']['event'], ['cart.abandoned', 'checkout.abandoned'], true) && $w['legal_class'] !== 'commercial') {
-                throw new \RuntimeException('Recovery must be commercial');
+            if (isset($w['frequency']) && (!is_array($w['frequency']) || (isset($w['frequency']['respect_global_cap']) && !is_bool($w['frequency']['respect_global_cap'])))) {
+                throw new \RuntimeException('Invalid frequency');
             }
-            $scope = explode('.', $w['trigger']['event'])[0];
-            if (!empty($w['max_duration']) && !self::parseEmailSequenceDelayInSeconds($w['max_duration'])) {
+            if (!in_array($w['legal_class'], $rule['legal_classes'], true)) {
+                throw new \RuntimeException($event . ' workflows must be ' . implode(' or ', $rule['legal_classes']));
+            }
+            self::validateTriggerDerivation($w, $rule);
+            $scope = $rule['scope'];
+            if (!empty($w['max_duration']) && !self::parseEmailSequenceDelayInSeconds((string) $w['max_duration'])) {
                 throw new \RuntimeException('Unsupported maximum duration');
             }
-            if (!empty($w['entry']['filter']) && (!in_array($w['trigger']['event'], ['cart.abandoned', 'checkout.abandoned'], true) || $w['entry']['filter'] != ['all' => [['fact' => $scope . '.line_items_count', 'op' => 'gt', 'value' => 0]]])) {
+            if (!empty($w['entry']['filter']) && (!$rule['entry_filter'] || $w['entry']['filter'] != ['all' => [['fact' => $scope . '.line_items_count', 'op' => 'gt', 'value' => 0]]])) {
                 throw new \RuntimeException('Unsupported entry filter');
             }
             foreach ($w['exit_conditions'] ?? [] as $exit) {
-                $expected = ['event_occurred' => ['event' => 'order.placed', 'since' => 'trigger_time', 'match' => ['customer.id' => '$customer.id']]];
-                if (!in_array($w['trigger']['event'], ['cart.abandoned', 'checkout.abandoned'], true) || ($exit['when'] ?? []) != $expected) {
+                if (!$rule['order_exit'] || !is_array($exit) || ($exit['when'] ?? []) != self::ORDER_EXIT) {
                     throw new \RuntimeException('Unsupported exit condition');
                 }
             }
@@ -125,7 +193,7 @@ final class EmailWorkflowPackageValidator
                 throw new \RuntimeException('Unsupported error handling');
             }
             $reentryScope = $w['entry']['reentry']['scope'] ?? 'subject';
-            if ($reentryScope !== 'subject' && !($scope === 'customer' && $reentryScope === 'customer')) {
+            if (!in_array($reentryScope, $rule['reentry_scopes'], true)) {
                 throw new \RuntimeException('Unsupported reentry scope');
             }
             if (isset($w['entry']['dedupe_key']) && $w['entry']['dedupe_key'] !== "$scope.id") {
@@ -135,11 +203,11 @@ final class EmailWorkflowPackageValidator
                 throw new \RuntimeException('Unsupported reentry');
             }
             $hasConsent = false;
-            if (isset($w['guard']) && (array_diff(array_keys($w['guard']), ['all']) || !is_array($w['guard']['all'] ?? null))) {
+            if (isset($w['guard']) && (!is_array($w['guard']) || array_diff(array_keys($w['guard']), ['all']) || !is_array($w['guard']['all'] ?? null))) {
                 throw new \RuntimeException('Unsupported guard');
             }
             foreach ($w['guard']['all'] ?? [] as $guard) {
-                if (($guard['op'] ?? '') !== 'eq' || !(($guard['fact'] ?? '') === 'consent.marketing_email' && ($guard['value'] ?? null) === true || ($guard['fact'] ?? '') === 'recipient.suppressed' && ($guard['value'] ?? null) === false)) {
+                if (!is_array($guard) || ($guard['op'] ?? '') !== 'eq' || !(($guard['fact'] ?? '') === 'consent.marketing_email' && ($guard['value'] ?? null) === true || ($guard['fact'] ?? '') === 'recipient.suppressed' && ($guard['value'] ?? null) === false)) {
                     throw new \RuntimeException('Unsupported guard');
                 }
                 if ($guard['fact'] === 'consent.marketing_email') {
@@ -152,19 +220,22 @@ final class EmailWorkflowPackageValidator
             if ($w['legal_class'] === 'commercial' && !$hasConsent) {
                 throw new \RuntimeException('Missing consent guard');
             }
-            if (array_diff($w['suppression']['states'] ?? [], ['unsubscribed', 'bounced', 'complained'])) {
+            if (isset($w['suppression']['states']) && (!is_array($w['suppression']['states']) || array_diff($w['suppression']['states'], self::SUPPRESSION_STATES))) {
                 throw new \RuntimeException('Unsupported suppression');
             }
             $declared = [];
             foreach ($w['variables'] ?? [] as $v) {
-                if (!is_string($v['path'] ?? null) || !preg_match('/^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$/', $v['path']) || array_intersect(explode('.', $v['path']), ['constructor', 'prototype', '__proto__']) || ($v['type'] ?? '') === 'array' || isset($declared[$v['path']])) {
+                if (!is_array($v) || !is_string($v['path'] ?? null) || !preg_match('/^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$/D', $v['path']) || array_intersect(explode('.', $v['path']), ['constructor', 'prototype', '__proto__']) || isset($declared[$v['path']]) || (isset($v['fallback']) && !is_string($v['fallback']))) {
                     throw new \RuntimeException('Unsupported variable');
                 }
-                $declared[$v['path']] = true;
+                if (($v['type'] ?? '') === 'array' && (!$rule['line_items'] || $v['path'] !== "$scope.line_items")) {
+                    throw new \RuntimeException('Only the trigger scope line_items may be an array variable');
+                }
+                $declared[$v['path']] = $v['type'] ?? 'string';
             }
             $steps = [];
             foreach ($w['steps'] as $s) {
-                if (!is_string($s['id'] ?? null) || !preg_match('/^[a-zA-Z0-9_-]{1,100}$/', $s['id']) || isset($steps[$s['id']]) || !in_array($s['type'] ?? '', ['wait', 'send_email', 'exit'], true)) {
+                if (!is_array($s) || !is_string($s['id'] ?? null) || !preg_match('/^[a-zA-Z0-9_-]{1,100}$/D', $s['id']) || isset($steps[$s['id']]) || !in_array($s['type'] ?? '', self::STEP_TYPES, true)) {
                     throw new \RuntimeException('Invalid step');
                 }
                 if ($s['type'] === 'wait' && ((!empty($s['calendar']) && $s['calendar'] !== 'elapsed') || !self::parseEmailSequenceDelayInSeconds((string) ($s['duration'] ?? '')))) {
@@ -174,27 +245,45 @@ final class EmailWorkflowPackageValidator
                 if ($s['type'] !== 'send_email') {
                     continue;
                 }
-                $email = $bundle['emails'][$s['email_id'] ?? ''] ?? null;
-                if (!$email || !is_string($email['subject'] ?? null) || preg_match('/[\r\n]/', $email['subject'])) {
+                $emailId = $s['email_id'] ?? '';
+                $email = is_string($emailId) && preg_match('/^[a-zA-Z0-9_-]{1,100}$/D', $emailId) ? ($bundle['emails'][$emailId] ?? null) : null;
+                if (!is_array($email) || !is_string($email['subject'] ?? null) || $email['subject'] === '' || preg_match('/[\r\n]/', $email['subject'])) {
                     throw new \RuntimeException('Invalid template');
                 }
+                $htmlPaths = [];
                 foreach (['subject', 'html', 'text'] as $part) {
                     $template = $email[$part] ?? '';
-                    if (!is_string($template) || !$template || strlen($template) > 500000) {
+                    if (!is_string($template) || $template === '' || strlen($template) > self::LIMITS['template_max_chars']) {
                         throw new \RuntimeException('Invalid template');
                     }
-                    // Render with a complete dummy registry to check syntax without accepting undeclared paths.
-                    preg_match_all('/{{\s*([a-zA-Z_][a-zA-Z0-9_.]*)/', $template, $matches);
-                    foreach ($matches[1] as $variable) {
+                    try {
+                        $analysis = EmailRuntimeTemplateRenderer::analyzeTemplate($template);
+                    } catch (EmailRuntimeRenderException $e) {
+                        throw new \RuntimeException('Unsupported template syntax: ' . $e->getMessage());
+                    }
+                    if ($part === 'subject' && $analysis['loops']) {
+                        throw new \RuntimeException('Loops are not allowed in subjects');
+                    }
+                    foreach ($analysis['paths'] as $variable) {
                         if (!isset($declared[$variable])) {
-                            throw new \RuntimeException('Undeclared variable');
+                            throw new \RuntimeException('Undeclared variable ' . $variable);
+                        }
+                        if ($declared[$variable] === 'array') {
+                            throw new \RuntimeException('Array variables can only be looped over');
                         }
                     }
-                    self::renderEmailTemplateWithCustomerValues($template, array_fill_keys(array_keys($declared), 'https://example.invalid/value'), false);
+                    foreach ($analysis['loops'] as $source) {
+                        if (($declared[$source] ?? '') !== 'array') {
+                            throw new \RuntimeException('Loop source must be a declared array variable: ' . $source);
+                        }
+                    }
+                    if ($part === 'html') {
+                        $htmlPaths = $analysis['paths'];
+                    }
                 }
                 if ($w['legal_class'] === 'commercial') {
-                    foreach (['unsubscribe_url', 'preferences_url', 'store.postal_address'] as $required) {
-                        if (!isset($declared[$required]) || !str_contains($email['html'], '{{ ' . $required)) {
+                    foreach (self::COMMERCIAL_FOOTER as $required) {
+                        if (!isset($declared[$required]) || !in_array($required, $htmlPaths, true)) {
                             throw new \RuntimeException('Missing commercial footer');
                         }
                     }
@@ -207,7 +296,7 @@ final class EmailWorkflowPackageValidator
             }
             $visited = [];
             $current = $w['start_at'] ?? '';
-            while (isset($steps[$current])) {
+            while (is_string($current) && isset($steps[$current])) {
                 if (isset($visited[$current])) {
                     throw new \RuntimeException('Workflow cycle');
                 }

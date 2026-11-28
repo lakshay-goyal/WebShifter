@@ -4,7 +4,7 @@ set -Eeuo pipefail
 
 usage() {
   cat <<'USAGE'
-Usage: ./create-client.sh <shopify|wordpress> "Client name" <one-time|premium>
+Usage: ./create-client.sh <shopify|wordpress> "Client name" <one-time|premium> [--agent-packages <dir>]
 
 Examples:
   ./create-client.sh shopify "Heeman Furniture" one-time
@@ -12,6 +12,10 @@ Examples:
 
 Creates ../clients/<client-slug>-<platform>/ relative to this script's directory.
 Set AGENCY_CLIENTS_DIR to change the parent directory (no fourth argument needed).
+
+Optional starter packages: pass --agent-packages <dir> (or set AGENCY_AGENT_PACKAGES_DIR)
+to copy <dir>/{email,whatsapp}/*.bundle.json into the client's agent-packages/ folder.
+The client imports them as drafts from its own admin.
 Requires Python 3.10+ and Git; WordPress also requires Bun.
 
 The third argument selects the agent plugin tier:
@@ -29,7 +33,25 @@ if [[ $# -eq 1 && ( "$1" == --help || "$1" == -h ) ]]; then
   usage
   exit 0
 fi
+agent_packages_dir="${AGENCY_AGENT_PACKAGES_DIR:-}"
+if [[ $# -eq 4 && "$4" == --agent-packages=* ]]; then
+  agent_packages_dir="${4#--agent-packages=}"
+  [[ -n "$agent_packages_dir" ]] || fail '--agent-packages needs a directory.'
+  set -- "$1" "$2" "$3"
+elif [[ $# -eq 5 && "$4" == --agent-packages ]]; then
+  agent_packages_dir="$5"
+  [[ -n "$agent_packages_dir" ]] || fail '--agent-packages needs a directory.'
+  set -- "$1" "$2" "$3"
+fi
 if [[ $# -ne 3 ]]; then usage >&2; exit 2; fi
+if [[ -n "$agent_packages_dir" && ! -d "$agent_packages_dir" ]]; then
+  fail "Agent packages directory not found: $agent_packages_dir"
+fi
+if [[ -n "$agent_packages_dir" ]] &&
+   ! compgen -G "$agent_packages_dir/email/*.bundle.json" >/dev/null &&
+   ! compgen -G "$agent_packages_dir/whatsapp/*.bundle.json" >/dev/null; then
+  fail "No {email,whatsapp}/*.bundle.json files found in $agent_packages_dir"
+fi
 
 for executable in python3 git; do
   command -v "$executable" >/dev/null 2>&1 || fail "$executable is required."
@@ -376,6 +398,54 @@ belong to their owners. In the agency monorepo the originals live in `boilerplat
 {listing}
 """)
 PY
+
+if [[ -n "$agent_packages_dir" ]]; then
+  # Starter packages: only {email,whatsapp}/*.bundle.json, regular files, JSON objects, size-capped.
+  python3 - "$agent_packages_dir" "$destination" <<'PY'
+import json
+from pathlib import Path
+import shutil
+import sys
+
+source, root = Path(sys.argv[1]).expanduser(), Path(sys.argv[2])
+limits = {'email': 5_000_000, 'whatsapp': 2_000_000}
+copied = []
+for channel, limit in limits.items():
+    folder = source / channel
+    if not folder.is_dir() or folder.is_symlink():
+        continue
+    for bundle in sorted(folder.glob('*.bundle.json')):
+        if bundle.is_symlink() or not bundle.is_file():
+            sys.exit('Agent package must be a regular file, not a link: ' + str(bundle))
+        if bundle.stat().st_size > limit:
+            sys.exit('Agent package exceeds %d bytes: %s' % (limit, bundle))
+        try:
+            value = json.loads(bundle.read_text(encoding='utf-8'))
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            sys.exit('Agent package is not valid JSON: %s (%s)' % (bundle, error))
+        if not isinstance(value, dict):
+            sys.exit('Agent package must be a JSON object: ' + str(bundle))
+        target = root / 'agent-packages' / channel
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(bundle, target / bundle.name)
+        copied.append(channel + '/' + bundle.name)
+if not copied:
+    sys.exit('No {email,whatsapp}/*.bundle.json files found in ' + str(source))
+(root / 'agent-packages' / 'README.md').write_text("""# Starter agent packages
+
+Layout: `agent-packages/{email,whatsapp}/*.bundle.json`, exported by the agency's
+email_agent (`export-plugin`) and whatsapp_agent (`export`).
+
+- Shopify: the admin lists these in /app/setup -> Packages as starter packages. One click
+  imports a package as a draft; the client reviews it in the visual editor or as raw JSON,
+  then publishes it. Nothing is sent until the client publishes and activates.
+- WordPress: the email and WhatsApp modules read the same convention.
+
+These files contain workflow copy only. Never add credentials here.
+""", encoding='utf-8')
+print('Starter agent packages copied: ' + ', '.join(copied))
+PY
+fi
 
 python3 "$destination/.agents/harness/install_skills.py" --root "$destination" --runner all
 python3 "$destination/.agents/harness/cli.py" --root "$destination" validate

@@ -1,6 +1,24 @@
 /** Validate the supported static email package and safely render customer template values. */
 import type { EmailSenderAndDeliverySettings } from "./email-sender-and-delivery-settings";
-/** Portable emailkit runtime profile. Reject semantics the runner cannot honour. */
+import {
+  EMAIL_ALLOWED_GUARDS,
+  EMAIL_BUNDLE_META_RUNTIME_PROFILES,
+  EMAIL_COMMERCIAL_FOOTER_VARIABLES,
+  EMAIL_DERIVATION_DESCRIPTIVE_KEYS,
+  EMAIL_ORDER_EXIT_CONDITION,
+  EMAIL_REQUIRED_ERROR_HANDLING,
+  EMAIL_RUNTIME_LIMITS,
+  EMAIL_SUPPRESSION_STATES,
+  EMAIL_TRIGGER_PROFILES,
+  type EmailTriggerProfile,
+} from "./email-runtime-profile";
+import {
+  EMAIL_RUNTIME_OUTPUT_PATTERN,
+  listEmailRuntimeTemplateReferences,
+  renderEmailRuntimeTemplate,
+  type EmailRuntimeValues,
+} from "./email-runtime-template-renderer";
+/** Runtime profile email/2 (contracts/agency/email/runtime-profile.v2.json). Reject semantics the runner cannot honour. */
 export type EmailAutomationWorkflowStep = {
   id: string;
   type: "wait" | "send_email" | "exit";
@@ -57,20 +75,24 @@ export type EmailAutomationWorkflowDefinition = {
     idempotency_key?: string;
   };
 };
+export type EmailAutomationBundleMeta = {
+  tenant?: string;
+  package_revision?: string;
+  agent?: { name?: string; version?: string };
+  generated_at?: string;
+  runtime_profile?: string;
+};
 export type EmailAutomationRuntimePackage = {
   schema: "agency-email-bundle/v1";
+  meta?: EmailAutomationBundleMeta;
   delivery?: EmailSenderAndDeliverySettings;
   workflows: EmailAutomationWorkflowDefinition[];
   emails: Record<string, { subject: string; html: string; text: string }>;
 };
-export const SUPPORTED_EMAIL_AUTOMATION_EVENTS = [
-  "customer.login",
-  "customer.created",
-  "customer.subscribed",
-  "cart.abandoned",
-  "checkout.abandoned",
-  "order.placed",
-];
+export const SUPPORTED_EMAIL_AUTOMATION_EVENTS = Object.keys(
+  EMAIL_TRIGGER_PROFILES,
+);
+/** Cart and checkout recovery: snapshot activity cancelled by newer activity. */
 export const EMAIL_RECOVERY_AUTOMATION_EVENTS = [
   "cart.abandoned",
   "checkout.abandoned",
@@ -78,8 +100,6 @@ export const EMAIL_RECOVERY_AUTOMATION_EVENTS = [
 const id = /^[a-zA-Z0-9_-]{1,100}$/;
 const path = /^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$/;
 const forbidden = new Set(["__proto__", "constructor", "prototype"]);
-const placeholder =
-  /{{\s*([a-zA-Z_][a-zA-Z0-9_.]*)(?:\s*\|\s*(?:default:\s*"([^"]*)"|(url)))?\s*}}/g;
 function isPlainEmailPackageObject(
   value: unknown,
 ): value is Record<string, unknown> {
@@ -101,6 +121,79 @@ export function isSafeEmailTemplateVariablePath(value: string): boolean {
     path.test(value) && !value.split(".").some((part) => forbidden.has(part))
   );
 }
+const optionalString = (value: unknown, max: number) =>
+  value === undefined || (typeof value === "string" && value.length <= max);
+/** Optional bundle provenance. Unknown keys are ignored; known keys must match the profile. */
+export function validateEmailBundleMeta(meta: unknown): void {
+  if (meta === undefined) return;
+  if (!isPlainEmailPackageObject(meta)) throw new Error("Invalid bundle meta");
+  const m = meta as EmailAutomationBundleMeta;
+  if (
+    !optionalString(m.tenant, 200) ||
+    (m.package_revision !== undefined &&
+      (typeof m.package_revision !== "string" ||
+        !/^sha256:[0-9a-f]{64}$/.test(m.package_revision))) ||
+    (m.agent !== undefined &&
+      (!isPlainEmailPackageObject(m.agent) ||
+        !optionalString(m.agent.name, 100) ||
+        !optionalString(m.agent.version, 50))) ||
+    (m.generated_at !== undefined &&
+      (typeof m.generated_at !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(
+          m.generated_at,
+        ) ||
+        Number.isNaN(Date.parse(m.generated_at)))) ||
+    (m.runtime_profile !== undefined &&
+      !EMAIL_BUNDLE_META_RUNTIME_PROFILES.includes(m.runtime_profile))
+  )
+    throw new Error("Invalid bundle meta");
+}
+function validateEmailTriggerDerivation(
+  workflow: EmailAutomationWorkflowDefinition,
+  profile: EmailTriggerProfile,
+) {
+  const derivation = workflow.trigger.derivation as
+    | Record<string, unknown>
+    | undefined;
+  const rule = profile.derivation;
+  if (!rule || typeof rule !== "object") {
+    if (derivation !== undefined && derivation !== null)
+      throw new Error("Unsupported trigger derivation");
+    return;
+  }
+  if (derivation === undefined || derivation === null) {
+    if (rule.required) throw new Error("Trigger derivation is required");
+    return;
+  }
+  if (!isPlainEmailPackageObject(derivation))
+    throw new Error("Unsupported trigger derivation");
+  for (const key of Object.keys(derivation))
+    if (
+      !EMAIL_DERIVATION_DESCRIPTIVE_KEYS.includes(key) &&
+      key !== rule.field
+    )
+      throw new Error("Unsupported trigger derivation");
+  if (rule.required && rule.field) {
+    const days = derivation[rule.field];
+    if (
+      !Number.isInteger(days) ||
+      (days as number) < (rule.min ?? 0) ||
+      (days as number) > (rule.max ?? 0)
+    )
+      throw new Error(`${rule.field} must be ${rule.min} to ${rule.max}`);
+  }
+}
+/** Days configured for a derived customer trigger, or 0. */
+export function readEmailTriggerDerivationDays(
+  workflow: EmailAutomationWorkflowDefinition,
+): number {
+  const rule = EMAIL_TRIGGER_PROFILES[workflow.trigger.event]?.derivation;
+  if (!rule || typeof rule !== "object" || !rule.field) return 0;
+  const value = (workflow.trigger.derivation as Record<string, unknown>)?.[
+    rule.field
+  ];
+  return Number.isInteger(value) ? (value as number) : 0;
+}
 export function validateEmailAutomationRuntimePackage(
   input: unknown,
 ): EmailAutomationRuntimePackage {
@@ -112,24 +205,30 @@ export function validateEmailAutomationRuntimePackage(
   )
     throw new Error("Invalid email bundle");
   const bundle = input as EmailAutomationRuntimePackage;
+  validateEmailBundleMeta(bundle.meta);
   if (
     !bundle.workflows.length ||
-    bundle.workflows.length > 30 ||
-    Object.keys(bundle.emails).length > 100
+    bundle.workflows.length > EMAIL_RUNTIME_LIMITS.workflows ||
+    Object.keys(bundle.emails).length > EMAIL_RUNTIME_LIMITS.emails
   )
     throw new Error("Bundle size is unsupported");
   const workflowIds = new Set<string>();
   for (const workflow of bundle.workflows) {
+    const profile = isPlainEmailPackageObject(workflow)
+      ? EMAIL_TRIGGER_PROFILES[
+          (workflow.trigger as { event?: string } | undefined)?.event || ""
+        ]
+      : undefined;
     if (
       !isPlainEmailPackageObject(workflow) ||
+      !profile ||
+      !Object.hasOwn(EMAIL_TRIGGER_PROFILES, workflow.trigger.event) ||
       workflow.schema !== "urn:emailkit:workflow" ||
       workflow.schema_version !== "1-0-0" ||
       workflow.status !== "validated" ||
       typeof workflow.workflow_id !== "string" ||
       !id.test(workflow.workflow_id) ||
       workflowIds.has(workflow.workflow_id) ||
-      !SUPPORTED_EMAIL_AUTOMATION_EVENTS.includes(workflow.trigger?.event) ||
-      workflow.trigger?.derivation ||
       workflow.trigger?.offset ||
       workflow.trigger?.at_local_time ||
       workflow.priority !== undefined ||
@@ -138,20 +237,30 @@ export function validateEmailAutomationRuntimePackage(
       !["commercial", "transactional"].includes(workflow.legal_class) ||
       !Array.isArray(workflow.steps) ||
       !workflow.steps.length ||
-      workflow.steps.length > 30 ||
+      workflow.steps.length > EMAIL_RUNTIME_LIMITS.steps_per_workflow ||
       workflow.audience?.segment ||
       workflow.send_window ||
-      workflow.frequency?.respect_global_cap ||
+      (workflow.frequency !== undefined &&
+        (!isPlainEmailPackageObject(workflow.frequency) ||
+          (workflow.frequency.respect_global_cap !== undefined &&
+            typeof workflow.frequency.respect_global_cap !== "boolean"))) ||
       workflow.frequency?.min_gap_between_marketing_emails
     ) {
       throw new Error(
-        `Unsupported workflow ${workflow?.workflow_id || "(missing id)"}. Use the documented runtime profile.`,
+        `Unsupported workflow ${(workflow as { workflow_id?: string })?.workflow_id || "(missing id)"}. Use the documented runtime profile.`,
       );
     }
     if (workflow.enabled !== undefined && typeof workflow.enabled !== "boolean")
       throw new Error("Invalid workflow enabled flag");
     workflowIds.add(workflow.workflow_id);
-    const scope = workflow.trigger.event.split(".")[0];
+    const scope = profile.scope;
+    if (!profile.legalClasses.includes(workflow.legal_class))
+      throw new Error(
+        EMAIL_RECOVERY_AUTOMATION_EVENTS.includes(workflow.trigger.event)
+          ? "Recovery emails must be commercial"
+          : `${workflow.trigger.event} workflows must be ${profile.legalClasses.join(" or ")}`,
+      );
+    validateEmailTriggerDerivation(workflow, profile);
     if (
       workflow.max_duration &&
       !parseEmailSequenceDelayInMilliseconds(workflow.max_duration)
@@ -159,53 +268,53 @@ export function validateEmailAutomationRuntimePackage(
       throw new Error("Unsupported maximum duration");
     if (
       workflow.entry?.filter &&
-      serializeEmailPackageForFingerprint(workflow.entry.filter) !==
-        serializeEmailPackageForFingerprint({
-          all: [{ fact: `${scope}.line_items_count`, op: "gt", value: 0 }],
-        })
+      (profile.entryFilter !== "line_items_count_gt_0" ||
+        serializeEmailPackageForFingerprint(workflow.entry.filter) !==
+          serializeEmailPackageForFingerprint({
+            all: [{ fact: `${scope}.line_items_count`, op: "gt", value: 0 }],
+          }))
     )
       throw new Error("Unsupported entry filter");
     if (
-      workflow.entry?.filter &&
-      !EMAIL_RECOVERY_AUTOMATION_EVENTS.includes(workflow.trigger.event)
+      workflow.exit_conditions !== undefined &&
+      !Array.isArray(workflow.exit_conditions)
     )
-      throw new Error("Entry filter is only supported for recovery");
+      throw new Error("Unsupported exit condition");
     for (const condition of workflow.exit_conditions || []) {
       const exit = condition as { when?: unknown };
-      const expected = {
-        event_occurred: {
-          event: "order.placed",
-          since: "trigger_time",
-          match: { "customer.id": "$customer.id" },
-        },
-      };
       if (
-        !EMAIL_RECOVERY_AUTOMATION_EVENTS.includes(workflow.trigger.event) ||
+        !profile.orderExit ||
+        !isPlainEmailPackageObject(exit) ||
         serializeEmailPackageForFingerprint(exit.when) !==
-          serializeEmailPackageForFingerprint(expected)
+          serializeEmailPackageForFingerprint(EMAIL_ORDER_EXIT_CONDITION)
       )
         throw new Error("Unsupported exit condition");
     }
     const handling = workflow.error_handling;
+    const required = EMAIL_REQUIRED_ERROR_HANDLING;
     if (
       handling &&
-      (handling.missing_required_variable !== "skip_send_and_exit" ||
-        handling.send_failure?.retry?.max_attempts !== 3 ||
-        handling.send_failure.retry.backoff !== "exponential" ||
-        handling.send_failure.retry.initial !== "PT1M" ||
-        handling.send_failure.then !== "exit" ||
+      (handling.missing_required_variable !==
+        required.missing_required_variable ||
+        handling.send_failure?.retry?.max_attempts !==
+          required.send_failure.retry.max_attempts ||
+        handling.send_failure.retry.backoff !==
+          required.send_failure.retry.backoff ||
+        handling.send_failure.retry.initial !==
+          required.send_failure.retry.initial ||
+        handling.send_failure.then !== required.send_failure.then ||
         (handling.late_wake &&
-          (handling.late_wake.max_lateness !== "PT6H" ||
-            handling.late_wake.then !== "exit")) ||
-        handling.idempotency_key !== `{workflow_id}:{step_id}:{${scope}.id}`)
+          (handling.late_wake.max_lateness !==
+            required.late_wake.max_lateness ||
+            handling.late_wake.then !== required.late_wake.then)) ||
+        handling.idempotency_key !==
+          required.idempotency_key.replace("{scope}", scope))
     )
       throw new Error("Unsupported error handling");
-    if (
-      EMAIL_RECOVERY_AUTOMATION_EVENTS.includes(workflow.trigger.event) &&
-      workflow.legal_class !== "commercial"
-    )
-      throw new Error("Recovery emails must be commercial");
     const guards = workflow.guard?.all;
+    const allowedGuards = EMAIL_ALLOWED_GUARDS.map(
+      (g) => `${g.fact}:${g.value}`,
+    );
     if (
       (workflow.guard &&
         (!Array.isArray(guards) ||
@@ -214,10 +323,7 @@ export function validateEmailAutomationRuntimePackage(
         (condition) =>
           !condition ||
           condition.op !== "eq" ||
-          ![
-            "consent.marketing_email:true",
-            "recipient.suppressed:false",
-          ].includes(`${condition.fact}:${condition.value}`),
+          !allowedGuards.includes(`${condition.fact}:${condition.value}`),
       )
     )
       throw new Error("Unsupported guard");
@@ -239,7 +345,7 @@ export function validateEmailAutomationRuntimePackage(
       workflow.suppression?.states &&
       (!Array.isArray(workflow.suppression.states) ||
         workflow.suppression.states.some(
-          (state) => !["unsubscribed", "bounced", "complained"].includes(state),
+          (state) => !EMAIL_SUPPRESSION_STATES.includes(state),
         ))
     )
       throw new Error("Unsupported suppression state");
@@ -248,16 +354,16 @@ export function validateEmailAutomationRuntimePackage(
       workflow.suppression?.states?.includes("unsubscribed")
     )
       throw new Error("Transactional unsubscribe suppression is unsupported");
-    const subject = workflow.trigger.event.split(".")[0];
     if (
       workflow.entry?.dedupe_key &&
-      workflow.entry.dedupe_key !== `${subject}.id`
+      workflow.entry.dedupe_key !== `${scope}.id`
     )
       throw new Error("Unsupported dedupe key");
     if (
       workflow.entry?.reentry?.scope &&
-      workflow.entry.reentry.scope !== "subject" &&
-      !(scope === "customer" && workflow.entry.reentry.scope === "customer")
+      !(profile.reentryScopes as string[]).includes(
+        workflow.entry.reentry.scope,
+      )
     )
       throw new Error("Unsupported reentry scope");
     if (
@@ -266,6 +372,7 @@ export function validateEmailAutomationRuntimePackage(
     )
       throw new Error("Only once_per_subject reentry is supported");
     const variables = workflow.variables || [];
+    const lineItems = `${scope}.line_items`;
     if (
       !Array.isArray(variables) ||
       variables.some(
@@ -273,11 +380,14 @@ export function validateEmailAutomationRuntimePackage(
           !v ||
           typeof v.path !== "string" ||
           !isSafeEmailTemplateVariablePath(v.path) ||
-          v.type === "array" ||
+          (v.type === "array" &&
+            !(profile.lineItems && v.path === lineItems)) ||
           (v.fallback !== undefined && typeof v.fallback !== "string"),
       )
     )
-      throw new Error("Only scalar template variables are supported");
+      throw new Error(
+        "Only scalar template variables and the trigger's line_items list are supported",
+      );
     const declared = new Set(variables.map((v) => v.path));
     if (declared.size !== variables.length)
       throw new Error("Duplicate variable");
@@ -310,6 +420,7 @@ export function validateEmailAutomationRuntimePackage(
         if (
           !isPlainEmailPackageObject(email) ||
           !email.subject ||
+          typeof email.subject !== "string" ||
           /[\r\n]/.test(email.subject)
         )
           throw new Error("Invalid email subject");
@@ -317,20 +428,31 @@ export function validateEmailAutomationRuntimePackage(
           if (
             typeof template !== "string" ||
             !template ||
-            template.length > 500_000 ||
-            /{%/.test(template) ||
-            template.replace(placeholder, "").includes("{{")
+            template.length > EMAIL_RUNTIME_LIMITS.template_max_chars
           )
             throw new Error("Unsupported template syntax");
-          for (const match of template.matchAll(placeholder))
-            if (!declared.has(match[1]))
-              throw new Error(`Undeclared variable ${match[1]}`);
+          let references: { paths: string[]; loops: string[] };
+          try {
+            references = listEmailRuntimeTemplateReferences(template);
+          } catch {
+            throw new Error("Unsupported template syntax");
+          }
+          for (const variable of references.paths)
+            if (!declared.has(variable))
+              throw new Error(`Undeclared variable ${variable}`);
+          for (const loop of references.loops)
+            if (
+              loop !== lineItems ||
+              !profile.lineItems ||
+              !declared.has(loop)
+            )
+              throw new Error(`Undeclared or unsupported loop ${loop}`);
         }
         if (
           workflow.legal_class === "commercial" &&
-          !["unsubscribe_url", "preferences_url", "store.postal_address"].every(
+          !EMAIL_COMMERCIAL_FOOTER_VARIABLES.every(
             (v) =>
-              [...email.html.matchAll(placeholder)].some(
+              [...email.html.matchAll(EMAIL_RUNTIME_OUTPUT_PATTERN)].some(
                 (match) => match[1] === v,
               ) && declared.has(v),
           )
@@ -374,38 +496,13 @@ export function parseEmailSequenceDelayInMilliseconds(
     ? result
     : 0;
 }
+/** Render a template with runtime values (profile email/2): escapes HTML values, enforces https for | url. */
 export function renderEmailTemplateWithCustomerValues(
   template: string,
-  values: Record<string, string>,
+  values: EmailRuntimeValues,
   html: boolean,
 ): string {
-  const output = template.replace(
-    placeholder,
-    (_all, key: string, fallback?: string, url?: string) => {
-      const value =
-        (Object.hasOwn(values, key) ? values[key] : "") || fallback || "";
-      if (!value && fallback === undefined)
-        throw new Error(`Missing variable ${key}`);
-      if (url && value && !/^https:\/\//i.test(value))
-        throw new Error(`Unsafe URL ${key}`);
-      return html
-        ? value.replace(
-            /[&<>"']/g,
-            (char) =>
-              ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;",
-              })[char] || char,
-          )
-        : value;
-    },
-  );
-  if (output.includes("{{") || output.includes("{%"))
-    throw new Error("Unresolved template token");
-  return output;
+  return renderEmailRuntimeTemplate(template, values, html);
 }
 
 export function parseEmailRecoveryInactivityInMilliseconds(

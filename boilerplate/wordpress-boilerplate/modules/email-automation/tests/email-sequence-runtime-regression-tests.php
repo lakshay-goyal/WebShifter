@@ -76,7 +76,7 @@ namespace {
     }
     function wp_schedule_single_event($when, $hook, $args)
     {
-        $GLOBALS['scheduled'][] = ['when' => $when, 'job' => $args[0]];
+        $GLOBALS['scheduled'][] = ['when' => $when, 'job' => $args[0], 'hook' => $hook, 'args' => $args];
         return true;
     }
     function is_email($email)
@@ -125,6 +125,10 @@ namespace {
             public function get_total($context)
             {
                 return '29.00';
+            }
+            public function get_cart()
+            {
+                return [];
             }
         }];
     }
@@ -220,6 +224,11 @@ namespace {
         $scheduled = [];
         $plugin->captureAuthenticatedCartActivity();
         check($scheduled[0]['when'] >= time() + 899 && $scheduled[0]['when'] <= time() + 901, 'honours the client inactivity threshold');
+        check($scheduled[0]['hook'] === 'agency_email_automation_activity_v2' && !array_filter(array_keys($options), fn ($k) => str_starts_with($k, 'agency_email_enter_')), 'cart updates write no dedupe option and schedule only a derivation check');
+        $meta[1]['agency_email_activity']['time'] = time() - 901;
+        $scheduled = [];
+        $plugin->deriveAbandonmentAfterInactivity(1, 'cart');
+        check(count($scheduled) === 1 && $scheduled[0]['job']['activity'] === $meta[1]['agency_email_activity']['token'] && $scheduled[0]['job']['values']['cart.line_items'] === [], 'inactivity derivation enrolls the latest cart snapshot once');
         $job = $scheduled[0]['job'];
         $job['due_at'] = time();
         $meta[1]['agency_email_ordered_at'] = time();

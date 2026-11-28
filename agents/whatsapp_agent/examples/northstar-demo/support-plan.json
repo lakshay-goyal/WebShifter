@@ -24,8 +24,7 @@
       "entry_node": "order_reference",
       "knowledge_ids": [],
       "capabilities": [
-        "verify_identity",
-        "order_lookup"
+        "order_status"
       ],
       "acceptance": [
         "Customer reaches an evidenced answer or a human without an unsupported operation claim."
@@ -114,20 +113,12 @@
   ],
   "capabilities": [
     {
-      "id": "verify_identity",
-      "kind": "identity_verification",
-      "description": "Future secure-link verification bound to customer and order reference",
-      "availability": "planned",
-      "requires_identity": false,
-      "identity_scope": "order:reference"
-    },
-    {
-      "id": "order_lookup",
+      "id": "order_status",
       "kind": "read",
-      "description": "Future tenant-scoped order status lookup with confirmed resource ownership",
-      "availability": "planned",
-      "requires_identity": true,
-      "identity_scope": "order:reference"
+      "description": "Order status from the store platform, verified by order number plus the phone number or email on the order",
+      "availability": "available",
+      "requires_identity": false,
+      "runtime_lookup": "order_status"
     }
   ],
   "non_goals": [

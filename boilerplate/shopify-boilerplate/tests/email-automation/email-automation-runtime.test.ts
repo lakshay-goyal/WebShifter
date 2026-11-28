@@ -1,3 +1,4 @@
+import { shopifyServerMock } from "../support/shopify-server-mock";
 import { afterAll, beforeEach, describe, expect, mock, test } from "bun:test";
 import { readFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,7 +16,7 @@ process.env.EMAIL_AUTOMATION_POSTAL_ADDRESS = "Test address";
 process.env.EMAIL_AUTOMATION_PREFERENCES_URL =
   "https://example.test/preferences";
 let owner = true;
-mock.module("../../apps/admin/app/shopify.server", () => ({
+mock.module("../../apps/admin/app/shopify.server", () => shopifyServerMock({
   authenticate: {
     admin: async () => ({
       session: {
@@ -46,6 +47,7 @@ const sql = [
   "20261121010000_email_automation_runtime",
   "20261122000000_email_editor",
   "20261122020000_marketing_analytics",
+  "20261128100000_email_runtime_v2",
 ]
   .map((name) =>
     readFileSync(
@@ -258,12 +260,26 @@ describe("authenticated events and durable execution", () => {
     await drain();
     expect(sends).toHaveLength(0);
   });
-  test("late jobs are skipped", async () => {
+  test("late jobs are recorded as expired and can be re-queued", async () => {
     await install();
     await enterAutomation(event());
     now += 7 * 3600_000;
     await drain();
     expect(sends).toHaveLength(0);
+    const job = await db.emailAutomationJob.findFirst();
+    expect(job?.status).toBe("expired");
+    expect(job?.error).toContain("Late by");
+    const { requeueEmailAutomationJobs } = await import(
+      "../../apps/admin/app/features/email-marketing/email-sequence-enrollment-and-delivery.server"
+    );
+    expect(
+      await requeueEmailAutomationJobs("other.myshopify.com", [job!.id], db, now),
+    ).toBe(0);
+    expect(
+      await requeueEmailAutomationJobs("test.myshopify.com", [job!.id], db, now),
+    ).toBe(1);
+    await drain();
+    expect(sends).toHaveLength(1);
   });
 });
 
@@ -314,7 +330,17 @@ test("merchant draft save/readback, version conflicts, published delivery and hi
   state = await store.publishSavedEmailWorkflowDraft(state.version);
   expect(state.active).toBe(false);
   expect(state.history).toHaveLength(1);
-  expect((await db.emailAutomationJob.findFirst())?.status).toBe("cancelled");
+  // Republishing pins running work to its original revision instead of cancelling it.
+  const pinned = await db.emailAutomationJob.findFirst();
+  expect(pinned?.status).toBe("pending");
+  expect(pinned?.packageRevision).toBe("revision-1");
+  expect(
+    await db.emailAutomationPackageRevision.findUnique({
+      where: {
+        shop_revision: { shop: "test.myshopify.com", revision: "revision-1" },
+      },
+    }),
+  ).not.toBeNull();
   const revision = state.publishedRevision!;
   await expect(
     new EmailMarketingWorkspaceRepository(

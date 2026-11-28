@@ -5,6 +5,10 @@ import { WhatsAppConversationRecordRepository } from "./whatsapp-conversation-re
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import {
   advanceWhatsAppChatbotConversation,
+  expireIdleWhatsAppChatbotConversation,
+  normalizeWhatsAppRuntimeSettings,
+  type WhatsAppRuntimeSettings,
+  type WhatsAppTurnResult,
   resolveAuthoritativeWhatsAppOptionSelection,
   type WhatsAppChatbotOptionSelection,
   canSendWhatsAppCustomerServiceReply,
@@ -22,6 +26,18 @@ import {
   runWithExclusiveWhatsAppWorkerLock,
   type WhatsAppConversationRecordStorage,
 } from "./whatsapp-conversation-record-repository.server";
+import {
+  createShopifyOfflineAdminGraphqlClient,
+  lookupShopifyOrderStatusForWhatsApp,
+  type WhatsAppOrderStatusLookupRequest,
+  type WhatsAppOrderStatusLookupResult,
+} from "./whatsapp-order-status-lookup.server";
+import {
+  recordAgentEvent,
+  recordAgentEvents,
+  type AgentEventInput,
+} from "../agent-telemetry/agent-telemetry.server";
+import { buildWhatsAppTurnTelemetry } from "../agent-telemetry/agent-telemetry-instrumentation.server";
 import {
   decryptWhatsAppCloudApiCredentials,
   encryptWhatsAppCloudApiCredentials,
@@ -69,8 +85,10 @@ export type WhatsAppConversationMessage = {
   selection?: WhatsAppChatbotOptionSelection | null;
   kind?: string;
   metadata?: unknown;
+  purpose?: string;
 };
 type Outbox = {
+  purpose?: string;
   campaignId?: string;
   messageId: string;
   conversationId: string;
@@ -94,6 +112,107 @@ export async function recordWhatsAppAuditEvent(
     details,
     at: Date.now(),
   });
+}
+/** Client-entered runtime settings (business hours, timeout, STOP/START, order lookup). */
+export async function loadWhatsAppRuntimeSettings(
+  store: WhatsAppConversationRecordStorage,
+): Promise<WhatsAppRuntimeSettings> {
+  const saved = await store.findRecordById<Partial<WhatsAppRuntimeSettings>>(
+    "runtime-settings",
+  );
+  try {
+    return normalizeWhatsAppRuntimeSettings(saved ?? {});
+  } catch {
+    return normalizeWhatsAppRuntimeSettings({});
+  }
+}
+export async function saveWhatsAppRuntimeSettings(
+  store: WhatsAppConversationRecordStorage,
+  input: Partial<WhatsAppRuntimeSettings>,
+) {
+  const settings = normalizeWhatsAppRuntimeSettings(input);
+  await store.runInDatabaseTransaction(async (tx) => {
+    await tx.saveRecord("runtime-settings", "settings", "", settings);
+    await recordWhatsAppAuditEvent(tx, "settings.saved", "owner");
+  });
+  return settings;
+}
+export type WhatsAppOrderStatusLookup = (
+  request: WhatsAppOrderStatusLookupRequest,
+) => Promise<WhatsAppOrderStatusLookupResult>;
+export type WhatsAppProcessingOptions = {
+  /** Injected adapter (tests); by default the offline Admin API client is used when enabled. */
+  lookupOrderStatus?: WhatsAppOrderStatusLookup | null;
+  /** Run the idle/expiry sweep (default true; the inline webhook pass skips it). */
+  sweep?: boolean;
+};
+/** Run the engine, answering lookup requests through the platform adapter. */
+async function advanceWhatsAppConversationWithLookups(
+  bundle: WhatsAppChatbotWorkflowPackage,
+  previous: WhatsAppConversationState | null,
+  event: WhatsAppWebhookEvent["event"] & object,
+  options: {
+    revision: string;
+    token: string;
+    settings: WhatsAppRuntimeSettings;
+    phone: string;
+    lookupOrderStatus: WhatsAppOrderStatusLookup | null;
+  },
+): Promise<WhatsAppTurnResult> {
+  const turn = {
+    revision: options.revision,
+    token: options.token,
+    settings: options.settings,
+    context: { customer_first_name: event.profileName ?? "" },
+    lookups: { order_status: !!options.lookupOrderStatus },
+  };
+  let result = advanceWhatsAppChatbotConversation(bundle, previous, event, turn);
+  const outgoing = [...result.outgoing],
+    transitions = [...result.transitions];
+  for (let n = 1; result.lookup && n <= 5; n++) {
+    let answer: WhatsAppOrderStatusLookupResult = { outcome: "error" };
+    try {
+      answer = await options.lookupOrderStatus!({
+        ...result.lookup.inputs,
+        phone: options.phone,
+      });
+    } catch {
+      answer = { outcome: "error" };
+    }
+    result = advanceWhatsAppChatbotConversation(
+      bundle,
+      result.conversation,
+      {
+        kind: "lookup_result",
+        outcome: answer.outcome,
+        values: answer.values ?? {},
+        contact: event.contact,
+        timestamp: event.timestamp,
+      },
+      { ...turn, token: `${options.token}_l${n}` },
+    );
+    outgoing.push(...result.outgoing);
+    transitions.push(...result.transitions);
+  }
+  return { ...result, outgoing, transitions };
+}
+async function recordWhatsAppConsentEvidence(
+  store: WhatsAppConversationRecordStorage,
+  conversationId: string,
+  eventId: string,
+  previous: WhatsAppConversationState | null,
+  next: WhatsAppConversationState,
+) {
+  const before = previous?.consent,
+    after = next.consent;
+  if (!after || (before?.status === after.status && before?.at === after.at))
+    return;
+  await store.saveRecord(
+    `consent-evidence:${hashWhatsAppRecordIdentifier(eventId)}`,
+    "consent-evidence",
+    conversationId,
+    { ...after, eventId, channel: "whatsapp", recordedAt: Date.now() },
+  );
 }
 async function updateSupportQueryResolutionFromConversation(
   store: WhatsAppConversationRecordStorage,
@@ -123,9 +242,10 @@ export async function saveWhatsAppWorkflowDraft(
   store: WhatsAppConversationRecordStorage,
   input: unknown,
   etag: string,
+  options: { importedFrom?: string } = {},
 ) {
   const bundle = validateWhatsAppChatbotWorkflowPackage(input);
-  return runWithExclusiveWhatsAppWorkerLock(store, () =>
+  const draft = await runWithExclusiveWhatsAppWorkerLock(store, () =>
     store.runInDatabaseTransaction(async (tx) => {
       const current = await tx.findRecordById<WhatsAppWorkflowDraft>("draft");
       if ((current?.etag ?? "") !== etag)
@@ -138,6 +258,16 @@ export async function saveWhatsAppWorkflowDraft(
       return draft;
     }),
   );
+  if (options.importedFrom)
+    await recordAgentEvent({
+      tenant: (store as WhatsAppConversationRecordRepository).shop,
+      agent: "whatsapp",
+      type: "package_imported",
+      id: `whatsapp:imported:${draft.etag}`,
+      package_rev: bundle.meta?.package_revision ?? null,
+      attrs: { source: options.importedFrom.slice(0, 200), status: "draft" },
+    });
+  return draft;
 }
 export async function publishSavedWhatsAppWorkflowDraft(
   store: WhatsAppConversationRecordStorage,
@@ -160,7 +290,17 @@ export async function publishSavedWhatsAppWorkflowDraft(
       });
       return revision;
     }),
-  );
+  ).then(async (revision) => {
+    await recordAgentEvent({
+      tenant: (store as WhatsAppConversationRecordRepository).shop,
+      agent: "whatsapp",
+      type: "package_published",
+      id: `whatsapp:published:${revision.id}`,
+      workflow_id: revision.id,
+      package_rev: revision.bundle.meta?.package_revision ?? revision.id,
+    });
+    return revision;
+  });
 }
 export async function saveWhatsAppBusinessAccountConnection(
   store: WhatsAppConversationRecordStorage,
@@ -278,6 +418,7 @@ async function queueWhatsAppOutgoingMessage(
   await store.saveRecord("sequence", "sequence", "", counter);
   await store.saveRecord(message.id, "message", chat.id, message);
   const job: Outbox = {
+    ...(message.purpose ? { purpose: message.purpose } : {}),
     campaignId: message.campaignId,
     messageId: message.id,
     conversationId: chat.id,
@@ -295,7 +436,11 @@ async function processIncomingWhatsAppCustomerEvent(
   store: WhatsAppConversationRecordStorage,
   key: string,
   event: WhatsAppWebhookEvent,
+  settings: WhatsAppRuntimeSettings,
+  lookupOrderStatus: WhatsAppOrderStatusLookup | null,
 ) {
+  // Telemetry is collected inside the transaction and written after commit (one SQLite writer at a time).
+  const telemetry: AgentEventInput[] = [];
   await store.runInDatabaseTransaction(async (tx) => {
     if (event.kind === "status") {
       const map = await tx.findRecordById<{ messageId: string }>(
@@ -393,14 +538,29 @@ async function processIncomingWhatsAppCustomerEvent(
     };
     await tx.saveRecord(received.id, "message", id, received);
     let chat: WhatsAppSupportConversation;
+    let turnTransitions: string[] = [];
+    let outgoingCount = 0;
     if (revision && connection?.active) {
-      const result = advanceWhatsAppChatbotConversation(
+      const result = await advanceWhatsAppConversationWithLookups(
         validateWhatsAppChatbotWorkflowPackage(revision.bundle),
         previous,
         linking
           ? { ...event.event!, text: revision.bundle.graph.keywords.menu[0] }
           : event.event!,
-        { revision: revision.id, token: randomBytes(8).toString("hex") },
+        {
+          revision: revision.id,
+          token: randomBytes(8).toString("hex"),
+          settings,
+          phone: event.phone ?? previous?.phone ?? "",
+          lookupOrderStatus,
+        },
+      );
+      await recordWhatsAppConsentEvidence(
+        tx,
+        id,
+        event.id,
+        previous,
+        result.conversation,
       );
       chat = {
         ...result.conversation,
@@ -421,6 +581,7 @@ async function processIncomingWhatsAppCustomerEvent(
           receivedAt: Date.now(),
           payload: outgoing.payload,
           epoch: outgoing.epoch,
+          ...(outgoing.purpose ? { purpose: outgoing.purpose } : {}),
         };
         await queueWhatsAppOutgoingMessage(tx, chat, message, connection);
       }
@@ -433,6 +594,8 @@ async function processIncomingWhatsAppCustomerEvent(
           at: Date.now(),
         },
       );
+      turnTransitions = result.transitions;
+      outgoingCount = result.outgoing.length;
     } else
       chat = {
         ...(previous ?? {
@@ -467,6 +630,7 @@ async function processIncomingWhatsAppCustomerEvent(
       chat.status = "suppressed";
       chat.epoch++;
       chat.resolution = "opted_out";
+      turnTransitions = [...turnTransitions, "opted_out"];
     }
     chat.account = event.account!;
     const marketing = new MarketingHistoryRecordRepository(
@@ -481,6 +645,24 @@ async function processIncomingWhatsAppCustomerEvent(
         linked.customerId,
         { status: "pending", nonce: randomUUID() },
       );
+    telemetry.push(
+      ...buildWhatsAppTurnTelemetry({
+        shop: (tx as WhatsAppConversationRecordRepository).shop,
+        eventId: event.id,
+        conversationId: id,
+        revision: chat.revision || "",
+        packageRevision: revision?.bundle.meta?.package_revision ?? null,
+        customer: linked?.customerId || chat.phone || null,
+        handlers: revision?.bundle.graph.handlers ?? {},
+        previous,
+        next: chat,
+        transitions: turnTransitions,
+        selection,
+        inbound: true,
+        occurredAt: event.timestamp,
+        outgoing: outgoingCount,
+      }),
+    );
     await tx.saveRecord(id, "conversation", "", chat);
     await tx.saveRecord(
       `query:${hashWhatsAppRecordIdentifier(event.id)}`,
@@ -522,14 +704,135 @@ async function processIncomingWhatsAppCustomerEvent(
       timestamp: event.timestamp,
     });
   });
+  await recordAgentEvents(telemetry);
+}
+/**
+ * Close sessions past the 24-hour window at handlers.expired (no send) and run handlers.timeout
+ * for idle bot sessions. Bounded per run with a cursor, like retention.
+ */
+export async function sweepIdleWhatsAppConversations(
+  store: WhatsAppConversationRecordStorage,
+  settings: WhatsAppRuntimeSettings,
+  now = Date.now(),
+  limit = 100,
+) {
+  const position = (await store.findRecordById<{ offset: number }>(
+    "idle-cursor",
+  )) ?? { offset: 0 };
+  const rows = await store.listRecords<WhatsAppSupportConversation>(
+    "conversation",
+    undefined,
+    limit,
+    position.offset,
+    true,
+  );
+  let changed = 0;
+  const telemetry: AgentEventInput[] = [];
+  for (const row of rows) {
+    if (row.value.status !== "bot_active") continue;
+    await store.runInDatabaseTransaction(async (tx) => {
+      const chat = await tx.findRecordById<WhatsAppSupportConversation>(
+        row.id,
+      );
+      if (!chat || chat.status !== "bot_active") return;
+      const revision =
+        await tx.findRecordById<PublishedWhatsAppWorkflowRevision>(
+          `revision:${chat.revision}`,
+        );
+      const connection =
+        await tx.findRecordById<WhatsAppBusinessAccountConnection>(
+          "connection",
+        );
+      if (!revision) return;
+      const result = expireIdleWhatsAppChatbotConversation(
+        validateWhatsAppChatbotWorkflowPackage(revision.bundle),
+        chat,
+        { token: randomBytes(8).toString("hex"), now, settings },
+      );
+      if (result.conversation === chat || !result.transitions.length) return;
+      const next: WhatsAppSupportConversation = {
+        ...chat,
+        ...result.conversation,
+      };
+      if (!connection?.active && result.outgoing.length) return;
+      for (const outgoing of result.outgoing)
+        await queueWhatsAppOutgoingMessage(
+          tx,
+          next,
+          {
+            id: `message:${randomUUID()}`,
+            conversationId: chat.id,
+            actor: "bot",
+            body: outgoing.body,
+            status: "queued",
+            occurredAt: now,
+            receivedAt: now,
+            payload: outgoing.payload,
+            epoch: outgoing.epoch,
+          },
+          connection!,
+        );
+      await tx.saveRecord(chat.id, "conversation", "", next);
+      await tx.saveRecord(`transition:sweep:${randomUUID()}`, "transition", chat.id, {
+        nodes: result.transitions,
+        at: now,
+      });
+      telemetry.push(
+        ...buildWhatsAppTurnTelemetry({
+          shop: (tx as WhatsAppConversationRecordRepository).shop,
+          eventId: `sweep:${chat.id}:${now}`,
+          conversationId: chat.id,
+          revision: chat.revision || "",
+          packageRevision: revision.bundle.meta?.package_revision ?? null,
+          customer: chat.phone || null,
+          handlers: revision.bundle.graph.handlers ?? {},
+          previous: chat,
+          next: next,
+          transitions: result.transitions,
+          inbound: false,
+          occurredAt: now,
+          outgoing: result.outgoing.length,
+        }),
+      );
+      await updateSupportQueryResolutionFromConversation(tx, next);
+      changed++;
+    });
+  }
+  await store.saveRecord("idle-cursor", "maintenance", "", {
+    offset: rows.length < limit ? 0 : position.offset + rows.length,
+  });
+  await recordAgentEvents(telemetry);
+  return changed;
+}
+async function resolveWhatsAppOrderStatusLookup(
+  shop: string,
+  settings: WhatsAppRuntimeSettings,
+  options: WhatsAppProcessingOptions,
+): Promise<WhatsAppOrderStatusLookup | null> {
+  if (!settings.order_lookup_enabled) return null;
+  if (options.lookupOrderStatus !== undefined) return options.lookupOrderStatus;
+  let client: Awaited<
+    ReturnType<typeof createShopifyOfflineAdminGraphqlClient>
+  > | null = null;
+  return async (request) => {
+    client ??= await createShopifyOfflineAdminGraphqlClient(shop);
+    return lookupShopifyOrderStatusForWhatsApp(client, request);
+  };
 }
 export async function processPendingWhatsAppMessages(
   store: WhatsAppConversationRecordStorage,
   shop: string,
   deliver = sendWhatsAppCloudApiMessage,
+  options: WhatsAppProcessingOptions = {},
 ) {
   return runWithExclusiveWhatsAppWorkerLock(store, async () => {
     const sendDeadline = Date.now() + 10_000;
+    const settings = await loadWhatsAppRuntimeSettings(store);
+    const lookupOrderStatus = await resolveWhatsAppOrderStatusLookup(
+      shop,
+      settings,
+      options,
+    );
     const inbound = await store.listRecords<WhatsAppWebhookEvent>(
       "inbound",
       "pending",
@@ -538,7 +841,13 @@ export async function processPendingWhatsAppMessages(
       true,
     );
     for (const event of inbound)
-      await processIncomingWhatsAppCustomerEvent(store, event.id, event.value);
+      await processIncomingWhatsAppCustomerEvent(
+        store,
+        event.id,
+        event.value,
+        settings,
+        lookupOrderStatus,
+      );
     for (const event of await store.listRecords<WhatsAppWebhookEvent>(
       "inbound",
       "unmatched",
@@ -546,7 +855,15 @@ export async function processPendingWhatsAppMessages(
       0,
       true,
     ))
-      await processIncomingWhatsAppCustomerEvent(store, event.id, event.value);
+      await processIncomingWhatsAppCustomerEvent(
+        store,
+        event.id,
+        event.value,
+        settings,
+        lookupOrderStatus,
+      );
+    if (options.sweep !== false)
+      await sweepIdleWhatsAppConversations(store, settings);
     const pending = await store.listRecords<Outbox>(
       "outbox",
       "pending",
@@ -592,14 +909,32 @@ export async function processPendingWhatsAppMessages(
             !!consent?.optedIn &&
             consent.account === chat.account &&
             chat.status !== "suppressed"
-          : canSendWhatsAppCustomerServiceReply(chat) &&
+          : canSendWhatsAppCustomerServiceReply(
+              // The single opt-out confirmation is the only send allowed after STOP.
+              job.purpose === "opt_out_confirmation"
+                ? { ...chat, status: "bot_active" }
+                : chat,
+            ) &&
             (job.actor === "human"
               ? !!chat.assignedTo &&
                 ["human_active", "closed"].includes(chat.status)
               : chat.epoch === job.epoch &&
-                chat.status !== "human_active" &&
-                chat.status !== "suppressed"));
+                (job.purpose === "opt_out_confirmation"
+                  ? chat.status === "suppressed"
+                  : chat.status !== "human_active" &&
+                    chat.status !== "suppressed")));
       if (!permitted) {
+        if (chat && !job.campaignId && !canSendWhatsAppCustomerServiceReply(chat))
+          await recordAgentEvent({
+            tenant: shop,
+            agent: "whatsapp",
+            type: "window_expired",
+            id: `whatsapp:cancelled:${job.messageId}`,
+            workflow_id: chat.revision || null,
+            step_id: chat.node || null,
+            customer: chat.phone || null,
+            attrs: { conversation: chat.id, reason: "outside_customer_service_window" },
+          });
         job.state = "cancelled";
         if (message) {
           message.status = "cancelled";
@@ -653,6 +988,22 @@ export async function processPendingWhatsAppMessages(
           await tx.saveRecord(message.id, "message", chat.id, message);
           await tx.saveRecord(record.id, "outbox", "done", job);
         });
+        await recordAgentEvent({
+          tenant: shop,
+          agent: "whatsapp",
+          type: "message_out",
+          id: `whatsapp:out:${message.id}`,
+          workflow_id: chat.revision || null,
+          step_id: chat.node || null,
+          customer: chat.phone || null,
+          attrs: {
+            conversation: chat.id,
+            actor: job.actor,
+            ...(job.purpose ? { purpose: job.purpose } : {}),
+            ...(job.campaignId ? { campaign: true } : {}),
+            queued_at: job.createdAt,
+          },
+        });
         accepted++;
       } catch {
         job.state = "held";
@@ -691,10 +1042,12 @@ export async function applyWhatsAppSupportInboxAction(
 ) {
   if (!/^conversation:[a-f0-9]{64}$/.test(id))
     throw new Error("Invalid conversation");
-  return runWithExclusiveWhatsAppWorkerLock(store, () =>
+  const telemetry: AgentEventInput[] = [];
+  const result = await runWithExclusiveWhatsAppWorkerLock(store, () =>
     store.runInDatabaseTransaction(async (tx) => {
       const c = await tx.findRecordById<WhatsAppSupportConversation>(id);
       if (!c) throw new Error("Conversation not found");
+      const before = c.status;
       if (action === "takeover") {
         c.status = "human_active";
         c.assignedTo = actor;
@@ -766,8 +1119,23 @@ export async function applyWhatsAppSupportInboxAction(
       await recordWhatsAppAuditEvent(tx, `conversation.${action}`, actor, {
         id: c.id,
       });
+      const at = Date.now();
+      const base = {
+        tenant: (tx as WhatsAppConversationRecordRepository).shop,
+        agent: "whatsapp" as const,
+        workflow_id: c.revision || null,
+        step_id: c.node || null,
+        customer: c.phone || null,
+        occurred_at: at,
+      };
+      if (action === "takeover" && before !== "human_active")
+        telemetry.push({ ...base, type: "handoff", id: `whatsapp:takeover:${c.id}:${at}`, attrs: { conversation: c.id, by: "agent" } });
+      if (action === "resolve" && before !== "closed" && c.status === "closed")
+        telemetry.push({ ...base, type: "resolved", id: `whatsapp:resolve:${c.id}:${at}`, attrs: { conversation: c.id, contained: false, by: "agent" } });
     }),
   );
+  await recordAgentEvents(telemetry);
+  return result;
 }
 export async function eraseWhatsAppConversationAndHistory(
   store: WhatsAppConversationRecordStorage,

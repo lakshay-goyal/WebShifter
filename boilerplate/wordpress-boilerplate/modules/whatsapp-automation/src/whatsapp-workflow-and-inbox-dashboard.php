@@ -59,7 +59,7 @@ final class WhatsAppSupportDashboardController
         $intent = (string) ($form['intent'] ?? '');
         $id = (string) ($form['conversationId'] ?? '');
         $store = $this->service->store;
-        if (in_array($intent, ['connection','verify','subscribe','disconnect','recover'], true)) {
+        if (in_array($intent, ['connection','verify','subscribe','disconnect','recover','runtime-settings'], true)) {
             \Agency\Modules\MarketingData\MarketingDashboardPermissions::requireAdministratorAccess();
         }
         try {
@@ -82,7 +82,7 @@ final class WhatsAppSupportDashboardController
                 if (($form['retentionConfirmed'] ?? '') !== 'yes') {
                     throw new \InvalidArgumentException('Confirm the retention period matches your privacy policy');
                 } $old = $store->findRecordById('connection');
-                $credentials = WhatsAppCloudApiClient::parseWhatsAppCloudApiCredentials($form, $old ? WhatsAppCloudApiClient::decryptWhatsAppCloudApiCredentials($old['credentials']) : null);
+                $credentials = WhatsAppCloudApiClient::parseWhatsAppCloudApiCredentials($form, $old ? self::decryptSavedCredentialsOrNull($old) : null);
                 $this->service->saveWhatsAppBusinessAccountConnection($credentials, (int) ($form['retentionDays'] ?? 0));
             } elseif ($intent === 'verify' || $intent === 'subscribe') {
                 $store->runWithExclusiveWorkerLock(function () use ($intent, $store): void {
@@ -103,6 +103,8 @@ final class WhatsAppSupportDashboardController
                     } $store->saveRecord('connection', 'connection', '', $connection);
                     $this->service->recordWhatsAppAuditEvent('connection.' . $intent);
                 });
+            } elseif ($intent === 'runtime-settings') {
+                $this->service->saveWhatsAppRuntimeSettings(self::parseWhatsAppRuntimeSettingsForm($form));
             } elseif ($intent === 'save') {
                 $raw = (string) ($form['payload'] ?? '');
                 if (!empty($_FILES['bundleFile']['size'])) {
@@ -172,12 +174,87 @@ final class WhatsAppSupportDashboardController
         exit;
     }
 
+    /** A salt rotation makes saved credentials undecryptable: show "reconnect required" instead of a fatal. */
+    public static function decryptSavedCredentialsOrNull(array $connection): ?array
+    {
+        try {
+            return WhatsAppCloudApiClient::decryptWhatsAppCloudApiCredentials((string) ($connection['credentials'] ?? ''));
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /** Parse "09:00-18:00, 19:00-21:00" into [["09:00","18:00"],["19:00","21:00"]]; empty means closed. */
+    public static function parseBusinessHoursRanges(string $text): array
+    {
+        $ranges = [];
+        foreach (preg_split('/\s*,\s*/', trim($text), -1, PREG_SPLIT_NO_EMPTY) as $part) {
+            if (!preg_match('/^(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/D', $part, $m)) {
+                throw new \InvalidArgumentException('Write business hours like 09:00-18:00, 19:00-21:00');
+            }
+            $ranges[] = [str_pad($m[1], 5, '0', STR_PAD_LEFT), str_pad($m[2], 5, '0', STR_PAD_LEFT)];
+        }
+        return $ranges;
+    }
+
+    public static function formatBusinessHoursRanges(array $ranges): string
+    {
+        return implode(', ', array_map(static fn ($r) => $r[0] . '-' . $r[1], $ranges));
+    }
+
+    /** Build runtime settings from the dashboard form; the engine normalizer validates the result. */
+    public static function parseWhatsAppRuntimeSettingsForm(array $form): array
+    {
+        $hours = null;
+        if (($form['alwaysOpen'] ?? '') !== 'yes') {
+            $weekly = [];
+            foreach (WhatsAppChatbotWorkflowEngine::WEEK_DAYS as $day) {
+                $ranges = self::parseBusinessHoursRanges((string) ($form['hours_' . $day] ?? ''));
+                if ($ranges) {
+                    $weekly[$day] = $ranges;
+                }
+            }
+            $hours = ['timezone' => trim((string) ($form['timezone'] ?? '')), 'weekly' => $weekly];
+        }
+        $keywords = array_values(array_filter(array_map('trim', explode(',', (string) ($form['startKeywords'] ?? ''))), 'strlen'));
+        return WhatsAppChatbotWorkflowEngine::normalizeWhatsAppRuntimeSettings([
+            'business_hours' => $hours,
+            'session_timeout_minutes' => (int) ($form['sessionTimeoutMinutes'] ?? 60),
+            'stop_confirmation' => (string) ($form['stopConfirmation'] ?? ''),
+            'start_keywords' => $keywords ?: ['start'],
+            'order_lookup_enabled' => ($form['orderLookupEnabled'] ?? '') === 'yes',
+            'store_name' => (string) ($form['storeName'] ?? ''),
+        ]);
+    }
+
+    private function renderWhatsAppRuntimeSettingsCard(): void
+    {
+        $s = $this->service->loadWhatsAppRuntimeSettings();
+        $hours = $s['business_hours'];
+        $woo = WooCommerceOrderStatusLookup::isAvailable();
+        $days = ['mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday'];
+        echo '<section class="card" style="max-width:none"><h2>Chatbot runtime settings</h2><p>Business hours decide when a hand-off goes to your after-hours message. Times use your timezone; leave a day empty when you are closed.</p>';
+        $this->beginMarketingDashboardActionForm('runtime-settings');
+        $this->renderMarketingDashboardInputField('timezone', 'Timezone (IANA, for example Asia/Kolkata)', $hours['timezone'] ?? (function_exists('wp_timezone_string') ? wp_timezone_string() : 'UTC'));
+        echo '<p><label><input type="checkbox" name="alwaysOpen" value="yes"' . ($hours === null ? ' checked' : '') . '> Always open (no business hours)</label></p>';
+        foreach ($days as $key => $label) {
+            $this->renderMarketingDashboardInputField('hours_' . $key, $label . ' hours (for example 09:00-18:00, 19:00-21:00)', self::formatBusinessHoursRanges($hours['weekly'][$key] ?? []));
+        }
+        $this->renderMarketingDashboardInputField('sessionTimeoutMinutes', 'End an idle chat after (minutes, 0 = never, 5–1380)', (string) $s['session_timeout_minutes'], 'number');
+        echo '<label style="display:block;margin:12px 0">STOP confirmation (blank uses the chatbot stop message)<textarea name="stopConfirmation" maxlength="1024" rows="2" style="display:block;width:min(100%,520px)">' . esc_textarea($s['stop_confirmation']) . '</textarea></label>';
+        $this->renderMarketingDashboardInputField('startKeywords', 'Words that re-subscribe after STOP (comma separated)', implode(', ', $s['start_keywords']));
+        $this->renderMarketingDashboardInputField('storeName', 'Store name used in messages', $s['store_name']);
+        echo '<p><label><input type="checkbox" name="orderLookupEnabled" value="yes"' . ($s['order_lookup_enabled'] ? ' checked' : '') . (!$woo ? ' disabled' : '') . '> Let customers check an order by number (the number must match their WhatsApp phone or email on the order)</label>' . (!$woo ? '<br><small>WooCommerce is not active, so order lookups go to a person.</small>' : '') . '</p>';
+        echo '<button class="button button-primary">Save runtime settings</button></form></section>';
+    }
+
     public function renderMarketingDashboardPage(): void
     {
         $this->requireMarketingEditorAccess();
         $store = $this->service->store;
         $connection = $store->findRecordById('connection');
-        $c = $connection ? WhatsAppCloudApiClient::decryptWhatsAppCloudApiCredentials($connection['credentials']) : null;
+        $c = $connection ? self::decryptSavedCredentialsOrNull($connection) : null;
+        $reconnectRequired = $connection && $c === null;
         $draft = $store->findRecordById('draft');
         $published = $store->findRecordById('published');
         $page = min(10000, absint($_GET['chatPage'] ?? 0));
@@ -190,6 +267,9 @@ final class WhatsAppSupportDashboardController
         echo '<div class="wrap" style="max-width:1440px"><h1>WhatsApp support</h1>';
         if ($notice) {
             echo '<div class="notice ' . ($notice['ok'] ? 'notice-success' : 'notice-error') . '"><p>' . esc_html($notice['message']) . '</p></div>';
+        }
+        if ($reconnectRequired) {
+            echo '<div class="notice notice-error"><p><strong>Reconnect required:</strong> saved credentials can no longer be decrypted (WordPress salts changed). Re-enter the token and app secret below, then update the verify token in Meta and verify again. The chatbot cannot send until you reconnect.</p></div>';
         }
         if (current_user_can('manage_options')) {
             echo '<section class="card" style="max-width:none"><h2>Connect your WhatsApp Business account</h2><details' . (!$c ? ' open' : '') . '><summary>Manage your client-owned WhatsApp connection</summary><p>Use your own Meta app, registered Cloud API number and system-user token with WhatsApp management and messaging permissions. A personal WhatsApp login cannot connect here.</p>';
@@ -210,6 +290,7 @@ final class WhatsAppSupportDashboardController
                 echo '<button class="button">Disconnect and remove saved credentials</button></form><p>Credentials: ' . (!empty($connection['verifiedAt']) ? 'verified' : 'pending') . ' · Subscription: ' . (!empty($connection['subscribedAt']) ? 'confirmed' : 'pending') . ' · Callback: ' . (!empty($connection['webhookVerifiedAt']) ? 'verified' : 'pending') . '</p>';
             }
             echo '</details></section>';
+            $this->renderWhatsAppRuntimeSettingsCard();
         }
         echo '<section class="card" style="max-width:none"><h2>Design and publish your chatbot</h2><p>Save a draft before publishing. New conversations use the new version; active conversations keep their pinned version. Outbound campaigns use the separate approved-template composer below.</p>';
         $this->beginMarketingDashboardActionForm('save');

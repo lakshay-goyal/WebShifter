@@ -2,15 +2,19 @@
 
 import argparse
 import hmac
+import logging
 import re
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
+from ..observability.structured_json_logging import log_event
 from .idempotent_operation_repository import PinterestHttpOperationRepository
 from .tenant_connection_configuration import PinterestServiceConfiguration
+
+LOGGER = logging.getLogger("pinterest_agent.http")
 
 
 class PinterestAgentHttpApplicationFactory:
@@ -65,7 +69,106 @@ class PinterestAgentHttpApplicationFactory:
 
         @app.get("/health")
         def health():
-            return {"status": "ok", "protocol": "pinterest-agent-bridge-v1"}
+            """Non-sensitive readiness: DB writability, token status and scheduler heartbeat."""
+            checks, failing, degraded = [], False, False
+            for index, (tenant, binding) in enumerate(bindings.items()):
+                store = stores[tenant]
+                try:
+                    service = builder(binding, store)
+                    check = (
+                        service.check_health()
+                        if hasattr(service, "check_health")
+                        else (store.check_writable() or {"database": "writable"})
+                    )
+                except Exception:  # noqa: BLE001 - health must not leak details
+                    check, failing = {"database": "unavailable"}, True
+                if check.get("publication_mode") == "live" and check.get("token_status") in (
+                    "missing",
+                    "expired",
+                    "refresh_failed",
+                ):
+                    degraded = True
+                if check.get("scheduler_enabled") and check.get("scheduler_status") != "ok":
+                    degraded = True
+                checks.append({"tenant": index + 1, **check})
+            status = "failing" if failing else ("degraded" if degraded else "ok")
+            return JSONResponse(
+                {"status": status, "protocol": "pinterest-agent-bridge-v1", "tenants": checks},
+                status_code=503 if failing else 200,
+            )
+
+        def run_service_read(binding, tenant, method, *args):
+            try:
+                return jsonable_encoder(getattr(builder(binding, stores[tenant]), method)(*args))
+            except (ValueError, OSError, AttributeError):
+                raise HTTPException(
+                    409, "Agent state unavailable; inspect server configuration"
+                ) from None
+
+        @app.get("/v1/tenants/{tenant}/token-health")
+        def token_health(tenant: str, request: Request):
+            return run_service_read(authorize(request, tenant), tenant, "read_token_health")
+
+        @app.get("/v1/tenants/{tenant}/analytics")
+        def analytics(tenant: str, request: Request):
+            return run_service_read(authorize(request, tenant), tenant, "read_analytics")
+
+        @app.get("/v1/tenants/{tenant}/events")
+        def telemetry_events(tenant: str, request: Request, after: int = 0, limit: int = 500):
+            return run_service_read(
+                authorize(request, tenant), tenant, "read_events", max(after, 0), limit
+            )
+
+        def process_events_when_idle(binding, tenant):
+            store = stores[tenant]
+            if not store.mutation_lock.acquire(blocking=False):
+                return  # The scheduler cycle will process the inbox.
+            try:
+                from datetime import UTC, datetime
+
+                builder(binding, store).process_pending_product_events(datetime.now(UTC))
+            except Exception:  # noqa: BLE001 - events stay pending for the scheduler
+                LOGGER.warning("product_event_processing_deferred")
+            finally:
+                store.mutation_lock.release()
+
+        @app.post("/v1/tenants/{tenant}/events/product", status_code=202)
+        def product_event(
+            tenant: str, payload: dict, request: Request, background: BackgroundTasks
+        ):
+            binding = authorize(request, tenant, True)
+            try:
+                result = builder(binding, stores[tenant]).accept_product_event(payload)
+            except (ValueError, OSError, AttributeError):
+                raise HTTPException(409, "Invalid or conflicting product event") from None
+            log_event(LOGGER, "product_event_received", tenant_id=tenant, **result)
+            if result.get("accepted"):
+                background.add_task(process_events_when_idle, binding, tenant)
+            return result
+
+        @app.post("/v1/tenants/{tenant}/scheduler/run")
+        def run_scheduler(tenant: str, request: Request):
+            binding = authorize(request, tenant, True)
+            store = stores[tenant]
+            if not store.mutation_lock.acquire(blocking=False):
+                raise HTTPException(409, "Another tenant operation is running; retry shortly")
+            try:
+                return jsonable_encoder(builder(binding, store).run_scheduler_cycle(trigger="http"))
+            except (ValueError, OSError, AttributeError):
+                raise HTTPException(409, "Scheduler cycle unavailable; inspect state") from None
+            finally:
+                store.mutation_lock.release()
+
+        @app.post("/v1/tenants/{tenant}/oauth")
+        def install_oauth(tenant: str, payload: dict, request: Request):
+            """Write-only: tokens are stored encrypted and never returned; health is."""
+            binding = authorize(request, tenant, True)
+            try:
+                health = builder(binding, stores[tenant]).install_oauth_grant(payload)
+            except (ValueError, OSError, AttributeError):
+                raise HTTPException(409, "Pinterest authorization could not be stored") from None
+            log_event(LOGGER, "oauth_grant_installed", tenant_id=tenant, status=health["status"])
+            return health
 
         @app.get("/v1/tenants/{tenant}/dashboard")
         def dashboard(tenant: str, request: Request):
@@ -139,6 +242,11 @@ class PinterestAgentHttpApplicationFactory:
 def main():
     import uvicorn
 
+    from ..observability.structured_json_logging import (
+        UVICORN_LOG_CONFIG,
+        configure_json_logging,
+    )
+
     parser = argparse.ArgumentParser(
         description="Serve authenticated Pinterest plugin operations behind HTTPS"
     )
@@ -146,9 +254,14 @@ def main():
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8093)
     args = parser.parse_args()
+    configure_json_logging()
     config = PinterestServiceConfiguration.load_from_json_file(args.connections)
     uvicorn.run(
         PinterestAgentHttpApplicationFactory(config).create_http_application(),
         host=args.host,
         port=args.port,
+        log_config=UVICORN_LOG_CONFIG,
+        proxy_headers=True,
+        forwarded_allow_ips="127.0.0.1",
+        workers=1,
     )

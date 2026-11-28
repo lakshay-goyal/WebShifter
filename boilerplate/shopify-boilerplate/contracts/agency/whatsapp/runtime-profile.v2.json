@@ -1,0 +1,130 @@
+{
+  "$comment": "Machine-readable WhatsApp runtime profile. The whatsapp_agent validator, the Shopify engine (whatsapp-chatbot-workflow-engine.mjs) and the WordPress engine (whatsapp-chatbot-workflow-engine.php) implement exactly this; conversation-vectors.json proves parity. Changing it is a contract change for all three.",
+  "profile": "whatsapp/2",
+  "bundle": {
+    "version": "1.0.0",
+    "max_bytes": 2000000,
+    "top_level": ["version", "profile", "graph", "messages", "templates", "meta"],
+    "optional": ["templates", "meta"],
+    "meta": {
+      "optional": true,
+      "fields": {
+        "tenant": "string <= 200",
+        "package_revision": "sha256:<64 hex> of the canonical bundle JSON without meta (keys sorted recursively, no whitespace, UTF-8, unescaped unicode and slashes)",
+        "agent": {"name": "string <= 80", "version": "string <= 40"},
+        "generated_at": "ISO-8601 string <= 40",
+        "runtime_profile": ["whatsapp/1", "whatsapp/2"]
+      },
+      "import": "Plugins accept bundles with or without meta. Every import lands as a draft; publishing is a separate client action."
+    }
+  },
+  "limits": {
+    "id_pattern": "^[a-z][a-z0-9_-]{0,79}$",
+    "id_length": 80,
+    "nodes": 200,
+    "languages": 20,
+    "language_pattern": "^[a-zA-Z_-]{2,20}$",
+    "messages": 4000,
+    "max_auto_steps": {"min": 1, "max": 50},
+    "keyword_length": 40,
+    "keywords_per_command": 20,
+    "fact_text": 4000,
+    "variable_name_pattern": "^[a-z][a-z0-9_]{0,79}$",
+    "variable_max_length": {"min": 1, "max": 500},
+    "runtime_key_pattern": "^[a-z][a-z0-9_.]{0,99}$",
+    "text_body_expanded": 4096,
+    "interactive_body_expanded": 1024,
+    "buttons": {"max": 3, "label_length": 20},
+    "list": {"max_rows": 10, "label_length": 24, "button_length": 20},
+    "input": {"max_length": {"min": 1, "max": 500}, "max_attempts": {"min": 1, "max": 5}, "validations": ["reference", "short_text"], "reference_pattern": "^[a-zA-Z0-9_-]+$"},
+    "lengths_count": "unicode code points"
+  },
+  "handlers": {
+    "required": ["menu", "human", "stop", "unknown", "timeout", "expired", "after_hours", "unsupported"],
+    "constraints": {"human": "must be a handoff node", "stop": "must be an end node"},
+    "routing": {
+      "menu": "menu keyword",
+      "human": "human keyword; also the fallback when a message cannot be rendered",
+      "stop": "stop keyword: send this node's message once as the opt-out confirmation (or settings.stop_confirmation), then suppress",
+      "unknown": "unmatched text or a stale/invalid choice on a menu; any non-text, non-media event",
+      "unsupported": "media or other unsupported inbound types",
+      "after_hours": "any handoff node reached while settings.business_hours says closed (except after_hours itself)",
+      "timeout": "inactivity longer than settings.session_timeout_minutes inside the 24-hour window (scheduled sweep, or the next inbound); values and lookup outputs are cleared; an inbound that ends the timeout path restarts at entry in the same turn",
+      "expired": "24-hour customer-service window lapsed: the session closes at this node and nothing is sent"
+    }
+  },
+  "keywords": {
+    "commands": ["menu", "human", "stop", "opt_in"],
+    "required": ["menu", "human", "stop"],
+    "optional": ["opt_in"],
+    "matching": "trimmed, lowercase exact match; aliases must not overlap across commands",
+    "precedence": ["stop", "menu", "human", "start (settings.start_keywords + keywords.opt_in)"]
+  },
+  "node_types": {
+    "message": {"fields": ["message_id", "next"], "automatic": true},
+    "menu": {"fields": ["message_id", "options"], "option_fields": ["id", "to", "locale?"], "message_kind": ["buttons", "list"], "text_reply": "case-insensitive label of the current prompt, or its 1-based number, selects that option"},
+    "input": {"fields": ["message_id", "capture", "next", "outcomes.invalid", "outcomes.exhausted", "max_attempts"]},
+    "lookup": {"fields": ["capability", "outcomes.unavailable", "outcomes.error", "lookup?", "inputs?"], "automatic": true},
+    "decision": {"fields": ["outcomes.unavailable"], "automatic": true, "runtime": "always follows unavailable in whatsapp/2"},
+    "handoff": {"fields": ["message_id"], "terminal": true, "copy": "literal text or confirmed fact variables only; no runtime variables"},
+    "end": {"fields": ["message_id"], "terminal": true}
+  },
+  "graph_rules": ["every reference exists", "every node reachable from entry or a handler", "no automatic cycle through message/lookup/decision", "every node can reach a handoff or end", "message translation for every node in every language", "menu option ids equal message label keys"],
+  "language": {
+    "selection": [
+      "a menu option with locale (customer choice) switches the session and later sessions",
+      "else a supported profile locale from the platform (exact, then primary subtag: hi_IN -> hi)",
+      "else default_language"
+    ]
+  },
+  "lookups": {
+    "order_status": {
+      "node": {"type": "lookup", "lookup": "order_status", "inputs": {"order_number": "<captured input field>", "email": "<captured input field, optional>"}},
+      "outcomes": {"found": "verified match", "not_found": "no order with that number whose phone or email matches the customer", "error": "adapter error or missing input", "unavailable": "adapter not configured or order lookup switched off in settings"},
+      "verification": "order number plus the WhatsApp phone, or the captured email, must match the order",
+      "outputs": ["order.number", "order.status", "order.fulfillment_status", "order.tracking_url"],
+      "adapters": {
+        "shopify": "Admin GraphQL orders(query: \"name:#<number>\") with read_orders; phone/email from order, customer, billing and shipping addresses",
+        "woocommerce": "wc_get_order / wc_get_orders by order number; billing phone/email"
+      },
+      "protocol": "the engine returns {lookup:{node,lookup,inputs}}; the caller runs the adapter and calls advance again with {kind:'lookup_result', outcome, values}; any other outcome is treated as error"
+    }
+  },
+  "runtime_variables": {
+    "keys": ["customer.first_name", "store.name", "order.number", "order.status", "order.fulfillment_status", "order.tracking_url"],
+    "sources": {
+      "customer.first_name": "first word of the WhatsApp profile name, letters only, <= 40",
+      "store.name": "settings.store_name, else profile.name",
+      "order.*": "outputs of a found order_status lookup in the current session"
+    },
+    "missing_value": "route to handlers.human; never render fixture examples or captured customer input",
+    "unknown_runtime_keys": "accepted by the plugins for backward compatibility (always missing); rejected by the agent validator"
+  },
+  "settings": {
+    "storage": "per shop/site, edited by the client in the WhatsApp settings screen",
+    "fields": {
+      "business_hours": "null (always open) or {timezone: IANA, weekly: {mon..sun: [[\"HH:MM\",\"HH:MM\"]] up to 3 same-day ranges, end exclusive, 24:00 allowed}}",
+      "session_timeout_minutes": "0 (off) or 5-1380; default 60",
+      "stop_confirmation": "plain text <= 1024 without braces; empty uses the stop handler message",
+      "start_keywords": "1-10 aliases <= 40 chars; default [\"start\"]",
+      "order_lookup_enabled": "boolean; default false",
+      "store_name": "<= 100 chars; default profile.name"
+    }
+  },
+  "consent": {
+    "stop": "conversation.status=suppressed, consent={status:'opted_out', at, source:'keyword', keyword}; one confirmation (purpose 'opt_out_confirmation') if the session was not already suppressed and the 24-hour window is open; later bot and human sends are cancelled",
+    "start": "while suppressed, a START/opt_in alias re-subscribes: consent={status:'opted_in', at, source:'keyword', keyword}, a new session starts at entry; plugins also persist a consent-evidence record",
+    "dashboard": "the dashboard cannot opt a contact back in"
+  },
+  "state": {
+    "fields": ["node", "status", "locale", "localeSource", "attempts", "values", "vars", "epoch", "lastCustomerAt", "lastProcessedAt", "assignedTo", "resolution", "revision", "choiceToken", "consent", "idleHandledAt", "pendingLookup"],
+    "status": ["bot_active", "waiting_for_human", "human_active", "closed", "suppressed"],
+    "transition_markers": ["opted_out", "opted_in", "timeout", "expired"]
+  },
+  "window": {"service_window_ms": 86400000, "clock_skew_ms": 60000, "late_events": "an event older than lastProcessedAt changes nothing, except STOP"},
+  "error_policy": {
+    "render_failure": "handlers.human; if the human copy itself fails, the turn errors",
+    "step_budget": "exceeding max_auto_steps errors the turn (the plugin holds the inbound for inspection)",
+    "lookup_adapter_exception": "outcome error"
+  }
+}

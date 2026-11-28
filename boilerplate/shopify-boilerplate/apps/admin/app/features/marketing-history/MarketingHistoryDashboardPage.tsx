@@ -8,8 +8,27 @@ import type {
 } from "./marketing-history-dashboard-request-handlers.server";
 /** Display customer histories, queries and reports; handle authorized export, linking, staff, retention and erasure actions. */
 import { Form, Link, useActionData, useLoaderData } from "react-router";
-const formatMarketingTimestamp = (v: number | null) =>
-  v ? new Date(v).toISOString() : "—";
+// Reports use the store timezone (filters.timezone), never UTC-only day boundaries.
+let reportTimezone = "UTC";
+const zonedDay = (v: number) => {
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: reportTimezone }).format(new Date(v));
+  } catch {
+    return new Date(v).toISOString().slice(0, 10);
+  }
+};
+const formatMarketingTimestamp = (v: number | null) => {
+  if (!v) return "—";
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: reportTimezone,
+      dateStyle: "medium",
+      timeStyle: "medium",
+    }).format(new Date(v));
+  } catch {
+    return new Date(v).toISOString();
+  }
+};
 const formatElapsedEmailEngagementTime = (v: number | null) =>
   v === null
     ? "Unknown"
@@ -17,10 +36,11 @@ const formatElapsedEmailEngagementTime = (v: number | null) =>
 export default function MarketingHistoryDashboardPage() {
   const state = useLoaderData<typeof loader>(),
     result = useActionData<typeof action>();
+  reportTimezone = state.filters.timezone || "UTC";
   const query = (updates: Record<string, string>) => {
     const p = new URLSearchParams({
-      from: new Date(state.filters.from).toISOString().slice(0, 10),
-      to: new Date(state.filters.to).toISOString().slice(0, 10),
+      from: zonedDay(state.filters.from),
+      to: zonedDay(state.filters.to),
       customer: state.filters.customer,
       workflow: state.filters.workflow,
       page: String(state.filters.page),
@@ -33,7 +53,7 @@ export default function MarketingHistoryDashboardPage() {
       <DashboardSection>
         <p>
           Review email engagement and WhatsApp selections by customer and
-          campaign. Dates use UTC. Opens and clicks are observed events and can
+          campaign. Dates use the store timezone ({state.filters.timezone}). Opens and clicks are observed events and can
           include automated activity.
         </p>
         {result ? <p role="status">{result.message}</p> : null}
@@ -49,9 +69,7 @@ export default function MarketingHistoryDashboardPage() {
             <input
               type="date"
               name="from"
-              defaultValue={new Date(state.filters.from)
-                .toISOString()
-                .slice(0, 10)}
+              defaultValue={zonedDay(state.filters.from)}
             />
           </label>{" "}
           <label>
@@ -59,9 +77,7 @@ export default function MarketingHistoryDashboardPage() {
             <input
               type="date"
               name="to"
-              defaultValue={new Date(state.filters.to)
-                .toISOString()
-                .slice(0, 10)}
+              defaultValue={zonedDay(state.filters.to)}
             />
           </label>
           <p>

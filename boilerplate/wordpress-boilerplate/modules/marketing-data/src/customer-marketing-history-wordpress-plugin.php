@@ -11,6 +11,7 @@ if (!defined('ABSPATH')) {
 require_once __DIR__ . '/customer-marketing-history-dashboard.php';
 require_once __DIR__ . '/whatsapp-customer-account-linking.php';
 require_once __DIR__ . '/incoming-email-query-receiver.php';
+require_once __DIR__ . '/customer-marketing-privacy-requests.php';
 /** Register signed email callbacks, incoming/retention jobs, account linking and WordPress privacy hooks. */
 final class CustomerMarketingHistoryWordPressPlugin
 {
@@ -30,11 +31,11 @@ final class CustomerMarketingHistoryWordPressPlugin
         add_action('rest_api_init', [$this,'registerMarketingRestApiRoutes']);
         add_action('agency_marketing_maintenance', [$this,'runMarketingHistoryRetentionAndReconciliation']);
         add_filter('wp_privacy_personal_data_exporters', function (array $exporters): array {
-            $exporters['agency-marketing'] = ['exporter_friendly_name' => 'Customer marketing history','callback' => [$this,'exportCustomerMarketingPersonalData']];
+            $exporters['agency-marketing'] = ['exporter_friendly_name' => 'Customer marketing history','callback' => fn (string $email, int $page = 1) => (new CustomerMarketingPrivacyRequests())->export($email, $page)];
             return $exporters;
         });
         add_filter('wp_privacy_personal_data_erasers', function (array $erasers): array {
-            $erasers['agency-marketing'] = ['eraser_friendly_name' => 'Customer marketing history','callback' => [$this,'eraseCustomerMarketingPersonalData']];
+            $erasers['agency-marketing'] = ['eraser_friendly_name' => 'Customer marketing history','callback' => fn (string $email, int $page = 1) => (new CustomerMarketingPrivacyRequests())->erase($email, $page)];
             return $erasers;
         });
         add_action('delete_user', fn (int $id) => $this->eraseStoredCustomerHistory((string)$id));
@@ -57,7 +58,7 @@ final class CustomerMarketingHistoryWordPressPlugin
         foreach (['svix-id','svix-timestamp','svix-signature'] as $h) {
             $headers[$h] = (string)$request->get_header($h);
         }
-        return EmailMessageHistoryLedger::verifyResendWebhookSignatureAndTimestamp($request->get_body(), $headers, (string)agency_setting('marketing-data', 'webhook_secret', ''));
+        return EmailMessageHistoryLedger::verifyResendWebhookSignatureAndTimestamp($request->get_body(), $headers, (string)EmailMessageHistoryLedger::readMarketingSetting('webhook_secret', ''));
     }
 
     public function registerMarketingRestApiRoutes(): void
@@ -105,62 +106,15 @@ final class CustomerMarketingHistoryWordPressPlugin
         (new EmailMessageHistoryLedger($store))->eraseCustomerEmailHistory($id);
     }
 
+    /** Kept for callers of the old API; the registered exporter/eraser use CustomerMarketingPrivacyRequests. */
     public function exportCustomerMarketingPersonalData(string $email, int $page = 1): array
     {
-        $user = get_user_by('email', $email);
-        if (!$user) {
-            return ['data' => [],'done' => true];
-        }$store = new MarketingHistoryRecordRepository();
-        $rows = $store->listRecords('email', (string)$user->ID, 50, (max(1, $page) - 1) * 50);
-        $data = [];
-        $incoming = $store->listRecords('incoming', (string)$user->ID, 50, (max(1, $page) - 1) * 50);
-        foreach ($incoming as $r) {
-            $data[] = ['group_id' => 'agency-marketing-incoming','group_label' => 'Incoming customer queries','item_id' => $r['id'],'data' => [['name' => 'Incoming query','value' => wp_json_encode($r['value'])]]];
-        }
-        $links = $store->listRecords('link', (string)$user->ID, 50, (max(1, $page) - 1) * 50);
-        if (class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationRecordRepository')) {
-            $chatStore = new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository();
-            foreach ($links as $link) {
-                $chat = $chatStore->findRecordById($link['id']);
-                if (!$chat) {
-                    continue;
-                }
-                $history = ['conversation' => $chat,'link' => $link['value']];
-                foreach (['message','query','interaction','transition'] as $kind) {
-                    $history[$kind] = [];
-                    for ($p = 0;;$p += 1000) {
-                        $batch = $chatStore->listRecords($kind, $link['id'], 1000, $p);
-                        foreach ($batch as $row) {
-                            $history[$kind][] = $row['value'];
-                        }if (count($batch) < 1000) {
-                            break;
-                        }
-                    }
-                }
-                $data[] = ['group_id' => 'agency-marketing-whatsapp','group_label' => 'Linked WhatsApp history','item_id' => $link['id'],'data' => [['name' => 'Conversation and interactions','value' => wp_json_encode($history)]]];
-            }
-        }
-        foreach ($rows as $r) {
-            $m = $r['value'];
-            $events = [];
-            for ($p = 0;;$p += 1000) {
-                $batch = $store->listRecords('event', $m['id'], 1000, $p);
-                foreach ($batch as $e) {
-                    $events[] = $e['value'];
-                }if (count($batch) < 1000) {
-                    break;
-                }
-            }$data[] = ['group_id' => 'agency-marketing','group_label' => 'Customer marketing history','item_id' => $m['id'],'data' => [['name' => 'Message and metrics','value' => wp_json_encode($m + EmailMessageHistoryLedger::calculateObservedEmailEngagementTimes($m))],['name' => 'Events','value' => wp_json_encode($events)]]];
-        }
-        return ['data' => $data,'done' => count($rows) < 50 && count($incoming) < 50 && count($links) < 50];
+        return (new CustomerMarketingPrivacyRequests())->export($email, $page);
     }
 
     public function eraseCustomerMarketingPersonalData(string $email, int $page = 1): array
     {
-        $user = get_user_by('email', $email);
-        if ($user) {
-            $this->eraseStoredCustomerHistory((string)$user->ID);
-        }return ['items_removed' => (bool)$user,'items_retained' => false,'messages' => [],'done' => true];
+        return (new CustomerMarketingPrivacyRequests())->erase($email, $page);
     }
 
     public function runMarketingHistoryRetentionAndReconciliation(): void

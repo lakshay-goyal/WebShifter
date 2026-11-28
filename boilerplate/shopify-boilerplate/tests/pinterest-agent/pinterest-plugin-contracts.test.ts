@@ -1,3 +1,4 @@
+import { shopifyServerMock } from "../support/shopify-server-mock";
 import { describe, expect, test, mock } from "bun:test";
 import {
   PinterestConnectionFactory,
@@ -172,7 +173,7 @@ test("evidence imports cannot mutate credentials or live sending policy", () => 
     ),
   ).toBe(false);
 });
-mock.module("../../apps/admin/app/shopify.server", () => ({
+mock.module("../../apps/admin/app/shopify.server", () => shopifyServerMock({
   unauthenticated: { admin: async () => ({}) },
 }));
 const { PinterestStoreCatalogFeed } = await import(

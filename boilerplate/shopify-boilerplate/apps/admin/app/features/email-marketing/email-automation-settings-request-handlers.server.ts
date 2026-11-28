@@ -11,7 +11,25 @@ import {
   requireSameOriginMarketingFormPost,
 } from "../marketing-history/marketing-dashboard-permissions.server";
 import { EmailMarketingWorkspaceRepository } from "./email-editor-workspace-repository.server";
+import {
+  requeueEmailAutomationJobs,
+  resumePausedEmailAutomationJobs,
+} from "./email-sequence-enrollment-and-delivery.server";
 import { requireCompleteEmailSenderSettings } from "./email-sender-and-delivery-settings";
+import {
+  getEmailDeliveryCredentials,
+  getEmailRuntimeSettings,
+} from "./email-runtime-settings.server";
+import { readAgencyChannelSecret } from "../agency-setup/agency-channel-settings.server";
+
+/** A shop-scoped scheduler secret, or the env worker secret bound to (or not limited from) this shop. */
+async function readSchedulerReadiness(shop: string) {
+  if (await readAgencyChannelSecret(shop, "scheduler", "schedulerSecret")) return true;
+  return (
+    !!process.env.EMAIL_AUTOMATION_WORKER_SECRET &&
+    (!process.env.EMAIL_AUTOMATION_SHOP || process.env.EMAIL_AUTOMATION_SHOP === shop)
+  );
+}
 import {
   parseEmailRecoveryInactivityInMilliseconds,
   validateEmailAutomationRuntimePackage,
@@ -34,6 +52,18 @@ export async function loader({ request }: LoaderFunctionArgs) {
       dueAt: true,
     },
   });
+  const expiredJobs = await db.emailAutomationJob.findMany({
+    where: { shop: session.shop, status: "expired" },
+    orderBy: { dueAt: "desc" },
+    take: 50,
+    select: {
+      id: true,
+      workflowId: true,
+      stepId: true,
+      dueAt: true,
+      error: true,
+    },
+  });
   const editor = await new EmailMarketingWorkspaceRepository(
     session.shop,
   ).loadEmailEditorWorkspace();
@@ -42,6 +72,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
       editorVersion: editor.version,
       publishedRevision: installed?.revision || "",
       jobs,
+      expiredJobs,
       active: installed?.active ?? false,
       installed: Boolean(installed),
       updatedAt: installed?.updatedAt.toISOString() ?? null,
@@ -87,53 +118,53 @@ export async function action({ request }: ActionFunctionArgs) {
       const bundle = validateEmailAutomationRuntimePackage(
         JSON.parse(installed.payload),
       );
-      parseEmailRecoveryInactivityInMilliseconds(
-        bundle.delivery
-          ? String(bundle.delivery.inactivitySeconds)
-          : process.env.EMAIL_AUTOMATION_INACTIVITY_DELAY_SECONDS,
-      );
-      if (bundle.delivery) requireCompleteEmailSenderSettings(bundle.delivery);
+      // Settings: setup wizard values over package delivery over env agency defaults.
+      const settings = await getEmailRuntimeSettings(session.shop);
+      const credentials = await getEmailDeliveryCredentials(session.shop);
+      parseEmailRecoveryInactivityInMilliseconds(String(settings.inactivitySeconds));
+      if (settings.source !== "environment") requireCompleteEmailSenderSettings(settings);
       const scopes = session.scope?.split(",") || [];
       if (!scopes.includes("read_customers"))
         throw new Error(
           "read_customers permission is required before activation",
         );
-      if (
-        bundle.workflows.some((w) =>
-          ["cart.abandoned", "checkout.abandoned"].includes(w.trigger.event),
-        ) &&
-        !scopes.includes("read_orders")
-      )
+      const needs: [string[], string, string][] = [
+        [
+          [
+            "cart.abandoned",
+            "checkout.abandoned",
+            "order.placed",
+            "customer.inactive",
+            "product.viewed",
+            "inventory.back_in_stock",
+          ],
+          "read_orders",
+          "purchase checks and order webhooks",
+        ],
+        [["fulfillment.shipped"], "read_fulfillments", "shipping webhooks"],
+        [["inventory.back_in_stock"], "read_inventory", "stock webhooks"],
+      ];
+      for (const [events, scope, purpose] of needs)
+        if (
+          bundle.workflows.some((w) => events.includes(w.trigger.event)) &&
+          !scopes.includes(scope)
+        )
+          throw new Error(`${scope} permission is required for ${purpose}`);
+      const scheduler = await readSchedulerReadiness(session.shop);
+      const missing = [
+        !credentials.resendApiKey && "Resend API key",
+        !scheduler && "scheduler secret (Agents setup → Scheduler)",
+        !(settings.fromAddress || process.env.EMAIL_AUTOMATION_FROM) && "sender address",
+        !settings.storeName && "store name",
+        !settings.storeUrl && "store URL",
+      ].filter(Boolean);
+      if (missing.length)
         throw new Error(
-          "read_orders permission is required for recovery purchase checks",
+          `Complete Agents setup before activation: ${missing.join(", ")}`,
         );
       if (
-        ![
-          "EMAIL_AUTOMATION_SHOP",
-          "EMAIL_AUTOMATION_BRIDGE_SECRET",
-          "EMAIL_AUTOMATION_WORKER_SECRET",
-          "RESEND_API_KEY",
-          ...(bundle.delivery
-            ? []
-            : [
-                "EMAIL_AUTOMATION_FROM",
-                "EMAIL_AUTOMATION_STORE_NAME",
-                "EMAIL_AUTOMATION_STORE_URL",
-              ]),
-        ].every((key) => process.env[key])
-      )
-        throw new Error(
-          "Configure sender, bridge, worker and store environment first",
-        );
-      if (process.env.EMAIL_AUTOMATION_SHOP !== session.shop)
-        throw new Error("Deployment shop does not match this installation");
-      if (
-        !bundle.delivery &&
         bundle.workflows.some((w) => w.legal_class === "commercial") &&
-        (!process.env.EMAIL_AUTOMATION_POSTAL_ADDRESS ||
-          !/^https:\/\//.test(
-            process.env.EMAIL_AUTOMATION_PREFERENCES_URL || "",
-          ))
+        (!settings.postalAddress || !/^https:\/\//.test(settings.preferencesUrl || ""))
       )
         throw new Error(
           "Commercial workflows require a postal address and HTTPS preferences URL",
@@ -146,7 +177,10 @@ export async function action({ request }: ActionFunctionArgs) {
         throw new Error(
           "The published package changed. Reload and review it before activation.",
         );
-      return data({ message: "Email automation activated." });
+      const resumed = await resumePausedEmailAutomationJobs(session.shop);
+      return data({
+        message: `Email automation activated.${resumed ? ` ${resumed} paused steps resumed on their original versions.` : ""}`,
+      });
     }
     if (intent === "deactivate") {
       await db.emailAutomationPackage.update({
@@ -154,6 +188,11 @@ export async function action({ request }: ActionFunctionArgs) {
         data: { active: false },
       });
       return data({ message: "Email automation deactivated." });
+    }
+    if (intent === "requeue") {
+      const ids = form.getAll("jobId").map(String).filter(Boolean);
+      const count = await requeueEmailAutomationJobs(session.shop, ids);
+      return data({ message: `${count} expired steps re-queued.` });
     }
     if (intent === "suppress" || intent === "unsuppress") {
       const customerId = String(form.get("customerId") || "");

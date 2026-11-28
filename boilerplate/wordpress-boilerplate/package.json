@@ -20,6 +20,7 @@
     "blocks:new": "bun bin/agency.mjs new-module",
     "blocks:catalog": "bun bin/agency.mjs catalog --out docs/reference/module-catalog.md",
     "blocks:scaffold": "bun bin/agency.mjs scaffold",
+    "agents:package": "bun bin/agency.mjs package-agents --zip",
     "components:check": "node bin/components.mjs check",
     "components:check:strict": "node bin/components.mjs check --strict",
     "components:catalog": "node bin/components.mjs catalog",

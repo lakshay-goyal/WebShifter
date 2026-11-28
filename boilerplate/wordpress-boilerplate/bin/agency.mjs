@@ -12,6 +12,8 @@
  *   enable <id> [--config <file>] / disable <id> [--config <file>]
  *   new-module <id>              Create a new block from modules/_template
  *   validate [--config <file>]   Validate blocks and a composition
+ *   package-agents [--out <dir>] [--zip]
+ *                                Build the installable Agency Agents plugin (default dist/)
  *   doctor                       Check the local toolchain
  */
 import {
@@ -34,6 +36,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
+import { deflateRawSync } from 'node:zlib';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MODULES_DIR = join(ROOT, 'modules');
@@ -1348,6 +1351,178 @@ function cmdSetup(flags) {
   process.exit(result.status ?? 1);
 }
 
+// ---------------------------------------------------------------------------
+// Installable "Agency Agents" plugin
+// ---------------------------------------------------------------------------
+
+const AGENTS_PLUGIN_SLUG = 'agency-agents';
+const AGENTS_PLUGIN_MODULES = ['agency-agents', 'marketing-data', 'email-automation', 'whatsapp-automation', 'pinterest-agent'];
+// Only vendored demo fixtures ship. Every other fixture can be real client data and must never be packaged.
+const AGENTS_PLUGIN_SAMPLES = { email: ['northwind-b1-runtime.bundle.json'], whatsapp: ['northstar-demo.bundle.json'] };
+
+function agentsPluginComposition(registry) {
+  const modules = [];
+  const settings = {};
+  for (const id of AGENTS_PLUGIN_MODULES) {
+    const module = registry.get(id);
+    if (!module) fail(`The Agency Agents plugin needs block "${id}", which is missing from modules/.`);
+    const values = {};
+    for (const [key, definition] of Object.entries(module.settings)) {
+      // Secrets are entered per site in the setup wizard; a packaged default must never carry one.
+      values[key] = definition.sensitive ? (definition.type === 'string' ? '' : null) : structuredClone(definition.default);
+    }
+    modules.push({ ...module, preset: null, settingDefinitions: module.settings, settings: values });
+    settings[id] = values;
+  }
+  return { name: 'Agency Agents', site: {}, modules, settings, disabled: [] };
+}
+
+function copyAgentsPluginModule(module, destination) {
+  cpSync(module.dir, destination, {
+    recursive: true,
+    filter: (source) => {
+      if (!isCleanScaffoldPath(module.dir, source)) return false;
+      const parts = relative(module.dir, source).split(/[\\/]/).filter(Boolean);
+      if (!parts.length) return true;
+      if (parts.includes('tests')) return false;
+      if (parts.length === 1 && ['bin', 'plugin', 'languages', 'README.md', 'module.json'].includes(parts[0])) return false;
+      return parts.at(-1) !== '.DS_Store';
+    },
+  });
+}
+
+const CRC32_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n += 1) {
+    let c = n;
+    for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(buffer) {
+  let crc = 0xffffffff;
+  for (const byte of buffer) crc = CRC32_TABLE[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+/** Minimal deterministic zip writer (deflate, UTF-8 names, fixed 1980-01-01 mtimes, no zip64). */
+function writeZip(zipFile, baseDir, topFolder) {
+  const entries = [];
+  const walk = (dir, prefix) => {
+    entries.push({ name: `${prefix}/`, dir: true });
+    for (const name of readdirSync(dir).sort()) {
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) walk(path, `${prefix}/${name}`);
+      else entries.push({ name: `${prefix}/${name}`, data: readFileSync(path) });
+    }
+  };
+  walk(baseDir, topFolder);
+  const DOS_TIME = 0;
+  const DOS_DATE = (0 << 9) | (1 << 5) | 1;
+  const locals = [];
+  const centrals = [];
+  let offset = 0;
+  for (const entry of entries) {
+    const name = Buffer.from(entry.name, 'utf8');
+    const raw = entry.dir ? Buffer.alloc(0) : entry.data;
+    const deflated = entry.dir ? raw : deflateRawSync(raw, { level: 9 });
+    const method = !entry.dir && deflated.length < raw.length ? 8 : 0;
+    const body = method === 8 ? deflated : raw;
+    const crc = entry.dir ? 0 : crc32(raw);
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(20, 4);
+    local.writeUInt16LE(0x0800, 6);
+    local.writeUInt16LE(method, 8);
+    local.writeUInt16LE(DOS_TIME, 10);
+    local.writeUInt16LE(DOS_DATE, 12);
+    local.writeUInt32LE(crc, 14);
+    local.writeUInt32LE(body.length, 18);
+    local.writeUInt32LE(raw.length, 22);
+    local.writeUInt16LE(name.length, 26);
+    local.writeUInt16LE(0, 28);
+    locals.push(local, name, body);
+    const central = Buffer.alloc(46);
+    central.writeUInt32LE(0x02014b50, 0);
+    central.writeUInt16LE((3 << 8) | 20, 4);
+    central.writeUInt16LE(20, 6);
+    central.writeUInt16LE(0x0800, 8);
+    central.writeUInt16LE(method, 10);
+    central.writeUInt16LE(DOS_TIME, 12);
+    central.writeUInt16LE(DOS_DATE, 14);
+    central.writeUInt32LE(crc, 16);
+    central.writeUInt32LE(body.length, 20);
+    central.writeUInt32LE(raw.length, 24);
+    central.writeUInt16LE(name.length, 28);
+    central.writeUInt32LE(entry.dir ? ((0o40755 << 16) | 0x10) >>> 0 : (0o100644 << 16) >>> 0, 38);
+    central.writeUInt32LE(offset, 42);
+    centrals.push(central, name);
+    offset += local.length + name.length + body.length;
+  }
+  const centralSize = centrals.reduce((sum, part) => sum + part.length, 0);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(entries.length, 8);
+  end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(centralSize, 12);
+  end.writeUInt32LE(offset, 16);
+  if (entries.length > 0xffff || offset > 0xffffffff) fail('The plugin is too large for a zip without zip64.');
+  writeFileSync(zipFile, Buffer.concat([...locals, ...centrals, end]));
+  return entries.length;
+}
+
+function cmdPackageAgents(flags) {
+  const registry = loadRegistry();
+  validateRegistry(registry);
+  const source = join(MODULES_DIR, AGENTS_PLUGIN_SLUG);
+  const version = readJson(join(source, 'module.json')).version;
+  const outDir = resolve(typeof flags.out === 'string' ? flags.out : join(ROOT, 'dist'));
+  const build = join(outDir, AGENTS_PLUGIN_SLUG);
+  if (!existsSync(join(source, 'plugin', 'agency-agents.php'))) fail('modules/agency-agents/plugin/agency-agents.php is missing.');
+
+  rmSync(build, { recursive: true, force: true });
+  mkdirSync(join(build, 'includes'), { recursive: true });
+  for (const name of readdirSync(join(source, 'plugin')).sort()) {
+    if (name.startsWith('.')) continue;
+    cpSync(join(source, 'plugin', name), join(build, name), { recursive: true });
+  }
+  mkdirSync(join(build, 'languages'), { recursive: true });
+  if (existsSync(join(source, 'languages'))) {
+    cpSync(join(source, 'languages'), join(build, 'languages'), { recursive: true, filter: (item) => isCleanScaffoldPath(join(source, 'languages'), item) });
+  }
+
+  const composition = agentsPluginComposition(registry);
+  writeFileSync(join(build, 'includes', 'helpers.php'), helpersPhp());
+  writeFileSync(join(build, 'includes', 'manifest.php'), manifestPhp(composition));
+  writeFileSync(join(build, 'includes', 'config.php'), configPhp(composition));
+
+  for (const module of composition.modules) copyAgentsPluginModule(module, join(build, 'modules', module.id));
+
+  const contracts = join(ROOT, 'contracts', 'agency');
+  for (const [channel, files] of Object.entries(AGENTS_PLUGIN_SAMPLES)) {
+    for (const file of files) {
+      const from = join(contracts, channel, 'fixtures', file);
+      if (!existsSync(from)) continue;
+      mkdirSync(join(build, 'contracts', 'agency', channel, 'fixtures'), { recursive: true });
+      cpSync(from, join(build, 'contracts', 'agency', channel, 'fixtures', file));
+    }
+  }
+  if (existsSync(join(contracts, 'telemetry'))) {
+    cpSync(join(contracts, 'telemetry'), join(build, 'contracts', 'agency', 'telemetry'), { recursive: true, filter: (item) => isCleanScaffoldPath(join(contracts, 'telemetry'), item) });
+  }
+
+  heading(`Agency Agents ${version}`);
+  log(`  ${green('built')} ${build}`);
+  if (flags.zip) {
+    const zipFile = join(outDir, `${AGENTS_PLUGIN_SLUG}-${version}.zip`);
+    const count = writeZip(zipFile, build, AGENTS_PLUGIN_SLUG);
+    log(`  ${green('zipped')} ${zipFile} ${dim(`(${count} entries)`)}`);
+  }
+  log(`  ${dim(`modules: ${AGENTS_PLUGIN_MODULES.join(', ')}`)}`);
+}
+
 function cmdHelp() {
   log(`
 ${bold('agency')} — compose WordPress from service blocks
@@ -1367,6 +1542,8 @@ ${bold('Commands')}
   catalog [--out <file>]            Generate the markdown block catalogue
   wp <args...>                      Run WP-CLI inside the WordPress container
   setup [--config <file>]           Bootstrap WordPress, plugins and content with WP-CLI
+  package-agents [--out <dir>] [--zip]
+                                    Build the installable Agency Agents plugin (default dist/)
   doctor                            Check the local toolchain
 
 ${bold('Examples')}
@@ -1416,6 +1593,8 @@ function main() {
       return cmdNewModule(flags);
     case 'setup':
       return cmdSetup(flags);
+    case 'package-agents':
+      return cmdPackageAgents(flags);
     case 'doctor':
       return cmdDoctor();
     case 'help':

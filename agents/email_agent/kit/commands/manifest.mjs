@@ -176,6 +176,17 @@ function approve(args) {
   const { store, manifest } = ctx(args);
   const gate = need(args, 'gate');
   const by = need(args, 'by');
+  const refusal = gateRefusal(store, manifest, gate);
+  if (refusal) return refusal;
+  const gdef = loadPipeline().approvals[gate];
+  manifest.approvals ??= {};
+  manifest.approvals[gate] = { status: 'approved', by, at: new Date().toISOString(), covers_sha256: approvalCoversHash(store, gate), covers: gdef.covers };
+  saveManifest(store, manifest);
+  return { code: EXIT.OK, summary: [`Gate ${gate} approved by ${by}. Covers: ${gdef.covers.join(', ')}.`], data: { gate, approval: manifest.approvals[gate] } };
+}
+
+/** Why a gate cannot be approved now (a command result), or null. Shared by `manifest approve` and `build sign`. */
+export function gateRefusal(store, manifest, gate) {
   const gdef = loadPipeline().approvals[gate];
   if (!gdef) throw new UsageError(`Unknown gate "${gate}". Gates: ${Object.keys(loadPipeline().approvals).join(', ')}`);
   const { artifacts } = computeStates(store, manifest);
@@ -190,10 +201,7 @@ function approve(args) {
       if (open.length) return { code: EXIT.FINDINGS, summary: [`Refused: the review log has ${open.length} item(s) marked "Changes requested" or "Rejected": ${open.slice(0, 8).map((i) => i.id).join(', ')}`], data: { gate, refused: 'review_open', items: open.map((i) => i.id) } };
     }
   }
-  manifest.approvals ??= {};
-  manifest.approvals[gate] = { status: 'approved', by, at: new Date().toISOString(), covers_sha256: approvalCoversHash(store, gate), covers: gdef.covers };
-  saveManifest(store, manifest);
-  return { code: EXIT.OK, summary: [`Gate ${gate} approved by ${by}. Covers: ${gdef.covers.join(', ')}.`], data: { gate, approval: manifest.approvals[gate] } };
+  return null;
 }
 
 export async function run({ args }) {

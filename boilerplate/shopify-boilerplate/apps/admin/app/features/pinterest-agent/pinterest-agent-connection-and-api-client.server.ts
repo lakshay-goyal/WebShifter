@@ -1,6 +1,61 @@
 /** Server-owned shop bindings and role credentials; no browser-selected tenant or destination. */
 import { timingSafeEqual } from "node:crypto";
 import type { PinterestProfile } from "./pinterest-plugin-contracts";
+import {
+  loadAgencyChannelSettings,
+  readAgencyChannelSecret,
+} from "../agency-setup/agency-channel-settings.server";
+
+/** Client-entered launch connection (setup wizard). Tokens are read server-side only. */
+export async function readStoredPinterestConnection(
+  shop: string,
+  environment: Record<string, string | undefined> = process.env,
+): Promise<PinterestConnection | null> {
+  const stored = await loadAgencyChannelSettings(shop, "pinterest");
+  const baseUrl = String(stored.settings.baseUrl || "");
+  const tenantId = String(stored.settings.tenantId || "");
+  if (!baseUrl || !tenantId) return null;
+  const [viewerToken, operatorToken, feedToken] = await Promise.all(
+    ["viewerToken", "operatorToken", "feedToken"].map((field) =>
+      readAgencyChannelSecret(shop, "pinterest", field),
+    ),
+  );
+  if (!viewerToken || !operatorToken || !feedToken) return null;
+  return validatePinterestConnectionValues(
+    { shop, profile: "launch", tenantId, baseUrl, viewerToken, operatorToken, feedToken, workerToken: "" },
+    environment,
+  );
+}
+
+/** Same origin, tenant and independent-secret rules as the env mapping. */
+export function validatePinterestConnectionValues(
+  value: PinterestConnection,
+  environment: Record<string, string | undefined> = process.env,
+): PinterestConnection {
+  const url = new URL(value.baseUrl);
+  const local =
+    environment.NODE_ENV !== "production" &&
+    environment.PINTEREST_AGENT_ALLOW_LOCAL_HTTP === "true" &&
+    ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  if (
+    (url.protocol !== "https:" && !local) ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash ||
+    url.pathname !== "/"
+  )
+    throw Error("Configure a credential-free HTTPS service origin");
+  if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(value.tenantId))
+    throw Error("Invalid fixed tenant");
+  const tokens = [value.viewerToken, value.operatorToken, value.feedToken];
+  if (
+    tokens.some((t) => Buffer.byteLength(t) < 32 || /[\r\n]/.test(t)) ||
+    new Set(tokens).size !== tokens.length
+  )
+    throw Error("Configure independent server role secrets");
+  return { ...value, baseUrl: url.origin };
+}
 export type PinterestConnection = {
   shop: string;
   profile: PinterestProfile;
@@ -98,6 +153,25 @@ export class PinterestConnectionFactory {
       throw Error("Configure this Pinterest connection on the server");
     return value;
   }
+  /** Launch profile: the client's setup-wizard connection first, then the env mapping (agency default). */
+  async resolveForShop(
+    shop: string,
+    profile: PinterestProfile,
+  ): Promise<PinterestConnection | null> {
+    if (!/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(shop))
+      throw Error("Invalid verified shop");
+    if (profile === "launch") {
+      const stored = await readStoredPinterestConnection(shop, this.environment);
+      if (stored) return stored;
+    }
+    return this.resolve(shop, profile);
+  }
+  async requireForShop(shop: string, profile: PinterestProfile) {
+    const value = await this.resolveForShop(shop, profile);
+    if (!value)
+      throw Error("Connect the Pinterest service in Agents setup first");
+    return value;
+  }
 }
 export function verifyPinterestBearerToken(request: Request, expected: string) {
   const provided = request.headers.get("authorization") || "";
@@ -130,11 +204,39 @@ export class PinterestAgentApiClient {
       throw Error("Invalid command identity");
     return this.request(`commands/${command}`, "POST", payload, key);
   }
+  /** Telemetry feed: GET events?after=<seq> (viewer role). */
+  events(after: number, limit = 500) {
+    const a = Math.max(0, Math.floor(Number(after) || 0));
+    const l = Math.max(1, Math.min(500, Math.floor(limit)));
+    return this.request(`events?after=${a}&limit=${l}`, "GET", undefined, undefined, 30000);
+  }
+  /** Pinterest OAuth token status held by the agent (viewer role); tokens themselves are never returned. */
+  tokenHealth() {
+    return this.request("token-health", "GET", undefined, undefined, 15000);
+  }
+  /** Install an OAuth grant on the agent (operator role, write-only). */
+  installOAuthGrant(payload: { grant: "authorization_code"; code: string; redirect_uri: string }) {
+    if (!/^[A-Za-z0-9._~-]{4,512}$/.test(payload.code)) throw Error("Invalid authorization code");
+    return this.request("oauth", "POST", payload, undefined, 30000);
+  }
+  /** Product/stock change notice; the agent deduplicates by event_id. Short timeout. */
+  productEvent(event: {
+    event_id: string;
+    type: string;
+    product_ids: string[];
+    occurred_at?: string;
+    source?: string;
+  }) {
+    if (!/^[A-Za-z0-9_.:-]{8,120}$/.test(event.event_id))
+      throw Error("Invalid product event identity");
+    return this.request("events/product", "POST", event, undefined, 4000);
+  }
   private async request(
     path: string,
     method: string,
     payload?: unknown,
     key?: string,
+    timeoutMs = 90000,
   ) {
     let response: Response;
     try {
@@ -143,7 +245,7 @@ export class PinterestAgentApiClient {
         {
           method,
           redirect: "error",
-          signal: AbortSignal.timeout(90000),
+          signal: AbortSignal.timeout(timeoutMs),
           headers: {
             Authorization: `Bearer ${method === "GET" ? this.connection.viewerToken : this.connection.operatorToken}`,
             "Content-Type": "application/json",

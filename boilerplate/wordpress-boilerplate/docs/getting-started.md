@@ -142,6 +142,15 @@ bun run agency scaffold \
 The result is a complete repository with only the selected blocks, a resolved
 `agency.config.json`, the theme, Docker/WP-CLI infrastructure, docs and tests.
 
+## Agency Agents plugin
+
+Clients set up the email, WhatsApp and Pinterest agents themselves in **Agency Agents → Setup** in their WordPress
+admin; see [client-setup.md](client-setup.md). To build the installable plugin:
+
+```bash
+bun bin/agency.mjs package-agents --zip   # -> dist/agency-agents-<version>.zip
+```
+
 ## Reset the local site
 
 ```bash

@@ -49,7 +49,7 @@ When the client scope includes email marketing, read `docs/email-runtime-profile
 
 ## Client-owned WhatsApp support
 
-When scope includes a WhatsApp chatbot or support inbox, read `docs/whatsapp-runtime-profile.md` before generating output with whatsapp_agent and `docs/whatsapp-automation.md` for activation. Use the client-owned Cloud API credential setup, persisted draft/published editor and signed webhook runtime. Preserve client dashboard edits, pinned live versions, human takeover, service-window checks and tenant isolation. Lookup/identity/action boundaries remain unavailable-to-human until a separately reviewed server adapter exists; never substitute fixture values or claim template approval. Real Meta delivery and platform installation require client acceptance evidence.
+When scope includes a WhatsApp chatbot or support inbox, read `docs/whatsapp-runtime-profile.md` before generating output with whatsapp_agent and `docs/whatsapp-automation.md` for activation. Use the client-owned Cloud API credential setup, persisted draft/published editor and signed webhook runtime. Preserve client dashboard edits, pinned live versions, human takeover, service-window checks and tenant isolation. The `order_status` lookup is implemented by the Shopify Admin API adapter (`read_orders`; it verifies the order number plus the phone or email on the order, and `unavailable` is used only when the adapter is turned off in settings); other lookup/identity/action boundaries still hand off to a human; never substitute fixture values or claim template approval. Real Meta delivery and platform installation require client acceptance evidence.
 
 ## Code navigation and naming
 

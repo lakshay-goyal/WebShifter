@@ -1,0 +1,16 @@
+# TLS termination for the Pinterest agent. Caddy obtains and renews certificates itself.
+{$PINTEREST_AGENT_DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 256KB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	reverse_proxy pinterest-agent:8093 {
+		health_uri /health
+		health_interval 60s
+	}
+}

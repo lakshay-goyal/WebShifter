@@ -1,5 +1,5 @@
 // Semantic rules behind `validate plan` (blueprint §3.4 validation checklist; PRD §11.3, §12.2, §12.3).
-// The PRD numbers no plan rules, so the IDs are PLAN-01 … PLAN-12. Each is documented in
+// The PRD numbers no plan rules, so the IDs are PLAN-01 … PLAN-13. Each is documented in
 // skills/email-strategy-planner/references/plan-checks.md. Rules are pure: they read the plan and the profile only.
 import { finding } from '../findings.mjs';
 import { COPY_ALLOWED_STATUSES } from '../reserved.mjs';
@@ -7,6 +7,7 @@ import { parseDuration, MAX_DURATION_SECONDS } from '../workflow-graph.mjs';
 import {
   COMMERCIAL_BASES, SCENARIO_CONSENT_RULES, inLaunchMatrix, normaliseMarket, scenarioLibrary, eventCatalogue, eventAvailability,
 } from '../workflow-compliance.mjs';
+import { loadRuntimeProfile } from '../runtime-profile.mjs';
 
 const ARTIFACT = 'plan/email-plan.json';
 const OWNER = 'email-strategy-planner';
@@ -76,8 +77,8 @@ export function checkPlan({ plan, profile = null, store, library = scenarioLibra
     if (s.decision === 'included' && !ids.length) {
       add('PLAN-02', 'critical', `/scenarios/${id}`, `Included scenario "${id}" lists no workflow.`, 'Add workflow_ids and the matching entries under workflows.');
     }
-    if (s.decision === 'excluded' && ids.length) {
-      add('PLAN-02', 'critical', `/scenarios/${id}/workflow_ids`, `Excluded scenario "${id}" still lists workflows.`, 'Remove the workflow_ids or change the decision.');
+    if (['excluded', 'blocked_on_runtime'].includes(s.decision) && ids.length) {
+      add('PLAN-02', 'critical', `/scenarios/${id}/workflow_ids`, `${s.decision === 'excluded' ? 'Excluded' : 'Runtime-blocked'} scenario "${id}" still lists workflows.`, 'Remove the workflow_ids (and the workflows) or change the decision.');
     }
     for (const wid of ids) {
       listedBy.set(wid, [...(listedBy.get(wid) ?? []), id]);
@@ -291,6 +292,24 @@ export function checkPlan({ plan, profile = null, store, library = scenarioLibra
     }
     for (const id of profile.requirements?.requested_scenarios ?? []) {
       if (scenarios[id] && scenarios[id].decision === 'excluded') add('PLAN-12', 'critical', `/scenarios/${id}/decision`, `The operator requested "${id}" in the profile, but the plan excludes it.`, 'Include it, or use blocked_on_integration and state what is needed.');
+    }
+  }
+
+  // PLAN-13 — a plan for the agency plugin runtime emits only workflows whose trigger that runtime executes (Gate 2).
+  if (plan.runtime_profile) {
+    const runtime = loadRuntimeProfile();
+    const supported = new Set(Object.keys(runtime.triggers));
+    if (plan.runtime_profile !== runtime.profile) add('PLAN-13', 'critical', '/runtime_profile', `runtime_profile "${plan.runtime_profile}" is not the installed runtime profile "${runtime.profile}".`, `Set runtime_profile to "${runtime.profile}".`, 'integration');
+    for (const [id, s] of Object.entries(scenarios)) {
+      const wfTriggers = (s.workflow_ids ?? []).map((w) => workflows[w]?.trigger_event).filter(Boolean);
+      const triggers = wfTriggers.length ? wfTriggers : libById.get(id)?.trigger_events ?? [];
+      const unsupported = [...new Set(triggers.filter((t) => !supported.has(t)))];
+      if (['included', 'blocked_on_integration'].includes(s.decision) && unsupported.length) {
+        add('PLAN-13', 'critical', `/scenarios/${id}/decision`, `Scenario "${id}" needs ${unsupported.join(', ')}, which the plugin runtime (${runtime.profile}) does not execute.`, 'Set decision blocked_on_runtime with a reason naming the missing trigger, remove its workflows and emails, and tell the operator at Gate 2. Do not emit the workflow.', 'integration');
+      }
+      if (s.decision === 'blocked_on_runtime' && triggers.length && !unsupported.length) {
+        add('PLAN-13', 'warning', `/scenarios/${id}/decision`, `Scenario "${id}" is blocked_on_runtime, but the runtime executes ${triggers.join(', ')}.`, 'Include it, exclude it, or mark it blocked_on_integration for another reason.', 'integration');
+      }
     }
   }
   return out;

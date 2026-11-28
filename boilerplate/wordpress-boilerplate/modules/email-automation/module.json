@@ -2,8 +2,8 @@
   "$schema": "../../config/schema/module.schema.json",
   "id": "email-automation",
   "name": "Email Automation",
-  "version": "0.3.0",
-  "description": "Client-owned email content, template design and sequence editor with versioned publishing and authenticated deterministic delivery.",
+  "version": "0.4.0",
+  "description": "Client-owned email content, template design and sequence editor with versioned publishing and authenticated deterministic delivery (runtime profile email/2).",
   "category": "marketing",
   "type": "mu-plugin",
   "entry": "email-automation.php",
@@ -50,6 +50,40 @@
       "maximum": 2592000,
       "label": "Abandonment inactivity delay",
       "description": "Seconds without authenticated cart or checkout activity before entering a recovery sequence."
+    },
+    "timezone": {
+      "type": "string",
+      "default": "",
+      "label": "Store timezone",
+      "description": "IANA timezone for quiet hours, date formatting and daily derivation. Empty uses the WordPress site timezone."
+    },
+    "global_cap_count": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 50,
+      "label": "Global marketing email cap",
+      "description": "Maximum marketing emails per customer per cap window across workflows that set frequency.respect_global_cap. 0 disables the cap. Sends over the cap are deferred, not dropped."
+    },
+    "global_cap_days": {
+      "type": "integer",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 30,
+      "label": "Cap window (days)",
+      "description": "Length of the global cap window in days."
+    },
+    "quiet_hours_start": {
+      "type": "string",
+      "default": "",
+      "label": "Quiet hours start (HH:MM)",
+      "description": "Start of the daily window in the store timezone in which marketing sends are deferred to the window end. Empty disables quiet hours."
+    },
+    "quiet_hours_end": {
+      "type": "string",
+      "default": "",
+      "label": "Quiet hours end (HH:MM)",
+      "description": "End of the quiet window; may be earlier than the start to cross midnight."
     }
   },
   "presets": {}

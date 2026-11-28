@@ -30,6 +30,12 @@ const events = [
   "cart.abandoned",
   "checkout.abandoned",
   "order.placed",
+  "fulfillment.shipped",
+  "customer.inactive",
+  "customer.unengaged",
+  "customer.birthday",
+  "inventory.back_in_stock",
+  "product.viewed",
 ];
 const css = `.ae{font:14px/1.5 Arial,sans-serif;color:#202223}.ae *{box-sizing:border-box}.ae .bar,.ae .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ae .bar{justify-content:space-between;padding:16px;background:#f4f6f8;border:1px solid #ddd}.ae .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}.ae .card{padding:18px;border:1px solid #ddd;border-radius:6px;background:#fff;min-width:0}.ae h2{font-size:18px;margin:0 0 14px}.ae h3{font-size:15px;margin:12px 0}.ae label{display:block;margin:10px 0}.ae input:not([type=checkbox]),.ae select,.ae textarea{font:inherit;display:block;width:100%;max-width:100%;min-width:0;padding:9px;border:1px solid #999;border-radius:4px;background:white;color:#202223}.ae input[type=color]{height:42px;padding:4px}.ae textarea{min-height:85px}.ae textarea.code{font:12px/1.5 monospace;min-height:230px}.ae button{font:600 13px Arial;min-height:38px;padding:8px 13px;background:#fff;border:1px solid #aaa;border-radius:4px;color:#202223;cursor:pointer}.ae button.primary{background:#234ea6;color:white;border-color:#234ea6}.ae button:disabled{opacity:.5;cursor:default}.ae button:focus-visible,.ae input:focus-visible,.ae select:focus-visible,.ae textarea:focus-visible{outline:3px solid #005bd3;outline-offset:2px}.ae small,.ae .help{color:#62666a}.ae .steps{padding:0;list-style:none}.ae .step,.ae .block{padding:12px;margin:8px 0;border:1px solid #ddd;background:#fafafa;border-radius:4px}.ae .status{min-height:28px;padding:8px}.ae .error{color:#b01818}.ae .success{color:#11603b}.ae .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ae iframe{width:100%;height:650px;border:1px solid #ddd;background:white}.ae .full{grid-column:1/-1}.ae code{word-break:break-all}.ae .warning{background:#fff5db;padding:10px}.ae .inline{display:inline-flex;gap:8px;align-items:center}.ae .inline input{display:inline;width:auto}@media(max-width:800px){.ae .grid{grid-template-columns:minmax(0,1fr)}.ae .cols{grid-template-columns:1fr}.ae .bar{align-items:flex-start}}`;
 export function mountEmailTemplateAndSequenceEditor(root, initial, endpoint) {
