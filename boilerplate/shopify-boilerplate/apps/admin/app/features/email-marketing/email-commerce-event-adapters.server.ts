@@ -8,19 +8,11 @@ import {
 import {
   loadStoredEmailRuntimeSettings,
   resolveEmailRuntimeSettings,
-} from "./email-runtime-settings.server";
+} from "../email-engine/email-runtime-settings.server";
 
-type AdminGraphql = (
-  query: string,
-  options?: { variables?: Record<string, unknown> },
-) => Promise<Response>;
-export type ShopifyWebhookContext = {
-  shop: string;
-  topic: string;
-  webhookId: string;
-  payload: unknown;
-  admin?: { graphql: AdminGraphql };
-};
+import type { ShopifyWebhookContext } from "../email-engine/email-commerce-webhook-context";
+
+export type { ShopifyWebhookContext };
 const customerGid = (id: unknown) =>
   typeof id === "number" || (typeof id === "string" && /^\d+$/.test(id))
     ? `gid://shopify/Customer/${id}`

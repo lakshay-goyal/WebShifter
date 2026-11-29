@@ -1,6 +1,6 @@
 /** Authorize and process marketing-history dashboard reads and writes. */
 import { getAgentReportingTimezone } from "../agent-telemetry/agent-telemetry.server";
-import { getEmailDeliveryCredentials } from "../email-marketing/email-runtime-settings.server";
+import { getEmailDeliveryCredentials } from "../email-engine/email-runtime-settings.server";
 import {
   data,
   type ActionFunctionArgs,
@@ -8,7 +8,7 @@ import {
 } from "react-router";
 import { requireSettingsOwner } from "../../lib/settings.server";
 import { authenticate } from "../../shopify.server";
-import { WhatsAppConversationRecordRepository } from "../whatsapp-support/whatsapp-conversation-record-repository.server";
+import { WhatsAppConversationRecordRepository } from "../whatsapp-engine/whatsapp-conversation-record-repository.server";
 import {
   listIncomingEmailQueriesForReport,
   listRecordedEmailsForReport,

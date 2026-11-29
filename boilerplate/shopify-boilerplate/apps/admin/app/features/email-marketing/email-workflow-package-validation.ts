@@ -1,5 +1,8 @@
 /** Validate the supported static email package and safely render customer template values. */
-import type { EmailSenderAndDeliverySettings } from "./email-sender-and-delivery-settings";
+import type { EmailSenderAndDeliverySettings } from "../email-engine/email-sender-and-delivery-settings";
+import { isSafeEmailTemplateVariablePath } from "../email-engine/email-automation-event-contract";
+
+export { isSafeEmailTemplateVariablePath };
 import {
   EMAIL_ALLOWED_GUARDS,
   EMAIL_BUNDLE_META_RUNTIME_PROFILES,
@@ -98,8 +101,6 @@ export const EMAIL_RECOVERY_AUTOMATION_EVENTS = [
   "checkout.abandoned",
 ];
 const id = /^[a-zA-Z0-9_-]{1,100}$/;
-const path = /^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$/;
-const forbidden = new Set(["__proto__", "constructor", "prototype"]);
 function isPlainEmailPackageObject(
   value: unknown,
 ): value is Record<string, unknown> {
@@ -114,11 +115,6 @@ function serializeEmailPackageForFingerprint(value: unknown): string {
             .map((key) => [key, item[key]]),
         )
       : item,
-  );
-}
-export function isSafeEmailTemplateVariablePath(value: string): boolean {
-  return (
-    path.test(value) && !value.split(".").some((part) => forbidden.has(part))
   );
 }
 const optionalString = (value: unknown, max: number) =>

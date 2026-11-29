@@ -5,16 +5,14 @@
   "version": "1.0.0",
   "description": "Secure connection to the managed Python Premium agent for recurring reports, reviewed outreach and customer assistance.",
   "category": "integration",
+  "tier": "premium",
   "type": "mu-plugin",
   "entry": "whatsapp-agent-premium.php",
-  "requires": [
-    "core",
-    "whatsapp-automation"
-  ],
+  "requires": ["core", "marketing-data", "whatsapp-engine"],
   "recommends": [
     "woocommerce"
   ],
-  "conflicts": [],
+  "conflicts": ["whatsapp-automation"],
   "requiresPlugins": [],
   "composer": [],
   "tags": [
@@ -24,6 +22,7 @@
     "ai"
   ],
   "docs": "README.md",
+  "exclusivePaths": ["docs/whatsapp-agent-premium.md"],
   "settings": {
     "api_url": {
       "type": "string",

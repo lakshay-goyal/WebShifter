@@ -1,0 +1,63 @@
+[
+  {
+    "id": "prepare",
+    "label": "Prepare launch and handoff",
+    "fields": []
+  },
+  {
+    "id": "approve-pin",
+    "label": "Approve selected Pin",
+    "fields": [
+      "identifier",
+      "publish_at",
+      "expires_at"
+    ],
+    "confirm": true
+  },
+  {
+    "id": "publish-pin",
+    "label": "Publish selected approved Pin",
+    "fields": [
+      "identifier"
+    ],
+    "confirm": true
+  },
+  {
+    "id": "reconcile-accepted",
+    "label": "Record a verified Pinterest receipt",
+    "fields": [
+      "identifier",
+      "observations"
+    ],
+    "confirm": true
+  },
+  {
+    "id": "enable-scheduler",
+    "label": "Publish approved Pins automatically when due",
+    "fields": [],
+    "confirm": true
+  },
+  {
+    "id": "disable-scheduler",
+    "label": "Stop automatic scheduled publishing",
+    "fields": []
+  },
+  {
+    "id": "apply-live-action",
+    "label": "Apply a queued live-Pin update or withdrawal",
+    "fields": [
+      "identifier"
+    ],
+    "confirm": true
+  },
+  {
+    "id": "pause",
+    "label": "Pause launch operations",
+    "fields": []
+  },
+  {
+    "id": "resume",
+    "label": "Resume launch operations",
+    "fields": []
+  }
+]

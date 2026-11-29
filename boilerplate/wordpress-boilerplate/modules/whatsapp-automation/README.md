@@ -1,12 +1,12 @@
 # WhatsApp Support Automation
 
-Optional service module for a client-owned WhatsApp Cloud API account. It includes a shared visual chatbot editor, draft/published workflow versions, deterministic button/list routing, signed webhook capture, durable queues and an administrator conversation inbox. No runtime AI or agency messaging gateway is needed.
+One-time chatbot module (`tier: one-time`) on [`whatsapp-engine`](../whatsapp-engine/README.md). It adds the shared visual chatbot editor, runtime bundle import/export, draft/published workflow versions, deterministic button/list routing, idle expiry and the optional order-status lookup. The engine keeps the Meta connection, signed webhook, durable queues, opt-out and inbox. It conflicts with `whatsapp-agent-premium`. No runtime AI or agency messaging gateway is needed.
 
 Read [setup and activation](../../docs/whatsapp-automation.md), [runtime bundle contract](../../docs/whatsapp-runtime-profile.md) and [connection research](../../docs/whatsapp-connection-research.md).
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| worker_batch_size | 20 | Maximum outgoing replies considered per worker invocation, 1–50. |
+| — | — | `worker_batch_size` moved to `whatsapp-engine` (old saved values still apply). |
 
 Credentials, retention and the chatbot runtime settings (timezone and business hours, idle timeout, STOP confirmation, START keywords, store name, order lookup on/off) are client-managed in Tools → WhatsApp Support and consumed by the runtime (profile `whatsapp/2`). Token/app secret are encrypted; the verify token must be shown for Meta callback setup. Dashboard access requires administrator or explicitly delegated marketing access plus nonce checks; provider connection changes remain administrator-only. Public webhook permissions validate raw-body Meta signatures and account/phone scope.
 
@@ -26,13 +26,10 @@ The stable `whatsapp-automation.php` entry loads the named WordPress implementat
 
 | Source | Responsibility |
 | --- | --- |
-| [approved-whatsapp-template-campaigns.php](src/approved-whatsapp-template-campaigns.php) | Validate current Meta-approved text templates, record explicit consent and prepare reviewed campaigns. |
-| [whatsapp-automation-wordpress-plugin.php](src/whatsapp-automation-wordpress-plugin.php) | Register Meta verification/webhook routes, initialize WhatsApp storage and schedule queue/retention workers. |
-| [whatsapp-chatbot-workflow-engine.php](src/whatsapp-chatbot-workflow-engine.php) | Validate chatbot graphs and deterministically resolve prompts, choices, state transitions and Meta event payloads. |
-| [whatsapp-cloud-api-client.php](src/whatsapp-cloud-api-client.php) | Encrypt provider credentials, verify signatures and call the client-owned WhatsApp Cloud API. |
-| [whatsapp-conversation-record-repository.php](src/whatsapp-conversation-record-repository.php) | Persist WhatsApp conversations, queued messages, workflow revisions and interaction records transactionally. |
-| [whatsapp-workflow-and-inbox-dashboard.php](src/whatsapp-workflow-and-inbox-dashboard.php) | Register and render the WordPress chatbot editor, connection setup, conversation inbox and campaign composer. |
+| [whatsapp-automation-wordpress-plugin.php](src/whatsapp-automation-wordpress-plugin.php) | Load the engine and register the chatbot responder and flow-builder dashboard extension. |
+| [whatsapp-chatbot-workflow-engine.php](src/whatsapp-chatbot-workflow-engine.php) | Validate chatbot graphs and deterministically resolve prompts, choices and state transitions (shared primitives live in the engine). |
+| [whatsapp-chatbot-conversation-responder.php](src/whatsapp-chatbot-conversation-responder.php) | Engine responder: advance conversations through the published flow, run order lookups, expire idle chats. |
+| [whatsapp-chatbot-flow-builder-dashboard.php](src/whatsapp-chatbot-flow-builder-dashboard.php) | Flow builder card on Tools → WhatsApp Support: editor assets, bundle import, draft save and publish. |
 | [woocommerce-order-status-lookup.php](src/woocommerce-order-status-lookup.php) | Verify an order by number plus phone/email and return order status variables for the order_status lookup. |
-| [whatsapp-workflow-and-message-orchestrator.php](src/whatsapp-workflow-and-message-orchestrator.php) | Coordinate chatbot revisions, support interactions, incoming queues, approved campaigns and message dispatch. |
 
 Browser editor files live in `assets/`; regression checks live in `tests/`; package validation/export tools live in `bin/` where present. Use `bun run code:find whatsapp` from the root. Read [the naming guide](../../docs/code-organization-and-naming.md).

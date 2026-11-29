@@ -23,20 +23,22 @@ import { checkEmailSendingDomainDns, normalizeSendingDomain } from "./email-send
 import {
   createEmptyEmailSenderSettings,
   parseEmailSenderAndDeliverySettings,
-} from "../email-marketing/email-sender-and-delivery-settings";
+} from "../email-engine/email-sender-and-delivery-settings";
 import {
   getEmailDeliveryCredentials,
   getEmailRuntimeSettings,
-} from "../email-marketing/email-runtime-settings.server";
-import { WhatsAppConversationRecordRepository } from "../whatsapp-support/whatsapp-conversation-record-repository.server";
-import type { WhatsAppBusinessAccountConnection } from "../whatsapp-support/whatsapp-cloud-api-client.server";
+} from "../email-engine/email-runtime-settings.server";
+import { clientPluginTier } from "../plugin-dashboard/plugin-tier";
+import { WhatsAppConversationRecordRepository } from "../whatsapp-engine/whatsapp-conversation-record-repository.server";
+import type { WhatsAppBusinessAccountConnection } from "../whatsapp-engine/whatsapp-cloud-api-client.server";
 import {
   PinterestAgentApiClient,
   PinterestConnectionFactory,
   validatePinterestConnectionValues,
-} from "../pinterest-agent/pinterest-agent-connection-and-api-client.server";
-import { PinterestWorkspaceRepository } from "../pinterest-agent/pinterest-workspace-repository.server";
-import { normalizePinterestStorefrontBaseUrl } from "../pinterest-agent/pinterest-store-catalog-feed.server";
+} from "../pinterest-engine/pinterest-agent-connection-and-api-client.server";
+import { PinterestWorkspaceRepository } from "../pinterest-engine/pinterest-workspace-repository.server";
+import { normalizePinterestStorefrontBaseUrl } from "../pinterest-engine/pinterest-store-catalog-feed.server";
+import { pinterestProfileForClient, pinterestWorkspaceHref } from "../pinterest-engine/pinterest-client-profile";
 import { recordAgentEvent } from "../agent-telemetry/agent-telemetry.server";
 
 export const PINTEREST_OAUTH_SCOPES = "boards:read,pins:read,pins:write,user_accounts:read";
@@ -91,12 +93,25 @@ async function readLatestHeartbeats(shop: string) {
   }
 }
 
-export function buildAgencySchedulerJobs(shop: string, base = appUrl()) {
+/**
+ * Scheduler jobs shown in the wizard; mirrors scripts/agency-scheduler.mjs tiers. A premium client has no native
+ * email worker, so it runs marketing-history maintenance through the agents worker instead.
+ */
+export function buildAgencySchedulerJobs(
+  shop: string,
+  base = appUrl(),
+  tier: "all" | "one-time" | "premium" = clientPluginTier,
+) {
   const q = `shop=${encodeURIComponent(shop)}`;
+  const nativeEmail = tier !== "premium";
   return [
-    { id: "email", label: "Email delivery", every: "every minute", heartbeat: "email:deliver", url: `${base}/api/email-automation/worker?${q}` },
+    ...(nativeEmail
+      ? [{ id: "email", label: "Email delivery", every: "every minute", heartbeat: "email:deliver", url: `${base}/api/email-automation/worker?${q}` }]
+      : []),
     { id: "whatsapp", label: "WhatsApp replies and sweep", every: "every minute", heartbeat: "whatsapp:process", url: `${base}/api/whatsapp-worker?${q}` },
-    { id: "derive", label: "Email win-back, sunset and birthday scan", every: "daily", heartbeat: "email:derive", url: `${base}/api/email-automation/worker?${q}&mode=derive` },
+    ...(nativeEmail
+      ? [{ id: "derive", label: "Email win-back, sunset and birthday scan", every: "daily", heartbeat: "email:derive", url: `${base}/api/email-automation/worker?${q}&mode=derive` }]
+      : [{ id: "marketing", label: "Marketing history maintenance", every: "every minute", heartbeat: "email:marketing-history", url: `${base}/api/agents/worker?${q}&mode=marketing-history` }]),
     { id: "pinterest", label: "Pinterest event pull", every: "every 15 minutes", heartbeat: "pinterest:events", url: `${base}/api/agents/worker?${q}&mode=pinterest-events` },
     { id: "rollup", label: "Agents dashboard nightly rollup", every: "nightly", heartbeat: "email:rollup", url: `${base}/api/agents/worker?${q}&mode=rollup` },
   ];
@@ -133,11 +148,13 @@ export async function loader({ request }: LoaderFunctionArgs) {
     .slice(0, 10)
     .map((row) => ({ at: row.value.at, acquiredAt: Number(row.value.details?.acquiredAt || 0) }));
   const workspace = new PinterestWorkspaceRepository(shop);
-  const pinterestLaunch = await workspace.settings("launch");
+  // Premium clients configure the premium profile; template and one-time clients the launch profile.
+  const pinterestProfile = pinterestProfileForClient();
+  const pinterestWorkspaceSettings = await workspace.settings(pinterestProfile);
   let pinterestConfigured = false;
   let pinterestSource: "setup" | "environment" | "" = "";
   try {
-    const resolved = await new PinterestConnectionFactory().resolveForShop(shop, "launch");
+    const resolved = await new PinterestConnectionFactory().resolveForShop(shop, pinterestProfile);
     pinterestConfigured = !!resolved;
     pinterestSource = resolved ? (resolved.workerToken ? "environment" : "setup") : "";
   } catch {
@@ -158,7 +175,10 @@ export async function loader({ request }: LoaderFunctionArgs) {
     { id: "bridge", step: "email", label: "Storefront bridge secret (storefront triggers)", done: !!credentials.bridgeSecret, optional: true },
     { id: "wa-connection", step: "whatsapp", label: "WhatsApp connection verified and subscribed", done: !!(connection?.verifiedAt && connection.subscribedAt), optional: true },
     { id: "wa-webhook", step: "whatsapp", label: "WhatsApp webhook verified", done: !!connection?.webhookVerifiedAt, optional: true },
-    { id: "wa-published", step: "whatsapp", label: "WhatsApp workflow published", done: !!published, optional: true },
+    // The chatbot workflow is a one-time plugin; premium clients answer from the inbox.
+    ...(clientPluginTier !== "premium"
+      ? [{ id: "wa-published", step: "whatsapp", label: "WhatsApp workflow published", done: !!published, optional: true }]
+      : []),
     { id: "pinterest", step: "pinterest", label: "Pinterest agent connection", done: pinterestConfigured, optional: true },
     { id: "scheduler", step: "scheduler", label: "Scheduler secret generated", done: schedulerSet || envSchedulerApplies },
     { id: "heartbeat", step: "scheduler", label: "Scheduler heartbeat in the last 10 minutes", done: Object.values(heartbeats).some((at) => Date.now() - Date.parse(at) < 600_000) },
@@ -227,9 +247,11 @@ export async function loader({ request }: LoaderFunctionArgs) {
           baseUrl: String(pinterest.settings.baseUrl || ""),
           tenantId: String(pinterest.settings.tenantId || ""),
           pinterestAppId: String(pinterest.settings.pinterestAppId || ""),
-          storefrontBaseUrl: pinterestLaunch.storefrontBaseUrl || "",
+          storefrontBaseUrl: pinterestWorkspaceSettings.storefrontBaseUrl || "",
         },
         secrets: pinterest.secrets,
+        profile: pinterestProfile,
+        workspaceHref: pinterestWorkspaceHref(pinterestProfile),
         configured: pinterestConfigured,
         source: pinterestSource,
         tokenHealth: pinterest.settings.tokenHealth ?? null,
@@ -389,7 +411,7 @@ export async function action({ request }: ActionFunctionArgs) {
         if (current.every(Boolean))
           validatePinterestConnectionValues({
             shop,
-            profile: "launch",
+            profile: pinterestProfileForClient(),
             baseUrl,
             tenantId,
             viewerToken: current[0],
@@ -404,16 +426,17 @@ export async function action({ request }: ActionFunctionArgs) {
         secrets,
       });
       const workspace = new PinterestWorkspaceRepository(shop);
-      const launch = await workspace.settings("launch");
+      const pinterestProfile = pinterestProfileForClient();
+      const current = await workspace.settings(pinterestProfile);
       const storefrontBaseUrl = str(form, "storefrontBaseUrl");
-      await workspace.saveSettings("launch", {
-        ...launch,
+      await workspace.saveSettings(pinterestProfile, {
+        ...current,
         storefrontBaseUrl: storefrontBaseUrl ? normalizePinterestStorefrontBaseUrl(storefrontBaseUrl) : undefined,
       });
       return ok("Pinterest connection saved for this store.");
     }
     if (intent === "pinterest-token-health") {
-      const connection = await new PinterestConnectionFactory().requireForShop(shop, "launch");
+      const connection = await new PinterestConnectionFactory().requireForShop(shop, pinterestProfileForClient());
       const health = await new PinterestAgentApiClient(connection).tokenHealth();
       const summary = {
         status: String(health?.status || health?.token_health?.status || "unknown"),
@@ -443,7 +466,7 @@ export async function action({ request }: ActionFunctionArgs) {
       return ok("Open the Pinterest authorization page, approve access, and you will return here.", { authorizeUrl });
     }
     if (intent === "pinterest-oauth-code") {
-      const connection = await new PinterestConnectionFactory().requireForShop(shop, "launch");
+      const connection = await new PinterestConnectionFactory().requireForShop(shop, pinterestProfileForClient());
       await new PinterestAgentApiClient(connection).installOAuthGrant({
         grant: "authorization_code",
         code: str(form, "code"),
@@ -485,7 +508,7 @@ export async function completePinterestOAuthCallback(request: Request) {
     return fail("This Pinterest authorization expired. Start again from Agents setup.");
   await saveAgencyChannelSettings(shop, "pinterest", { settings: { oauthState: null } });
   try {
-    const connection = await new PinterestConnectionFactory().requireForShop(shop, "launch");
+    const connection = await new PinterestConnectionFactory().requireForShop(shop, pinterestProfileForClient());
     await new PinterestAgentApiClient(connection).installOAuthGrant({
       grant: "authorization_code",
       code,

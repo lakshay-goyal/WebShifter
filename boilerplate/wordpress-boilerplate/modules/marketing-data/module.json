@@ -1,7 +1,7 @@
 {
  "$schema":"../../config/schema/module.schema.json","id":"marketing-data","name":"Customer Marketing History","version":"1.0.0",
- "description":"Durable email engagement records, signed Resend callbacks, customer histories and delegated marketing access.",
- "category":"marketing","type":"mu-plugin","entry":"marketing-data.php","requires":["core"],"recommends":[],"conflicts":[],"requiresPlugins":[],"composer":[],"tags":["email","analytics","whatsapp"],"docs":"README.md",
+ "description":"Durable email engagement records, signed Resend callbacks, customer histories and delegated marketing access. Also the tier-neutral email engine: consent, suppression, cart/checkout activity and order-time signals (EmailCustomerSignals) used by both email tiers.",
+ "category":"marketing","tier":"engine","type":"mu-plugin","entry":"marketing-data.php","requires":["core"],"recommends":[],"conflicts":[],"requiresPlugins":[],"composer":[],"tags":["email","analytics","whatsapp"],"docs":"README.md",
  "settings":{
   "resend_api_key":{"type":"string","default":"","label":"Resend API key","description":"Optional API delivery with correlated engagement events; blank preserves SMTP.","sensitive":true,"env":"AGENCY_MARKETING_DATA_RESEND_API_KEY"},
   "webhook_secret":{"type":"string","default":"","label":"Resend webhook signing secret","description":"Per-site whsec_ secret for signature verification.","sensitive":true,"env":"AGENCY_MARKETING_DATA_WEBHOOK_SECRET"},

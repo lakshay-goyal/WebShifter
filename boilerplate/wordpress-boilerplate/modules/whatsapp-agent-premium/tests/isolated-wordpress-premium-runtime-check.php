@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 use Agency\Modules\WhatsAppAgentPremium\PremiumWordPressPluginFactory;
-use Agency\Modules\WhatsAppAutomation\{WhatsAppConversationRecordRepository,WhatsAppConversationOrchestrator};
+use Agency\Modules\WhatsAppEngine\{WhatsAppConversationRecordRepository,WhatsAppConversationOrchestrator};
 if (DB_NAME !== 'whatsapp_premium_bridge_test_20261122' || !str_contains(home_url(),'127.0.0.1:8899')) { throw new RuntimeException('Disposable database required'); }
 function premiumRuntimeCheck(bool $condition,string $label):void { if (!$condition) { throw new RuntimeException($label); } echo "PASS: $label\n"; }
 premiumRuntimeCheck(class_exists(PremiumWordPressPluginFactory::class),'Generated selected loader boots Premium module');

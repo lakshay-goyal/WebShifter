@@ -1,7 +1,7 @@
 /** Authenticated read-only export of retained WhatsApp evidence; never exports credentials or bodies. */
-import { WhatsAppConversationRecordRepository } from "../whatsapp-support/whatsapp-conversation-record-repository.server";
+import { WhatsAppConversationRecordRepository } from "../whatsapp-engine/whatsapp-conversation-record-repository.server";
 import { MarketingHistoryRecordRepository } from "../marketing-history/marketing-history-record-repository.server";
-import { compareWhatsAppSecretsInConstantTime } from "../whatsapp-support/whatsapp-cloud-api-client.server";
+import { compareWhatsAppSecretsInConstantTime } from "../whatsapp-engine/whatsapp-cloud-api-client.server";
 import { PremiumPluginConnectionFactory } from "./premium-api-connection.server";
 import { PremiumConversationEvidencePageBuilder } from "./premium-evidence-page-builder";
 export class PremiumConversationFeedController {

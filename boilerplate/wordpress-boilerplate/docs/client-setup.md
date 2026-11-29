@@ -13,9 +13,13 @@ Pick one:
 - **Plugin (client-installable).** The agency builds `dist/agency-agents-<version>.zip` with
   `bun bin/agency.mjs package-agents --zip` (also `bun run agents:package`). The client uploads it in
   **Plugins → Add New → Upload Plugin** and activates it. Requires WordPress 6.5+ and PHP 8.1+. The plugin bundles
-  `marketing-data`, `email-automation`, `whatsapp-automation` and, when WooCommerce is active, `pinterest-agent`.
-- **Agency composition (mu-plugins).** Add `agency-agents` and the channel modules to `modules` in
-  `agency.config.json` and run `bun run agency sync`. There are no activation hooks in this mode; schema
+  the engines (`marketing-data`, `whatsapp-engine`, `pinterest-engine`) plus exactly one agent tier: the tier the
+  client composition selects, otherwise `--tier one-time` (default: `email-automation`, `whatsapp-automation`,
+  `pinterest-agent`) or `--tier premium` (`email-agent-premium`, `whatsapp-agent-premium`,
+  `pinterest-agent-premium`). Pinterest modules load only when WooCommerce is active.
+- **Agency composition (mu-plugins).** Add `agency-agents` and one tier's channel modules to `modules` in
+  `agency.config.json` (optionally `"tier": "one-time"` or `"tier": "premium"`) and run `bun run agency sync`.
+  Engines are added through `requires`; a composition with both one-time and premium agent modules fails. There are no activation hooks in this mode; schema
   migrations run on the first request after a version change.
 
 Do not run both. If the mu modules are already loaded, the plugin refuses to load and shows an admin notice. To
@@ -178,8 +182,8 @@ Agent events follow `contracts/agency/telemetry/agent-event.schema.json`. Raw ev
 
 ## Migrating from mu-plugins to the plugin
 
-1. Remove `marketing-data`, `email-automation`, `whatsapp-automation`, `pinterest-agent` and `agency-agents` from
-   `modules` in `agency.config.json`.
+1. Remove `agency-agents`, the engines (`marketing-data`, `whatsapp-engine`, `pinterest-engine`) and the agent
+   tier modules from `modules` in `agency.config.json`.
 2. Run `bun run agency sync`.
 3. Upload `dist/agency-agents-<version>.zip` in Plugins → Add New → Upload Plugin and activate it.
 

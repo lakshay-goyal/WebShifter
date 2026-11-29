@@ -4,7 +4,7 @@ import type { ActionFunctionArgs } from "react-router";
 import { EmailMessageHistoryLedger } from "../features/marketing-history/email-message-history-ledger.server";
 import { parseResendEmailEngagementEvent } from "../features/marketing-history/email-engagement-event-processing";
 import { verifyResendWebhookSignatureAndTimestamp } from "../features/marketing-history/resend-webhook-signature-verification.server";
-import { getEmailDeliveryCredentials } from "../features/email-marketing/email-runtime-settings.server";
+import { getEmailDeliveryCredentials } from "../features/email-engine/email-runtime-settings.server";
 import { SHOPIFY_SHOP_DOMAIN } from "../features/agency-setup/agency-worker-authorization.server";
 import { recordEmailEngagementTelemetry } from "../features/agent-telemetry/agent-telemetry-instrumentation.server";
 /**

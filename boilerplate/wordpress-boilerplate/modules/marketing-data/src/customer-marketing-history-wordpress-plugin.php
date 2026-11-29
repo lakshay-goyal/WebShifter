@@ -12,6 +12,7 @@ require_once __DIR__ . '/customer-marketing-history-dashboard.php';
 require_once __DIR__ . '/whatsapp-customer-account-linking.php';
 require_once __DIR__ . '/incoming-email-query-receiver.php';
 require_once __DIR__ . '/customer-marketing-privacy-requests.php';
+require_once __DIR__ . '/email-customer-signals.php';
 /** Register signed email callbacks, incoming/retention jobs, account linking and WordPress privacy hooks. */
 final class CustomerMarketingHistoryWordPressPlugin
 {
@@ -28,6 +29,8 @@ final class CustomerMarketingHistoryWordPressPlugin
         });
         add_action('agency_marketing_incoming', fn () => (new IncomingEmailQueryReceiver())->processPendingProviderMessages());
         add_action('init', [$this,'initializeDatabaseAndScheduledJobs']);
+        // Every selected module has loaded by now, so an authoring module can claim storefront signal capture.
+        add_action('plugins_loaded', [EmailCustomerSignals::class, 'registerStorefrontCaptureUnlessOwned']);
         add_action('rest_api_init', [$this,'registerMarketingRestApiRoutes']);
         add_action('agency_marketing_maintenance', [$this,'runMarketingHistoryRetentionAndReconciliation']);
         add_filter('wp_privacy_personal_data_exporters', function (array $exporters): array {
@@ -99,8 +102,8 @@ final class CustomerMarketingHistoryWordPressPlugin
             }
         }
         foreach ($links as $l) {
-            if (class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationOrchestrator')) {
-                (new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationOrchestrator(new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository()))->eraseStoredCustomerHistory($l['id']);
+            if (class_exists('Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationOrchestrator')) {
+                (new \Agency\Modules\WhatsAppEngine\WhatsAppConversationOrchestrator(new \Agency\Modules\WhatsAppEngine\WhatsAppConversationRecordRepository()))->eraseStoredCustomerHistory($l['id']);
             }
         }
         (new EmailMessageHistoryLedger($store))->eraseCustomerEmailHistory($id);

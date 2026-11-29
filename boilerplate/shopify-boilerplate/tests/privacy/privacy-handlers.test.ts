@@ -32,7 +32,7 @@ const { MarketingHistoryRecordRepository } = await import(
   "../../apps/admin/app/features/marketing-history/marketing-history-record-repository.server"
 );
 const { WhatsAppConversationRecordRepository } = await import(
-  "../../apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server"
+  "../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server"
 );
 const { recordAgentEvent } = await import(
   "../../apps/admin/app/features/agent-telemetry/agent-telemetry.server"

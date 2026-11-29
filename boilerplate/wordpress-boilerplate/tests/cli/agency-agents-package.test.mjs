@@ -5,7 +5,15 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 
 const ROOT = process.cwd();
-const VERSION = JSON.parse(readFileSync(join(ROOT, 'modules/agency-agents/module.json'), 'utf8')).version;
+// Scaffolded clients without the Agency Agents module have nothing to package.
+const AGENTS_MANIFEST = join(ROOT, 'modules/agency-agents/module.json');
+const hasAgents = existsSync(AGENTS_MANIFEST);
+const VERSION = hasAgents ? JSON.parse(readFileSync(AGENTS_MANIFEST, 'utf8')).version : '';
+const tierOf = (id) => (existsSync(join(ROOT, 'modules', id, 'module.json')) ? JSON.parse(readFileSync(join(ROOT, 'modules', id, 'module.json'), 'utf8')).tier : undefined);
+const MODULE_IDS = hasAgents ? readdirSync(join(ROOT, 'modules')).filter((id) => tierOf(id)) : [];
+// The template packs the one-time tier by default; a scaffolded client packs the tier it composes.
+const PACKED_TIER = MODULE_IDS.some((id) => tierOf(id) === 'premium') && !MODULE_IDS.some((id) => tierOf(id) === 'one-time') ? 'premium' : 'one-time';
+const PACKED = ['agency-agents', ...MODULE_IDS.filter((id) => tierOf(id) === 'engine' || tierOf(id) === PACKED_TIER)].sort();
 let out;
 let build;
 let result;
@@ -43,6 +51,7 @@ const has = (command) => spawnSync('sh', ['-c', `command -v ${command}`]).status
 const dockerReady = has('docker') && spawnSync('docker', ['info'], { stdio: 'ignore' }).status === 0;
 
 beforeAll(() => {
+  if (!hasAgents) return;
   out = mkdtempSync(join(tmpdir(), 'agency-agents-package-'));
   build = join(out, 'agency-agents');
   result = spawnSync('bun', ['bin/agency.mjs', 'package-agents', '--out', out, '--zip'], { cwd: ROOT, encoding: 'utf8' });
@@ -52,7 +61,7 @@ afterAll(() => {
   if (out) rmSync(out, { recursive: true, force: true });
 });
 
-describe('package-agents', () => {
+describe.skipIf(!hasAgents)('package-agents', () => {
   test('builds the plugin folder and prints its paths', () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(build);
@@ -78,22 +87,24 @@ describe('package-agents', () => {
     expect(readFileSync(join(build, 'uninstall.php'), 'utf8')).toContain('WP_UNINSTALL_PLUGIN');
   });
 
-  test('ships generated includes and the five agent modules', () => {
+  test('ships generated includes, agency-agents, the engines and one agent tier', () => {
     for (const file of ['helpers.php', 'manifest.php', 'config.php']) expect(existsSync(join(build, 'includes', file))).toBe(true);
     expect(readFileSync(join(build, 'includes/helpers.php'), 'utf8')).toContain("function_exists('agency_setting')");
     const manifest = readFileSync(join(build, 'includes/manifest.php'), 'utf8');
     const config = readFileSync(join(build, 'includes/config.php'), 'utf8');
-    for (const id of ['agency-agents', 'marketing-data', 'email-automation', 'whatsapp-automation', 'pinterest-agent']) {
+    for (const id of PACKED) {
       expect(existsSync(join(build, 'modules', id, `${id}.php`))).toBe(true);
       expect(manifest).toContain(`'${id}' => array(`);
     }
-    expect(readdirSync(join(build, 'modules')).sort()).toEqual(['agency-agents', 'email-automation', 'marketing-data', 'pinterest-agent', 'whatsapp-automation']);
+    expect(readdirSync(join(build, 'modules')).sort()).toEqual(PACKED);
+    const otherTier = PACKED_TIER === 'premium' ? 'one-time' : 'premium';
+    for (const id of MODULE_IDS.filter((id) => tierOf(id) === otherTier)) expect(existsSync(join(build, 'modules', id))).toBe(false);
     // Sensitive settings are described nowhere in the manifest and never carry a packaged value.
     expect(manifest).not.toContain('resend_api_key');
     expect(config).toMatch(/'resend_api_key' => ''/);
     expect(config).toMatch(/'operator_token' => ''/);
     expect(existsSync(join(build, 'languages'))).toBe(true);
-    expect(existsSync(join(build, 'contracts/agency/telemetry/agent-event.schema.json'))).toBe(true);
+    expect(existsSync(join(build, 'contracts/agency/telemetry/agent-event.schema.json'))).toBe(existsSync(join(ROOT, 'contracts/agency/telemetry/agent-event.schema.json')));
   });
 
   test('excludes tests, bin, docs, manifests and client data', () => {
@@ -106,10 +117,12 @@ describe('package-agents', () => {
       if (statSync(join(build, path)).isFile()) expect(/heeman/i.test(readFileSync(join(build, path), 'utf8'))).toBe(false);
     }
     const fixtures = files.filter((path) => path.includes('/fixtures/') && path.endsWith('.json')).sort();
-    expect(fixtures).toEqual([
+    // Demo bundles ship only with the one-time modules that import them.
+    const samples = [
       'contracts/agency/email/fixtures/northwind-b1-runtime.bundle.json',
       'contracts/agency/whatsapp/fixtures/northstar-demo.bundle.json',
-    ]);
+    ];
+    expect(fixtures).toEqual(PACKED_TIER === 'one-time' ? samples.filter((path) => existsSync(join(ROOT, path))) : []);
   });
 
   test('zip has a top agency-agents/ folder', () => {

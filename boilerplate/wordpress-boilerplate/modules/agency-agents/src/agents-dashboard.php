@@ -271,8 +271,8 @@ final class AgentsDashboard
             $out['email'] = (string) $email['published']['id'];
         }
         try {
-            if (class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationRecordRepository')) {
-                $published = (new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository())->findRecordById('published');
+            if (class_exists('Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationRecordRepository')) {
+                $published = (new \Agency\Modules\WhatsAppEngine\WhatsAppConversationRecordRepository())->findRecordById('published');
                 if (!empty($published['id'])) {
                     $out['whatsapp'] = (string) $published['id'];
                 }
@@ -376,8 +376,8 @@ final class AgentsDashboard
         $health = null;
         $error = '';
         try {
-            if (class_exists('Agency\\Modules\\PinterestAgent\\PinterestConnectionResolver')) {
-                $health = (new \Agency\Modules\PinterestAgent\PinterestAgentApiClient((new \Agency\Modules\PinterestAgent\PinterestConnectionResolver())->resolve('launch')))->tokenHealth();
+            if (class_exists('Agency\\Modules\\PinterestEngine\\PinterestConnectionResolver')) {
+                $health = (new \Agency\Modules\PinterestEngine\PinterestAgentApiClient((new \Agency\Modules\PinterestEngine\PinterestConnectionResolver())->resolve(\Agency\Modules\PinterestEngine\PinterestPluginFactory::primaryProfile())))->tokenHealth();
             } else {
                 $error = __('The Pinterest module is not loaded on this site.', 'agency-agents');
             }

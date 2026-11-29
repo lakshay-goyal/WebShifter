@@ -2,7 +2,8 @@
 
 /** Run only in an isolated, disposable WordPress database using the test Meta HTTP boundary. */
 declare(strict_types=1);
-use Agency\Modules\WhatsAppAutomation\{WhatsAppConversationRecordRepository,WhatsAppConversationOrchestrator,WhatsAppCloudApiClient,WhatsAppChatbotWorkflowEngine,WhatsAppSupportDashboardController,WhatsAppAutomationWordPressPlugin};
+use Agency\Modules\WhatsAppEngine\{WhatsAppConversationRecordRepository,WhatsAppConversationOrchestrator,WhatsAppCloudApiClient,WhatsAppSupportDashboardController,WhatsAppEngineWordPressPlugin};
+use Agency\Modules\WhatsAppAutomation\WhatsAppChatbotWorkflowEngine;
 
 if (!defined('AGENCY_WHATSAPP_ISOLATED_TEST') || AGENCY_WHATSAPP_ISOLATED_TEST !== true || !defined('ABSPATH') || !str_contains(home_url(), '127.0.0.1:8899')) {
     throw new RuntimeException('Use the isolated local WhatsApp test site only');
@@ -86,8 +87,8 @@ try {
 $service->eraseStoredCustomerHistory($id);
 wa_check($store->findRecordById($id) === null && !$store->listRecords('message', $id), 'Erasure clears history');
 wa_check($service->recordIncomingWhatsAppWebhookEvents($body, $c) === 0, 'Content-free tombstone prevents retry replay after erasure');
-$plugin = new WhatsAppAutomationWordPressPlugin($service);
-$request = new WP_REST_Request('POST', WhatsAppAutomationWordPressPlugin::ROUTE);
+$plugin = new WhatsAppEngineWordPressPlugin($service);
+$request = new WP_REST_Request('POST', WhatsAppEngineWordPressPlugin::ROUTE);
 $raw = wp_json_encode($event('signed-http'));
 $request->set_body($raw);
 $request->set_header('x-hub-signature-256', 'sha256='.hash_hmac('sha256', $raw, $c['appSecret']));

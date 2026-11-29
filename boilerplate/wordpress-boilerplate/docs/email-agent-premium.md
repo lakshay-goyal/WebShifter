@@ -13,7 +13,9 @@ bun run agency enable email-agent-premium --config config/clients/<client>.json
 bun run agency sync --config config/clients/<client>.json
 ```
 
-The module depends on email-automation, marketing-data and WooCommerce. Edit
+The module is `tier: premium` and depends on marketing-data (consent, suppression and cart/checkout
+activity through `EmailCustomerSignals`, which also captures them when email-automation is absent) and
+WooCommerce. It conflicts with the one-time email-automation module. Edit
 `modules/email-agent-premium/`, then regenerate; do not hand-edit the generated
 must-use loader. `config/clients/example-email-premium.json` demonstrates optional
 selection with the enable/ledger-completeness gates off.

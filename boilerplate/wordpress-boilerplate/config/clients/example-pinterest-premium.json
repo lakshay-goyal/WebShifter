@@ -1,0 +1,9 @@
+{
+  "$schema": "../schema/client.schema.json",
+  "name": "pinterest-premium-example",
+  "tier": "premium",
+  "extends": "../../agency.config.json",
+  "include": ["pinterest-agent-premium"],
+  "settings": {},
+  "notes": "Pinterest Agent Premium on pinterest-engine; the one-time launch workspace is not part of this composition."
+}

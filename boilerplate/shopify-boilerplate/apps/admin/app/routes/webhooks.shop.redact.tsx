@@ -1,7 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import db from "../db.server";
-import { eraseShopWhatsAppData } from "../features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server";
+import { eraseShopWhatsAppData } from "../features/whatsapp-engine/whatsapp-app-uninstall-and-data-erasure.server";
 import { deleteAgencyShopSettings } from "../features/agency-setup/agency-channel-settings.server";
 import { runOptionalPluginLifecycleHook } from "../lib/optional-plugin-hooks.server";
 

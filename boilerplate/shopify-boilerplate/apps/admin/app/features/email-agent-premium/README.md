@@ -22,6 +22,12 @@ stay in Python; feed/worker/API tokens remain in server-only environment variabl
 | `premium-dashboard-request-handlers.server.ts` | Authorize native dashboard requests and dispatch named commands. |
 | `EmailAgentPremiumDashboardPage.tsx` | Render the client-facing management interface and sandboxed campaign previews. |
 
+It depends only on shared infrastructure and [`../email-engine`](../email-engine/README.md), never on the one-time
+`features/email-marketing` folder, so it works for premium clients that do not ship the native flow builder.
+Verified storefront events reach it through `capturePremiumVerifiedAutomationEvent` in
+`api.email-automation.event`; marketing-history maintenance runs from `api.agents.worker?mode=marketing-history`
+(scheduler job `marketing`).
+
 Defaults are disabled; selecting this feature does not deploy Python, install a
 cron, configure scopes or enable live sending. `tests/email-agent-premium` uses
 isolated SQL, synthetic records, fake Shopify auth and fake HTTP. No live Shopify

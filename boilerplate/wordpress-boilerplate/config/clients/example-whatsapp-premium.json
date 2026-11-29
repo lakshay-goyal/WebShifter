@@ -1,6 +1,7 @@
 {
   "$schema": "../schema/client.schema.json",
   "name": "example-whatsapp-premium",
+  "tier": "premium",
   "extends": "example-marketing.json",
   "include": [
     "whatsapp-agent-premium",

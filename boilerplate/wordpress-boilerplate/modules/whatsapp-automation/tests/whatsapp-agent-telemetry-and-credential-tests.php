@@ -92,17 +92,17 @@ namespace {
 
     require_once __DIR__ . '/../../agency-agents/src/agent-secret-box.php';
     require_once __DIR__ . '/../src/whatsapp-chatbot-workflow-engine.php';
-    require_once __DIR__ . '/../src/whatsapp-conversation-record-repository.php';
-    require_once __DIR__ . '/../src/whatsapp-cloud-api-client.php';
-    require_once __DIR__ . '/../src/whatsapp-workflow-and-message-orchestrator.php';
+    require_once __DIR__ . '/../../whatsapp-engine/src/whatsapp-conversation-and-message-orchestrator.php';
+    require_once __DIR__ . '/../src/whatsapp-chatbot-conversation-responder.php';
+    \Agency\Modules\WhatsAppEngine\WhatsAppConversationOrchestrator::useDefaultConversationResponder(static fn () => new \Agency\Modules\WhatsAppAutomation\WhatsAppChatbotConversationResponder());
 }
 
 namespace Agency\Modules\WhatsAppAutomation\Tests {
     use Agency\Agents\AgentSecretBox;
     use Agency\Modules\WhatsAppAutomation\WhatsAppChatbotWorkflowEngine as Engine;
-    use Agency\Modules\WhatsAppAutomation\WhatsAppCloudApiClient as Client;
-    use Agency\Modules\WhatsAppAutomation\WhatsAppConversationOrchestrator as Orchestrator;
-    use Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository as Repository;
+    use Agency\Modules\WhatsAppEngine\WhatsAppCloudApiClient as Client;
+    use Agency\Modules\WhatsAppEngine\WhatsAppConversationOrchestrator as Orchestrator;
+    use Agency\Modules\WhatsAppEngine\WhatsAppConversationRecordRepository as Repository;
 
     $count = 0;
     $check = static function (bool $condition, string $message) use (&$count): void {

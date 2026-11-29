@@ -5,9 +5,9 @@ require_once __DIR__ . '/premium-operation-request-factory.php';
 require_once __DIR__ . '/tenant-bound-premium-api-client.php';
 require_once __DIR__ . '/premium-store-evidence-feed.php';
 require_once __DIR__ . '/premium-admin-dashboard.php';
-use Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository;
-use Agency\Modules\WhatsAppAutomation\WhatsAppConversationOrchestrator;
-use Agency\Modules\WhatsAppAutomation\ApprovedWhatsAppTemplateCampaignManager;
+use Agency\Modules\WhatsAppEngine\WhatsAppConversationRecordRepository;
+use Agency\Modules\WhatsAppEngine\WhatsAppConversationOrchestrator;
+use Agency\Modules\WhatsAppEngine\ApprovedWhatsAppTemplateCampaignManager;
 use Agency\Modules\MarketingData\MarketingHistoryRecordRepository;
 
 /** Composition root keeps configuration and concrete WordPress dependencies together. */
@@ -33,6 +33,8 @@ final class PremiumWordPressPlugin
     {
         add_action('admin_menu', function (): void { add_management_page('WhatsApp Premium', 'WhatsApp Premium', 'manage_options', 'agency-whatsapp-premium', [$this, 'renderAdminDashboard']); });
         add_action('admin_post_agency_whatsapp_premium', [$this, 'processAuthorizedDashboardAction']);
+        // While Premium is enabled it owns marketing outreach; the engine's support-inbox composer defers to it.
+        add_filter('agency_whatsapp_marketing_outreach_owner', static fn ($owner) => get_option('agency_whatsapp_premium_enabled', false) ? 'WhatsApp Premium' : $owner);
         add_action('rest_api_init', function (): void {
             register_rest_route('agency-whatsapp-premium/v1', '/feed', ['methods' => 'GET', 'permission_callback' => [$this, 'authorizeDataFeedRequest'], 'callback' => [$this, 'serveDataFeedPage']]);
         });

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 require_once __DIR__ . '/../src/whatsapp-chatbot-workflow-engine.php';
-require_once __DIR__ . '/../src/whatsapp-cloud-api-client.php';
+require_once __DIR__ . '/../../whatsapp-engine/src/whatsapp-cloud-api-client.php';
 use Agency\Modules\WhatsAppAutomation\WhatsAppChatbotWorkflowEngine;
-use Agency\Modules\WhatsAppAutomation\WhatsAppCloudApiClient;
+use Agency\Modules\WhatsAppEngine\WhatsAppCloudApiClient;
 
 function check(bool $condition, string $message): void
 {
@@ -101,12 +101,12 @@ check(!WhatsAppCloudApiClient::verifyMetaWhatsAppWebhookSignature($raw . ' ', $s
 $canonical = json_encode(WhatsAppChatbotWorkflowEngine::serializeWhatsAppWorkflowForFingerprint($bundle), JSON_THROW_ON_ERROR);
 check(str_contains($canonical, '"labels":{}'), 'PHP preserves empty JSON object maps for the browser editor');
 echo "WordPress engine: 24 behavioral assertions passed\n";
-require_once __DIR__ . '/../src/approved-whatsapp-template-campaigns.php';
+require_once __DIR__ . '/../../whatsapp-engine/src/approved-whatsapp-template-campaigns.php';
 $approved = ['id' => '900001','name' => 'marketing_notice','language' => 'en_US','status' => 'APPROVED','category' => 'MARKETING','components' => [['type' => 'BODY','text' => 'Hello {{1}}']]];
-$compiled = \Agency\Modules\WhatsAppAutomation\ApprovedWhatsAppTemplateCampaignManager::compileApprovedWhatsAppTextTemplate($approved, ['Sam']);
+$compiled = \Agency\Modules\WhatsAppEngine\ApprovedWhatsAppTemplateCampaignManager::compileApprovedWhatsAppTextTemplate($approved, ['Sam']);
 check($compiled['body'] === 'Hello Sam', 'Approved campaign template renders declared parameters');
 try {
-    \Agency\Modules\WhatsAppAutomation\ApprovedWhatsAppTemplateCampaignManager::compileApprovedWhatsAppTextTemplate(array_merge($approved, ['status' => 'PENDING']), ['Sam']);
+    \Agency\Modules\WhatsAppEngine\ApprovedWhatsAppTemplateCampaignManager::compileApprovedWhatsAppTextTemplate(array_merge($approved, ['status' => 'PENDING']), ['Sam']);
     throw new RuntimeException('Unapproved template accepted');
 } catch (InvalidArgumentException) {
 }

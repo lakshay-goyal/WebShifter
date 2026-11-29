@@ -3,6 +3,12 @@
 The client sets up the email, WhatsApp and Pinterest agents in their own Shopify admin. The agency deploys the
 app. The client then enters every credential and setting in the app. No per-client environment variables are needed.
 
+A client has exactly one plugin tier (`clientPluginTier` in `apps/admin/app/features/plugin-dashboard/plugin-tier.ts`).
+One-time clients get the native email editor/sequences, the WhatsApp chatbot builder and the Pinterest launch
+workspace; premium clients get the premium plugins instead. Both share the engines: email settings and receipts,
+WhatsApp connection + inbox (`/app/whatsapp-inbox`), the Pinterest connection/catalog feed, marketing history and
+this setup wizard. Steps and links below marked *one-time* do not exist in a premium client.
+
 ## 1. What the agency does first
 
 1. Deploy the admin app and run `prisma migrate deploy` on its database
@@ -49,8 +55,9 @@ Only the store owner can save settings. The page shows a checklist and four step
 The step shows connection status: phone, credentials verified, app subscribed, webhook verified, workflow
 published, sending active or paused, and retention. It shows the Meta webhook callback URL.
 
-Enter Meta credentials, business hours, STOP/START wording and order lookup in
-**WhatsApp → Connection & setup** (`/app/whatsapp?view=connection`).
+Enter Meta credentials in **WhatsApp → Inbox & connection** (`/app/whatsapp-inbox`). Business hours, STOP/START
+wording and order lookup are chatbot settings on **WhatsApp → Chatbot flow** (`/app/whatsapp`, *one-time*); a
+premium client always honours STOP/START with the default keywords.
 
 **Abandoned worker leases** lists leases that expired (for example a crashed worker). Sends in flight during such
 a lease are held for review in the inbox. They are never retried blindly.
@@ -74,9 +81,10 @@ The scheduler sends `POST` with `Authorization: Bearer <scheduler secret>` to th
 
 | Job | Frequency | URL |
 |---|---|---|
-| Email delivery | every minute | `/api/email-automation/worker` |
+| Email delivery (*one-time*; also runs marketing-history maintenance) | every minute | `/api/email-automation/worker` |
 | WhatsApp replies and sweep | every minute | `/api/whatsapp-worker` |
-| Email win-back, sunset and birthday scan | daily | `/api/email-automation/worker?mode=derive` |
+| Email win-back, sunset and birthday scan (*one-time*) | daily | `/api/email-automation/worker?mode=derive` |
+| Marketing-history maintenance (*premium*, instead of email delivery) | every minute | `/api/agents/worker?mode=marketing-history` |
 | Pinterest event pull | every 15 minutes | `/api/agents/worker?mode=pinterest-events` |
 | Agents dashboard rollup | nightly | `/api/agents/worker?mode=rollup` |
 
@@ -85,6 +93,8 @@ The table on the page shows the full URLs and a **Last run** column from worker 
 The repository ships `scripts/agency-scheduler.mjs`. It reads `AGENCY_APP_URL`, `AGENCY_SHOP` and
 `AGENCY_SCHEDULER_SECRET`.
 
+- The job list follows `CLIENT_PLUGIN_TIER` in the script (rewritten by the client scaffold): premium clients run
+  `whatsapp marketing pinterest rollup`, one-time clients `email whatsapp derive pinterest rollup`.
 - Run jobs once: `node scripts/agency-scheduler.mjs email whatsapp`. Add `--dry-run` to print requests with the
   secret masked.
 - Run the built-in schedule forever: `node scripts/agency-scheduler.mjs --loop` (rollup 02:30 UTC, derive 03:10 UTC).
@@ -106,8 +116,10 @@ Every import and save creates a draft. Nothing goes live from this page.
 
 Then publish and activate:
 
-1. Email: review and publish in **Email editor** (`/app/email-editor`), then activate in **Email automation**.
-2. WhatsApp: review and publish on the **WhatsApp** workflow page (`/app/whatsapp`), then turn sending on.
+1. Email (*one-time*): review and publish in **Email editor** (`/app/email-editor`), then activate in **Email automation**.
+2. WhatsApp (*one-time*): review and publish on the **WhatsApp** chatbot flow page (`/app/whatsapp`), then turn sending on.
+
+Package kinds come from the one-time plugins (`agentPackageKind` hook); a premium client's page lists none.
 
 ## 4. Agents dashboard (`/app/agents`)
 

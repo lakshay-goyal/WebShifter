@@ -10,7 +10,7 @@ import {
   MarketingHistoryRecordRepository,
   type MarketingHistoryRecord,
 } from "../marketing-history/marketing-history-record-repository.server";
-import { WhatsAppConversationRecordRepository } from "../whatsapp-support/whatsapp-conversation-record-repository.server";
+import { WhatsAppConversationRecordRepository } from "../whatsapp-engine/whatsapp-conversation-record-repository.server";
 import { agentCustomerRefsFor } from "../agent-telemetry/agent-telemetry.server";
 
 export const PRIVACY_EXPORT_KIND = "privacy-export";

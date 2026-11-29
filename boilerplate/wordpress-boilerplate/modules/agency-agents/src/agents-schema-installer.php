@@ -104,8 +104,8 @@ final class AgentsSchemaInstaller
         if (class_exists('Agency\\Modules\\MarketingData\\MarketingHistoryRecordRepository')) {
             (new \Agency\Modules\MarketingData\MarketingHistoryRecordRepository())->ensureDatabaseTableExists();
         }
-        if (class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationRecordRepository')) {
-            (new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository())->ensureDatabaseTableExists();
+        if (class_exists('Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationRecordRepository')) {
+            (new \Agency\Modules\WhatsAppEngine\WhatsAppConversationRecordRepository())->ensureDatabaseTableExists();
         }
     }
 

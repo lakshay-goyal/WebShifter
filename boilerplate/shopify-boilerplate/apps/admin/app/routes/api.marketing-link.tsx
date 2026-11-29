@@ -1,7 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { MarketingHistoryRecordRepository } from "../features/marketing-history/marketing-history-record-repository.server";
 import { createExpiringWhatsAppAccountLinkCode } from "../features/marketing-history/whatsapp-customer-account-linking.server";
-import { readSignedEmailStorefrontRequest } from "../features/email-marketing/email-storefront-signed-request.server";
+import { readSignedEmailStorefrontRequest } from "../features/email-engine/email-storefront-signed-request.server";
 /** Storefront server → one-time WhatsApp account-link code, signed with the shop's bridge secret. */
 export async function action({ request }: ActionFunctionArgs) {
   const signed = await readSignedEmailStorefrontRequest(request, 4096);

@@ -1,9 +1,9 @@
 import type { ActionFunctionArgs } from "react-router";
-import { WhatsAppConversationRecordRepository } from "../features/whatsapp-support/whatsapp-conversation-record-repository.server";
+import { WhatsAppConversationRecordRepository } from "../features/whatsapp-engine/whatsapp-conversation-record-repository.server";
 import {
   processPendingWhatsAppMessages,
   eraseExpiredWhatsAppConversationHistory,
-} from "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server";
+} from "../features/whatsapp-engine/whatsapp-conversation-and-message-orchestration.server";
 import { authorizeAgencyWorkerRequest } from "../features/agency-setup/agency-worker-authorization.server";
 import { recordAgentEvent, recordWorkerHeartbeat } from "../features/agent-telemetry/agent-telemetry.server";
 /**

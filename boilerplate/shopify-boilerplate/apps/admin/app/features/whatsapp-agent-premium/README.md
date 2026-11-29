@@ -15,4 +15,6 @@ Read [connection and activation](../../../../../docs/whatsapp-agent-premium.md) 
 | [premium-evidence-page-builder.ts](premium-evidence-page-builder.ts)                         | Read narrow repository interfaces and produce paginated, redacted runtime records with verified account links.                                     |
 | [premium-plugin-contracts.ts](premium-plugin-contracts.ts)                                   | Validate paths, form fields, tenant binding, cursor ranges and feed field allowlists.                                                              |
 
+It reuses only the tier-neutral [WhatsApp engine](../whatsapp-engine/README.md) (conversation records, Cloud API client, consent, inbox actions); it never imports the one-time chatbot in `whatsapp-support`. The local inbox is `/app/whatsapp-inbox`.
+
 The operation catalog is shared with the other boilerplate and the Python service. Add fields/operations in all three copies, then test the authenticated request and feed normalization. New business reasoning stays in Python behind its factories.

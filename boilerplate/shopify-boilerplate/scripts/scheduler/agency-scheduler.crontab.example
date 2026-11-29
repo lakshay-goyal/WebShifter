@@ -4,6 +4,8 @@
 #   AGENCY_SHOP=client.myshopify.com
 #   AGENCY_SCHEDULER_SECRET=<shown once in /app/setup -> Scheduler>
 # APP is the client repository root. flock -n skips a run while the previous one is still going.
+# Jobs follow the client's plugin tier (scripts/agency-scheduler.mjs): a premium client's scaffold replaces the
+# native email and derive lines with the marketing-history maintenance job.
 APP=/srv/client
 ENVF=/etc/agency/scheduler.env
 RUN="set -a; . $ENVF; set +a; cd $APP && node scripts/agency-scheduler.mjs"

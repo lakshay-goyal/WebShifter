@@ -67,6 +67,45 @@ describe('composition planning', () => {
     expect(result.stdout).not.toMatch(/✓ comments/);
   });
 
+  const hasModules = (...ids) => ids.every((id) => existsSync(join(ROOT, 'modules', id, 'module.json')));
+  const planWith = (config) => {
+    const dir = mkdtempSync(join(tmpdir(), 'agency-tier-'));
+    const file = join(dir, 'client.json');
+    writeFileSync(file, JSON.stringify({ name: 'tier-check', extends: join(ROOT, 'agency.config.json'), ...config }));
+    const result = run(['plan', '--config', file]);
+    rmSync(dir, { recursive: true, force: true });
+    return result;
+  };
+  const PREMIUM = ['email-agent-premium', 'whatsapp-agent-premium', 'pinterest-agent-premium'];
+  const ONE_TIME = ['email-automation', 'whatsapp-automation', 'pinterest-agent'];
+
+  optional(hasModules(...PREMIUM), 'premium agents resolve on engines without one-time modules', () => {
+    const result = planWith({ tier: 'premium', include: PREMIUM });
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('Agent tier: premium');
+    for (const id of ['marketing-data', 'whatsapp-engine', 'pinterest-engine']) expect(result.stdout).toContain(`✓ ${id} `);
+    for (const id of ONE_TIME) expect(result.stdout).not.toContain(`✓ ${id} `);
+  });
+
+  optional(hasModules(...ONE_TIME), 'one-time agents resolve on the same engines', () => {
+    const result = planWith({ include: ONE_TIME });
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('Agent tier: one-time');
+    for (const id of ['marketing-data', 'whatsapp-engine', 'pinterest-engine']) expect(result.stdout).toContain(`✓ ${id} `);
+  });
+
+  optional(hasModules('whatsapp-automation', 'pinterest-agent-premium'), 'mixing one-time and premium agent tiers fails', () => {
+    const result = planWith({ include: ['whatsapp-automation', 'pinterest-agent-premium'] });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain('mixes agent tiers');
+  });
+
+  optional(hasModules('email-automation'), 'a declared tier rejects the other tier', () => {
+    const result = planWith({ tier: 'premium', include: ['email-automation'] });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain('declares tier "premium"');
+  });
+
   test('unknown setting fails loudly', () => {
     const dir = mkdtempSync(join(tmpdir(), 'agency-config-'));
     const file = join(dir, 'bad.json');

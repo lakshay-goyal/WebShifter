@@ -89,8 +89,9 @@ bun run agency validate --config config/clients/your-client.json
 bun run agency sync --config config/clients/your-client.json
 ```
 
-The module declares its `core` / `whatsapp-automation` dependencies; defaults for
-other clients stay unchanged. Only edit `modules/`, not generated loader copies.
+The module is `tier: premium` and requires `core`, `marketing-data` and `whatsapp-engine` (Meta connection,
+Tools → WhatsApp Support inbox, opt-out, queue). It conflicts with the one-time `whatsapp-automation`
+chatbot, so premium clients have no flow builder. Defaults for other clients stay unchanged. Only edit `modules/`, not generated loader copies.
 Configure environment-backed settings on the store server:
 
 ```dotenv

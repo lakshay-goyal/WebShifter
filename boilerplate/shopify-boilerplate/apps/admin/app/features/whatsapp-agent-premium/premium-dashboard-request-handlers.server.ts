@@ -13,13 +13,13 @@ import {
 import {
   WhatsAppConversationRecordRepository,
   runWithExclusiveWhatsAppWorkerLock,
-} from "../whatsapp-support/whatsapp-conversation-record-repository.server";
-import { recordWhatsAppMarketingConsent } from "../whatsapp-support/approved-whatsapp-template-campaigns.server";
+} from "../whatsapp-engine/whatsapp-conversation-record-repository.server";
+import { recordWhatsAppMarketingConsent } from "../whatsapp-engine/approved-whatsapp-template-campaigns.server";
 import {
   applyWhatsAppSupportInboxAction,
   eraseWhatsAppConversationAndHistory,
   recordWhatsAppAuditEvent,
-} from "../whatsapp-support/whatsapp-workflow-and-message-orchestration.server";
+} from "../whatsapp-engine/whatsapp-conversation-and-message-orchestration.server";
 import { PremiumPluginConnectionFactory } from "./premium-api-connection.server";
 import { premiumOperations } from "./premium-plugin-contracts";
 export async function loader({ request }: LoaderFunctionArgs) {

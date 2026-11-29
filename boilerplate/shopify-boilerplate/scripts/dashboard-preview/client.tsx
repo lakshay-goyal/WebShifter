@@ -5,13 +5,8 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "../../apps/admin/node_modules/react-router";
-import EmailEditor from "../../apps/admin/app/features/email-marketing/EmailTemplateAndSequenceEditorPage";
-import EmailSettings from "../../apps/admin/app/features/email-marketing/EmailAutomationSettingsPage";
-import WhatsApp from "../../apps/admin/app/features/whatsapp-support/WhatsAppSupportDashboardPage";
+import WhatsAppInbox from "../../apps/admin/app/features/whatsapp-engine/WhatsAppConnectionAndInboxDashboardPage";
 import Marketing from "../../apps/admin/app/features/marketing-history/MarketingHistoryDashboardPage";
-import Pinterest from "../../apps/admin/app/features/pinterest-agent/PinterestAgentDashboardPage";
-import EmailPremium from "../../apps/admin/app/features/email-agent-premium/EmailAgentPremiumDashboardPage";
-import WhatsAppPremium from "../../apps/admin/app/features/whatsapp-agent-premium/WhatsAppPremiumDashboardPage";
 import {
   Outlet,
   useLoaderData,
@@ -19,17 +14,15 @@ import {
 import { DashboardShell } from "../../apps/admin/app/features/plugin-dashboard/DashboardLayout";
 import Overview from "../../apps/admin/app/features/plugin-dashboard/PluginOverviewPage";
 import PluginLibrary from "../../apps/admin/app/features/plugin-dashboard/PluginLibraryPage";
+import { oneTimePages } from "./one-time-pages";
+import { premiumPages } from "./premium-pages";
 const pages = [
   ["/app", Overview],
   ["/app/plugins", PluginLibrary],
-  ["/app/email-editor", EmailEditor],
-  ["/app/email-automation", EmailSettings],
-  ["/app/whatsapp", WhatsApp],
+  ["/app/whatsapp-inbox", WhatsAppInbox],
   ["/app/marketing", Marketing],
-  ["/app/pinterest-agent", Pinterest],
-  ["/app/pinterest-agent-premium", Pinterest],
-  ["/app/email-agent-premium", EmailPremium],
-  ["/app/whatsapp-premium", WhatsAppPremium],
+  ...oneTimePages,
+  ...premiumPages,
 ] as const;
 async function readResult(response: Response) {
   const value = await response.json();

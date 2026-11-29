@@ -68,14 +68,24 @@ const { listStarterAgentPackages } = await import(
 );
 const { loader, action } = await import("../../apps/admin/app/routes/app.agent-packages");
 const { default: db } = await import("../../apps/admin/app/db.server");
+// /app/agent-packages is shared; its package kinds come from the one-time plugins (Vite discovers them in the app).
+const { registerOptionalPluginLifecycleHooks } = await import("../../apps/admin/app/lib/optional-plugin-hooks.server");
+const unregisterEmailKind = registerOptionalPluginLifecycleHooks({
+  agentPackageKind: (await import("../../apps/admin/app/features/email-marketing/email-agent-package-kind.server")).emailAgentPackageKind,
+});
+const unregisterWhatsAppKind = registerOptionalPluginLifecycleHooks({
+  agentPackageKind: (await import("../../apps/admin/app/features/whatsapp-support/whatsapp-agent-package-kind.server")).whatsAppAgentPackageKind,
+});
 const { EmailMarketingWorkspaceRepository } = await import(
   "../../apps/admin/app/features/email-marketing/email-editor-workspace-repository.server"
 );
 const { WhatsAppConversationRecordRepository } = await import(
-  "../../apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server"
+  "../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server"
 );
 
 afterAll(async () => {
+  unregisterEmailKind();
+  unregisterWhatsAppKind();
   await db.$disconnect();
   rmSync(directory, { recursive: true, force: true });
 });

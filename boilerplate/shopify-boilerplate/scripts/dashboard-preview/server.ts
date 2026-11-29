@@ -1,7 +1,7 @@
 /** Loopback-only development console with isolated storage and real plugin controllers. */
 import { mock } from "bun:test";
 import { Database } from "bun:sqlite";
-import { mkdirSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 const repository = fileURLToPath(new URL("../../", import.meta.url));
@@ -95,42 +95,15 @@ globalThis.fetch = (async () => {
   );
 }) as typeof fetch;
 const { default: db } = await import("../../apps/admin/app/db.server");
-const { EmailMarketingWorkspaceRepository } =
-  await import("../../apps/admin/app/features/email-marketing/email-editor-workspace-repository.server");
-const workspace = new EmailMarketingWorkspaceRepository(shop);
-const initial = await workspace.loadEmailEditorWorkspace();
-if (initial.version === 0 && !initial.document.flows.length) {
-  const { createEmailEditorDraftFromAgentPackage } =
-    await import("../../apps/admin/app/features/email-marketing/email-template-and-sequence-draft-model");
-  const { loadPreviewEmailPackage } = await import("./synthetic-email-package");
-  const preview = createEmailEditorDraftFromAgentPackage(
-    loadPreviewEmailPackage(),
-  );
-  preview.delivery.storeName = "Northstar Demo";
-  await workspace.saveEmailEditorDraft(0, preview);
-}
-const { WhatsAppConversationRecordRepository } =
-  await import("../../apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server");
-const whatsAppStore = new WhatsAppConversationRecordRepository(shop);
-if (!(await whatsAppStore.findRecordById("draft"))) {
-  const { saveWhatsAppWorkflowDraft } =
-    await import("../../apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server");
-  await saveWhatsAppWorkflowDraft(
-    whatsAppStore,
-    JSON.parse(
-      readFileSync(
-        join(repository, "tests/whatsapp-automation/fixture.json"),
-        "utf8",
-      ),
-    ),
-    "",
-  );
-}
+// One-time plugin drafts (a premium client's scaffold turns this into a no-op).
+const { seedOneTimePreviewData } = await import("./one-time-seed");
+await seedOneTimePreviewData(shop, repository);
 const paths = [
   "plugins",
   "email-editor",
   "email-automation",
   "whatsapp",
+  "whatsapp-inbox",
   "marketing",
   "pinterest-agent",
   "pinterest-agent-premium",
@@ -138,7 +111,10 @@ const paths = [
   "whatsapp-premium",
 ];
 const routes = new Map();
-for (const path of paths)
+// A client scaffolded for one tier has no route files for the other tier's plugins.
+for (const path of paths.filter((path) =>
+  existsSync(join(repository, `apps/admin/app/routes/app.${path}.tsx`)),
+))
   routes.set(
     `/app/${path}`,
     await import(`../../apps/admin/app/routes/app.${path}.tsx`),

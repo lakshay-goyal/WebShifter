@@ -70,8 +70,8 @@ export default function AgentPackagesPage() {
   const busy = useNavigation().state !== "idle";
   const disabled = busy || !state.owner;
   const failedEditor = result && !result.ok ? result.editor : undefined;
-  const emailText = failedEditor === "email" && result?.text !== undefined ? result.text : state.email.text;
-  const whatsappText = failedEditor === "whatsapp" && result?.text !== undefined ? result.text : state.whatsapp.text;
+  const emailText = failedEditor === "email" && result?.text !== undefined ? result.text : (state.email?.text ?? "");
+  const whatsappText = failedEditor === "whatsapp" && result?.text !== undefined ? result.text : (state.whatsapp?.text ?? "");
   return (
     <DashboardPage
       heading="Agent packages"
@@ -87,6 +87,7 @@ export default function AgentPackagesPage() {
       <DashboardSection heading="Current state">
         <table className="ag-table">
           <tbody>
+            {state.email ? (
             <tr>
               <th>Email</th>
               <td>
@@ -95,6 +96,8 @@ export default function AgentPackagesPage() {
                 {state.email.publishedRevision ? (state.email.active ? " (sending on)" : " (sending off)") : ""}
               </td>
             </tr>
+            ) : null}
+            {state.whatsapp ? (
             <tr>
               <th>WhatsApp</th>
               <td>
@@ -109,10 +112,20 @@ export default function AgentPackagesPage() {
                 )}
               </td>
             </tr>
+            ) : null}
+            {!state.email && !state.whatsapp ? (
+              <tr>
+                <td>This client has no plugin that uses agent packages.</td>
+              </tr>
+            ) : null}
           </tbody>
         </table>
       </DashboardSection>
-      <DashboardTasks tasks={TASKS}>
+      <DashboardTasks
+        tasks={TASKS.filter((task) =>
+          task.id === "starter" ? true : task.id === "upload" ? !!(state.email || state.whatsapp) : !!state[task.id],
+        )}
+      >
         <DashboardSection heading="Starter packages">
           {state.packages.length ? (
             <div className="ag-scroll">
@@ -167,6 +180,7 @@ export default function AgentPackagesPage() {
             </p>
           )}
         </DashboardSection>
+        {state.email || state.whatsapp ? (
         <DashboardSection heading="Upload a package">
           <Form method="post" encType="multipart/form-data" className="ag-form">
             <input type="hidden" name="intent" value="upload" />
@@ -186,6 +200,8 @@ export default function AgentPackagesPage() {
             </div>
           </Form>
         </DashboardSection>
+        ) : null}
+        {state.email ? (
         <DashboardSection heading="Email draft JSON">
           <Form method="post" className="ag-form">
             <input type="hidden" name="intent" value="save-raw-email" />
@@ -209,6 +225,8 @@ export default function AgentPackagesPage() {
             </div>
           </Form>
         </DashboardSection>
+        ) : null}
+        {state.whatsapp ? (
         <DashboardSection heading="WhatsApp draft JSON">
           <Form method="post" className="ag-form">
             <input type="hidden" name="intent" value="save-raw-whatsapp" />
@@ -231,6 +249,7 @@ export default function AgentPackagesPage() {
             </div>
           </Form>
         </DashboardSection>
+        ) : null}
       </DashboardTasks>
     </DashboardPage>
   );

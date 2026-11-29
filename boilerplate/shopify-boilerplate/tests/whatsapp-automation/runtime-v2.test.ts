@@ -8,7 +8,7 @@ import {
   WhatsAppConversationRecordRepository,
   WHATSAPP_WORKER_LEASE_MS,
   runWithExclusiveWhatsAppWorkerLock,
-} from "../../apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server";
+} from "../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server";
 import {
   saveWhatsAppWorkflowDraft,
   publishSavedWhatsAppWorkflowDraft,
@@ -33,8 +33,8 @@ import {
 import type {
   WhatsAppCloudApiCredentials,
   WhatsAppBusinessAccountConnection,
-} from "../../apps/admin/app/features/whatsapp-support/whatsapp-cloud-api-client.server";
-import { createVerifiedWhatsAppWebhookRouteHandlers } from "../../apps/admin/app/features/whatsapp-support/whatsapp-webhook-request-handlers.server";
+} from "../../apps/admin/app/features/whatsapp-engine/whatsapp-cloud-api-client.server";
+import { createVerifiedWhatsAppWebhookRouteHandlers } from "../../apps/admin/app/features/whatsapp-engine/whatsapp-webhook-request-handlers.server";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 
 process.env.WHATSAPP_ENCRYPTION_KEY = Buffer.alloc(32, 11).toString("base64");

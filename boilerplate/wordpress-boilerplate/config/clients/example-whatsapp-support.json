@@ -1,7 +1,8 @@
 {
   "name": "whatsapp-support-example",
+  "tier": "one-time",
   "extends": "../../agency.config.json",
   "include": ["whatsapp-automation"],
-  "settings": {"whatsapp-automation": {"worker_batch_size": 20}},
+  "settings": {"whatsapp-engine": {"worker_batch_size": 20}},
   "notes": "Optional WhatsApp support composition. Configure the client's own Meta account and workflow in Tools → WhatsApp Support after scaffolding."
 }

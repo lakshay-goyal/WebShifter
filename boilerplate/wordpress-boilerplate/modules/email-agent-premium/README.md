@@ -3,7 +3,9 @@
 Optional selectable module `email-agent-premium` implements the requested
 `email_agent_premium` integration. It connects this WordPress/WooCommerce site to
 the hosted Python service and adds **Tools → Email Agent Premium**. See
-[the connection guide](../../docs/email-agent-premium.md).
+[the connection guide](../../docs/email-agent-premium.md). It is `tier: premium`: it requires
+`marketing-data` (consent, suppression and cart/checkout activity through `EmailCustomerSignals`)
+and conflicts with the one-time `email-automation` module.
 
 | Setting | Default | Purpose |
 |---|---|---|

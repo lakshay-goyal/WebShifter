@@ -211,10 +211,11 @@ final class AgentPackageLibrary
 
     private static function whatsappService(): object
     {
-        if (!class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationOrchestrator')) {
+        // Chatbot bundles are a one-time (whatsapp-automation) feature; Premium sites run the engine without them.
+        if (!class_exists('Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationOrchestrator') || !class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppChatbotConversationResponder')) {
             throw new \RuntimeException('The WhatsApp automation module is not loaded on this site.');
         }
-        return new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationOrchestrator(new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository());
+        return new \Agency\Modules\WhatsAppEngine\WhatsAppConversationOrchestrator(new \Agency\Modules\WhatsAppEngine\WhatsAppConversationRecordRepository());
     }
 
     /** Import a decoded bundle as a draft through the channel's importer. */

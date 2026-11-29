@@ -1,0 +1,9 @@
+{
+  "$schema": "../schema/client.schema.json",
+  "name": "pinterest-launch-example",
+  "tier": "one-time",
+  "extends": "../../agency.config.json",
+  "include": ["pinterest-agent"],
+  "settings": {},
+  "notes": "One-time Pinterest launch workspace; pinterest-engine is added through requires."
+}

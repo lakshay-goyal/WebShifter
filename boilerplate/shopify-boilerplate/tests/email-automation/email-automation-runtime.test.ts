@@ -38,6 +38,11 @@ const {
   enrollCustomerInMatchingEmailSequences: enterAutomation,
   isAuthenticatedEmailAutomationEvent: eventIsValid,
 } = await import("../../apps/admin/app/features/email-marketing/email-sequence-enrollment-and-delivery.server");
+// The event route reaches native sequences only through the optional one-time hook (Vite globs are unavailable here).
+const { registerOptionalPluginLifecycleHooks } = await import("../../apps/admin/app/lib/optional-plugin-hooks.server");
+const unregisterOneTimeEmail = registerOptionalPluginLifecycleHooks(
+  await import("../../apps/admin/app/features/email-marketing/one-time-plugin-integration.server"),
+);
 const { action: eventAction } =
   await import("../../apps/admin/app/routes/api.email-automation.event");
 const { action: workerAction } =
@@ -127,6 +132,7 @@ beforeEach(async () => {
   fail = false;
 });
 afterAll(async () => {
+  unregisterOneTimeEmail();
   await db.$disconnect();
   rmSync(dir, { recursive: true, force: true });
 });
@@ -779,7 +785,7 @@ test("customer/date filters retain incoming queries in exports and unlink invali
   const { MarketingHistoryRecordRepository } =
     await import("../../apps/admin/app/features/marketing-history/marketing-history-record-repository.server");
   const { WhatsAppConversationRecordRepository } =
-    await import("../../apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server");
+    await import("../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server");
   const { loader, action } =
     await import("../../apps/admin/app/routes/app.marketing");
   await db.$executeRaw`DELETE FROM MarketingRecord`;

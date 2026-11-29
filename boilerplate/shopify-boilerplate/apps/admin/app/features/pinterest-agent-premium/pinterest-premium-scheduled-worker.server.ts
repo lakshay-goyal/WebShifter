@@ -4,8 +4,8 @@ import {
   PinterestConnectionFactory,
   PinterestAgentApiClient,
   verifyPinterestBearerToken,
-} from "../pinterest-agent/pinterest-agent-connection-and-api-client.server";
-import { PinterestWorkspaceRepository } from "../pinterest-agent/pinterest-workspace-repository.server";
+} from "../pinterest-engine/pinterest-agent-connection-and-api-client.server";
+import { PinterestWorkspaceRepository } from "../pinterest-engine/pinterest-workspace-repository.server";
 export async function runPinterestPremiumScheduledWorker({
   request,
 }: {

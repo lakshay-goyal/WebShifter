@@ -14,7 +14,7 @@ import {
 import {
   loadStoredEmailRuntimeSettings,
   resolveEmailRuntimeSettings,
-} from "./email-runtime-settings.server";
+} from "../email-engine/email-runtime-settings.server";
 import { zonedEmailClock } from "./email-runtime-template-renderer";
 
 type Graphql = (query: string, variables: Record<string, unknown>) => Promise<unknown>;

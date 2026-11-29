@@ -13,30 +13,72 @@
  *   node scripts/agency-scheduler.mjs --loop     run the built-in schedule forever
  *   add --dry-run to print the requests (secret masked) without sending
  *
- * Jobs: email (every minute), whatsapp (every minute), pinterest (every 15 minutes),
- *       derive (daily 03:10 UTC), rollup (daily 02:30 UTC).
+ * Jobs: email (every minute), whatsapp (every minute), marketing (every minute, premium only),
+ *       pinterest (every 15 minutes), derive (daily 03:10 UTC), rollup (daily 02:30 UTC).
+ *
+ * Plugin tiers: CLIENT_PLUGIN_TIER below is rewritten by the client scaffold to "one-time" or "premium" (the
+ * boilerplate itself is "all"). Every SCHEDULER_JOB_CATALOG entry declares the tiers it runs in, and both the
+ * runnable job list (SCHEDULER_JOBS) and the loop schedule (SCHEDULER_LOOP) only contain jobs for that tier, so a
+ * premium client never calls the one-time native email worker (which is pruned there):
+ *   one-time / all: email, whatsapp, derive, pinterest, rollup (the email worker also runs marketing-history
+ *                   maintenance, so "marketing" is not scheduled and nothing runs twice)
+ *   premium:        whatsapp, marketing (agents worker mode=marketing-history), pinterest, rollup
  */
 import { fileURLToPath } from "node:url";
 
-export const SCHEDULER_JOBS = {
-  email: { path: "/api/email-automation/worker", mode: "" },
-  whatsapp: { path: "/api/whatsapp-worker", mode: "" },
-  derive: { path: "/api/email-automation/worker", mode: "derive" },
-  pinterest: { path: "/api/agents/worker", mode: "pinterest-events" },
-  rollup: { path: "/api/agents/worker", mode: "rollup" },
+/** Plugin tier of this client: "all" (boilerplate), "one-time" or "premium". Rewritten by the scaffold. */
+export const CLIENT_PLUGIN_TIER = "all";
+
+export const SCHEDULER_TIERS = ["all", "one-time", "premium"];
+
+/** Every job the scheduler knows, with the client tiers it runs in. */
+export const SCHEDULER_JOB_CATALOG = {
+  email: { path: "/api/email-automation/worker", mode: "", tiers: ["all", "one-time"] },
+  whatsapp: { path: "/api/whatsapp-worker", mode: "", tiers: ["all", "one-time", "premium"] },
+  marketing: { path: "/api/agents/worker", mode: "marketing-history", tiers: ["premium"] },
+  derive: { path: "/api/email-automation/worker", mode: "derive", tiers: ["all", "one-time"] },
+  pinterest: { path: "/api/agents/worker", mode: "pinterest-events", tiers: ["all", "one-time", "premium"] },
+  rollup: { path: "/api/agents/worker", mode: "rollup", tiers: ["all", "one-time", "premium"] },
 };
 
-/** Loop schedule: interval jobs (minutes) and daily jobs (UTC HH:MM). */
-export const SCHEDULER_LOOP = {
-  every: { email: 1, whatsapp: 1, pinterest: 15 },
+/** Loop schedule for every known job: interval jobs (minutes) and daily jobs (UTC HH:MM). */
+const SCHEDULER_LOOP_CATALOG = {
+  every: { email: 1, whatsapp: 1, marketing: 1, pinterest: 15 },
   daily: { rollup: "02:30", derive: "03:10" },
 };
+
+function assertSchedulerTier(tier) {
+  if (!SCHEDULER_TIERS.includes(tier))
+    throw new Error(`Unknown client plugin tier "${tier}". Tiers: ${SCHEDULER_TIERS.join(", ")}`);
+}
+
+/** Jobs that run for `tier`, in catalog order. Pure. */
+export function schedulerJobsForTier(tier) {
+  assertSchedulerTier(tier);
+  return Object.fromEntries(
+    Object.entries(SCHEDULER_JOB_CATALOG).filter(([, spec]) => spec.tiers.includes(tier)),
+  );
+}
+
+/** Loop schedule restricted to the jobs that run for `tier`. Pure. */
+export function schedulerLoopForTier(tier) {
+  const jobs = schedulerJobsForTier(tier);
+  const pick = (schedule) => Object.fromEntries(Object.entries(schedule).filter(([job]) => job in jobs));
+  return { every: pick(SCHEDULER_LOOP_CATALOG.every), daily: pick(SCHEDULER_LOOP_CATALOG.daily) };
+}
+
+/** Jobs for this client's tier. */
+export const SCHEDULER_JOBS = schedulerJobsForTier(CLIENT_PLUGIN_TIER);
+
+/** Loop schedule for this client's tier. */
+export const SCHEDULER_LOOP = schedulerLoopForTier(CLIENT_PLUGIN_TIER);
 
 const SHOP = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/;
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
-/** Validate the environment and build the POST requests for `jobs`. Pure: no I/O. */
-export function buildSchedulerRequests(env, jobs) {
+/** Validate the environment and build the POST requests for `jobs` (limited to `tier`'s jobs). Pure: no I/O. */
+export function buildSchedulerRequests(env, jobs, tier = CLIENT_PLUGIN_TIER) {
+  const tierJobs = schedulerJobsForTier(tier);
   const raw = String(env.AGENCY_APP_URL || "").trim();
   let url;
   try {
@@ -60,9 +102,9 @@ export function buildSchedulerRequests(env, jobs) {
   if (!Array.isArray(jobs) || !jobs.length) throw new Error("Choose at least one job");
   const base = url.origin + url.pathname.replace(/\/+$/, "");
   return jobs.map((job) => {
-    const spec = SCHEDULER_JOBS[job];
+    const spec = tierJobs[job];
     if (!spec)
-      throw new Error(`Unknown job "${job}". Jobs: ${Object.keys(SCHEDULER_JOBS).join(", ")}`);
+      throw new Error(`Unknown job "${job}" for the ${tier} tier. Jobs: ${Object.keys(tierJobs).join(", ")}`);
     const query = new URLSearchParams({ shop });
     if (spec.mode) query.set("mode", spec.mode);
     return {
@@ -156,7 +198,7 @@ async function main(argv) {
   const args = argv.filter((a) => a !== "--dry-run");
   if (!args.length || args.includes("--help") || args.includes("-h")) {
     console.log(
-      "Usage: node scripts/agency-scheduler.mjs <email|whatsapp|derive|pinterest|rollup...> [--dry-run]\n" +
+      `Usage: node scripts/agency-scheduler.mjs <${Object.keys(SCHEDULER_JOBS).join("|")}...> [--dry-run]\n` +
         "       node scripts/agency-scheduler.mjs --loop [--dry-run]",
     );
     return args.length ? 0 : 2;

@@ -59,6 +59,10 @@ final class EmailAutomationWordPressPlugin
 
     public function registerWordPressHooks(): void
     {
+        // This module captures consent and cart activity itself (and enrolls sequences); marketing-data's neutral capture stands down.
+        if (function_exists('add_filter')) {
+            add_filter('agency_email_storefront_signal_capture_owner', static fn () => 'email-automation');
+        }
         (new EmailMarketingDashboardController())->registerWordPressHooks();
         if (!(bool) email_automation_setting('enabled', false)) {
             return;

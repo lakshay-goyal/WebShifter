@@ -113,7 +113,7 @@ require __DIR__ . '/../src/agent-settings-store.php';
 require __DIR__ . '/../src/agent-event-store.php';
 require __DIR__ . '/../src/agents-schema-installer.php';
 require __DIR__ . '/../../marketing-data/src/marketing-history-record-repository.php';
-require __DIR__ . '/../../whatsapp-automation/src/whatsapp-conversation-record-repository.php';
+require __DIR__ . '/../../whatsapp-engine/src/whatsapp-conversation-record-repository.php';
 
 use Agency\Agents\AgentsSchemaInstaller;
 

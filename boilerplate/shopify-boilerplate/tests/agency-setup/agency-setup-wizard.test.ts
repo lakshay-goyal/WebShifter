@@ -43,6 +43,16 @@ describe("setup loader", () => {
     expect(telemetry.settings).toMatchObject({ shopTimezone: "America/New_York", shopCurrency: "USD" });
     expect(data.scheduler.jobs.map((j: { url: string }) => j.url)).toContain(`https://app.example.com/api/agents/worker?shop=${shop}&mode=rollup`);
   });
+  test("scheduler jobs follow the plugin tier: premium has no native email worker", () => {
+    const ids = (tier: "all" | "one-time" | "premium") =>
+      H.buildAgencySchedulerJobs(shop, "https://app.example.com", tier).map((job) => job.id);
+    expect(ids("all")).toEqual(["email", "whatsapp", "derive", "pinterest", "rollup"]);
+    expect(ids("one-time")).toEqual(["email", "whatsapp", "derive", "pinterest", "rollup"]);
+    expect(ids("premium")).toEqual(["whatsapp", "marketing", "pinterest", "rollup"]);
+    const premiumUrls = H.buildAgencySchedulerJobs(shop, "https://app.example.com", "premium").map((job) => job.url);
+    expect(premiumUrls.some((url) => url.includes("/api/email-automation/"))).toBe(false);
+    expect(premiumUrls).toContain(`https://app.example.com/api/agents/worker?shop=${shop}&mode=marketing-history`);
+  });
 });
 
 describe("setup action", () => {

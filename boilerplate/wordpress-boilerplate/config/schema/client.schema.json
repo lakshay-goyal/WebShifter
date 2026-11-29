@@ -9,6 +9,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "tier": { "type": "string", "enum": ["one-time", "premium"], "description": "Agent tier for this client. Composition fails when a module of the other tier is included." },
     "extends": {
       "type": "string",
       "description": "Relative path to a parent config. Module lists and settings are merged."

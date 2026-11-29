@@ -329,7 +329,7 @@ export default function MarketingHistoryDashboardPage() {
         {state.links.map((l) => (
           <p key={l.conversationId}>
             <Link
-              to={`/app/whatsapp?conversation=${encodeURIComponent(l.conversationId)}`}
+              to={`/app/whatsapp-inbox?conversation=${encodeURIComponent(l.conversationId)}`}
             >
               {l.conversationId}
             </Link>{" "}

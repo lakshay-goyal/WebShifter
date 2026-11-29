@@ -2,7 +2,7 @@
 import db from "../../db.server";
 import { zonedDayBounds } from "../agent-telemetry/agent-telemetry.server";
 import { MarketingHistoryRecordRepository } from "./marketing-history-record-repository.server";
-import { WhatsAppConversationRecordRepository } from "../whatsapp-support/whatsapp-conversation-record-repository.server";
+import { WhatsAppConversationRecordRepository } from "../whatsapp-engine/whatsapp-conversation-record-repository.server";
 import { calculateObservedEmailEngagementTimes } from "./email-engagement-event-processing";
 import { type RecordedEmailMessage } from "./email-message-and-engagement-types";
 export async function listIncomingEmailQueriesForReport(

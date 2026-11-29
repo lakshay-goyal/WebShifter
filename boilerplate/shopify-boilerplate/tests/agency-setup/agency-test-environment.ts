@@ -36,14 +36,16 @@ const shopFacts = {
   primaryDomain: { url: "https://shop.example.com", host: "shop.example.com" },
   billingAddress: { formatted: ["1 Main St"] },
 };
-mock.module("../../apps/admin/app/shopify.server", () => ({
+/** Context returned by the mocked authenticate.webhook (tests set it before calling a webhook route). */
+export const webhook = { context: {} as Record<string, unknown> };
+const agencyShopifyServerMock = () => ({
   default: {},
   authenticate: {
     admin: async () => ({
       session: auth.session,
       admin: { graphql: async () => Response.json({ data: { shop: shopFacts } }) },
     }),
-    webhook: async () => ({}),
+    webhook: async () => webhook.context,
     public: {},
     flow: {},
   },
@@ -53,7 +55,15 @@ mock.module("../../apps/admin/app/shopify.server", () => ({
   registerWebhooks: async () => null,
   sessionStorage: {},
   addDocumentResponseHeaders: () => {},
-}));
+});
+/**
+ * Bun shares one module registry, so a later file's shopify.server mock replaces this one for files that ran
+ * this module earlier; cleanTables() re-applies it so each test sees this harness's auth again.
+ */
+export function applyAgencyShopifyServerMock() {
+  mock.module("../../apps/admin/app/shopify.server", agencyShopifyServerMock);
+}
+applyAgencyShopifyServerMock();
 
 export const { default: db } = await import("../../apps/admin/app/db.server");
 const migrations = new URL("../../apps/admin/prisma/migrations/", import.meta.url);
@@ -74,6 +84,8 @@ export async function ensureTestDatabase() {
 await ensureTestDatabase();
 
 export async function cleanTables(extra: string[] = []) {
+  applyAgencyShopifyServerMock();
+  webhook.context = {};
   await ensureTestDatabase();
   for (const t of ["AgencyChannelSettings", "AgentEvent", "AgentMetricDaily", "EmailAutomationJob", "EmailAutomationPackage", "EmailAutomationPackageRevision", "MarketingRecord", ...extra])
     await db.$executeRawUnsafe(`DELETE FROM "${t}"`);

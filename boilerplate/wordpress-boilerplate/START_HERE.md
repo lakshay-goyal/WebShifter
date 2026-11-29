@@ -8,8 +8,10 @@ This repository builds a WordPress/WooCommerce site from selectable service modu
 | --- | --- |
 | Folder ownership and naming rules | [Code organization and naming](docs/code-organization-and-naming.md) |
 | Which service modules are selected | `agency.config.json` and `config/clients/` |
-| Email templates, sequences and sending | [Email automation module](modules/email-automation/README.md) |
-| WhatsApp chatbot, support inbox and campaigns | [WhatsApp automation module](modules/whatsapp-automation/README.md) |
+| Agent tiers (one client = engines + one-time *or* premium) | [Client setup](docs/client-setup.md#1-install) and the `tier` column of the [module catalog](docs/reference/module-catalog.md) |
+| Email templates, sequences and sending (one-time) | [Email automation module](modules/email-automation/README.md) |
+| WhatsApp connection, support inbox, opt-out and campaigns (engine) | [WhatsApp engine module](modules/whatsapp-engine/README.md) |
+| WhatsApp chatbot flow builder (one-time) | [WhatsApp automation module](modules/whatsapp-automation/README.md) |
 | Customer queries, email events and reports | [Marketing history module](modules/marketing-data/README.md) |
 | Provider setup and activation | [Marketing setup and data guide](docs/marketing-history.md) |
 | WordPress Site Editor and store presentation | `wordpress/themes/agency-block-theme/` and `modules/components/` |
@@ -17,6 +19,10 @@ This repository builds a WordPress/WooCommerce site from selectable service modu
 | Create a separate client site | [Client delivery workflow](docs/runbooks/client-delivery.md) |
 | Platform background | [Knowledge vault](wordpress-vault/00-Start/Home.md) |
 
+
+## Agent tiers
+
+A client composes exactly one agent tier. Engines (`marketing-data`, `whatsapp-engine`, `pinterest-engine`) are tier-neutral and arrive through `requires`. One-time modules (`email-automation`, `whatsapp-automation`, `pinterest-agent`) add the authoring layers: native email flows, the WhatsApp chatbot builder and the Pinterest launch workspace. Premium modules (`email-agent-premium`, `whatsapp-agent-premium`, `pinterest-agent-premium`) connect the hosted Python services. Mixing the two tiers fails composition; set `"tier"` in the client config to make the choice explicit.
 
 ## Premium email management
 

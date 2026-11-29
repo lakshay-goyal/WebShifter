@@ -1,19 +1,23 @@
 /** Enroll verified customer events and process durable email delivery jobs with consent and retry checks. */
 import { EmailMessageHistoryLedger } from "../marketing-history/email-message-history-ledger.server";
-import { requireCompleteEmailSenderSettings } from "./email-sender-and-delivery-settings";
+import { requireCompleteEmailSenderSettings } from "../email-engine/email-sender-and-delivery-settings";
+import {
+  isAuthenticatedEmailAutomationEvent,
+  isWellFormedEmailEvent,
+  SERVER_EMAIL_EVENTS,
+  type AuthenticatedEmailAutomationEvent,
+} from "../email-engine/email-automation-event-contract";
 import { createHash } from "node:crypto";
 import db from "../../db.server";
 import { unauthenticated } from "../../shopify.server";
 import {
   parseEmailSequenceDelayInMilliseconds,
   parseEmailRecoveryInactivityInMilliseconds,
-  isSafeEmailTemplateVariablePath,
   validateEmailAutomationRuntimePackage,
   renderEmailTemplateWithCustomerValues,
   type EmailAutomationRuntimePackage,
 } from "./email-workflow-package-validation";
 import {
-  EMAIL_LOOP_ITEM_FIELDS,
   tagStoreLinks,
   type EmailRuntimeValues,
 } from "./email-runtime-template-renderer";
@@ -28,7 +32,7 @@ import {
   getEmailDeliveryCredentials,
   loadStoredEmailRuntimeSettings,
   resolveEmailRuntimeSettings,
-} from "./email-runtime-settings.server";
+} from "../email-engine/email-runtime-settings.server";
 import {
   recordAgentEvent,
   recordAgentEvents,
@@ -53,34 +57,14 @@ type Customer = {
   };
   lastOrder?: { createdAt: string } | null;
 };
-export type EmailEventLineItem = Record<string, string>;
-export type AuthenticatedEmailAutomationEvent = {
-  shop: string;
-  customerId: string;
-  event: string;
-  subject: string;
-  timestamp: number;
-  values?: Record<string, string | EmailEventLineItem[]>;
-};
-/** Events a signed storefront bridge may send. Server sources (webhooks, daily scans) use the trusted entry point. */
-export const STOREFRONT_EMAIL_EVENTS = [
-  "customer.login",
-  "customer.created",
-  "customer.subscribed",
-  "cart.updated",
-  "checkout.started",
-  "order.placed",
-  "product.viewed",
-];
-/** Events accepted from trusted server sources (webhooks and derivation scans). */
-export const SERVER_EMAIL_EVENTS = [
-  ...STOREFRONT_EMAIL_EVENTS,
-  "fulfillment.shipped",
-  "customer.inactive",
-  "customer.unengaged",
-  "customer.birthday",
-  "inventory.back_in_stock",
-];
+export {
+  isAuthenticatedEmailAutomationEvent,
+  STOREFRONT_EMAIL_EVENTS,
+  SERVER_EMAIL_EVENTS,
+  type AuthenticatedEmailAutomationEvent,
+  type EmailEventLineItem,
+} from "../email-engine/email-automation-event-contract";
+export { requeueEmailAutomationJobs } from "../email-engine/email-automation-job-queue.server";
 /** Source activity events whose workflows start after the inactivity interval. */
 const DERIVED_FROM: Record<string, string> = {
   "cart.updated": "cart.abandoned",
@@ -88,93 +72,6 @@ const DERIVED_FROM: Record<string, string> = {
   "product.viewed": "product.viewed",
 };
 const ACTIVITY_EVENTS = ["cart.updated", "checkout.started", "order.placed"];
-const CUSTOMER_GID = /^gid:\/\/shopify\/Customer\/\d+$/;
-const MAX_LINE_ITEMS = 50;
-
-function isEmailEventLineItemList(value: unknown): value is EmailEventLineItem[] {
-  return (
-    Array.isArray(value) &&
-    value.length <= MAX_LINE_ITEMS &&
-    value.every(
-      (item) =>
-        item &&
-        typeof item === "object" &&
-        !Array.isArray(item) &&
-        Object.entries(item).every(
-          ([key, v]) =>
-            EMAIL_LOOP_ITEM_FIELDS.includes(key) &&
-            typeof v === "string" &&
-            v.length <= 2000,
-        ),
-    )
-  );
-}
-function hasValidEmailEventValues(
-  values: unknown,
-  scope: string,
-  maxKeys: number,
-): boolean {
-  return (
-    !!values &&
-    typeof values === "object" &&
-    !Array.isArray(values) &&
-    Object.keys(values).length <= maxKeys &&
-    Object.entries(values).every(
-      ([key, value]) =>
-        isSafeEmailTemplateVariablePath(key) &&
-        key.startsWith(`${scope}.`) &&
-        (key === `${scope}.line_items`
-          ? isEmailEventLineItemList(value)
-          : typeof value === "string" && value.length <= 2000),
-    )
-  );
-}
-/** Shape check for any event; `fresh` additionally requires a recent timestamp (signed storefront events). */
-function isWellFormedEmailEvent(
-  input: unknown,
-  allowed: string[],
-): input is AuthenticatedEmailAutomationEvent {
-  if (!input || typeof input !== "object") return false;
-  const p = input as AuthenticatedEmailAutomationEvent;
-  if (
-    typeof p.shop !== "string" ||
-    !CUSTOMER_GID.test(p.customerId) ||
-    !Number.isSafeInteger(p.timestamp) ||
-    !allowed.includes(p.event) ||
-    typeof p.subject !== "string" ||
-    !/^[a-zA-Z0-9:_-]{1,200}$/.test(p.subject)
-  )
-    return false;
-  const customerNumber = p.customerId.split("/").pop();
-  if (
-    ["customer.login", "customer.created", "customer.subscribed"].includes(
-      p.event,
-    ) &&
-    p.subject !== `customer:${customerNumber}`
-  )
-    return false;
-  if (
-    ["customer.inactive", "customer.unengaged", "customer.birthday"].includes(
-      p.event,
-    ) &&
-    !p.subject.startsWith(`customer:${customerNumber}:`)
-  )
-    return false;
-  if (!p.values) return true;
-  const scope = p.event.split(".")[0];
-  return hasValidEmailEventValues(p.values, scope, 40);
-}
-export function isAuthenticatedEmailAutomationEvent(
-  input: unknown,
-  shop: string,
-  now = Date.now(),
-): input is AuthenticatedEmailAutomationEvent {
-  return (
-    isWellFormedEmailEvent(input, STOREFRONT_EMAIL_EVENTS) &&
-    input.shop === shop &&
-    Math.abs(now - input.timestamp) <= 300_000
-  );
-}
 export function hashEmailAutomationDedupeKey(parts: string[]): string {
   return createHash("sha256").update(JSON.stringify(parts)).digest("hex");
 }
@@ -813,19 +710,6 @@ function jobEvent(
     attrs,
     occurred_at: at,
   };
-}
-/** Client action: return expired (or held) jobs to the queue now. Returns the number re-queued. */
-export async function requeueEmailAutomationJobs(
-  shop: string,
-  ids: string[],
-  database: typeof db = db,
-  now = Date.now(),
-): Promise<number> {
-  const result = await database.emailAutomationJob.updateMany({
-    where: { shop, id: { in: ids.slice(0, 200) }, status: { in: ["expired", "held"] } },
-    data: { status: "pending", dueAt: new Date(now), claimedAt: null, error: "Re-queued by the store" },
-  });
-  return result.count;
 }
 /** Activation resumes work paused while sending was off; jobs that became late then expire visibly. */
 export async function resumePausedEmailAutomationJobs(

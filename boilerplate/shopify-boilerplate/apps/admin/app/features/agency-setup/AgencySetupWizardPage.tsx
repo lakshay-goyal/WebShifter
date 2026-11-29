@@ -1,6 +1,7 @@
 /** Client setup wizard: per-channel steps with a live checklist. Secrets show only "set • last 4". */
 import { Form, Link, useActionData, useLoaderData, useNavigation } from "react-router";
 import { DashboardPage, DashboardSection, DashboardTasks } from "../plugin-dashboard/DashboardLayout";
+import { clientPluginTier } from "../plugin-dashboard/plugin-tier";
 import type { action, loader } from "./agency-setup-request-handlers.server";
 import "./agency-pages.css";
 
@@ -271,8 +272,10 @@ export default function AgencySetupWizardPage() {
                 <tr><th>Credentials verified</th><td><Status pass={!!state.whatsapp.connection.verifiedAt} /></td></tr>
                 <tr><th>App subscribed</th><td><Status pass={!!state.whatsapp.connection.subscribedAt} /></td></tr>
                 <tr><th>Webhook verified</th><td><Status pass={!!state.whatsapp.connection.webhookVerifiedAt} /></td></tr>
-                <tr><th>Workflow published</th><td><Status pass={state.whatsapp.published} /></td></tr>
-                <tr><th>Chatbot sending</th><td>{state.whatsapp.connection.active ? "Active" : "Paused"}</td></tr>
+                {clientPluginTier !== "premium" ? (
+                  <tr><th>Workflow published</th><td><Status pass={state.whatsapp.published} /></td></tr>
+                ) : null}
+                <tr><th>{clientPluginTier !== "premium" ? "Chatbot sending" : "Sending"}</th><td>{state.whatsapp.connection.active ? "Active" : "Paused"}</td></tr>
                 <tr><th>Retention</th><td>{state.whatsapp.connection.retentionDays} days</td></tr>
               </tbody>
             </table>
@@ -283,8 +286,14 @@ export default function AgencySetupWizardPage() {
             Webhook callback URL for Meta: <span className="ag-code">{state.whatsapp.webhookUrl}</span>
           </p>
           <p>
-            Enter your Meta credentials, business hours, STOP/START wording and order lookup in{" "}
-            <Link to="/app/whatsapp?view=connection">WhatsApp → Connection &amp; setup</Link>.
+            Enter your Meta credentials in{" "}
+            <Link to="/app/whatsapp-inbox?view=connection">WhatsApp inbox → Connection &amp; setup</Link>.
+            {clientPluginTier !== "premium" ? (
+              <>
+                {" "}Chatbot business hours, STOP/START wording and order lookup are in the{" "}
+                <Link to="/app/whatsapp">WhatsApp chatbot</Link> settings.
+              </>
+            ) : null}
           </p>
           <h3>Abandoned worker leases</h3>
           {state.whatsapp.leaseExpired.length ? (
@@ -306,6 +315,10 @@ export default function AgencySetupWizardPage() {
         <DashboardSection heading="Pinterest">
           <p className="ag-hint">
             Status: {state.pinterest.configured ? `connected (${state.pinterest.source === "setup" ? "this setup" : "agency default"})` : "not connected"}.
+            {" "}Review Pins and preferences in the{" "}
+            <Link to={state.pinterest.workspaceHref}>
+              {state.pinterest.profile === "premium" ? "Pinterest Agent Premium" : "Pinterest Agent"} workspace
+            </Link>.
           </p>
           <Form method="post" className="ag-form">
             <input type="hidden" name="intent" value="save-pinterest" />

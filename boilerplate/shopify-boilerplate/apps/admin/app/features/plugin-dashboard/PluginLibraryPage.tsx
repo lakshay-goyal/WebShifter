@@ -43,11 +43,12 @@ export default function PluginLibraryPage() {
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           >
-            {["All plugins", "Marketing", "Customer support", "Growth"].map(
-              (c) => (
-                <option key={c}>{c}</option>
-              ),
-            )}
+            {[
+              "All plugins",
+              ...new Set(pluginCatalog.map((plugin) => plugin.category)),
+            ].map((c) => (
+              <option key={c}>{c}</option>
+            ))}
           </select>
         </label>
       </div>

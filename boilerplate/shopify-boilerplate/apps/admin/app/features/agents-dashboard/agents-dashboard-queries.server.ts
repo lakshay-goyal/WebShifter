@@ -139,7 +139,7 @@ async function whatsappPackageState(shop: string, records?: RecordReader) {
     const store =
       records ??
       new (
-        await import("../whatsapp-support/whatsapp-conversation-record-repository.server")
+        await import("../whatsapp-engine/whatsapp-conversation-record-repository.server")
       ).WhatsAppConversationRecordRepository(shop);
     const published = await store.findRecordById<{ id?: string }>("published");
     const connection = await store.findRecordById<{ active?: boolean }>("connection");
@@ -158,9 +158,11 @@ async function whatsappPackageState(shop: string, records?: RecordReader) {
 
 async function pinterestCachedDashboard(shop: string) {
   try {
-    const { PinterestWorkspaceRepository } = await import("../pinterest-agent/pinterest-workspace-repository.server");
+    const { PinterestWorkspaceRepository } = await import("../pinterest-engine/pinterest-workspace-repository.server");
+    const { pinterestProfileForClient } = await import("../pinterest-engine/pinterest-client-profile");
     const repo = new PinterestWorkspaceRepository(shop);
-    const [settings, cached] = await Promise.all([repo.settings("launch"), repo.cached("launch")]);
+    const profile = pinterestProfileForClient();
+    const [settings, cached] = await Promise.all([repo.settings(profile), repo.cached(profile)]);
     return { enabled: !!settings?.enabled, cached: cached ?? null };
   } catch {
     return { enabled: false, cached: null };

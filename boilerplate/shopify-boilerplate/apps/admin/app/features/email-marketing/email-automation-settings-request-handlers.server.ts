@@ -15,11 +15,11 @@ import {
   requeueEmailAutomationJobs,
   resumePausedEmailAutomationJobs,
 } from "./email-sequence-enrollment-and-delivery.server";
-import { requireCompleteEmailSenderSettings } from "./email-sender-and-delivery-settings";
+import { requireCompleteEmailSenderSettings } from "../email-engine/email-sender-and-delivery-settings";
 import {
   getEmailDeliveryCredentials,
   getEmailRuntimeSettings,
-} from "./email-runtime-settings.server";
+} from "../email-engine/email-runtime-settings.server";
 import { readAgencyChannelSecret } from "../agency-setup/agency-channel-settings.server";
 
 /** A shop-scoped scheduler secret, or the env worker secret bound to (or not limited from) this shop. */

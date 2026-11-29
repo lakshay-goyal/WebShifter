@@ -18,7 +18,7 @@ const D = await import("../../apps/admin/app/features/email-marketing/email-sequ
 const A = await import("../../apps/admin/app/features/email-marketing/email-commerce-event-adapters.server");
 const I = await import("../../apps/admin/app/features/email-marketing/email-product-interest.server");
 const S = await import("../../apps/admin/app/features/email-marketing/email-derived-trigger-scans.server");
-const R = await import("../../apps/admin/app/features/email-marketing/email-runtime-settings.server");
+const R = await import("../../apps/admin/app/features/email-engine/email-runtime-settings.server");
 for (const name of [
   "20261121000000_email_automation",
   "20261121010000_email_automation_runtime",

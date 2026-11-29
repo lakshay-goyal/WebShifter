@@ -26,14 +26,12 @@ namespace {
 namespace Agency\Modules\WhatsAppAutomation\Tests {
     require_once __DIR__ . '/../src/whatsapp-chatbot-workflow-engine.php';
     require_once __DIR__ . '/../src/woocommerce-order-status-lookup.php';
-    require_once __DIR__ . '/../src/whatsapp-conversation-record-repository.php';
-    require_once __DIR__ . '/../src/whatsapp-cloud-api-client.php';
-    require_once __DIR__ . '/../src/whatsapp-workflow-and-inbox-dashboard.php';
+    require_once __DIR__ . '/../../whatsapp-engine/src/whatsapp-connection-and-inbox-dashboard.php';
 
     use Agency\Modules\WhatsAppAutomation\WhatsAppChatbotWorkflowEngine as Engine;
     use Agency\Modules\WhatsAppAutomation\WooCommerceOrderStatusLookup as Woo;
-    use Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository as Repository;
-    use Agency\Modules\WhatsAppAutomation\WhatsAppSupportDashboardController as Dashboard;
+    use Agency\Modules\WhatsAppEngine\WhatsAppConversationRecordRepository as Repository;
+    use Agency\Modules\WhatsAppEngine\WhatsAppSupportDashboardController as Dashboard;
 
     $count = 0;
     $check = static function (bool $condition, string $message) use (&$count): void {

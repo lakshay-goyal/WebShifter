@@ -1,6 +1,6 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
-import { forwardPinterestProductWebhook } from "../features/pinterest-agent/pinterest-product-event-forwarder.server";
+import { forwardPinterestProductWebhook } from "../features/pinterest-engine/pinterest-product-event-forwarder.server";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { shop, topic, webhookId, payload } = await authenticate.webhook(request);

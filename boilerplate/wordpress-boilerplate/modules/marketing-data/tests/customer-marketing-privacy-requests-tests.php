@@ -6,7 +6,11 @@ declare(strict_types=1);
 
 require __DIR__ . '/in-memory-marketing-history-repository.php';
 require __DIR__ . '/../src/customer-marketing-privacy-requests.php';
-require __DIR__ . '/../../email-automation/src/email-sequence-job-queue.php';
+// The one-time email-automation queue shares the provider path; premium clients do not carry it.
+$hasEmailAutomation = is_file(__DIR__ . '/../../email-automation/src/email-sequence-job-queue.php');
+if ($hasEmailAutomation) {
+    require __DIR__ . '/../../email-automation/src/email-sequence-job-queue.php';
+}
 
 use Agency\Modules\MarketingData\{CustomerMarketingPrivacyRequests, EmailMessageHistoryLedger};
 use Agency\Modules\EmailAutomation\EmailSequenceJobQueue;
@@ -149,14 +153,18 @@ $payload = ['from' => 'Store <s@example.test>', 'to' => ['b@example.test'], 'sub
 foreach ($cases as $label => [$response, $expect]) {
     $http = $response;
     $outcomes = [];
-    foreach ([fn () => EmailMessageHistoryLedger::submitProviderEmail($payload, 'msg-1'), fn () => EmailSequenceJobQueue::submitToHttpProvider($payload, 'msg-1')] as $call) {
+    $entryPoints = [fn () => EmailMessageHistoryLedger::submitProviderEmail($payload, 'msg-1')];
+    if ($hasEmailAutomation) {
+        $entryPoints[] = fn () => EmailSequenceJobQueue::submitToHttpProvider($payload, 'msg-1');
+    }
+    foreach ($entryPoints as $call) {
         try {
             $outcomes[] = $call();
         } catch (RuntimeException $e) {
             $outcomes[] = $e->getMessage();
         }
     }
-    verify_test($outcomes[0] === $expect && $outcomes[1] === $expect, "Provider $label classified identically by both entry points");
+    verify_test($outcomes[0] === $expect && ($outcomes[1] ?? $expect) === $expect, "Provider $label classified identically by both entry points");
 }
 verify_test(($lastRequest['headers']['Idempotency-Key'] ?? '') === 'msg-1' && str_contains($lastRequest['body'], 'agency_message'), 'Provider request carries the idempotency key and message tag');
 $http = $cases['accepted'][0];
@@ -169,7 +177,9 @@ try {
     verify_test($e->getMessage() === 'Provider submission not accepted', 'sendProviderMessage treats a retryable response as not accepted');
 }
 $settings['resend_api_key'] = '';
-verify_test(EmailSequenceJobQueue::submitToHttpProvider($payload, 'msg-4') === null, 'No key means no provider (SMTP path)');
+if ($hasEmailAutomation) {
+    verify_test(EmailSequenceJobQueue::submitToHttpProvider($payload, 'msg-4') === null, 'No key means no provider (SMTP path)');
+}
 
 // ---- Receipt telemetry -------------------------------------------------------------------------------------------
 $tStore = new MarketingTestStore();

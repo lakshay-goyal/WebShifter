@@ -3,7 +3,7 @@ import {
   createEmptyEmailSenderSettings,
   parseEmailSenderAndDeliverySettings,
   type EmailSenderAndDeliverySettings,
-} from "./email-sender-and-delivery-settings";
+} from "../email-engine/email-sender-and-delivery-settings";
 import type { EmailRuntimeValues } from "./email-runtime-template-renderer";
 import {
   validateEmailAutomationRuntimePackage,

@@ -9,14 +9,17 @@ import re
 
 POLICY_VERSION = 1
 DIRECTORIES = {
-    'shopify': ('apps', 'packages', 'scripts', 'tests', 'config', 'infrastructure', 'public', 'assets', 'docs', 'examples', '.agents/harness', '.agents/skills', '.github', 'shopify-vault'),
-    'wordpress': ('apps', 'packages', 'modules', 'bin', 'scripts', 'tests', 'config', 'infrastructure', 'public', 'assets', 'docs', '.agents/harness', '.agents/skills', '.github', 'wordpress/themes', 'wordpress/site/config'),
+    'shopify': ('apps', 'packages', 'scripts', 'tests', 'config', 'infrastructure', 'public', 'assets', 'docs', 'examples', 'contracts', '.agents/harness', '.agents/skills', '.github', 'shopify-vault'),
+    'wordpress': ('apps', 'packages', 'modules', 'bin', 'scripts', 'tests', 'config', 'infrastructure', 'public', 'assets', 'docs', 'contracts', '.agents/harness', '.agents/skills', '.github', 'wordpress/themes', 'wordpress/site/config'),
 }
-ROOT_FILES = {'package.json', '.mcp.json', 'bun.lock', 'bun.lockb', 'AGENTS.md', 'README.md', 'CLAUDE.md', 'LICENSE', 'LICENSE.md', 'setups.md', '.gitignore', '.gitattributes', '.nvmrc', '.node-version', '.env.example', '.dockerignore', 'Dockerfile', 'compose.yaml', 'compose.yml', 'docker-compose.yaml', 'docker-compose.yml', 'turbo.json', 'tsconfig.json', 'agency.config.json', 'wordpress/site/composer.json', 'wordpress/site/composer.lock', 'wordpress/site/.env.example', 'wordpress/site/wp-cli.yml'}
+ROOT_FILES = {'package.json', '.mcp.json', 'bun.lock', 'bun.lockb', 'AGENTS.md', 'README.md', 'CLAUDE.md', 'LICENSE', 'LICENSE.md', 'setups.md', '.gitignore', '.gitattributes', '.nvmrc', '.node-version', '.env.example', '.dockerignore', 'Dockerfile', 'compose.yaml', 'compose.yml', 'docker-compose.yaml', 'docker-compose.yml', 'turbo.json', 'bunfig.toml', 'tsconfig.json', 'agency.config.json', 'wordpress/site/composer.json', 'wordpress/site/composer.lock', 'wordpress/site/.env.example', 'wordpress/site/wp-cli.yml'}
 EXCLUDED_DIRS = {'.git', 'node_modules', 'vendor', 'context', '.turbo', '.shopify', '.expo', '.next', 'build', 'dist', 'coverage', '__pycache__', 'uploads', 'artifacts', 'test-results', 'playwright-report', 'backups', 'backup', '.backups', '.backup', 'secrets', '.secrets', '.aws', '.ssh', '.gnupg', '.cache'}
 PRIVATE_NAMES = {'.npmrc', '.pypirc', '.netrc', '.envrc', '.git-credentials', '.ds_store', 'credentials.json', 'credential.json', 'auth.json', 'service-account.json', 'service_account.json', 'secrets.json', 'secret.json', 'id_rsa', 'id_ed25519'}
 PRIVATE_SUFFIXES = ('.sqlite', '.sqlite3', '.sqlite-journal', '.db', '.sql', '.dump', '.pem', '.key', '.p12', '.pfx', '.keystore', '.log', '.tsbuildinfo', '.pyc', '.bak', '.old', '.orig', '.save', '.swp', '.swo', '.zip', '.tar', '.gz', '.tgz', '.7z', '.rar', '~')
 # Deliberately narrow signatures supplement path policy. This is not a universal secret detector.
+# Reviewed schema migrations are source, not database dumps: without them a client database
+# gets no tables. Only the exact Prisma layout qualifies; every other .sql stays excluded.
+SCHEMA_MIGRATION = re.compile(r'(?:^|/)prisma/migrations/[0-9]{14}_[a-z0-9_]+/migration\.sql$')
 SIGNATURES = [
     ('private key material', re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----')),
     ('Shopify private token', re.compile(rb'\bshp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}\b')),
@@ -34,6 +37,7 @@ def exclusion_reason(relative):
     name = parts[-1] if parts else ''
     if name in PRIVATE_NAMES: return 'credential or machine-local filename'
     if name.startswith('.env') and name != '.env.example': return 'environment file or backup'
+    if SCHEMA_MIGRATION.search(rel.as_posix()): return None
     if name.endswith(PRIVATE_SUFFIXES) or any(p.endswith(('.bak', '.old', '.backup', '~')) or any(marker in p for marker in ('.bak.', '.old.', '.backup.', '.orig.')) for p in parts): return 'backup, secret or generated suffix'
     if re.search(r'(?:^|[-_.])(?:credentials?|secrets?|service[-_]account)(?:[-_.]|$)', name) and name.endswith(('.json', '.yaml', '.yml', '.toml', '.txt')): return 'credential-bearing data filename'
     return None

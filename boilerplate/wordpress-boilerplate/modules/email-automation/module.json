@@ -5,17 +5,14 @@
   "version": "0.4.0",
   "description": "Client-owned email content, template design and sequence editor with versioned publishing and authenticated deterministic delivery (runtime profile email/2).",
   "category": "marketing",
+  "tier": "one-time",
   "type": "mu-plugin",
   "entry": "email-automation.php",
-  "requires": [
-    "core",
-    "email",
-    "marketing-data"
-  ],
+  "requires": ["core", "email", "marketing-data"],
   "recommends": [
     "woocommerce"
   ],
-  "conflicts": [],
+  "conflicts": ["email-agent-premium"],
   "requiresPlugins": [],
   "composer": [],
   "tags": [
@@ -24,6 +21,7 @@
     "automation"
   ],
   "docs": "README.md",
+  "exclusivePaths": ["docs/email-editor.md", "docs/email-runtime-profile.md", "docs/evidence/email-editor-2026-11-22", "contracts/agency/email"],
   "settings": {
     "enabled": {
       "type": "boolean",

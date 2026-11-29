@@ -5,18 +5,14 @@
   "version": "1.0.0",
   "description": "Connect tenant-isolated premium email intelligence, reports, campaigns, experiments and approved sending to the Python email_agent_premium service.",
   "category": "marketing",
+  "tier": "premium",
   "type": "mu-plugin",
   "entry": "email-agent-premium.php",
-  "requires": [
-    "core",
-    "email-automation",
-    "marketing-data",
-    "woocommerce"
-  ],
+  "requires": ["core", "marketing-data", "woocommerce"],
   "recommends": [
     "consent"
   ],
-  "conflicts": [],
+  "conflicts": ["email-automation"],
   "requiresPlugins": [
     "woocommerce"
   ],
@@ -28,6 +24,7 @@
     "analytics"
   ],
   "docs": "README.md",
+  "exclusivePaths": ["docs/email-agent-premium.md", "docs/evidence/email-agent-premium-2026-11-22"],
   "settings": {
     "enabled": {
       "type": "boolean",

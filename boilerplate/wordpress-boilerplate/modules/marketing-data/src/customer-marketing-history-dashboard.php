@@ -76,7 +76,7 @@ final class MarketingHistoryDashboardController
             } elseif ($intent === 'link' || $intent === 'unlink') {
                 $id = (string)($f['conversationId'] ?? '');
                 $customer = (string)($f['customerId'] ?? '');
-                if (!preg_match('/^conversation:[a-f0-9]{64}$/D', $id) || !class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationRecordRepository') || !(new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository())->findRecordById($id)) {
+                if (!preg_match('/^conversation:[a-f0-9]{64}$/D', $id) || !class_exists('Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationRecordRepository') || !(new \Agency\Modules\WhatsAppEngine\WhatsAppConversationRecordRepository())->findRecordById($id)) {
                     throw new \InvalidArgumentException('Conversation not found');
                 }
                 if ($intent === 'unlink') {

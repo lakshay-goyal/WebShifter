@@ -10,8 +10,12 @@ This repository is a reusable Shopify store application. Start with the customer
 | Customer storefront pages | [Storefront app](apps/storefront/README.md), then `apps/storefront/app/routes/` |
 | Plugin navigation, overview and adding workspaces | [Plugin dashboard](docs/plugin-dashboard.md) |
 | Client/admin marketing screens | [Admin feature map](apps/admin/app/features/README.md) |
-| Email templates, sequences and sender settings | [Email marketing feature](apps/admin/app/features/email-marketing/README.md) |
-| WhatsApp chatbot, support inbox and campaigns | [WhatsApp support feature](apps/admin/app/features/whatsapp-support/README.md) |
+| Plugin tiers: what ships to one-time vs premium clients | [Admin feature map](apps/admin/app/features/README.md) |
+| Email sender settings, receipts, storefront events (every tier) | [Email engine](apps/admin/app/features/email-engine/README.md) |
+| Email templates and native sequences (one-time) | [Email marketing feature](apps/admin/app/features/email-marketing/README.md) |
+| WhatsApp connection, inbox, campaigns, worker (every tier) | [WhatsApp engine](apps/admin/app/features/whatsapp-engine/README.md) |
+| WhatsApp chatbot flow builder (one-time) | [WhatsApp support feature](apps/admin/app/features/whatsapp-support/README.md) |
+| Pinterest connection, catalog feed, dashboard (every tier) | [Pinterest engine](apps/admin/app/features/pinterest-engine/README.md) |
 | Customer email events, queries and reports | [Marketing history feature](apps/admin/app/features/marketing-history/README.md) |
 | Provider credentials, callbacks and activation | [Marketing setup and data guide](docs/marketing-history.md) |
 | Create a separate client project | [Client delivery workflow](.agents/harness/README.md) |

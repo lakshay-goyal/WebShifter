@@ -30,10 +30,10 @@ final class AgentSchedulerHealth
         if (class_exists('Agency\\Modules\\EmailAutomation\\EmailAutomationWordPressPlugin')) {
             $agents[] = 'email';
         }
-        if (class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppAutomationWordPressPlugin')) {
+        if (class_exists('Agency\\Modules\\WhatsAppEngine\\WhatsAppEngineWordPressPlugin')) {
             $agents[] = 'whatsapp';
         }
-        if (class_exists('Agency\\Modules\\PinterestAgent\\PinterestWordPressPlugin')) {
+        if (class_exists('Agency\\Modules\\PinterestEngine\\PinterestWordPressPlugin')) {
             $agents[] = 'pinterest';
         }
         return $agents;

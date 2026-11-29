@@ -2,7 +2,7 @@ import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import db from "../db.server";
 import { runOptionalPluginLifecycleHook } from "../lib/optional-plugin-hooks.server";
-import { disableWhatsAppOnShopifyAppUninstall } from "../features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server";
+import { disableWhatsAppOnShopifyAppUninstall } from "../features/whatsapp-engine/whatsapp-app-uninstall-and-data-erasure.server";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { shop, session, topic } = await authenticate.webhook(request);

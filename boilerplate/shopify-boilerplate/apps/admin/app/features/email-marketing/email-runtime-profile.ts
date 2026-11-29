@@ -167,13 +167,7 @@ export const EMAIL_ORDER_EXIT_CONDITION = {
 export const EMAIL_BUNDLE_META_RUNTIME_PROFILES = ["email/1", "email/2"];
 export const EMAIL_PROCESSING_LEASE_MS = 600_000;
 export const EMAIL_MAX_LATENESS_MS = 6 * 3600_000;
-export const EMAIL_RUNTIME_SETTINGS_DEFAULTS = {
-  timezone: "UTC",
-  globalCapCount: 0,
-  globalCapDays: 7,
-  quietHoursStart: "",
-  quietHoursEnd: "",
-};
+export { EMAIL_RUNTIME_SETTINGS_DEFAULTS } from "../email-engine/email-runtime-clock-and-defaults";
 /** Variables a runtime adapter supplies, keyed by trigger; `guaranteed` false values may be empty. */
 export const EMAIL_GLOBAL_BUILTIN_VARIABLES: Record<string, boolean> = {
   "customer.id": true,

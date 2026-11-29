@@ -1,6 +1,6 @@
 import db from "../../db.server";
 import { MarketingHistoryRecordRepository } from "../marketing-history/marketing-history-record-repository.server";
-import { WhatsAppConversationRecordRepository } from "../whatsapp-support/whatsapp-conversation-record-repository.server";
+import { WhatsAppConversationRecordRepository } from "../whatsapp-engine/whatsapp-conversation-record-repository.server";
 import {
   pluginCatalog,
   type PluginId,

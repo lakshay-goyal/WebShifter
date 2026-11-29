@@ -1,5 +1,10 @@
 # Client-owned WhatsApp support
 
+Tier split: the connection, verified webhook, STOP/START, inbox, Cloud API sending, approved-template campaigns and
+worker are the tier-neutral `apps/admin/app/features/whatsapp-engine/` (inbox and connection at `/app/whatsapp-inbox`).
+The chatbot flow builder and runtime (`features/whatsapp-support/`, `/app/whatsapp`) and the runtime profile below
+are one-time only.
+
 An optional feature in the embedded Shopify admin app, not a theme plugin or an App Store distribution. Each scaffolded client has their own deployment/database/Meta credentials. Provider charges and hosting remain client operating costs. There are no runtime AI calls.
 
 ## Generate and import

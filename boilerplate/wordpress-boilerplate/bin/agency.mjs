@@ -12,7 +12,7 @@
  *   enable <id> [--config <file>] / disable <id> [--config <file>]
  *   new-module <id>              Create a new block from modules/_template
  *   validate [--config <file>]   Validate blocks and a composition
- *   package-agents [--out <dir>] [--zip]
+ *   package-agents [--out <dir>] [--zip] [--tier one-time|premium] [--config <file>]
  *                                Build the installable Agency Agents plugin (default dist/)
  *   doctor                       Check the local toolchain
  */
@@ -200,6 +200,10 @@ function validateRegistry(registry) {
     for (const id of [...module.recommends, ...module.conflicts]) {
       if (typeof id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(id)) problems.push(`${module.id}: invalid optional module id`);
     }
+    for (const doc of module.exclusivePaths || []) {
+      if (typeof doc !== 'string' || doc.startsWith('/') || doc.split('/').includes('..') || !existsSync(join(ROOT, doc))) problems.push(`${module.id}: exclusivePaths entry "${doc}" must be an existing repository-relative path`);
+    }
+    if (module.tier !== undefined && !AGENT_TIERS.includes(module.tier)) problems.push(`${module.id}: tier must be one of ${AGENT_TIERS.join(', ')}`);
     if (module.type !== 'config' && module.entry && !existsSync(join(module.dir, module.entry))) {
       problems.push(`${module.id}: entry file "${module.entry}" does not exist`);
     }
@@ -283,8 +287,34 @@ function mergeConfigs(parent, child, absolute) {
     presets: { ...(parent.presets || {}), ...(child.presets || {}) },
     settings,
     notes: child.notes ?? parent.notes,
+    tier: child.tier ?? parent.tier,
     __path: absolute,
   };
+}
+
+// A client gets exactly one agent tier. Engine modules are tier-neutral and come in through "requires".
+const AGENT_TIERS = ['engine', 'one-time', 'premium'];
+const CLIENT_TIERS = ['one-time', 'premium'];
+
+/** Fail when a composition mixes one-time and premium agent modules, or contradicts the client's declared tier. */
+function assertSingleAgentTier(registry, enabled, config) {
+  const byTier = { 'one-time': [], premium: [] };
+  for (const id of [...enabled].sort()) {
+    const tier = registry.get(id)?.tier;
+    if (tier === 'one-time' || tier === 'premium') byTier[tier].push(id);
+  }
+  const source = relative(ROOT, config.__path);
+  if (config.tier !== undefined && !CLIENT_TIERS.includes(config.tier)) {
+    fail(`"tier" in ${source} must be one of: ${CLIENT_TIERS.join(', ')}.`);
+  }
+  if (byTier['one-time'].length && byTier.premium.length) {
+    fail(`${source} mixes agent tiers: one-time (${byTier['one-time'].join(', ')}) and premium (${byTier.premium.join(', ')}). A client gets exactly one tier; keep the engine modules and one tier's modules.`);
+  }
+  if (config.tier) {
+    const other = config.tier === 'premium' ? 'one-time' : 'premium';
+    if (byTier[other].length) fail(`${source} declares tier "${config.tier}" but includes ${other} modules: ${byTier[other].join(', ')}.`);
+  }
+  return config.tier || (byTier.premium.length ? 'premium' : byTier['one-time'].length ? 'one-time' : null);
 }
 
 function resolveComposition(configFile) {
@@ -316,6 +346,8 @@ function resolveComposition(configFile) {
       }
     }
   }
+
+  const tier = assertSingleAgentTier(registry, enabled, config);
 
   for (const id of enabled) {
     const module = registry.get(id);
@@ -375,6 +407,7 @@ function resolveComposition(configFile) {
     settings: settingsById,
     disabled,
     autoAdded,
+    tier,
     config,
     configPath: config.__path,
     registry,
@@ -817,6 +850,7 @@ function cmdPlan(flags) {
   log(`${dim('Config:')} ${relative(ROOT, composition.configPath)}`);
   log(`${dim('Enabled blocks:')} ${composition.modules.length}`);
   log(`${dim('Disabled blocks:')} ${composition.disabled.length}`);
+  if (composition.tier) log(`${dim('Agent tier:')} ${composition.tier}`);
 
   for (const module of composition.modules) {
     const preset = module.preset ? magenta(` [${module.preset}]`) : '';
@@ -870,7 +904,9 @@ function cmdLint(flags) {
       if (!registry.has(required)) problems.push(`requires missing block "${required}"`);
     }
     for (const conflict of module.conflicts) {
-      if (!registry.has(conflict)) problems.push(`conflicts with missing block "${conflict}"`);
+      // A client of one agent tier does not carry the other tier's modules, so those conflicts may be absent.
+      const tiered = module.tier === 'one-time' || module.tier === 'premium';
+      if (!registry.has(conflict) && !tiered) problems.push(`conflicts with missing block "${conflict}"`);
     }
     if (module.type !== 'config' && module.entry && !existsSync(join(module.dir, module.entry))) {
       problems.push(`entry "${module.entry}" does not exist`);
@@ -902,6 +938,17 @@ function cmdLint(flags) {
 function cmdCatalog(flags) {
   const registry = loadRegistry();
   validateRegistry(registry);
+  const markdown = catalogMarkdown([...registry.values()]);
+  if (flags.out) {
+    const target = resolve(flags.out);
+    writeFileSync(target, markdown);
+    log(`${green('✓')} Wrote ${relative(ROOT, target)} (${registry.size} blocks)`);
+  } else {
+    log(markdown);
+  }
+}
+
+function catalogMarkdown(modules) {
   const lines = [
     '# Module catalogue',
     '',
@@ -913,13 +960,15 @@ function cmdCatalog(flags) {
     '',
   ];
 
-  for (const module of [...registry.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+  for (const module of [...modules].sort((a, b) => a.id.localeCompare(b.id))) {
     lines.push(`## \`${module.id}\` — ${module.name}`, '', module.description, '');
     lines.push('| | |', '| --- | --- |');
     lines.push(`| Category | ${module.category} |`);
+    if (module.tier) lines.push(`| Agent tier | ${module.tier} |`);
     lines.push(`| Type | ${module.type} |`);
     lines.push(`| Version | ${module.version} |`);
     lines.push(`| Requires | ${module.requires.join(', ') || '—'} |`);
+    if (module.conflicts.length) lines.push(`| Conflicts | ${module.conflicts.join(', ')} |`);
     lines.push(`| Requires plugins | ${module.requiresPlugins.join(', ') || '—'} |`);
     lines.push(`| Composer | ${module.composer.join(', ') || '—'} |`);
     const presets = Object.entries(module.presets);
@@ -956,14 +1005,7 @@ function cmdCatalog(flags) {
     }
   }
 
-  const markdown = `${lines.join('\n')}\n`;
-  if (flags.out) {
-    const target = resolve(flags.out);
-    writeFileSync(target, markdown);
-    log(`${green('✓')} Wrote ${relative(ROOT, target)} (${registry.size} blocks)`);
-  } else {
-    log(markdown);
-  }
+  return `${lines.join('\n')}\n`;
 }
 
 function cmdValidate(flags) {
@@ -973,7 +1015,7 @@ function cmdValidate(flags) {
 
   const configFile = flags.config || DEFAULT_CONFIG;
   const composition = resolveComposition(configFile);
-  log(`${green('✓')} ${relative(ROOT, composition.configPath)} resolves to ${composition.modules.length} blocks.`);
+  log(`${green('✓')} ${relative(ROOT, composition.configPath)} resolves to ${composition.modules.length} blocks${composition.tier ? ` (agent tier: ${composition.tier})` : ''}.`);
 
   if (composition.autoAdded.length) {
     log(`${yellow('!')} ${composition.autoAdded.length} block(s) were added automatically as requirements.`);
@@ -1060,6 +1102,7 @@ function cmdScaffold(flags) {
 
   const basePaths = [
     'bin',
+    'contracts',
     'config/schema',
     'config/storefront-parity.json',
     'config/design-source.json',
@@ -1083,6 +1126,14 @@ function cmdScaffold(flags) {
     'turbo.json',
   ];
 
+  // Docs, evidence and contracts a module declares as its own ("exclusivePaths") ship only with that module,
+  // so a premium client carries no one-time authoring docs or runtime contracts and vice versa.
+  const selected = new Set(composition.modules.map((module) => module.id));
+  const withheldPaths = [...composition.registry.values()]
+    .filter((module) => !selected.has(module.id))
+    .flatMap((module) => module.exclusivePaths || []);
+  const isWithheldPath = (rel) => withheldPaths.some((doc) => rel === doc || rel.startsWith(`${doc}/`));
+
   for (const path of basePaths) {
     const source = join(ROOT, path);
     if (!existsSync(source)) continue;
@@ -1094,6 +1145,7 @@ function cmdScaffold(flags) {
       filter: (item) => {
         const rel = relative(source, item);
         if (!isCleanScaffoldPath(source, item)) return false;
+        if (isWithheldPath(relative(ROOT, item))) return false;
         if (isSite) return isCleanSitePath(rel);
         return true;
       },
@@ -1109,8 +1161,13 @@ function cmdScaffold(flags) {
     });
   }
 
+  if (existsSync(join(out, 'docs', 'reference'))) {
+    writeFileSync(join(out, 'docs', 'reference', 'module-catalog.md'), catalogMarkdown(composition.modules.map((module) => composition.registry.get(module.id))));
+  }
+
   const standaloneConfig = {
     name: composition.name,
+    ...(composition.config.tier ? { tier: composition.config.tier } : {}),
     site: composition.site,
     modules: composition.modules.map((module) => module.id),
     presets: Object.fromEntries(composition.modules.filter((module) => module.preset).map((module) => [module.id, module.preset])),
@@ -1356,14 +1413,41 @@ function cmdSetup(flags) {
 // ---------------------------------------------------------------------------
 
 const AGENTS_PLUGIN_SLUG = 'agency-agents';
-const AGENTS_PLUGIN_MODULES = ['agency-agents', 'marketing-data', 'email-automation', 'whatsapp-automation', 'pinterest-agent'];
-// Only vendored demo fixtures ship. Every other fixture can be real client data and must never be packaged.
-const AGENTS_PLUGIN_SAMPLES = { email: ['northwind-b1-runtime.bundle.json'], whatsapp: ['northstar-demo.bundle.json'] };
+// Only vendored demo fixtures ship, and only with the one-time module that imports them. Every other
+// fixture can be real client data and must never be packaged.
+const AGENTS_PLUGIN_SAMPLES = {
+  email: { module: 'email-automation', files: ['northwind-b1-runtime.bundle.json'] },
+  whatsapp: { module: 'whatsapp-automation', files: ['northstar-demo.bundle.json'] },
+};
 
-function agentsPluginComposition(registry) {
+/**
+ * Modules packed into the plugin: agency-agents plus one agent tier and the engines it requires. A composition
+ * that already selects a tier (a scaffolded client) packs exactly its agent modules; otherwise --tier picks
+ * one (default one-time). Non-agent requirements such as core or woocommerce stay with the host site.
+ */
+function agentsPluginModuleIds(registry, flags) {
+  if (flags.tier !== undefined && !CLIENT_TIERS.includes(flags.tier)) fail(`--tier must be one of: ${CLIENT_TIERS.join(', ')}.`);
+  const isAgentModule = (id) => id === 'agency-agents' || Boolean(registry.get(id)?.tier);
+  const composition = resolveComposition(flags.config || DEFAULT_CONFIG);
+  const fromComposition = !flags.tier && composition.tier;
+  const tier = flags.tier || composition.tier || 'one-time';
+  const ids = new Set(['agency-agents']);
+  for (const module of fromComposition ? composition.modules : registry.values()) {
+    if (fromComposition ? isAgentModule(module.id) : module.tier === tier) ids.add(module.id);
+  }
+  for (const id of ids) {
+    const module = registry.get(id);
+    if (!module) fail(`The Agency Agents plugin needs block "${id}", which is missing from modules/.`);
+    for (const required of module.requires || []) if (isAgentModule(required)) ids.add(required);
+  }
+  const rank = (id) => (id === 'agency-agents' ? 0 : registry.get(id).tier === 'engine' ? 1 : 2);
+  return { tier, ids: [...ids].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)) };
+}
+
+function agentsPluginComposition(registry, moduleIds) {
   const modules = [];
   const settings = {};
-  for (const id of AGENTS_PLUGIN_MODULES) {
+  for (const id of moduleIds) {
     const module = registry.get(id);
     if (!module) fail(`The Agency Agents plugin needs block "${id}", which is missing from modules/.`);
     const values = {};
@@ -1493,7 +1577,8 @@ function cmdPackageAgents(flags) {
     cpSync(join(source, 'languages'), join(build, 'languages'), { recursive: true, filter: (item) => isCleanScaffoldPath(join(source, 'languages'), item) });
   }
 
-  const composition = agentsPluginComposition(registry);
+  const { tier, ids: moduleIds } = agentsPluginModuleIds(registry, flags);
+  const composition = agentsPluginComposition(registry, moduleIds);
   writeFileSync(join(build, 'includes', 'helpers.php'), helpersPhp());
   writeFileSync(join(build, 'includes', 'manifest.php'), manifestPhp(composition));
   writeFileSync(join(build, 'includes', 'config.php'), configPhp(composition));
@@ -1501,7 +1586,8 @@ function cmdPackageAgents(flags) {
   for (const module of composition.modules) copyAgentsPluginModule(module, join(build, 'modules', module.id));
 
   const contracts = join(ROOT, 'contracts', 'agency');
-  for (const [channel, files] of Object.entries(AGENTS_PLUGIN_SAMPLES)) {
+  for (const [channel, { module, files }] of Object.entries(AGENTS_PLUGIN_SAMPLES)) {
+    if (!moduleIds.includes(module)) continue;
     for (const file of files) {
       const from = join(contracts, channel, 'fixtures', file);
       if (!existsSync(from)) continue;
@@ -1520,7 +1606,7 @@ function cmdPackageAgents(flags) {
     const count = writeZip(zipFile, build, AGENTS_PLUGIN_SLUG);
     log(`  ${green('zipped')} ${zipFile} ${dim(`(${count} entries)`)}`);
   }
-  log(`  ${dim(`modules: ${AGENTS_PLUGIN_MODULES.join(', ')}`)}`);
+  log(`  ${dim(`tier: ${tier}; modules: ${moduleIds.join(', ')}`)}`);
 }
 
 function cmdHelp() {
@@ -1542,7 +1628,7 @@ ${bold('Commands')}
   catalog [--out <file>]            Generate the markdown block catalogue
   wp <args...>                      Run WP-CLI inside the WordPress container
   setup [--config <file>]           Bootstrap WordPress, plugins and content with WP-CLI
-  package-agents [--out <dir>] [--zip]
+  package-agents [--out <dir>] [--zip] [--tier one-time|premium] [--config <file>]
                                     Build the installable Agency Agents plugin (default dist/)
   doctor                            Check the local toolchain
 

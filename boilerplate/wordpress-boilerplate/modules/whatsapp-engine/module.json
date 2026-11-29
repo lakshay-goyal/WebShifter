@@ -1,0 +1,37 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "whatsapp-engine",
+  "name": "WhatsApp Engine",
+  "version": "1.0.0",
+  "description": "Tier-neutral WhatsApp Cloud API engine: client-owned Meta connection and admin screen, verified webhook, STOP/START opt-out, conversation records, inbox and human replies, approved-template campaigns, queue worker and retention/erasure.",
+  "category": "integration",
+  "tier": "engine",
+  "type": "mu-plugin",
+  "entry": "whatsapp-engine.php",
+  "requires": [
+    "core",
+    "marketing-data"
+  ],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [],
+  "composer": [],
+  "tags": [
+    "whatsapp",
+    "support",
+    "inbox",
+    "engine"
+  ],
+  "docs": "README.md",
+  "settings": {
+    "worker_batch_size": {
+      "type": "integer",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 50,
+      "label": "Messages per worker run",
+      "description": "Maximum queued WhatsApp replies considered per scheduler invocation. A value saved under whatsapp-automation before the engine split still applies until one is saved here."
+    }
+  },
+  "presets": {}
+}

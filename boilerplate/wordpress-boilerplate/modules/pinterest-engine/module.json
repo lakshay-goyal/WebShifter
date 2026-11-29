@@ -1,0 +1,30 @@
+{
+  "$schema": "../../config/schema/module.schema.json",
+  "id": "pinterest-engine",
+  "name": "Pinterest Engine",
+  "version": "1.0.0",
+  "description": "Tier-neutral Pinterest agent core: connection and API client, WooCommerce catalog feed (/wp-json/agency/v1/pinterest/snapshot), workspace and operation factory, the profile-parameterised plugin and the portable handoff archive. Profiles come from pinterest-agent (launch) or pinterest-agent-premium.",
+  "category": "integration",
+  "tier": "engine",
+  "type": "mu-plugin",
+  "entry": "pinterest-engine.php",
+  "requires": [
+    "core",
+    "woocommerce"
+  ],
+  "recommends": [],
+  "conflicts": [],
+  "requiresPlugins": [
+    "woocommerce"
+  ],
+  "composer": [],
+  "tags": [
+    "pinterest",
+    "marketing",
+    "agents",
+    "engine"
+  ],
+  "docs": "README.md",
+  "settings": {},
+  "presets": {}
+}

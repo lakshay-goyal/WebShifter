@@ -11,7 +11,7 @@ import {
   requireSameOriginMarketingFormPost,
 } from "../marketing-history/marketing-dashboard-permissions.server";
 import { getAgentReportingTimezone } from "../agent-telemetry/agent-telemetry.server";
-import { requeueEmailAutomationJobs } from "../email-marketing/email-sequence-enrollment-and-delivery.server";
+import { requeueEmailAutomationJobs } from "../email-engine/email-automation-job-queue.server";
 import {
   AGENTS_DASHBOARD_CSV_TABS,
   buildAgentsDashboardCsvRows,

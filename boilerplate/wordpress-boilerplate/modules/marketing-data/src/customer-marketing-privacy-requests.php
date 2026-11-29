@@ -32,11 +32,11 @@ final class CustomerMarketingPrivacyRequests
         private ?object $chatStore = null,
         ?callable $eraseConversation = null,
     ) {
-        if ($this->chatStore === null && class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationRecordRepository')) {
-            $this->chatStore = new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationRecordRepository();
+        if ($this->chatStore === null && class_exists('Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationRecordRepository')) {
+            $this->chatStore = new \Agency\Modules\WhatsAppEngine\WhatsAppConversationRecordRepository();
         }
-        $this->eraseConversation = $eraseConversation ?? (class_exists('Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationOrchestrator') && $this->chatStore
-            ? fn (string $id) => (new \Agency\Modules\WhatsAppAutomation\WhatsAppConversationOrchestrator($this->chatStore))->eraseStoredCustomerHistory($id)
+        $this->eraseConversation = $eraseConversation ?? (class_exists('Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationOrchestrator') && $this->chatStore
+            ? fn (string $id) => (new \Agency\Modules\WhatsAppEngine\WhatsAppConversationOrchestrator($this->chatStore))->eraseStoredCustomerHistory($id)
             : null);
     }
 
@@ -146,7 +146,7 @@ final class CustomerMarketingPrivacyRequests
             return [];
         }
         $found = [];
-        $orchestrator = 'Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationOrchestrator';
+        $orchestrator = 'Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationOrchestrator';
         $connection = $this->chatStore->findRecordById('connection');
         $account = is_array($connection) ? (string) ($connection['accountKey'] ?? '') : '';
         foreach ($phones as $digits) {

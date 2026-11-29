@@ -1,13 +1,16 @@
 /** Per-shop scheduler secrets on worker routes, and per-shop storefront bridge signatures. */
 import { afterAll, beforeEach, describe, expect, test } from "bun:test";
 import { createHmac } from "node:crypto";
+import { existsSync } from "node:fs";
 import { cleanTables, db, removeTestDatabase } from "./agency-test-environment";
 
 const C = await import("../../apps/admin/app/features/agency-setup/agency-channel-settings.server");
 const W = await import("../../apps/admin/app/features/agency-setup/agency-worker-authorization.server");
-const S = await import("../../apps/admin/app/features/email-marketing/email-storefront-signed-request.server");
+const S = await import("../../apps/admin/app/features/email-engine/email-storefront-signed-request.server");
 const agentsWorker = await import("../../apps/admin/app/routes/api.agents.worker");
-const emailWorker = await import("../../apps/admin/app/routes/api.email-automation.worker");
+// The native email worker is one-time only (a premium client has no such route).
+const emailWorkerRoute = new URL("../../apps/admin/app/routes/api.email-automation.worker.tsx", import.meta.url);
+const emailWorker = existsSync(emailWorkerRoute) ? await import(emailWorkerRoute.href) : null;
 const whatsappWorker = await import("../../apps/admin/app/routes/api.whatsapp-worker");
 
 const alpha = "alpha.myshopify.com";
@@ -67,6 +70,15 @@ describe("worker routes", () => {
     expect(JSON.parse(heartbeat!.attrs).mode).toBe("rollup");
     expect(await db.agentMetricDaily.count({ where: { tenant: beta } })).toBe(0);
   });
+  test("agents worker mode=marketing-history runs maintenance and a heartbeat (premium has no email worker)", async () => {
+    const response = await agentsWorker.action({ request: post(`/api/agents/worker?shop=${alpha}&mode=marketing-history`, alphaSecret) } as never);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ maintained: true });
+    const heartbeat = await db.agentEvent.findFirst({ where: { tenant: alpha, type: "worker_heartbeat" } });
+    expect(JSON.parse(heartbeat!.attrs).mode).toBe("marketing-history");
+    expect(await db.marketingRecord.count({ where: { shop: alpha, kind: "maintenance" } })).toBeGreaterThan(0);
+    expect((await agentsWorker.action({ request: post(`/api/agents/worker?shop=${beta}&mode=marketing-history`, alphaSecret) } as never)).status).toBe(401);
+  });
   test("agents worker: wrong shop 401, GET 401, unknown mode 400", async () => {
     expect((await agentsWorker.action({ request: post(`/api/agents/worker?shop=${beta}&mode=rollup`, alphaSecret) } as never)).status).toBe(401);
     expect((await agentsWorker.action({ request: post(`/api/agents/worker?shop=${alpha}&mode=rollup`, alphaSecret, "GET") } as never)).status).toBe(401);
@@ -79,7 +91,7 @@ describe("worker routes", () => {
     expect(await db.agentEvent.count({ where: { tenant: beta, type: "worker_heartbeat" } })).toBe(1);
     expect((await agentsWorker.action({ request: post(`/api/agents/worker?shop=${alpha}&mode=rollup`, envSecret) } as never)).status).toBe(401);
   });
-  test("email worker: per-shop secret, wrong shop and GET", async () => {
+  test.skipIf(!emailWorker)("email worker: per-shop secret, wrong shop and GET", async () => {
     expect((await emailWorker.action({ request: post(`/api/email-automation/worker?shop=${beta}`, alphaSecret) } as never)).status).toBe(401);
     expect((await emailWorker.action({ request: post(`/api/email-automation/worker?shop=${alpha}`, alphaSecret, "GET") } as never)).status).toBe(401);
     const ok = await emailWorker.action({ request: post(`/api/email-automation/worker?shop=${alpha}`, alphaSecret) } as never);

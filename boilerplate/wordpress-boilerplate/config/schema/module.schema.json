@@ -19,6 +19,7 @@
     "category": {
       "enum": ["foundation", "security", "performance", "content", "marketing", "commerce", "integration", "ai", "operations", "design"]
     },
+    "tier": { "type": "string", "enum": ["engine", "one-time", "premium"], "description": "Agent tier. engine = tier-neutral infrastructure that one-time and premium modules require; one-time and premium modules never share a composition." },
     "type": {
       "enum": ["mu-plugin", "plugin", "theme", "config"],
       "default": "mu-plugin",
@@ -66,6 +67,7 @@
       "default": []
     },
     "docs": { "type": "string" },
+    "exclusivePaths": { "type": "array", "items": { "type": "string" }, "description": "Repository-relative docs, evidence or contract paths that belong only to this module. Scaffold leaves them out of clients that do not compose the module." },
     "settings": {
       "type": "object",
       "default": {},

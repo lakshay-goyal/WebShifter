@@ -4,7 +4,7 @@ import db from "../../db.server";
 import { MarketingHistoryRecordRepository } from "./marketing-history-record-repository.server";
 import { hashMarketingRecordIdentifier } from "./marketing-record-identifier-hashing.server";
 import { applyEngagementEventToEmailHistory } from "./email-engagement-event-processing";
-import { getEmailDeliveryCredentials } from "../email-marketing/email-runtime-settings.server";
+import { getEmailDeliveryCredentials } from "../email-engine/email-runtime-settings.server";
 import type {
   RecordedEmailMessage,
   EmailEngagementProviderEvent,

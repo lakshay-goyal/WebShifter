@@ -30,7 +30,7 @@ Email history defaults to 365 days; owner settings can select 1–3650 days. Wha
 
 ## WordPress activation
 
-`marketing-data` is a declared dependency of both `email-automation` and `whatsapp-automation`; selecting either service includes it automatically. Run the client's normal `bun run agency sync` and deploy generated files. Do not hand-edit generated mu-plugins. The InnoDB `{$wpdb->prefix}agency_marketing` table is installed lazily on init; ordinary activation hooks are not required. Email automation still needs its own enabled/published/active state.
+`marketing-data` is a tier-neutral engine required by `email-automation`, `email-agent-premium`, `whatsapp-engine` and through it both WhatsApp tiers; selecting any of them includes it automatically. Run the client's normal `bun run agency sync` and deploy generated files. Do not hand-edit generated mu-plugins. The InnoDB `{$wpdb->prefix}agency_marketing` table is installed lazily on init; ordinary activation hooks are not required. Email automation still needs its own enabled/published/active state.
 
 Open **Tools → Marketing History**. Administrator-only access grants/revocations use the `manage_agency_marketing` capability for a chosen existing WordPress user. Credential settings remain in the owner-managed Client Settings/module configuration. Declare server-only `AGENCY_MARKETING_DATA_RESEND_API_KEY` and `AGENCY_MARKETING_DATA_WEBHOOK_SECRET`, or use the module's sensitive settings. Configure the Resend callback at `/wp-json/agency-marketing/v1/receipts` (plain-permalink REST URLs also work). Subscribe to the same email events listed above. The generated settings loader uses `AGENCY_<MODULE>_<KEY>` environment names.
 

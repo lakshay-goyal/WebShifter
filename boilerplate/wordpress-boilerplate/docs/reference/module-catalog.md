@@ -70,6 +70,26 @@ Client-branded wp-admin polish: dashboard cleanup, login styling, footer text, m
 - **default** — Default — inherits all defaults.
 - **white-label** — White label: Quieter dashboard and toolbar for client sites. Overrides: `dashboard_widgets=["activity","right_now","quick_press","primary","secondary"]`, `hide_update_nags=true`, `remove_howdy=true`
 
+## `agency-agents` — Agency Agents
+
+Client setup wizard, encrypted per-site credentials, starter-package import and raw JSON editing, agent telemetry with nightly rollups and attribution, and the Agents dashboard for the email, WhatsApp and Pinterest agents. Also builds the installable Agency Agents plugin.
+
+| | |
+| --- | --- |
+| Category | marketing |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core |
+| Requires plugins | — |
+| Composer | — |
+| Presets | — |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `telemetry_retention_days` | integer | `400` | Raw agent_event rows older than this are deleted by the nightly rollup; daily metrics are kept. Range: 30..3650. |
+
 ## `ai-abilities` — AI Abilities
 
 Typed, permissioned site/content/search abilities for the WordPress Abilities API, with a guarded REST fallback for older WordPress versions.
@@ -424,7 +444,7 @@ Accessible cookie consent banner with category preferences, a cookie/localStorag
 
 ## `core` — Agency Core
 
-Foundation block: runtime helpers, a health endpoint and the read-only block inspector in wp-admin. Every composition includes it.
+Foundation block: runtime helpers, a health endpoint, a block inspector and persisted client settings in wp-admin. Every composition includes it.
 
 | | |
 | --- | --- |
@@ -549,6 +569,66 @@ SMTP configuration, sender filters, optional email suppression, return-path hand
 - **local** — Local Mailpit: Send everything to the local Mailpit container and keep a metadata log. Overrides: `smtp_enabled=true`, `host="mailpit"`, `port=1025`, `encryption="none"`, `username=""`, `password=""`, `log_emails=true`, `return_path=true`
 - **production** — Production SMTP: STARTTLS on port 587 with credentials from AGENCY_EMAIL_PASSWORD. Fill host, username and from address per client. Overrides: `smtp_enabled=true`, `host=""`, `port=587`, `encryption="tls"`, `username=""`, `password=""`, `log_emails=false`, `return_path=true`
 
+## `email-agent-premium` — Email Agent Premium
+
+Connect tenant-isolated premium email intelligence, reports, campaigns, experiments and approved sending to the Python email_agent_premium service.
+
+| | |
+| --- | --- |
+| Category | marketing |
+| Agent tier | premium |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core, marketing-data, woocommerce |
+| Conflicts | email-automation |
+| Requires plugins | woocommerce |
+| Composer | — |
+| Presets | — |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enabled` | boolean | `false` | Allow configured premium integration; dashboard enablement is also required. Env: `AGENCY_EMAIL_AGENT_PREMIUM_ENABLED`. |
+| `service_url` | string | `""` | Credential-free HTTPS base URL of the separately deployed Python premium service. Env: `AGENCY_EMAIL_AGENT_PREMIUM_SERVICE_URL`. |
+| `tenant_id` | string | `""` | Fixed tenant assigned to this WordPress site; never supplied by browser commands. Env: `AGENCY_EMAIL_AGENT_PREMIUM_TENANT_ID`. |
+| `operator_token` | string | `""` | Site-specific server-only operator token for the assigned Python tenant. **Sensitive — use an environment variable.** Env: `AGENCY_EMAIL_AGENT_PREMIUM_OPERATOR_TOKEN`. |
+| `snapshot_token` | string | `""` | Independent random token of at least 32 bytes for this site’s normalized source feed. **Sensitive — use an environment variable.** Env: `AGENCY_EMAIL_AGENT_PREMIUM_SNAPSHOT_TOKEN`. |
+| `complete_email_ledger` | boolean | `false` | Assert true only after confirming every marketing sender records messages in this site ledger; otherwise premium frequency-dependent sending is blocked. |
+| `record_limit` | integer | `5000` | Maximum records per stream; larger datasets return an explicit failure, never partial complete coverage. Range: 10..20000. |
+| `history_days` | integer | `180` | Days of WooCommerce order and retained email/event history exposed to the premium service. Range: 14..3650. |
+| `capture_browse_events` | boolean | `false` | Capture signed-in product views only with marketing email opt-in and explicit marketing cookie consent. |
+
+## `email-automation` — Email Automation
+
+Client-owned email content, template design and sequence editor with versioned publishing and authenticated deterministic delivery (runtime profile email/2).
+
+| | |
+| --- | --- |
+| Category | marketing |
+| Agent tier | one-time |
+| Type | mu-plugin |
+| Version | 0.4.0 |
+| Requires | core, email, marketing-data |
+| Conflicts | email-agent-premium |
+| Requires plugins | — |
+| Composer | — |
+| Presets | — |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enabled` | boolean | `false` | Enable the email service; editor-published packages also require dashboard activation. |
+| `package_path` | string | `""` | Legacy private canonical source / initial editor seed. Dashboard bundle imports do not require this path. |
+| `postal_address` | string | `""` | Real business postal address required for commercial emails. |
+| `inactivity_delay_seconds` | integer | `3600` | Seconds without authenticated cart or checkout activity before entering a recovery sequence. Range: 1..2592000. |
+| `timezone` | string | `""` | IANA timezone for quiet hours, date formatting and daily derivation. Empty uses the WordPress site timezone. |
+| `global_cap_count` | integer | `0` | Maximum marketing emails per customer per cap window across workflows that set frequency.respect_global_cap. 0 disables the cap. Sends over the cap are deferred, not dropped. Range: 0..50. |
+| `global_cap_days` | integer | `7` | Length of the global cap window in days. Range: 1..30. |
+| `quiet_hours_start` | string | `""` | Start of the daily window in the store timezone in which marketing sends are deferred to the window end. Empty disables quiet hours. |
+| `quiet_hours_end` | string | `""` | End of the quiet window; may be earlier than the start to cross midnight. |
+
 ## `forms` — Forms
 
 Accessible contact forms with REST and no-JS submission paths, nonce and signed-token protection, rate limiting, honeypot, private submission storage and retention cleanup.
@@ -652,6 +732,29 @@ Serves a branded maintenance response with administrator, IP allowlist, bypass-c
 ### Presets
 
 - **default** — Default — inherits all defaults.
+
+## `marketing-data` — Customer Marketing History
+
+Durable email engagement records, signed Resend callbacks, customer histories and delegated marketing access. Also the tier-neutral email engine: consent, suppression, cart/checkout activity and order-time signals (EmailCustomerSignals) used by both email tiers.
+
+| | |
+| --- | --- |
+| Category | marketing |
+| Agent tier | engine |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core |
+| Requires plugins | — |
+| Composer | — |
+| Presets | — |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `resend_api_key` | string | `""` | Optional API delivery with correlated engagement events; blank preserves SMTP. **Sensitive — use an environment variable.** Env: `AGENCY_MARKETING_DATA_RESEND_API_KEY`. |
+| `webhook_secret` | string | `""` | Per-site whsec_ secret for signature verification. **Sensitive — use an environment variable.** Env: `AGENCY_MARKETING_DATA_WEBHOOK_SECRET`. |
+| `tracking_state` | string | `"unknown"` | Declare enabled only after configuring provider open/click tracking. One of: `enabled`, `disabled`, `unknown`. |
 
 ## `mcp` — MCP Integration
 
@@ -782,6 +885,74 @@ Trims WordPress front-end overhead: emoji and embed scripts, asset version queri
 - **safe** — Safe: Conservative defaults that keep query strings and the admin editor untouched. — inherits all defaults.
 - **aggressive** — Aggressive: Also strips asset version queries, disables front-end heartbeat and removes WooCommerce block CSS. Overrides: `remove_query_strings=true`, `disable_heartbeat=true`, `heartbeat_interval=120`, `disable_dashicons_frontend=true`, `disable_jquery_migrate=true`, `disable_woocommerce_blocks_css=true`
 
+## `pinterest-agent` — Pinterest Agent
+
+One-time Pinterest launch workspace on pinterest-engine: the launch admin page, prepare/approve/publish launch commands, product-change follow-ups and the portable handoff.
+
+| | |
+| --- | --- |
+| Category | integration |
+| Agent tier | one-time |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core, woocommerce, pinterest-engine |
+| Conflicts | pinterest-agent-premium |
+| Requires plugins | woocommerce |
+| Composer | — |
+| Presets | — |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `service_url` | string | `""` | Credential-free HTTPS origin for the Python agent. Env: `AGENCY_PINTEREST_AGENT_SERVICE_URL`. |
+| `tenant_id` | string | `""` | Fixed tenant configured on the Python service. Env: `AGENCY_PINTEREST_AGENT_TENANT_ID`. |
+| `viewer_token` | string | `""` | Independent server-only read token. **Sensitive — use an environment variable.** Env: `AGENCY_PINTEREST_AGENT_VIEWER_TOKEN`. |
+| `operator_token` | string | `""` | Independent server-only command token. **Sensitive — use an environment variable.** Env: `AGENCY_PINTEREST_AGENT_OPERATOR_TOKEN`. |
+| `feed_token` | string | `""` | Independent read-only product feed token. **Sensitive — use an environment variable.** Env: `AGENCY_PINTEREST_AGENT_FEED_TOKEN`. |
+| `allow_loopback_service` | boolean | `false` | Allow an explicitly configured http://127.0.0.1, http://[::1] or http://localhost service_url (same-VPS agent). Every other origin must be HTTPS. Env: `AGENCY_PINTEREST_AGENT_ALLOW_LOOPBACK_SERVICE`. |
+
+## `pinterest-agent-premium` — Pinterest Agent Premium
+
+Connect the Pinterest Agent Premium Python service to merchant catalog, evidence, reports and individually approved publication.
+
+| | |
+| --- | --- |
+| Category | integration |
+| Agent tier | premium |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core, woocommerce, pinterest-engine |
+| Conflicts | pinterest-agent |
+| Requires plugins | woocommerce |
+| Composer | — |
+| Presets | — |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `service_url` | string | `""` | Credential-free HTTPS origin for the Python agent. Env: `AGENCY_PINTEREST_AGENT_PREMIUM_SERVICE_URL`. |
+| `tenant_id` | string | `""` | Fixed tenant configured on the Python service. Env: `AGENCY_PINTEREST_AGENT_PREMIUM_TENANT_ID`. |
+| `viewer_token` | string | `""` | Independent server-only read token. **Sensitive — use an environment variable.** Env: `AGENCY_PINTEREST_AGENT_PREMIUM_VIEWER_TOKEN`. |
+| `operator_token` | string | `""` | Independent server-only command token. **Sensitive — use an environment variable.** Env: `AGENCY_PINTEREST_AGENT_PREMIUM_OPERATOR_TOKEN`. |
+| `feed_token` | string | `""` | Independent read-only product feed token. **Sensitive — use an environment variable.** Env: `AGENCY_PINTEREST_AGENT_PREMIUM_FEED_TOKEN`. |
+
+## `pinterest-engine` — Pinterest Engine
+
+Tier-neutral Pinterest agent core: connection and API client, WooCommerce catalog feed (/wp-json/agency/v1/pinterest/snapshot), workspace and operation factory, the profile-parameterised plugin and the portable handoff archive. Profiles come from pinterest-agent (launch) or pinterest-agent-premium.
+
+| | |
+| --- | --- |
+| Category | integration |
+| Agent tier | engine |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core, woocommerce |
+| Requires plugins | woocommerce |
+| Composer | — |
+| Presets | — |
+
 ## `privacy` — Privacy & Retention
 
 Gravatar opt-out, scheduled order personal-data anonymisation, form-submission retention, comment IP scrubbing and WordPress privacy exporter/eraser integration.
@@ -896,7 +1067,7 @@ Hardens WordPress defaults: XML-RPC, version disclosure, user enumeration, login
 | --- | --- | --- | --- |
 | `enabled` | boolean | `true` | Turn the security hardening block on or off without removing it from the composition. |
 | `disable_xmlrpc` | boolean | `true` | Disable the XML-RPC endpoint and remove all XML-RPC methods, including pingbacks. |
-| `remove_version` | boolean | `true` | Remove the WordPress generator tag and version query arguments from front-end assets. |
+| `remove_version` | boolean | `true` | Remove the generator and WordPress core asset version. Preserve theme/plugin version keys so edited CSS and JavaScript invalidate browser caches. |
 | `disable_file_editor` | boolean | `true` | Define DISALLOW_FILE_EDIT so administrators cannot edit theme and plugin PHP from wp-admin. |
 | `disable_user_enumeration` | boolean | `true` | Block REST user listings for guests, remove the users sitemap and stop author-ID scanning. |
 | `security_headers` | boolean | `true` | Send X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options and optional HSTS headers. |
@@ -951,6 +1122,69 @@ Search metadata, canonical URLs, robots directives, Open Graph, Twitter cards, J
 ### Presets
 
 - **default** — Default: Metadata and JSON-LD enabled, automatically deferred when a major SEO plugin is active. — inherits all defaults.
+
+## `whatsapp-agent-premium` — WhatsApp Agent Premium
+
+Secure connection to the managed Python Premium agent for recurring reports, reviewed outreach and customer assistance.
+
+| | |
+| --- | --- |
+| Category | integration |
+| Agent tier | premium |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core, marketing-data, whatsapp-engine |
+| Conflicts | whatsapp-automation |
+| Requires plugins | — |
+| Composer | — |
+| Presets | — |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `api_url` | string | `""` | Premium API HTTPS base URL. Configure on the server for this client installation. Env: `AGENCY_WHATSAPP_AGENT_PREMIUM_API_URL`. |
+| `tenant_id` | string | `""` | Premium client ID. Configure on the server for this client installation. Env: `AGENCY_WHATSAPP_AGENT_PREMIUM_TENANT_ID`. |
+| `viewer_token` | string | `""` | Premium read-only token. Configure on the server for this client installation. **Sensitive — use an environment variable.** Env: `AGENCY_WHATSAPP_AGENT_PREMIUM_VIEWER_TOKEN`. |
+| `operator_token` | string | `""` | Premium operator token. Configure on the server for this client installation. **Sensitive — use an environment variable.** Env: `AGENCY_WHATSAPP_AGENT_PREMIUM_OPERATOR_TOKEN`. |
+| `feed_token` | string | `""` | Independent store data feed token. Configure on the server for this client installation. **Sensitive — use an environment variable.** Env: `AGENCY_WHATSAPP_AGENT_PREMIUM_FEED_TOKEN`. |
+
+## `whatsapp-automation` — WhatsApp Support Automation
+
+One-time WhatsApp chatbot: the visual flow builder, deterministic chatbot workflow engine, order-status lookup and runtime bundle import/export on top of whatsapp-engine.
+
+| | |
+| --- | --- |
+| Category | integration |
+| Agent tier | one-time |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core, marketing-data, whatsapp-engine |
+| Conflicts | whatsapp-agent-premium |
+| Requires plugins | — |
+| Composer | — |
+| Presets | — |
+
+## `whatsapp-engine` — WhatsApp Engine
+
+Tier-neutral WhatsApp Cloud API engine: client-owned Meta connection and admin screen, verified webhook, STOP/START opt-out, conversation records, inbox and human replies, approved-template campaigns, queue worker and retention/erasure.
+
+| | |
+| --- | --- |
+| Category | integration |
+| Agent tier | engine |
+| Type | mu-plugin |
+| Version | 1.0.0 |
+| Requires | core, marketing-data |
+| Requires plugins | — |
+| Composer | — |
+| Presets | — |
+
+### Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `worker_batch_size` | integer | `20` | Maximum queued WhatsApp replies considered per scheduler invocation. A value saved under whatsapp-automation before the engine split still applies until one is saved here. Range: 1..50. |
 
 ## `woocommerce` — WooCommerce Storefront
 

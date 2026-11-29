@@ -1,6 +1,6 @@
 # WhatsApp Agent Premium
 
-Optional store dashboard and read-only evidence feed for the separate Python Premium service.
+Premium store dashboard and read-only evidence feed for the separate Python Premium service (`tier: premium`). It requires [`whatsapp-engine`](../whatsapp-engine/README.md) for the Meta connection, inbox, opt-out and queue, and conflicts with the one-time `whatsapp-automation` chatbot. While enabled it owns marketing outreach through the engine filter `agency_whatsapp_marketing_outreach_owner`.
 Read [connection and activation](../../docs/whatsapp-agent-premium.md) before enabling a real client. Credentials stay on the server; copying this code does not deploy the service, install cron, approve templates or send messages.
 
 ## Navigate the feature

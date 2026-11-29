@@ -4,7 +4,7 @@ import {
   isBackInStockSubscriptionRequest,
   subscribeCustomerToBackInStock,
 } from "../features/email-marketing/email-product-interest.server";
-import { readSignedEmailStorefrontRequest } from "../features/email-marketing/email-storefront-signed-request.server";
+import { readSignedEmailStorefrontRequest } from "../features/email-engine/email-storefront-signed-request.server";
 
 export async function action({ request }: ActionFunctionArgs) {
   const signed = await readSignedEmailStorefrontRequest(request, 4096);

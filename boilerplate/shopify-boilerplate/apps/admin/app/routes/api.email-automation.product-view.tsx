@@ -2,7 +2,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { enrollVerifiedEmailEvent } from "../features/email-marketing/email-sequence-enrollment-and-delivery.server";
 import { mapProductViewToEmailEvent } from "../features/email-marketing/email-product-interest.server";
-import { readSignedEmailStorefrontRequest } from "../features/email-marketing/email-storefront-signed-request.server";
+import { readSignedEmailStorefrontRequest } from "../features/email-engine/email-storefront-signed-request.server";
 
 export async function action({ request }: ActionFunctionArgs) {
   const signed = await readSignedEmailStorefrontRequest(request, 8192);

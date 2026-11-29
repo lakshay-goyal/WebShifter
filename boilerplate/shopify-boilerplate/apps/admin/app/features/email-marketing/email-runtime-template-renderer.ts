@@ -1,22 +1,15 @@
 /** Render runtime email templates (profile email/2) and tag store links; parity with contracts/agency/email/render-vectors.json. */
 // Port of agents/email_agent/kit/lib/runtime-render.mjs. The PHP renderer passes the same vectors.
-export type EmailRuntimeRenderErrorCode =
-  | "missing_variable"
-  | "unsafe_url"
-  | "invalid_money"
-  | "invalid_date"
-  | "syntax";
-export class EmailRuntimeRenderError extends Error {
-  constructor(
-    readonly code: EmailRuntimeRenderErrorCode,
-    detail: string,
-  ) {
-    super(`${code}: ${detail}`);
-  }
-}
-const fail = (code: EmailRuntimeRenderErrorCode, detail: string): never => {
-  throw new EmailRuntimeRenderError(code, detail);
-};
+import {
+  EmailRuntimeRenderError,
+  failEmailRuntimeRender as fail,
+  zonedEmailClock,
+  type EmailRuntimeRenderErrorCode,
+} from "../email-engine/email-runtime-clock-and-defaults";
+import { EMAIL_LOOP_ITEM_FIELDS } from "../email-engine/email-automation-event-contract";
+
+export { EmailRuntimeRenderError, zonedEmailClock, EMAIL_LOOP_ITEM_FIELDS };
+export type { EmailRuntimeRenderErrorCode };
 export type EmailRuntimeLineItem = Record<string, string | number>;
 export type EmailRuntimeValues = Record<
   string,
@@ -29,14 +22,6 @@ const TAG = /\{%[\s\S]*?%\}/g;
 const FOR =
   /^\{%\s*for\s+item\s+in\s+(cart|checkout|order)\.line_items\s+limit:\s*(\d{1,3})\s*%\}$/;
 const ENDFOR = /^\{%\s*endfor\s*%\}$/;
-export const EMAIL_LOOP_ITEM_FIELDS = [
-  "title",
-  "variant_title",
-  "quantity",
-  "price",
-  "image_url",
-  "url",
-];
 export const EMAIL_LOOP_LIMIT_MAX = 12;
 export const EMAIL_LOOP_SOURCES = [
   "cart.line_items",
@@ -138,34 +123,6 @@ export function emailRuntimeDateParts(
     Date.UTC(y, mo - 1, d, h, mi, sec) - offset * 60_000,
     timeZone,
   );
-}
-/** Calendar date and time-of-day of an instant in an IANA timezone. */
-export function zonedEmailClock(epochMs: number, timeZone: string) {
-  let parts: Intl.DateTimeFormatPart[];
-  try {
-    parts = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      hourCycle: "h23",
-      year: "numeric",
-      month: "numeric",
-      day: "numeric",
-      hour: "numeric",
-      minute: "numeric",
-      second: "numeric",
-    }).formatToParts(new Date(epochMs));
-  } catch {
-    return fail("invalid_date", `unknown timezone: ${timeZone}`);
-  }
-  const get = (t: string) =>
-    Number(parts.find((p) => p.type === t)?.value ?? 0);
-  return {
-    y: get("year"),
-    mo: get("month"),
-    d: get("day"),
-    h: get("hour") % 24,
-    mi: get("minute"),
-    s: get("second"),
-  };
 }
 const zonedCalendarDate = (epochMs: number, timeZone: string) => {
   const c = zonedEmailClock(epochMs, timeZone);

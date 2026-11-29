@@ -34,6 +34,11 @@ mock.module("../../apps/admin/app/shopify.server", () => shopifyServerMock({
 const { addPluginWorkspace, readPluginWorkspaceSummaries } =
   await import("../../apps/admin/app/features/plugin-dashboard/plugin-workspaces.server");
 const { action } = await import("../../apps/admin/app/routes/app.plugins");
+const { pluginCatalog } = await import(
+  "../../apps/admin/app/features/plugin-dashboard/plugin-catalog"
+);
+// A client lists only its own tier's plugins, so use ids from its catalog.
+const [first, second] = pluginCatalog.map((plugin) => plugin.id);
 const { default: db } = await import("../../apps/admin/app/db.server");
 afterAll(async () => {
   await db.$disconnect();
@@ -45,13 +50,13 @@ test("added plugins persist per shop without enabling delivery and duplicate add
       (p) => p.added,
     ),
   ).toHaveLength(0);
-  await addPluginWorkspace("one.myshopify.com", "email");
-  await addPluginWorkspace("one.myshopify.com", "email");
+  await addPluginWorkspace("one.myshopify.com", first);
+  await addPluginWorkspace("one.myshopify.com", first);
   expect(
     (await readPluginWorkspaceSummaries("one.myshopify.com")).find(
-      (p) => p.id === "email",
+      (p) => p.id === first,
     ),
-  ).toEqual({ id: "email", added: true, active: false });
+  ).toEqual({ id: first, added: true, active: false });
   expect(
     (await readPluginWorkspaceSummaries("two.myshopify.com")).some(
       (p) => p.added,
@@ -71,7 +76,7 @@ test("plugin registration requires owner access and a same-origin POST", async (
     new Request("https://app.test/app/plugins", {
       method: "POST",
       headers: { origin },
-      body: new URLSearchParams({ pluginId: "pinterest" }),
+      body: new URLSearchParams({ pluginId: second }),
     });
   const args = (request: Request) =>
     ({ request, params: {}, context: {} }) as any;
@@ -86,7 +91,7 @@ test("plugin registration requires owner access and a same-origin POST", async (
   await action(args(request("https://app.test")));
   expect(
     (await readPluginWorkspaceSummaries("one.myshopify.com")).find(
-      (p) => p.id === "pinterest",
+      (p) => p.id === second,
     )?.added,
   ).toBe(true);
 });

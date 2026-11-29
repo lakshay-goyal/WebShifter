@@ -97,10 +97,10 @@ The operation catalog is versioned in both plugin copies. New business capabilit
 
 ## WordPress installation and scheduling
 
-The optional module IDs are `pinterest-agent` and `pinterest-agent-premium`. Premium declares the normal module as a shared implementation dependency; both remain distinct WooCommerce submenu pages. The default baseline is unchanged.
+The optional module IDs are `pinterest-agent` (one-time, `launch` profile) and `pinterest-agent-premium` (premium). Both require the tier-neutral `pinterest-engine` and conflict with each other: a client composes exactly one. Each registers its profile and its own operation catalog (`pinterest-launch-operations.json`, `pinterest-premium-operations.json`); the snapshot feed serves only composed profiles. The default baseline is unchanged.
 
 ```sh
-bun run agency lint pinterest-agent pinterest-agent-premium
+bun run agency lint pinterest-engine pinterest-agent pinterest-agent-premium
 bun run blocks:validate
 bun run agency plan --config config/clients/example-pinterest-agents.json
 # After selecting these modules for the intended client:
@@ -117,9 +117,9 @@ Product events: on `woocommerce_update_product`, `woocommerce_update_product_var
 
 The page, its forms and every POST use one capability, `manage_woocommerce` (filter `agency_pinterest_capability` to change it); mutations also require a profile nonce. Saved options use autoload=false. Root entries do not depend on activation hooks, so generated must-use module loading works normally. Premium registers an hourly WP-Cron event only after explicit enablement and scheduler opt-in. The event runs bounded daily/weekly/monthly reviews and approved due jobs; WP-Cron timing depends on traffic. Use an agreed external cron owner for stricter timing. Disabling clears the local scheduled hook after pausing the HTTP service.
 
-Source: `modules/pinterest-agent/src/` contains separate connection/client, workspace/operation factory, Woo catalog, ZIP exporter, dashboard and plugin/factory classes. `modules/pinterest-agent-premium/` has its own manifest and entry. Read `docs/architecture/module-contract.md`; generated copies under `wordpress/site/web/app/mu-plugins/agency/` are rebuilt through the CLI, never edited manually.
+Source: `modules/pinterest-engine/src/` contains separate connection/client, workspace/operation factory, Woo catalog, ZIP exporter, dashboard and plugin/factory classes. `modules/pinterest-agent/` and `modules/pinterest-agent-premium/` each have their manifest, entry and operation catalog. Read `docs/architecture/module-contract.md`; generated copies under `wordpress/site/web/app/mu-plugins/agency/` are rebuilt through the CLI, never edited manually.
 
-Verify with `bun run blocks:validate`, `bun run agency lint --all` and PHP syntax checks. `modules/pinterest-agent/tests/pinterest-plugin-boundary-tests.php` and `pinterest-plugin-events-loopback-and-dashboard-tests.php` run with synthetic WordPress functions in isolated PHP 8.3 processes (`docker run --rm -v "$PWD":/app -w /app php:8.3-cli php modules/pinterest-agent/tests/<file>`). Native account installation and live Python service reachability remain deployment acceptance checks.
+Verify with `bun run blocks:validate`, `bun run agency lint --all` and PHP syntax checks. `modules/pinterest-engine/tests/pinterest-plugin-boundary-tests.php` and `pinterest-plugin-events-loopback-and-dashboard-tests.php` run with synthetic WordPress functions in isolated PHP 8.3 processes, once per profile module present (`docker run --rm -v "$PWD":/app -w /app php:8.3-cli php modules/pinterest-engine/tests/<file> [launch|premium]`). Native account installation and live Python service reachability remain deployment acceptance checks.
 
 Official contracts checked: [REST permissions](https://developer.wordpress.org/rest-api/extending-the-rest-api/routes-and-endpoints/), [custom endpoint registration](https://developer.wordpress.org/reference/functions/register_rest_route/). The implementation uses WooCommerce CRUD and the boilerplate module contract, not raw order/post-table writes.
 

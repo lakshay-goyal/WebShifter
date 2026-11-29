@@ -84,10 +84,9 @@ class ClientScriptTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn('outside both templates', result.stderr)
 
-    def assert_project(self, platform, tier):
+    def assert_project(self, platform, tier, name="O'Brien & Sons", slug='o-brien-sons'):
         # Identical display names must create separate platform-specific projects.
-        name = "O'Brien & Sons"
-        client_id = 'o-brien-sons-' + platform
+        client_id = slug + '-' + platform
         template = SCRIPT.parent / (platform + '-boilerplate')
         source_config = template / ('agency.config.json' if platform == 'wordpress' else 'package.json')
         before = hashlib.sha256(source_config.read_bytes()).hexdigest()
@@ -161,6 +160,45 @@ class ClientScriptTests(unittest.TestCase):
                         else ['email-agent-premium', 'whatsapp-agent-premium', 'pinterest-agent-premium'])
             for module_id in expected:
                 self.assertIn(module_id, modules, module_id + ' must be in the client composition')
+            if tier == 'one-time':
+                for module_id in ['email-agent-premium', 'whatsapp-agent-premium', 'pinterest-agent-premium']:
+                    self.assertNotIn(module_id, modules)
+                    self.assertFalse((root / 'modules' / module_id).exists(), module_id)
+                self.assertFalse((root / 'docs/email-agent-premium.md').exists())
+            else:
+                # Premium modules run on tier-neutral engines, never on the one-time modules.
+                for module_id in ['email-automation', 'whatsapp-automation', 'pinterest-agent']:
+                    self.assertNotIn(module_id, modules)
+                    self.assertFalse((root / 'modules' / module_id).exists(), module_id)
+            for engine in ['marketing-data', 'whatsapp-engine', 'pinterest-engine']:
+                self.assertIn(engine, modules, engine + ' engine must be composed')
+            self.assertEqual(config.get('tier'), tier)
+        else:
+            # A client gets exactly one plugin tier: the admin lists only that tier's plugins.
+            tier_file = (root / 'apps/admin/app/features/plugin-dashboard/plugin-tier.ts').read_text()
+            self.assertIn('clientPluginTier = "%s"' % tier, tier_file)
+            self.assertEqual(project['template']['plugin_tier'], tier)
+            premium_files = [p for p in (root / 'apps/admin/app').rglob('*') if 'premium' in p.name]
+            if tier == 'one-time':
+                self.assertEqual(premium_files, [], 'one-time clients carry no premium plugin code')
+                self.assertNotIn('PREMIUM', (root / 'apps/admin/.env.example').read_text())
+                self.assertNotIn('agent-premium', (root / 'scripts/dashboard-preview/premium-pages.tsx').read_text())
+            else:
+                self.assertTrue((root / 'apps/admin/app/routes/app.email-agent-premium.tsx').is_file())
+                for one_time in ['features/email-marketing', 'features/whatsapp-support', 'features/pinterest-agent',
+                                 'routes/app.email-editor.tsx', 'routes/app.whatsapp.tsx', 'routes/app.pinterest-agent.tsx']:
+                    self.assertFalse((root / 'apps/admin/app' / one_time).exists(), one_time)
+                self.assertIn('CLIENT_PLUGIN_TIER = "premium"', (root / 'scripts/agency-scheduler.mjs').read_text())
+            for engine in ['email-engine', 'whatsapp-engine', 'pinterest-engine']:
+                self.assertTrue((root / 'apps/admin/app/features' / engine).is_dir(), engine)
+            self.assertIn('Engines (shared by both tiers', plugins_md)
+            self.assertEqual(sorted(plugin_ids), sorted(
+                ['email', 'whatsapp', 'pinterest'] if tier == 'one-time'
+                else ['email-premium', 'whatsapp-premium', 'pinterest-premium']))
+            # Schema migrations and runtime contracts are source: without them the admin has no tables.
+            self.assertTrue(list((root / 'apps/admin/prisma/migrations').glob('*/migration.sql')))
+            self.assertTrue((root / 'contracts/agency/email/runtime-profile.v2.json').is_file())
+            self.assertTrue((root / 'bunfig.toml').is_file())
         repeated = self.run_script(platform, name, tier)
         self.assertNotEqual(repeated.returncode, 0)
         self.assertIn('refusing to overwrite', repeated.stderr)
@@ -168,8 +206,14 @@ class ClientScriptTests(unittest.TestCase):
     def test_real_shopify_export_with_input_folders(self):
         self.assert_project('shopify', 'one-time')
 
+    def test_real_shopify_premium_export(self):
+        self.assert_project('shopify', 'premium', 'Premium Tier Co', 'premium-tier-co')
+
     def test_real_wordpress_export_with_input_folders(self):
         self.assert_project('wordpress', 'premium')
+
+    def test_real_wordpress_one_time_export(self):
+        self.assert_project('wordpress', 'one-time', 'One Time Tier Co', 'one-time-tier-co')
 
 
 if __name__ == '__main__':

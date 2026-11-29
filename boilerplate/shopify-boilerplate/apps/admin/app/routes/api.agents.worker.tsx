@@ -6,11 +6,14 @@ import {
   runAgentMetricsRollup,
 } from "../features/agent-telemetry/agent-telemetry.server";
 import { pullPinterestAgentEventsForShop } from "../features/agent-telemetry/agent-telemetry-pinterest-pull.server";
+import { runMarketingHistoryRetentionAndSynchronization } from "../features/marketing-history/marketing-history-maintenance-worker.server";
 
 /**
  * Agents dashboard maintenance. POST ?shop=<shop>&mode=rollup (nightly: AgentMetricDaily for the last store
- * days) or &mode=pinterest-events (every 15 min: pull the Pinterest agent's event feed). Same scheduler secret
- * as the email worker; EMAIL_AUTOMATION_WORKER_SECRET is the env default.
+ * days), &mode=pinterest-events (every 15 min: pull the Pinterest agent's event feed) or &mode=marketing-history
+ * (every minute on premium clients: marketing-history retention, receipt replay and link cleanup, which a one-time
+ * client runs inside the native email worker instead). Same scheduler secret as the email worker;
+ * EMAIL_AUTOMATION_WORKER_SECRET is the env default.
  */
 export async function action({ request }: ActionFunctionArgs) {
   const auth = await authorizeAgencyWorkerRequest(request, {
@@ -30,6 +33,12 @@ export async function action({ request }: ActionFunctionArgs) {
       await recordWorkerHeartbeat(shop, "email", "rollup", startedAt, result);
       return Response.json(result);
     }
+    if (mode === "marketing-history") {
+      await runMarketingHistoryRetentionAndSynchronization(shop);
+      const result = { maintained: true };
+      await recordWorkerHeartbeat(shop, "email", "marketing-history", startedAt, result);
+      return Response.json(result);
+    }
     if (mode === "pinterest-events") {
       const result = await pullPinterestAgentEventsForShop(shop);
       await recordWorkerHeartbeat(shop, "pinterest", "events", startedAt, result);
@@ -44,5 +53,5 @@ export async function action({ request }: ActionFunctionArgs) {
     });
     return Response.json({ error: `${mode} failed` }, { status: 503 });
   }
-  return Response.json({ error: "Use mode=rollup or mode=pinterest-events" }, { status: 400 });
+  return Response.json({ error: "Use mode=rollup, mode=pinterest-events or mode=marketing-history" }, { status: 400 });
 }

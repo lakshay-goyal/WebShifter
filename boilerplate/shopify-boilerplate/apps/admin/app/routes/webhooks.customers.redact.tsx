@@ -1,6 +1,6 @@
 import { MarketingHistoryRecordRepository } from "../features/marketing-history/marketing-history-record-repository.server";
-import { WhatsAppConversationRecordRepository } from "../features/whatsapp-support/whatsapp-conversation-record-repository.server";
-import { eraseWhatsAppConversationAndHistory } from "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server";
+import { WhatsAppConversationRecordRepository } from "../features/whatsapp-engine/whatsapp-conversation-record-repository.server";
+import { eraseWhatsAppConversationAndHistory } from "../features/whatsapp-engine/whatsapp-conversation-and-message-orchestration.server";
 import { EmailMessageHistoryLedger } from "../features/marketing-history/email-message-history-ledger.server";
 import { agentCustomerRefsFor } from "../features/agent-telemetry/agent-telemetry.server";
 import {

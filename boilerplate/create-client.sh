@@ -18,9 +18,14 @@ to copy <dir>/{email,whatsapp}/*.bundle.json into the client's agent-packages/ f
 The client imports them as drafts from its own admin.
 Requires Python 3.10+ and Git; WordPress also requires Bun.
 
-The third argument selects the agent plugin tier:
-  one-time  Email marketing, WhatsApp marketing and Pinterest Agent plugins.
-  premium   The premium plugin for every agent (Email, WhatsApp, Pinterest).
+The third argument selects the agent plugin tier. A client gets exactly one tier, never both:
+  one-time  Email marketing, WhatsApp support and Pinterest Agent plugins. No premium
+            plugin code is copied.
+  premium   Email Premium, WhatsApp Premium and Pinterest Premium plugins. No one-time
+            plugin code is copied (no native email flows/editor, WhatsApp chatbot builder
+            or Pinterest launch workspace).
+Both tiers include the tier-neutral engines the plugins run on (email ledger, WhatsApp
+connection/inbox/STOP handling, Pinterest connection and catalog feed).
 
 Copies the application, prepares context/ and commits the completed project.
 Does not boot or deploy the app.
@@ -156,7 +161,7 @@ trap on_error ERR
 
 printf 'Creating %s client: %s\nDestination: %s\n' "$platform" "$company_name" "$destination"
 if [[ "$platform" == shopify ]]; then
-  python3 "$template/.agents/harness/scaffold.py" --source "$template" --client "$client_id" --out "$destination"
+  python3 "$template/.agents/harness/scaffold.py" --source "$template" --client "$client_id" --out "$destination" --tier "$tier"
 else
   temporary_dir="$(mktemp -d "${TMPDIR:-/tmp}/agency-client-config.XXXXXXXX")"
   python3 - "$template" "$temporary_dir/client.json" "$client_id" "$company_name" "$plugin_catalog" "$tier" <<'PY'
@@ -170,6 +175,7 @@ include = [p['wordpress'] for p in plugins]
 config = {
     'name': client_id,
     'extends': str(Path(template) / 'agency.config.json'),
+    'tier': tier,
     'include': include,
     'site': {'title': name.strip()},
     'settings': {'core': {'brand_name': name.strip()}, 'seo': {'organization_name': name.strip()}},
@@ -180,6 +186,65 @@ PY
   bun "$template/bin/agency.mjs" validate --config "$temporary_dir/client.json"
   bun "$template/bin/agency.mjs" scaffold --config "$temporary_dir/client.json" --out "$destination"
 fi
+
+# A client gets one plugin tier, never both. Remove the other tier's leftovers and fail
+# loudly if any plugin of the other tier is still present.
+python3 - "$destination" "$platform" "$tier" <<'PY'
+from pathlib import Path
+import shutil
+import sys
+
+root, platform, tier = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+premium = ['email-agent-premium', 'whatsapp-agent-premium', 'pinterest-agent-premium']
+one_time = ['email-automation', 'whatsapp-automation', 'pinterest-agent']
+problems = []
+if platform == 'shopify':
+    tier_file = root / 'apps/admin/app/features/plugin-dashboard/plugin-tier.ts'
+    if 'clientPluginTier = "%s"' % tier not in tier_file.read_text():
+        problems.append('plugin-tier.ts is not set to ' + tier)
+    app = root / 'apps/admin/app'
+    if tier == 'one-time':
+        leftovers = sorted(str(p.relative_to(root)) for p in app.rglob('*') if 'premium' in p.name)
+        problems += ['premium file left in a one-time client: ' + p for p in leftovers]
+    else:
+        one_time_only = ['features/email-marketing', 'features/whatsapp-support', 'features/pinterest-agent',
+                         'routes/app.email-editor.tsx', 'routes/app.email-automation.tsx',
+                         'routes/api.email-automation.worker.tsx', 'routes/app.whatsapp.tsx',
+                         'routes/app.pinterest-agent.tsx']
+        problems += ['one-time file left in a premium client: apps/admin/app/' + p for p in one_time_only if (app / p).exists()]
+    for engine in ['email-engine', 'whatsapp-engine', 'pinterest-engine']:
+        if not (app / 'features' / engine).is_dir():
+            problems.append('engine missing: apps/admin/app/features/' + engine)
+else:
+    modules = root / 'modules'
+    present = {p.name for p in modules.iterdir() if p.is_dir()} if modules.is_dir() else set()
+    selected = premium if tier == 'premium' else one_time
+    problems += ['selected module missing: ' + m for m in selected if m not in present]
+    other = one_time if tier == 'premium' else premium
+    problems += ['%s module in a %s client: %s' % ('one-time' if tier == 'premium' else 'premium', tier, m) for m in other if m in present]
+    for engine in ['marketing-data', 'whatsapp-engine', 'pinterest-engine']:
+        if engine not in present:
+            problems.append('engine module missing: ' + engine)
+    if tier == 'one-time':
+        # Fallback cleanup; the scaffold already withholds each module's exclusivePaths.
+        docs = root / 'docs'
+        for doc in ['email-agent-premium.md', 'whatsapp-agent-premium.md']:
+            (docs / doc).unlink(missing_ok=True)
+        if (docs / 'evidence').is_dir():
+            for evidence in (docs / 'evidence').glob('*-agent-premium-*'):
+                shutil.rmtree(evidence)
+        for vault in root.glob('wordpress-vault/01-Repository/*Agent Premium*.md'):
+            vault.unlink()
+        readme = root / 'README.md'
+        if readme.is_file():
+            text = readme.read_text()
+            kept = ''.join(l for l in text.splitlines(True) if 'agent-premium' not in l)
+            if kept != text:
+                readme.write_text(kept)
+if problems:
+    sys.exit('Plugin tier check failed (' + tier + '):\n  ' + '\n  '.join(problems))
+print('Plugin tier check passed: ' + tier + ' plugins only.')
+PY
 
 python3 - "$destination" "$company_name" "$platform" "$client_id" "$plugin_catalog" "$tier" <<'PY'
 import json
@@ -294,6 +359,19 @@ for p in plugins:
     detail = 'WordPress module `%s`' % p['wordpress'] if platform == 'wordpress' else 'Shopify route `%s`' % p['shopify_route']
     plugin_rows.append('- %s (`%s`) — %s' % (p['name'], p['id'], detail))
 tier_label = 'one-time marketing' if tier == 'one-time' else 'premium'
+if tier == 'premium':
+    engine_note = (
+        'No one-time plugin code is included in this client: no native email flows or\n'
+        'editor, no WhatsApp chatbot builder, no Pinterest launch workspace.\n'
+    )
+else:
+    engine_note = 'No premium plugin code is included in this client.\n'
+engine_note += (
+    '\n## Engines (shared by both tiers, not separate plugins)\n\n'
+    'The plugins run on tier-neutral engines: the email/marketing ledger, the WhatsApp\n'
+    'connection, webhook, STOP/START handling and inbox, and the Pinterest connection and\n'
+    'catalog feed. Their screens open from inside each plugin.\n'
+)
 write('plugins.md', f'''# Included agent plugins — {name}
 
 Tier: `{tier}` · Platform: `{platform}`
@@ -303,14 +381,19 @@ remove these as scope changes; record the change here and in context/project.jso
 
 {chr(10).join(plugin_rows)}
 
+{engine_note}
 ## Activation
 
-- Shopify: the bundled app ships every plugin; add each selected workspace from
-  the plugin library at /app/plugins. Adding a workspace never enables provider
-  delivery or provisions a Premium account.
-- WordPress: the selected blocks are included in this client's composition. Server
+- Shopify: the admin app lists only this tier's plugins in the plugin library at
+  /app/plugins (`apps/admin/app/features/plugin-dashboard/plugin-tier.ts` holds the
+  tier). Add each workspace there. Adding a workspace never enables provider delivery
+  or provisions a Premium account.
+- WordPress: only this tier's modules are selected in the client's composition. Server
   and dashboard enable gates remain off until the client's configuration and
   acceptance evidence are in place.
+
+Changing tier later means re-scaffolding the client (or a deliberate, reviewed edit);
+never add the other tier's plugins by hand.
 
 Do not enable live sending or publishing without the client's configured provider,
 credentials and acceptance evidence.

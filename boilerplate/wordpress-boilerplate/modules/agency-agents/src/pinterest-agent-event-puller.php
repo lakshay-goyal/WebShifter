@@ -25,11 +25,11 @@ final class PinterestAgentEventPuller
     public static function forSite(): self
     {
         $factory = static function (): ?object {
-            if (!class_exists('Agency\\Modules\\PinterestAgent\\PinterestConnectionResolver')) {
+            if (!class_exists('Agency\\Modules\\PinterestEngine\\PinterestConnectionResolver')) {
                 return null;
             }
             try {
-                return new \Agency\Modules\PinterestAgent\PinterestAgentApiClient((new \Agency\Modules\PinterestAgent\PinterestConnectionResolver())->resolve('launch'));
+                return new \Agency\Modules\PinterestEngine\PinterestAgentApiClient((new \Agency\Modules\PinterestEngine\PinterestConnectionResolver())->resolve(\Agency\Modules\PinterestEngine\PinterestPluginFactory::primaryProfile()));
             } catch (\Throwable) {
                 return null;
             }

@@ -3,16 +3,14 @@
   "id": "whatsapp-automation",
   "name": "WhatsApp Support Automation",
   "version": "1.0.0",
-  "description": "Client-owned WhatsApp Cloud API connection, editable deterministic chatbot workflows and a conversation inbox.",
+  "description": "One-time WhatsApp chatbot: the visual flow builder, deterministic chatbot workflow engine, order-status lookup and runtime bundle import/export on top of whatsapp-engine.",
   "category": "integration",
+  "tier": "one-time",
   "type": "mu-plugin",
   "entry": "whatsapp-automation.php",
-  "requires": [
-    "core",
-    "marketing-data"
-  ],
+  "requires": ["core", "marketing-data", "whatsapp-engine"],
   "recommends": [],
-  "conflicts": [],
+  "conflicts": ["whatsapp-agent-premium"],
   "requiresPlugins": [],
   "composer": [],
   "tags": [
@@ -22,15 +20,7 @@
     "automation"
   ],
   "docs": "README.md",
-  "settings": {
-    "worker_batch_size": {
-      "type": "integer",
-      "default": 20,
-      "minimum": 1,
-      "maximum": 50,
-      "label": "Messages per worker run",
-      "description": "Maximum queued WhatsApp replies considered per scheduler invocation."
-    }
-  },
+  "exclusivePaths": ["docs/whatsapp-automation.md", "docs/whatsapp-runtime-profile.md", "docs/whatsapp-verification.md", "docs/evidence/whatsapp", "contracts/agency/whatsapp"],
+  "settings": {},
   "presets": {}
 }

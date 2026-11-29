@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Agency\Modules\EmailAgentPremium;
 
 require_once __DIR__.'/../../marketing-data/src/marketing-history-record-repository.php';
+require_once __DIR__.'/../../marketing-data/src/email-customer-signals.php';
+use Agency\Modules\MarketingData\EmailCustomerSignals;
 use Agency\Modules\MarketingData\MarketingHistoryRecordStorage;
 
 interface PremiumCommerceSource
@@ -21,15 +23,15 @@ final class WordPressWooPremiumCommerceSource implements PremiumCommerceSource
         if (count($users) > $limit) { throw new \LengthException('Customer feed cap exceeded. Increase cap or use a paginated source.'); }
         $result = [];
         foreach ($users as $user) {
-            $consent = get_user_meta($user->ID, 'agency_email_marketing_consent', true);
-            $stamp = (int)get_user_meta($user->ID, 'agency_email_consent_updated_at', true);
+            $consent = EmailCustomerSignals::marketingConsent((int)$user->ID);
+            $stamp = EmailCustomerSignals::consentUpdatedAt((int)$user->ID);
             $traits = [];
             if (get_user_meta($user->ID, 'agency_email_premium_b2b', true) === 'yes') { $traits['b2b'] = true; }
             $cycle = (int)get_user_meta($user->ID, 'agency_email_premium_reorder_days', true);
             if ($cycle > 0) { $traits['reorder_days'] = $cycle; }
             $item = ['id' => (string)$user->ID, 'email' => $user->user_email ?: null,
                 'first_name' => (string)$user->first_name, 'marketing_consent' => $consent === 'yes' ? true : ($consent === 'no' ? false : null),
-                'suppressed' => get_user_meta($user->ID, 'agency_email_suppressed', true) === 'yes',
+                'suppressed' => EmailCustomerSignals::isSuppressed((int)$user->ID),
                 'traits' => $traits === [] ? (object)[] : $traits];
             if ($stamp > 0) { $item['consent_updated_at'] = gmdate('Y-m-d\TH:i:s\Z', $stamp); }
             $result[] = $item;
@@ -151,11 +153,11 @@ final class PremiumSnapshotProducer
             if ($stamp !== false && $stamp >= $from && $stamp < $now) { $snapshot['events'][] = $event; }
         }
         foreach ($snapshot['customers'] as $customer) {
-            $activity = get_user_meta((int)$customer['id'], 'agency_email_activity', true);
-            $delay = (int)agency_setting('email-automation', 'inactivity_delay_seconds', 3600);
-            if (is_array($activity) && !empty($activity['token']) && (int)($activity['count'] ?? 0) > 0
+            $activity = EmailCustomerSignals::latestActivity((int)$customer['id']);
+            $delay = EmailCustomerSignals::inactivityDelaySeconds();
+            if (is_array($activity) && (int)($activity['count'] ?? 0) > 0
                 && ($at = (int)($activity['time'] ?? 0) + max(1, $delay)) < $now && $at >= $from
-                && (int)get_user_meta((int)$customer['id'], 'agency_email_ordered_at', true) < (int)$activity['time']) {
+                && EmailCustomerSignals::lastOrderedAt((int)$customer['id']) < (int)$activity['time']) {
                 $scope = ($activity['scope'] ?? 'cart') === 'checkout' ? 'checkout' : 'cart';
                 $snapshot['events'][] = ['id' => 'wordpress-abandonment:'.hash('sha256', $customer['id'].':'.$activity['token']),
                     'kind' => $scope.'.abandoned', 'occurred_at' => gmdate('Y-m-d\TH:i:s\Z', $at),

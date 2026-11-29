@@ -356,7 +356,7 @@ final class AgentsSetupWizard
     public static function whatsappState(): array
     {
         $state = ['module_loaded' => false, 'connection' => null, 'reconnect_required' => false, 'published' => false, 'runtime' => null, 'audit' => [], 'error' => null];
-        $repoClass = 'Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationRecordRepository';
+        $repoClass = 'Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationRecordRepository';
         if (!class_exists($repoClass)) {
             return $state;
         }
@@ -365,7 +365,7 @@ final class AgentsSetupWizard
             $store = new $repoClass();
             $connection = $store->findRecordById('connection');
             if ($connection) {
-                $controller = 'Agency\\Modules\\WhatsAppAutomation\\WhatsAppSupportDashboardController';
+                $controller = 'Agency\\Modules\\WhatsAppEngine\\WhatsAppSupportDashboardController';
                 $state['reconnect_required'] = class_exists($controller) && $controller::decryptSavedCredentialsOrNull($connection) === null;
                 $state['connection'] = [
                     'saved' => true,
@@ -379,7 +379,7 @@ final class AgentsSetupWizard
             $published = $store->findRecordById('published');
             $state['published'] = (bool) $published;
             $state['published_id'] = (string) ($published['id'] ?? '');
-            $orchestrator = 'Agency\\Modules\\WhatsAppAutomation\\WhatsAppConversationOrchestrator';
+            $orchestrator = 'Agency\\Modules\\WhatsAppEngine\\WhatsAppConversationOrchestrator';
             if (class_exists($orchestrator)) {
                 $state['runtime'] = (new $orchestrator($store))->loadWhatsAppRuntimeSettings();
             }
@@ -402,7 +402,7 @@ final class AgentsSetupWizard
     {
         $redirect = self::oauthRedirectUri();
         $state = [
-            'module_loaded' => class_exists('Agency\\Modules\\PinterestAgent\\PinterestConnectionResolver') && class_exists('Agency\\Modules\\PinterestAgent\\PinterestAgentApiClient'),
+            'module_loaded' => class_exists('Agency\\Modules\\PinterestEngine\\PinterestConnectionResolver') && class_exists('Agency\\Modules\\PinterestEngine\\PinterestAgentApiClient'),
             'connection_ok' => false, 'connection_error' => '', 'tenant' => '',
             'token_health' => null,
             'app_id' => (string) AgentSettingsStore::value('pinterest-agent', 'pinterest_app_id', ''),
@@ -411,7 +411,7 @@ final class AgentsSetupWizard
         ];
         if ($state['module_loaded']) {
             try {
-                $connection = (new \Agency\Modules\PinterestAgent\PinterestConnectionResolver())->resolve('launch');
+                $connection = (new \Agency\Modules\PinterestEngine\PinterestConnectionResolver())->resolve(\Agency\Modules\PinterestEngine\PinterestPluginFactory::primaryProfile());
                 $state['connection_ok'] = true;
                 $state['tenant'] = $connection->tenantId;
             } catch (\Throwable $error) {
@@ -451,10 +451,10 @@ final class AgentsSetupWizard
 
     private static function pinterestClient(): object
     {
-        if (!class_exists('Agency\\Modules\\PinterestAgent\\PinterestAgentApiClient')) {
+        if (!class_exists('Agency\\Modules\\PinterestEngine\\PinterestAgentApiClient')) {
             throw new \RuntimeException(__('The Pinterest agent module is not loaded on this site.', 'agency-agents'));
         }
-        return new \Agency\Modules\PinterestAgent\PinterestAgentApiClient((new \Agency\Modules\PinterestAgent\PinterestConnectionResolver())->resolve('launch'));
+        return new \Agency\Modules\PinterestEngine\PinterestAgentApiClient((new \Agency\Modules\PinterestEngine\PinterestConnectionResolver())->resolve(\Agency\Modules\PinterestEngine\PinterestPluginFactory::primaryProfile()));
     }
 
     // ---- Notices -------------------------------------------------------------------------------------------------

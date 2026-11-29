@@ -1,6 +1,7 @@
 {
   "$schema": "../schema/client.schema.json",
   "name": "example-email-premium",
+  "tier": "premium",
   "extends": "../../agency.config.json",
   "include": [
     "email-agent-premium"

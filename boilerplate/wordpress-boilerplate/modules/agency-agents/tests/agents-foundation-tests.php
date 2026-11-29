@@ -348,132 +348,137 @@ check(count(array_filter($store->rows, static fn ($r) => $r['type'] === 'error' 
 check((new PinterestAgentEventPuller(static fn () => null, $store, $tenant))->pull()['error'] === 'not_configured', 'no client -> not_configured');
 
 // ============================================================ 6. Package library
-$northwind = $root . '/contracts/agency/email/fixtures/northwind-b1-runtime.bundle.json';
-$northstar = $root . '/contracts/agency/whatsapp/fixtures/northstar-demo.bundle.json';
-$packages = $tmp . '/private/agent-packages';
-$plugin = $tmp . '/plugin';
-mkdir($packages . '/email', 0777, true);
-mkdir($packages . '/whatsapp', 0777, true);
-mkdir($plugin . '/contracts/agency/email/fixtures', 0777, true);
-copy($northwind, $packages . '/email/x.bundle.json');
-copy($northstar, $packages . '/whatsapp/y.bundle.json');
-file_put_contents($packages . '/email/broken.bundle.json', '{"schema": ');
-file_put_contents($packages . '/email/notes.txt', 'ignored');
-copy($northwind, $plugin . '/contracts/agency/email/fixtures/heeman.bundle.json'); // stand-in for client data
-copy($northwind, $plugin . '/contracts/agency/email/fixtures/northwind-b1-runtime.bundle.json');
-define('AGENCY_AGENTS_PACKAGES_DIR', $packages);
-define('AGENCY_AGENTS_PLUGIN_DIR', $plugin);
-check(AgentPackageLibrary::starterDirectory() === realpath($packages), 'starter directory from constant');
-$list = AgentPackageLibrary::listPackages();
-$by = [];
-foreach ($list as $p) {
-    $by[$p['source'] . ':' . $p['channel'] . ':' . $p['label']] = $p;
-}
-check(isset($by['starter:email:x'], $by['starter:whatsapp:y'], $by['starter:email:broken']), 'starters discovered per channel');
-check($by['starter:email:x']['meta']['workflows'] === 3 && $by['starter:email:x']['error'] === null, 'email starter meta counts workflows');
-check($by['starter:whatsapp:y']['meta']['workflows'] > 0, 'WhatsApp starter meta counts nodes');
-check($by['starter:email:broken']['error'] === 'Not valid JSON.', 'broken starter flagged');
-check(isset($by['sample:email:northwind-b1-runtime']) && str_starts_with($by['sample:email:northwind-b1-runtime']['path'], realpath($plugin)), 'email sample from plugin dir');
-check(isset($by['sample:whatsapp:northstar-demo']), 'WhatsApp sample from vendored contracts');
-check(!array_filter($list, static fn ($p) => str_contains($p['label'], 'heeman')), 'heeman (client data) excluded from samples');
-check(!array_filter($list, static fn ($p) => $p['public']), 'private packages are not publicly served');
-check(AgentPackageLibrary::findPackage($by['starter:email:x']['id'])['path'] === realpath($packages . '/email/x.bundle.json') && AgentPackageLibrary::findPackage('0000000000000000') === null, 'findPackage by id');
+// Starter bundles are one-time features (email-automation, whatsapp-automation); premium clients do not carry them.
+if (is_dir($root . '/modules/email-automation') && is_dir($root . '/modules/whatsapp-automation') && is_file($root . '/contracts/agency/email/fixtures/northwind-b1-runtime.bundle.json')) {
+    $northwind = $root . '/contracts/agency/email/fixtures/northwind-b1-runtime.bundle.json';
+    $northstar = $root . '/contracts/agency/whatsapp/fixtures/northstar-demo.bundle.json';
+    $packages = $tmp . '/private/agent-packages';
+    $plugin = $tmp . '/plugin';
+    mkdir($packages . '/email', 0777, true);
+    mkdir($packages . '/whatsapp', 0777, true);
+    mkdir($plugin . '/contracts/agency/email/fixtures', 0777, true);
+    copy($northwind, $packages . '/email/x.bundle.json');
+    copy($northstar, $packages . '/whatsapp/y.bundle.json');
+    file_put_contents($packages . '/email/broken.bundle.json', '{"schema": ');
+    file_put_contents($packages . '/email/notes.txt', 'ignored');
+    copy($northwind, $plugin . '/contracts/agency/email/fixtures/heeman.bundle.json'); // stand-in for client data
+    copy($northwind, $plugin . '/contracts/agency/email/fixtures/northwind-b1-runtime.bundle.json');
+    define('AGENCY_AGENTS_PACKAGES_DIR', $packages);
+    define('AGENCY_AGENTS_PLUGIN_DIR', $plugin);
+    check(AgentPackageLibrary::starterDirectory() === realpath($packages), 'starter directory from constant');
+    $list = AgentPackageLibrary::listPackages();
+    $by = [];
+    foreach ($list as $p) {
+        $by[$p['source'] . ':' . $p['channel'] . ':' . $p['label']] = $p;
+    }
+    check(isset($by['starter:email:x'], $by['starter:whatsapp:y'], $by['starter:email:broken']), 'starters discovered per channel');
+    check($by['starter:email:x']['meta']['workflows'] === 3 && $by['starter:email:x']['error'] === null, 'email starter meta counts workflows');
+    check($by['starter:whatsapp:y']['meta']['workflows'] > 0, 'WhatsApp starter meta counts nodes');
+    check($by['starter:email:broken']['error'] === 'Not valid JSON.', 'broken starter flagged');
+    check(isset($by['sample:email:northwind-b1-runtime']) && str_starts_with($by['sample:email:northwind-b1-runtime']['path'], realpath($plugin)), 'email sample from plugin dir');
+    check(isset($by['sample:whatsapp:northstar-demo']), 'WhatsApp sample from vendored contracts');
+    check(!array_filter($list, static fn ($p) => str_contains($p['label'], 'heeman')), 'heeman (client data) excluded from samples');
+    check(!array_filter($list, static fn ($p) => $p['public']), 'private packages are not publicly served');
+    check(AgentPackageLibrary::findPackage($by['starter:email:x']['id'])['path'] === realpath($packages . '/email/x.bundle.json') && AgentPackageLibrary::findPackage('0000000000000000') === null, 'findPackage by id');
 
-$decodeError = static function (string $raw, string $channel = 'email'): array {
+    $decodeError = static function (string $raw, string $channel = 'email'): array {
+        try {
+            AgentPackageLibrary::decode($raw, $channel);
+        } catch (AgentPackageValidationError $e) {
+            return $e->errors;
+        }
+        return [];
+    };
+    $e = $decodeError("{\n  \"a\": 1,\n}");
+    check(($e[0]['path'] ?? '') === '$' && str_contains($e[0]['message'], 'JSON syntax error') && str_contains($e[0]['message'], 'line 2') && str_contains($e[0]['message'], 'trailing comma'), 'trailing comma position hint: ' . ($e[0]['message'] ?? ''));
+    $e = $decodeError("{\n \"a\": {\"x\": 1}\n \"b\": 2\n}");
+    check(str_contains($e[0]['message'] ?? '', 'missing comma'), 'missing comma hint: ' . ($e[0]['message'] ?? ''));
+    $e = $decodeError("{\"a\": [1, 2}");
+    check(str_contains($e[0]['message'] ?? '', 'line 1, column'), 'mismatched bracket position: ' . ($e[0]['message'] ?? ''));
+    $e = $decodeError('{"a": "unterminated');
+    check(str_contains($e[0]['message'] ?? '', 'unterminated string'), 'unterminated string hint');
+    check(str_contains($decodeError('[1,2]')[0]['message'] ?? '', 'top level must be a JSON object'), 'top-level list rejected');
+    check(str_contains($decodeError(str_repeat(' ', 2000001) . '{}', 'whatsapp')[0]['message'] ?? '', 'larger than 2 MB'), 'size limit per channel');
+    check(AgentPackageLibrary::decode('{"ok": true}', 'email') === ['ok' => true], 'valid JSON decodes');
+
+    check(AgentPackageLibrary::whatsappBundleErrors([])[0]['message'] === 'The WhatsApp automation module is not loaded on this site.', 'WhatsApp errors without module');
+    require $root . '/modules/whatsapp-automation/src/whatsapp-chatbot-workflow-engine.php';
+    $wa = json_decode((string) file_get_contents($northstar), true);
+    check(AgentPackageLibrary::whatsappBundleErrors($wa) === [], 'valid WhatsApp fixture has no errors');
+    $broken = $wa;
+    $broken['graph']['entry'] = 'missing_step';
+    $nextIndex = null;
+    foreach ($broken['graph']['nodes'] as $i => $node) {
+        if (isset($node['next'])) {
+            $broken['graph']['nodes'][$i]['next'] = 'nowhere';
+            $nextIndex = $i;
+            break;
+        }
+    }
+    $paths = array_column(AgentPackageLibrary::whatsappBundleErrors($broken), 'path');
+    check(in_array('graph.entry', $paths, true) && in_array("graph.nodes[$nextIndex].next", $paths, true) && end($paths) === '$', 'WhatsApp path errors: ' . implode(', ', $paths));
+    $broken2 = $wa;
+    $broken2['graph']['max_auto_steps'] = 99;
+    $broken2['profile']['default_language'] = 'fr';
+    $paths2 = array_column(AgentPackageLibrary::whatsappBundleErrors($broken2), 'path');
+    check(in_array('graph.max_auto_steps', $paths2, true) && in_array('profile.default_language', $paths2, true), 'WhatsApp scalar path errors');
+
+    check(AgentPackageLibrary::emailBundleErrors([])[0]['path'] === '$', 'email errors without module');
+    require $root . '/modules/email-automation/src/email-workflow-package-validation.php';
+    $email = json_decode((string) file_get_contents($northwind), true);
+    check(AgentPackageLibrary::emailBundleErrors($email) === [], 'valid email fixture has no errors');
+    $brokenEmail = $email;
+    $brokenEmail['workflows'][1]['start_at'] = 'no_such_step';
+    $emailErrors = AgentPackageLibrary::emailBundleErrors($brokenEmail);
+    check(count($emailErrors) === 1 && str_starts_with($emailErrors[0]['path'], 'workflows[1]') && str_contains($emailErrors[0]['path'], $email['workflows'][1]['workflow_id']), 'email error points at workflows[1]: ' . json_encode($emailErrors));
+    check(AgentPackageLibrary::emailBundleErrors(['schema' => 'other'])[0]['path'] === 'schema', 'email wrong schema path');
+    $badMeta = $email;
+    $badMeta['meta']['package_revision'] = 'nope';
+    check(in_array('meta', array_column(AgentPackageLibrary::emailBundleErrors($badMeta), 'path'), true), 'email bad meta path');
+
+    // End to end through EmailMarketingWorkspaceRepository (option-backed).
+    require $root . '/modules/email-automation/src/email-editor-workspace-repository.php';
+    $store = new InMemoryAgentEventStore();
+    AgentEventRecorder::useStore($store);
+    $imported = AgentPackageLibrary::importStarter($by['starter:email:x']['id'], false);
+    check($imported['version'] === 1 && !empty($imported['document']['flows'] ?? $imported['document']['base']['workflows'] ?? null), 'starter imported as email draft');
+    check(count(array_filter($store->rows, static fn ($r) => $r['type'] === 'package_imported' && $r['agent'] === 'email')) === 1, 'package_imported recorded once (by the email repository)');
+    $err = expect_throws(fn () => AgentPackageLibrary::importBundle('email', $email, false), AgentPackageValidationError::class, 'import without replace keeps the draft');
+    check(str_contains((string) $err?->getMessage(), 'preserved'), 'preserve message');
+    $errs = null;
     try {
-        AgentPackageLibrary::decode($raw, $channel);
+        AgentPackageLibrary::importBundle('email', $brokenEmail, true);
     } catch (AgentPackageValidationError $e) {
-        return $e->errors;
+        $errs = $e->errors;
     }
-    return [];
-};
-$e = $decodeError("{\n  \"a\": 1,\n}");
-check(($e[0]['path'] ?? '') === '$' && str_contains($e[0]['message'], 'JSON syntax error') && str_contains($e[0]['message'], 'line 2') && str_contains($e[0]['message'], 'trailing comma'), 'trailing comma position hint: ' . ($e[0]['message'] ?? ''));
-$e = $decodeError("{\n \"a\": {\"x\": 1}\n \"b\": 2\n}");
-check(str_contains($e[0]['message'] ?? '', 'missing comma'), 'missing comma hint: ' . ($e[0]['message'] ?? ''));
-$e = $decodeError("{\"a\": [1, 2}");
-check(str_contains($e[0]['message'] ?? '', 'line 1, column'), 'mismatched bracket position: ' . ($e[0]['message'] ?? ''));
-$e = $decodeError('{"a": "unterminated');
-check(str_contains($e[0]['message'] ?? '', 'unterminated string'), 'unterminated string hint');
-check(str_contains($decodeError('[1,2]')[0]['message'] ?? '', 'top level must be a JSON object'), 'top-level list rejected');
-check(str_contains($decodeError(str_repeat(' ', 2000001) . '{}', 'whatsapp')[0]['message'] ?? '', 'larger than 2 MB'), 'size limit per channel');
-check(AgentPackageLibrary::decode('{"ok": true}', 'email') === ['ok' => true], 'valid JSON decodes');
-
-check(AgentPackageLibrary::whatsappBundleErrors([])[0]['message'] === 'The WhatsApp automation module is not loaded on this site.', 'WhatsApp errors without module');
-require $root . '/modules/whatsapp-automation/src/whatsapp-chatbot-workflow-engine.php';
-$wa = json_decode((string) file_get_contents($northstar), true);
-check(AgentPackageLibrary::whatsappBundleErrors($wa) === [], 'valid WhatsApp fixture has no errors');
-$broken = $wa;
-$broken['graph']['entry'] = 'missing_step';
-$nextIndex = null;
-foreach ($broken['graph']['nodes'] as $i => $node) {
-    if (isset($node['next'])) {
-        $broken['graph']['nodes'][$i]['next'] = 'nowhere';
-        $nextIndex = $i;
-        break;
+    check(is_array($errs) && str_starts_with($errs[0]['path'], 'workflows[1]'), 'broken bundle import gives path errors');
+    $draft = AgentPackageLibrary::currentDraft('email');
+    check($draft['kind'] === 'agency-email-editor/v1' && $draft['version'] === 1 && json_decode($draft['json'], true)['schema'] === 'agency-email-editor/v1', 'current email draft as JSON');
+    $saved = AgentPackageLibrary::saveRawDraft('email', $draft['json'], '1');
+    check($saved['version'] === 2, 'raw JSON draft saved as a new version');
+    expect_throws(fn () => AgentPackageLibrary::saveRawDraft('email', $draft['json'], '1'), AgentPackageValidationError::class, 'stale version rejected');
+    $e = null;
+    try {
+        AgentPackageLibrary::saveRawDraft('email', '{"schema": "agency-email-editor/v1",}', '2');
+    } catch (AgentPackageValidationError $error) {
+        $e = $error->errors;
     }
+    check(($e[0]['path'] ?? '') === '$' && str_contains($e[0]['message'], 'trailing comma'), 'raw syntax error with hint');
+    $doc = json_decode($draft['json'], true);
+    unset($doc['templates']);
+    $e = null;
+    try {
+        AgentPackageLibrary::saveRawDraft('email', (string) json_encode($doc), '2');
+    } catch (AgentPackageValidationError $error) {
+        $e = $error->errors;
+    }
+    check(in_array('templates', array_column((array) $e, 'path'), true), 'raw draft structural path error');
+    $viaBundle = AgentPackageLibrary::saveRawDraft('email', (string) file_get_contents($northwind), '2');
+    check($viaBundle['version'] === 3, 'raw email bundle JSON imported as draft');
+    check(get_option('agency_email_editor_lock', null) === null, 'editor lock released');
+} else {
+    echo "SKIP: package library checks need the one-time email and WhatsApp modules\n";
 }
-$paths = array_column(AgentPackageLibrary::whatsappBundleErrors($broken), 'path');
-check(in_array('graph.entry', $paths, true) && in_array("graph.nodes[$nextIndex].next", $paths, true) && end($paths) === '$', 'WhatsApp path errors: ' . implode(', ', $paths));
-$broken2 = $wa;
-$broken2['graph']['max_auto_steps'] = 99;
-$broken2['profile']['default_language'] = 'fr';
-$paths2 = array_column(AgentPackageLibrary::whatsappBundleErrors($broken2), 'path');
-check(in_array('graph.max_auto_steps', $paths2, true) && in_array('profile.default_language', $paths2, true), 'WhatsApp scalar path errors');
-
-check(AgentPackageLibrary::emailBundleErrors([])[0]['path'] === '$', 'email errors without module');
-require $root . '/modules/email-automation/src/email-workflow-package-validation.php';
-$email = json_decode((string) file_get_contents($northwind), true);
-check(AgentPackageLibrary::emailBundleErrors($email) === [], 'valid email fixture has no errors');
-$brokenEmail = $email;
-$brokenEmail['workflows'][1]['start_at'] = 'no_such_step';
-$emailErrors = AgentPackageLibrary::emailBundleErrors($brokenEmail);
-check(count($emailErrors) === 1 && str_starts_with($emailErrors[0]['path'], 'workflows[1]') && str_contains($emailErrors[0]['path'], $email['workflows'][1]['workflow_id']), 'email error points at workflows[1]: ' . json_encode($emailErrors));
-check(AgentPackageLibrary::emailBundleErrors(['schema' => 'other'])[0]['path'] === 'schema', 'email wrong schema path');
-$badMeta = $email;
-$badMeta['meta']['package_revision'] = 'nope';
-check(in_array('meta', array_column(AgentPackageLibrary::emailBundleErrors($badMeta), 'path'), true), 'email bad meta path');
-
-// End to end through EmailMarketingWorkspaceRepository (option-backed).
-require $root . '/modules/email-automation/src/email-editor-workspace-repository.php';
-$store = new InMemoryAgentEventStore();
-AgentEventRecorder::useStore($store);
-$imported = AgentPackageLibrary::importStarter($by['starter:email:x']['id'], false);
-check($imported['version'] === 1 && !empty($imported['document']['flows'] ?? $imported['document']['base']['workflows'] ?? null), 'starter imported as email draft');
-check(count(array_filter($store->rows, static fn ($r) => $r['type'] === 'package_imported' && $r['agent'] === 'email')) === 1, 'package_imported recorded once (by the email repository)');
-$err = expect_throws(fn () => AgentPackageLibrary::importBundle('email', $email, false), AgentPackageValidationError::class, 'import without replace keeps the draft');
-check(str_contains((string) $err?->getMessage(), 'preserved'), 'preserve message');
-$errs = null;
-try {
-    AgentPackageLibrary::importBundle('email', $brokenEmail, true);
-} catch (AgentPackageValidationError $e) {
-    $errs = $e->errors;
-}
-check(is_array($errs) && str_starts_with($errs[0]['path'], 'workflows[1]'), 'broken bundle import gives path errors');
-$draft = AgentPackageLibrary::currentDraft('email');
-check($draft['kind'] === 'agency-email-editor/v1' && $draft['version'] === 1 && json_decode($draft['json'], true)['schema'] === 'agency-email-editor/v1', 'current email draft as JSON');
-$saved = AgentPackageLibrary::saveRawDraft('email', $draft['json'], '1');
-check($saved['version'] === 2, 'raw JSON draft saved as a new version');
-expect_throws(fn () => AgentPackageLibrary::saveRawDraft('email', $draft['json'], '1'), AgentPackageValidationError::class, 'stale version rejected');
-$e = null;
-try {
-    AgentPackageLibrary::saveRawDraft('email', '{"schema": "agency-email-editor/v1",}', '2');
-} catch (AgentPackageValidationError $error) {
-    $e = $error->errors;
-}
-check(($e[0]['path'] ?? '') === '$' && str_contains($e[0]['message'], 'trailing comma'), 'raw syntax error with hint');
-$doc = json_decode($draft['json'], true);
-unset($doc['templates']);
-$e = null;
-try {
-    AgentPackageLibrary::saveRawDraft('email', (string) json_encode($doc), '2');
-} catch (AgentPackageValidationError $error) {
-    $e = $error->errors;
-}
-check(in_array('templates', array_column((array) $e, 'path'), true), 'raw draft structural path error');
-$viaBundle = AgentPackageLibrary::saveRawDraft('email', (string) file_get_contents($northwind), '2');
-check($viaBundle['version'] === 3, 'raw email bundle JSON imported as draft');
-check(get_option('agency_email_editor_lock', null) === null, 'editor lock released');
 
 $passed = $GLOBALS['__agents_passed'];
 $failed = $GLOBALS['__agents_failed'];

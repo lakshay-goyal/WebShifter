@@ -273,7 +273,7 @@
     },
     {
       "feature": "whatsapp-automation",
-      "path": "modules/whatsapp-automation/src/approved-whatsapp-template-campaigns.php",
+      "path": "modules/whatsapp-engine/src/approved-whatsapp-template-campaigns.php",
       "purpose": "Validate current Meta-approved text templates, record explicit consent and prepare reviewed campaigns.",
       "symbols": [
         "ApprovedWhatsAppTemplateCampaignManager",
@@ -326,7 +326,7 @@
     },
     {
       "feature": "whatsapp-automation",
-      "path": "modules/whatsapp-automation/src/whatsapp-cloud-api-client.php",
+      "path": "modules/whatsapp-engine/src/whatsapp-cloud-api-client.php",
       "purpose": "Encrypt provider credentials, verify signatures and call the client-owned WhatsApp Cloud API.",
       "symbols": [
         "WhatsAppCloudApiClient",
@@ -342,7 +342,7 @@
     },
     {
       "feature": "whatsapp-automation",
-      "path": "modules/whatsapp-automation/src/whatsapp-conversation-record-repository.php",
+      "path": "modules/whatsapp-engine/src/whatsapp-conversation-record-repository.php",
       "purpose": "Persist WhatsApp conversations, queued messages, workflow revisions and interaction records transactionally.",
       "symbols": [
         "WhatsAppConversationRecordRepository",
@@ -360,7 +360,7 @@
     },
     {
       "feature": "whatsapp-automation",
-      "path": "modules/whatsapp-automation/src/whatsapp-workflow-and-inbox-dashboard.php",
+      "path": "modules/whatsapp-engine/src/whatsapp-connection-and-inbox-dashboard.php",
       "purpose": "Register and render the WordPress chatbot editor, connection setup, conversation inbox and campaign composer.",
       "symbols": [
         "WhatsAppSupportDashboardController",
@@ -377,7 +377,7 @@
     },
     {
       "feature": "whatsapp-automation",
-      "path": "modules/whatsapp-automation/src/whatsapp-workflow-and-message-orchestrator.php",
+      "path": "modules/whatsapp-engine/src/whatsapp-conversation-and-message-orchestrator.php",
       "purpose": "Coordinate chatbot revisions, support interactions, incoming queues, approved campaigns and message dispatch.",
       "symbols": [
         "WhatsAppConversationOrchestrator",
@@ -787,6 +787,54 @@
       "purpose": "Premium Pinterest manifest and entry, using the shared authenticated implementation.",
       "symbols": [
         "PinterestPluginFactory"
+      ]
+    },
+    {
+      "path": "modules/whatsapp-engine/src/whatsapp-engine-wordpress-plugin.php",
+      "feature": "WhatsApp engine",
+      "purpose": "Register Meta verification/webhook routes, initialize WhatsApp storage and schedule queue/retention workers.",
+      "symbols": [
+        "WhatsAppEngineWordPressPlugin"
+      ]
+    },
+    {
+      "path": "modules/whatsapp-engine/src/whatsapp-messaging-primitives.php",
+      "feature": "WhatsApp engine",
+      "purpose": "Tier-neutral clock, runtime settings, Meta webhook parsing, delivery status, redaction, service window, payloads and STOP/START keywords.",
+      "symbols": [
+        "WhatsAppMessagingPrimitives"
+      ]
+    },
+    {
+      "path": "modules/whatsapp-engine/src/whatsapp-conversation-responder.php",
+      "feature": "WhatsApp engine",
+      "purpose": "Interface the one-time chatbot implements to answer conversations through published flows.",
+      "symbols": [
+        "WhatsAppConversationResponder"
+      ]
+    },
+    {
+      "path": "modules/whatsapp-automation/src/whatsapp-chatbot-conversation-responder.php",
+      "feature": "WhatsApp chatbot",
+      "purpose": "Advance engine conversations through the published chatbot flow with order lookups and idle expiry.",
+      "symbols": [
+        "WhatsAppChatbotConversationResponder"
+      ]
+    },
+    {
+      "path": "modules/whatsapp-automation/src/whatsapp-chatbot-flow-builder-dashboard.php",
+      "feature": "WhatsApp chatbot",
+      "purpose": "Flow builder card on Tools -> WhatsApp Support: editor assets, bundle import, draft save and publish.",
+      "symbols": [
+        "WhatsAppChatbotFlowBuilderDashboard"
+      ]
+    },
+    {
+      "path": "modules/marketing-data/src/email-customer-signals.php",
+      "feature": "Marketing history",
+      "purpose": "Tier-neutral email consent, suppression, cart/checkout activity and order-time signals with storefront capture when email-automation is absent.",
+      "symbols": [
+        "EmailCustomerSignals"
       ]
     }
   ]

@@ -21,7 +21,9 @@ flowchart LR
 ## Source locations
 
 - Shopify: `apps/admin/app/features/whatsapp-agent-premium/`, admin URL
-  `/app/whatsapp-premium`, feed `/api/whatsapp-premium-feed`.
+  `/app/whatsapp-premium`, feed `/api/whatsapp-premium-feed`. It builds only on the tier-neutral
+  `features/whatsapp-engine/` (connection, inbox at `/app/whatsapp-inbox`, Cloud API, approved-template campaigns,
+  worker); the one-time chatbot (`features/whatsapp-support/`) is absent from premium clients.
 - WordPress: `modules/whatsapp-agent-premium/`, Tools → WhatsApp Premium,
   feed `/wp-json/agency-whatsapp-premium/v1/feed`.
 - Python: `data_sources/premium_plugin_feed.py`, registered source kind

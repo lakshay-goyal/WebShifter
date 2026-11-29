@@ -15,7 +15,7 @@ import {
 import {
   WhatsAppConversationRecordRepository,
   type WhatsAppConversationRecordStorage,
-} from "../../apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server";
+} from "../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server";
 import {
   saveWhatsAppWorkflowDraft,
   publishSavedWhatsAppWorkflowDraft,
@@ -39,8 +39,8 @@ import {
   compareWhatsAppSecretsInConstantTime,
   type WhatsAppCloudApiCredentials,
   type WhatsAppBusinessAccountConnection,
-} from "../../apps/admin/app/features/whatsapp-support/whatsapp-cloud-api-client.server";
-import { createVerifiedWhatsAppWebhookRouteHandlers } from "../../apps/admin/app/features/whatsapp-support/whatsapp-webhook-request-handlers.server";
+} from "../../apps/admin/app/features/whatsapp-engine/whatsapp-cloud-api-client.server";
+import { createVerifiedWhatsAppWebhookRouteHandlers } from "../../apps/admin/app/features/whatsapp-engine/whatsapp-webhook-request-handlers.server";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 
 process.env.WHATSAPP_ENCRYPTION_KEY = Buffer.alloc(32, 11).toString("base64");
@@ -1004,7 +1004,7 @@ test("approved campaigns require consent and review, can send templates after th
     recordWhatsAppMarketingConsent: recordConsent,
     createApprovedWhatsAppCampaignReview: reviewCampaign,
     compileApprovedWhatsAppTextTemplate: compileTemplate,
-  } = await import("../../apps/admin/app/features/whatsapp-support/approved-whatsapp-template-campaigns.server");
+  } = await import("../../apps/admin/app/features/whatsapp-engine/approved-whatsapp-template-campaigns.server");
   const { queueReviewedWhatsAppTemplateCampaign: queueCampaign } =
     await import("../../apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server");
   const { sql, store } = database();

@@ -8,7 +8,7 @@
   "type": "mu-plugin",
   "entry": "agency-agents.php",
   "requires": ["core"],
-  "recommends": ["marketing-data", "email-automation", "whatsapp-automation", "pinterest-agent"],
+  "recommends": ["marketing-data", "whatsapp-engine", "pinterest-engine"],
   "conflicts": [],
   "requiresPlugins": [],
   "composer": [],

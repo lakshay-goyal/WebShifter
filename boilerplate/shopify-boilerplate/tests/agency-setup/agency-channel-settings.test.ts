@@ -4,7 +4,7 @@ import { OTHER_KEY, TEST_KEY, cleanTables, db, removeTestDatabase } from "./agen
 
 const E = await import("../../apps/admin/app/lib/agency-secret-encryption.server");
 const C = await import("../../apps/admin/app/features/agency-setup/agency-channel-settings.server");
-const R = await import("../../apps/admin/app/features/email-marketing/email-runtime-settings.server");
+const R = await import("../../apps/admin/app/features/email-engine/email-runtime-settings.server");
 
 const alpha = "alpha.myshopify.com";
 const beta = "beta.myshopify.com";

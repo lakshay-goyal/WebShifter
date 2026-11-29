@@ -1,6 +1,6 @@
 {
   "platform": "Shopify",
-  "updated": "2026-11-22",
+  "updated": "2026-11-29",
   "files": [
     {
       "feature": "repository overview",
@@ -110,8 +110,8 @@
       ]
     },
     {
-      "feature": "email-marketing",
-      "path": "apps/admin/app/features/email-marketing/email-sender-and-delivery-settings.ts",
+      "feature": "email engine",
+      "path": "apps/admin/app/features/email-engine/email-sender-and-delivery-settings.ts",
       "purpose": "Validate sender identity, postal address, reply-to settings and recovery inactivity limits.",
       "symbols": [
         "createEmptyEmailSenderSettings",
@@ -328,8 +328,8 @@
       ]
     },
     {
-      "feature": "whatsapp-support",
-      "path": "apps/admin/app/features/whatsapp-support/approved-whatsapp-template-campaigns.server.ts",
+      "feature": "whatsapp engine",
+      "path": "apps/admin/app/features/whatsapp-engine/approved-whatsapp-template-campaigns.server.ts",
       "purpose": "Validate current Meta-approved text templates, record explicit consent and prepare reviewed campaigns.",
       "symbols": [
         "compileApprovedWhatsAppTextTemplate",
@@ -338,8 +338,8 @@
       ]
     },
     {
-      "feature": "whatsapp-support",
-      "path": "apps/admin/app/features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server.ts",
+      "feature": "whatsapp engine",
+      "path": "apps/admin/app/features/whatsapp-engine/whatsapp-app-uninstall-and-data-erasure.server.ts",
       "purpose": "Disable WhatsApp after app uninstall and erase shop-scoped WhatsApp records after redaction.",
       "symbols": [
         "disableWhatsAppOnShopifyAppUninstall",
@@ -371,8 +371,8 @@
       ]
     },
     {
-      "feature": "whatsapp-support",
-      "path": "apps/admin/app/features/whatsapp-support/whatsapp-cloud-api-client.server.ts",
+      "feature": "whatsapp engine",
+      "path": "apps/admin/app/features/whatsapp-engine/whatsapp-cloud-api-client.server.ts",
       "purpose": "Encrypt provider credentials, verify signatures and call the client-owned WhatsApp Cloud API.",
       "symbols": [
         "encryptWhatsAppCloudApiCredentials",
@@ -388,8 +388,8 @@
       ]
     },
     {
-      "feature": "whatsapp-support",
-      "path": "apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server.ts",
+      "feature": "whatsapp engine",
+      "path": "apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server.ts",
       "purpose": "Persist WhatsApp conversations, queued messages, workflow revisions and interaction records transactionally.",
       "symbols": [
         "WhatsAppConversationRecordRepository",
@@ -416,8 +416,8 @@
       ]
     },
     {
-      "feature": "whatsapp-support",
-      "path": "apps/admin/app/features/whatsapp-support/whatsapp-webhook-request-handlers.server.ts",
+      "feature": "whatsapp engine",
+      "path": "apps/admin/app/features/whatsapp-engine/whatsapp-webhook-request-handlers.server.ts",
       "purpose": "Verify tenant-scoped Meta challenge/signature requests before queueing webhook events.",
       "symbols": [
         "createVerifiedWhatsAppWebhookRouteHandlers"
@@ -648,6 +648,53 @@
       "purpose": "Premium descriptor and authenticated, opted-in recurring reviews and due-worker boundary.",
       "symbols": [
         "runPinterestPremiumScheduledWorker"
+      ]
+    },
+    {
+      "feature": "plugin tiers",
+      "path": "apps/admin/app/lib/optional-plugin-hooks.server.ts",
+      "purpose": "Optional hooks through which shared code reaches one-time (one-time-plugin-integration.server.ts) and premium (premium-lifecycle-integration.server.ts) plugins; absent plugins are no-ops.",
+      "symbols": [
+        "listOptionalPluginHooks",
+        "runOptionalPluginLifecycleHook",
+        "registerOptionalPluginLifecycleHooks"
+      ]
+    },
+    {
+      "feature": "plugin tiers",
+      "path": "tests/plugin-dashboard/tier-boundaries.test.ts",
+      "purpose": "Static import scan: engines, premium and shared code never import one-time code; prune lists stay consistent with the import graph.",
+      "symbols": []
+    },
+    {
+      "feature": "email engine",
+      "path": "apps/admin/app/features/email-engine",
+      "purpose": "Tier-neutral email settings, Resend credentials, signed storefront requests and the verified storefront event contract.",
+      "symbols": []
+    },
+    {
+      "feature": "whatsapp engine",
+      "path": "apps/admin/app/features/whatsapp-engine",
+      "purpose": "Tier-neutral WhatsApp connection, verified webhook, STOP/START, inbox, Cloud API, campaigns and worker (/app/whatsapp-inbox).",
+      "symbols": [
+        "WhatsAppConversationAutomation"
+      ]
+    },
+    {
+      "feature": "pinterest engine",
+      "path": "apps/admin/app/features/pinterest-engine",
+      "purpose": "Tier-neutral Pinterest connection, workspace, catalog feed, product events and profile-parameterized dashboard.",
+      "symbols": [
+        "pinterestProfileForClient",
+        "createPinterestDashboardHandlers"
+      ]
+    },
+    {
+      "feature": "agent packages",
+      "path": "apps/admin/app/features/agency-setup/agent-package-kinds.server.ts",
+      "purpose": "Contract for package kinds contributed by one-time plugins to /app/agent-packages.",
+      "symbols": [
+        "AgentPackageKindProvider"
       ]
     }
   ]

@@ -5,11 +5,11 @@ import {
   requireSameOriginMarketingFormPost,
 } from "../features/marketing-history/marketing-dashboard-permissions.server";
 import { requireSettingsOwner } from "../lib/settings.server";
-import { WhatsAppConversationRecordRepository } from "../features/whatsapp-support/whatsapp-conversation-record-repository.server";
+import { WhatsAppConversationRecordRepository } from "../features/whatsapp-engine/whatsapp-conversation-record-repository.server";
 import type {
   WhatsAppSupportConversation,
   WhatsAppConversationMessage,
-} from "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server";
+} from "../features/whatsapp-engine/whatsapp-conversation-and-message-orchestration.server";
 export async function loader({ request }: LoaderFunctionArgs) {
   const { session } = await authenticate.admin(request);
   await requireAuthorizedMarketingDashboardAccess(session);

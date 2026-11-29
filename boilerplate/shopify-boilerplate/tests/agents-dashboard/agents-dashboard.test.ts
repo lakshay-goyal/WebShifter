@@ -56,7 +56,7 @@ const { saveAgencyChannelSettings } = await import(
   "../../apps/admin/app/features/agency-setup/agency-channel-settings.server"
 );
 const { WhatsAppConversationRecordRepository } = await import(
-  "../../apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server"
+  "../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server"
 );
 const { default: db } = await import("../../apps/admin/app/db.server");
 

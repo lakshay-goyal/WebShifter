@@ -7,6 +7,8 @@ Start with [the repository guide](../START_HERE.md), then find the owning featur
 | Kind | Convention | Example |
 | --- | --- | --- |
 | Feature folder | Business capability in kebab-case | `email-marketing`, `whatsapp-support` |
+| Tier-neutral engine folder | Channel + `-engine`; never imports a plugin folder | `whatsapp-engine`, `pinterest-engine` |
+| Premium plugin folder | Plugin + `-premium`; imports engines only | `whatsapp-agent-premium` |
 | Implementation file | Domain + responsibility in kebab-case | `incoming-email-query-capture.server.ts` |
 | React page component | Screen purpose in PascalCase | `MarketingHistoryDashboardPage.tsx` |
 | Server-only TypeScript | Explicit responsibility + `.server.ts` | `shopify-customer-summary-synchronization.server.ts` |

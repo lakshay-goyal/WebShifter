@@ -3,7 +3,7 @@ import db from "../../db.server";
 import { MarketingHistoryRecordRepository } from "./marketing-history-record-repository.server";
 import { EmailMessageHistoryLedger } from "./email-message-history-ledger.server";
 import { retrieveNextPendingIncomingEmailBody } from "./incoming-email-query-capture.server";
-import { getEmailDeliveryCredentials } from "../email-marketing/email-runtime-settings.server";
+import { getEmailDeliveryCredentials } from "../email-engine/email-runtime-settings.server";
 import { saveAndVerifyShopifyCustomerMarketingSummary } from "./shopify-customer-summary-synchronization.server";
 export async function runMarketingHistoryRetentionAndSynchronization(
   shop: string,

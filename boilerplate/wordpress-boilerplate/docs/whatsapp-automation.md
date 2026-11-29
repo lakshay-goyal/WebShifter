@@ -1,6 +1,6 @@
 # Client-owned WhatsApp support
 
-The optional whatsapp-automation service module adds **Tools → WhatsApp Support**, a Cloud API connection, editable visual workflows and a support inbox. It works with plain WordPress and WooCommerce without relying on WooCommerce order APIs. It is selected through the agency module loader, not a WordPress.org plugin installation.
+The one-time whatsapp-automation module adds editable visual chatbot workflows to **Tools → WhatsApp Support**. The Cloud API connection, webhook, opt-out and support inbox come from the tier-neutral `whatsapp-engine` it requires (premium clients get the engine without the flow builder). It works with plain WordPress and WooCommerce without relying on WooCommerce order APIs. It is selected through the agency module loader, not a WordPress.org plugin installation.
 
 ## Select for a client
 
