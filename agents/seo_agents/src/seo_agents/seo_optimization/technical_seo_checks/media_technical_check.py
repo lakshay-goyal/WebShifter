@@ -1,4 +1,5 @@
-"""Check 6 (deterministic): image width/height, lazy-loading above the fold, weight/format/overserving."""
+"""Check 6 (deterministic): image width/height, lazy-loading above the fold, weight/overserving (the WebP/AVIF format
+rule is ModernImageFormatCheck, modern_image_format_check.py)."""
 
 from __future__ import annotations
 
@@ -136,11 +137,10 @@ def per_image_changes(ctx):
         size = image.get('transfer_bytes') or image.get('size_bytes')
         ratio_1x = round(natural[0] / rendered[0], 2) if positive_dims(natural) and positive_dims(rendered) else None
         ratio_2x = round(ratio_1x / 2, 2) if ratio_1x else None
-        fmt = (image.get('format') or '').lower()
-        if (size and size > 200_000) or (ratio_2x and ratio_2x > 1.5) or (fmt in ('png', 'jpg', 'jpeg', 'gif') and not image.get('srcset')):
-            heavy.append({'src': image['src'], 'bytes': size, 'format': fmt or None, 'natural': natural or None, 'rendered': rendered or None,
+        if (size and size > 200_000) or (ratio_2x and ratio_2x > 1.5):  # the format rule is ModernImageFormatCheck's
+            heavy.append({'src': image['src'], 'bytes': size, 'natural': natural or None, 'rendered': rendered or None,
                           'overserve_1x': ratio_1x, 'overserve_2x_dpr': ratio_2x,
-                          'suggest': {'max_width': int(rendered[0] * 2) if rendered else None, 'format': 'webp/avif',
+                          'suggest': {'max_width': int(rendered[0] * 2) if rendered else None,
                                       'srcset': not image.get('srcset')}})
     return changes, heavy
 
@@ -214,13 +214,13 @@ def check_media_technical(ctx, prior=None, writer=None):
     alt_and_filename_advice(ctx, images, advice)
     if heavy:
         advice.append(change_operations.advice(ctx, 'media_technical', 'images.weight',
-                                 f'{len(heavy)} image(s) are heavier than displayed: resize to ~2x the rendered width, serve WebP/AVIF '
+                                 f'{len(heavy)} image(s) are heavier than displayed: resize to ~2x the rendered width '
                                  'and add srcset/sizes (ratios measured at 1x and 2x DPR).', impact='medium', evidence=heavy))
     return check_result(data={'heavy_images': heavy, 'lcp_image': (lcp or {}).get('src')}, changes=changes, advice=advice)
 
 
 class MediaTechnicalCheck(BaseSeoCheck):
-    """Check: Image width/height, lazy-loading above the fold, weight/format/overserving (deterministic)."""
+    """Check: Image width/height, lazy-loading above the fold, weight/overserving (deterministic)."""
 
     name = 'media_technical'
     skill = 'media-technical'

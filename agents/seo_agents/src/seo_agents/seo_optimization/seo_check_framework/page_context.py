@@ -8,7 +8,7 @@ A PageContext joins two things:
 and answers the questions several checks ask, so no check digs through raw dicts for them:
 
     earlier results   earlier_result(name), earlier_result_data(name), intent(), page_plan(), page_plan_finished(),
-                      keyword_placement_measurements() (the 'keyword_plan' CHECK result), fields_changed_by(name),
+                      keyword_placement_measurements() (the page plan's data['placement']), fields_changed_by(name),
                       errors_of_failed_checks()
     keywords          keyword_research_plan() (the researched plan from keywords/keyword_map.json, a FACT),
                       researched_plan_with_primary_keyword(), target_keywords(), primary_keyword_intent_first(),
@@ -29,7 +29,7 @@ Every check's module-level function starts with `ctx = PageContext.of(ctx, prior
 test hands it as well as a PageContext.
 
 Two "keyword plans" exist and are kept apart by name: keyword_research_plan() is the researched plan (a fact from step
-4); keyword_placement_measurements() is the data of the KeywordPlacementCheck, whose check name is 'keyword_plan'.
+4); keyword_placement_measurements() is what the page plan check measured on the page today (data['placement']).
 The primary keyword is read two ways on purpose (both kept from the checks that use them): head_hygiene asks the
 intent check first, the article planner asks the researched plan first.
 """
@@ -70,7 +70,12 @@ class PageTypeRule:
 
 PAGE_TYPE_RULES_IN_PRIORITY_ORDER = (
     PageTypeRule('home', matches=lambda page, url: page['is_home']),
-    PageTypeRule('article', matches=lambda page, url: re.search(r'/(?:blog|posts?|articles?|news)/[^/]+', url)),
+    # C6: a product / collection detail page (URL with a handle, or the exploration template names it)
+    PageTypeRule('product', matches=lambda page, url: (re.search(r'/products/[^/?#]+', url)
+                                                         or re.search(r'product\.tsx|single-product', str(page.get('template') or '')))),
+    PageTypeRule('collection', matches=lambda page, url: (re.search(r'/(?:collections|product-category|category)/[^/?#]+', url)
+                                                            or re.search(r'collection\.tsx|taxonomy-product_cat', str(page.get('template') or '')))),
+    PageTypeRule('article',matches=lambda page, url: re.search(r'/(?:blog|posts?|articles?|news)/[^/]+', url)),
     PageTypeRule('about', matches=lambda page, url: re.search(r'/about', url)),
     PageTypeRule('contact', matches=lambda page, url: re.search(r'/contact', url)),
     PageTypeRule('collection', matches=lambda page, url: re.search(r'/(?:blog|posts|projects|work|bookshelf|shop|products)/?$', url)),
@@ -212,9 +217,10 @@ class PageContext(Mapping):
         return self.earlier_result('page_plan').get('status') == 'done'
 
     def keyword_placement_measurements(self):
-        """The KeywordPlacementCheck's data (check name 'keyword_plan'): where the keywords appear today, questions
-        answered today, stuffing ({} when missing). Not the researched plan: see keyword_research_plan()."""
-        return self.earlier_result_data('keyword_plan')
+        """The keyword placement measurement the page plan check stored as data['placement']
+        (on_page_seo_checks/keyword_placement.py): where the keywords appear today, questions answered today, stuffing
+        ({} when missing). Not the researched plan: see keyword_research_plan()."""
+        return self.earlier_result_data('page_plan').get('placement') or {}
 
     def fields_changed_by(self, check_name):
         """The `field` of every change an earlier check proposed."""
@@ -275,7 +281,7 @@ class PageContext(Mapping):
         return found if found in CONTENT_SITE_TYPES and guess in ('other', None) else (guess or found or 'other')
 
     def page_type(self):
-        """home | article | about | contact | collection | other, or the intent check's own answer when it is one of
+        """home | product | collection | article | about | contact | other, or the intent check's own answer when it is one of
         CONTENT_PAGE_TYPES. The URL rules are PAGE_TYPE_RULES_IN_PRIORITY_ORDER; no match -> 'other'."""
         found = self.intent().get('page_type')
         if found in CONTENT_PAGE_TYPES:

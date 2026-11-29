@@ -9,10 +9,12 @@ that first use. No configured provider is not an error: the run is DEGRADED and 
 
 from __future__ import annotations
 
+from seo_agents.keyword_research.keyword_research_settings import market_for_reports
 from seo_agents.keyword_research.keyword_text_normalization import host_without_www_or_none
 from seo_agents.shared.errors.error_reporting import labelled_error
 from seo_agents.shared.workflow_support.step_logger import done, log, start
 from seo_agents.utils.config import setting_int
+from seo_agents.utils.provider_status import degraded_keyword_message, provider_status
 
 
 class LoadPageBriefsNode:
@@ -38,13 +40,19 @@ class LoadPageBriefsNode:
         except Exception as error:  # noqa: BLE001
             providers = []
             warnings.append(labelled_error('provider discovery failed', error))
+        reason = None
         if not providers:
-            banner = ('DEGRADED: no keyword data provider configured (DataForSEO / Google Ads / Search Console). Metrics are '
-                      'unknown; keywords that need data are sent to REVIEW.')
+            reason = degraded_keyword_message(provider_status()) or (
+                'keyword metrics: unavailable (no keyword data provider answered). Run `seo-agents doctor` to check.')
+            banner = 'DEGRADED: ' + reason + ' Keywords that need data are sent to REVIEW.'
             warnings.append(banner)
             log('!' * 20 + ' ' + banner + ' ' + '!' * 20)
-        log(f'keyword research: {len(pages)} pages, origin={origin}, providers={providers or "none"}')
+        # No CLI / caller market: derive it from the client's facts (bootstrap, agency.config, currency, <html lang>).
+        market = state.get('market') or market_for_reports(reports)
+        log(f'keyword research: {len(pages)} pages, origin={origin}, providers={providers or "none"}, '
+            f'market={market.country}/{market.language_code} ({market.market_source})')
         done('keyword research: load exploration JSON', begun)
-        return {'pages': pages, 'origin': origin, 'own_domain': host_without_www_or_none(origin), 'site_packet': packet,
-                'providers': providers, 'warnings': warnings, 'jev_mode': self.components.jev_mode(),
+        return {'market': market, 'pages': pages, 'origin': origin, 'own_domain': host_without_www_or_none(origin), 'site_packet': packet,
+                'providers': providers, 'warnings': warnings, 'metrics_unavailable_reason': reason,
+                'jev_mode': self.components.jev_mode(),
                 'out_dir': out_dir}

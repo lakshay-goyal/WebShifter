@@ -19,6 +19,7 @@ from seo_agents.codebase_exploration.site_model.source_lens.head_field_extractio
 from seo_agents.codebase_exploration.site_model.source_lens.page_expression_resolver import PageExpressionResolver, page_front_matter
 from seo_agents.codebase_exploration.site_model.source_lens.element_edit_references import edit_of
 from seo_agents.shared.exploration_contract.page_field_record import field_record
+from seo_agents.codebase_exploration.site_model.url_manifest import href_flags
 
 HEAD_ELEMENT_TAGS = {'title', 'meta', 'link', 'html', 'base'}
 LINK_COMPONENT_TAGS = {'a', 'Link', 'NuxtLink', 'nuxt-link', 'RouterLink', 'router-link', 'NavLink', 'A', 'Anchor', 'GatsbyLink',
@@ -114,10 +115,18 @@ def extract_page(ctx, page):
     }
 
 
+# Route-module exports that render instead of the page (errors, hydration placeholder): not page content.
+NON_PAGE_ROUTE_EXPORTS = frozenset({'ErrorBoundary', 'HydrateFallback'})
+
+
 def _page_elements_in_composition_order(ctx, page, composition):
-    """Elements of every composed file, scoped to the route's entry component, sorted by (file order, line, col)."""
+    """Elements of every composed file, scoped to the route's entry component, sorted by (file order, line, col).
+
+    ErrorBoundary / HydrateFallback output is dropped except on the not-found page, where it is what renders."""
     order = {file: index for index, file in enumerate(composition)}
-    elements = [e for f in composition for e in ctx.by_file.get(f, [])]
+    keep_error_ui = page.get('kind') == 'not-found'
+    elements = [e for f in composition for e in ctx.by_file.get(f, [])
+                if keep_error_ui or e.get('component_fn') not in NON_PAGE_ROUTE_EXPORTS]
     elements = scope_to_entry(ctx, page, elements)
     elements.sort(key=lambda e: (order[e['file']], e['line'], e['col']))
     return elements
@@ -156,14 +165,63 @@ def _link_records(ctx, resolver, element, composition):
             anchor = field_record(label['literal'], 'source-literal', edit_of(element, attr=label_attr), 0.8)
     records = []
     for href_i, anchor_i in paired(href, anchor):
-        records.append({'href': href_i['value'], 'anchor': anchor_i['value'], 'rel': literal_attr(element, 'rel'),
+        records.append({'href': href_i['value'], 'href_flags': href_flags(href_i['value'], ctx.own_hosts),
+                        'anchor': anchor_i['value'], 'rel': literal_attr(element, 'rel'),
                         'target': literal_attr(element, 'target'), 'section': element['section'],
                         'in_main': element['section'] not in LAYOUT_CHROME_TAGS,
                         'inside_main_landmark': inside_tag(ctx, element, 'main', composition),
                         'kind': classify_href_with_resources(href_i['value'], ctx.own_hosts),
                         'el': element['id'], 'edit': href_i['edit'], 'anchor_edit': anchor_i['edit'], 'method': href_i['method'],
-                        **({'aria_label': literal_attr(element, 'aria-label')} if literal_attr(element, 'aria-label') else {})})
+                        **({'aria_label': literal_attr(element, 'aria-label')} if literal_attr(element, 'aria-label') else {}),
+                        **_extra_name_sources(ctx, resolver, element)})
     return records
+
+
+def _bound_attr_value(resolver, element, name):
+    """An attribute's literal, else its resolved expression value, else a marker for a bound (runtime) value."""
+    attr = element['attrs'].get(name)
+    if not attr:
+        return None
+    if isinstance(attr.get('literal'), str):
+        return attr['literal'].strip() or None
+    resolved = resolver.attr_field(element, name)
+    value = resolved.get('value') if isinstance(resolved, dict) else None
+    if isinstance(value, str) and value.strip():
+        return value.strip()
+    return None if attr.get('flag') else f'{{{name}}}'  # alt={shop.name}: named at runtime
+
+
+def _descendant_image_alts(ctx, resolver, element):
+    """Alt text of images nested inside a link (a logo link's accessible name is its image's alt)."""
+    alts, stack, seen = [], list(ctx.children.get(element['id'], [])), set()
+    while stack:
+        child = stack.pop(0)
+        if child['id'] in seen:
+            continue
+        seen.add(child['id'])
+        if child['tag'] in IMAGE_TAGS or child['tag'].lower() in {'img', 'svg'}:
+            alt = _bound_attr_value(resolver, child, 'alt') or _bound_attr_value(resolver, child, 'aria-label')
+            if alt:
+                alts.append(alt)
+        stack.extend(ctx.children.get(child['id'], []))
+    return alts
+
+
+def _extra_name_sources(ctx, resolver, element):
+    """img alt / title / aria-labelledby contributions to a link's accessible name (beyond its text and aria-label)."""
+    extra = {}
+    alts = _descendant_image_alts(ctx, resolver, element)
+    if alts:
+        extra['img_alt'] = ' '.join(alts)
+    title = _bound_attr_value(resolver, element, 'title')
+    if title:
+        extra['title'] = title
+    labelledby = _bound_attr_value(resolver, element, 'aria-labelledby')
+    if labelledby:
+        extra['aria_labelledby'] = labelledby
+    if not literal_attr(element, 'aria-label') and element['attrs'].get('aria-label'):
+        extra['aria_label'] = _bound_attr_value(resolver, element, 'aria-label')
+    return extra
 
 
 def _image_records(ctx, resolver, element):

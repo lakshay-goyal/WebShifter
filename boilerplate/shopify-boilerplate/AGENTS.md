@@ -56,3 +56,9 @@ When scope includes a WhatsApp chatbot or support inbox, read `docs/whatsapp-run
 - Read `START_HERE.md` and `docs/code-organization-and-naming.md` before changing marketing code. Keep the code map and affected documentation current when moving or renaming a feature.
 - Prefer names that state the domain and action: `recordEmailSnapshotBeforeSending`, `WhatsAppConversationRecordRepository`, and `incoming-email-query-capture.server.ts`. Preserve framework entry names and public provider/storage contracts.
 - Keep generated output and dated evidence separate from editable source; follow the ownership map rather than adding new catch-all utilities.
+
+<!-- skills:begin (install_skills.py) -->
+## Skills
+
+Before a task that matches a skill, read `.agents/skills/<name>/SKILL.md`: `ecom-admin-model`, `ecom-assets`, `ecom-catalog`, `ecom-concept`, `ecom-design`, `ecom-explode`, `ecom-implement`, `ecom-intake`, `ecom-marketplace`, `ecom-mobile`, `ecom-plan`, `ecom-reconcile`, `ecom-release`, `ecom-research`, `ecom-resume`, `ecom-review`, `ecom-scaffold`, `ecom-scope`, `ecom-service`, `ecom-test`, `ecom-verify`, `ecom-visual-qa`, `seo-audit`, `seo-fix`.
+<!-- skills:end -->

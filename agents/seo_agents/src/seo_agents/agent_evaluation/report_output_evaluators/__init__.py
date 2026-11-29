@@ -1,5 +1,5 @@
-"""Deterministic evaluators that read the REPORTS the run wrote under seo_reports/ (exploration, keywords, on-page,
-off-page, bundle).
+"""Deterministic evaluators that read the REPORTS the run wrote under <client>/context/seo/ (exploration, keywords,
+on-page, off-page).
 
 Plain code, no model: exact, free and repeatable. They catch the runs where every step "succeeded" but the result is
 empty, inconsistent, unsafe or wrong. One evaluator class per module, in pipeline order:
@@ -18,8 +18,6 @@ empty, inconsistent, unsafe or wrong. One evaluator class per module, in pipelin
     step 6, off-page
         offpage_safety_gate_evaluator.py                  SAFETY: nothing approved or sent by the pipeline
         offpage_report_integrity_evaluator.py             opportunities deduplicated, in range, backed by evidence
-    step 7, bundle
-        report_bundle_integrity_evaluator.py              the bundle lists what exists, loses nothing, has clean names
     the whole run
         report_secret_and_path_leak_scan_evaluator.py     SAFETY: no credential, no machine-local path is published
         cross_stage_consistency_evaluator.py              the stages describe the same pages and the same site
@@ -55,8 +53,6 @@ from seo_agents.agent_evaluation.report_output_evaluators.onpage_proposal_constr
     OnpageProposalConstraintsEvaluator)
 from seo_agents.agent_evaluation.report_output_evaluators.onpage_report_integrity_evaluator import (
     OnpageReportIntegrityEvaluator)
-from seo_agents.agent_evaluation.report_output_evaluators.report_bundle_integrity_evaluator import (
-    ReportBundleIntegrityEvaluator)
 from seo_agents.agent_evaluation.report_output_evaluators.report_secret_and_path_leak_scan_evaluator import (
     ReportSecretAndPathLeakScanEvaluator)
 
@@ -71,7 +67,6 @@ REPORT_OUTPUT_EVALUATOR_CLASSES = (
     OnpageProposalConstraintsEvaluator,
     OffpageSafetyGateEvaluator,
     OffpageReportIntegrityEvaluator,
-    ReportBundleIntegrityEvaluator,
     ReportSecretAndPathLeakScanEvaluator,
     CrossStageConsistencyEvaluator,
 )

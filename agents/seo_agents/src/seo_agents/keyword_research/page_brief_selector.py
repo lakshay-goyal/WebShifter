@@ -8,13 +8,15 @@ from dataclasses import dataclass
 import re
 
 from seo_agents.keyword_research.keyword_domain_models import PageBrief
+from seo_agents.keyword_research.client_repo_facts import client_repo_facts
 from seo_agents.keyword_research.keyword_text_normalization import host_without_www_or_none
 from seo_agents.exploration_report_reader.brand_and_site_type_detection import TITLE_SPLIT
 from seo_agents.exploration_report_reader.page_context_builder import PageContextBuilder
 from seo_agents.exploration_report_reader.page_brief_and_facts import page_brief
 from seo_agents.exploration_report_reader.exploration_reports_loader import ExplorationReportsLoader
 from seo_agents.exploration_report_reader.page_field_accessors import whitespace_collapsed_text_or_none
-from seo_agents.exploration_report_reader.page_selection import select_page_ids
+from seo_agents.exploration_report_reader.page_selection import keyword_target, select_page_ids
+from seo_agents.shared.exploration_contract.client_facts import has_unresolved_placeholder
 from seo_agents.shared.workflow_support.ordered_rule_chain import first_matching_rule
 
 
@@ -65,8 +67,11 @@ def exploration_terms(ctx, limit=12):
 
 def brief_from_context(ctx, *, page_type=None):
     view = page_brief(ctx)
+    # A title / description that still holds a template placeholder ("Home · {shop.name}") is not the page's real
+    # text: it never reaches the business profiler, the generator or the autocomplete seeds.
+    title, description = (None if has_unresolved_placeholder(view[k]) else view[k] for k in ('title', 'description'))
     return PageBrief(page_id=ctx['page_id'], url=ctx['url'], absolute_url=ctx.get('absolute_url'),
-                     page_type=page_type or site_page_type_from_path(ctx['url']), title=view['title'], description=view['description'],
+                     page_type=page_type or site_page_type_from_path(ctx['url']), title=title, description=description,
                      headings=[h['text'] for h in view['headings'] if h.get('text')], copy=view['copy'],
                      images=view['images'], lang=ctx.get('lang') or 'en', existing_queries=exploration_terms(ctx))
 
@@ -80,24 +85,32 @@ def seed_queries(brief, limit=6):
     out = []
     for seed in seeds:
         text = re.sub(r'\s+', ' ', seed or '').strip().lower()
-        if len(text) > 2 and text not in out:
+        if len(text) > 2 and text not in out and not has_unresolved_placeholder(text):
             out.append(text)
     return out[:limit]
 
 
 def site_packet(reports, contexts, briefs, origin):
-    """Compact site description for generator.profile_business (exploration JSON only, no locators)."""
+    """Compact site description for generator.profile_business (exploration JSON, no locators) plus bounded
+    `client_facts` from the client checkout (config brand names, catalog categories and product titles), because a
+    static crawl of a storefront shell often holds neither the brand nor what is sold."""
     any_ctx = next(iter(contexts.values()), {})
     entity = (reports.exploration or {}).get('entity') or {}
-    return {
+    facts = client_repo_facts(getattr(reports, 'root', None))
+    brands = list(facts.get('brand_names') or [])
+    brands += [b for b in any_ctx.get('brand_candidates') or [] if b.casefold() not in {n.casefold() for n in brands}]
+    packet = {
         'origin': origin, 'domain': host_without_www_or_none(origin),
-        'brand_candidates': any_ctx.get('brand_candidates') or [],
+        'brand_candidates': brands,
         'site_type_guess': any_ctx.get('site_type'),
         'entity': entity if isinstance(entity, dict) else {},
         'site_keyword_candidates': (reports.repo_context.get('summary') or {}).get('primary_keyword_candidates') or [],
         'pages': [{'page_id': b.page_id, 'url': b.url, 'page_type': b.page_type, 'title': b.title,
                    'description': b.description, 'headings': b.headings[:8], 'copy': b.copy[:6]} for b in briefs.values()],
     }
+    if facts:
+        packet['client_facts'] = facts
+    return packet
 
 
 class PageBriefSelector:
@@ -114,7 +127,8 @@ class PageBriefSelector:
         reports = loader.load(reports_dir)
         origin = loader.site_origin(reports, site_url)
         only = set(only or [])
-        ids = select_page_ids(reports, only, limit)
+        # Utility, internal and noindex routes (cart, account, search, design-preview ...) never get keyword work.
+        ids = select_page_ids(reports, only, limit, keep=keyword_target)
         builder = self.page_context_builder
         contexts = {pid: builder.build(reports, pid, origin=origin, site_url=site_url) for pid in ids}
         briefs = {pid: brief_from_context(ctx) for pid, ctx in contexts.items()}

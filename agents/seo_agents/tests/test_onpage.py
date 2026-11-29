@@ -16,7 +16,7 @@ from seo_agents.seo_optimization.content_validation import keyword_density
 from seo_agents.seo_optimization.content_validation import link_and_anchor_checks
 from seo_agents.seo_optimization.content_validation import number_grounding
 from seo_agents.seo_optimization.content_validation import text_tokenization
-from seo_agents.seo_optimization.seo_check_framework.seo_check_factory import SeoCheckFactory
+from seo_agents.seo_optimization.seo_check_framework.seo_check_factory import CHECK_RUN_ORDER, SeoCheckFactory
 from seo_agents.seo_optimization.seo_optimization_workflow import run_seo_optimization
 from seo_agents.seo_optimization.llm_content_writer.content_writer import (ContentWriter, load_onpage_skill_prompt,
                                                                            skill_catalog)
@@ -133,12 +133,13 @@ def all_changes(page):
 
 class OnpageUnitTest(unittest.TestCase):
     def test_check_factory_keeps_the_run_order_and_categories(self):
-        checks = SeoCheckFactory().create_all_in_run_order()
+        checks = SeoCheckFactory(extra_checks=[]).create_all_in_run_order()  # 16 existing + 3 new checks (C2, C3, C5)
         self.assertEqual([check.name for check in checks], [
-            'intent', 'keyword_plan', 'page_plan', 'media_links', 'advice', 'media_technical', 'accessibility',
-            'technical', 'structured_data', 'social_meta', 'fact_check', 'head_hygiene', 'heading_structure',
-            'content_quality', 'link_hygiene', 'indexability', 'hreflang_i18n', 'security', 'performance',
-            'crawlability', 'qa'])
+            'intent', 'page_plan', 'image_alt', 'media_technical', 'image_format', 'technical', 'url_structure',
+            'structured_data', 'head_hygiene',
+            'heading_structure', 'content_quality', 'link_hygiene', 'indexability', 'hreflang_i18n', 'performance',
+            'crawlability', 'hardcoded', 'fact_check', 'qa'])
+        self.assertEqual([check.name for check in checks], list(CHECK_RUN_ORDER))
         self.assertEqual({check.seo_category for check in checks}, {'on_page', 'technical', 'quality_assurance'})
         self.assertEqual(SeoCheckFactory().create('technical').skill, 'technical-onpage')
 
@@ -156,7 +157,7 @@ class OnpageUnitTest(unittest.TestCase):
         self.assertIn('40-60 words', plan)  # limits rendered from content_policy.PAGE_CONTENT_LIMITS (validator uses the same constant)
         self.assertEqual(meta['tier'], 'mid')
         self.assertEqual(load_onpage_skill_prompt('media-links')[1]['tier'], 'small')
-        self.assertEqual(sum(1 for c in checks if c.uses_model), 4)  # 4 model calls per page (was 10)
+        self.assertEqual(sum(1 for c in checks if c.uses_model), 3)  # 3 model calls per page (E-E-A-T advice dropped)
 
     def test_validators(self):
         with self.assertRaises(ValueError):
@@ -339,7 +340,7 @@ class OnpageGoldenTest(unittest.TestCase):
     def test_client_inputs_checklist_and_review_html(self):
         needed = [i['needed'] for i in self.res['inputs']['inputs']]
         self.assertTrue(any('1200x630' in n for n in needed))
-        self.assertTrue(any('years of experience' in n for n in needed))
+        self.assertFalse(any('years of experience' in n for n in needed))  # came from the dropped E-E-A-T advice check
         checklist = self.res['pages'][HOME]['checklist']
         self.assertEqual(checklist['title_tag']['after'], True)  # current title already within limits
         self.assertEqual(checklist['canonical']['after'], 'blocked')

@@ -17,11 +17,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.cms_theme_adapters import ghost_routes, shopify_routes, wordpress_routes
+from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.cms_theme_adapters import ghost_routes, shopify_routes, wordpress_routes, wordpress_site_routes
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.declared_spa_router_adapters import angular_template, spa_routes
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.dynamic_route_instances import data_link_instances
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.route_rows_and_file_routing import file_routes, route_row_record
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.file_system_router_adapters import astro_routes, next_routes, nuxt_routes, remix_routes, sveltekit_routes
+from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.react_router_config_routes import react_router_routes
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.router_less_spa_route_seeds import nav_literal_routes, pathname_routes
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.server_framework_adapters import (django_routes, express_routes, flask_routes, laravel_routes, rails_routes,
                                            razor_routes)
@@ -48,7 +49,8 @@ ROUTE_ADAPTERS_BY_FRAMEWORK = {
     'nuxt': RouteAdapterRegistration(nuxt_routes, emits_data_link_instances=True),
     'sveltekit': RouteAdapterRegistration(sveltekit_routes, emits_data_link_instances=True),
     'astro': RouteAdapterRegistration(astro_routes, emits_data_link_instances=True),
-    'remix': RouteAdapterRegistration(remix_routes, emits_data_link_instances=True),
+    'remix': RouteAdapterRegistration(react_router_routes, emits_data_link_instances=True),
+    'shopify-hydrogen': RouteAdapterRegistration(react_router_routes, emits_data_link_instances=True),
     'gatsby': RouteAdapterRegistration(gatsby_routes, emits_data_link_instances=True),
     'docusaurus': RouteAdapterRegistration(
         lambda f: docs_routes(f) + file_routes(f, 'src/pages/', {'.js', '.jsx', '.tsx', '.md', '.mdx'}, 'docusaurus-pages')),
@@ -102,6 +104,7 @@ class FrameworkRouteAdapterFactory:
 
 SPA_FRAMEWORKS = {'react-spa', 'vue-spa', 'svelte-spa', 'preact-spa', 'angular'}
 NON_PAGE_KINDS = {'gap', 'not-found'}
+WORDPRESS_FRAMEWORKS = {'wordpress-theme', 'wordpress-block-theme'}
 
 
 def _adapter_name(adapter, framework):
@@ -129,12 +132,31 @@ def _site_rows(files, framework, adapter_factory):
     return rows, _adapter_name(adapter, framework)
 
 
+def _selected_sites(fingerprint):
+    """The sites whose routes enter the URL manifest: with a primary-site selection (B2) only the primary root, plus
+    the secondary roots when `--all-sites` is set; without one (hand-built fingerprints) every site."""
+    selection = fingerprint.get('primary_site') or {}
+    sites = fingerprint.get('sites') or []
+    if selection.get('root') is None or not any('role' in site for site in sites):
+        return sites
+    roles = {'primary', 'secondary'} if selection.get('all_sites') else {'primary'}
+    return [site for site in sites if site.get('role') in roles]
+
+
+def _outranked(framework):
+    from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.framework_detection import FRAMEWORKS
+    return set((FRAMEWORKS.get(framework) or {}).get('outranks') or ())
+
+
 def _sites(fingerprint, adapter_factory):
-    """[(root, [framework, ...])]: every supported framework above threshold, per package root; the primary always runs."""
+    """[(root, [framework, ...])]: every supported framework above threshold, per selected package root (B2: the
+    primary site only, unless --all-sites); the primary always runs. A framework the site's primary `outranks`
+    (remix under Hydrogen) is not run twice."""
     primary = fingerprint.get('primary')
     sites = []
-    for site in fingerprint.get('sites') or []:
-        names = [n for n in (site.get('frameworks') or [site.get('primary')]) if adapter_factory.supports(n)]
+    for site in _selected_sites(fingerprint):
+        outranked = _outranked(site.get('primary'))
+        names = [n for n in (site.get('frameworks') or [site.get('primary')]) if adapter_factory.supports(n) and n not in outranked]
         if names:
             sites.append((site.get('root') or '', names))
     if adapter_factory.supports(primary) and not any(primary in names for _, names in sites):
@@ -144,6 +166,30 @@ def _sites(fingerprint, adapter_factory):
     return sites
 
 
+def excluded_site_rows(files, fingerprint, adapter_factory):
+    """Rows of the excluded roots (embedded admin apps, extensions, packages) relabelled kind `non-site-app`, so the
+    URL manifest lists them under notes['excluded'] instead of as pages."""
+    rows = []
+    for site in fingerprint.get('sites') or []:
+        if site.get('role') != 'excluded':
+            continue
+        root = site.get('root') or ''
+        framework = site.get('primary')
+        if not root or not adapter_factory.supports(framework):
+            continue
+        prefix = root + '/'
+        sub = {p[len(prefix):]: t for p, t in files.items() if p.startswith(prefix)}
+        try:
+            site_rows = list(adapter_factory.create(framework)(sub))
+        except Exception:  # an excluded app must never break discovery of the real site
+            continue
+        for item in site_rows:
+            rows.append({**item, 'kind': 'non-site-app', 'original_kind': item.get('kind'), 'site_root': root,
+                         'excluded_reason': site.get('reason'),
+                         'template': prefix + item['template'] if item.get('template') else item.get('template')})
+    return rows
+
+
 def adapter_routes(files, fingerprint, adapter_factory=None):
     """Rows from every detected framework's adapter (per package root in monorepos), de-duplicated.
 
@@ -151,11 +197,21 @@ def adapter_routes(files, fingerprint, adapter_factory=None):
     function and whether it emits data-link instances. Returns (rows, adapter_name). Non-page rows are kept with their kind: `gap` (route the adapter saw but
     could not resolve, e.g. `path: ROUTES[x]`) and `not-found` (catch-all / client-side 404 view)."""
     adapter_factory = adapter_factory or FrameworkRouteAdapterFactory()
-    names, rows = [], []
+    names, rows, wordpress_done = [], [], False
     for root, frameworks in _sites(fingerprint, adapter_factory):
         prefix = root + '/' if root else ''
         sub = {p[len(prefix):]: t for p, t in files.items() if p.startswith(prefix)} if prefix else files
         for framework in frameworks:
+            if framework in WORDPRESS_FRAMEWORKS and adapter_factory.create(framework) is wordpress_routes:
+                # The theme usually lives outside the Bedrock site root (bind-mounted by compose): discover theme
+                # roots repo-wide, once, and keep repo-relative template paths.
+                if not wordpress_done:
+                    wordpress_done = True
+                    site_rows, theme_roots = wordpress_site_routes(files)
+                    if site_rows:
+                        names += [f'wordpress_routes@{r}' if r else 'wordpress_routes' for r in theme_roots] or ['wordpress_routes']
+                    rows += site_rows
+                continue
             site_rows, name = _site_rows(sub, framework, adapter_factory)
             if name and site_rows:
                 names.append(name if not root else f'{name}@{root}')
@@ -165,7 +221,10 @@ def adapter_routes(files, fingerprint, adapter_factory=None):
                             'site_root': root}
                     if item.get('declared_in'):
                         item['declared_in'] = prefix + item['declared_in']
+                    if item.get('layout_files'):
+                        item['layout_files'] = [prefix + f for f in item['layout_files']]
                 rows.append(item)
+    rows += excluded_site_rows(files, fingerprint, adapter_factory)
     seen, unique = set(), []
     for item in rows:
         key = (item['url'], item['template'], item['kind'], item.get('line') if item['kind'] == 'gap' else None)

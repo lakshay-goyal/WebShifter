@@ -45,6 +45,7 @@ class JudgeVerdict:
     issues: list = field(default_factory=list)        # concrete problems the judge saw
     suggestions: list = field(default_factory=list)   # concrete changes to the agent
     attempts: int = 1          # model answers needed (more than 1 = the first answer had the wrong shape)
+    self_graded: bool = False  # the judge is of the same model family as the workers: kept out of the gate
 
 
 def score_for_rating(rating):

@@ -16,7 +16,7 @@ Files and folders, in reading order:
     json_ld_structured_data/       visible page facts -> JSON-LD nodes -> validation rules
     llm_content_writer/            ContentWriter: the skill-guided model writer used by model checks
     new_article_generation/        ArticleGenerationPipeline: competitor research + new blog articles
-    optimization_report_output/    OnpageReportWriter (seo_reports/onpage/) and OnpageReportsGitPublisher
+    optimization_report_output/    OnpageReportWriter (<reports>/onpage/)
 """
 
 from seo_agents.seo_optimization.seo_optimization_workflow import SeoOptimizationWorkflow, build_seo_optimization_graph, run_seo_optimization

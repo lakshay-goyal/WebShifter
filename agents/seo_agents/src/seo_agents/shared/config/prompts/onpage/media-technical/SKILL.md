@@ -1,6 +1,6 @@
 ---
 name: media-technical
-description: Image technical fixes from measured data - width/height, lazy-loading of above-the-fold images, fetchpriority on the LCP image, alt length/duplicates, descriptive file names, weight/format/overserving at 1x and 2x DPR. Deterministic.
+description: Image technical fixes from measured data - width/height, lazy-loading of above-the-fold images, fetchpriority on the LCP image, alt length/duplicates, descriptive file names, weight/overserving at 1x and 2x DPR. Deterministic (WebP/AVIF format: image-format).
 kind: deterministic
 order: 6
 ---
@@ -15,7 +15,7 @@ For images rendered from a data list the change targets the template line once (
 | alt length | alt text <= the ALT_CHARS limit | advice `images.alt_length` (low) |
 | duplicate alt | different images have different alt text | advice `images.alt_duplicate` (low) |
 | file name | file stem is descriptive (not IMG_1234 / DSC / PXL / image1 / screenshot / long hex hash) | advice `images.filename` (low) |
-| weight | transfer <= 200 KB, 2x-DPR overserve <= 1.5, PNG/JPEG has srcset | ONE aggregated advice `images.weight` listing bytes, natural/rendered size and 1x/2x ratios |
+| weight | transfer <= 200 KB, 2x-DPR overserve <= 1.5 (format is the image-format check) | ONE aggregated advice `images.weight` listing bytes, natural/rendered size and 1x/2x ratios |
 
 - LCP image = the image whose full src path (or decoded optimizer `url=` param) appears in `performance.mobile.lcp_element`;
   when the LCP element is not an image, none. Without Lighthouse data: the largest above-the-fold image >= ~200x200.

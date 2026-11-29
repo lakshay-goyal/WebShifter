@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "seo-scorecard.schema.json",
+  "title": "SEO run scorecard (context/seo/runs/<run_id>/scorecard.json)",
+  "description": "Written by seo-agents local at the end of every run. A null number means the run could not measure it; the harness gate (cli.py validate-seo) treats null as failed.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "client": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "platform": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "engine_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "git_head": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "audit",
+        "fix",
+        "recheck",
+        "report"
+      ]
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "compare_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pages_audited": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "images": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "modern": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "modern_share": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "legacy": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          },
+          "required": [
+            "total",
+            "modern",
+            "modern_share",
+            "legacy"
+          ]
+        },
+        "hardcoded": {
+          "type": "object",
+          "properties": {
+            "findings": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "critical": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "prototype_catalog_active": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "by_kind": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "required": [
+            "findings",
+            "critical",
+            "prototype_catalog_active",
+            "by_kind"
+          ]
+        },
+        "performance": {
+          "type": "object",
+          "properties": {
+            "pages_total": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "pages_measured": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "runs_per_page": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "template": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "before": {
+                    "type": "object",
+                    "properties": {
+                      "performance": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "seo": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "additionalProperties": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "after": {
+                    "type": "object",
+                    "properties": {
+                      "performance": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "seo": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "additionalProperties": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "noise": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "noise_before": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "significant": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "url",
+                  "before",
+                  "noise",
+                  "significant"
+                ]
+              }
+            }
+          },
+          "required": [
+            "pages_total",
+            "pages_measured",
+            "runs_per_page",
+            "pages"
+          ]
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "orphans": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "max_click_depth": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "pages_depth_gt_3": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "links_proposed": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "orphans",
+            "max_click_depth",
+            "pages_depth_gt_3"
+          ]
+        },
+        "urls": {
+          "type": "object",
+          "properties": {
+            "violations": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "urls_checked": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "by_rule": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "required": [
+            "violations",
+            "by_rule"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "properties": {
+            "thin_pages": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "generic_titles": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "missing_meta_description": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "thin_pages",
+            "generic_titles",
+            "missing_meta_description"
+          ]
+        },
+        "proposal_constraint_pass_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "images",
+        "hardcoded",
+        "performance",
+        "links",
+        "urls",
+        "content",
+        "proposal_constraint_pass_rate"
+      ]
+    },
+    "fix": {
+      "type": "object",
+      "properties": {
+        "selected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "applied_engine": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "applied_host": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reverted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recheck_pass_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "success_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "acceptance_by_check": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "rate": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "selected",
+        "applied_engine",
+        "applied_host",
+        "failed",
+        "reverted",
+        "recheck_pass_rate",
+        "success_rate",
+        "acceptance_by_check"
+      ]
+    },
+    "process": {
+      "type": "object",
+      "properties": {
+        "seconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "model_rounds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "model_calls": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tokens": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "output": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ]
+        },
+        "cost_usd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tool_failure_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "crashes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tasks_abandoned": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tasks_pending": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tasks_answered": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "seconds",
+        "model_calls",
+        "tokens",
+        "cost_usd",
+        "tool_failure_rate",
+        "crashes"
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "proposal_quality": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "faithfulness": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": []
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "mode",
+    "outcome",
+    "fix",
+    "process"
+  ]
+}

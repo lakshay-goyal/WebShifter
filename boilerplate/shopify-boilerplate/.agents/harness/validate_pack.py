@@ -12,7 +12,8 @@ _budget_spec=_budget_util.spec_from_file_location('harness_context_budget',Path(
 _budget=_budget_util.module_from_spec(_budget_spec);_budget_spec.loader.exec_module(_budget)
 errors+=['context budget: '+e for e in _budget.check(root)[1]]
 skills=sorted((root/'.agents/skills').glob('ecom-*/SKILL.md'))
-for p in skills:
+seo_skills=sorted((root/'.agents/skills').glob('seo-*/SKILL.md'))
+for p in skills+seo_skills:
     data=p.read_text()
     if not data.startswith('---\n'): errors.append(str(p)+': missing frontmatter');continue
     front=data.split('---',2)[1]
@@ -28,6 +29,7 @@ for p in (root/'.agents/harness').rglob('*.json'):
     try: json.loads(p.read_text())
     except ValueError as e: errors.append(str(p)+': '+str(e))
 if len(skills)!=22: errors.append('Expected 22 workflow skills, found '+str(len(skills)))
+if [p.parent.name for p in seo_skills]!=['seo-audit','seo-fix']: errors.append('Expected the seo-audit and seo-fix skills, found '+str([p.parent.name for p in seo_skills]))
 # Boilerplate only: the theme baseline must match the shipped theme so client approvals diff against it.
 project=root/'context/project.json'
 if project.is_file() and str(json.loads(project.read_text()).get('client_id','')).endswith('-template'):
@@ -38,5 +40,5 @@ if project.is_file() and str(json.loads(project.read_text()).get('client_id','')
         drift=dr.theme_diff(root,dr.platform(root))['changed']
         if drift: errors.append('theme baseline is stale ('+str(len(drift))+' files, e.g. '+drift[0]['path']+'); run: python3 .agents/harness/cli.py theme-baseline --write')
     except ValueError as exc: errors.append(str(exc))
-print(json.dumps({'skills':len(skills),'outcome':'failed' if errors else 'passed','errors':errors},indent=2))
+print(json.dumps({'skills':len(skills),'seo_skills':len(seo_skills),'outcome':'failed' if errors else 'passed','errors':errors},indent=2))
 raise SystemExit(bool(errors))

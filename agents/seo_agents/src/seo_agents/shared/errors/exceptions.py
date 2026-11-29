@@ -4,13 +4,11 @@ Each one subclasses the built-in exception the code raised before it existed (Va
 existing `except ValueError` / `except RuntimeError` handlers and messages keep working unchanged.
 """
 
-
-class ConfigurationError(RuntimeError):
-    """A required setting is missing (e.g. GITHUB_TOKEN, OPENROUTER_API_KEY): the operation cannot start."""
+from seo_agents.utils.config import ConfigurationError  # noqa: F401 - defined in utils so setting readers raise it
 
 
 class InvalidInputError(ValueError):
-    """A caller-supplied value (URL, CLI argument, path, branch name, commit SHA, env entry) failed verification."""
+    """A caller-supplied value (CLI argument, path, stage name, branch name) failed verification."""
 
 
 class PreconditionError(RuntimeError):

@@ -21,6 +21,56 @@ will with within without would yes yet you your yours yourself yourselves s t do
 more learn view home true false null undefined div span class classname href src alt img px rem em http https www com
 '''.split())
 
+# Code that leaks into "served text" (PHP docblocks and signatures in WordPress themes, inline JS/CSS) must never become
+# a keyword candidate ('var array', 'static function'). Two word lists: CODE_ONLY_WORDS never occur in a real search
+# phrase, so any n-gram containing one is dropped; CODE_AMBIGUOUS_WORDS are also English ('return', 'public', 'border'),
+# so an n-gram is dropped only when every word in it is one of them ('return array' yes, 'return policy' no).
+CODE_ONLY_WORDS = set('''
+var const elseif endif endforeach endwhile foreach isset unset echo println printf sprintf typeof instanceof async await
+nullable void bool boolean int integer struct enum namespace func fn lambda elif args argv kwargs params props slots
+attrs ctx req res err cb impl init str obj arr val vals tmp len idx rgba rgb hsl hsla webkit moz nowrap px vh vw
+php js jsx tsx css scss stdout stdin npm npx pnpm yarn bun
+'''.split())
+CODE_AMBIGUOUS_WORDS = set('''
+function functions return returns static public private protected class classes array arrays string strings object
+objects interface extends implements switch break continue try catch throw throws abstract include require callback
+method methods param constructor prototype null none width height padding margin absolute relative overflow hidden
+opacity transform transition inline flex align justify auto inherit important
+'''.split())
+CODE_TOKEN = re.compile(
+    r'/\*+|\*+/|//'                                 # comment markers
+    r'|@\w+'                                        # docblock tags (@param, @return)
+    r'|[\w\\$]+(?:->|::)[\w$]+'                     # member and static access (a->b, A::b)
+    r'|\$\w+'                                       # PHP / shell variables
+    r'|[\w$]+\s*\(\s*\)|[\w$]+\('                   # calls and signatures (foo(), foo(x)
+    r'|\b[a-z][a-z0-9]+[A-Z]\w*'                    # camelCase identifiers
+    r'|\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b'          # snake_case / SCREAMING_CASE identifiers
+    r'|\b[a-z-]+\s*:\s*[^;{}\n]+;'                  # CSS declarations (prop: value;)
+)
+CODE_PUNCTUATION = re.compile(r'[;{}]|=>|->|::|\$\w|\(\)|\*/|/\*')
+
+
+def strip_code(text):
+    """Text with code tokens removed; '' when the text is mostly code (a signature or declaration list, not copy)."""
+    if not text:
+        return ''
+    words = len(text.split()) or 1
+    if len(CODE_PUNCTUATION.findall(text)) >= max(2, words * 0.15):
+        return ''
+    return CODE_TOKEN.sub(' ', text)
+
+
+def code_word(word):
+    """True when `word` only exists in code (a reserved word, an abbreviation or a hyphenated CSS property)."""
+    if word in CODE_ONLY_WORDS:
+        return True
+    parts = word.split('-')
+    return len(parts) > 1 and all(p in CODE_ONLY_WORDS or p in CODE_AMBIGUOUS_WORDS for p in parts if p)
+
+
+def code_phrase(gram):
+    return any(code_word(w) for w in gram) or all(w in CODE_AMBIGUOUS_WORDS for w in gram)
+
 
 def casefolded_words_longer_than_one_char(text):
     """Casefolded words (edge quotes/hyphens stripped) longer than one character, in order."""
@@ -34,6 +84,8 @@ def ngrams(words, n):
         if gram[0] in KEYWORD_EXTRACTION_STOPWORDS or gram[-1] in KEYWORD_EXTRACTION_STOPWORDS or any(len(w) < 2 for w in gram):
             continue
         if n == 1 and (gram[0] in KEYWORD_EXTRACTION_STOPWORDS or len(gram[0]) < 3):
+            continue
+        if code_phrase(gram):
             continue
         yield ' '.join(gram)
 
@@ -99,7 +151,7 @@ def extract_keywords(onpage, routes):
             continue  # repository prose (README, CHANGELOG, docs/) is never served content
         if field == 'declared':
             declared.append({'value': text, 'file': location.get('file'), 'line': location.get('line_start')})
-        words = casefolded_words_longer_than_one_char(text)
+        words = casefolded_words_longer_than_one_char(strip_code(text))
         for n in (1, 2, 3):
             for gram in ngrams(words, n):
                 scores[n][gram] += weights.get(field, 1)

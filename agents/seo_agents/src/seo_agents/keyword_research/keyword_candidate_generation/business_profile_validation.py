@@ -1,4 +1,5 @@
 """Validates the model's business profile answer: brand and competitors must be grounded in the site packet.
+The brand may also be "unbranded"; an empty brand defaults to the client-config brand (default_brand()).
 
 validate_business_profile() returns a BusinessProfile or raises ValueError with a message the repair loop sends back
 to the model. Competitor brand labels are added to excluded_terms so candidates never target competitor brands.
@@ -15,6 +16,19 @@ from seo_agents.keyword_research.keyword_candidate_generation.keyword_text_check
 from seo_agents.keyword_research.keyword_candidate_generation.metric_field_guard import metric_errors
 
 BUSINESS_PROFILE_SITE_TYPES = ('personal', 'business', 'ecommerce', 'publisher', 'docs', 'saas', 'other')
+
+
+UNBRANDED = 'unbranded'
+
+
+def default_brand(site_packet):
+    """The brand to use when the answer has none: the first client-config brand name, else UNBRANDED when the packet
+    has no brand candidate either, else None (the model must choose among the candidates)."""
+    site_packet = site_packet or {}
+    configured = ((site_packet.get('client_facts') or {}).get('brand_names') or [])
+    if configured:
+        return configured[0]
+    return None if site_packet.get('brand_candidates') else UNBRANDED
 
 
 def str_list(answer, key, limit=KEYWORD_GENERATION_LIMITS['PROFILE_LIST_MAX']):
@@ -42,7 +56,13 @@ def validate_business_profile(answer, site_packet, market=None):
     text = packet_text(site_packet)
     brand = re.sub(r'\s+', ' ', str(answer.get('brand') or '')).strip()
     if not brand:
-        errors.append('"brand" is required')
+        # No repair loop for a brand the evidence lacks: the client config brand, else 'unbranded' when the packet
+        # names no brand at all. Only a packet with brand candidates still asks the model to pick one.
+        brand = default_brand(site_packet) or ''
+    if not brand:
+        errors.append(f'"brand" is required (one of the packet\'s brand_candidates, or "{UNBRANDED}")')
+    elif brand.casefold() == UNBRANDED:
+        brand = UNBRANDED
     elif brand.casefold() not in text:
         errors.append(f'brand "{brand}" does not appear in the packet; copy it exactly as written there')
     site_type = str(answer.get('site_type') or '').strip().lower()

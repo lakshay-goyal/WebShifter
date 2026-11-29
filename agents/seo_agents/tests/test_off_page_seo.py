@@ -48,8 +48,7 @@ from seo_agents.off_page_seo.outreach_preparation.template_outreach_draft_writer
 from seo_agents.off_page_seo.performance_measurement.off_page_performance_reporter import OffPagePerformanceReporter
 from seo_agents.off_page_seo.publisher_inspection.html_document_parser import parse_html_document
 from seo_agents.off_page_seo.publisher_inspection.publisher_page_signals import publisher_page_signals
-from seo_agents.report_publishing.commit_budget_planner import commit_priority
-from seo_agents.report_publishing.pull_request_body_renderer import summary_markdown
+from seo_agents.shared.report_summary import summary_markdown
 from seo_agents.shared.errors.exceptions import ConfigurationError
 from seo_agents.shared.workflow_support.json_file_cache import JsonFileCache
 
@@ -850,11 +849,9 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(json.loads((self.reports / 'offpage' / 'measurement.json').read_text())['funnel']['placements_verified'], 1)
 
 
-class PublishingTests(unittest.TestCase):
-    def test_ledger_is_always_committed_and_pr_body_says_nothing_was_sent(self):
-        self.assertEqual(commit_priority('seo_reports/offpage/ledger.json'), 0)
-        self.assertEqual(commit_priority('seo_reports/offpage/outreach/opp_1.json'), 1)
-        body = summary_markdown({'seo_reports/offpage/summary.json': '{}', 'seo_reports/offpage/outreach/opp_1.json': '{}'})
+class RunSummaryTests(unittest.TestCase):
+    def test_run_summary_says_nothing_was_sent(self):
+        body = summary_markdown({'offpage/summary.json': '{}', 'offpage/outreach/opp_1.json': '{}'})
         self.assertIn('NOT sent', body)
 
 

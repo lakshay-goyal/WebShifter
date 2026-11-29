@@ -29,7 +29,7 @@ from seo_agents.codebase_exploration.site_model.site_model_settings import resol
 
 def explore_site(repo_path=None, *, site_url=None, render=None, build=None, run_gap_workers=None, output_dir=None,
                  snapshot=None, deterministic=None, measure=None, lighthouse=None, check_links=None,
-                 max_pages=None, workers=None, timeout=30, model_factory=None):
+                 max_pages=None, workers=None, timeout=30, model_factory=None, local_preview=None, start_preview=None):
     """Explore one repository (any framework) and return {'index', 'site', 'pages'}.
 
     site_url  measure a deployed site (no build); render: Playwright desktop+mobile DOM;
@@ -45,7 +45,8 @@ def explore_site(repo_path=None, *, site_url=None, render=None, build=None, run_
     config = resolve_site_model_settings(repo_path, site_url=site_url, render=render, build=build,
                                          run_gap_workers=run_gap_workers, output_dir=output_dir,
                                          deterministic=deterministic, measure=measure, lighthouse=lighthouse,
-                                         check_links=check_links, max_pages=max_pages, workers=workers, timeout=timeout)
+                                         check_links=check_links, max_pages=max_pages, workers=workers, timeout=timeout,
+                                         local_preview=local_preview, start_preview=start_preview)
     return SiteModelWorkflow(config, model_factory=model_factory).run(snapshot=snapshot)
 
 

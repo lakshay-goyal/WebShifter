@@ -16,21 +16,20 @@ Paths are relative to `src/seo_agents/`. `tests/test_import_boundaries.py` enfor
 | shared | `shared/exploration_contract` | standard library only | anything else in `seo_agents` |
 | adapters | `external_service_clients` | `shared/` | any stage package |
 | read side | `exploration_report_reader` | `shared/` | any stage package, clients |
-| step 3 | `codebase_exploration` | clients, `shared/` | every other stage, sandbox, publishing, pipeline |
-| step 4 | `keyword_research` | reader, clients, `shared/` | `seo_optimization`, `codebase_exploration`, sandbox, publishing, pipeline |
-| step 5 | `seo_optimization` | reader, `keyword_research`, clients, `shared/` | `codebase_exploration`, `off_page_seo`, sandbox, publishing, pipeline |
-| step 6 | `off_page_seo` | reader, clients, `shared/` (+ one documented exception below) | `codebase_exploration`, `keyword_research`, `seo_optimization`, sandbox, publishing, pipeline |
-| run logging | `agent_observability` | clients (Langfuse sink, lazily), `shared/` | every stage, reader, sandbox, publishing, pipeline, `main.py`, `agent_evaluation` |
-| step 8 | `agent_evaluation` | reader, clients, `shared/` | every stage, sandbox, publishing, pipeline, `main.py` (and no stage, sandbox or publishing module imports it) |
-| sandbox | `docker_sandbox` | pipeline (entrypoint), `report_publishing`, `codebase_exploration` (step-2 installer), `shared/` | `keyword_research`, `seo_optimization`, reader |
-| publishing | `report_publishing` | `docker_sandbox` (runners), `codebase_exploration` report contracts, `shared/` | `keyword_research`, `seo_optimization`, reader, pipeline |
+| explore | `codebase_exploration` | clients, `shared/` | every other stage, `seo_fix`, pipeline |
+| keywords | `keyword_research` | reader, clients, `shared/` | `seo_optimization`, `codebase_exploration`, `seo_fix`, pipeline |
+| onpage | `seo_optimization` | reader, `keyword_research`, clients, `shared/` | `codebase_exploration`, `off_page_seo`, `seo_fix`, pipeline |
+| offpage | `off_page_seo` | reader, clients, `shared/` (+ one documented exception below) | `codebase_exploration`, `keyword_research`, `seo_optimization`, `seo_fix`, pipeline |
+| run logging | `agent_observability` | clients (Langfuse sink, lazily), `shared/` | every stage, reader, `seo_fix`, pipeline, `main.py`, `agent_evaluation` |
+| evaluate | `agent_evaluation` | reader, clients, `shared/` | every stage, `seo_fix`, pipeline, `main.py` (and no stage imports it) |
+| fix | `seo_fix` | `shared/` | the stages, reader, pipeline |
 | composition root | `seo_pipeline` | every stage (through `SeoStageWorkflowFactory`, lazily) | - |
-| composition root | `main.py` | `docker_sandbox`, `shared/` | every stage, reader, pipeline, publishing |
+| composition root | `main.py` | `seo_pipeline`, `seo_fix`, `agent_observability`, `external_service_clients/llm_providers` (tasks CLI), `shared/`, `utils` | stages and reader directly |
 
-Data flows between stages only through files in `seo_reports/`: step 3 writes them, `exploration_report_reader`
-reads them for steps 4, 5 and 6 (both sides build and read the page field records and the exploration signals through
-`shared/exploration_contract/`, so the vocabulary of those files is declared once), and steps 5 and 6 also read
-`seo_reports/keywords/keyword_map.json` (through the reader's `ExplorationReports.keyword_map`).
+Data flows between stages only through files in `context/seo/`: explore writes them, `exploration_report_reader`
+reads them for keywords, onpage and offpage (both sides build and read the page field records and the exploration signals through
+`shared/exploration_contract/`, so the vocabulary of those files is declared once), and onpage and offpage also read
+`context/seo/keywords/keyword_map.json` (through the reader's `ExplorationReports.keyword_map`).
 
 Documented exception (`ALLOWED` in the test): `off_page_seo/off_page_component_factory.py` lazily imports the content
 studio's keyless `DuckDuckGoWebSearch` (`seo_optimization/new_article_generation/duckduckgo_web_search.py`) instead of
@@ -39,9 +38,8 @@ duplicating it.
 ## Rules inside a stage (enforced)
 
 - `codebase_exploration/source_code_analysis/` is the bottom layer: it never imports `seo_signal_collectors/`,
-  `site_model/`, `live_site_measurement/`, `exploration_report_writers/` or `deprecated_llm_category_extractors/`.
-- `seo_signal_collectors/` and `live_site_measurement/` never import `site_model/`, `exploration_report_writers/` or
-  the deprecated package; `exploration_report_writers/` never imports `seo_signal_collectors/`.
+  `site_model/`, `live_site_measurement/`, or `exploration_report_writers/`.
+- `seo_signal_collectors/` and `live_site_measurement/` never import `site_model/` or `exploration_report_writers/`; `exploration_report_writers/` never imports `seo_signal_collectors/`.
 - `seo_optimization/on_page_seo_checks/` and `technical_seo_checks/` never import `new_article_generation/`.
 - `seo_optimization/` building blocks (`llm_content_writer/`, `content_validation/`, `change_proposals/`,
   `json_ld_structured_data/`) never import `seo_check_framework/`, `new_article_generation/` or
@@ -59,7 +57,7 @@ modules. An exception to a rule would be added as a `(module, imported)` pair to
 
 | Service | Module | Used by |
 | --- | --- | --- |
-| OpenRouter (all LLM calls) | `external_service_clients/openrouter_llm/` (`ChatModelFactory`, `get_chat_model`, tiers, prompt caching, backoff, usage/cost, `ValidatedSkillWriter` repair loop) | `LlmGapResolver`, deprecated category extractors, `KeywordSkillWriter` and `ContentWriter` (both subclass `ValidatedSkillWriter`) |
+| OpenRouter (all LLM calls) | `external_service_clients/openrouter_llm/` (`ChatModelFactory`, `get_chat_model`, tiers, prompt caching, backoff, usage/cost, `ValidatedSkillWriter` repair loop) | `LlmGapResolver`, `KeywordSkillWriter` and `ContentWriter` (both subclass `ValidatedSkillWriter`) |
 | DataForSEO | `external_service_clients/keyword_data_apis/dataforseo_client.py` | `keyword_research/keyword_data_collection/keyword_data_aggregator.py`; new-article SERP lookups (`serp_source.py`) |
 | Google Ads Keyword Planner | `external_service_clients/keyword_data_apis/google_ads_keyword_planner_client.py` | `KeywordDataAggregator` (built by `KeywordDataProviderFactory`) |
 | Google Search Console | `external_service_clients/keyword_data_apis/google_search_console_client.py` | `KeywordDataAggregator` (built by `KeywordDataProviderFactory`) |
@@ -70,9 +68,8 @@ modules. An exception to a rule would be added as a `(module, imported)` pair to
 | TypeSafe Jev | `external_service_clients/typesafe_jev/jev_decision_model_client.py` | `keyword_research/keyword_evaluation/jev_keyword_judge.py` |
 | Langfuse (self-hosted, optional) | `external_service_clients/langfuse_tracing/` (`LangfuseSettings`, `LangfuseClientFactory`, `LangfuseTraceSink`, `LangfuseTraceSinkFactory`, `LangfuseScorePublisher`) | `AgentRunObservability` (trace of the run), `AgentEvaluationWorkflow` (scores) |
 | OpenRouter as LLM judge | `agent_evaluation/llm_judge/llm_judge.py` (`LlmJudge`, through `ChatModelFactory` + `ValidatedSkillWriter`) | the LLM-judge evaluators, `AgentPerformanceAdvisor` |
-| Docker | `docker_sandbox/command_runners/docker_container_command_runner.py` | `main.py` via `CommandRunnerFactory` |
-| git clone / commit / push, GitHub PR | `docker_sandbox/git_repository_cloner.py`, `report_publishing/github_pull_request_publisher.py` | orchestrator step 1, publish phase |
-| git commit / push of `seo_reports/onpage/` (`--publish`) | `seo_optimization/optimization_report_output/onpage_reports_git_publisher.py` | `python -m seo_agents.seo_optimization --publish` only |
+| Shell commands (git 15 s, claude/codex 600 s, typecheck/build 900 s) | `shared/command_runner/local_shell_command_runner.py` (`LocalShellCommandRunner`: timeout, process-group kill, output cap, credential-free env by default) | `seo_pipeline/local_checkout.py` (git), `SeoStageWorkflowFactory` (installer), `seo_fix` |
+| Harness / claude_cli / codex_cli model providers | `external_service_clients/llm_providers/` | `SEO_LLM_PROVIDER` selection for every model call |
 | Served-site HTTP probes (canonical host, robots/sitemap, served files) | `codebase_exploration/live_site_measurement/live_site_probes.py` | site model (`probe_site`, `live_sitemap_urls`) |
 | Served-site HTTP baseline (one URL per isolated worker, redirects recorded) | `codebase_exploration/live_site_measurement/http_probe.py` (`fetch_baseline`) | site model, `live_site_measurement/page_renderer.py`, `live_site_measurement/live_site_probes.py` |
 | Playwright rendering | `codebase_exploration/live_site_measurement/page_renderer.py` | site model |
@@ -88,13 +85,12 @@ modules. An exception to a rule would be added as a `(module, imported)` pair to
 | Search Console page windows | `GoogleSearchConsoleClient.page_totals` | `OffPagePerformanceReporter` |
 | SMTP (opt-in, local CLI only) | `off_page_seo/outreach_ledger/outreach_senders.py` (`SmtpOutreachSender`) | `send --smtp` after the execution gate |
 
-Credentials come from environment variables (loaded from `.env` by `seo_agents/__init__.py`) and are read only
+Credentials come from environment variables (loaded by the CLI from the agent's own `.env`, then `~/.config/seo-agents/.env`, never the client's; importing the package loads nothing) and are read only
 through `utils/env_config.py` (one accessor per credential, read at call time). Every other setting has its value in
 `utils/config.py` and is read through its readers (`setting_text`, `setting_int`, `setting_float`, `setting_flag`,
 `setting_flag_where_empty_means_off`); an environment variable of the same name overrides it. No module outside
 `utils/` calls `os.getenv` / `os.environ.get` / `os.environ[...]` or looks a setting name up in a mapping (enforced
-by `tests/test_layer_responsibilities.py`), with one documented exception: `main.py` `forward_env` copies the host
-environment (credentials and non-empty setting overrides of allowlisted names) into the container. Code that hands
+by `tests/test_layer_responsibilities.py`). Code that hands
 the environment on as a whole (the secret redactor, the credential-free build environment, the local shell runner)
 uses `os.environ` as a mapping and reads no setting from it.
 
@@ -122,8 +118,8 @@ when an argument is omitted. Tests pass fakes, so the suite runs offline.
 | `OffPageSeoWorkflow` | `(*, component_factory=None, strategies=None, now=..., profile_builder=None, report_writer=None, page_client=, web_search=, backlinks=, hunter=, search_console=, analytics=, llm_outreach_writer=, settings=)` | `OffPageComponentFactory()` builds each omitted component lazily; `OpportunityDiscoveryStrategyFactory`, `TargetSiteProfileBuilder()`, `OffPageReportWriter()` |
 
 `keyword_research/keyword_research_protocols.py` defines the Protocols `ResearchToolkit`, `KeywordGenerator` and `KeywordJudge`;
-any object with those methods can be injected. `docker_sandbox/command_runners/command_runner.py` defines the
-`CommandRunner` interface shared by the Docker and local runners.
+any object with those methods can be injected. `shared/command_runner/command_runner.py` defines the
+`CommandRunner` interface that `LocalShellCommandRunner` implements.
 
 ## Recipe: add an on-page or technical check
 

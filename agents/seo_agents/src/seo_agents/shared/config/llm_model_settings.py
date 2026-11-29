@@ -2,7 +2,7 @@
 
 Tiers (the model of each tier is a setting in utils/config.py; an environment variable of the same name overrides it):
 
-    default : OPENROUTER_MODEL          (legacy extractor agents; also the small tier when OPENROUTER_SMALL_MODEL is unset)
+    default : OPENROUTER_MODEL          (also used as the small tier when OPENROUTER_SMALL_MODEL is unset)
     small   : OPENROUTER_SMALL_MODEL    closed-set choices over a small packet
     haiku   : OPENROUTER_HAIKU_MODEL    short multi-hop reading (first escalation of some gap workers)
     mid     : OPENROUTER_MID_MODEL      long coupled output (on-page page plan) and escalation after two validation failures
@@ -11,15 +11,22 @@ Tiers (the model of each tier is a setting in utils/config.py; an environment va
 `AGENT_MODELS` assigns a starting tier (and optional escalation ladder, temperature, self-consistency votes) to every
 agent that calls a model. Agents without an entry here never call a model (they are deterministic code).
 
-The one exception is the evaluation judge (agent_evaluation/llm_judge): it grades the agent, it is not part of it. Every
-judge rubric runs on ONE tier, EvaluationSettings.judge_tier (SEO_EVAL_JUDGE_TIER, default mid), at temperature 0, so it
-has no AGENT_MODELS entries (a second table would be a second place to change the judge model).
+The one exception is the evaluation judge (agent_evaluation/llm_judge): it grades the agent, it is not part of it. It
+has no AGENT_MODELS entry; JUDGE_MODEL below names its own provider and model (SEO_EVAL_JUDGE_PROVIDER /
+SEO_EVAL_JUDGE_MODEL override it) on one tier, EvaluationSettings.judge_tier (SEO_EVAL_JUDGE_TIER, default mid), at
+temperature 0. judge_model_settings(worker_provider) picks a judge from another model family than the workers, so the
+agent never grades its own work; a verdict from the same family is marked self_graded and kept out of the gate.
 """
 
 from __future__ import annotations
 
+import os
+import shutil
+from dataclasses import dataclass
+
 from seo_agents.shared.config.agent_model_settings import AgentModelSettings
 from seo_agents.utils import config
+from seo_agents.utils.env_config import openrouter_api_key
 
 # ---------------------------------------------------------------- tier -> model
 # The configured model of the default tier (OPENROUTER_MODEL in utils/config.py, without an environment override).
@@ -58,9 +65,6 @@ CACHEABLE_PREFIXES = ('anthropic/', 'google/')  # providers that need explicit c
 
 # ---------------------------------------------------------------- per-agent model settings (AgentModelSettings)
 AGENT_MODELS = {
-    # Legacy LLM category extractors (codebase_exploration/deprecated_llm_category_extractors): one agent per category.
-    'legacy_extractor': AgentModelSettings(tier='default'),
-
     # Gap workers (codebase_exploration/llm_gap_resolution): one validated small-model task per attribution gap.
     'gap_worker.attribute-value': AgentModelSettings(tier='small'),
     'gap_worker.explain-computed': AgentModelSettings(tier='small', ladder=('small', 'haiku', 'mid')),
@@ -73,7 +77,6 @@ AGENT_MODELS = {
     'onpage.search-intent': AgentModelSettings(tier='small', temperature=0),
     'onpage.page-plan': AgentModelSettings(tier='mid', temperature=0.3),
     'onpage.media-links': AgentModelSettings(tier='small', temperature=0),
-    'onpage.eeat-aeo-advice': AgentModelSettings(tier='small', temperature=0),
 
     # On-page content studio (seo_optimization/new_article_generation): new blog articles researched against ranking competitors.
     'onpage.article-planner': AgentModelSettings(tier='mid', temperature=0.3),
@@ -109,3 +112,60 @@ def skill_model_meta(agent):
 
 def gap_worker_max_tokens(tier):
     return GAP_WORKER_MAX_TOKENS_BY_TIER.get(tier, GAP_WORKER_MAX_TOKENS)
+
+
+# ---------------------------------------------------------------- the evaluation judge
+REASON_SELF_GRADING = 'judge would grade its own model'
+# Model family of a CLI provider (the vendor behind it), so `claude_cli` and `anthropic/...` count as one family.
+CLI_PROVIDER_FAMILIES = {'claude_cli': 'anthropic', 'codex_cli': 'openai'}
+FAMILY_ALIASES = {'claude': 'anthropic', 'codex': 'openai', 'gpt': 'openai'}
+
+
+@dataclass(frozen=True)
+class JudgeModelSettings:
+    provider: str | None      # harness | claude_cli | codex_cli | openrouter; None = pick one (judge_model_settings)
+    model: str | None         # None = the tier's model of that provider
+    tier: str = 'mid'
+
+
+JUDGE_MODEL = JudgeModelSettings(provider=None, model=None, tier='mid')
+
+
+def model_family(provider=None, model=None):
+    """'anthropic' for 'anthropic/claude-sonnet-5.5' or claude_cli, 'openai' for codex_cli, 'harness' for the host."""
+    if provider in CLI_PROVIDER_FAMILIES:
+        return CLI_PROVIDER_FAMILIES[provider]
+    if provider == 'harness':
+        return 'harness'
+    text = (model or '').strip().lower()
+    if not text:
+        return None
+    family = text.split('/', 1)[0] if '/' in text else text.split('-', 1)[0]
+    return FAMILY_ALIASES.get(family, family)
+
+
+def judge_model_settings(worker_provider, *, environment=None, which=shutil.which):
+    """(JudgeModelSettings, None) for the judge of a run whose workers use `worker_provider`, or (None, reason).
+
+    SEO_EVAL_JUDGE_PROVIDER / SEO_EVAL_JUDGE_MODEL win. Otherwise, under the harness provider (the host agent answers
+    the worker tasks) the judge must be another family: codex_cli when the host is Claude and `codex` is on PATH,
+    claude_cli when the host is Codex (SEO_HOST_AGENT), else openrouter with a key, else no judge. Under any other
+    worker provider the judge uses the same provider; verdicts of the same family are then marked self_graded."""
+    environment = os.environ if environment is None else environment
+    explicit_provider = config.setting_text('SEO_EVAL_JUDGE_PROVIDER', empty_means_default=True, environment=environment)
+    model = config.setting_text('SEO_EVAL_JUDGE_MODEL', empty_means_default=True, environment=environment)
+    tier = config.setting_text('SEO_EVAL_JUDGE_TIER', empty_means_default=True, environment=environment) or JUDGE_MODEL.tier
+    provider = explicit_provider or JUDGE_MODEL.provider
+    if provider:
+        return JudgeModelSettings(provider.strip().lower().replace('-', '_'), model or JUDGE_MODEL.model, tier), None
+    if worker_provider != 'harness':
+        return JudgeModelSettings(worker_provider, model or JUDGE_MODEL.model, tier), None
+    host = (config.setting_text('SEO_HOST_AGENT', empty_means_default=True, environment=environment) or '').lower()
+    path = environment.get('PATH')
+    if host == 'claude' and which('codex', path=path):
+        return JudgeModelSettings('codex_cli', model, tier), None
+    if host == 'codex' and which('claude', path=path):
+        return JudgeModelSettings('claude_cli', model, tier), None
+    if (openrouter_api_key(environment) or '').strip():
+        return JudgeModelSettings('openrouter', model, tier), None
+    return None, REASON_SELF_GRADING

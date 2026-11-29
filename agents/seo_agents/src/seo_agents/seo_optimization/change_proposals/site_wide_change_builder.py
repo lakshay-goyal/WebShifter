@@ -1,5 +1,5 @@
 """Site-wide on-page work after every page has run: platform changes (deduplicated across pages), cross-page
-duplicates and shared-template changes, robots.txt / sitemap.xml / llms.txt, topic clusters.
+duplicates and shared-template changes, robots.txt / sitemap.xml, topic clusters.
 
 `pages` maps page id -> the PageContext of the page (its facts + every check result for it): a page's planned values
 come from page.page_plan(), its search intent from page.intent(), its consolidated changes from its QA result.
@@ -10,10 +10,13 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+import re
 
 from seo_agents.seo_optimization.change_proposals.page_change_proposals import make_change, planned_duplicates
-from seo_agents.shared.exploration_contract.exploration_signals import (AI_SEARCH_READINESS_COLLECTOR, SITEMAP_ROBOTS_COLLECTOR,
-                                                                         gap_codes, reported_gap_codes)
+from seo_agents.seo_optimization.change_proposals.platform_bindings.client_stack import client_stack
+from seo_agents.seo_optimization.change_proposals.platform_bindings.hydrogen_site_routes import hydrogen_site_route_changes
+from seo_agents.seo_optimization.change_proposals.platform_bindings.wordpress_seo_settings import wordpress_sitemap_setting_change
+from seo_agents.shared.exploration_contract.exploration_signals import SITEMAP_ROBOTS_COLLECTOR, gap_codes
 from seo_agents.shared.workflow_support.ordered_rule_chain import first_matching_rule
 
 
@@ -56,11 +59,14 @@ def served_state(entry):
     return rule.state if rule else None
 
 
-def sitemap_urls(pages, any_ctx):
-    """Selectable canonical URLs only: no route templates, no 3xx/4xx/5xx, no noindex, pages only (kind == 'page').
-    When exploration measured any page (http_status set), only URLs measured as 200 are listed (guessed URLs that were
-    never fetched are left out)."""
-    pages = any_ctx.get('site_pages') if isinstance(any_ctx.get('site_pages'), dict) else {}
+NOT_INDEXABLE_PATH = re.compile(r'(?:^|/)(?:cart|checkout|account|login|register|preview|search)(?:/|$)|[?&]preview', re.I)
+
+
+def indexable_site_urls(site_pages):
+    """The URLs of `site_pages` ({path: status row}) a crawler should reach: no route templates, no noindex, no
+    redirect, no 3xx/4xx/5xx, pages only (kind == 'page'), no cart / checkout / account / login / preview / search
+    paths. When exploration measured any page (http_status set), only URLs measured as 200. Sorted."""
+    pages = site_pages if isinstance(site_pages, dict) else {}
     measured = any(isinstance(r, dict) and r.get('http_status') is not None for r in pages.values())
     urls = set()
     for url, row in pages.items():
@@ -68,14 +74,21 @@ def sitemap_urls(pages, any_ctx):
         status = row.get('http_status')
         if not isinstance(url, str) or not url.startswith('/') or row.get('template') or row.get('noindex') \
                 or row.get('redirects_to') or (isinstance(status, int) and status >= 300) or (measured and status != 200) \
-                or (row.get('kind') or 'page') != 'page' \
-                or any(ch in url for ch in '[]{}*:?#'):
+                or (row.get('kind') or 'page') != 'page' or any(ch in url for ch in '[]{}*:#') or NOT_INDEXABLE_PATH.search(url):
             continue
         urls.add(url)
-    if not urls:  # no site_pages in the context: the selected pages are already filtered the same way
-        urls = {c['url'] for c in pages.values() if isinstance(c.get('url'), str)
-                and not ((c.get('site_pages') or {}).get(c['url']) or {}).get('noindex')}
     return sorted(urls)
+
+
+def sitemap_urls(pages, any_ctx):
+    """The static sitemap's URLs: indexable_site_urls(site_pages); without site_pages, the selected page contexts
+    (`pages`, {page id: context}) that are not noindex and not cart / account / preview paths."""
+    site_pages = any_ctx.get('site_pages') if isinstance(any_ctx.get('site_pages'), dict) else {}
+    urls = indexable_site_urls(site_pages)
+    if not urls:  # fallback: the selected page contexts (the `pages` parameter), never the site_pages dict
+        urls = sorted({c['url'] for c in pages.values() if isinstance(c.get('url'), str) and not NOT_INDEXABLE_PATH.search(c['url'])
+                       and not ((c.get('site_pages') or {}).get(c['url']) or {}).get('noindex')})
+    return urls
 
 
 def sitemap_elsewhere(robots_entries, pages, any_ctx):
@@ -89,23 +102,6 @@ def sitemap_elsewhere(robots_entries, pages, any_ctx):
     if any(isinstance(r, dict) and r.get('in_sitemap') for r in pages.values()):
         return True
     return any('sitemap:live' in (c.get('discovered_by') or []) for c in pages.values())
-
-
-def llms_txt_needed(gaps, served, site_urls):
-    """Propose llms.txt when it is absent; never overwrite an existing one (a /llms.txt URL in the model or served
-    'present'). With the `no-llms-txt` gap always propose; with no ai_search_readiness gap list (absent/empty) propose
-    too; otherwise only when the served probe says missing / SPA fallback."""
-    if any(isinstance(u, dict) and str(u.get('url') or '').rstrip('/') == '/llms.txt' for u in site_urls or []):
-        return False
-    state = served_state((served or {}).get('llms_txt'))
-    if state == 'present':
-        return False
-    ai = reported_gap_codes(gaps, AI_SEARCH_READINESS_COLLECTOR)
-    if isinstance(ai, list) and 'no-llms-txt' in ai:
-        return True
-    if ai is None:  # repo analysis did not assess AI readiness; an empty list means it found nothing missing
-        return True
-    return state in ('missing', 'spa-shell-fallback')
 
 
 def merge_platform_changes(pages):
@@ -181,46 +177,14 @@ def sitemap_xml_file_change(pages, any_ctx, gaps, served, robots_entry, sitemap_
                                              'reliable modification date in the JSON).' + note)
 
 
-def llms_txt_page_lines(pages, urls, base):
-    """(brand name from search intent, one markdown line per page: analysed pages with their planned title /
-    description, then the other site URLs)."""
-    name, lines = None, []
-    for page in pages.values():
-        name = name or page.intent().get('brand_name')
-        t = page.page_plan().get('title') or page['title']
-        d = page.page_plan().get('description') or page['description']
-        lines.append(f'- [{t}]({base}{page["url"]})' + (f': {d}' if d else ''))
-    for u in urls:
-        if not any(page['url'] == u for page in pages.values()):
-            lines.append(f'- [{u.strip("/").title() or "Home"}]({base}{u})')
-    return name, lines
-
-
-def home_page_summary(pages):
-    """The home page's planned (else current) description, '' without a home page."""
-    home = next((page for page in pages.values() if page['is_home']), None)
-    if home is None:
-        return ''
-    return home.page_plan().get('description') or home['description'] or ''
-
-
-def llms_txt_file_change(name, summary, lines, public):
-    """Add llms.txt: a concise markdown map of the site for LLM agents."""
-    return make_change(None, 'site', 'site.llms_txt', None, f'# {name or "Site"}\n\n> {summary}\n\n## Pages\n\n' + '\n'.join(lines) + '\n',
-                                   target={'file': public + 'llms.txt', 'kind': 'add', 'scope': 'platform', 'verified': True, 'key': 'file:llms.txt'},
-                                   op='insert_node', impact='low', confidence=0.7, change_id_='chg_llms_txt',
-                                   rationale='llms.txt (proposed convention, not a ranking factor): a concise map of the site for LLM agents')
-
-
 def site_file_changes(pages, origin):
-    """robots.txt, sitemap.xml and llms.txt add-file changes, each only when the site needs it."""
+    """robots.txt and sitemap.xml add-file changes, each only when the site needs it."""
     any_ctx = next(iter(pages.values()), {}) if pages else {}
     gaps = any_ctx.get('site_gaps') or {}
     served = any_ctx.get('site_served') or {}
     site_facts = any_ctx.get('site') or {}
-    # the canonical origin resolved in the context; a local/preview origin is never written into robots/sitemap/llms files
+    # the canonical origin resolved in the context; a local/preview origin is never written into robots/sitemap files
     base = '' if any_ctx.get('origin_is_local') else (any_ctx.get('origin') or origin or '')
-    urls = sorted({u['url'] for c in pages.values() for u in c['site_urls']})
     public = 'public/' if any_ctx.get('recipe', {}).get('stack') in STATIC_OUTPUT_IN_PUBLIC_STACKS else ''
     robots_entry = site_facts.get('robots') or served.get('robots_txt')
     sitemap_entry = site_facts.get('sitemap') or served.get('sitemap_xml')
@@ -232,12 +196,24 @@ def site_file_changes(pages, origin):
     sitemap_change = sitemap_xml_file_change(pages, any_ctx, gaps, served, robots_entry, sitemap_state, base, public)
     if sitemap_change is not None:
         changes.append(sitemap_change)
-    want_llms = llms_txt_needed(gaps, served, [u for c in pages.values() for u in c.get('site_urls') or []])
-    name, lines = llms_txt_page_lines(pages, urls, base)
-    summary = home_page_summary(pages)
-    if want_llms:
-        changes.append(llms_txt_file_change(name, summary, lines, public))
-    return changes
+    return cms_site_file_changes(any_ctx, robots_change is not None, sitemap_change is not None, changes)
+
+
+def cms_site_file_changes(any_ctx, want_robots, want_sitemap, static_changes):
+    """On a CMS-backed client the products / posts live in the admin, so a static sitemap.xml / robots.txt goes stale:
+    Hydrogen gets dynamic routes on the Storefront API (also whenever its routes.ts declares none), WordPress relies on
+    core + modules/seo (only a disabled sitemap setting is changed), a Shopify theme or other CMS serves its own.
+    A static stack keeps `static_changes`."""
+    stack = client_stack(any_ctx)
+    root = any_ctx.get('repo_root')
+    if stack == 'shopify-hydrogen':
+        return hydrogen_site_route_changes(root, want_sitemap or bool(root), want_robots or bool(root))
+    if stack == 'wordpress':
+        change = wordpress_sitemap_setting_change(root)
+        return [change] if change is not None else []
+    if stack is not None:
+        return []
+    return static_changes
 
 
 def build_site(pages, *, origin=None, run_date=None):
@@ -252,7 +228,7 @@ def build_site(pages, *, origin=None, run_date=None):
 
 
 class SiteWideChangeBuilder:
-    """Tool: site-level changes (platform/prerender, redirects, sitemap/robots/llms.txt, duplicates) across pages."""
+    """Tool: site-level changes (platform/prerender, redirects, sitemap/robots, duplicates) across pages."""
 
     def build(self, pages, *, origin=None, run_date=None):
         """site.json content for `pages` ({page id: PageContext with every check result of the page})."""

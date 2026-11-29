@@ -7,6 +7,7 @@ to prove that the methods and argument names the adapter uses exist in the insta
 
 from contextlib import contextmanager
 import hashlib
+import importlib.util
 import inspect
 import json
 import socket
@@ -27,6 +28,8 @@ from seo_agents.external_service_clients.langfuse_tracing.langfuse_trace_sink_fa
 from seo_agents.shared.observability.agent_run_event import PointKind, SpanKind
 from seo_agents.shared.observability.agent_run_log_sinks import InMemoryLogSink
 from seo_agents.shared.observability.agent_run_logger import AgentRunLogger
+
+LANGFUSE_MISSING = importlib.util.find_spec('langfuse') is None   # the optional 'tracing' extra
 
 RUN_ID = '20261110T091502Z-3f9a1c2b'
 CONFIGURED = {'LANGFUSE_PUBLIC_KEY': 'pk-lf-test', 'LANGFUSE_SECRET_KEY': 'sk-lf-test'}
@@ -218,6 +221,7 @@ class LangfuseClientFactoryTests(unittest.TestCase):
             self.assertIsNone(self.factory(LangfuseSettings.from_environment({})).create_reachable())
         self.assertEqual(self.lines, [])
 
+    @unittest.skipIf(LANGFUSE_MISSING, 'langfuse is an optional extra (tracing)')
     def test_one_client_per_process_built_from_the_settings(self):
         built = []
 
@@ -241,7 +245,8 @@ class LangfuseClientFactoryTests(unittest.TestCase):
             self.assertIsNone(self.factory().create())
             self.assertIsNone(self.factory().create())
         self.assertEqual(len(self.lines), 1)
-        self.assertIn('could not be built', self.lines[0])
+        self.assertIn('not installed', self.lines[0])
+        self.assertIn('--extra tracing', self.lines[0])
         self.assertNotIn('sk-lf-test', self.lines[0])
 
     def test_reachable_asks_the_server_once_per_process(self):
@@ -622,6 +627,7 @@ class LangfuseScorePublisherTests(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------- the real SDK, fully offline
+@unittest.skipIf(LANGFUSE_MISSING, 'langfuse is an optional extra (tracing)')
 class RealLangfuseSdkOfflineTests(unittest.TestCase):
     """The adapter against the installed `langfuse` classes. Spans go to an in-memory exporter instead of a server,
     and every socket connection attempt is recorded and must stay at zero."""

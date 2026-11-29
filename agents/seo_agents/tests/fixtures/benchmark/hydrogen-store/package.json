@@ -1,0 +1,8 @@
+{
+  "name": "benchmark-hydrogen-store",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "react-router build", "dev": "vite dev"},
+  "dependencies": {"@shopify/hydrogen": "2026.10.2", "react": "^19.2.7", "react-router": "7.15.1"},
+  "devDependencies": {"@react-router/dev": "7.15.1", "vite": "^8.0.0"}
+}

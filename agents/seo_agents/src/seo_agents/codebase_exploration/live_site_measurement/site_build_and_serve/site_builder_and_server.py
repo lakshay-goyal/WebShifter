@@ -30,11 +30,13 @@ from seo_agents.codebase_exploration.live_site_measurement.site_build_and_serve.
 from seo_agents.codebase_exploration.live_site_measurement.site_build_and_serve.site_serving_strategy_factory import SiteServingStrategyFactory
 
 
-def build_and_serve(repo_path, fingerprint, *, site_url=None, build=None, timeout=900, strategy_factory=None):
+def build_and_serve(repo_path, fingerprint, *, site_url=None, build=None, timeout=900, strategy_factory=None,
+                    local_preview=None, start_preview=None):
     """Try each serving strategy in preference order; the first ServedSite wins (the last one always answers).
 
     strategy_factory (default SiteServingStrategyFactory()) creates the strategies in preference order."""
-    request = SiteServingRequest(repo_path, fingerprint, site_url=site_url, build=build, timeout=timeout)
+    request = SiteServingRequest(repo_path, fingerprint, site_url=site_url, build=build, timeout=timeout,
+                                 local_preview=local_preview, start_preview=start_preview)
     for strategy in (strategy_factory or SiteServingStrategyFactory()).create_all_in_order():
         served = strategy.try_serve(request)
         if served is not None:
@@ -51,10 +53,10 @@ class SiteBuilderAndServer:
         """strategy_factory: creates the serving strategies in preference order (default SiteServingStrategyFactory())."""
         self.strategy_factory = strategy_factory or SiteServingStrategyFactory()
 
-    def serve(self, repo_path, fingerprint, *, site_url=None, build=None, timeout=900):
+    def serve(self, repo_path, fingerprint, *, site_url=None, build=None, timeout=900, local_preview=None, start_preview=None):
         """The ServedSite to measure (see build_and_serve), using the injected strategy factory."""
         return build_and_serve(repo_path, fingerprint, site_url=site_url, build=build, timeout=timeout,
-                               strategy_factory=self.strategy_factory)
+                               strategy_factory=self.strategy_factory, local_preview=local_preview, start_preview=start_preview)
 
     def install(self, repo_path, fingerprint, *, timeout=900):
         """(ok, log, limitations): install the repository's dependencies once; a later serve() reuses them."""

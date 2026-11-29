@@ -10,11 +10,9 @@ from seo_agents.off_page_seo.off_page_seo_state import WORKFLOW_NODES as OFF_PAG
 from seo_agents.off_page_seo.off_page_seo_workflow import OffPageSeoWorkflow
 from seo_agents.shared.config.prompts import (GAP_WORKER_PROMPTS_DIR, KEYWORD_RESEARCH_PROMPTS_DIR, OFFPAGE_PROMPTS_DIR,
                                              ONPAGE_PROMPTS_DIR)
-from seo_agents.shared.config.agent_tool_registry import (AGENT_TOOLS, LEGACY_EXTRACTOR_DRAFT_TOOLS, LEGACY_EXTRACTOR_HANDOFF_TOOLS,
-                                         LEGACY_EXTRACTOR_TOOLS, TOOL_CLASSES, tool_class)
+from seo_agents.shared.config.agent_tool_registry import AGENT_TOOLS, TOOL_CLASSES, tool_class
 from seo_agents.seo_optimization.seo_check_framework.seo_check_factory import SeoCheckFactory
 from seo_agents.codebase_exploration.llm_gap_resolution.gap_task_prompts import TASK_SKILL
-from seo_agents.codebase_exploration.deprecated_llm_category_extractors.langchain_repository_tools.repository_toolset import RepositoryToolset
 from seo_agents.codebase_exploration.seo_signal_collectors.seo_signal_collector_factory import SeoSignalCollectorFactory
 from seo_agents.codebase_exploration.site_model.site_model_workflow import SiteModelWorkflow
 
@@ -65,13 +63,10 @@ class ToolMappingTests(unittest.TestCase):
             self.assertLessEqual(set(collector.requires), seen, collector)
             seen.add(collector.name)
 
-    def test_legacy_extractor_tools_match_mapping(self):
-        snapshot = {'files': {'a.html': '<h1>x</h1>'}, 'assets': {}, 'sha256': 's'}
-        full = [t.name for t in RepositoryToolset(snapshot, set(), draft={'extractor.py': ''}, handoff={'urls': {}}).as_langchain_tools()]
-        self.assertEqual(full, list(LEGACY_EXTRACTOR_TOOLS))
-        plain = [t.name for t in RepositoryToolset(snapshot, set()).as_langchain_tools()]
-        self.assertEqual(plain, [n for n in LEGACY_EXTRACTOR_TOOLS
-                                 if n not in LEGACY_EXTRACTOR_DRAFT_TOOLS + LEGACY_EXTRACTOR_HANDOFF_TOOLS])
+    def test_no_legacy_extractor_entries_remain(self):
+        self.assertFalse([key for key in AGENT_TOOLS if 'legacy' in key or 'deprecated' in key])
+        self.assertFalse([name for name, target in TOOL_CLASSES.items() if 'deprecated_llm_' + 'category_extractors' in target])
+        self.assertNotIn('legacy_extractor', AGENT_MODELS)
 
 
 class ModelSettingsTests(unittest.TestCase):

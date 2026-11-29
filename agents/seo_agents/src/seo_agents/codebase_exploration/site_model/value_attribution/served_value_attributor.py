@@ -27,6 +27,7 @@ from __future__ import annotations
 from collections import defaultdict
 import copy
 import json
+import re
 
 from seo_agents.codebase_exploration.site_model.value_attribution.attribution_candidate_finder import AttributionCandidateFinder
 from seo_agents.codebase_exploration.site_model.value_attribution.attribution_decider import AttributionDecider
@@ -104,6 +105,12 @@ class ServedValueAttributor:
         edit, hint_file = self.candidate_finder.hinted(hints.get(key), observed, attr_names)
         if edit:
             head[key] = field_record(observed, method, edit, 0.98, lens_agreement=casefolded_unescaped_text_or_empty(current.get('value')) == casefolded_unescaped_text_or_empty(observed))
+            return
+        if current.get('method') == 'source-template' and current.get('edit'):
+            # A statically evaluated template (`Product · {shop.name}`): the served text is the value, the template
+            # is kept as provenance and the edit target stays the source expression.
+            head[key] = current | {'value': observed, 'method': method, 'confidence': 0.9, 'source_template': current.get('value'),
+                                   'lens_agreement': _template_matches(current.get('value'), observed)}
             return
         if casefolded_unescaped_text_or_empty(current.get('value')) == casefolded_unescaped_text_or_empty(observed) and current.get('edit'):
             head[key] = current | {'value': observed, 'method': method, 'confidence': 0.97, 'lens_agreement': True,
@@ -227,6 +234,15 @@ class ServedValueAttributor:
                            'in_main': observed.get('in_main'), 'edit': edit, 'method': method})
         values['content'] = {'main_words': summary.get('main_word_count'), 'total_words': summary.get('word_count'),
                              'blocks': blocks[:400], 'attributed_blocks': sum(1 for b in blocks if b['edit'])}
+
+
+def _template_matches(template, observed):
+    """Whether a served value fits a source template such as `Product · {shop.name}` (slots match any text)."""
+    if not template or observed is None:
+        return False
+    pieces = re.split(r'\{[^{}]+\}', template)
+    pattern = '.+?'.join(re.escape(casefolded_unescaped_text_or_empty(p)) for p in pieces)
+    return re.fullmatch(pattern, casefolded_unescaped_text_or_empty(observed), re.S) is not None
 
 
 def served_hreflang_records(summary, source):

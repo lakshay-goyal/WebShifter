@@ -1,0 +1,47 @@
+{
+  "framework": "shopify-hydrogen",
+  "pages": [
+    {
+      "url": "/",
+      "template": "apps/storefront/app/routes/home.tsx",
+      "fields": {
+        "title": "Home · {shop.name}"
+      }
+    },
+    {
+      "url": "/products/:handle",
+      "template": "apps/storefront/app/routes/product.tsx"
+    },
+    {
+      "url": "/collections",
+      "template": "apps/storefront/app/routes/collections.tsx"
+    },
+    {
+      "url": "/collections/:handle",
+      "template": "apps/storefront/app/routes/collection.tsx"
+    },
+    {
+      "url": "/cart",
+      "template": "apps/storefront/app/routes/cart.tsx"
+    },
+    {
+      "url": "/search",
+      "template": "apps/storefront/app/routes/search.tsx"
+    },
+    {
+      "url": "/account",
+      "template": "apps/storefront/app/routes/account.tsx"
+    }
+  ],
+  "excluded_urls": [
+    "/home",
+    "/product",
+    "/catchall",
+    "/app",
+    "/webhooks/app/uninstalled",
+    "/context/design/reference-research/crawl/home"
+  ],
+  "forbidden_headings": [
+    "Oops!"
+  ]
+}

@@ -23,12 +23,17 @@ LINK_TAG = re.compile(r'<link\b[^>]*?/?>', re.S | re.I)
 HTML_OPENING_TAG = re.compile(r'<html\b[^>]*>', re.I)
 HEADING = re.compile(r'<h([1-6])\b[^>]*>(.*?)</h\1\s*>', re.S | re.I)
 MD_HEADING = re.compile(r'^(#{1,6})\s+(.+?)\s*#*\s*$', re.M)
-TEXT_NODE = re.compile(r'>([^<>]*[^\W\d_][^<>]*)<', re.S)
+# Linear form: the old `>([^<>]*[^\W\d_][^<>]*)<` backtracked quadratically on long runs between '>' characters.
+TEXT_NODE = re.compile(r'>([^<>]+)<')
+HAS_LETTER = re.compile(r'[^\W\d_]')
+MAX_MARKUP_TEXT_BYTES = 300_000
 EXPRESSION = re.compile(r'\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}|\{[^{}]*\}', re.S)
 HEADING_COMPONENT = re.compile(r'<([A-Z][\w.]*)\b([^<>]*?)>(.{0,600}?)</\1\s*>', re.S)
 LABEL_TAGS = {'a', 'button', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'label', 'li', 'th', 'option', 'summary', 'title',
               'figcaption', 'legend', 'dt', 'link', 'navlink', 'nuxtlink', 'routerlink', 'router-link', 'button'}
-ANCHOR = re.compile(r'<(a|Link|NuxtLink|RouterLink|router-link|NavLink|A)\b([^>]*?)(?:/>|>(.*?)</\1\s*>)', re.S)
+# Tag name must be followed by whitespace, '/' or '>' (not `Array<A>`), and the body is bounded so an unclosed tag
+# cannot scan to end of file.
+ANCHOR = re.compile(r'<(a|Link|NuxtLink|RouterLink|router-link|NavLink|A)(?=[\s/>])([^>]*?)(?:/>|>(.{0,2000}?)</\1\s*>)', re.S)
 MD_LINK = re.compile(r'(?<!!)\[([^\]\n]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
 MEDIA_ELEMENT_TAG = re.compile(r'<(img|Image|NuxtImg|NuxtPicture|StaticImage|GatsbyImage|enhanced:img|picture|source|video|audio|iframe)\b([^>]*?)/?>', re.S)
 MD_IMAGE = re.compile(r'!\[([^\]\n]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
@@ -124,7 +129,7 @@ def local_asset(index, src):
         if candidate in index.assets:
             return {'path': candidate, **index.assets[candidate]}
     name = PurePosixPath(clean).name
-    hits = [p for p in index.assets if p.endswith('/' + name) or p == name]
+    hits = index.assets_by_basename.get(name, [])
     return {'path': hits[0], 'match': 'by-file-name', **index.assets[hits[0]]} if len(hits) == 1 else None
 
 
@@ -198,10 +203,16 @@ def _markdown_blocks(index, path, text, out):
 
 def _markup_text(index, path, text, out):
     """Visible text nodes in markup templates (one-word labels only inside label tags)."""
+    if len(text) > MAX_MARKUP_TEXT_BYTES:
+        out.setdefault('limitations', []).append(
+            {'path': path, 'stage': 'markup-text', 'reason': f'file larger than {MAX_MARKUP_TEXT_BYTES} bytes; text nodes skipped'})
+        return
     count = 0
     for match in TEXT_NODE.finditer(text):
         if count >= MAX_TEXT_BLOCKS_PER_FILE:
             break
+        if not HAS_LETTER.search(match.group(1)):
+            continue
         value, expressions = literal_text(match.group(1))
         if not value or not re.search(r'[^\W\d_]', value) or CODE_LIKE_OR_EMPTY_TEXT.search(value):
             continue
@@ -285,6 +296,7 @@ def analyze_page_inventory(index):
         'headings': out['headings'], 'text_blocks': out['text_blocks'], 'front_matter': out['front_matter'],
         'links': out['links'], 'media': out['media'], 'content_sources': content_skill,
         'data_content': data_file_prose_strings(index),
+        **({'limitations': out['limitations']} if out.get('limitations') else {}),
     }
 
 

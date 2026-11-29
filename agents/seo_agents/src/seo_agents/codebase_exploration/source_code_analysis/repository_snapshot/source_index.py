@@ -92,6 +92,17 @@ class SourceIndex:
         self.records = {}          # id -> evidence record
         self._docs_served, self._roles = None, None
         self.referenced = {}       # file -> [record ids]
+        self._assets_by_basename = None
+
+    @property
+    def assets_by_basename(self):
+        """Asset paths grouped by file name, built once (avoids an O(assets) scan per image lookup)."""
+        if self._assets_by_basename is None:
+            grouped = {}
+            for asset_path in self.assets:
+                grouped.setdefault(asset_path.rsplit('/', 1)[-1], []).append(asset_path)
+            self._assets_by_basename = grouped
+        return self._assets_by_basename
 
     # ---- file access -------------------------------------------------
     def is_doc(self, path):

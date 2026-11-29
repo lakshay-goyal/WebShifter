@@ -233,5 +233,9 @@ class FactCheckFreshnessCheck(BaseSeoCheck):
     uses_model = False
     depends_on = ()
 
+    def applies(self, ctx):
+        """Articles only: they make the dated, sourced claims that need fact and freshness checks."""
+        return PageContext.of(ctx).page_type() == 'article'
+
     def run(self, ctx, prior, writer):
         return check_fact_check(ctx, prior, writer)

@@ -1,5 +1,7 @@
 # Refactoring plan
 
+> History: the Docker sandbox, the GitHub PR publisher, the GitHub verifier, the on-page git publisher (`--publish`) and the legacy LLM category extractors were deleted when the agent moved to the local `seo-agents local` flow; names marked `deleted-...` below refer to those removed modules.
+
 > Historical document: written before the pipeline-aligned layout of [ADR 0004](../decisions/0004-pipeline-aligned-layout.md). Old paths map to new ones in [learning-layout-rename-map.md](learning-layout-rename-map.md).
 
 Source of tasks: [repository-audit.md](repository-audit.md) (approved items only). Rules: [architecture-spec.md](architecture-spec.md).
@@ -34,7 +36,7 @@ These are the new homes other tasks depend on. Each is created by the owning wor
 | `platform_change`, `strings_in`, `page_headers`, `owns_site_items`, `bare_host` | `onpage/checks/check_helpers.py` | W3 | onpage checks |
 | `HEADERS_WHERE`, `headers_where` | `site_reports/head_recipes.py` | W3 | security, performance, indexability checks |
 | `shingles(text, n=8)` | `onpage/validation/content_validators.py` | W3 | page_plan_check, article_rules (re-export) |
-| `CommandResult` (+ `LocalResult`/`DockerResult` aliases) | `sandbox/runners/local_runner.py` | W4 | docker_sandbox |
+| `CommandResult` (+ `LocalResult`/`DockerResult` aliases) | `sandbox/runners/local_runner.py` | W4 | deleted-docker-sandbox |
 | `refresh_access_token(...)` | `infrastructure/seo_providers/http_cache.py` | W4 | google_ads, search_console |
 | `attempt(fn, label, errors, default=())` | `keyword_research/keyword_research.py` | W4 | nodes in the same file |
 

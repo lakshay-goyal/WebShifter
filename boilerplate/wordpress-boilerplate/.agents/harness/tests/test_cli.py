@@ -267,4 +267,63 @@ class HarnessTests(unittest.TestCase):
         with patch.object(h,'audit_editability',return_value={'outcome':'passed'}):
             with self.assertRaisesRegex(h.HarnessError,'selected requirement is blocked'): h.checkpoint(self.root,'verify','passed',self.evidence('verify'))
 
+class SeoStageTests(unittest.TestCase):
+    """Harness 3.1.0: the seo stage, the legacy-journal migration and the release gate."""
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
+        (self.root/'package.json').write_text('{"name":"shopify-test"}')
+        h.initialize(self.root,'acme','shopify')
+    def tearDown(self): self.tmp.cleanup()
+    def drop_stages(self,names):
+        journal=self.root/'context/state/events.jsonl';lines=[]
+        for line in journal.read_text().splitlines():
+            event=json.loads(line)
+            for name in names: event['state']['stages'].pop(name,None)
+            lines.append(json.dumps(event,sort_keys=True))
+        journal.write_text('\n'.join(lines)+'\n')
+        run=h.read_json(self.root/'context/state/run.json')
+        for name in names: run['stages'].pop(name,None)
+        (self.root/'context/state/run.json').write_text(json.dumps(run))
+    def pass_until(self,stage):
+        state=h.read_state(self.root)
+        for name in h.STAGES[:h.STAGES.index(stage)]: state['stages'][name]={'status':'passed','evidence':None}
+        h.save_state(self.root,state,'fixture',{})
+    def test_seo_sits_between_verify_and_release(self):
+        self.assertEqual(h.STAGES[-3:],['verify','seo','release']);self.assertEqual(len(h.STAGES),15)
+    def test_fourteen_stage_journal_loads_and_gains_pending_seo(self):
+        self.drop_stages(['seo'])
+        state=h.read_state(self.root)
+        self.assertEqual(list(state['stages']),h.STAGES)
+        self.assertEqual(state['stages']['seo'],{'status':'pending','evidence':None})
+        h.checkpoint(self.root,'explore','in_progress')
+        self.assertIn('seo',json.loads((self.root/'context/state/events.jsonl').read_text().splitlines()[-1])['state']['stages'])
+    def test_fourteen_stage_run_json_without_journal_loads(self):
+        self.drop_stages(['seo']);(self.root/'context/state/events.jsonl').unlink()
+        self.assertEqual(h.read_state(self.root)['stages']['seo']['status'],'pending')
+    def test_journal_missing_two_stages_still_raises(self):
+        self.drop_stages(['seo','release'])
+        with self.assertRaisesRegex(h.HarnessError,'invalid journal state'): h.read_state(self.root)
+    def test_release_fails_while_seo_is_pending(self):
+        self.pass_until('seo')
+        with patch.object(h,'validate_evidence',return_value={}):
+            with self.assertRaisesRegex(h.HarnessError,'earlier stages have not passed'): h.checkpoint(self.root,'release','passed','context/evidence/release.json')
+    def test_seo_pass_requires_validate_seo(self):
+        self.pass_until('seo')
+        with patch.object(h,'validate_evidence',return_value={}):
+            with self.assertRaisesRegex(h.HarnessError,'SEO gate failed: no scorecard'): h.checkpoint(self.root,'seo','passed','context/evidence/seo.json')
+    def test_invalid_seo_waiver_does_not_open_the_gate(self):
+        waiver=self.root/h.SEO_WAIVER;waiver.parent.mkdir(parents=True);waiver.write_text(json.dumps({'status':'approved','actor_kind':'human','reviewer':'agent'}))
+        with self.assertRaisesRegex(h.HarnessError,'SEO waiver is invalid'): h.require_seo_gate(self.root)
+    def test_waiver_subject_tracks_source(self):
+        before=h.seo_waiver_subject(self.root)
+        self.assertRegex(before,'^[0-9a-f]{64}$')
+        (self.root/'package.json').write_text('{"name":"shopify-test","version":"2"}')
+        self.assertNotEqual(h.seo_waiver_subject(self.root),before)
+    def test_validate_seo_command_exit_code(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        out=StringIO()
+        with redirect_stdout(out): self.assertEqual(h.main(['--root',str(self.root),'validate-seo']),1)
+        self.assertEqual(json.loads(out.getvalue())['outcome'],'failed')
+
 if __name__ == '__main__': unittest.main()

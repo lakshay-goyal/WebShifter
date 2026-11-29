@@ -15,6 +15,7 @@ documented place where a cleanup failure is dropped, so it can never mask the re
 """
 
 from contextlib import contextmanager
+import sys
 
 from seo_agents.shared.errors.exit_codes import EXIT_INVALID_INPUT
 from seo_agents.shared.errors.exceptions import CommandFailedError
@@ -62,12 +63,16 @@ def require_success(result, message, *, include_output=False, hint=''):
 
 
 @contextmanager
-def exit_on_error(*error_types):
-    """Turn the given exceptions into SystemExit(str(error)): the message goes to stderr, the exit code is 1."""
+def exit_on_error(*error_types, code=1):
+    """Turn the given exceptions into a one-line 'error: <message>' on stderr and SystemExit(code) (no traceback).
+    The default code is 1; the `seo-agents` subcommands pass EXIT_INVALID_INPUT (2)."""
     try:
         yield
     except error_types as error:
-        raise SystemExit(str(error))
+        if code == 1:
+            raise SystemExit(str(error))
+        print('error: ' + str(error), file=sys.stderr)
+        raise SystemExit(code)
 
 
 def reject_input(message):

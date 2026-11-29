@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "runtime": {"storefront": "Hydrogen 2026.10.2 / React Router 7.15.1 / Vite 8, Oxygen worker entry server.ts"},
+  "selected_surfaces": ["apps/storefront (responsive web)", "apps/admin (embedded app)"],
+  "unselected_shells": ["apps/admin/extensions/* (none activated)"]
+}

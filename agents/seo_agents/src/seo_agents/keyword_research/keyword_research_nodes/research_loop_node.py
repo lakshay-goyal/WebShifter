@@ -3,6 +3,8 @@
 Each page starts with a pool of its Search Console + competitor keywords and its up-front evidence, then runs
 generate -> expand -> enrich -> judge until should_continue() says finish. SEO_KEYWORD_CONCURRENCY pages run at a
 time. A page whose loop raises is recorded as status 'failed' with the error; it never stops the other pages.
+Harness provider: while the business profile is pending no page loop runs, and a page whose ideation is pending ends
+with status 'pending' (stop_reason 'harness_pending'); both resume in the next round.
 """
 
 from __future__ import annotations
@@ -11,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 import traceback
 
 from seo_agents.keyword_research.keyword_research_nodes.page_candidate_pool import admit
-from seo_agents.keyword_research.keyword_research_state import PAGE_LOOP_NODES
+from seo_agents.keyword_research.keyword_research_state import HARNESS_PENDING_STOP, PAGE_LOOP_NODES
 from seo_agents.keyword_research.page_brief_selector import seed_queries
 from seo_agents.shared.errors.error_reporting import describe_error
 from seo_agents.shared.workflow_support.step_logger import done, log, start
@@ -46,11 +48,23 @@ class ResearchLoopNode:
                                   'competitor_urls': competitors.get('urls') or [],
                                   'error': describe_error(error, 300) + '\n' + traceback.format_exc(limit=3)[-600:]}
         log(f"keyword {page.page_id}: stopped after {final.get('iteration', 0)} iterations ({final.get('stop_reason')})")
+        status = 'pending' if final.get('stop_reason') == HARNESS_PENDING_STOP else 'done'
         return page.page_id, {'records': final.get('records') or [], 'iterations': final.get('iteration', 0),
-                              'stop_reason': final.get('stop_reason'), 'status': 'done',
+                              'stop_reason': final.get('stop_reason'), 'status': status,
                               'competitor_urls': competitors.get('urls') or [], 'errors': final.get('errors') or []}
 
+    def waiting_for_profile(self, state):
+        """Every page waits (no ideation / judge tasks) while the business profile is a pending harness task."""
+        task = state['business_pending']
+        log(f'keyword research: business profile pending (harness task {task}); page loops wait for the next round')
+        return {'page_results': {page.page_id: {
+            'records': [], 'iterations': 0, 'stop_reason': 'business_profile_pending', 'status': 'pending',
+            'competitor_urls': ((state.get('competitors') or {}).get(page.page_id) or {}).get('urls') or [],
+            'errors': []} for page in state['pages'].values()}}
+
     def __call__(self, state):
+        if state.get('business_pending'):
+            return self.waiting_for_profile(state)
         begun = start('keyword research: research loop')
         site_pages = [{'page_id': p.page_id, 'url': p.url, 'title': p.title} for p in state['pages'].values()]
         with ThreadPoolExecutor(max_workers=self.concurrency) as pool:

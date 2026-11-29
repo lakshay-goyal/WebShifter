@@ -29,7 +29,6 @@ from seo_agents.codebase_exploration.site_model.site_model_assembly.web_vitals_s
 from seo_agents.external_service_clients.keyword_data_apis.cached_http_transport import HttpTransport
 from seo_agents.external_service_clients.web_performance_apis.chrome_ux_report_client import ChromeUxReportClient
 from seo_agents.external_service_clients.web_performance_apis.pagespeed_insights_client import PageSpeedInsightsClient
-from seo_agents.report_publishing.commit_budget_planner import commit_priority
 from seo_agents.seo_optimization.technical_seo_checks.media_technical_check import check_media_technical
 from seo_agents.seo_optimization.technical_seo_checks.performance_check import check_performance
 from seo_agents.shared.config.performance_budgets import load_performance_budgets
@@ -616,16 +615,6 @@ class PipelineWiringTest(unittest.TestCase):
         origin = [{'id': 'p1', 'performance': {'field_data': field({'mobile': {**GOOD, 'lcp_ms': 4600}}, scope='origin')}}]
         issues = {i['id']: i for i in _performance_issues(origin, {}, {'x': 1}, {'p1': 'r_1'}, ['r_1'], 'vercel')}
         self.assertEqual(issues['iss_cwv_lcp']['severity'], 'medium')  # origin-wide data never makes it high
-
-    def test_history_is_always_committed(self):
-        self.assertEqual(commit_priority('seo_reports/exploration/performance_history.json'), 0)
-        self.assertEqual(commit_priority('seo_reports/exploration/performance.json'), 1)
-
-    def test_new_env_vars_are_forwarded_to_the_sandbox(self):
-        from seo_agents import main
-        with mock.patch.dict('os.environ', {'GITHUB_TOKEN': 't', 'CRUX_API_KEY': 'k', 'SEO_WEB_VITALS_FIELD_ORIGIN': 'https://x.dev'}):
-            env = main.forward_env()
-        self.assertEqual((env['CRUX_API_KEY'], env['SEO_WEB_VITALS_FIELD_ORIGIN']), ('k', 'https://x.dev'))
 
 
 PROBE_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>probe</title>

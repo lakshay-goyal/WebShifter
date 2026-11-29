@@ -4,7 +4,7 @@ A raw run log is thousands of JSON lines; a judge given that would spend its att
 what a reviewer needs to follow the agent's path, one line per thing that happened:
 
     [+    0.0s] run seo-pipeline open
-    [+    0.0s]   pipeline_step clone ok 1s
+    [+    0.0s]   pipeline_step prepare ok 1s
     [+    3.1s]   pipeline_step keywords ok 41.2s
     [+    3.1s]     workflow_node keyword_research.research_loop ok 30s
     [+    3.2s]       model_call keyword_research:keyword-ideation ok 2s (test/model, tier mid, 500 in / 100 out tokens, $0.001)
@@ -24,7 +24,7 @@ Rules (all deterministic: the same run always gives the same text, so the output
 
     TimelineLine            one output line and whether it survives the budget cut
     RunTimelineFormatter    format(run) -> str; span_text(span) / point_text(event) describe one item without the
-                            time and the indentation (the error-recovery evaluator reuses them)
+                            time and the indentation
 """
 
 from dataclasses import dataclass

@@ -4,6 +4,12 @@ next-step link.
 With researched keywords (query_source `keyword-research`) the validator also requires the primary keyword in the
 title and H1, every question keyword covered by an H2/H3 (or FAQ) with a direct 40-60 word answer
 (or declared `unanswerable` from the facts), and every researched keyword within the stuffing caps.
+
+C6: every target query (researched or model hypothesis) stays within the stuffing caps and no rewrite, summary,
+section or FAQ answer states a price, spec or claim the page facts do not (validate_intent_led_content, in the writer's
+repair loop). The result gains `intent` (content_refresh/page_intent.py: primary intent + evidence, target queries,
+questions, content gaps, answer-first outline; None on a noindex page), and on a Shopify / WordPress product or
+collection the new copy goes to admin_migration changes bound by Hydrogen head code changes (page_plan_admin_content.py).
 """
 
 from __future__ import annotations
@@ -21,11 +27,26 @@ from seo_agents.seo_optimization.content_validation import number_grounding
 from seo_agents.seo_optimization.content_validation import text_tokenization
 from seo_agents.exploration_report_reader.page_brief_and_facts import numbered_page_facts
 from seo_agents.seo_optimization.content_validation.content_policy import PAGE_CONTENT_LIMITS
+from seo_agents.seo_optimization.on_page_seo_checks import keyword_placement
+from seo_agents.seo_optimization.llm_content_writer.content_writer import WriterFailed
+from seo_agents.seo_optimization.content_refresh import page_intent
+from seo_agents.seo_optimization.content_validation import intent_content_checks
+from seo_agents.seo_optimization.content_validation.content_policy import PRIMARY_INTENTS
+from seo_agents.seo_optimization.on_page_seo_checks.page_plan_admin_content import admin_content_changes
 from seo_agents.seo_optimization.seo_check_framework.base_seo_check import BaseSeoCheck, check_result
 from seo_agents.seo_optimization.seo_check_framework.page_context import RESEARCHED, PageContext
 
 # ====================================================================== 3. page plan (mid, one call)
 PAGE_PLAN_SCHEMA = {'type': 'object', 'required': ['title', 'description', 'h1', 'outline', 'direct_answer', 'sections', 'faq', 'fact_slots']}
+# C6: what a product / collection page must say (packet `page_type_guidance`; SKILL.md rule 11)
+PAGE_TYPE_GUIDANCE = {
+    'product': 'Product page: a unique description of the product (attributes, materials, dimensions and care only from '
+               '`facts`, e.g. metafields), its use cases and what a buyer asks before purchase. The title names the '
+               'product and one key attribute; on Shopify / WordPress this copy goes to the admin (seo.title, '
+               'seo.description, descriptionHtml or the excerpt), not into the shared template.',
+    'collection': 'Collection page: intro copy above the grid (what the range is for, how to choose), links to child '
+                  'collections from `links`, and an FAQ only for real buying questions the headings do not cover.',
+}
 
 
 def faq_allowed(ctx):
@@ -300,6 +321,9 @@ def page_plan_packet(ctx, inputs):
     }
     if inputs.keywords:
         packet['keywords'] = inputs.keywords
+    packet['intent_hint'] = intent_hint(ctx)
+    if ctx.page_type() in PAGE_TYPE_GUIDANCE:
+        packet['page_type_guidance'] = PAGE_TYPE_GUIDANCE[ctx.page_type()]
     if ctx.get('competitor_insights'):
         packet['competitors'] = ctx['competitor_insights']  # structure/patterns of ranking pages (no competitor text)
     return packet
@@ -327,7 +351,40 @@ def validate_page_plan_answer(a, ctx, inputs):
         a['placements_proposed'] = {'title': True, 'h1': True,
                                     'meta_description': keyword_coverage_checks.contains_query(a['description'], primary),
                                     'first_100_words': keyword_coverage_checks.contains_query(a['direct_answer'], primary)}
+    validate_intent_led_content(a, ctx, inputs)
     return a
+
+
+# ---- C6 owner extension: the intent block, intent-led content validation
+def intent_hint(ctx):
+    """The deterministic intent (page type + query signals) the model may refine with `primary_intent`."""
+    queries = [q['query'] for q in page_intent.target_queries(ctx.target_keywords())]
+    found = page_intent.classify_intent(ctx.page_type(), queries, brand=ctx.brand_name(), site_type=ctx.site_type())
+    return {'primary_intent': found['primary_intent'], 'page_type_prior': found['evidence']['page_type_prior'],
+            'signals': found['evidence']['signals'][:6]}
+
+
+def validate_intent_led_content(a, ctx, inputs):
+    """No keyword stuffing of any target query and no invented prices, specs or claims in the rewrites, the summary,
+    the outline, the sections and the FAQ; `primary_intent` / `content_gaps` (optional) have the right shape."""
+    if a.get('primary_intent') not in (None, ''):
+        answer_shape_checks.one_of(a['primary_intent'], set(PRIMARY_INTENTS), 'primary_intent')
+    if a.get('content_gaps') not in (None, []):
+        a['content_gaps'] = answer_shape_checks.string_list(a['content_gaps'], 0, 8, 'content_gaps')
+    units = [(key, a[key], True) for key in ('title', 'description', 'h1')]
+    units += [(f'outline[{i}]', o['text'], True) for i, o in enumerate(a['outline'])]
+    units.append(('direct_answer', a['direct_answer'], False))
+    units += [(f'sections[{i}]', ' '.join(t for b in s['blocks'] for t in content_block_checks.block_texts(b)), False)
+              for i, s in enumerate(a['sections'])]
+    units += [(f'faq[{i}].question', q['question'], True) for i, q in enumerate(a['faq'])]
+    units += [(f'faq[{i}].answer', q['answer'], False) for i, q in enumerate(a['faq'])]
+    queries = [q['query'] for q in page_intent.target_queries(ctx.target_keywords())]
+    intent_content_checks.validate_intent_content(units, ctx['corpus'], queries, protected=inputs.protected_terms,
+                                                  allowed_numbers=ctx.numbers_allowed_without_source())
+
+
+def is_indexable(ctx):
+    return 'noindex' not in str(ctx.head_field_value('robots') or '').lower()
 
 
 def unanswerable_question_inputs(ctx, answer):
@@ -338,19 +395,26 @@ def unanswerable_question_inputs(ctx, answer):
 
 def check_page_plan(ctx, prior, writer):
     ctx = PageContext.of(ctx, prior)
+    placement = keyword_placement.measure(ctx)  # stored as data['placement']: ctx.keyword_placement_measurements()
+    ctx = PageContext.of(ctx, {**ctx.earlier_results, 'page_plan': {'status': 'running', 'data': {'placement': placement}}})
     inputs = page_plan_inputs(ctx)
     packet = page_plan_packet(ctx, inputs)
 
     def validate(a):
         return validate_page_plan_answer(a, ctx, inputs)
 
-    answer, meta = writer.write('page-plan', packet, validate, PAGE_PLAN_SCHEMA)
+    try:
+        answer, meta = writer.write('page-plan', packet, validate, PAGE_PLAN_SCHEMA)
+    except WriterFailed as error:  # the placement measurement outlives a failed plan (later checks and the report read it)
+        return check_result('failed', data={'placement': placement}, errors=error.errors)
     client_inputs = []
     if inputs.keywords:
         answer['keyword_source'] = RESEARCHED
         client_inputs = unanswerable_question_inputs(ctx, answer)
-    return check_result(data=answer, changes=plan_changes(ctx, answer, inputs.headings_by_id, inputs.sections_by_id), meta=meta,
-                  client_inputs=client_inputs)
+    answer['placement'] = placement
+    answer['intent'] = page_intent.intent_block(ctx, answer, max_faq=inputs.max_faq) if is_indexable(ctx) else None
+    changes = admin_content_changes(ctx, plan_changes(ctx, answer, inputs.headings_by_id, inputs.sections_by_id))
+    return check_result(data=answer, changes=changes, meta=meta, client_inputs=client_inputs)
 
 
 def check_cta(cta, urls, ctx):

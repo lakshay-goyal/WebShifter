@@ -208,6 +208,39 @@ def _link_issues(pages, site, served, rid, all_routes, platform_where):
         out.append(issue_record('orphans', 'medium', f'{len(orphans)} route(s) with no internal links pointing to them.',
                          routes=[rid[p['id']] for p in pages if p['url'] in set(orphans)], all_routes=all_routes,
                          facts=['site.json#/orphan_candidates'], measured=False))
+    out.extend(_url_hygiene_issues(pages, rid, all_routes))
+    return out
+
+
+URL_HYGIENE_ISSUES = (  # (issue id, link href flag, page url flag, severity, title, recipe)
+    ('url_uppercase', 'uppercase', 'uppercase', 'low', 'Internal links or URLs use uppercase letters.',
+     'Use lowercase URLs and link to the lowercase form; redirect uppercase variants.'),
+    ('url_query_param_internal_link', 'query_params', None, 'low', 'Internal links carry query parameters.',
+     'Link to the clean URL; keep tracking/sort parameters out of internal links or canonicalise them.'),
+    ('url_double_slash', 'double_slash', 'double_slash', 'low', 'Internal links or URLs contain a double slash.',
+     'Fix the href concatenation so paths have single slashes.'),
+    ('url_case_variant', None, 'case_variants', 'medium', 'The same page is linked or listed under different letter cases.',
+     'Pick one lowercase spelling, link to it everywhere and redirect the others.'),
+)
+
+
+def _url_hygiene_issues(pages, rid, all_routes):
+    """Raw-URL hygiene (B10): flags from inspect_url on link hrefs (href_flags) and on page URLs (url_flags)."""
+    out = []
+    for issue_id, link_flag, page_flag, severity, title, recipe in URL_HYGIENE_ISSUES:
+        routes, samples = [], []
+        for page in pages:
+            hits = [l.get('href') for l in (page.get('links') or {}).get('out') or []
+                    if link_flag and link_flag in (l.get('href_flags') or ())]
+            if page_flag and page_flag in (page.get('url_flags') or ()):
+                hits.append(page.get('url'))
+            if hits:
+                routes.append(rid[page['id']])
+                samples.extend(h for h in hits if h and h not in samples)
+        if routes:
+            out.append(issue_record(issue_id, severity, title, routes=routes, all_routes=all_routes,
+                                    facts=['links.json#/links/*/href_flags', 'url_manifest.json#/pages/*/url_flags'],
+                                    recipe=recipe, samples=samples[:5]))
     return out
 
 

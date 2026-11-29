@@ -16,9 +16,11 @@ feature-first layout (ADR 0001) grouped code by feature, but many names did not 
 
 ## Decision
 
-1. **Top-level folders follow the pipeline**: `docker_sandbox/` (steps 0-2) -> `seo_pipeline/` (the 6 steps) ->
-   `codebase_exploration/` (3) -> `keyword_research/` (4) -> `seo_optimization/` (5) -> `report_publishing/` (6 +
-   publish). Below them: `exploration_report_reader/`, `external_service_clients/`, `shared/`.
+1. **Top-level folders follow the pipeline**: `seo_pipeline/` (prepare, install and the run manifest) ->
+   `codebase_exploration/` (explore) -> `keyword_research/` (keywords) -> `seo_optimization/` (onpage) ->
+   `off_page_seo/` (offpage) -> `agent_evaluation/` (evaluate), with `seo_fix/` applying approved changes. Below
+   them: `exploration_report_reader/`, `external_service_clients/`, `shared/`. (History: the Docker sandbox and the
+   PR publisher packages that bracketed this line were deleted when the agent moved to `seo-agents local`.)
 2. **SEO area is visible in the tree**: exploration collectors live in `site_inventory_signals/`,
    `on_page_seo_signals/`, `technical_seo_signals/`, `off_page_seo_signals/`; step-5 checks in
    `on_page_seo_checks/`, `technical_seo_checks/`, `quality_assurance_checks/`.

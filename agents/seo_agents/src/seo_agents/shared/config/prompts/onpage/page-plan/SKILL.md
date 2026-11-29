@@ -16,6 +16,8 @@ order: 3
 - `max_faq`: maximum FAQ items for this page (0 means no FAQ)
 - `keywords` (only when researched): primary, secondary, short_tail, questions, conversational, questions_answered_now,
   content_gaps (topics competitors cover), alignment_gaps, journey_stage, cluster {role, pillar_url, links}
+- `intent_hint`: the deterministic intent (primary_intent, page_type_prior, signals) from the page type and the queries
+- `page_type_guidance` (product / collection pages only): what that page type must say
 - `competitors` (only when ranking pages were fetched): pages_analyzed, word_count, h2_median, formats (share using
   tables/lists/images/faq), common_subtopics, question_headings, titles, title_patterns, people_also_ask
 
@@ -31,6 +33,8 @@ order: 3
  "fact_slots": {"f1": "direct_answer", "f4": "sections[0]"},
  "cta": {"text": "<descriptive anchor>", "href": "<one of links[].url>"} or null,
  "unanswerable": [{"question": "<question keyword verbatim>", "needed": "<fact the owner must supply>"}],
+ "primary_intent": "<informational|commercial|transactional|navigational; omit to keep intent_hint>",
+ "content_gaps": ["<what the searcher needs that the page does not say yet, at most 8>"],
  "rationale": "<=250 chars"}
 
 ## Rules
@@ -55,6 +59,14 @@ order: 3
    for sets), cover `common_subtopics` only where `facts` support them, and write a title with a click-through hook
    learned from `titles`/`title_patterns` (a number, brackets, a question or a benefit) that is your own and matches
    the page. Never copy a competitor heading or sentence.
+11. Answer first, for the intent: `direct_answer` is the summary a searcher with `intent_hint.primary_intent` needs
+   (transactional: what it is, who it is for, the next step; commercial: how to choose; informational: the answer;
+   navigational: who / what this is). Override the intent with `primary_intent` only when the page clearly serves
+   another one. Follow `page_type_guidance` when present. FAQ only for real follow-up questions searchers ask.
+12. No keyword stuffing: every query in `intent` / `keywords` at most once in title, description, H1, each heading and
+   each FAQ question, and about once per 100 words in body copy; never a list of keywords.
+13. No invented facts: no price, number, measurement (cm, kg, ...) or claim (best-selling, award-winning, guaranteed,
+   free shipping, handmade, certified, ...) that is not in `facts`; write `[VERIFY: ...]` instead.
 
 ## Done when
 - Every limit above holds and every number/name is in `facts`.

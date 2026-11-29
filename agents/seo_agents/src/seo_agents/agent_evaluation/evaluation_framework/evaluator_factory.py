@@ -14,6 +14,15 @@ How each class is built:
     LLM judge       cls(judge=judge, settings=settings); all of them share ONE LlmJudge, created only when a judge
                     evaluator is really going to be built and none was passed in
 
+Which classes a run gets (selected_evaluator_classes):
+    mode        a class runs only in the modes named by its `modes` attribute; settings.mode is 'local' (seo-agents
+                local, the default) or 'github' (SEO_EVAL_MODE, or GITHUB_ACTIONS=true). Local mode leaves out
+                pipeline_step_order, workflow_node_completion and tool_registry_conformance.
+    optional    a class with `optional = True` (keyword, article and off-page judges) runs only with
+                SEO_EVAL_OPTIONAL_JUDGES=1.
+    A class named in SEO_EVAL_ONLY runs whatever its mode or optional flag.
+    Default counts: local 12 trajectory + 12 report + 2 judges; github 15 + 12 + 2.
+
 With SEO_EVAL_LLM_JUDGE=0 the judge evaluators are STILL created: each one reports itself `skipped` with the reason,
 so the report always shows what did not run and why (an evaluator that silently disappears looks like a pass).
 
@@ -72,10 +81,20 @@ class EvaluatorFactory:
         return classes
 
     def selected_evaluator_classes(self):
-        """The classes that will run: all of them, or only the ones named in settings.only_evaluators."""
+        """The classes that will run: the ones named in settings.only_evaluators, else every class that belongs to
+        settings.mode and is not an optional class left switched off."""
         classes = self.all_evaluator_classes_in_run_order()
         wanted = set(self.settings.only_evaluators)
-        return [cls for cls in classes if cls.name in wanted] if wanted else classes
+        if wanted:
+            return [cls for cls in classes if cls.name in wanted]
+        return [cls for cls in classes if self.runs_by_default(cls)]
+
+    def runs_by_default(self, evaluator_class):
+        """True when the class belongs to this run's mode and is not an optional evaluator that is switched off."""
+        mode = getattr(self.settings, 'mode', 'local')
+        if mode not in getattr(evaluator_class, 'modes', (mode,)):
+            return False
+        return not getattr(evaluator_class, 'optional', False) or getattr(self.settings, 'optional_judges_enabled', False)
 
     def unknown_requested_names(self):
         """Names in settings.only_evaluators that are not the name of any evaluator, in the order they were given."""

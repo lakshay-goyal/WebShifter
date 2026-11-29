@@ -6,13 +6,11 @@ import unittest
 from seo_agents.seo_optimization.on_page_seo_checks.content_quality_check import ContentQualityCheck
 from seo_agents.seo_optimization.on_page_seo_checks.head_hygiene_check import HeadHygieneCheck
 from seo_agents.seo_optimization.on_page_seo_checks.heading_structure_check import HeadingStructureCheck
-from seo_agents.seo_optimization.on_page_seo_checks.social_meta_check import SocialMetaCheck
 from seo_agents.seo_optimization.technical_seo_checks.crawlability_check import CrawlabilityCheck
 from seo_agents.seo_optimization.technical_seo_checks.hreflang_i18n_check import HreflangI18nCheck
 from seo_agents.seo_optimization.technical_seo_checks.indexability_check import IndexabilityCheck
 from seo_agents.seo_optimization.technical_seo_checks.link_hygiene_check import LinkHygieneCheck
 from seo_agents.seo_optimization.technical_seo_checks.page_technical_basics_check import PageTechnicalBasicsCheck
-from seo_agents.seo_optimization.technical_seo_checks.security_check import SecurityCheck
 
 from page_context_fixtures import head_field, page_context, page_record
 
@@ -85,6 +83,13 @@ class PageTechnicalBasicsCheckTest(unittest.TestCase):
         self.assertEqual(fields(result)['technical.robots']['value'], 'index, follow, max-snippet:-1')
         self.assertIn('chg_prerender', [c['id'] for c in result['site_changes']])
         self.assertTrue(result['data']['csr_shell'])
+
+    def test_internal_and_utility_pages_never_get_an_index_proposal(self):
+        for url in ('/design-preview', '/design-system', '/sections', '/account/whatsapp-link'):
+            page = page_record(url, title='Internal', head={'robots': head_field('noindex, nofollow')})
+            self.assertNotIn('technical.robots', fields(run(PageTechnicalBasicsCheck(), page_context(page))), url)
+        flagged = page_record('/lookbook', title='Lookbook', head={'robots': head_field('noindex')})
+        self.assertNotIn('technical.robots', fields(run(PageTechnicalBasicsCheck(), page_context(flagged, internal_candidate=True))))
 
 
 class LinkHygieneCheckTest(unittest.TestCase):
@@ -168,27 +173,18 @@ class HeadingStructureCheckTest(unittest.TestCase):
         self.assertTrue({'headings.multiple_h1', 'headings.skipped_levels'} <= topics(result))
 
 
-class SecurityCheckTest(unittest.TestCase):
-    def test_http_origin_needs_https(self):
-        result = run(SecurityCheck(), page_context(page_record('/', title='Home'), origin='http://www.example.com'))
-        self.assertEqual([c['id'] for c in result['site_changes']], ['chg_https'])
-        self.assertFalse(result['data']['https'])
-
-    def test_missing_hsts_and_a_same_host_http_image(self):
-        page = page_record('/', title='Home', http={'http_status': 200, 'headers': {'content-type': 'text/html'}},
-                           images=[{'src': 'http://www.example.com/hero.png', 'alt': 'Board view', 'edit': EDIT}])
-        result = run(SecurityCheck(), page_context(page, site_items_owner=True))
-        self.assertIn('chg_hsts', [c['id'] for c in result['site_changes']])
-        self.assertEqual(fields(result)['images.src']['value'], 'https://www.example.com/hero.png')
-        self.assertIn('security.headers', topics(result))
+def social(result):
+    """The Open Graph / X card part of a head_hygiene result (was the social_meta check)."""
+    return [c for c in result['changes'] if c['field'].startswith(('head.social', 'head.og.', 'head.twitter.'))]
 
 
-class SocialMetaCheckTest(unittest.TestCase):
+class HeadHygieneSocialMetaTest(unittest.TestCase):
     def test_no_share_tags_yet_is_one_insert_that_waits_for_a_share_image(self):
         page = page_record('/', title='Acme | Project tracking', description='Acme keeps projects on one board.',
                            head={'add_target': {**EDIT, 'kind': 'add', 'line': 4}})
-        result = run(SocialMetaCheck(), page_context(page))
-        (change,) = result['changes']
+        result = run(HeadHygieneCheck(), page_context(page))
+        (change,) = social(result)
+        self.assertEqual(change['check'], 'head_hygiene')
         self.assertEqual((change['field'], change['op'], change['status']), ('head.social', 'insert_node', 'needs_input'))
         self.assertEqual(change['value']['og:url'], 'https://www.example.com/')
         self.assertEqual(result['client_inputs'][0]['field'], 'head.og.image')
@@ -198,13 +194,43 @@ class SocialMetaCheckTest(unittest.TestCase):
         page = page_record('/', title='Acme | Project tracking', description='Acme keeps projects on one board.',
                            head={'og': og})
         prior = {'page_plan': {'status': 'done', 'data': {'title': 'Project tracking for small teams'}}}
-        result = run(SocialMetaCheck(), page_context(page, prior=prior))
-        changes = fields(result)
+        result = run(HeadHygieneCheck(), page_context(page, prior=prior))
+        changes = {c['field']: c for c in social(result)}
         self.assertEqual(changes['head.og.title']['value'], 'Project tracking for small teams')
         self.assertEqual(changes['head.og.title']['op'], 'set_attr')
         self.assertEqual(changes['head.og.image']['value'], 'https://www.example.com/share.png')   # made absolute
         self.assertEqual(changes['head.og.description']['status'], 'needs_input')   # no tag yet and no head insertion point
         self.assertEqual(result['client_inputs'], [])
+
+
+class LinkHygieneAccessibilityTest(unittest.TestCase):
+    """The former 'accessibility' check, now part of link_hygiene."""
+
+    def test_icon_only_js_only_and_broken_links(self):
+        links = [{'id': 'l1', 'href': 'https://github.com/acme', 'anchor': '', 'accessible_name': '', 'renders': True,
+                  'kind': 'external', 'edit': EDIT},
+                 {'id': 'l2', 'href': '#', 'anchor': 'Menu', 'accessible_name': 'Menu', 'renders': True, 'kind': 'internal'},
+                 {'id': 'l3', 'href': '/old', 'anchor': 'Old page', 'accessible_name': 'Old page', 'renders': True,
+                  'kind': 'internal', 'status': 404, 'edit': EDIT}]
+        ctx = page_context(page_record('/', title='Home'))
+        ctx = type(ctx)({**ctx.facts, 'links': links}, ctx.earlier_results)
+        result = run(LinkHygieneCheck(), ctx)
+        changes = fields(result)
+        self.assertEqual(changes['links.accessible_name']['value'], 'GitHub')
+        self.assertEqual(changes['links.accessible_name']['check'], 'link_hygiene')
+        self.assertEqual(changes['links.broken']['current'], '/old')
+        self.assertIn('links.js_only', topics(result))
+
+
+class ConditionalChecksTest(unittest.TestCase):
+    def test_hreflang_runs_only_on_multi_locale_sites_or_pages_with_hreflang(self):
+        single = page_context(page_record('/', title='Home'))
+        self.assertFalse(HreflangI18nCheck().applies(single))
+        ctx = type(single)({**single.facts, 'site_pages': {'/': {}, '/fr/': {}, '/fr/produits': {}}}, single.earlier_results)
+        self.assertTrue(HreflangI18nCheck().applies(ctx))
+        markets = type(single)({**single.facts, 'site': {'localization': {'availableCountries': [{'isoCode': 'US'}, {'isoCode': 'CA'}]}}},
+                               single.earlier_results)
+        self.assertTrue(HreflangI18nCheck().applies(markets))
 
 
 if __name__ == '__main__':

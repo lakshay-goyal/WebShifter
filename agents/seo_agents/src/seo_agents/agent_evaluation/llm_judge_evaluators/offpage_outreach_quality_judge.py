@@ -43,6 +43,7 @@ SHORT_FIELD_CHARS = 300
 
 class OffpageOutreachQualityJudge(BaseLlmJudgeEvaluator):
     name = 'offpage_outreach_quality_judge'
+    optional = True                 # SEO_EVAL_OPTIONAL_JUDGES=1
     rubric_name = 'offpage-outreach-quality'
     category = EvaluationCategory.OUTPUT_QUALITY
     stage = 'offpage'

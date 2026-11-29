@@ -105,7 +105,7 @@ class RepoContextTests(unittest.TestCase):
         output = self.repo.parent / (self.repo.name + '-context.json')
         self.addCleanup(lambda: output.unlink(missing_ok=True))
         with redirect_stdout(io.StringIO()):
-            state = run_codebase_exploration(repo_path=self.repo, output_path=output, run_llm_category_extractors=False)
+            state = run_codebase_exploration(repo_path=self.repo, output_path=output)
         saved = json.loads(output.read_text())
         self.assertEqual(saved['schema_version'], 'repo-context/1.0')
         self.assertEqual(state['repo_context_path'], str(output))

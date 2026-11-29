@@ -2,7 +2,6 @@
 
 TOOL_CLASSES      tool name -> 'module:Class' (every tool is one class; `tool_class(name)` imports it)
 AGENT_TOOLS       agent / stage name -> the tool names it uses
-LEGACY_EXTRACTOR_TOOLS  the LangChain tools (in prompt order) handed to each legacy LLM category extractor
 
 A test (tests/test_agent_tool_registry.py) checks that every mapped tool resolves to a real class and that every agent
 class has an entry here, so this file cannot silently drift from the code.
@@ -24,7 +23,6 @@ TOOL_CLASSES = {
     'framework_detection': f'{CODEBASE_EXPLORATION_PACKAGE}.source_code_analysis.repository_snapshot.framework_detection:FrameworkDetector',
     'project_profile': f'{CODEBASE_EXPLORATION_PACKAGE}.source_code_analysis.repository_snapshot.project_profile:ProjectProfileTool',
     'element_index': f'{CODEBASE_EXPLORATION_PACKAGE}.source_code_analysis.source_parsing.element_index.element_index_builder:ElementIndexBuilder',
-    'source_context': f'{CODEBASE_EXPLORATION_PACKAGE}.deprecated_llm_category_extractors.source_context:SourceContextBuilder',
     'safe_xml_parser': f'{CODEBASE_EXPLORATION_PACKAGE}.source_code_analysis.source_parsing.safe_xml_parser:SafeXmlParser',
     'framework_route_adapters': f'{CODEBASE_EXPLORATION_PACKAGE}.source_code_analysis.route_discovery.framework_route_adapters.framework_route_adapter_factory:FrameworkRouteAdapters',
     'head_recipes': 'seo_agents.shared.config.framework_head_tag_recipes:FrameworkHeadTagRecipeTool',
@@ -34,8 +32,6 @@ TOOL_CLASSES = {
     'asset_probe': f'{CODEBASE_EXPLORATION_PACKAGE}.source_code_analysis.page_content.asset_probe:AssetProbe',
     'signal_profile_runner': f'{CODEBASE_EXPLORATION_PACKAGE}.source_code_analysis.signal_profiles.signal_profile_runner:SignalProfileRunner',
     'http_probe': f'{CODEBASE_EXPLORATION_PACKAGE}.live_site_measurement.http_probe:HttpProbe',
-    'initial_response': f'{CODEBASE_EXPLORATION_PACKAGE}.deprecated_llm_category_extractors.initial_response:InitialResponseParser',
-    'runtime_observation': f'{CODEBASE_EXPLORATION_PACKAGE}.deprecated_llm_category_extractors.runtime_observer:RuntimeObserver',
     # ---- measurement lenses (codebase_exploration/live_site_measurement)
     'site_builder_and_server': f'{CODEBASE_EXPLORATION_PACKAGE}.live_site_measurement.site_build_and_serve.site_builder_and_server:SiteBuilderAndServer',
     'html_summary': f'{CODEBASE_EXPLORATION_PACKAGE}.live_site_measurement.html_summarizer:HtmlSummarizer',
@@ -51,7 +47,6 @@ TOOL_CLASSES = {
     'site_model_builder': f'{CODEBASE_EXPLORATION_PACKAGE}.site_model.site_model_builder:SiteModelBuilder',
     # ---- outputs (codebase_exploration/exploration_report_writers)
     'repo_context_writer': f'{CODEBASE_EXPLORATION_PACKAGE}.exploration_report_writers.repo_context_writer:RepoContextWriter',
-    'evidence_bundle': f'{CODEBASE_EXPLORATION_PACKAGE}.deprecated_llm_category_extractors.evidence_bundle.evidence_bundle:EvidenceBundleBuilder',
     'exploration_writer': f'{CODEBASE_EXPLORATION_PACKAGE}.exploration_report_writers.exploration_writer:ExplorationWriter',
     'issue_ranking': f'{CODEBASE_EXPLORATION_PACKAGE}.site_model.issue_ranking:IssueRanker',
     # ---- models (external_service_clients/openrouter_llm)
@@ -65,7 +60,6 @@ TOOL_CLASSES = {
     'expected_page_preview_renderer': 'seo_agents.seo_optimization.change_proposals.expected_page_preview_renderer:ExpectedPagePreviewRenderer',
     'site_wide_change_builder': 'seo_agents.seo_optimization.change_proposals.site_wide_change_builder:SiteWideChangeBuilder',
     'onpage_report_writer': 'seo_agents.seo_optimization.optimization_report_output.onpage_report_writer:OnpageReportWriter',
-    'onpage_reports_git_publisher': 'seo_agents.seo_optimization.optimization_report_output.onpage_reports_git_publisher:OnpageReportsGitPublisher',
     # ---- new-article generation (seo_optimization/new_article_generation)
     'competitor_fetcher': 'seo_agents.seo_optimization.new_article_generation.competitor_fetcher:CompetitorFetcher',
     'serp_source': 'seo_agents.seo_optimization.new_article_generation.serp_source:SerpSource',
@@ -140,7 +134,6 @@ AGENT_TOOLS = {
     'codebase_exploration.repository_snapshot': ('repository_snapshot', 'source_index'),
     'codebase_exploration.repo_context': ('repo_context_writer',),
     'codebase_exploration.site_model': ('site_model_builder',),
-    'codebase_exploration.deprecated_llm_category_extractors': ('source_context', 'element_index'),
 
     # ---- site model workflow nodes (declared in codebase_exploration/site_model/site_model_workflow.py)
     'site_model.acquire': ('repository_snapshot', 'framework_detection', 'element_index', 'route_discovery',
@@ -162,24 +155,19 @@ AGENT_TOOLS = {
     'gap_worker.enumerate-instances': ('chat_model_factory',),
     'gap_worker.route-adapter': ('chat_model_factory',),
 
-    # ---- legacy LLM category extractors (see LEGACY_EXTRACTOR_TOOLS for the LangChain tools)
-    'legacy_extractor': ('chat_model_factory', 'repository_snapshot', 'source_context', 'element_index'),
-    'legacy_extractor.evidence': ('evidence_bundle', 'runtime_observation'),
 
     # ---- on-page + technical SEO workflow (seo_optimization/seo_optimization_workflow.py), in execution order
     'onpage.load': ('exploration_reports', 'page_context'),
     'onpage.competitors': ('competitor_research', 'competitor_fetcher', 'serp_source', 'duckduckgo_web_search', 'html_content_extractor',
                            'competitor_pattern_analyzer'),
     'onpage.intent': ('content_writer', 'content_validators'),
-    'onpage.keyword_plan': ('content_validators',),
     'onpage.page_plan': ('content_writer', 'content_validators', 'change_operations'),
-    'onpage.media_links': ('content_writer', 'content_validators', 'change_operations'),
-    'onpage.advice': ('content_writer', 'change_operations'),
+    'onpage.image_alt': ('content_writer', 'content_validators', 'change_operations'),
     'onpage.media_technical': ('change_operations',),
-    'onpage.accessibility': ('change_operations',),
+    'onpage.image_format': ('change_operations',),
     'onpage.technical': ('change_operations',),
+    'onpage.url_structure': ('change_operations',),
     'onpage.structured_data': ('change_operations',),
-    'onpage.social_meta': ('change_operations',),
     'onpage.fact_check': ('content_validators', 'change_operations'),
     'onpage.head_hygiene': ('change_operations',),
     'onpage.heading_structure': ('change_operations',),
@@ -187,9 +175,9 @@ AGENT_TOOLS = {
     'onpage.link_hygiene': ('change_operations',),
     'onpage.indexability': ('change_operations',),
     'onpage.hreflang_i18n': ('change_operations',),
-    'onpage.security': ('change_operations',),
     'onpage.performance': ('change_operations',),
     'onpage.crawlability': ('change_operations',),
+    'onpage.hardcoded': ('change_operations',),
     'onpage.qa': ('change_operations', 'expected_page_preview_renderer'),
     'onpage.site': ('site_wide_change_builder',),
     'onpage.articles': ('article_generation_pipeline', 'article_planner', 'competitor_research', 'article_writer', 'content_writer',
@@ -233,19 +221,6 @@ AGENT_TOOLS = {
     # explicit, human-run step (CLI `send --confirm`): approval, opt-out, cooldown and follow-up rules
     'offpage.send': ('outreach_execution_gate', 'outreach_ledger'),
 }
-
-# LangChain tools given to every legacy LLM category extractor, in the order the model sees them.
-# Draft tools exist only when a draft buffer is passed; prior-report tools only when earlier reports exist.
-LEGACY_EXTRACTOR_TOOLS = (
-    'read', 'grep', 'symbols', 'find_definition', 'resolve_import', 'query_index', 'list_files', 'list_routes',
-    'write_file', 'edit_file', 'test_script',            # draft extractor.py (only with a draft buffer)
-    'read_source', 'read_sources', 'search_source', 'search_sources', 'query_context', 'read_context_record',
-    'read_index_record',
-    'query_prior_report', 'read_prior_report',           # only when prior reports are handed over
-)
-LEGACY_EXTRACTOR_DRAFT_TOOLS = ('write_file', 'edit_file', 'test_script')
-LEGACY_EXTRACTOR_HANDOFF_TOOLS = ('query_prior_report', 'read_prior_report')
-
 
 def tools_for(agent):
     """Tool names mapped to an agent / stage ('' tuple when it uses none)."""

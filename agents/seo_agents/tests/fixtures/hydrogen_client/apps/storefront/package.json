@@ -1,0 +1,6 @@
+{
+  "name": "@agency/storefront",
+  "dependencies": {
+    "@shopify/hydrogen": "2026.10.2"
+  }
+}

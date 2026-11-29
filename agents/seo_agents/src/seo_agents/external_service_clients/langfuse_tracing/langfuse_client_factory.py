@@ -75,6 +75,11 @@ class LangfuseClientFactory:
     def build_client(self):
         try:
             from langfuse import Langfuse
+        except ImportError:
+            write_line('WARNING: Langfuse is configured but the langfuse package is not installed (install the '
+                       "'tracing' extra: uv sync --extra tracing); this run is not traced in Langfuse.")
+            return None
+        try:
             return Langfuse(**self.client_arguments())
         except Exception as error:  # noqa: BLE001 - tracing is an optional extra; the agent runs without it
             write_line('WARNING: Langfuse is configured but its client could not be built ('

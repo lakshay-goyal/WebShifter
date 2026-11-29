@@ -1,13 +1,15 @@
-"""Check 15 (deterministic): link hygiene - internal nofollow, target=_blank without noopener, redirected / insecure /
-non-canonical-host internal hrefs, hash-bang routes, self links, link counts, orphan pages and click depth."""
+"""Check 12 (deterministic): link hygiene - internal nofollow, target=_blank without noopener, redirected / insecure /
+non-canonical-host internal hrefs, hash-bang routes, self links, link counts, orphan pages and click depth; and link
+accessibility (was the 'accessibility' check): accessible names for icon-only links, JS-only links, broken links."""
 
 from __future__ import annotations
 
+import re
 from urllib.parse import urljoin
 
 from seo_agents.seo_optimization.change_proposals import change_operations
 from seo_agents.seo_optimization.content_validation import text_tokenization
-from seo_agents.shared.workflow_support.url_host_names import host_without_www
+from seo_agents.shared.workflow_support.url_host_names import host_without_www, url_hostname_without_www
 from seo_agents.seo_optimization.seo_check_framework.base_seo_check import BaseSeoCheck, check_result
 from seo_agents.seo_optimization.seo_check_framework.page_context import PageContext, link_rel_tokens, urlsplit_never_raising
 
@@ -236,6 +238,64 @@ def note_orphan_and_click_depth(note, ctx):
     return graph, depth
 
 
+# ====================================================================== link accessibility (accessible names)
+KNOWN_NAMES = {'github.com': 'GitHub', 'gitlab.com': 'GitLab', 'linkedin.com': 'LinkedIn', 'x.com': 'X (Twitter)',
+               'twitter.com': 'X (Twitter)', 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube',
+               'medium.com': 'Medium', 'dev.to': 'DEV', 'cal.com': 'Book a call', 'calendly.com': 'Book a call'}
+
+
+def link_name(href):
+    if href.startswith('mailto:'):
+        return 'Email'
+    if href.startswith('tel:'):
+        return 'Phone'
+    if href.startswith('/') and not href.startswith('//'):
+        segment = href.split('?')[0].split('#')[0].strip('/').split('/')[-1]
+        return re.sub(r'[-_]+', ' ', segment).strip().capitalize() or 'Home'
+    host = url_hostname_without_www(href)
+    return KNOWN_NAMES.get(host) or (host.split('.')[0].title() if host else 'Link to ' + href)
+
+
+def is_broken(status):
+    """HTTP error status, except the ones bot-blocking sites answer to crawlers (401, 403, 429, 999)."""
+    return isinstance(status, int) and status >= 400 and status not in (401, 403, 429, 999)
+
+
+def broken_link_change(ctx, link):
+    return change_operations.make_change(ctx, 'link_hygiene', 'links.broken', link.get('href'), '[VERIFY: working URL]',
+                           target=change_operations.target_of(link.get('edit')), op='set_attr', confidence=0.7,
+                           rationale=f'Link returns HTTP {link.get("status")}', extra={'link_id': link.get('id')})
+
+
+def link_accessibility_findings(ctx):
+    """Accessible names for icon-only links (aria-label), JS-only links (#/javascript:) and broken links:
+    (changes, advice)."""
+    changes, advice = [], []
+    for link in [l for l in ctx.get('links') or [] if isinstance(l, dict)]:
+        href = link.get('href') or ''
+        if not link.get('renders'):
+            continue
+        if href in ('#', '') or href.lower().startswith('javascript:'):
+            advice.append(change_operations.advice(ctx, 'link_hygiene', 'links.js_only', f'Link "{link.get("accessible_name") or href}" has no crawlable '
+                                     'href (#/javascript:); use a real URL so crawlers can follow it', impact='medium',
+                                     evidence={'link_id': link.get('id')}))
+            continue
+        if link.get('accessible_name'):
+            continue  # visible text, aria-label, img alt or title already name it (no false positives)
+        # the aria-label goes on the <a> itself: anchor it at the link's own href attribute when that is located
+        edit = link.get('edit') if (link.get('edit') or {}).get('attr') else (link.get('anchor_edit') or link.get('edit'))
+        changes.append(change_operations.make_change(ctx, 'link_hygiene', 'links.accessible_name', None, link_name(href),
+                                       target=change_operations.target_of(edit, attr='aria-label', confidence=link.get('confidence')), op='set_attr',
+                                       confidence=0.85, rationale='Icon-only link has no accessible name or anchor context',
+                                       extra={'href': href, 'link_id': link.get('id')}))
+        if is_broken(link.get('status')):
+            changes.append(broken_link_change(ctx, link))
+    for link in [l for l in ctx.get('links') or [] if isinstance(l, dict)]:
+        if link.get('renders') and link.get('accessible_name') and is_broken(link.get('status')):
+            changes.append(broken_link_change(ctx, link))
+    return changes, advice
+
+
 def check_link_hygiene(ctx, prior=None, writer=None):
     """Runs the link hygiene steps in order: per-link fixes, list advice, main-content links, anchors, site graph."""
     ctx = PageContext.of(ctx, prior or {})
@@ -252,11 +312,13 @@ def check_link_hygiene(ctx, prior=None, writer=None):
     data = {'links': len(links), 'internal_in_main': len(main_internal), 'external_follow': found['external_follow'],
             'external_nofollow': found['external_nofollow'], 'hash_routes': len(found['hashbang']), 'in_count': graph.get('in_count'),
             'click_depth': depth}
-    return check_result(data=data, changes=fixes.changes, advice=advice)
+    accessibility_changes, accessibility_advice = link_accessibility_findings(ctx)
+    return check_result(data=data, changes=fixes.changes + accessibility_changes, advice=advice + accessibility_advice)
 
 
 class LinkHygieneCheck(BaseSeoCheck):
-    """Check: Internal nofollow, _blank without noopener, redirected/non-canonical hrefs, hash routes, orphans, depth (deterministic)."""
+    """Check: Internal nofollow, _blank without noopener, redirected/non-canonical hrefs, hash routes, orphans, depth,
+    accessible link names, JS-only and broken links (deterministic)."""
 
     name = 'link_hygiene'
     skill = 'link-hygiene'

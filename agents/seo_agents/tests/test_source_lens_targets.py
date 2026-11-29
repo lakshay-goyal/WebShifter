@@ -152,5 +152,26 @@ class ResolutionTests(unittest.TestCase):
         self.assertEqual([s['text'] for s in block['edit']['segments']], ['Some', 'bold', 'text'])
 
 
+class LinkAccessibleNameTests(unittest.TestCase):
+    """A link's accessible name includes descendant <img alt>, aria-label (also bound) and title (FIX 10a)."""
+
+    def test_logo_link_named_by_image_alt_is_not_icon_only(self):
+        from seo_agents.exploration_report_reader.page_link_records import link_records
+        app = ('export default function App() {\n  return (<main><a href="/"><img src="/logo.svg" alt="Brand" /></a>'
+               '<a href="/x" aria-label={label}><svg/></a><a href="/t" title="Terms"><svg/></a><a href="/y"><Icon/></a></main>);\n}\n')
+        out = lens({'index.html': SPA_SHELL, 'src/main.jsx': 'import App from "./App";\n', 'src/App.jsx': app}, 'react-spa',
+                   [{'id': 'p', 'url': '/', 'template': 'src/App.jsx'}])
+        names = {l['href']: l['accessible_name'] for l in link_records({'links': {'out': out['p']['links']['out']}})}
+        self.assertEqual(names['/'], 'Brand')
+        self.assertTrue(names['/x'])
+        self.assertEqual(names['/t'], 'Terms')
+        self.assertIsNone(names['/y'])  # a genuinely icon-only link is still unnamed
+
+    def test_rendered_img_alt_list_names_the_link(self):
+        from seo_agents.exploration_report_reader.page_link_records import link_records
+        rows = link_records({'links': {'out': [{'href': '/', 'anchor': '', 'img_alt': ['Brand']}]}})
+        self.assertEqual(rows[0]['accessible_name'], 'Brand')
+
+
 if __name__ == '__main__':
     unittest.main()

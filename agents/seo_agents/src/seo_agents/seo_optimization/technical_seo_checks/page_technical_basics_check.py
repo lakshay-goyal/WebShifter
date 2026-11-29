@@ -1,6 +1,7 @@
-"""Check 8 (deterministic): canonical, robots, lang, viewport, host redirect, prerender/shared shell, soft 404, slug.
+"""Check 8 (deterministic): canonical, robots, lang, viewport, host redirect, prerender/shared shell, soft 404.
 
-Canonical/robots edge cases and conflicts (duplicates, cross-domain, X-Robots-Tag only, robots.txt) belong to indexability."""
+Canonical/robots edge cases and conflicts (duplicates, cross-domain, X-Robots-Tag only, robots.txt) belong to indexability;
+slug rules and trailing-slash consistency belong to UrlStructureCheck (url_structure_check.py)."""
 
 from __future__ import annotations
 
@@ -174,36 +175,13 @@ def temporary_redirect_findings(ctx, served, advice, site_changes):
                                                                                          for r in host_chain]}))
 
 
-def slug_problems(url):
-    path = (url or '/').split('?')[0].split('#')[0]
-    if path in ('', '/') or re.search(r'[\[\]{}<>*:]', path):
-        return []
-    segments = [s for s in path.strip('/').split('/') if s]
-    problems = []
-    if any(s != s.lower() for s in segments):
-        problems.append('uppercase characters')
-    if '_' in path:
-        problems.append('underscores instead of hyphens')
-    if '%20' in path or ' ' in path:
-        problems.append('spaces')
-    if re.search(r'[^\x00-\x7f]|%[89a-f][0-9a-f]', path, re.I):
-        problems.append('non-ASCII characters')
-    if len(path) > 75:
-        problems.append(f'long path ({len(path)} chars)')
-    if len(segments) > 4:
-        problems.append(f'{len(segments)} folders deep')
-    if segments and len(segments[-1].split('-')) > 6:
-        problems.append('slug longer than 6 words')
-    if any(not re.fullmatch(r'(?:19|20)\d{2}', n) for n in re.findall(r'\d{4,}', path)):
-        problems.append('long numeric id')
-    return problems
-
-
 def robots_meta_change(ctx, url, changes):
     """Drop noindex from the robots meta tag of a page meant to rank."""
     robots = ctx.head_field_value('robots') or ''
     # Only the meta tag is changed here; a noindex sent only in X-Robots-Tag is a hosting fix (indexability).
-    if is_noindex(parse_robots_directives_for_agent(robots)) and not intentional_noindex(url):
+    # Pages the inventory marks utility or internal stay noindexed: never propose indexing them.
+    internal = ctx.get('kind') in ('utility', 'internal') or bool(ctx.get('internal_candidate') or ctx.get('utility'))
+    if is_noindex(parse_robots_directives_for_agent(robots)) and not intentional_noindex(url) and not internal:
         changes.append(change_operations.make_change(ctx, 'technical', 'technical.robots', robots, robots_value(robots),
                                        target=ctx.head_field_change_target('robots', attr='content'), op='set_attr', confidence=0.8,
                                        rationale='A page meant to rank is noindexed'))
@@ -275,40 +253,16 @@ def soft_404_site_change(ctx, served, site_changes):
             rationale='Soft 404s waste crawl budget and can get thin error views indexed', change_id='chg_soft_404', impact='high'))
 
 
-def trailing_slash_advice(ctx, served, advice):
-    """Advice when /path and /path/ both answer 200, behave inconsistently, or redirect temporarily (site-wide, once)."""
-    slash = served.get('trailing_slash') if isinstance(served.get('trailing_slash'), dict) else {}
-    if not ctx.reports_site_wide_items():
-        slash = {}  # a site-wide fact: reported once, on the page that owns site items
-    slash_temporary = [s for s in slash.get('redirect_statuses') or [] if s in TEMPORARY]
-    if slash.get('with_slash') == 200 and slash.get('without_slash') == 200:
-        advice.append(change_operations.advice(ctx, 'technical', 'technical.trailing_slash', 'Both /path and /path/ return 200 (duplicate URLs); '
-                                 'redirect one form permanently or rely on a self-referencing canonical per route.', impact='medium',
-                                 evidence={'sample': slash.get('sample')}))
-    elif slash.get('value') == 'inconsistent':
-        advice.append(change_operations.advice(ctx, 'technical', 'technical.trailing_slash', 'Trailing-slash handling is inconsistent '
-                                 f'(/x -> {slash.get("without_slash")}, /x/ -> {slash.get("with_slash")}); pick one form, serve it with '
-                                 '200 and 301/308 the other.', impact='medium', evidence={'sample': slash.get('sample')}))
-    elif slash_temporary:
-        advice.append(change_operations.advice(ctx, 'technical', 'technical.trailing_slash', 'The trailing-slash redirect is temporary '
-                                 f'({", ".join(str(s) for s in slash_temporary)}); make it 301/308.', impact='medium',
-                                 evidence={'sample': slash.get('sample'), 'redirects': slash.get('redirects')}))
-
-
-def mobile_parity_and_slug_advice(ctx, url, advice):
-    """Advice when the mobile DOM misses headings/links, and when the URL path is not a readable slug."""
+def mobile_parity_advice(ctx, advice):
+    """Advice when the mobile DOM misses headings/links that desktop has."""
     parity = ctx.get('mobile_parity') or {}
     if isinstance(parity, dict) and (parity.get('headings_missing_on_mobile') or parity.get('links_missing_on_mobile')):
         advice.append(change_operations.advice(ctx, 'technical', 'technical.mobile_parity', 'Mobile DOM is missing headings/links that desktop has; '
                                  'mobile-first indexing uses the mobile version.', evidence=parity))
-    problems = slug_problems(url)
-    if problems:
-        advice.append(change_operations.advice(ctx, 'technical', 'technical.slug', 'Readable, lowercase, hyphenated, short URL path (changing it '
-                                 'needs a 301): ' + ', '.join(problems), impact='low', evidence={'url': url, 'problems': problems}))
 
 
 def check_technical(ctx, prior=None, writer=None):
-    """Runs the page technical basics in order: canonical, robots, lang, viewport, redirects, rendering, 404, slash, mobile, slug."""
+    """Runs the page technical basics in order: canonical, robots, lang, viewport, redirects, rendering, 404, mobile."""
     ctx = PageContext.of(ctx, prior)
     changes, advice, site_changes, inputs = [], [], [], []
     served = ctx.get('site_served') or {}
@@ -322,15 +276,14 @@ def check_technical(ctx, prior=None, writer=None):
     temporary_redirect_findings(ctx, served, advice, site_changes)
     csr = client_side_shell_findings(ctx, advice, site_changes)
     soft_404_site_change(ctx, served, site_changes)
-    trailing_slash_advice(ctx, served, advice)
-    mobile_parity_and_slug_advice(ctx, url, advice)
+    mobile_parity_advice(ctx, advice)
     return check_result(data={'expected_canonical': expected_canonical, 'csr_shell': bool(csr), 'noindex': noindex,
                         'intentional_noindex': intentional_noindex(url)},
                   changes=changes, advice=advice, client_inputs=inputs, site_changes=site_changes)
 
 
 class PageTechnicalBasicsCheck(BaseSeoCheck):
-    """Check: Canonical, robots, lang, viewport, host redirect, prerender/shared shell, soft 404, trailing slash, slug (deterministic)."""
+    """Check: Canonical, robots, lang, viewport, host redirect, prerender/shared shell, soft 404, mobile parity (deterministic)."""
 
     name = 'technical'
     skill = 'technical-onpage'

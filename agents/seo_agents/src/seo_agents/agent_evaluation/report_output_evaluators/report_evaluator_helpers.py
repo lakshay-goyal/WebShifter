@@ -14,7 +14,6 @@ Reading reports (size-capped, never raising)
     read_json_object(run, relative_path)    (dict, None) or (None, 'why it is not a readable JSON object')
     read_report_text(run, relative_path)    (text, None) or (None, why); text is cut at max_bytes
     read_csv_rows(run, relative_path)       (list of row dicts, column names, None) or ([], [], why)
-    load_report_bundle(run)                 (bundle dict, None) or (None, why): the step-7 bundle JSON
 
 Shapes
     as_dict(value), as_list(value), text_of(value), number_or_none(value), strings_inside(value)
@@ -30,7 +29,6 @@ the share of items that held.
 import csv
 import io
 import json
-from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
@@ -41,7 +39,6 @@ from seo_agents.agent_evaluation.evaluation_domain_models import (SEVERITY_CRITI
 EVALUATE_STEP_NAME = 'evaluate'             # the step that runs the evaluators: never part of what is judged
 MAX_PARSED_REPORT_BYTES = 25_000_000        # a larger JSON / CSV report is reported as a finding, not parsed
 MAX_TEXT_REPORT_BYTES = 2_000_000           # text scans (the leak scan) read at most this much of each file
-MAX_BUNDLE_BYTES = 100_000_000              # the bundle holds every committed report; larger is reported, not parsed
 MAX_FINDINGS_PER_EVALUATOR = 25             # the report stays readable; the rest is counted in `details`
 NO_REPORTS_REASON = 'the reports folder (seo_reports/) is not available for this run'
 
@@ -147,28 +144,6 @@ def read_csv_rows(run, relative_path):
     if not columns:
         return [], [], 'the CSV has no header row'
     return rows, columns, None
-
-
-def load_report_bundle(run):
-    """(bundle dict, None) for the step-7 bundle JSON named by pipeline_state['bundle_path'], else (None, why).
-
-    The bundle is written outside seo_reports/ (report_publishing/report_bundle_writer.py BUNDLE_DIR), so it is the
-    one file read by its absolute path instead of through AgentRunRecord."""
-    bundle_path = run.pipeline_state.get('bundle_path')
-    if not bundle_path or not isinstance(bundle_path, str):
-        return None, 'the pipeline state has no bundle_path'
-    path = Path(bundle_path)
-    if not path.is_file():
-        return None, 'the bundle file is not reachable from here (' + path.name + ')'
-    if path.stat().st_size > MAX_BUNDLE_BYTES:
-        return None, 'the bundle file is larger than ' + str(MAX_BUNDLE_BYTES) + ' bytes: too large to check'
-    try:
-        bundle = json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, ValueError, RecursionError) as error:
-        return None, 'the bundle is not valid JSON (' + type(error).__name__ + ')'
-    if not isinstance(bundle, dict):
-        return None, 'the bundle is not a JSON object'
-    return bundle, None
 
 
 # ---------------------------------------------------------------------- shapes

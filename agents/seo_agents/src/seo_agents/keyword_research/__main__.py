@@ -38,13 +38,16 @@ def main(argv=None):
     drop_blank_env(names=('SEO_ONPAGE_TIER',), prefixes=('OPENROUTER_', 'SEO_KEYWORD_'))
     from seo_agents.agent_observability.agent_run_observability import AgentRunObservability
     from seo_agents.keyword_research.keyword_research_settings import KeywordResearchConfigError, market_from
+    from seo_agents.shared.exploration_contract.client_facts import client_root_for
     from seo_agents.keyword_research.keyword_research_workflow import KeywordResearchWorkflow
     run_attributes = {'reports_dir': str(args.reports_dir), 'site_url': args.site_url}
     with exit_on_error(KeywordResearchConfigError), \
             AgentRunObservability().observed_run(RUN_NAME, phase='cli', attributes=run_attributes):
         state = KeywordResearchWorkflow().run(
             args.reports_dir, out_dir=args.out, site_url=args.site_url, only_pages=args.pages, competitors=args.competitor,
-            market=market_from(args.country, args.location_code, args.language), max_iterations=args.max_iterations)
+            market=(market_from(args.country, args.location_code, args.language, client_root=client_root_for(args.reports_dir))
+                    if (args.country or args.location_code or args.language) else None),   # None: from client facts
+            max_iterations=args.max_iterations)
     written = state.get('written') or {}
     summary = written.get('summary') or {}
     log('keyword research output: ' + str(written.get('out_dir')) + f" ({summary.get('pages_complete', 0)} complete, "

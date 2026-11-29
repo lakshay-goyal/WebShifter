@@ -42,6 +42,10 @@ PREVIEW_SERVER_FLAG_RULES_IN_PRIORITY_ORDER = (
         matches=lambda body: re.search(r'\bnext\s+start\b', body),
         result=lambda port, host, body: ['-p', str(port), '-H', host]),
     PreviewServerFlagRule(
+        'shopify hydrogen preview',
+        matches=lambda body: re.search(r'\bshopify\s+hydrogen\s+preview\b', body),
+        result=lambda port, host, body: ['--port', str(port)]),
+    PreviewServerFlagRule(
         'vite / vitepress preview',
         matches=lambda body: re.search(r'\b(?:vite|vitepress)\b[^&|;]*\bpreview\b', body),
         result=lambda port, host, body: ['--port', str(port), '--strictPort', '--host', host]),

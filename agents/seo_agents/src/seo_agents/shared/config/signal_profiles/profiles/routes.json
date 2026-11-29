@@ -482,13 +482,13 @@
       "pattern": "^(?:public/|static/|src/|docs/|site/|www/|dist/)?(?P<route>(?![^/]*/node_modules/)[^.]+?)\\.html?$",
       "kind": "page",
       "adapter": "static-html",
-      "exclude": "(?:^|/)(?:_|partials/|includes/|components/|layouts?/|templates/|views/|parts/|patterns/)|(?:^|/)(?:README|LICENSE)$|\\.component$"
+      "exclude": "(?:^|/)(?:_|partials/|includes/|components/|layouts?/|templates/|views/|parts/|patterns/)|(?:^|/)(?:README|LICENSE)$|\\.component$|(?:^|/)(?:context|docs?|research|reference-research|previews?|fixtures?|examples?|storybook|playground|coverage|reports?|seo_reports|\\.agents)/"
     },
     {
       "pattern": "^(?:public/)?(?P<route>(?!vendor/|app/|config/|routes/|resources/|database/|tests?/|src/|lib/|includes?/|inc/|template-parts/|parts/|patterns/)[^./]+)\\.php$",
       "kind": "page",
       "adapter": "php-files",
-      "exclude": "^(?:functions|wp-config|header|footer|sidebar|comments|searchform)$"
+      "exclude": "^(?:functions|wp-config|header|footer|sidebar|comments|searchform)$|(?:^|/)(?:context|docs?|research|reference-research|previews?|fixtures?|examples?|storybook|playground|coverage|reports?|seo_reports|\\.agents)/"
     }
   ],
   "declarations": [

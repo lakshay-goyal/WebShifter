@@ -26,6 +26,7 @@ STAGES_THAT_RUN_A_WORKFLOW = ('explore', 'keywords', 'onpage', 'offpage')
 
 class WorkflowNodeCompletionEvaluator(BaseEvaluator):
     name = 'workflow_node_completion'
+    modes = ('github',)             # local runs: the host agent owns the tool loop, --skip reorders the nodes
     category = EvaluationCategory.TRAJECTORY
     description = ('Every workflow node finished without an error, and every stage that ran a workflow logged its '
                    'nodes.')

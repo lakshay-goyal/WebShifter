@@ -19,6 +19,7 @@ Outer graph (site level, one pass):
 Page loop (a compiled per-page subgraph with a real conditional edge, invoked once per page):
 
     START -> generate -> expand -> enrich -> judge --should_continue--> generate   (needs left, budget left, new input)
+             generate --after_generate--> finish   (harness provider: the ideation answer is a pending task)
                 ^                                         |
                 +-----------------------------------------+-------------> finish -> END
                                                             quota met | iteration >= max_iterations | no new candidates
@@ -63,8 +64,9 @@ from seo_agents.keyword_research.keyword_research_nodes.load_page_briefs_node im
 from seo_agents.keyword_research.keyword_research_nodes.research_loop_node import ResearchLoopNode
 from seo_agents.keyword_research.keyword_research_nodes.site_accepted_keywords import SiteAcceptedKeywords
 from seo_agents.keyword_research.keyword_research_settings import (MISSING_MODEL_KEY_FOR_KEYWORDS_MESSAGE, KeywordResearchConfigError,
-                                                                   market_from, targets_from)
-from seo_agents.keyword_research.keyword_research_state import KeywordResearchState, PageLoopState, should_continue
+                                                                   targets_from)
+from seo_agents.keyword_research.keyword_research_state import (KeywordResearchState, PageLoopState, after_generate,
+                                                                should_continue)
 from seo_agents.keyword_research.page_brief_selector import PageBriefSelector
 from seo_agents.shared.observability.workflow_node_logging import logged_workflow_node
 from seo_agents.shared.precondition_verifiers.environment_verifier import EnvironmentVerifier
@@ -137,7 +139,8 @@ class KeywordResearchWorkflow:
             # Every node runs inside a 'workflow_node' span of the agent run log ('keyword_research.page_loop.generate').
             graph.add_node(node_name, logged_workflow_node('keyword_research.page_loop', node_name, node))
         graph.add_edge(START, 'generate')
-        graph.add_edge('generate', 'expand')
+        # A pending harness ideation task ends the page loop at once (after_generate); the next round resumes it.
+        graph.add_conditional_edges('generate', after_generate, {'expand': 'expand', 'finish': 'finish'})
         graph.add_edge('expand', 'enrich')
         graph.add_edge('enrich', 'judge')
         graph.add_conditional_edges('judge', should_continue, {'generate': 'generate', 'finish': 'finish'})
@@ -170,12 +173,15 @@ class KeywordResearchWorkflow:
     def run(self, reports_dir, *, out_dir=None, site_url=None, only_pages=None, competitors=None, market=None,
             max_iterations=None):
         self.site_accepted_keywords.clear()
-        if not self.components.generator_is_available:  # an injected generator needs no OpenRouter key
-            self.verifier.require('OPENROUTER_API_KEY', MISSING_MODEL_KEY_FOR_KEYWORDS_MESSAGE, error=KeywordResearchConfigError)
+        if not self.components.generator_is_available:  # an injected generator needs no model provider
+            from seo_agents.external_service_clients.llm_providers.llm_provider_selection import llm_provider_unready_reason
+            reason = llm_provider_unready_reason(MISSING_MODEL_KEY_FOR_KEYWORDS_MESSAGE)
+            if reason:
+                raise KeywordResearchConfigError(reason)
         begun = start('keyword research workflow')
         state = self.build_graph().invoke({
             'reports_dir': str(reports_dir), 'out_dir': out_dir, 'site_url': site_url, 'only_pages': only_pages or [],
-            'cli_competitors': competitors or [], 'market': market or market_from(),
+            'cli_competitors': competitors or [], 'market': market,   # None: the load node derives it from the client facts
             'targets': targets_from(self.targets, max_iterations)})
         done('keyword research workflow', begun)
         return state

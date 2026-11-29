@@ -143,7 +143,7 @@ def _next_pages_head(request):
 
 
 def _remix_meta_export(request):
-    if request.primary == 'remix':
+    if request.primary in {'remix', 'shopify-hydrogen'}:
         return api_target(request.source, request.template, r'^export\s+(?:const|function|let)\s+meta\b', 'export const meta', 'export const meta: MetaFunction = () => [...]')
     return None
 

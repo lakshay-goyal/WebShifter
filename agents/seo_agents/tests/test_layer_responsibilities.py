@@ -17,7 +17,7 @@ from seo_agents.utils import config, env_config
 PKG = Path(__file__).parents[1] / 'src' / 'seo_agents'
 MODULES = sorted(p for p in PKG.rglob('*.py') if '__pycache__' not in p.parts)
 # Runs as `python -I -B` in an isolated subprocess and must stay standard-library only, so it cannot use shared/errors/.
-STDLIB_ONLY = {'codebase_exploration/deprecated_llm_category_extractors/sandboxed_script/script_worker.py'}
+STDLIB_ONLY = set()
 
 
 def relative(path):
@@ -32,7 +32,6 @@ UTILS_READERS = {name for name in dir(config) if name.startswith('setting_')} | 
 SETTING_AND_CREDENTIAL_NAMES = set(config.SETTING_NAMES) | set(env_config.CREDENTIAL_ENV_NAMES)
 # Modules that read the process environment directly, and why (docs/architecture/dependency-rules.md).
 DIRECT_ENVIRONMENT_READERS = {
-    'main.py': 'forward_env copies every credential and setting override set in the host shell into the container',
 }
 
 

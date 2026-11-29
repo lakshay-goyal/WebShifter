@@ -35,9 +35,11 @@ Outcomes (a judge problem is never reported as an agent failure):
 
 import re
 
-from seo_agents.agent_evaluation.evaluation_domain_models import METHOD_LLM_JUDGE, SEVERITY_INFO, SEVERITY_WARNING
+from seo_agents.agent_evaluation.evaluation_domain_models import (METHOD_LLM_JUDGE, OUTCOME_SKIPPED, SEVERITY_INFO,
+                                                                  SEVERITY_WARNING)
 from seo_agents.agent_evaluation.evaluation_framework.base_evaluator import BaseEvaluator
 from seo_agents.agent_evaluation.llm_judge.llm_judge import JudgeUnavailableError, LlmJudge
+from seo_agents.shared.config.llm_model_settings import model_family
 
 SUMMARY_CHARS = 240
 SENTENCE_END = re.compile(r'(?<=[.!?])\s')
@@ -88,16 +90,34 @@ class BaseLlmJudgeEvaluator(BaseEvaluator):
             verdict = self.judge.judge(self.rubric_name, evidence)
         except JudgeUnavailableError as error:
             return self.skipped('LLM judge not available: ' + str(error))
-        return self.result_from_verdict(verdict, evidence)
+        judge_family, workers = self.families(run, verdict)
+        verdict.self_graded = bool(judge_family) and (judge_family == 'harness' or judge_family in workers)
+        result = self.result_from_verdict(verdict, evidence, judge_family=judge_family, worker_families=workers)
+        if verdict.self_graded:
+            # same family as the workers: reported, but kept out of the pass/fail gate (deterministic evaluators gate)
+            result.outcome = OUTCOME_SKIPPED
+            result.summary = ('self-graded (judge family ' + judge_family + ' also wrote this run): '
+                              + result.summary)
+        return result
 
-    def result_from_verdict(self, verdict, evidence):
+    def families(self, run, verdict):
+        """(judge model family, sorted worker model families from the run log's model_call spans)."""
+        family_of = getattr(self.judge, 'family', None)
+        judge_family = family_of(verdict.model) if callable(family_of) else None
+        workers = sorted({model_family(None, span.attribute('model')) for span in run.model_calls()
+                          if span.stage != 'evaluate' and span.attribute('model')} - {None})
+        return judge_family, workers
+
+    def result_from_verdict(self, verdict, evidence, *, judge_family=None, worker_families=()):
         """JudgeVerdict -> EvaluationResult. The judge's issues are findings; on a passed result they are only notes."""
         severity = SEVERITY_INFO if verdict.passed else SEVERITY_WARNING
         findings = [self.finding(issue, severity=severity, evidence='judge rubric ' + verdict.rubric)
                     for issue in verdict.issues]
         evidence_items = self.evidence_item_count(evidence)
         judge = {'model': verdict.model, 'rubric': verdict.rubric, 'rating': verdict.rating,
-                 'reasoning': verdict.reasoning, 'attempts': verdict.attempts, 'evidence_items': evidence_items}
+                 'reasoning': verdict.reasoning, 'attempts': verdict.attempts, 'evidence_items': evidence_items,
+                 'judge_family': judge_family, 'worker_families': list(worker_families),
+                 'self_graded': bool(verdict.self_graded)}
         details = {'rating': verdict.rating, 'pass_rating': self.settings.judge_pass_score,
                    'evidence_items': evidence_items}
         build_result = self.passed if verdict.passed else self.failed

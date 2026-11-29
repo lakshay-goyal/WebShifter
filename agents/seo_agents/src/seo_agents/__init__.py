@@ -1,11 +1,8 @@
-"""seo_agents: explore a website's GitHub repository for SEO, research keywords, propose on-page and technical SEO
-changes, and open a pull request with the reports. Start reading at main.py (host) and
-seo_pipeline/seo_pipeline_orchestrator.py (the eight steps inside the Docker sandbox). How a run is logged and
-evaluated: shared/observability/ (the run log) and agent_evaluation/ (the evaluators and the LLM judge).
+"""seo_agents: audit and fix SEO in a local Shopify Hydrogen or WordPress codebase; reports in <client>/context/seo/.
 
-Importing the package loads the project's .env file (python-dotenv).
+Start reading at main.py (`seo-agents local|fix|doctor|tasks`) and seo_pipeline/seo_pipeline_orchestrator.py
+(prepare, install, explore, keywords, onpage, offpage, evaluate). How a run is logged and evaluated:
+shared/observability/ (the run log) and agent_evaluation/ (the evaluators and the LLM judge).
+
+Importing the package has no side effects: the CLIs load .env files themselves (utils/env_config.load_env_files).
 """
-
-from dotenv import load_dotenv
-
-load_dotenv()

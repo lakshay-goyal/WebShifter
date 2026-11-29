@@ -444,5 +444,28 @@ class ContentStudioRunTest(unittest.TestCase):
         self.assertEqual(sum(1 for c in changes if c['type'] == 'site.tag_page'), 4)
 
 
+
+class ProductContentOwnershipTest(unittest.TestCase):
+    """C6: page-plan copy for a product is admin data on Shopify; code-owned literal copy elsewhere stays `code`."""
+
+    def test_product_page_plan_title_becomes_an_admin_migration(self):
+        from test_content_intent import GOOD_PLAN, hydrogen_checkout, product_ctx, run_plan
+        from seo_agents.seo_optimization.change_proposals.change_record_v2 import applier_for
+        ctx, prior = product_ctx(repo_root=str(hydrogen_checkout()))
+        title = next(c for c in run_plan(ctx, prior, [GOOD_PLAN])[0]['changes'] if c['field'] == 'head.title')
+        self.assertEqual(applier_for(title), 'admin_migration')
+        self.assertEqual((title['admin']['resource'], title['admin']['field']), ('product', 'seo.title'))
+        self.assertEqual(title['admin']['value'], GOOD_PLAN['title'])
+
+    def test_code_owned_literal_title_on_a_non_cms_stack_stays_code(self):
+        from test_content_intent import GOOD_PLAN, VITE, product_ctx, run_plan
+        from seo_agents.seo_optimization.change_proposals.change_record_v2 import applier_for
+        ctx, prior = product_ctx(site=VITE, file='src/pages/product.html')
+        title = next(c for c in run_plan(ctx, prior, [GOOD_PLAN])[0]['changes'] if c['field'] == 'head.title')
+        self.assertEqual(applier_for(title), 'code')
+        self.assertNotIn('admin', title)
+        self.assertEqual(title['target']['file'], 'src/pages/product.html')
+
+
 if __name__ == '__main__':
     unittest.main()

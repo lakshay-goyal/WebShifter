@@ -19,10 +19,11 @@ import os
 from pathlib import Path
 
 PROJECT_ENV_FILE = Path(__file__).resolve().parents[3] / '.env'
+# Credentials shared across clients (DataForSEO, Google, OpenRouter): one file for every `seo-agents local` run.
+USER_ENV_FILE = Path('~/.config/seo-agents/.env')
 
 CREDENTIAL_ENV_NAMES_BY_SERVICE = {
     'OpenRouter (every model call)': ('OPENROUTER_API_KEY',),
-    'GitHub (fork, push and open the reports PR)': ('GITHUB_TOKEN',),
     'LangSmith (optional LangChain tracing)': ('LANGSMITH_API_KEY',),
     'PageSpeed Insights (Lighthouse fallback for public URLs)': ('PAGESPEED_API_KEY',),
     'Chrome UX Report (real-user Web Vitals; falls back to PAGESPEED_API_KEY)': ('CRUX_API_KEY',),
@@ -36,7 +37,7 @@ CREDENTIAL_ENV_NAMES_BY_SERVICE = {
     'Hunter (publisher role addresses for off-page outreach)': ('HUNTER_API_KEY',),
     'Google Analytics 4 (referral sessions; the OAuth client falls back to GSC_*)': (
         'GA4_PROPERTY_ID', 'GA4_CLIENT_ID', 'GA4_CLIENT_SECRET', 'GA4_REFRESH_TOKEN'),
-    'SMTP login for off-page `send` (local CLI only, never forwarded into the sandbox)': (
+    'SMTP login for off-page `send` (local CLI only)': (
         'SEO_OFFPAGE_SMTP_USERNAME', 'SEO_OFFPAGE_SMTP_PASSWORD'),
     'Langfuse, self-hosted (tracing stays off until both keys are set)': ('LANGFUSE_PUBLIC_KEY', 'LANGFUSE_SECRET_KEY'),
 }
@@ -53,11 +54,6 @@ def credential_value(name, environment=None):
 # ---------------------------------------------------------------- OpenRouter
 def openrouter_api_key(environment=None):
     return credential_value('OPENROUTER_API_KEY', environment)
-
-
-# ---------------------------------------------------------------- GitHub
-def github_token(environment=None):
-    return credential_value('GITHUB_TOKEN', environment)
 
 
 # ---------------------------------------------------------------- LangSmith
@@ -171,15 +167,23 @@ def langfuse_secret_key(environment=None):
 
 
 # ---------------------------------------------------------------- .env loading for the stage command lines
-def load_env_files():
-    """Load the project .env, then the nearest .env python-dotenv finds by searching upward (python-dotenv is
-    optional). Variables already set in the environment are never replaced."""
+def load_env_files(*, search_cwd=True):
+    """Load the project .env, then ~/.config/seo-agents/.env, then (search_cwd=True) the nearest .env python-dotenv
+    finds by searching upward. Variables already set in the environment are never replaced (python-dotenv is
+    optional).
+
+    `seo-agents local` and `fix` pass search_cwd=False: the current directory is usually the client repository,
+    whose own .env holds the store's secrets (Shopify, WordPress), which the agent must never load."""
     try:
         from dotenv import load_dotenv
-        load_dotenv(PROJECT_ENV_FILE)
-        load_dotenv()
     except ImportError:
-        pass
+        return
+    load_dotenv(PROJECT_ENV_FILE)
+    user_file = USER_ENV_FILE.expanduser()
+    if user_file.is_file():
+        load_dotenv(user_file)
+    if search_cwd:
+        load_dotenv()
 
 
 def drop_blank_env(names=(), prefixes=()):

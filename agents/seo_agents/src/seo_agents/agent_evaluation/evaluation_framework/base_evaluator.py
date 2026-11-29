@@ -44,6 +44,8 @@ class BaseEvaluator:
     category = ''                   # an EvaluationCategory value
     stage = 'pipeline'              # 'pipeline', or the pipeline step this evaluator judges
     method = METHOD_DETERMINISTIC   # METHOD_LLM_JUDGE for judge evaluators
+    modes = ('local', 'github')     # evaluation modes it runs in (EvaluationSettings.mode, SEO_EVAL_MODE)
+    optional = False                # True: built only with SEO_EVAL_OPTIONAL_JUDGES=1 (or named in SEO_EVAL_ONLY)
     description = ''                # one sentence: the question this evaluator answers
     pass_threshold = 1.0            # scored(): a score at or above this is `passed`
 

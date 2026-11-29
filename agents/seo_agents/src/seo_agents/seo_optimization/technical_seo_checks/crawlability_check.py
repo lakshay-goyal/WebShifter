@@ -1,11 +1,12 @@
-"""Check 20 (deterministic): site crawlability - robots.txt rules, sitemap coverage, host consolidation, crawl errors,
-orphans / click depth, redirected / blocked links, favicon, custom 404, pagination, AMP.
+"""Check 14 (deterministic): site crawlability - robots.txt rules, sitemap coverage, host consolidation, crawl errors,
+orphans / click depth, redirected / blocked links, favicon, custom 404, paginated canonicals (no AMP, no rel=next/prev:
+Google ignores both).
 
 Site-wide items are emitted as `site_changes` with fixed change ids (changes/site_level_builder dedupes them across pages) or as
 advice emitted once per run (from the home page, or the first model URL when the home page is not in the model).
 Per-page advice only for page-specific facts (sitemap coverage of this URL, pagination). `indexability` owns per-URL
 robots.txt blocking; `link_hygiene` owns per-page orphan / depth notes; `changes/site_level_builder` creates missing
-robots.txt / sitemap.xml / llms.txt files.
+robots.txt / sitemap.xml files.
 """
 
 from __future__ import annotations
@@ -276,17 +277,7 @@ def _soft_404(ctx):
 
 
 def page_findings(ctx, advice, data):
-    links = _head_links(ctx)
-    pagination = [{'rel': sorted(_rels(l) & {'next', 'prev', 'previous'})[0], 'href': l.get('href')} for l in links
-                  if _rels(l) & {'next', 'prev', 'previous'}]
-    amp = [l.get('href') for l in links if 'amphtml' in _rels(l)]
-    if amp:
-        data['amp'] = amp[:3]
-    if pagination:
-        data['pagination'] = pagination[:4]
-        advice.append(change_operations.advice(ctx, CRAWLABILITY_CHECK_NAME, 'crawl.pagination_rel', 'rel="next"/"prev" are present; Google no longer uses them for '
-                                 'indexing. Keep them if harmless, but rely on plain crawlable <a href> links between pages.',
-                                 impact='low', evidence={'links': pagination[:4]}))
+    """A paginated page that canonicalises to page 1 (rel=next/prev and AMP are not reported: Google ignores them)."""
     url = ctx.get('url') or ''
     match = PAGINATED.search(url)
     number = next((int(g) for g in (match.groups() if match else ()) if g), None)

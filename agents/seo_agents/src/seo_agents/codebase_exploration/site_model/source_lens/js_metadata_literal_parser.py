@@ -106,7 +106,7 @@ def metadata_objects(path, source, cache):
     elif suffix in {'.js', '.jsx', '.ts', '.tsx', '.mjs'}:
         blocks.append((source, 0))
     for code, offset in blocks:
-        if not re.search(r'metadata|useSeoMeta|useHead|definePageMeta|useServerSeoMeta|\bmeta\b|setTitle|updateTag|addTag|head\s*\(', code, re.I):
+        if not re.search(r'metadata|getSeoMeta|useSeoMeta|useHead|definePageMeta|useServerSeoMeta|\bmeta\b|setTitle|updateTag|addTag|head\s*\(', code, re.I):
             continue
         language = 'tsx' if suffix in {'.tsx', '.astro'} else 'ts' if suffix in {'.ts', '.vue'} else 'js'
         data = code.encode()
@@ -127,7 +127,10 @@ def metadata_objects(path, source, cache):
                 args = node.child_by_field_name('arguments')
                 first = args.named_children[0] if args is not None and args.named_children else None
                 short = fname.split('.')[-1]
-                if short in {'useSeoMeta', 'useServerSeoMeta', 'useHead', 'useServerHead', 'definePageMeta', 'updateTag', 'addTag', 'setTitle'} and first is not None:
+                if short == 'getSeoMeta' and args is not None:
+                    # Hydrogen getSeoMeta(...seoInputs): every argument, merged left to right later.
+                    found.append((short, [metadata_literal_with_line_col(a, data) for a in args.named_children if a.type != 'comment'], offset))
+                elif short in {'useSeoMeta', 'useServerSeoMeta', 'useHead', 'useServerHead', 'definePageMeta', 'updateTag', 'addTag', 'setTitle'} and first is not None:
                     found.append((short, metadata_literal_with_line_col(first, data), offset))
             elif node.type in {'function_declaration', 'method_definition'}:
                 name = node.child_by_field_name('name')

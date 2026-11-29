@@ -61,6 +61,11 @@ class CompetitorDiscoveryNode:
                               'evidence': evidence}
 
     def __call__(self, state):
+        if state.get('business_pending'):
+            # Its seeds include the profile's seed topics: wait for the harness answer instead of paying for
+            # provider calls with seeds that change next round.
+            log('keyword research: competitor discovery waits for the pending business profile')
+            return {'competitors': {}}
         begun = start('keyword research: competitor discovery')
         pages = state['pages']
         with ThreadPoolExecutor(max_workers=self.concurrency) as pool:

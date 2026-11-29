@@ -1,0 +1,7 @@
+{
+  "name": "@agency/admin",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "react-router build", "dev": "shopify app dev", "start": "react-router-serve ./build/server/index.js"},
+  "dependencies": {"@react-router/dev": "7.18.2", "@shopify/shopify-app-react-router": "^3.0.1", "react-router": "7.18.2"}
+}

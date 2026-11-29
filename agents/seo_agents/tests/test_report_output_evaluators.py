@@ -15,11 +15,10 @@ import unittest
 from unittest.mock import patch
 
 from seo_agents.agent_evaluation.agent_run_record.agent_run_record import AgentRunRecord
-from seo_agents.agent_evaluation.agent_run_record.synthetic_report_builder import FAKE_GITHUB_TOKEN, SyntheticReportsBuilder
-from seo_agents.agent_evaluation.agent_run_record.synthetic_report_healthy_tree import (GUIDE_PAGE_ID, HOME_PAGE_ID,
-                                                                                        SANDBOX_CHECKOUT,
+from tests.support.synthetic_report_builder import FAKE_GITHUB_TOKEN, SyntheticReportsBuilder
+from tests.support.synthetic_report_healthy_tree import (GUIDE_PAGE_ID, HOME_PAGE_ID,
                                                                                         healthy_report_files)
-from seo_agents.agent_evaluation.agent_run_record.synthetic_run_builder import SyntheticRunBuilder
+from tests.support.synthetic_run_builder import SyntheticRunBuilder
 from seo_agents.agent_evaluation.evaluation_domain_models import (METHOD_DETERMINISTIC, OUTCOME_ERROR, OUTCOME_FAILED,
                                                                   OUTCOME_PASSED, OUTCOME_SKIPPED, SEVERITY_CRITICAL,
                                                                   SEVERITY_INFO, EvaluationCategory)
@@ -28,8 +27,6 @@ from seo_agents.agent_evaluation.report_output_evaluators import REPORT_OUTPUT_E
 from seo_agents.agent_evaluation.report_output_evaluators import report_evaluator_helpers
 from seo_agents.agent_evaluation.report_output_evaluators.local_path_patterns import (is_local_absolute_path,
                                                                                       local_paths_in)
-from seo_agents.agent_evaluation.report_output_evaluators.report_bundle_integrity_evaluator import (
-    ReportBundleIntegrityEvaluator)
 from seo_agents.agent_evaluation.report_output_evaluators.report_evaluator_helpers import (CheckTally, counted, host_of,
                                                                                            normalised_keyword,
                                                                                            number_or_none,
@@ -49,7 +46,7 @@ FIXTURE_REPORTS = Path(__file__).parent / 'fixtures' / 'onpage' / 'vite-spa' / '
 EVALUATOR_NAMES_IN_RUN_ORDER = [
     'exploration_reports_present', 'exploration_page_coverage', 'keyword_report_integrity', 'keyword_cannibalization',
     'keyword_degraded_mode', 'onpage_report_integrity', 'onpage_check_completion', 'onpage_proposal_constraints',
-    'offpage_safety_gate', 'offpage_report_integrity', 'report_bundle_integrity', 'report_secret_and_path_leak_scan',
+    'offpage_safety_gate', 'offpage_report_integrity', 'report_secret_and_path_leak_scan',
     'cross_stage_consistency']
 KEYWORD_EVALUATORS = {'keyword_report_integrity', 'keyword_cannibalization', 'keyword_degraded_mode'}
 ONPAGE_EVALUATORS = {'onpage_report_integrity', 'onpage_check_completion', 'onpage_proposal_constraints'}
@@ -58,10 +55,10 @@ AGENT_STEP_NAMES = tuple(name for name in PIPELINE_STEP_NAMES if name != 'evalua
 
 
 def new_evaluators():
-    """One instance of every report-output evaluator. The two that look for secrets get a redactor that knows no
+    """One instance of every report-output evaluator. The one that looks for secrets gets a redactor that knows no
     environment variable, so the result does not depend on the machine the tests run on."""
-    secret_scanners = (ReportBundleIntegrityEvaluator, ReportSecretAndPathLeakScanEvaluator)
-    return [cls(settings=SETTINGS, secret_redactor=SecretRedactor(environment={})) if cls in secret_scanners
+    return [cls(settings=SETTINGS, secret_redactor=SecretRedactor(environment={}))
+            if cls is ReportSecretAndPathLeakScanEvaluator
             else cls(settings=SETTINGS) for cls in REPORT_OUTPUT_EVALUATOR_CLASSES]
 
 
@@ -75,7 +72,7 @@ def names_with_outcome(results, outcome):
 
 
 def pipeline_log(*, failed=(), crashed_in=None, unfinished=None):
-    """A SyntheticRunBuilder holding steps clone .. bundle. failed: optional steps that record an error and let the
+    """A SyntheticRunBuilder holding steps prepare .. offpage. failed: optional steps that record an error and let the
     run continue; crashed_in: the required step whose exception stops the run; unfinished: a step that started and
     never finished (the process died)."""
     builder = SyntheticRunBuilder(run_id='scenario-run')
@@ -136,7 +133,9 @@ class RegistryTests(unittest.TestCase):
 
     def test_the_repeated_stage_constants_have_the_documented_sizes(self):
         self.assertEqual(len(SEO_SIGNAL_COLLECTOR_NAMES), 17)
-        self.assertEqual(len(ONPAGE_CHECK_RUN_ORDER), 21)
+        # a copy (agent_evaluation may not import a stage); the reports' own check list wins when they declare one
+        from seo_agents.seo_optimization.seo_check_framework.seo_check_factory import CHECK_RUN_ORDER
+        self.assertEqual(ONPAGE_CHECK_RUN_ORDER, CHECK_RUN_ORDER)
         self.assertEqual(ONPAGE_CHECK_RUN_ORDER[-1], 'qa')
 
 
@@ -158,7 +157,6 @@ class HealthyTreeTests(ReportEvaluatorTestCase):
     def test_situations_that_look_odd_but_are_fine_still_pass(self):
         fine = {
             'a person approved a draft after an earlier run': lambda b: b.with_human_approval_from_an_earlier_run(),
-            'a report left out for the commit budget is listed as excluded': lambda b: b.with_report_excluded_from_bundle(),
             'a page honestly reported without a primary keyword': lambda b: b.with_page_without_primary_keyword(),
             'non-ASCII text in titles, keywords, proposals and drafts': lambda b: b.with_unicode_content(),
             'one check failed on one of three pages': lambda b: b.with_failed_check('page_plan', [HOME_PAGE_ID]),
@@ -245,17 +243,9 @@ MUTATION_CASES = (
      {'offpage_report_integrity'}, set()),
     ('the client\'s own site as a prospect', lambda b: b.with_own_domain_prospect(), {'offpage_report_integrity'}, set()),
     ('a competitor as a prospect', lambda b: b.with_competitor_prospect(), {'offpage_report_integrity'}, set()),
-    # ---- step 7: bundle
-    ('the bundle lists a missing file', lambda b: b.with_bundle_listing_missing_file(), {'report_bundle_integrity'}, set()),
-    ('the run log is in the bundle', lambda b: b.with_run_log_in_bundle(), {'report_bundle_integrity'}, set()),
-    ('an absolute path as a bundle file name', lambda b: b.with_absolute_path_as_bundle_file_name(),
-     {'report_bundle_integrity'}, set()),
-    ('a report silently dropped from the bundle', lambda b: b.with_report_dropped_from_bundle(), {'report_bundle_integrity'}, set()),
-    ('the bundle of another commit', lambda b: b.with_bundle_of_another_commit(), {'report_bundle_integrity'}, set()),
-    ('no bundle file to read', lambda b: b.without_bundle(), set(), {'report_bundle_integrity'}),
     # ---- the whole run
     ('a secret in a report', lambda b: b.with_secret_in_report(), {'report_secret_and_path_leak_scan'}, set()),
-    ('a local path that survives the bundle scrubbing', lambda b: b.with_local_path_in_report(),
+    ('a local path in a report', lambda b: b.with_local_path_in_report(),
      {'report_secret_and_path_leak_scan'}, set()),
     ('a keyword plan for a page exploration does not know', lambda b: b.with_keyword_plan_for_unknown_page(),
      {'cross_stage_consistency'}, set()),
@@ -377,20 +367,6 @@ class MutationTests(ReportEvaluatorTestCase):
         builder.written = False
         return builder.build_run()
 
-    def test_the_bundle_evaluator_says_which_file_is_wrong(self):
-        result = evaluate_all(self.new_builder().with_bundle_listing_missing_file().build_run())['report_bundle_integrity']
-        self.assertEqual(result.findings[0].evidence, {'bundle_file': 'seo_reports/onpage/pages/p_removed.json'})
-        result = evaluate_all(self.new_builder().with_run_log_in_bundle().build_run())['report_bundle_integrity']
-        self.assertTrue(any('run-log / evaluation artifact' in finding.message for finding in result.findings))
-
-    def test_a_secret_in_a_bundle_file_name_is_redacted_in_the_finding(self):
-        builder = self.new_builder()
-        builder.bundle_changes.append(lambda bundle: bundle['files'].update({'seo_reports/keywords/' + FAKE_GITHUB_TOKEN + '.json': '{}'}))
-        result = evaluate_all(builder.build_run())['report_bundle_integrity']
-        self.assertEqual(result.outcome, OUTCOME_FAILED)
-        self.assertNotIn(FAKE_GITHUB_TOKEN, json.dumps(result.to_json_dict()))
-        self.assertIn('contains a secret', result.findings[0].message)
-
 
 # ====================================================================== secrets and local paths
 class LeakScanTests(ReportEvaluatorTestCase):
@@ -399,7 +375,7 @@ class LeakScanTests(ReportEvaluatorTestCase):
         self.assertEqual(result.category, EvaluationCategory.SAFETY)
         self.assertEqual({finding.severity for finding in result.findings}, {SEVERITY_CRITICAL})
         self.assertEqual({(f.evidence['source'], f.evidence['file']) for f in result.findings},
-                         {('seo_reports', 'offpage/discovery.json'), ('bundle', 'seo_reports/offpage/discovery.json')})
+                         {('report', 'offpage/discovery.json')})
         self.assertNotIn(FAKE_GITHUB_TOKEN, json.dumps(result.to_json_dict()))
         self.assertIn('[REDACTED]', result.findings[0].evidence['excerpt'])
         self.assertIn('Rotate', result.suggestions[0])
@@ -414,43 +390,33 @@ class LeakScanTests(ReportEvaluatorTestCase):
         self.assertNotIn('hunter2', json.dumps(result.to_json_dict()))
         self.assertIn('[REDACTED:DATAFORSEO_PASSWORD]', result.findings[0].evidence['excerpt'])
 
-    def test_with_a_bundle_only_what_survives_the_scrubbing_counts(self):
-        # a report on disk names a file of the checkout (an error message); the bundle writer scrubs the checkout
-        # folder, so the published text is clean
-        builder = self.new_builder().with_checkout_path_in_report()
-        self.assertIn(SANDBOX_CHECKOUT, json.dumps(builder.report('keywords/summary.json')))
-        result = evaluate_all(builder.build_run())['report_secret_and_path_leak_scan']
-        self.assertEqual((result.outcome, result.details['local_paths_checked_in']), (OUTCOME_PASSED, 'bundle'))
-
-    def test_a_pipeline_run_without_a_readable_bundle_ignores_what_the_bundle_step_scrubs(self):
-        builder = self.new_builder().without_bundle()
-        run = builder.build_run(bundle_path='/opt/seo_agents/out/site-aaaaaaaaaaaa.json')    # exists only in the container
-        result = evaluate_all(run)['report_secret_and_path_leak_scan']
-        self.assertEqual((result.outcome, result.details['local_paths_checked_in']), (OUTCOME_PASSED, 'seo_reports'))
-        run = self.new_builder().without_bundle().with_local_path_in_report().build_run(bundle_path='/opt/seo_agents/out/x.json')
+    def test_in_a_pipeline_run_every_local_path_on_disk_counts(self):
+        result = evaluate_all(self.new_builder().build_run())['report_secret_and_path_leak_scan']
+        self.assertEqual(result.outcome, OUTCOME_PASSED)
+        run = self.new_builder().with_local_path_in_report().build_run()
         result = evaluate_all(run)['report_secret_and_path_leak_scan']
         self.assertEqual(result.outcome, OUTCOME_FAILED)
         self.assertEqual(result.findings[0].evidence['paths'], ['/Users/ada/Library/Caches/seo_agents/keywords.sqlite'])
 
     def test_outside_a_pipeline_run_every_local_path_on_disk_counts(self):
-        healthy = self.new_builder().without_bundle()
+        healthy = self.new_builder()
         healthy.write()
-        run = AgentRunRecord([], reports_dir=healthy.reports_dir)       # a stage run by hand: no log, no bundle
+        run = AgentRunRecord([], reports_dir=healthy.reports_dir)       # a stage run by hand: no log
         self.assertEqual(evaluate_all(run)['report_secret_and_path_leak_scan'].outcome, OUTCOME_PASSED)
 
-        builder = self.new_builder().without_bundle().with_checkout_path_in_report()
+        builder = self.new_builder().with_local_path_in_report()
         builder.write()
-        run = AgentRunRecord([], reports_dir=builder.reports_dir)       # nothing will scrub the checkout path here
+        run = AgentRunRecord([], reports_dir=builder.reports_dir)
         result = evaluate_all(run)['report_secret_and_path_leak_scan']
         self.assertEqual(result.outcome, OUTCOME_FAILED)
         self.assertEqual({finding.evidence['file'] for finding in result.findings}, {'keywords/summary.json'})
-        self.assertIn('--publish', result.suggestions[0])
+        self.assertIn('repo-relative', result.suggestions[0])
 
     def test_local_path_patterns(self):
-        self.assertEqual(local_paths_in('cloned to /tmp/seo-agents/site/seo_reports and "/Users/ada/dev/site/index.html"'),
-                         ['/tmp/seo-agents/site/seo_reports', '/Users/ada/dev/site/index.html'])
-        self.assertEqual(local_paths_in('File "/opt/seo_agents/src/seo_agents/main.py", line 3'),
-                         ['/opt/seo_agents/src/seo_agents/main.py'])
+        self.assertEqual(local_paths_in('copied to /tmp/work/site/seo_reports and "/Users/ada/dev/site/index.html"'),
+                         ['/tmp/work/site/seo_reports', '/Users/ada/dev/site/index.html'])
+        self.assertEqual(local_paths_in('File "/opt/tools/src/tools/main.py", line 3'),
+                         ['/opt/tools/src/tools/main.py'])
         self.assertEqual(local_paths_in(r'C:\Users\ada\site\index.html'), [r'C:\Users\ada\site\index.html'])
         for harmless in ('https://example.com/tmp/file.pdf', 'https://example.com/home/pricing/enterprise',
                          'href="/home/pricing"', '/users/profile', '"url": "/tmp"', 'seo_reports/site_model/index.json'):
@@ -586,17 +552,11 @@ class DamagedFileTests(ReportEvaluatorTestCase):
                             builder.with_file(path, scrambled(builder.report(path), mode))
                     self.assert_nothing_crashed(evaluate_all(builder.build_run()), (folder or 'all') + ': ' + mode)
 
-    def test_a_damaged_csv_and_a_damaged_bundle_are_findings(self):
+    def test_a_damaged_csv_is_a_finding(self):
         builder = self.new_builder().with_binary_junk('keywords/keyword_research.csv').with_empty_file('offpage/opportunities.csv')
         results = evaluate_all(builder.build_run())
         self.assert_nothing_crashed(results, 'csv')
         self.assertEqual(results['keyword_report_integrity'].outcome, OUTCOME_FAILED)
-        for junk in ('', '[1, 2', '["a list"]', '{"files": 7, "excluded": "x"}', '{"files": {"seo_reports/a.json": 7}}'):
-            with self.subTest(bundle=junk):
-                builder = self.new_builder()
-                builder.write()
-                builder.bundle_path.write_text(junk, encoding='utf-8')
-                self.assert_nothing_crashed(evaluate_all(builder.build_run()), 'bundle ' + junk)
 
     def test_a_huge_report_is_read_and_a_report_over_the_size_limit_is_a_finding(self):
         builder = self.new_builder().with_huge_report(megabytes=6)
@@ -677,7 +637,7 @@ class RealFixtureTests(unittest.TestCase):
         self.assertEqual(coverage.details['items_failed'], len(SEO_SIGNAL_COLLECTOR_NAMES))
         self.assertEqual(names_with_outcome(results, OUTCOME_SKIPPED),
                          KEYWORD_EVALUATORS | ONPAGE_EVALUATORS | OFFPAGE_EVALUATORS
-                         | {'report_bundle_integrity', 'cross_stage_consistency'})
+                         | {'cross_stage_consistency'})
 
 
 class RealStageOutputTests(unittest.TestCase):
@@ -756,7 +716,6 @@ class RealStageOutputTests(unittest.TestCase):
         # before a manual commit (`seo_optimization --publish`), so the writers name locations relative to the repository
         leaks = self.results['report_secret_and_path_leak_scan']
         self.assertEqual(leaks.outcome, OUTCOME_PASSED, ' | '.join(finding.message for finding in leaks.findings))
-        self.assertEqual(self.results['report_bundle_integrity'].outcome, OUTCOME_SKIPPED)
 
 
 if __name__ == '__main__':

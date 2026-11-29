@@ -38,7 +38,7 @@ import hashlib
 import re
 
 from seo_agents.exploration_report_reader import head_tag_recipes
-from seo_agents.seo_optimization.change_proposals import before_after_checklist
+from seo_agents.seo_optimization.change_proposals import before_after_checklist, change_record_v2
 from seo_agents.seo_optimization.change_proposals.change_field_meanings import (IMPACT_RANK, default_impact,
                                                                                head_recipe_key, is_head_field,
                                                                                is_page_specific,
@@ -98,9 +98,17 @@ def change_id(page_id, dedup_key, op, scope):
 
 
 def make_change(ctx, check, field, current, value, *, op, target=None, rationale='', html=None, impact=None,
-                confidence=0.8, depends_on=(), status=PROPOSED, facts=(), extra=None, change_id_=None):
+                confidence=0.8, depends_on=(), status=PROPOSED, facts=(), extra=None, change_id_=None,
+                requirement=None, severity=None, applier=None, admin=None, code=None, asset=None):
     """One atomic change proposal (the dict in the module docstring). `ctx` is the page context (None for a
-    site-level change); `status` is the status the check asks for, first_status() decides."""
+    site-level change); `status` is the status the check asks for, first_status() decides.
+
+    C1 (change schema v2, change_record_v2.py): `requirement` (webp | hardcoded | speed | links | content | url |
+    other), `severity` (critical | major | minor | info), `applier` (code | admin_migration | platform), `admin`
+    ({platform, resource, handle, field, value}), `asset` ({src, dest, format}) and `code` (a ready {file,
+    file_sha256, old_snippet, new_snippet, ...}) are kept when given. For a verified file target and a context with
+    `repo_root`, the exact before/after snippet is cut from the file (snippet_for); a span that is not `current`
+    moves the change to needs_input (REFERENCE_PROBLEM)."""
     page_id = ctx['page_id'] if ctx else 'site'
     key = (target or {}).get('key')
     dedup_key = (key + ('|' + field if op == 'insert_node' else '')) if key else 'field:' + field
@@ -121,6 +129,37 @@ def make_change(ctx, check, field, current, value, *, op, target=None, rationale
         change['html'] = html
     if extra:
         change.update(extra)
+    add_v2_fields(change, ctx, requirement=requirement, severity=severity, applier=applier, admin=admin, code=code,
+                  asset=asset)
+    return change
+
+
+def add_v2_fields(change, ctx, *, requirement=None, severity=None, applier=None, admin=None, code=None, asset=None):
+    """The C1 fields of a proposal (see make_change). Never raises: a file that cannot be read leaves `code` unset."""
+    for key, value in (('requirement', requirement), ('severity', severity), ('applier', applier), ('admin', admin),
+                       ('asset', asset)):
+        if value is not None:
+            change[key] = value
+    platform = change_record_v2.client_platform(ctx) if ctx else None
+    if platform:
+        change['client_platform'] = platform
+    if code is not None:
+        change['code'] = code
+        return change
+    target = change.get('target') or {}
+    root = (ctx or {}).get('repo_root')
+    if not (root and target.get('file') and target.get('verified')) or change['op'] == 'platform_config':
+        return change
+    snippet = change_record_v2.snippet_for(root, target, change.get('current'), change.get('value'), change['op'],
+                                           html=change.get('html'))
+    if snippet is None:
+        return change
+    if snippet.get('mismatch'):
+        change['evidence']['reference'] = snippet
+        if change['status'] == PROPOSED:
+            move_status(change, REFERENCE_PROBLEM)
+        return change
+    change['code'] = {k: v for k, v in snippet.items() if k != 'span'}
     return change
 
 

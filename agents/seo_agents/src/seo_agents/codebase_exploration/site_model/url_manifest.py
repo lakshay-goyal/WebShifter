@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import re
 from pathlib import Path, PurePosixPath
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.dynamic_route_instances import content_instances, static_params
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.route_rows_and_file_routing import ROUTE_PARAMETER_PLACEHOLDER, substitute
@@ -22,6 +22,9 @@ from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.ho
 from seo_agents.codebase_exploration.source_code_analysis.source_parsing.safe_xml_parser import safe_xml_fromstring as safe_fromstring
 
 PAGE_KINDS = {'page', 'content-page', 'archive', 'alternate-template', 'template', 'server-route'}
+# Generic-fallback guard (B6): files under these folders are research, docs or previews, not pages of the site.
+NON_SITE_HTML = re.compile(r'(?:^|/)(?:context|docs?|research|previews?|fixtures?|examples?)/')
+FALLBACK_MAX_BYTES = 300_000
 
 
 def page_id(url):
@@ -29,6 +32,45 @@ def page_id(url):
 
 
 def normalize_path(value, site_url=None, own_hosts=()):
+    """Comparable path for a URL or route; None for other origins / non-HTTP (the key of inspect_url)."""
+    return (inspect_url(value, site_url, own_hosts) or {}).get('normalized_url')
+
+
+MAX_RAW_URLS_PER_PAGE = 10
+
+
+def inspect_url(value, site_url=None, own_hosts=()):
+    """The comparison key of a URL plus the raw spelling and its hygiene flags; None when normalize_path is None.
+
+    Flags: uppercase, query_params, double_slash, trailing_slash, html_suffix, index_file, underscore, non_ascii,
+    too_long (>115 chars), deep (>4 segments). `query` lists the query parameter names."""
+    key = _normalize(value, site_url, own_hosts)
+    if key is None:
+        return None
+    raw = value.strip()
+    parsed = urlsplit(raw)
+    path = parsed.path or '/'
+    segments = [s for s in path.split('/') if s]
+    flags = {name for name, hit in (
+        ('uppercase', path != path.lower()), ('query_params', bool(parsed.query)), ('double_slash', '//' in path),
+        ('trailing_slash', len(path) > 1 and path.endswith('/')), ('html_suffix', bool(re.search(r'\.html?$', path))),
+        ('index_file', bool(re.search(r'(?:^|/)index\.html?$', path))), ('underscore', '_' in path),
+        ('non_ascii', any(ord(c) > 127 for c in path)), ('too_long', len(raw) > 115), ('deep', len(segments) > 4)) if hit}
+    return {'normalized_url': key, 'raw_url': value, 'flags': sorted(flags),
+            'query': sorted({k for k, _ in parse_qsl(parsed.query, keep_blank_values=True)})}
+
+
+def href_flags(href, own_hosts=()):
+    """URL hygiene flags of one link href as written (empty for dynamic, external or non-HTTP hrefs)."""
+    if not isinstance(href, str) or not href.strip() or href.lstrip().startswith('#'):
+        return []
+    if urlsplit(href.strip()).netloc and not own_hosts:
+        return []
+    info = inspect_url(href, 'http://own.invalid' if own_hosts else None, own_hosts)
+    return info['flags'] if info else []
+
+
+def _normalize(value, site_url=None, own_hosts=()):
     """Comparable path for a URL or route; None for other origins / non-HTTP.
 
     `own_hosts` are the site's production hosts (sitemaps, site config, CNAME): absolute
@@ -112,6 +154,9 @@ def pattern_regex(pattern, optional_rest=False):
             if optional and parts and parts[-1].endswith('/'):
                 parts[-1] = parts[-1][:-1]
                 parts.append('(?:/.*)?')
+            elif piece.startswith(':') and piece.endswith('?') and parts and parts[-1].endswith('/'):
+                parts[-1] = parts[-1][:-1]
+                parts.append('(?:/[^/]+)?')  # React Router optional segment `:lang?`
             else:
                 parts.append('.+' if rest else '[^/]+')
         else:
@@ -192,6 +237,10 @@ def _route_row_notes(rows, notes):
     for item in rows:
         if item['kind'] == 'gap':
             notes['gaps'].append({k: item.get(k) for k in ('gap', 'expression', 'declared_in', 'line', 'adapter')})
+        elif item['kind'] == 'layout':
+            notes.setdefault('layout_files', [])
+            if item['template'] not in notes['layout_files']:
+                notes['layout_files'].append(item['template'])
         elif item['kind'] == 'not-found' and item.get('catch_all'):
             notes['soft_404_risk'].append({'kind': 'client-catch-all', 'file': item['template'], 'line': item.get('line'),
                                            'adapter': item['adapter'], 'note': item.get('note')})
@@ -200,16 +249,38 @@ def _route_row_notes(rows, notes):
                                                 'mechanism': 'hugo-aliases' if item.get('aliases') else 'jekyll-redirect-from'})
 
 
-def _fallback_route_rows(routes):
-    """Rows from the generic routes skill, used only when no adapter (and no learned adapter) found any page."""
+def _fallback_route_rows(routes, snapshot=None, notes=None):
+    """Rows from the generic routes skill, used only when no adapter (and no learned adapter) found any page.
+
+    Research/docs/preview/fixture files and files over FALLBACK_MAX_BYTES are not site pages: they go to
+    notes['excluded'] with kind 'non-site-html'."""
+    sizes = {row.get('path'): row.get('size_bytes') or 0 for row in (snapshot or {}).get('inventory') or []}
     rows = []
     for route in routes:
         if route.get('kind') not in PAGE_KINDS:
             continue
         location = (route.get('source') or {}).get('location') or {}
+        template = location.get('file') or ''
+        if template and (NON_SITE_HTML.search(template) or sizes.get(template, 0) > FALLBACK_MAX_BYTES):
+            if notes is not None:
+                notes['excluded'].append({'url': route['route'], 'template': template, 'kind': 'non-site-html'})
+            continue
         rows.append({'url': route['route'], 'template': location.get('file'), 'kind': route.get('kind', 'page'),
                      'adapter': 'routes-skill:' + route.get('method', ''), 'is_dynamic': route.get('is_dynamic', False)})
     return rows
+
+
+def _record_raw_url(page, info, discovered):
+    """Remember one raw spelling of a page URL (max MAX_RAW_URLS_PER_PAGE) and union its flags into url_flags."""
+    raw_urls = page.setdefault('raw_urls', [])
+    page.setdefault('raw_url', info['raw_url'])
+    if not any(row['url'] == info['raw_url'] for row in raw_urls) and len(raw_urls) < MAX_RAW_URLS_PER_PAGE:
+        raw_urls.append({'url': info['raw_url'], 'discovered': discovered})
+    flags = set(page.get('url_flags') or ()) | set(info['flags'])
+    spellings = {urlsplit(row['url'].strip()).path.rstrip('/') for row in raw_urls}
+    if len({s.lower() for s in spellings}) < len(spellings):
+        flags.add('case_variants')
+    page['url_flags'] = sorted(flags)
 
 
 class _ManifestPages:
@@ -218,6 +289,7 @@ class _ManifestPages:
     def __init__(self, site_url, own_hosts):
         self.site_url, self.own_hosts = site_url, own_hosts
         self.pages, self.by_path, self.patterns = [], {}, []
+        self.by_lower_path = {}    # lowercase key -> page: /About and /about are one page with case_variants (B10)
 
     def add(self, url, template, discovered, *, kind='page', route=None, is_dynamic=False, status='static', **extra):
         """Add one URL (or merge its discovery method into the existing page); returns the page or None."""
@@ -225,19 +297,31 @@ class _ManifestPages:
         if path is None:
             return None
         key = path
+        info = None if is_dynamic else inspect_url(url, self.site_url, self.own_hosts)
+        if info and key not in self.by_path and key.lower() in self.by_lower_path:
+            key = self.by_lower_path[key.lower()]['url']
         if key in self.by_path:
             page = self.by_path[key]
             if discovered not in page['discovered_by']:
                 page['discovered_by'].append(discovered)
             if page['template'] is None and template:
                 page['template'] = template
+            if status == 'concrete' and page.get('instance_status') == 'static':
+                page['instance_status'] = 'concrete'  # a declared instance (agency.config.json) confirms the page
+            if info:
+                _record_raw_url(page, info, discovered)
             return page
         page = {'id': page_id(path), 'url': path, 'route': route or path, 'template': template, 'kind': kind,
                 'is_dynamic': is_dynamic, 'instance_status': status, 'discovered_by': [discovered], **extra}
+        if info:
+            page['raw_url'], page['raw_urls'], page['url_flags'] = info['raw_url'], [], []
+            _record_raw_url(page, info, discovered)
         if not is_dynamic and (urlsplit(url).netloc or re.search(r'\.html?$|.+/$', url)):
             page['fetch_path'] = urlsplit(url).path or '/'  # request what the source/sitemap names, not the folded key
         self.pages.append(page)
         self.by_path[key] = page
+        if not is_dynamic:
+            self.by_lower_path.setdefault(key.lower(), page)
         return page
 
     def add_dynamic_route(self, item, files, fingerprint, method, extra):
@@ -265,19 +349,23 @@ class _ManifestPages:
     def add_route_row(self, item, files, fingerprint, notes):
         """One adapter row: non-page kinds go to notes['excluded']; dynamic routes expand; static routes add one page."""
         if item['kind'] not in PAGE_KINDS and item['kind'] not in {'utility'}:
-            notes['excluded'].append({'url': item['url'], 'template': item['template'], 'kind': item['kind']})
+            notes['excluded'].append({'url': item['url'], 'template': item['template'], 'kind': item['kind'],
+                                      **({'reason': item['reason']} if item.get('reason') else {})})
             return
         if item['kind'] == 'utility':
             notes['excluded'].append({'url': item['url'], 'template': item['template'], 'kind': 'utility'})
             return
         method = item.get('discovered_by') or 'adapter:' + item['adapter']
-        extra = {key: item[key] for key in ('i18n_param', 'site_root', 'entry_component') if item.get(key)}
+        extra = {key: item[key] for key in ('i18n_param', 'site_root', 'entry_component', 'layout_files', 'internal_candidate',
+                                                 'theme_root')
+                 if item.get(key)}
         if item['adapter'] == 'nav-literal':
             extra['declared_in'] = item.get('declared_in')
         if item['is_dynamic']:
             self.add_dynamic_route(item, files, fingerprint, method, extra)
         else:
-            page = self.add(item['url'], item['template'], method, kind=item['kind'], route=item['url'], **extra)
+            page = self.add(item['url'], item['template'], method, kind=item['kind'], route=item['url'],
+                            status=item.get('instance_status') or 'static', **extra)
             if page is not None and item['adapter'] == 'static-html' and item['template']:
                 page['fetch_path'] = '/' + re.sub(r'^(?:public|static|src|site|www|docs)/', '', item['template'])
 
@@ -292,7 +380,13 @@ class _ManifestPages:
         ordered = sorted(self.patterns, key=lambda item: specificity(item[1]))
         match = next(((pattern, template) for regex, pattern, template in ordered if regex.match(path or '/')), None)
         if match:
-            self.add(path, match[1], method, route=match[0], is_dynamic=True, status='concrete')
+            page = self.add(path, match[1], method, route=match[0], is_dynamic=True, status='concrete')
+            template_page = self.by_path.get(match[0].rstrip('/') or '/')
+            if page is not None and template_page is not None and template_page is not page:
+                instances = template_page.setdefault('instances', [])
+                if not any(row['url'] == path for row in instances):
+                    instances.append({'url': path, 'discovered_by': method, 'status': 'concrete'})
+                template_page['instance_count'] = len(instances)
         else:
             self.add(path, None, method, kind='discovered', status='static')
             notes['unmatched_urls'].append({'url': path, 'method': method})
@@ -306,13 +400,16 @@ def build_manifest(snapshot, fingerprint, *, routes=None, site_url=None, extra_u
              'gaps': [], 'soft_404_risk': catch_all_rewrites(files), 'declared_redirects': []}
     _route_row_notes(rows, notes)
     data_links = [(item['url'], 'data-link') for item in rows if item['adapter'] == 'data-link']
-    rows = [item for item in rows if item['kind'] != 'gap' and not (item['kind'] == 'not-found' and item.get('catch_all'))
+    rows = [item for item in rows if item['kind'] not in {'gap', 'layout'} and not (item['kind'] == 'not-found' and item.get('catch_all'))
             and item['adapter'] != 'data-link']
     if not rows and learned_rows:
         rows, notes['adapter'] = list(learned_rows), 'learned-adapter'
-    if not rows and routes:
+    if not rows and routes and fingerprint.get('primary_site') and notes['adapter'] is not None:
+        # The selected site's own adapter ran: an empty result is a gap, not something to paper over.
+        notes['gaps'].append({'gap': 'primary-site adapter produced no routes', 'adapter': notes['adapter']})
+    elif not rows and routes:
         notes['fallback_routes_skill'] = True
-        rows = _fallback_route_rows(routes)
+        rows = _fallback_route_rows(routes, snapshot, notes)
     manifest_pages = _ManifestPages(site_url, own_hosts)
     for item in rows:
         manifest_pages.add_route_row(item, files, fingerprint, notes)

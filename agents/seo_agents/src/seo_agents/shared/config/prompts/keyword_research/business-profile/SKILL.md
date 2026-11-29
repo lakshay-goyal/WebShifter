@@ -6,10 +6,13 @@ principles: K1, K9
 ---
 ## Inputs (packet)
 - `site`: exploration-derived site packet (brand candidates, pages with titles/headings/copy, site-type hint, links)
+- `site.client_facts` (when present): owner-provided facts from the client repository: `brand_names` from client config,
+  `about` (what the company sells, audience, positioning) and `catalog` (category labels with product counts, product titles).
+  The crawl often captures only a storefront shell, so use these for the offering and seed topics.
 - `market`: target country and language
 
 ## Output (JSON only)
-{"brand": "<brand or person name exactly as written in the packet>",
+{"brand": "<brand or person name exactly as written in the packet, or \"unbranded\">",
  "site_type": "personal|business|ecommerce|publisher|docs|saas|other",
  "offering": "<one sentence: what is sold / provided, <= {{OFFERING_MAX_CHARS}} chars>",
  "audience": ["<who it is for>"],
@@ -19,7 +22,8 @@ principles: K1, K9
  "excluded_terms": ["<competitor brands and terms the site must not target>"]}
 
 ## Rules
-1. `brand` must be copied verbatim from the packet.
+1. `brand` must be copied verbatim from the packet; prefer `site.client_facts.brand_names[0]` when given. If the packet names no
+   brand at all, answer `"unbranded"`.
 2. Every list holds at most {{PROFILE_LIST_MAX}} items; empty lists are fine except `seed_topics`.
 3. `competitors` only lists competitors the packet names. Do not guess market competitors.
 4. `seed_topics` describe needs the site serves in its visitors' words, not generic categories.

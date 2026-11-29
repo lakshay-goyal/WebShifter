@@ -1,5 +1,7 @@
 # Separation of concerns: verification, errors, implementation
 
+> History: the Docker sandbox, the GitHub PR publisher, the GitHub verifier, the on-page git publisher (`--publish`) and the legacy LLM category extractors were deleted when the agent moved to the local `seo-agents local` flow; names marked `deleted-...` below refer to those removed modules.
+
 > Historical document: written before the pipeline-aligned layout of [ADR 0004](../decisions/0004-pipeline-aligned-layout.md). Old paths map to new ones in [learning-layout-rename-map.md](learning-layout-rename-map.md).
 
 Date: 2026-11-06. Status: **COMPLETE**. Goal: implementation functions verify first, then execute. Precondition
@@ -13,7 +15,7 @@ Behaviour is unchanged (see "Evidence").
 | `errors/exceptions.py` | `ConfigurationError`, `InvalidInputError`, `PreconditionError`, `CommandFailedError`. Each subclasses the built-in it replaces (`RuntimeError` / `ValueError`) | - |
 | `errors/error_codes.py` | `EXIT_OK` 0, `EXIT_FAILURE` 1 (`SystemExit(message)`), `EXIT_INVALID_INPUT` 2 | - |
 | `errors/error_handler.py` | `describe_error`, `labelled_error`, `log_failure`, `attempt`, `require_success`, `exit_on_error`, `reject_input`, `close_quietly` | `runtime` |
-| `verification/github_verifier.py` | `GitHubVerifier`: repository URL, base SHA, branch name, `gh` login, push branch | `errors` |
+| `verification/deleted-github-verifier.py` | `GitHubVerifier`: repository URL, base SHA, branch name, `gh` login, push branch | `errors` |
 | `verification/environment_verifier.py` | `EnvironmentVerifier`: required variables, provider credentials, `positive_int` / `bounded_int` settings, `forbid_flag`, model tier and reasoning-effort policy, `--env-file` entries | `errors` |
 | `verification/input_verifier.py` | `InputVerifier`: container request and bundle, PR reports shape, `seo_reports` site model, exploration category and snapshot, repository-relative paths | `errors` |
 
@@ -44,10 +46,10 @@ Each hit was classified as verification, error handling, business decision or re
 | `main.py` | URL check, `GITHUB_TOKEN` check, overrides, sandbox lifecycle and logging in one `main` | `main`: parse -> `GitHubVerifier.is_valid` / `reject_input` (exit 2) -> `EnvironmentVerifier.github_token` -> `run_in_sandbox` (always closes) -> `EXIT_OK`; helpers `repository_url`, `stage_overrides` |
 | `sandbox/container_entrypoint.py` | argv parsing and `SystemExit` checks inline; unused `ContainerEntrypoint` wrapper | `ContainerRequest.from_argv` -> `InputVerifier.verify_container_request` (`verify_bundle_argument` after `START`, as before) -> run; bundle check -> `verify_bundle`; wrapper deleted |
 | `sandbox/host_pipeline.py` | four inline result/marker checks | `require_success`, `run_phase` (one helper for both phases) |
-| `sandbox/runners/docker_sandbox.py` | env-file entry check inside the temp-file `try`; inline container-start and tool-install result checks; inline best-effort env-file unlink | `EnvironmentVerifier.verify_env_file_entries` before the file is created; `require_success` (with `hint`) for start and install; tool install split into `ensure_git_tools`, and `create_sandbox` closes the sandbox when it fails; `close_quietly(..., ignore=OSError)` for the unlink |
+| `sandbox/runners/deleted-docker-sandbox.py` | env-file entry check inside the temp-file `try`; inline container-start and tool-install result checks; inline best-effort env-file unlink | `EnvironmentVerifier.verify_env_file_entries` before the file is created; `require_success` (with `hint`) for start and install; tool install split into `ensure_git_tools`, and `create_sandbox` closes the sandbox when it fails; `close_quietly(..., ignore=OSError)` for the unlink |
 | `sandbox/git/repository_clone.py` | URL check, result check, SHA regex | `GitHubVerifier.verify_repository_url`, `require_success`, `is_commit_sha` |
 | `sandbox/git/pull_request.py` | URL, token, SHA, branch, login, path and reports-shape checks, `run_or_fail` result check; a 60-line `create_pr` doing checkout, fork, branch, commit, push and PR | `GitHubVerifier`, `EnvironmentVerifier.github_token`, `InputVerifier.verify_relative_path` / `verify_reports`, `require_success`; report contracts stay (`validate_report`); `create_pr` now runs five named steps: `ensure_checkout`, `fork_and_base`, `commit_files`, `push_branch`, `open_or_reuse_pr` (same commands, same order) |
-| `sandbox/github_url_validation.py` | URL regex + `GitHubUrlValidator` | deleted; moved into `verification/github_verifier.py` (`GitHubVerifier`; `sandbox` still exports `is_valid_github_url`; the unused `GitHubUrlValidator` name is gone) |
+| `sandbox/github_url_validation.py` | URL regex + `GitHubUrlValidator` | deleted; moved into `verification/deleted-github-verifier.py` (`GitHubVerifier`; `sandbox` still exports `is_valid_github_url`; the unused `GitHubUrlValidator` name is gone) |
 | `onpage/__main__.py`, `keyword_research/__main__.py` | duplicated `.env` loading and blank-variable cleanup, key check, `try/except -> SystemExit` | `config.env_settings.load_env_files` / `drop_blank_env`, `EnvironmentVerifier.require`, `exit_on_error` |
 | `onpage/output/pr_publisher.py` | protected-branch check | `GitHubVerifier.verify_push_branch` |
 | `keyword_research/keyword_research.py` | `attempt`, key check, eight inline error strings | `errors.attempt`, `EnvironmentVerifier.require(..., error=KeywordResearchConfigError)`, `describe_error` / `labelled_error`; `KeywordResearchConfigError` now subclasses `ConfigurationError` |
@@ -56,7 +58,7 @@ Each hit was classified as verification, error handling, business decision or re
 | `infrastructure/llm/model_tiers.py` | large-tier gate, reasoning-effort check | `verify_model_tier`, `verify_reasoning_effort` |
 | `infrastructure/seo_providers/{dataforseo,google_ads,search_console}.py` | three copies of "credentials not configured"; DataForSEO spend-cap check | `EnvironmentVerifier.require_credentials`, `verify_spend_cap` |
 | `site_reports/exploration_reports.py` | missing `index.json` check | `InputVerifier.verify_site_model_dir` (still `FileNotFoundError`) |
-| `repo_analysis/.../category_extractor_agent.py` | category, `SEO_NO_LLM`, three bounded settings and empty-snapshot checks | `verify_choice`, `forbid_flag`, `bounded_int` (moved from `config/env_settings.py`), `verify_source_captured` |
+| `repo_analysis/.../category_extractor_agent.py` | category, `the-removed-no-LLM-switch`, three bounded settings and empty-snapshot checks | `verify_choice`, `forbid_flag`, `bounded_int` (moved from `config/env_settings.py`), `verify_source_captured` |
 | `repo_analysis/measurement/{link_checker,page_renderer}.py` | three `try: x.close() except Exception: pass` | `close_quietly` |
 | about 30 sites in `onpage`, `keyword_research`, `repo_analysis`, `infrastructure` | inline `type(e).__name__ + ': ' + str(e)[:N]` | `describe_error(e, N)` / `labelled_error(label, e, N)` |
 
@@ -98,9 +100,9 @@ Each function below has one job; verification and error handling are calls into 
 | `container_entrypoint.analyze` / `publish` | run the pipeline / verify bundle and open the PR |
 | `host_pipeline.ensure_container_runtime` / `ensure_render_runtime` / `sync_sources` | provision Python deps / best-effort render runtime / copy sources |
 | `host_pipeline.phase_envs` / `marker` / `run_phase` / `run_pipeline_in_sandbox` | split the token between phases / parse a marker / run one phase and require its marker / analyze then publish |
-| `docker_sandbox.write_env_file` | verify entries, write the 0600 env file (cleanup on failure) |
-| `docker_sandbox.DockerSandbox.*`, `run_docker`, `limit_flags`, `run_command` | one docker operation each |
-| `docker_sandbox.create_sandbox` / `ensure_git_tools` | boot (or reuse) the container; close it if provisioning fails / install git and gh when missing |
+| `deleted-docker-sandbox.write_env_file` | verify entries, write the 0600 env file (cleanup on failure) |
+| `deleted-docker-sandbox.DockerSandbox.*`, `run_docker`, `limit_flags`, `run_command` | one docker operation each |
+| `deleted-docker-sandbox.create_sandbox` / `ensure_git_tools` | boot (or reuse) the container; close it if provisioning fails / install git and gh when missing |
 | `repository_clone.owner_repo` / `repo_folder` / `clone_command` / `head_sha` / `clone_repo` | parse / path / command / analysed SHA / verify URL then clone |
 | `pull_request.prepare_pr` | verify inputs and build the PR plan (no side effects) |
 | `pull_request.ensure_checkout` / `fork_and_base` / `commit_files` / `push_branch` / `open_or_reuse_pr` | one git/gh stage each |

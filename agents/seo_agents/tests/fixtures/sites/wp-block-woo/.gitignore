@@ -1,0 +1,7 @@
+# Dependencies
+node_modules/
+vendor/
+
+# WordPress runtime
+wordpress/site/web/wp/
+wordpress/site/web/app/uploads/*

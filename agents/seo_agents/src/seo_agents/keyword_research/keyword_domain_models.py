@@ -86,6 +86,9 @@ class Market:
     location_code: int = 2840         # DataForSEO / Google Ads geo target constant (2840 = United States)
     language_code: str = 'en'
     language_name: str = 'English'
+    # Where country / language came from ('cli', 'env:SEO_KEYWORD_COUNTRY', 'context/client-profile.json:markets.currency
+    # (currency INR)', 'default'); not part of equality, so provider caches and comparisons ignore it.
+    market_source: str = field(default='default', compare=False)
 
 
 @dataclass

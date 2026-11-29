@@ -1,5 +1,7 @@
 # Repository audit
 
+> History: the Docker sandbox, the GitHub PR publisher, the GitHub verifier, the on-page git publisher (`--publish`) and the legacy LLM category extractors were deleted when the agent moved to the local `seo-agents local` flow; names marked `deleted-...` below refer to those removed modules.
+
 > Historical document: written before the pipeline-aligned layout of [ADR 0004](../decisions/0004-pipeline-aligned-layout.md). Old paths map to new ones in [learning-layout-rename-map.md](learning-layout-rename-map.md).
 
 Date: 2026-11-06. Branch: `refactor/oop-structure` (on top of the uncommitted feature-first layout move, ADR 0001).
@@ -1026,16 +1028,16 @@ Each finding lists: ID · location · problem · proposed change · why · risk 
   toolkit and compares `errors` before and after the change.
 - **APPROVE**
 
-#### K6 · sandbox/runners/local_runner.py:`LocalResult` (12-20) + runners/docker_sandbox.py:`DockerResult` (24-32)
+#### K6 · sandbox/runners/local_runner.py:`LocalResult` (12-20) + runners/deleted-docker-sandbox.py:`DockerResult` (24-32)
 - **Problem:** Two identical classes (stdout/stderr/exit_code + `success`).
 - **Change:** Keep a single `CommandResult` in `local_runner.py`. Set `LocalResult = CommandResult`, and in
-  `docker_sandbox.py` set `DockerResult = CommandResult` (imported from `local_runner`). Tests import both names, so
+  `deleted-docker-sandbox.py` set `DockerResult = CommandResult` (imported from `local_runner`). Tests import both names, so
   keep both aliases.
 - **Why:** Duplicate type. The runner protocol (`run().success/stdout/stderr`) gets one definition.
 - **Risk:** low.
 - **APPROVE**
 
-#### K7 · sandbox/runners/docker_sandbox.py:`docker_stdout` (127-129)
+#### K7 · sandbox/runners/deleted-docker-sandbox.py:`docker_stdout` (127-129)
 - **Problem:** The name says it returns stdout, but it returns the whole `CompletedProcess`. The callers read
   `.stdout`, `.returncode` and `.stderr`.
 - **Change:** Rename it to `run_docker(args)`. There are 4 call sites, all in this file, and no test references.
@@ -1299,5 +1301,5 @@ Each finding lists: ID · location · problem · proposed change · why · risk 
 | `sandbox/git/pull_request.py` | `create_pr` mixes logic and git/gh I/O (K8). |
 | `sandbox/git/repository_clone.py` | Fine. |
 | `sandbox/runners/__init__.py` | Fine. |
-| `sandbox/runners/docker_sandbox.py` | Duplicate result class (K6) and the misnamed `docker_stdout` (K7). |
+| `sandbox/runners/deleted-docker-sandbox.py` | Duplicate result class (K6) and the misnamed `docker_stdout` (K7). |
 | `sandbox/runners/local_runner.py` | Duplicate result class (K6). |

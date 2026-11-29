@@ -4,9 +4,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from seo_agents.codebase_exploration.deprecated_llm_category_extractors.llm_category_extraction_workflow import extraction_identity
 from seo_agents.external_service_clients.openrouter_llm.chat_model_factory import get_chat_model
-from seo_agents.main import forward_env
 
 
 class ModelConfigurationTests(unittest.TestCase):
@@ -37,20 +35,6 @@ class ModelConfigurationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     get_chat_model()
                 constructor.assert_not_called()
-
-    def test_settings_forward_to_container_and_invalidate_resume_identity(self):
-        with patch.dict(os.environ, {'GITHUB_TOKEN': 'test', 'OPENROUTER_MAX_TOKENS': '16384',
-                                    'OPENROUTER_REASONING_EFFORT': 'low', 'SEO_MAX_DISCOVERY_ROUNDS': '12'}, clear=True):
-            self.assertEqual(forward_env()['OPENROUTER_MAX_TOKENS'], '16384')
-            self.assertEqual(forward_env()['OPENROUTER_REASONING_EFFORT'], 'low')
-            self.assertEqual(forward_env()['SEO_MAX_DISCOVERY_ROUNDS'], '12')
-            original = extraction_identity('agent')
-            with patch.dict(os.environ, {'OPENROUTER_REASONING_EFFORT': 'medium'}):
-                self.assertNotEqual(extraction_identity('agent'), original)
-            with patch.dict(os.environ, {'OPENROUTER_MAX_TOKENS': '24000'}):
-                self.assertNotEqual(extraction_identity('agent'), original)
-            with patch.dict(os.environ, {'SEO_MAX_DISCOVERY_ROUNDS': '20'}):
-                self.assertNotEqual(extraction_identity('agent'), original)
 
 
 if __name__ == '__main__':

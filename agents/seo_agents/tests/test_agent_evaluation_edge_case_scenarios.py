@@ -13,9 +13,9 @@ import tempfile
 import unittest
 
 from seo_agents.agent_evaluation.agent_run_record.agent_run_record import AgentRunRecord
-from seo_agents.agent_evaluation.agent_run_record.synthetic_report_builder import SyntheticReportsBuilder
-from seo_agents.agent_evaluation.agent_run_record.synthetic_report_healthy_tree import HOME_PAGE_ID
-from seo_agents.agent_evaluation.agent_run_record.synthetic_run_builder import SyntheticRunBuilder
+from tests.support.synthetic_report_builder import SyntheticReportsBuilder
+from tests.support.synthetic_report_healthy_tree import HOME_PAGE_ID
+from tests.support.synthetic_run_builder import SyntheticRunBuilder
 from seo_agents.agent_evaluation.evaluation_domain_models import (OUTCOME_ERROR, OUTCOME_FAILED, OUTCOME_PASSED,
                                                                   OUTCOME_SKIPPED)
 from seo_agents.agent_evaluation.evaluation_settings import EvaluationSettings
@@ -28,7 +28,6 @@ from test_report_output_evaluators import (EVALUATOR_NAMES_IN_RUN_ORDER, KEYWORD
 
 SETTINGS = EvaluationSettings()
 ALL_REPORT_EVALUATORS = frozenset(EVALUATOR_NAMES_IN_RUN_ORDER)
-BUNDLE_EVALUATOR = 'report_bundle_integrity'
 LEAK_SCAN = 'report_secret_and_path_leak_scan'
 CROSS_STAGE = 'cross_stage_consistency'
 
@@ -72,8 +71,8 @@ def pipeline_crashed_in_explore(folder):
 
 
 def process_killed_during_onpage(folder):
-    """The container was killed while the on-page step ran: no later step, no bundle."""
-    builder = SyntheticReportsBuilder(folder).without_folder('onpage').without_folder('offpage').without_bundle()
+    """The process was killed while the on-page step ran: no later step."""
+    builder = SyntheticReportsBuilder(folder).without_folder('onpage').without_folder('offpage')
     return builder.build_run(pipeline_log(unfinished='onpage'))
 
 
@@ -114,15 +113,8 @@ def single_stage_cli_run(folder):
 
 
 def reports_dir_missing(folder):
-    """Only the log is left (the sandbox container is gone and the reports were not kept)."""
+    """Only the log is left (the reports were deleted)."""
     return SyntheticRunBuilder.healthy_pipeline_run(reports_dir=None)
-
-
-def evaluated_outside_the_container(folder):
-    """The reports were kept (SEO_EVAL_KEEP_REPORTS=1) and the run is evaluated again on the host: the bundle path
-    of the pipeline state points into a container that no longer exists."""
-    builder = SyntheticReportsBuilder(folder).without_bundle()
-    return builder.build_run(bundle_path='/opt/seo_agents/out/site-aaaaaaaaaaaa.json')
 
 
 def huge_report(folder):
@@ -135,10 +127,6 @@ def unicode_content(folder):
 
 def duplicate_primary_keywords(folder):
     return SyntheticReportsBuilder(folder).with_duplicate_primary_keyword().build_run()
-
-
-def bundle_lists_a_missing_file(folder):
-    return SyntheticReportsBuilder(folder).with_bundle_listing_missing_file().build_run()
 
 
 def reports_left_from_another_run(folder):
@@ -190,7 +178,7 @@ SCENARIOS = (
     Scenario('pipeline crashed in explore (no reports at all)', pipeline_crashed_in_explore, skipped=ALL_REPORT_EVALUATORS,
              trajectory_failed=frozenset({'pipeline_step_completion'})),
     Scenario('process killed during the on-page step', process_killed_during_onpage,
-             skipped=frozenset(ONPAGE_EVALUATORS | OFFPAGE_EVALUATORS | {BUNDLE_EVALUATOR}),
+             skipped=frozenset(ONPAGE_EVALUATORS | OFFPAGE_EVALUATORS),
              trajectory_failed=frozenset({'pipeline_step_completion', 'run_log_integrity'})),
     Scenario('run with zero pages', zero_pages_discovered,
              failed=frozenset({'exploration_reports_present', 'keyword_report_integrity', 'onpage_report_integrity'}),
@@ -210,23 +198,21 @@ SCENARIOS = (
              skipped=ALL_REPORT_EVALUATORS - KEYWORD_EVALUATORS - {LEAK_SCAN}),
     Scenario('reports dir missing entirely (log only)', reports_dir_missing, skipped=ALL_REPORT_EVALUATORS,
              trajectory_passed=frozenset({'pipeline_step_completion', 'optional_step_failures'})),
-    Scenario('evaluated again outside the container', evaluated_outside_the_container, skipped=frozenset({BUNDLE_EVALUATOR})),
     Scenario('a huge report', huge_report),
     Scenario('unicode / non-ASCII content', unicode_content),
     Scenario('duplicate primary keywords', duplicate_primary_keywords, failed=frozenset({'keyword_cannibalization'})),
-    Scenario('bundle listing a missing file', bundle_lists_a_missing_file, failed=frozenset({BUNDLE_EVALUATOR})),
     Scenario('reports left from another run', reports_left_from_another_run,
              failed=frozenset({CROSS_STAGE, 'onpage_report_integrity'})),
     Scenario('several problems in one run', several_problems_in_one_run,
              failed=frozenset({'offpage_safety_gate', LEAK_SCAN, 'keyword_cannibalization', 'onpage_proposal_constraints'})),
     Scenario('every report is binary junk', every_report_is_garbage,
              failed=frozenset({'exploration_reports_present', 'keyword_report_integrity', 'onpage_report_integrity',
-                               'offpage_safety_gate', 'offpage_report_integrity', BUNDLE_EVALUATOR}),
+                               'offpage_safety_gate', 'offpage_report_integrity'}),
              skipped=frozenset({'exploration_page_coverage', 'keyword_cannibalization', 'keyword_degraded_mode',
                                 'onpage_check_completion', 'onpage_proposal_constraints', CROSS_STAGE})),
     Scenario('every step succeeded and seo_reports/ is empty', empty_reports_folder,
              failed=frozenset({'exploration_reports_present', 'keyword_report_integrity', 'onpage_report_integrity',
-                               'offpage_report_integrity', BUNDLE_EVALUATOR}),
+                               'offpage_report_integrity'}),
              skipped=frozenset({'exploration_page_coverage', 'keyword_cannibalization', 'keyword_degraded_mode',
                                 'onpage_check_completion', 'onpage_proposal_constraints', 'offpage_safety_gate',
                                 CROSS_STAGE})),

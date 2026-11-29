@@ -192,7 +192,7 @@ class PageLoopTests(unittest.TestCase):
                                                 'short_tail': 0})
 
     def test_refuses_without_openrouter_key(self):
-        with patch.dict(os.environ, {}, clear=True):
+        with patch.dict(os.environ, {'SEO_LLM_PROVIDER': 'openrouter'}, clear=True):
             with self.assertRaises(KeywordResearchConfigError):
                 KeywordResearchWorkflow(FakeToolkit(), None, RuleJudge()).run(FIXTURE, out_dir=self.out)
 
@@ -268,6 +268,10 @@ class EndToEndTests(unittest.TestCase):
         self.assertTrue(summary['degraded'])
         self.assertIn('DEGRADED', (self.out / 'summary.md').read_text())
         self.assertEqual(summary['final_status'], {'review': 1})
+        with patch.dict(os.environ, {'DATAFORSEO_LOGIN': '', 'DATAFORSEO_PASSWORD': '', 'GSC_SITE_URL': '',
+                                          'GOOGLE_ADS_DEVELOPER_TOKEN': ''}):
+            state = run(generator, toolkit=FakeToolkit(providers=(), competitor=False), out=str(self.out))
+        self.assertIn('DATAFORSEO_LOGIN', state['written']['summary']['metrics_unavailable_reason'])
 
 
 LONG = 'x' * 250

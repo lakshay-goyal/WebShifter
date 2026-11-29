@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 
 from seo_agents.seo_optimization.change_proposals import change_operations
 from seo_agents.exploration_report_reader.hosting_config_locations import response_header_config_location
+from seo_agents.exploration_report_reader.page_selection import UTILITY_OR_INTERNAL_PATH_SEGMENT
 from seo_agents.shared.exploration_contract.page_field_record import field_value
 from seo_agents.shared.workflow_support.url_host_names import host_without_www
 from seo_agents.seo_optimization.change_proposals.change_operations import platform_change
@@ -33,8 +34,12 @@ INDEXABILITY_CHECK_NAME = 'indexability'
 
 # ------------------------------------------------------------------ pure helpers
 def intentional_noindex(url):
-    """True for URLs that are usually noindexed on purpose (404, thank-you, search, cart, checkout, account, login, admin)."""
-    return bool(isinstance(url, str) and INTENTIONAL_NOINDEX.search(url))
+    """True for URLs that are usually noindexed on purpose (404, thank-you, search, cart, checkout, account, login, admin)
+    and for the utility / internal routes the page inventory skips (design-system, design-preview, sections, ...)."""
+    if not isinstance(url, str):
+        return False
+    path = url.split('?')[0].split('#')[0]
+    return bool(INTENTIONAL_NOINDEX.search(url) or UTILITY_OR_INTERNAL_PATH_SEGMENT.search(path))
 
 
 def parse_robots_directives_for_agent(text, agent='googlebot'):

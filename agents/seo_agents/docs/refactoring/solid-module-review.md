@@ -1,5 +1,7 @@
 # SOLID module review (2026-11-06)
 
+> History: the Docker sandbox, the GitHub PR publisher, the GitHub verifier, the on-page git publisher (`--publish`) and the legacy LLM category extractors were deleted when the agent moved to the local `seo-agents local` flow; names marked `deleted-...` below refer to those removed modules.
+
 Every Python module in `src/seo_agents/` (482) was checked against the same list: Single responsibility (does one job
 that its file name states), Open/Closed (families chosen by key go through a registry or factory), Liskov (subclasses
 honour the base contract), Interface segregation, Dependency inversion (collaborators passed in through the
@@ -174,7 +176,7 @@ changed files AST-identical (the other 7 are the deliberate changes or rename-on
 | codebase_exploration/deprecated_llm_category_extractors/langchain_repository_tools/repository_summary.py | 23 | OK (deprecated, single job) |
 | codebase_exploration/deprecated_llm_category_extractors/langchain_repository_tools/repository_toolset.py | 503 | FIXED (O: query_index kind if/elif -> INDEX_QUERY_RULES_IN_PRIORITY_ORDER, 5 IndexQueryRule objects; unknown kind = the same error answer. ACCEPTED RepositoryToolset 26 methods = the LangChain tool surface the legacy agent sees; deprecated opt-in path (SEO_RUN_LLM_AGENTS=1)) |
 | codebase_exploration/deprecated_llm_category_extractors/langchain_repository_tools/tool_output_budget.py | 48 | OK (deprecated, single job) |
-| codebase_exploration/deprecated_llm_category_extractors/legacy_report_file_names.py | 15 | FIXED (NEW: REPORT_FILES moved from repository_constants; importers: report_contracts, llm_category_extractor, llm_category_extraction_workflow, cross_report_references, evidence_bundle, report_publishing/github_pull_request_publisher, 3 tests; no import-boundary rule forbids report_publishing -> CE deprecated, and it already imported report_contracts) |
+| codebase_exploration/deprecated_llm_category_extractors/legacy_report_file_names.py | 15 | FIXED (NEW: REPORT_FILES moved from repository_constants; importers: report_contracts, llm_category_extractor, llm_category_extraction_workflow, cross_report_references, evidence_bundle, deleted-report-publishing/github_pull_request_publisher, 3 tests; no import-boundary rule forbids deleted-report-publishing -> CE deprecated, and it already imported report_contracts) |
 | codebase_exploration/deprecated_llm_category_extractors/llm_category_extraction_workflow.py | 394 | FIXED (D: LlmCategoryExtractor(key) -> category_extractor_factory (default the class, passed to CategoryExtractionNode); inline ElementIndexBuilder() -> element_index_builder constructor param, lazy default) |
 | codebase_exploration/deprecated_llm_category_extractors/llm_category_extractor.py | 454 | FIXED (U: imports execute_script / compact_index from sandboxed_script/; ExplorationAttemptLoop constructor params environment_verifier, input_verifier, script_checker_factory, toolset_factory, same defaults; run_exploration_agent kept as the patched entry; REPORT_FILES from legacy_report_file_names; earlier pass: S: run_exploration_agent 102 lines -> ExplorationAttemptLoop (constructor = input/budget checks + capture; build_agent, run_attempt, handle_missing_plan, verify_and_extract, handle_rejection, verified_result, extraction_failure); run_exploration_agent kept as the patched entry) |
 | codebase_exploration/deprecated_llm_category_extractors/offline_react_extractor/__init__.py | 13 | OK (package docstring) |
@@ -521,18 +523,18 @@ Fourth pass (independent audit, agent T, 14 findings, all fixed behaviour-identi
 | module (src/seo_agents/...) | lines | verdict |
 | --- | ---: | --- |
 | __init__.py | 10 | OK |
-| docker_sandbox/__init__.py | 15 | OK |
-| docker_sandbox/command_runners/__init__.py | 10 | OK |
-| docker_sandbox/command_runners/command_result.py | 14 | OK |
-| docker_sandbox/command_runners/command_runner.py | 29 | OK |
-| docker_sandbox/command_runners/command_runner_factory.py | 41 | OK |
-| docker_sandbox/command_runners/docker_container_command_runner.py | 166 | OK |
-| docker_sandbox/command_runners/local_shell_command_runner.py | 28 | OK |
-| docker_sandbox/container_phase_entrypoint.py | 105 | OK |
-| docker_sandbox/container_runtime_provisioner.py | 85 | OK |
-| docker_sandbox/git_repository_cloner.py | 63 | OK |
-| docker_sandbox/host_side_sandbox_runner.py | 101 | OK (naming re-checked: HostSideSandboxRunner exists in this file and matches its name; nothing to change) |
-| docker_sandbox/repository_dependency_installer.py | 32 | FIXED (DIP: snapshot_tool / framework_detector / site_builder constructor parameters; defaults still imported lazily (default_collaborators())) |
+| deleted-docker-sandbox/__init__.py | 15 | OK |
+| deleted-docker-sandbox/command_runners/__init__.py | 10 | OK |
+| deleted-docker-sandbox/command_runners/command_result.py | 14 | OK |
+| deleted-docker-sandbox/command_runners/command_runner.py | 29 | OK |
+| deleted-docker-sandbox/command_runners/command_runner_factory.py | 41 | OK |
+| deleted-docker-sandbox/command_runners/docker_container_command_runner.py | 166 | OK |
+| deleted-docker-sandbox/command_runners/local_shell_command_runner.py | 28 | OK |
+| deleted-docker-sandbox/container_phase_entrypoint.py | 105 | OK |
+| deleted-docker-sandbox/container_runtime_provisioner.py | 85 | OK |
+| deleted-docker-sandbox/git_repository_cloner.py | 63 | OK |
+| deleted-docker-sandbox/host_side_sandbox_runner.py | 101 | OK (naming re-checked: HostSideSandboxRunner exists in this file and matches its name; nothing to change) |
+| deleted-docker-sandbox/repository_dependency_installer.py | 32 | FIXED (DIP: snapshot_tool / framework_detector / site_builder constructor parameters; defaults still imported lazily (default_collaborators())) |
 | exploration_report_reader/__init__.py | 24 | FIXED (docstring lists hosting_platform_detection.py and hosting_config_locations.py) |
 | exploration_report_reader/brand_and_site_type_detection.py | 100 | FIXED (O: site_type_guess if-chain -> SITE_TYPE_RULES_IN_PRIORITY_ORDER) |
 | exploration_report_reader/canonical_origin.py | 79 | OK |
@@ -628,12 +630,12 @@ Fourth pass (independent audit, agent T, 14 findings, all fixed behaviour-identi
 | keyword_research/keyword_text_normalization.py | 55 | OK (re-checked: KEYWORD_COMPARISON_STOPWORDS is a constant set, never mutated; the rest are small pure functions) |
 | keyword_research/page_brief_selector.py | 122 | FIXED (O: site_page_type_from_path if-chain -> SITE_PAGE_TYPE_RULES_IN_PRIORITY_ORDER (article / listing split into two ordered rules)) |
 | main.py | 113 | OK |
-| report_publishing/__init__.py | 9 | OK |
-| report_publishing/commit_budget_planner.py | 61 | FIXED (O: commit_priority if-chain -> COMMIT_PRIORITY_RULES_IN_PRIORITY_ORDER) |
-| report_publishing/github_pull_request_publisher.py | 188 | OK |
-| report_publishing/pull_request_body_renderer.py | 68 | OK |
-| report_publishing/report_bundle_writer.py | 80 | OK |
-| report_publishing/report_path_scrubber.py | 12 | OK |
+| deleted-report-publishing/__init__.py | 9 | OK |
+| deleted-report-publishing/commit_budget_planner.py | 61 | FIXED (O: commit_priority if-chain -> COMMIT_PRIORITY_RULES_IN_PRIORITY_ORDER) |
+| deleted-report-publishing/github_pull_request_publisher.py | 188 | OK |
+| deleted-report-publishing/pull_request_body_renderer.py | 68 | OK |
+| deleted-report-publishing/report_bundle_writer.py | 80 | OK |
+| deleted-report-publishing/report_path_scrubber.py | 12 | OK |
 | seo_optimization/__init__.py | 24 | FIXED (docstring mentions SeoOptimizationNodeFactory) |
 | seo_optimization/__main__.py | 48 | OK |
 | seo_optimization/change_proposals/__init__.py | 7 | OK |
@@ -697,7 +699,7 @@ Fourth pass (independent audit, agent T, 14 findings, all fixed behaviour-identi
 | seo_optimization/on_page_seo_checks/social_meta_check.py | 111 | OK |
 | seo_optimization/optimization_report_output/__init__.py | 6 | OK |
 | seo_optimization/optimization_report_output/onpage_report_writer.py | 230 | FIXED (naming: trimmed -> check_result_without_change_lists, counts -> count_by_field; earlier pass: vague `model_info` -> model_tiers_and_usage (JSON key `model` unchanged)) |
-| seo_optimization/optimization_report_output/onpage_reports_git_publisher.py | 36 | FIXED (naming: git -> run_git_command) |
+| seo_optimization/optimization_report_output/deleted-onpage-git-publisher.py | 36 | FIXED (naming: git -> run_git_command) |
 | seo_optimization/quality_assurance_checks/__init__.py | 6 | OK |
 | seo_optimization/quality_assurance_checks/fact_check_freshness_check.py | 235 | FIXED (S: check_fact_check 63 -> 22 lines: verify_model_written_changes (+ checks_written_by_model), future_years, freshness_advice, publication_date_changes, then helpfulness / verdict as before) |
 | seo_optimization/quality_assurance_checks/qa_consolidation_check.py | 261 | FIXED (O: checklist items dict + after_fields dict + four `if key ==` overrides -> CHECKLIST_ITEMS tuple of ChecklistItem(name, is_met_before, after_fields, after_outcome) over ChecklistPageFacts (same item order, same evaluation order and output); naming: outcome -> change_state_for_fields) |
@@ -742,7 +744,7 @@ Fourth pass (independent audit, agent T, 14 findings, all fixed behaviour-identi
 | shared/errors/exit_codes.py | 5 | OK |
 | shared/precondition_verifiers/__init__.py | 22 | OK |
 | shared/precondition_verifiers/environment_verifier.py | 75 | OK |
-| shared/precondition_verifiers/github_verifier.py | 55 | OK |
+| shared/precondition_verifiers/deleted-github-verifier.py | 55 | OK |
 | shared/precondition_verifiers/input_verifier.py | 62 | OK |
 | shared/workflow_support/__init__.py | 13 | FIXED (docstring lists json_file_cache.py, url_host_names.py and both UTC functions) |
 | shared/workflow_support/json_file_cache.py | 60 | FIXED (NEW: JsonFileCache (was cached_http_transport.JsonCache, moved as is without the keyword-provider from_env) - shared by HttpTransport and CompetitorFetcher) |

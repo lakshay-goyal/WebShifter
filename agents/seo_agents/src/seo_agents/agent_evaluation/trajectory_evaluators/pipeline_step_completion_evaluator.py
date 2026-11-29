@@ -1,21 +1,22 @@
-"""PipelineStepCompletionEvaluator: did the run get from 'clone' to 'bundle'?
+"""PipelineStepCompletionEvaluator: did the run finish every step it was asked to run?
 
-The first question about any agent run: did it reach the end. Each of the seven pipeline steps is looked up in the
-log and put in one of four states:
+The first question about any agent run: did it reach the end. The expected steps are prepare plus the stages the run
+requested (SeoPipelineState.stages, recorded in the pipeline state and on the run span); each is looked up in the log
+and put in one of four states:
 
     completed        the step finished with status ok (or skipped: it decided there was nothing to do)
     failed           the step finished with status error
     never finished   the step started and the log ends before it finished (the process was killed or hung)
     never started    no span for the step (an earlier step stopped the run)
 
-A required step (clone, install, explore, bundle) weighs 1.0 in the score and a problem with it is critical; an
-optional step (keywords, onpage, offpage) weighs 0.5, because the run is designed to continue without it.
+A required step (prepare, explore, and install when requested) weighs 1.0 in the score and a problem with it is
+critical; an optional step (keywords, onpage, offpage) weighs 0.5, because the run is designed to continue without it.
 """
 
 from seo_agents.agent_evaluation.evaluation_domain_models import SEVERITY_CRITICAL, SEVERITY_WARNING, EvaluationCategory
 from seo_agents.agent_evaluation.evaluation_framework.base_evaluator import BaseEvaluator
-from seo_agents.agent_evaluation.trajectory_evaluators.evaluator_helpers import (AGENT_PIPELINE_STEP_NAMES,
-                                                                                 NO_PIPELINE_STEPS_REASON,
+from seo_agents.agent_evaluation.trajectory_evaluators.evaluator_helpers import (NO_PIPELINE_STEPS_REASON,
+                                                                                 expected_agent_steps,
                                                                                  agent_pipeline_steps, counted,
                                                                                  short_text)
 from seo_agents.shared.observability.agent_run_event import OPTIONAL_PIPELINE_STEPS, STATUS_ERROR
@@ -40,14 +41,14 @@ SUGGESTION_BY_STATE = {
 class PipelineStepCompletionEvaluator(BaseEvaluator):
     name = 'pipeline_step_completion'
     category = EvaluationCategory.TRAJECTORY
-    description = ('Every pipeline step from clone to bundle started and finished without an error; a required step '
+    description = ('Every requested pipeline step started and finished without an error; a required step '
                    'weighs twice as much as an optional one.')
 
     def not_applicable_reason(self, run):
         return None if agent_pipeline_steps(run) else NO_PIPELINE_STEPS_REASON
 
     def evaluate(self, run):
-        states = {name: self.state_of(run.pipeline_step(name)) for name in AGENT_PIPELINE_STEP_NAMES}
+        states = {name: self.state_of(run.pipeline_step(name)) for name in expected_agent_steps(run)}
         problems = {name: state for name, state in states.items() if state != STEP_COMPLETED}
         earned = sum(self.weight_of(name) for name in states if name not in problems)
         score = earned / sum(self.weight_of(name) for name in states)

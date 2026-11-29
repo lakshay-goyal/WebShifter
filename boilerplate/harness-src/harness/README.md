@@ -22,7 +22,7 @@ bun run agency scaffold --config config/clients/acme.json --out ../clients/acme
 cd ../clients/acme
 python3 .agents/harness/cli.py resume
 python3 .agents/harness/install_skills.py --runner claude
-# Or: python3 .agents/harness/install_skills.py --runner opencode
+# Or: --runner opencode, --runner codex (writes the skills index into AGENTS.md), or --runner all
 ```
 
 Shopify retains the full workspace dependency graph; activate only selected surfaces. WordPress uses its resolved selected modules; create acme.json first. Neither scaffolder copies the template's context/ or credentials. Shopify copies its reusable vault; WordPress exports fresh selected-source context and uses copied docs because its template vault is not copied. A curated client vault can be added by the agent after reconciling selected modules. Both initialization paths preserve independent client identity.

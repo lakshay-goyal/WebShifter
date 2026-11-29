@@ -14,6 +14,9 @@ import json
 from pathlib import Path
 
 from seo_agents.exploration_report_reader.exploration_report_lookups import measured_site_origin
+from seo_agents.shared.exploration_contract.client_facts import (client_brand_name, client_root_for,
+                                                                 resolve_page_placeholders, resolve_template_text,
+                                                                 template_placeholders)
 from seo_agents.shared.exploration_contract.exploration_signals import SiteSignalSummary
 from seo_agents.shared.precondition_verifiers.input_verifier import InputVerifier
 
@@ -39,6 +42,24 @@ class ExplorationReports:
         return SiteSignalSummary.from_site(self.site)
 
 
+def resolve_template_placeholders(base, index, pages, exploration):
+    """Fill `{shop.name}`-style placeholders in page titles / descriptions (static source reads of meta templates) with
+    the client's brand (client facts first, then the exploration entity name / og:site_name); what cannot be filled is
+    flagged unresolved_placeholders on the field record, so no stage reads it as the real title."""
+    entity = (exploration or {}).get('entity') or {}
+    extra = [entity.get('name')] if isinstance(entity, dict) else []
+    for page in pages.values():
+        og = ((page.get('head') or {}).get('og') or {}) if isinstance(page, dict) else {}
+        site_name = og.get('og:site_name') or og.get('site_name') if isinstance(og, dict) else None
+        extra.append(site_name.get('value') if isinstance(site_name, dict) else site_name)
+    brand = client_brand_name(client_root_for(base), extra=extra)
+    for page in pages.values():
+        resolve_page_placeholders(page, brand)
+    for row in index.get('pages') or []:
+        if isinstance(row, dict) and template_placeholders(row.get('title')):
+            row['title'] = resolve_template_text(row['title'], brand)[0]
+
+
 def load_reports(root) -> ExplorationReports:
     root = Path(root)
     model_dir = root / 'site_model' if (root / 'site_model' / 'index.json').exists() else root
@@ -56,6 +77,7 @@ def load_reports(root) -> ExplorationReports:
         context_path = base / 'exploration' / 'evidence' / 'repo_context.json'
     repo_context = json.loads(context_path.read_text()) if context_path.exists() else {}
     exploration = load_exploration_site_shards(base / 'exploration')
+    resolve_template_placeholders(base, index, pages, exploration)
     return ExplorationReports(root=base, site_model_dir=model_dir, index=index, site=site, pages=pages, repo_context=repo_context,
                    exploration=exploration, keyword_map=load_keyword_map(base / 'keywords'))
 

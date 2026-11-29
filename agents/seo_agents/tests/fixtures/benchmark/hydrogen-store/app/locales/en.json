@@ -1,0 +1,4 @@
+{
+  "cart": {"add": "Add to cart", "remove": "Remove"},
+  "search": {"placeholder": "Search products"}
+}

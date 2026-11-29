@@ -14,6 +14,8 @@ import re
 from seo_agents.shared.config.llm_model_settings import gap_worker_max_tokens
 from seo_agents.shared.config.prompts.system_prompts import gap_worker_retry_feedback
 from seo_agents.shared.errors.error_reporting import describe_error, labelled_error
+from seo_agents.external_service_clients.llm_providers.harness_task_protocol import PendingLlmTask
+from seo_agents.external_service_clients.llm_providers.llm_provider_selection import selected_provider
 from seo_agents.external_service_clients.openrouter_llm.model_reply_json_parsing import parse_json_object
 from seo_agents.shared.observability.agent_run_event import PointKind
 from seo_agents.shared.observability.agent_run_logger import get_agent_run_logger
@@ -68,10 +70,20 @@ GAP_CACHE = Path(setting_text('SEO_GAP_CACHE') if setting_text('SEO_GAP_CACHE') 
                  else setting_default('SEO_GAP_CACHE'))
 
 
+def cache_provider():
+    """selected_provider() in the cache key, so harness / CLI / OpenRouter answers never mix. None for openrouter keeps
+    the keys of existing OpenRouter caches valid."""
+    try:
+        provider = selected_provider()
+    except ValueError:
+        return None
+    return None if provider == 'openrouter' else provider
+
+
 def cache_key(task, skill):
     from seo_agents.external_service_clients.openrouter_llm.model_tier_selection import model_for_tier
     payload = json.dumps([GAP_CODE_VERSION, task['task'], task['packet'], task.get('scope'), skill,
-                          model_for_tier('small'), model_for_tier('haiku'), model_for_tier('mid')],
+                          model_for_tier('small'), model_for_tier('haiku'), model_for_tier('mid'), cache_provider()],
                          sort_keys=True, ensure_ascii=False, default=str)
     return hashlib.sha256(payload.encode()).hexdigest()
 
@@ -93,7 +105,10 @@ def solve(task, family=None, *, model_factory=None, auth_failure_latch=None):
             return {**cached, 'cached': True}
         except ValueError:
             pass
-    result = solve_uncached(task, family, model_factory=model_factory, auth_failure_latch=auth_failure_latch)
+    try:
+        result = solve_uncached(task, family, model_factory=model_factory, auth_failure_latch=auth_failure_latch)
+    except PendingLlmTask as pending:  # harness: the host agent answers; this round treats it like 'unresolved'
+        return {'status': 'pending', 'answer': None, 'task_id': pending.task_id, 'tier': None, 'attempts': 0, 'errors': []}
     if path is not None and result['status'] == 'resolved':
         try:
             GAP_CACHE.mkdir(parents=True, exist_ok=True)
@@ -137,6 +152,7 @@ def solve_uncached(task, family=None, *, model_factory=None, auth_failure_latch=
     votes = int(meta.get('votes', '1'))
     schema = GAP_ANSWER_SCHEMAS.get(task['task'])
     errors = []
+    sampled_votes_off = False
     if votes > 1:
         answers = []
         for index in range(votes):
@@ -144,24 +160,37 @@ def solve_uncached(task, family=None, *, model_factory=None, auth_failure_latch=
                 break  # two agreeing votes: a third cannot change the majority
             try:
                 model = create_chat_model_for_tier(factory, tiers[0], 0.5 if index else 0, task['task'], False)
+                if index == 0 and getattr(model, 'supports_sampled_votes', True) is False:
+                    sampled_votes_off = True  # one host model answers every vote (harness): votes = 1
+                    break
                 answers.append(validate_gap_answer(task, ask_model_for_answer(model, skill, task['packet'], schema=schema, name=task['task'])))
+            except PendingLlmTask:
+                raise
             except Exception as error:  # noqa: BLE001 - each vote is independent; failures are counted
                 failure = _provider_failure(error, errors, tiers[0], index + 1, auth_failure_latch)
                 if failure is not None:
                     return failure
                 errors.append(describe_error(error, 160))
                 record_rejected_gap_answer(task, tiers[0], index + 1, errors[-1])
-        if answers:
+        if sampled_votes_off:
+            votes = 1
+        elif answers:
             merged, agreement = majority_vote_per_enum_field(answers)
             return attach_suggested_instances(task, {'status': 'resolved', 'answer': merged, 'tier': tiers[0], 'votes': len(answers),
                                  'agreement': agreement, 'errors': errors})
-        tiers = tiers[-1:]
+        else:
+            tiers = tiers[-1:]
     feedback = None
     for attempt, tier in enumerate(tiers, 1):
         try:
             model = create_chat_model_for_tier(factory, tier, 0, task['task'], attempt > 1 and tier != tiers[0])
             answer = validate_gap_answer(task, ask_model_for_answer(model, skill, task['packet'], feedback, schema=schema, name=task['task']))
-            return attach_suggested_instances(task, {'status': 'resolved', 'answer': answer, 'tier': tier, 'attempts': attempt, 'errors': errors})
+            result = {'status': 'resolved', 'answer': answer, 'tier': tier, 'attempts': attempt, 'errors': errors}
+            if sampled_votes_off:
+                result.update({'votes': 1, 'agreement': None})
+            return attach_suggested_instances(task, result)
+        except PendingLlmTask:
+            raise
         except Exception as error:  # noqa: BLE001 - invalid answers are retried with the validator error, never applied
             failure = _provider_failure(error, errors, tier, attempt, auth_failure_latch)
             if failure is not None:

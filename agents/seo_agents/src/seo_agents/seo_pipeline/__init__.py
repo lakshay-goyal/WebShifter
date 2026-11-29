@@ -1,9 +1,11 @@
-"""SEO pipeline: the eight-step run that happens inside the sandbox container (clone -> ... -> report bundle ->
-evaluation of the run).
+"""SEO pipeline: `seo-agents local <path>` runs prepare -> [install] -> explore -> keywords -> onpage -> [offpage] ->
+evaluate on the user's own checkout and writes everything under <client>/context/seo/.
 
 Files, in reading order:
-    seo_pipeline_orchestrator.py   SeoPipelineOrchestrator: one method per step, explicit LangGraph edges;
-                                   run_pipeline() is the entry point of the container's `analyze` phase
-    seo_pipeline_state.py          SeoPipelineState: the fields each step fills in
-    seo_stage_workflow_factory.py  SeoStageWorkflowFactory: builds the workflow / tool each step runs
+    seo_pipeline_orchestrator.py        SeoPipelineOrchestrator: one method per step, edges routed by state.stages
+    seo_pipeline_state.py               SeoPipelineState, ALL_STAGES, DEFAULT_STAGES
+    seo_stage_workflow_factory.py       SeoStageWorkflowFactory: builds the workflow / tool each step runs
+    local_checkout.py                   LocalCheckout: the `prepare` step (resolve the path, read the git state)
+    repository_dependency_installer.py  RepositoryDependencyInstaller: the `install` step (only with --build)
+    run_manifest.py                     write_run_manifest(): manifest.json + summary.md after the run
 """

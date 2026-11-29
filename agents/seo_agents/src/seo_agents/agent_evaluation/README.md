@@ -40,7 +40,7 @@ scores on the run's trace in Langfuse when Langfuse is configured.
 | `evaluation_framework/base_evaluator.py` | `BaseEvaluator`: the template (`not_applicable_reason`, `evaluate`, `evaluate_safely`) and the result builders `passed()` / `failed()` / `skipped()` |
 | `agent_run_record/agent_run_record.py` | `AgentRunRecord`: `pipeline_steps()`, `workflow_nodes()`, `tool_calls()`, `model_calls()`, `point_events()`, `children_of()`, `model_usage()`, `read_report_json()` |
 | `agent_run_record/agent_run_record_loader.py` | run folder -> `AgentRunRecord` |
-| `agent_run_record/synthetic_run_builder.py` | write a run by hand for a test |
+| `tests/support/synthetic_run_builder.py` (outside the package) | write a run by hand for a test |
 | `trajectory_evaluators/` | one module per deterministic evaluator over the LOG; start with `pipeline_step_completion_evaluator.py` |
 | `report_output_evaluators/` | one module per deterministic evaluator over the REPORTS |
 | `llm_judge/` | `LlmJudge` (rubric + evidence -> `JudgeVerdict`), the rubric library, the evidence packet, `AgentPerformanceAdvisor` |

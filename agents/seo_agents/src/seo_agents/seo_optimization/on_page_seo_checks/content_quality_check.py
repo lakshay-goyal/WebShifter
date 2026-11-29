@@ -12,7 +12,12 @@ from seo_agents.seo_optimization.seo_check_framework.base_seo_check import BaseS
 from seo_agents.seo_optimization.seo_check_framework.page_context import PageContext
 
 # ====================================================================== 14. content quality (deterministic)
-THIN_WORDS = {'home': 250, 'article': 600, 'about': 150, 'contact': 150, 'collection': 150}
+# C6: product = words of unique product description, collection = words of intro copy above the product grid
+THIN_WORDS = {'home': 250, 'article': 600, 'about': 150, 'contact': 150, 'collection': 120, 'product': 150}
+THIN_HINT = {'product': ' On a product page write a unique description (attributes, materials, dimensions from the '
+                        'product data, use cases); on Shopify / WordPress it lives in the admin, not in code.',
+             'collection': ' On a collection page add intro copy above the grid (what the range is for, how to choose, '
+                           'links to child collections).'}
 THIN_DEFAULT = 300
 PARAGRAPH_MAX_WORDS = (PAGE_CONTENT_LIMITS.get('PARAGRAPH_MAX_WORDS') or (1, 70))[1]
 FLESCH_MIN = 40
@@ -97,7 +102,7 @@ def note_thin_or_duplicate_content(ctx, note, words, kind, threshold, shell_empt
     # an empty shared shell is a prerender problem owned by the technical check
     if not shell_empty and words < threshold:
         note('content.thin', f'{words} words of main content; a {kind} page usually needs ~{threshold}+ words to fully answer '
-             'its query. Add substance (specifics, examples, answers), not filler.', 'high' if words < threshold / 2 else 'medium',
+             'its query. Add substance (specifics, examples, answers), not filler.' + THIN_HINT.get(kind, ''), 'high' if words < threshold / 2 else 'medium',
              {'words': words, 'threshold': threshold, 'page_type': kind})
     peers, method = duplicate_peers(ctx)
     if peers:

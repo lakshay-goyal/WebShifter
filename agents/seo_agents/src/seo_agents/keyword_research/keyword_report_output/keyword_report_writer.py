@@ -259,13 +259,15 @@ class KeywordReportWriter:
         banners = list(state.get('warnings') or [])
         return {
             'schema': KEYWORD_RESEARCH_SCHEMA_VERSION, 'generated_at': generated_at, 'market': market_label(state.get('market')),
+            'market_source': getattr(state.get('market'), 'market_source', None),
             'pages': len(mapping.plans), 'pages_complete': statuses.get('complete', 0),
             'pages_partial': statuses.get('partial', 0), 'pages_failed': statuses.get('failed', 0),
             'pages_by_status': {pid: plan.status for pid, plan in mapping.plans.items()},
             'candidates': len(mapping.records), 'decisions': dict(decisions), 'final_status': dict(finals),
             'rejection_codes': dict(codes.most_common()), 'filter_stages': dict(stages), 'sources': dict(sources),
             'cannibalization': len(mapping.cannibalization), 'providers_available': providers,
-            'degraded': not providers, 'jev_mode': state.get('jev_mode'), 'costs': state.get('costs') or {},
+            'degraded': not providers, 'metrics_unavailable_reason': state.get('metrics_unavailable_reason'),
+            'jev_mode': state.get('jev_mode'), 'costs': state.get('costs') or {},
             'warnings': banners, 'generator_failures': generator_failures, 'page_errors': page_errors,
             'stop_reasons': dict(Counter((r or {}).get('stop_reason') or 'unknown'
                                          for r in (state.get('page_results') or {}).values())),
@@ -282,7 +284,8 @@ class KeywordReportWriter:
             lines.append('> ' + warning)
         if summary['warnings']:
             lines.append('')
-        lines += [f"- Market: `{summary['market']}`  |  generated {summary['generated_at']}",
+        source = f" (from {summary['market_source']})" if summary.get('market_source') else ''
+        lines += [f"- Market: `{summary['market']}`{source}  |  generated {summary['generated_at']}",
                   f"- Providers: {', '.join(summary['providers_available']) or 'none'}  |  Jev mode: {summary['jev_mode'] or 'unknown'}",
                   f"- Pages: {summary['pages']} ({summary['pages_complete']} complete, {summary['pages_partial']} partial, "
                   f"{summary['pages_failed']} failed)",

@@ -52,6 +52,7 @@ class AssembleStage:
         link_health = state.get('link_health') or {}
         attach_measurements(model_pages, state.get('performance') or {}, link_health)
         validation = validate_model(model_pages, state['snapshot']['files'])
+        fill_template_placeholders(model_pages, config.get('root'))
         signals = ExplorationSignals(config.get('exploration_signals'))
         annotate_scope(model_pages, state['fingerprint'])
         site = site_facts(state['snapshot'], state['fingerprint'], state['index'], state['manifest_notes'], state.get('served'),
@@ -68,6 +69,17 @@ class AssembleStage:
             ExplorationWriter().write(model, exploration_dir, root=config.get('root'), files=state['snapshot']['files'],
                                       exploration_signals=signals)
         return {'model': model}
+
+
+def fill_template_placeholders(model_pages, root):
+    """Static source reads of meta templates give 'Home · {shop.name}': fill brand placeholders from the client facts
+    (client_facts.client_brand_name) and flag the rest unresolved_placeholders on the field record."""
+    from seo_agents.shared.exploration_contract.client_facts import client_brand_name, resolve_page_placeholders
+    from seo_agents.shared.exploration_contract.page_field_record import field_value, social_tag_fields
+    extra = [field_value(social_tag_fields(page, 'og').get('site_name')) for page in model_pages]
+    brand = client_brand_name(root, extra=extra)
+    for page in model_pages:
+        resolve_page_placeholders(page, brand)
 
 
 def attach_measurements(model_pages, performance, link_health):

@@ -19,11 +19,13 @@ STATIC_DIRS = ('out', 'dist', 'build', '_site', 'public', '.output/public', 'doc
 class SiteServingRequest:
     """Inputs of one build_and_serve call plus the log and limitations every serving strategy appends to."""
 
-    def __init__(self, repo_path, fingerprint, *, site_url=None, build=None, timeout=900):
+    def __init__(self, repo_path, fingerprint, *, site_url=None, build=None, timeout=900, local_preview=None, start_preview=None):
         self.root = Path(repo_path).resolve()
         self.build = setting_text('SEO_BUILD') == '1' if build is None else build
         self.log, self.limitations = [], []
         self.fingerprint, self.site_url, self.timeout = fingerprint, site_url, timeout
+        # B8, opt-in: measure the client's running local preview (None = SEO_LOCAL_PREVIEW / SEO_START_PREVIEW).
+        self.local_preview, self.start_preview = local_preview, start_preview
 
     @functools.cached_property
     def output_directories(self):

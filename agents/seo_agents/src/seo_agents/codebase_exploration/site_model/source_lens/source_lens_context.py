@@ -113,6 +113,8 @@ def hugo_layouts(page, files):
 def composition_for(ctx, page):
     template = page['template']
     layouts = list(layout_chain(template, ctx.files, ctx.fingerprint))
+    # React Router config `layout()` shells declared around this route (outermost first).
+    layouts += [f for f in page.get('layout_files') or [] if f in ctx.files and f not in layouts and f != template]
     if ctx.fingerprint.get('primary') == 'hugo':
         layouts = hugo_layouts(page, ctx.files) + layouts
     others = ctx.page_templates - {template}

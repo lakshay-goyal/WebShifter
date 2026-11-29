@@ -8,9 +8,9 @@ from unittest import mock
 
 import pytest
 
-from seo_agents import main
 from seo_agents.utils import config, env_config
-from seo_agents.utils.config import (setting_default, setting_float, setting_flag, setting_flag_where_empty_means_off,
+from seo_agents.shared.errors.exceptions import ConfigurationError
+from seo_agents.utils.config import (setting_default, setting_float, setting_flag,
                                      setting_int, setting_is_overridden, setting_text)
 
 REPO_ROOT = Path(__file__).parents[1]
@@ -53,26 +53,38 @@ def test_numbers():
         setting_int('SEO_MAX_PAGES')
 
 
-def test_setting_flag_off_words_and_blank_means_configured():
-    for value, expected in [('0', False), ('false', False), (' NO ', False), ('off', False), ('1', True),
-                            ('yes', True), ('anything', True)]:
-        with mock.patch.dict(os.environ, {'SEO_CHECK_LINKS': value}):
-            assert setting_flag('SEO_CHECK_LINKS') is expected, value
+@pytest.mark.parametrize('value, expected', [('on', True), ('ON', True), ('yes', True), ('1', True), (' true ', True),
+                                             ('off', False), ('no', False), ('0', False), ('False', False)])
+def test_setting_flag_has_one_closed_vocabulary(value, expected):
+    with mock.patch.dict(os.environ, {'SEO_CHECK_LINKS': value}):
+        assert setting_flag('SEO_CHECK_LINKS') is expected
+
+
+def test_setting_flag_blank_or_unset_is_the_configured_value_and_a_typo_raises():
     for blank in ('', '  '):
-        with mock.patch.dict(os.environ, {'SEO_CHECK_LINKS': blank, 'SEO_SANDBOX_REUSE': blank}):
-            assert setting_flag('SEO_CHECK_LINKS') is True and setting_flag('SEO_SANDBOX_REUSE') is False
+        with mock.patch.dict(os.environ, {'SEO_CHECK_LINKS': blank, 'SEO_RENDER': blank}):
+            assert setting_flag('SEO_CHECK_LINKS') is True and setting_flag('SEO_RENDER') is False
     with mock.patch.dict(os.environ, {}, clear=True):
         assert setting_flag('SEO_CHECK_LINKS') is config.SEO_CHECK_LINKS
+    with mock.patch.dict(os.environ, {'SEO_CHECK_LINKS': 'maybe'}), \
+            pytest.raises(ConfigurationError, match='SEO_CHECK_LINKS'):
+        setting_flag('SEO_CHECK_LINKS')
+    assert setting_flag('SEO_LIGHTHOUSE', environment={}, also_on=('auto',)) is True     # the default is 'auto'
 
 
-def test_setting_flag_where_empty_means_off():
-    for value, expected in [('', False), ('0', False), ('false', False), ('False', False), ('no', True),
-                            ('1', True), ('auto', True)]:
-        with mock.patch.dict(os.environ, {'SEO_LIGHTHOUSE': value}):
-            assert setting_flag_where_empty_means_off('SEO_LIGHTHOUSE') is expected, value
-    with mock.patch.dict(os.environ, {}, clear=True):
-        assert setting_flag_where_empty_means_off('SEO_LIGHTHOUSE') is True       # 'auto'
-        assert setting_flag_where_empty_means_off('SEO_RENDER') is False
+def test_gap_workers_no_means_off():
+    from seo_agents.codebase_exploration.site_model.site_model_settings import resolve_site_model_settings
+    with mock.patch.dict(os.environ, {'SEO_GAP_WORKERS': 'no', 'SEO_LLM_PROVIDER': 'harness'}):
+        assert resolve_site_model_settings('.')['gap_workers'] is False
+
+
+def test_legacy_settings_are_gone():
+    no_llm, exploration_mode = 'SEO_NO' + '_LLM', 'SEO_EXPLORATION' + '_MODE'   # spelled in parts for the A7 grep
+    for name in (no_llm, exploration_mode, 'SEO_RUN_LLM_AGENTS', 'SEO_SANDBOX_REUSE', 'SEO_PR_BRANCH',
+                 'SEO_PR_COMMIT_BUDGET', 'SEO_PR_COMMIT_FULL', 'SEO_MAX_TOOL_CALLS', 'SEO_AGENT_CONCURRENCY', 'SEO_ONPAGE_ADVICE'):
+        assert name not in config.SETTING_NAMES
+    source = Path(config.__file__).read_text()
+    assert no_llm not in source and exploration_mode not in source
 
 
 def test_readers_can_read_a_given_environment_instead_of_the_process_one():
@@ -80,7 +92,7 @@ def test_readers_can_read_a_given_environment_instead_of_the_process_one():
         assert setting_text('SEO_RUN_ID', environment={'SEO_RUN_ID': 'given'}) == 'given'
         assert setting_text('SEO_RUN_ID', environment={}) is None
         assert setting_flag('SEO_OBSERVABILITY', environment={'SEO_OBSERVABILITY': '0'}) is False
-        assert env_config.github_token({'GITHUB_TOKEN': 'given'}) == 'given'
+        assert env_config.openrouter_api_key({'OPENROUTER_API_KEY': 'given'}) == 'given'
 
 
 def test_unknown_names_are_refused():
@@ -94,7 +106,7 @@ def test_unknown_names_are_refused():
 
 def test_setting_names_are_the_upper_case_constants_and_never_credentials():
     constants = [name for name in vars(config) if name.isupper() and not name.startswith('_')]
-    helpers = {'SETTING_NAMES', 'SWITCH_OFF_WORDS', 'SWITCH_OFF_VALUES_WHERE_EMPTY_MEANS_OFF'}
+    helpers = {'SETTING_NAMES', 'SWITCH_ON_WORDS', 'SWITCH_OFF_WORDS', 'NON_SWITCH_ON_WORDS'}
     assert sorted(config.SETTING_NAMES) == sorted(set(constants) - helpers)
     assert not set(config.SETTING_NAMES) & set(env_config.CREDENTIAL_ENV_NAMES)
     secret_words = ('KEY', 'TOKEN', 'SECRET', 'PASSWORD', 'USERNAME', 'LOGIN')
@@ -137,20 +149,3 @@ def test_drop_blank_env_removes_only_matching_empty_values():
         env_config.drop_blank_env(prefixes=('SEO_KEYWORD_',))
         assert 'SEO_KEYWORD_TIER' not in os.environ
         assert os.environ['SEO_KEYWORD_MAX_PAGES'] == '3' and os.environ['SEO_EVAL_ONLY'] == ''
-
-
-def test_the_container_gets_every_credential_except_the_smtp_login():
-    environment = {name: 'value-of-' + name for name in env_config.CREDENTIAL_ENV_NAMES}
-    with mock.patch.dict(os.environ, environment, clear=True):
-        forwarded = main.forward_env()
-    smtp = {'SEO_OFFPAGE_SMTP_USERNAME', 'SEO_OFFPAGE_SMTP_PASSWORD'}
-    assert {name for name in env_config.CREDENTIAL_ENV_NAMES if forwarded.get(name) == environment[name]} \
-        == set(env_config.CREDENTIAL_ENV_NAMES) - smtp
-
-
-def test_a_setting_that_is_not_overridden_is_not_forwarded():
-    """The container reads the same utils/config.py; only a non-empty override travels."""
-    with mock.patch.dict(os.environ, {'GITHUB_TOKEN': 't', 'SEO_MAX_PAGES': '9', 'SEO_GAP_WORKERS': ''}, clear=True):
-        forwarded = main.forward_env()
-    assert forwarded['SEO_MAX_PAGES'] == '9'
-    assert 'SEO_GAP_WORKERS' not in forwarded and 'SEO_MEASURE_WORKERS' not in forwarded

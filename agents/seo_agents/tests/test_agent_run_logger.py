@@ -484,11 +484,14 @@ class ObservabilitySettingsTests(unittest.TestCase):
                                                          tool_call_limit=5))
         self.assertEqual(settings.run_log_path, Path('/data/runs/run-42') / RUN_LOG_FILE_NAME)
 
-    def test_switches_treat_only_off_words_as_off_and_bad_numbers_fall_back(self):
-        for value, expected in (('1', True), ('true', True), ('', True), ('  ', True), ('0', False), ('FALSE', False),
-                                ('no', False), ('Off', False), ('anything else', True)):
+    def test_switches_use_the_closed_vocabulary_and_bad_numbers_fall_back(self):
+        for value, expected in (('1', True), ('true', True), ('on', True), ('', True), ('  ', True), ('0', False),
+                                ('FALSE', False), ('no', False), ('Off', False)):
             with self.subTest(value=value):
                 self.assertEqual(ObservabilitySettings.from_environment({'SEO_OBSERVABILITY': value}).enabled, expected)
+        from seo_agents.shared.errors.exceptions import ConfigurationError
+        with self.assertRaises(ConfigurationError):
+            ObservabilitySettings.from_environment({'SEO_OBSERVABILITY': 'anything else'})
         for value in ('zero', '0', '-3', '', '2.5'):
             with self.subTest(number=value):
                 settings = ObservabilitySettings.from_environment({'SEO_RUN_LOG_PAYLOAD_CHARS': value,

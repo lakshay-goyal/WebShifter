@@ -3,7 +3,7 @@
 Plain code, no model: exact, free and repeatable, so they run on every run. One evaluator class per module:
 
     did the run get to the end
-        pipeline_step_completion_evaluator.py      every step clone .. bundle started and finished
+        pipeline_step_completion_evaluator.py      every expected step (prepare + the requested stages) started and finished
         pipeline_step_order_evaluator.py           in the designed order, once each, one at a time
         optional_step_failures_evaluator.py        optional stages that failed while the run carried on
         run_duration_budget_evaluator.py           the run and each step against their time budget

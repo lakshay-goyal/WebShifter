@@ -11,4 +11,5 @@ Files, in reading order:
     keyword_coverage_checks.py  contains_query(), covers_question(), primary_in(), support_ratio()
     link_and_anchor_checks.py   inline links to known site paths, descriptive anchors, allowed inline markup
     content_block_checks.py     typed blocks: BLOCK_TEXTS_READER_BY_TAG + BLOCK_SHAPE_CHECK_BY_TAG, check_block()
+    intent_content_checks.py    intent-led content: no keyword stuffing, no invented prices / specs / claims
 """

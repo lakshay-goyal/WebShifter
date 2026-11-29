@@ -2,22 +2,23 @@
 hierarchy), and Ghost (Handlebars theme templates).
 
     shopify_routes()    templates/<name>[.<variant>].json|liquid -> Shopify URLs (JSON wins over Liquid)
-    WORDPRESS_TEMPLATE_RULES_IN_PRIORITY_ORDER  template file stem -> URL row (exact and prefix stems, in the
-                        template-hierarchy priority order; the first matching rule wins, no rule = no row)
-    wordpress_routes()  theme roots -> home / blog rows, one row per template stem, index.php fallbacks
+    wordpress_routes()  theme roots -> one row per template stem (wordpress_template_urls.template_url: WooCommerce
+                        bases, posts page, customTemplates variants), index.php fallbacks
     ghost_routes()      top-level *.hbs theme templates -> Ghost URLs
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import replace
 import posixpath
 import re
 from pathlib import PurePosixPath
 
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.route_rows_and_file_routing import route_row_record
-from seo_agents.shared.workflow_support.ordered_rule_chain import first_matching_rule
+from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.wordpress_template_urls import (custom_templates, permalink_context, template_url,
+                                                                                                                wordpress_declared_pages)
+from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.wordpress_plugin_routes import wordpress_plugin_routes
+from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.wordpress_theme_discovery import wordpress_theme_roots
 
 
 SHOPIFY_URLS = {
@@ -48,89 +49,92 @@ def shopify_routes(files):
     return rows
 
 
-def _one_category_or_tag_row(stem, path):
-    kind, _, slug = stem.partition('-')
-    return route_row_record(f'/{kind}/{slug}', path, 'wordpress-template-hierarchy', kind='archive')
+def _theme_templates(files, theme):
+    """stem -> path of one theme's templates: top-level PHP templates, then block templates/*.html (which win)."""
+    prefix = theme + '/' if theme else ''
+    names = {PurePosixPath(p).stem: p for p in files if p.startswith(prefix) and posixpath.dirname(p) == theme and p.endswith('.php')}
+    names.update({PurePosixPath(p).stem: p for p in files if p.startswith(prefix + 'templates/') and p.endswith('.html')})
+    return names
 
 
-@dataclass(frozen=True)
-class WordPressTemplateRule:
-    """One WordPress template-hierarchy case: which template file stems it covers and the URL row it yields.
+def wordpress_routes(files, context=None):
+    """URL rows of every theme root in `files` (template hierarchy, WooCommerce aware; see wordpress_template_urls).
 
-    matches(stem) -> truthy when the stem is this kind of template; result(stem, path) -> one URL row."""
-
-    name: str
-    matches: Callable[[str], object]
-    result: Callable[[str, str], dict]
-
-
-WORDPRESS_TEMPLATE_RULES_IN_PRIORITY_ORDER = (
-    WordPressTemplateRule(
-        'single post (single / singular)',
-        matches=lambda stem: stem in {'single', 'singular'},
-        result=lambda stem, path: route_row_record('/:post', path, 'wordpress-template-hierarchy')),
-    WordPressTemplateRule(
-        'page',
-        matches=lambda stem: stem == 'page',
-        result=lambda stem, path: route_row_record('/:page', path, 'wordpress-template-hierarchy')),
-    WordPressTemplateRule(
-        'page-<slug> (not page-templates)',
-        matches=lambda stem: stem.startswith('page-') and not stem.startswith('page-templates'),
-        result=lambda stem, path: route_row_record('/' + stem[5:], path, 'wordpress-template-hierarchy')),
-    WordPressTemplateRule(
-        'single-<post type>',
-        matches=lambda stem: stem.startswith('single-'),
-        result=lambda stem, path: route_row_record('/' + stem[7:] + '/:slug', path, 'wordpress-template-hierarchy')),
-    WordPressTemplateRule(
-        'archive-<post type>',
-        matches=lambda stem: stem.startswith('archive-'),
-        result=lambda stem, path: route_row_record('/' + stem[8:], path, 'wordpress-template-hierarchy', kind='archive')),
-    WordPressTemplateRule(
-        'taxonomy archive (category / tag / author)',
-        matches=lambda stem: stem in {'category', 'tag', 'author'},
-        result=lambda stem, path: route_row_record(f'/{stem}/:{stem}', path, 'wordpress-template-hierarchy', kind='archive')),
-    WordPressTemplateRule(
-        'one category or tag (category-<slug> / tag-<slug>)',
-        matches=lambda stem: stem.startswith(('category-', 'tag-')),
-        result=_one_category_or_tag_row),
-    WordPressTemplateRule(
-        'archive',
-        matches=lambda stem: stem == 'archive',
-        result=lambda stem, path: route_row_record('/:archive', path, 'wordpress-template-hierarchy', kind='archive')),
-    WordPressTemplateRule(
-        'search',
-        matches=lambda stem: stem == 'search',
-        result=lambda stem, path: route_row_record('/search/:query', path, 'wordpress-template-hierarchy', kind='utility')),
-    WordPressTemplateRule(
-        'not found (404)',
-        matches=lambda stem: stem == '404',
-        result=lambda stem, path: route_row_record('/404', path, 'wordpress-template-hierarchy', kind='not-found')),
-)
-
-
-def wordpress_routes(files):
+    context: PermalinkContext (default: read from agency.config.json / PHP literals in `files`). Template variants
+    (theme.json customTemplates, product-search-results) and notes (taxonomy-product_attribute) yield no page URL;
+    they are recorded as kind 'variant' / 'note' rows that the manifest keeps out of the page list."""
+    context = context or permalink_context(files)
     rows = []
     theme_roots = sorted({posixpath.dirname(p) for p in files if re.search(r'(?:^|/)style\.css$', p)
                           and re.search(r'(?i)Theme Name\s*:', files[p])}) or sorted(
         {posixpath.dirname(p) for p in files if re.search(r'(?:^|/)(?:index\.php|theme\.json)$', p)})
     for theme in theme_roots or ['']:
         prefix = theme + '/' if theme else ''
-        names = {PurePosixPath(p).stem: p for p in files if p.startswith(prefix) and posixpath.dirname(p) == theme and p.endswith('.php')}
-        names.update({PurePosixPath(p).stem: p for p in files if p.startswith(prefix + 'templates/') and p.endswith('.html')})
-        home = names.get('front-page') or names.get('home') or names.get('index')
-        if home:
-            rows.append(route_row_record('/', home, 'wordpress-template-hierarchy'))
-        if names.get('front-page') and names.get('home'):
-            rows.append(route_row_record('/blog', names['home'], 'wordpress-template-hierarchy'))
+        names = _theme_templates(files, theme)
+        variants = custom_templates(files.get(prefix + 'theme.json'))
+        if not names.get('front-page'):
+            home = names.get('home') or names.get('index')
+            if home:
+                rows.append(route_row_record('/', home, 'wordpress-template-hierarchy'))
+        elif names.get('home') and not context.posts_page_slug:
+            # A static front page without a declared posts page: WordPress's conventional blog page.
+            context = replace(context, posts_page_slug='blog')
         for stem, path in sorted(names.items()):
-            rule = first_matching_rule(WORDPRESS_TEMPLATE_RULES_IN_PRIORITY_ORDER, stem)
-            if rule:
-                rows.append(rule.result(stem, path))
+            if stem == 'home' and not names.get('front-page'):
+                continue
+            url, kind = template_url(stem, context, variants)
+            if kind == 'variant':
+                rows.append(route_row_record(url or '/:page', path, 'wordpress-template-hierarchy', kind='variant',
+                                             template_variant=stem))
+            elif kind == 'note':
+                rows.append(route_row_record('/:filter', path, 'wordpress-template-hierarchy', kind='note',
+                                             note='product attribute archive: rendered as ?filter_<attr>= on the shop, not a URL'))
+            elif url:
+                rows.append(route_row_record(url, path, 'wordpress-template-hierarchy', kind=kind))
         if not names.get('single') and not names.get('singular') and names.get('index'):
             rows.append(route_row_record('/:post', names['index'], 'wordpress-template-hierarchy', fallback=True))
         if not names.get('page') and not names.get('singular') and names.get('index'):
             rows.append(route_row_record('/:page', names['index'], 'wordpress-template-hierarchy', fallback=True))
     return rows
+
+
+def _merge_declared_pages(rows, declared):
+    """Declared pages (agency.config.json) not already a template row; a matching template row is marked concrete."""
+    by_url = {row['url']: row for row in rows if not row['is_dynamic'] and row['kind'] in {'page', 'archive'}}
+    fresh = []
+    for item in declared:
+        existing = by_url.get(item['url'])
+        if existing is not None:
+            existing.update(instance_status='concrete', declared_in=item['declared_in'], title=item['title'])
+        else:
+            fresh.append(item)
+    return fresh
+
+
+def wordpress_site_routes(files, paths=None):
+    """(rows, theme roots) for a WordPress site over the whole repository.
+
+    Theme roots are discovered repo-wide (wordpress_theme_discovery): a theme kept outside the Bedrock root and
+    bind-mounted by compose is still the active one. Rows carry repo-relative template paths: the active theme's
+    template hierarchy, agency.config.json `site.pages` instances and plugin / theme PHP registrations."""
+    themes = wordpress_theme_roots(files, paths)
+    active = [t for t in themes if t['active']] or themes[:1]
+    context = permalink_context(files)
+    rows, roots = [], []
+    for theme in active:
+        root = theme['root']
+        prefix = root + '/' if root else ''
+        sub = {p[len(prefix):]: t for p, t in files.items() if p.startswith(prefix)} if prefix else files
+        for item in wordpress_routes(sub, context):
+            rows.append({**item, 'template': prefix + item['template'] if item.get('template') else item.get('template'),
+                         'theme_root': root})
+        templates = {stem: prefix + path for stem, path in _theme_templates(sub, '').items()}
+        rows += _merge_declared_pages(rows, wordpress_declared_pages(files, root, templates))
+        rows += wordpress_plugin_routes(files, root)
+        roots.append(root)
+    if not active:
+        rows = wordpress_routes(files, context) + wordpress_declared_pages(files) + wordpress_plugin_routes(files)
+    return rows, roots
 
 
 def ghost_routes(files):

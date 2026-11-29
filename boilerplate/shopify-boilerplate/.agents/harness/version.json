@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "minimum_python": "3.10",
   "supported_os": [
     "macOS",
@@ -90,7 +90,10 @@
     "tests/test_cli.py",
     "tests/test_review_regressions.py",
     "exemplars.json",
-    "test_exemplars.py"
+    "test_exemplars.py",
+    "seo.py",
+    "test_seo.py",
+    "templates/seo-thresholds.example.json"
   ],
   "theme_baseline_sha256": "575322e1efaceb2420b3f9eec959975c7d2c9e61782bf791dea38f78e601b074",
   "starter_baseline_sha256": null

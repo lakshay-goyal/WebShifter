@@ -69,6 +69,8 @@ def main(argv=None):
     parser.add_argument('--fixture', action='append')
     parser.add_argument('--repeats', type=int, default=3)
     parser.add_argument('--json', type=Path)
+    parser.add_argument('--max-seconds', type=float, default=None,
+                        help='exit non-zero when any fixture (snapshot + manifest + model) exceeds this many seconds')
     args = parser.parse_args(argv)
     rows = []
     with scorer.hermetic(True):
@@ -87,6 +89,11 @@ def main(argv=None):
     payload = {'model_calls': 0, 'network_requests': 0, 'repeats': args.repeats, 'fixtures': rows}
     if args.json:
         args.json.write_text(json.dumps(payload, indent=2) + '\n')
+    if args.max_seconds is not None:
+        slow = [row['fixture'] for row in rows if 'ms' in row and sum(row['ms'].values()) / 1000 > args.max_seconds]
+        if slow:
+            print(f"over --max-seconds {args.max_seconds}: {', '.join(slow)}")
+            return 1
     return 0
 
 

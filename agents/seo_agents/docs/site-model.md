@@ -1,7 +1,7 @@
 # Site model contract (`seo-site-model/1.0`) and sharded exploration output (`seo-exploration/2.0`)
 
-Written to `seo_reports/site_model/` by `site_model.explore_site()` (also via
-`run_codebase_exploration()` in `codebase_exploration/codebase_exploration_workflow.py` and the PR flow). Designed for an SEO execution agent that must act
+Written to `context/seo/site_model/` by `site_model.explore_site()` (also via
+`run_codebase_exploration()` in `codebase_exploration/codebase_exploration_workflow.py` and `seo-agents local`). Designed for an SEO execution agent that must act
 from JSON alone: plan from `index.json`, read `site.json` once, load one
 `pages/<id>.json` at a time.
 
@@ -97,7 +97,7 @@ declared once, in `src/seo_agents/shared/exploration_contract/page_field_record.
   http→https redirects; each is `{value, method: "raw@<host>", status: measured|failed|not-run}`.
 - Unresolvable items stay explicit (`candidates`, `limitations`, `gap_workers.unresolved`).
 
-## Sharded exploration output (`seo-exploration/2.0`, `seo_reports/exploration/`)
+## Sharded exploration output (`seo-exploration/2.0`, `context/seo/exploration/`)
 
 Written next to `site_model/` by `output.write_exploration(model, dir)` (load with
 `output.load_exploration(dir, include=[...])`). The site_model files stay for back-compat;

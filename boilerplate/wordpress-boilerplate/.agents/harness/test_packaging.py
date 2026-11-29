@@ -10,6 +10,26 @@ def load(name):
     spec=importlib.util.spec_from_file_location(name,HERE/(name+'.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 
 class PackagingTests(unittest.TestCase):
+    def test_codex_runner_writes_an_idempotent_agents_md_block(self):
+        install=load('install_skills')
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for name in ['ecom-test','seo-audit','seo-fix']:
+                (root/'.agents/skills'/name).mkdir(parents=True);(root/'.agents/skills'/name/'SKILL.md').write_text('---\nname: '+name+'\n---\n')
+            (root/'.agents/harness').mkdir();(root/'AGENTS.md').write_text('# Agents\n\nKeep me.\n')
+            self.assertEqual(install.install(root,'codex',check=True),3)
+            self.assertEqual((root/'AGENTS.md').read_text(),'# Agents\n\nKeep me.\n')
+            self.assertEqual(install.install(root,'codex'),3)
+            first=(root/'AGENTS.md').read_text()
+            self.assertTrue(first.startswith('# Agents\n\nKeep me.\n'))
+            self.assertEqual(first.count(install.BEGIN),1)
+            self.assertIn('`seo-audit`',first);self.assertIn('`seo-fix`',first)
+            self.assertEqual(install.install(root,'codex'),3)
+            self.assertEqual((root/'AGENTS.md').read_text(),first)
+            self.assertEqual(install.install(root,'all'),9)
+            self.assertTrue((root/'.claude/skills/seo-audit/SKILL.md').is_file());self.assertTrue((root/'.opencode/skills/seo-fix/SKILL.md').is_file())
+            self.assertEqual((root/'AGENTS.md').read_text(),first)
+
     def test_runner_links_resolve_and_preserve_existing(self):
         install=load('install_skills')
         with tempfile.TemporaryDirectory() as d:

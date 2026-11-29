@@ -233,7 +233,7 @@ class ExplorationShardBuilder:
                 ids.append(lid)
                 record = by_key.get(lid)
                 if record is None:
-                    record = {'link_id': lid, 'href': link.get('href'), 'resolved': link.get('resolved') if link.get('resolved') != link.get('href') else None,
+                    record = {'link_id': lid, 'href': link.get('href'), 'href_flags': link.get('href_flags') or [], 'resolved': link.get('resolved') if link.get('resolved') != link.get('href') else None,
                               'anchor': link.get('anchor'), 'kind': self.link_kind(link), 'rel': link.get('rel'), 'target': link.get('target'),
                               'status': link.get('status'), 'state': link.get('state'), 'redirect_chain': link.get('redirect_chain'), 'section': link.get('section'),
                               'in_main': link.get('in_main'), 'in_chrome': link.get('in_chrome'), 'href_edit': self.edit(edit), 'anchor_edit': self.edit(link.get('anchor_edit')),
@@ -242,7 +242,12 @@ class ExplorationShardBuilder:
                 if self.rid[page['id']] not in record['used_on']:
                     record['used_on'].append(self.rid[page['id']])
             page_ids[page['id']] = list(dict.fromkeys(ids))
-        return {'schema': EXPLORATION_SCHEMA_VERSION, 'links': list(by_key.values())}, page_ids
+        inbound = {self.rid[page['id']]: {'url': page['url'], 'in_count': page['links'].get('in_count'),
+                                          'template_in_count': page['links'].get('template_in_count'),
+                                          'from': [{k: row.get(k) for k in ('from', 'to', 'anchor', 'section', 'via')}
+                                                   for row in page['links'].get('in') or []]}
+                   for page in self.pages if page['links'].get('in')}
+        return {'schema': EXPLORATION_SCHEMA_VERSION, 'links': list(by_key.values()), 'inbound': inbound}, page_ids
 
     # ------------------------------------------------------------ routes.json, pages/<route_id>.json
     def routes(self):
@@ -259,7 +264,11 @@ class ExplorationShardBuilder:
                          'discovered_by': page.get('discovered_by'), 'render': render, 'head_scope': page.get('head_scope'),
                          'lens': page.get('lens'), 'http_status': (page.get('http') or {}).get('http_status'),
                          'click_depth': page['links'].get('click_depth'), 'in_count': page['links'].get('in_count'),
-                         'orphan': page['links'].get('orphan_candidate') or None, 'file': 'pages/' + self.rid[page['id']] + '.json'})
+                         'orphan': page['links'].get('orphan_candidate') or None,
+                         **({'raw_urls': [r['url'] for r in page['raw_urls']]} if len(page.get('raw_urls') or ()) > 1 else {}),
+                         **({'url_flags': page['url_flags']} if page.get('url_flags') else {}),
+                         **({'instances': [r['url'] for r in page['instances']][:20], 'instance_count': page.get('instance_count'),
+                             'instances_capped': bool(page.get('instances_capped'))} if page.get('instances') else {}), 'file': 'pages/' + self.rid[page['id']] + '.json'})
         return {'schema': EXPLORATION_SCHEMA_VERSION, 'routes': rows}
 
     def page(self, page, link_ids, image_ids):

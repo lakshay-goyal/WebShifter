@@ -1,4 +1,6 @@
-"""Check 17 (deterministic): hreflang annotations and the <html lang> value.
+"""Check 14 (deterministic): hreflang annotations and the <html lang> value. Runs only where it matters
+(HreflangI18nCheck.applies): more than one locale (site_locales) or market (site_markets), or a page that declares
+hreflang.
 
 Missing <html lang> is owned by `technical` (technical.lang); this check validates values and consistency.
 """
@@ -218,6 +220,38 @@ def lang_findings(ctx, mine, advice, changes, data):
                                  f'("{code}").', evidence={'html_lang': lang, 'hreflang': code}))
 
 
+LOCALE_PATH_PREFIX = re.compile(r'^/([a-z]{2})(?:-([a-z]{2}))?(?:/|$)', re.I)  # /fr/..., /en-ca/...
+LOCALE_PREFIX_LANGUAGES = set(ISO3_TO_1.values()) | {'nb', 'ro', 'hu', 'bg', 'hr', 'sk', 'sl', 'lt', 'lv', 'et', 'ms'}
+
+
+def site_locales(ctx):
+    """The locales the site serves: this page's hreflang codes (x-default aside), locale path prefixes of the site
+    pages (/fr/, /en-ca/; unprefixed pages count as the default locale) and an `i18n.locales` list when exploration
+    recorded one."""
+    locales = {str(e.get('hreflang') or '').strip().lower() for e in (ctx.get('head') or {}).get('hreflang') or []
+               if isinstance(e, dict) and str(e.get('hreflang') or '').strip().lower() not in ('', 'x-default')}
+    pages = ctx.get('site_pages') if isinstance(ctx.get('site_pages'), dict) else {}
+    prefixed, unprefixed = set(), False
+    for url in pages:
+        match = LOCALE_PATH_PREFIX.match(url) if isinstance(url, str) else None
+        if match and match.group(1).lower() in LOCALE_PREFIX_LANGUAGES:
+            prefixed.add(match.group(0).strip('/').lower())
+        elif isinstance(url, str):
+            unprefixed = True
+    locales |= prefixed | ({'default'} if prefixed and unprefixed else set())
+    site = ctx.get('site') if isinstance(ctx.get('site'), dict) else {}
+    i18n = site.get('i18n') if isinstance(site.get('i18n'), dict) else {}
+    return locales | {str(l).lower() for l in i18n.get('locales') or [] if l}
+
+
+def site_markets(ctx):
+    """The country codes of Shopify `localization.availableCountries` when exploration recorded them."""
+    site = ctx.get('site') if isinstance(ctx.get('site'), dict) else {}
+    localization = site.get('localization') if isinstance(site.get('localization'), dict) else {}
+    countries = localization.get('availableCountries') or localization.get('available_countries') or []
+    return {str((c.get('isoCode') if isinstance(c, dict) else c) or '').lower() for c in countries if c} - {''}
+
+
 def check_hreflang_i18n(ctx, prior=None, writer=None):
     ctx = PageContext.of(ctx, prior)
     changes, advice, data = [], [], {}
@@ -234,6 +268,11 @@ class HreflangI18nCheck(BaseSeoCheck):
     seo_category = 'technical'
     uses_model = False
     depends_on = ()
+
+    def applies(self, ctx):
+        """Multi-market sites only (more than one locale), or a page that declares hreflang (its codes are checked)."""
+        ctx = PageContext.of(ctx)
+        return len(site_locales(ctx)) > 1 or len(site_markets(ctx)) > 1 or bool((ctx.get('head') or {}).get('hreflang'))
 
     def run(self, ctx, prior, writer):
         return check_hreflang_i18n(ctx, prior or {}, writer)

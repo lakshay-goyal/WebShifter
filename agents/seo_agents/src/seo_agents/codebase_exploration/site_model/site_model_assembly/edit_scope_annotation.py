@@ -92,6 +92,13 @@ def edit_key(edit):
     return (edit.get('file'), edit.get('line'), edit.get('pointer'), edit.get('i18n_key'))
 
 
+def repeat_key(page, pointer, edit):
+    """Same source span rendered again for the same kind of item on one page (a loop): a link and the paragraph that
+    wraps it share a line but are not repeats, nor are two different links on one line."""
+    collection = '/'.join(seg for seg in pointer.split('/') if not seg.isdigit())
+    return page['id'], collection, edit_key(edit), edit.get('col')
+
+
 def annotate_scope(pages, fingerprint=None):
     """scope + shared_by (+ template_n) on every EDIT, and head_scope per page.
 
@@ -101,13 +108,13 @@ def annotate_scope(pages, fingerprint=None):
     fingerprint = fingerprint or {}
     sharing, per_page_count = {}, Counter()
     for page in pages:
-        for _, item, _, key in page_edits(page):
+        for pointer, item, _, key in page_edits(page):
             edit = item.get(key)
             if isinstance(edit, dict) and edit.get('file'):
                 k = edit_key(edit)
                 sharing.setdefault(k, set()).add(page['id'])
                 if key in {'edit'}:
-                    per_page_count[(page['id'], k)] += 1
+                    per_page_count[repeat_key(page, pointer, edit)] += 1
     shell_cache = {}
     for page in pages:
         for pointer, item, _, key in page_edits(page):
@@ -120,7 +127,7 @@ def annotate_scope(pages, fingerprint=None):
                 shell_cache[file] = renders_on_every_route(file, pages, fingerprint)
             shared = sorted(sharing.get(k, {page['id']}) | {p for p in edit.get('used_by_pages') or [] if isinstance(p, str)})
             edit['shared_by'] = shared
-            repeats = per_page_count[(page['id'], k)]
+            repeats = per_page_count[repeat_key(page, pointer, edit)] if key == 'edit' else per_page_count[repeat_key(page, pointer.rsplit('/', 1)[0], edit)]
             rule = first_matching_rule(EDIT_SCOPE_RULES_IN_PRIORITY_ORDER, edit, page, shared, repeats, shell_cache[file])
             if rule:
                 rule.record_details(edit, repeats)

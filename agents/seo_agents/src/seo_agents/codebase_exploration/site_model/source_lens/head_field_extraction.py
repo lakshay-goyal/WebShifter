@@ -111,7 +111,7 @@ def head_fields(ctx, page, resolver, elements, in_head, front):
         source = ctx.files.get(file, '')
         for api, obj, offset in metadata_objects(file, source, ctx._meta_cache):
             rank = 2 if file in resolver.page_files else 1
-            apply_metadata(api, obj, offset, file, rank, offer, template_obj, head)
+            apply_metadata(api, obj, offset, file, rank, offer, template_obj, head, ctx)
     if 'title' in best and template_obj.get('template') and best['title'][0] == 2 and best['title'][1]['value']:
         rank, value = best['title']
         pattern, source_edit = template_obj['template']

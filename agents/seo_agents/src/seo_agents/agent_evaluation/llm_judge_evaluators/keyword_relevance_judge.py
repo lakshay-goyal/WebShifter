@@ -36,6 +36,7 @@ KEYWORD_LIST_KEYS = ('primary', 'secondary', 'questions', 'conversational', 'sho
 
 class KeywordRelevanceJudge(BaseLlmJudgeEvaluator):
     name = 'keyword_relevance_judge'
+    optional = True                 # SEO_EVAL_OPTIONAL_JUDGES=1
     rubric_name = 'keyword-relevance'
     category = EvaluationCategory.OUTPUT_QUALITY
     stage = 'keywords'

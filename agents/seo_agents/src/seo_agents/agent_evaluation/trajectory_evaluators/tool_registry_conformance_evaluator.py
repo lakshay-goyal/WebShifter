@@ -41,6 +41,7 @@ SUGGESTION_BY_PROBLEM = {
 
 class ToolRegistryConformanceEvaluator(BaseEvaluator):
     name = 'tool_registry_conformance'
+    modes = ('github',)             # local runs: the host agent owns the tool loop, --skip reorders the nodes
     category = EvaluationCategory.TOOL_USE
     description = ('Every tool call used a tool known to TOOL_CLASSES, and one that AGENT_TOOLS declares for the '
                    'workflow node that called it.')

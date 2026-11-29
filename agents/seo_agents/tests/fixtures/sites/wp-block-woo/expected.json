@@ -1,0 +1,67 @@
+{
+  "framework": "wordpress-block-theme",
+  "pages": [
+    {
+      "url": "/",
+      "template": "wordpress/themes/agency-block-theme/templates/front-page.html"
+    },
+    {
+      "url": "/journal",
+      "template": "wordpress/themes/agency-block-theme/templates/home.html"
+    },
+    {
+      "url": "/:page",
+      "template": "wordpress/themes/agency-block-theme/templates/page.html"
+    },
+    {
+      "url": "/:post",
+      "template": "wordpress/themes/agency-block-theme/templates/single.html"
+    },
+    {
+      "url": "/shop",
+      "template": "wordpress/themes/agency-block-theme/templates/archive-product.html"
+    },
+    {
+      "url": "/product/:slug",
+      "template": "wordpress/themes/agency-block-theme/templates/single-product.html"
+    },
+    {
+      "url": "/product-category/:slug",
+      "template": "wordpress/themes/agency-block-theme/templates/taxonomy-product_cat.html"
+    },
+    {
+      "url": "/product-tag/:slug",
+      "template": "wordpress/themes/agency-block-theme/templates/taxonomy-product_tag.html"
+    },
+    {
+      "url": "/cart",
+      "template": "wordpress/themes/agency-block-theme/templates/page-cart.html"
+    },
+    {
+      "url": "/checkout",
+      "template": "wordpress/themes/agency-block-theme/templates/page-checkout.html"
+    },
+    {
+      "url": "/my-account",
+      "template": "wordpress/themes/agency-block-theme/templates/page-my-account.html"
+    },
+    {
+      "url": "/collections",
+      "template": "wordpress/themes/agency-block-theme/templates/page.html"
+    },
+    {
+      "url": "/wishlist",
+      "template": "wordpress/themes/agency-block-theme/templates/page.html"
+    },
+    {
+      "url": "/privacy-policy",
+      "template": "wordpress/themes/agency-block-theme/templates/page.html"
+    }
+  ],
+  "excluded_urls": [
+    "/full-width",
+    "/product-search-results",
+    "/context/design/previews/approval-board",
+    "/agency_submission"
+  ]
+}

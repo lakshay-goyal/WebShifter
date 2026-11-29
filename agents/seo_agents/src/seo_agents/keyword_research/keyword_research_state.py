@@ -42,8 +42,10 @@ class KeywordResearchState(TypedDict, total=False):
     own_domain: str
     site_packet: dict
     business: Any
+    business_pending: str | None   # harness task id of the unanswered business profile (page loops wait for it)
     providers: list
     warnings: list
+    metrics_unavailable_reason: str | None
     jev_mode: str
     competitors: Annotated[dict, merge_dicts]    # page_id -> {'urls', 'keywords', 'errors'}
     page_results: Annotated[dict, merge_dicts]   # page_id -> {'records', 'iterations', 'stop_reason', 'status', ...}
@@ -71,11 +73,18 @@ class PageLoopState(TypedDict, total=False):
     records: list               # every KeywordRecord of this page so far
     fresh_accepts: list         # keywords accepted in the last iteration (next expansion seeds)
     errors: list
+    pending_task: str | None    # harness task id of this iteration's unanswered ideation (the loop stops for it)
     stop_reason: str
+
+
+HARNESS_PENDING_STOP = 'harness_pending'
 
 
 def stop_reason(state):
     """None while the page loop should continue, else why it stops."""
+    if state.get('pending_task'):
+        # Iteration N+1 would be generated without iteration N's feedback: wait for the harness answer instead.
+        return HARNESS_PENDING_STOP
     targets = state['targets']
     if not any(needs_for(targets, state.get('records') or []).values()):
         return 'quota_met'
@@ -88,3 +97,9 @@ def stop_reason(state):
 
 def should_continue(state):
     return 'finish' if stop_reason(state) else 'generate'
+
+
+def after_generate(state):
+    """Edge leaving 'generate': straight to 'finish' while the ideation answer is a pending harness task (judging
+    the pool alone now would only create judge tasks for a batch that changes once the answer arrives)."""
+    return 'finish' if state.get('pending_task') else 'expand'

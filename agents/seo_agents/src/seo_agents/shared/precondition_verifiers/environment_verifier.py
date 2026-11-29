@@ -1,11 +1,8 @@
-"""Environment checks: required variables and credentials are set, numeric settings are in range, and env entries
-can be passed to `docker exec --env-file`."""
+"""Environment checks: required variables and credentials are set and numeric settings are in range."""
 
 from seo_agents.shared.errors.exceptions import ConfigurationError, InvalidInputError
 from seo_agents.utils.config import setting_text
 from seo_agents.utils.env_config import CREDENTIAL_ENV_NAMES, credential_value
-
-GITHUB_TOKEN_MISSING = "Set GITHUB_TOKEN in .env first (classic PAT with the `repo` scope)."
 
 
 def credential_or_setting_text(name):
@@ -73,13 +70,3 @@ class EnvironmentVerifier:
         if not available:
             raise error(provider + ': credentials not configured')
 
-    def github_token(self):
-        """GITHUB_TOKEN (needed to fork, push and open the reports PR)."""
-        return self.require("GITHUB_TOKEN", GITHUB_TOKEN_MISSING)
-
-    def verify_env_file_entries(self, env):
-        """Every KEY=VALUE line must survive an --env-file: no empty key, no '=' in a key, no newline in a value."""
-        for key, value in env.items():
-            value = "" if value is None else str(value)
-            if "\n" in value or "\r" in value or "=" in key or not key:
-                raise InvalidInputError("environment entry cannot be passed through --env-file: " + repr(key))

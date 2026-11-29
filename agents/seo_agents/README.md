@@ -4,7 +4,8 @@ Explores any website repository — Next/Nuxt/SvelteKit/Astro/Remix/Gatsby, Reac
 Svelte/Angular SPAs, Shopify themes, WordPress themes, Hugo/Jekyll/Eleventy, Django,
 Flask, Laravel, Rails, Express, ASP.NET Razor, Ghost or plain HTML — and produces one
 edit-ready JSON model of the site for an SEO execution agent. Every value carries where
-it came from and exactly where to change it. A reports PR is opened through the sandbox.
+it came from and exactly where to change it. It runs locally on the client checkout and writes its reports to
+`<client>/context/seo/`.
 
 Design: [`docs/seo-agents-analysis.html`](docs/seo-agents-analysis.html). Output contract:
 [`docs/site-model.md`](docs/site-model.md). Run log, Langfuse traces and evaluations of a run:
@@ -16,19 +17,16 @@ Folders are named after the pipeline step they implement, and are listed here in
 
 ```
 src/seo_agents/
-├── main.py                         HOST: `seo-agents <github-url>` -> verify input -> start Docker sandbox -> run 2 phases
-├── docker_sandbox/                 steps 0-2: the isolated container the whole run happens in
-│   ├── command_runners/            CommandRunner interface + CommandRunnerFactory ('docker' | 'local')
-│   ├── host_side_sandbox_runner.py         HostSideSandboxRunner: copy sources in, run analyze + publish phases
-│   ├── container_runtime_provisioner.py    pip / Playwright / Lighthouse inside the container
-│   ├── container_phase_entrypoint.py       runs INSIDE the container: analyze | publish | all
-│   ├── git_repository_cloner.py            step 1: GitRepositoryCloner (fresh clone + commit SHA)
-│   └── repository_dependency_installer.py  step 2: npm / pnpm / yarn / bun install (only with --build)
-├── seo_pipeline/                   the 8 in-container steps, one method each (read this first)
-│   ├── seo_pipeline_orchestrator.py        SeoPipelineOrchestrator: clone -> install -> explore -> keywords -> optimize -> offpage -> bundle -> evaluate
-│   ├── seo_pipeline_state.py               SeoPipelineState: what each step reads and writes
-│   └── seo_stage_workflow_factory.py       SeoStageWorkflowFactory: builds every step's workflow (swap it in tests)
-├── codebase_exploration/           step 3: CodebaseExplorationWorkflow -> seo_reports/{repo_context.json, site_model/, exploration/}
+├── main.py                         CLI: `seo-agents local | fix | doctor | tasks` (composition root, exit codes)
+├── seo_pipeline/                   the local pipeline, one method per step (read this first)
+│   ├── seo_pipeline_orchestrator.py        SeoPipelineOrchestrator: prepare -> install -> explore -> keywords -> onpage -> offpage -> evaluate
+│   ├── seo_pipeline_state.py               SeoPipelineState: what each step reads and writes; ALL_STAGES / DEFAULT_STAGES
+│   ├── seo_stage_workflow_factory.py       SeoStageWorkflowFactory: builds every step's workflow (swap it in tests)
+│   ├── local_checkout.py                   prepare: resolve the client path, git commit / branch / dirty (nothing cloned)
+│   ├── repository_dependency_installer.py  install: npm / pnpm / yarn / bun install on this machine (only with --build)
+│   ├── harness_status.py                   pending harness tasks: the router stops after a stage when any are open
+│   └── run_manifest.py                     write context/seo/manifest.json + summary.md after the last step
+├── codebase_exploration/           explore: CodebaseExplorationWorkflow -> context/seo/{repo_context.json, site_model/, exploration/}
 │   ├── seo_signal_collectors/      17 deterministic collectors grouped by SEO area + SeoSignalCollectorFactory
 │   │   ├── site_inventory_signals/ project profile, routes
 │   │   ├── on_page_seo_signals/    page inventory, source keyword candidates, structured data
@@ -38,17 +36,16 @@ src/seo_agents/
 │   ├── live_site_measurement/      build + serve the site, render pages, Lighthouse, link checks, live probes
 │   ├── site_model/                 page-centric model: URL manifest, source lens, served-value attribution
 │   ├── llm_gap_resolution/         LlmGapResolver: small-model tasks for what code could not resolve
-│   ├── exploration_report_writers/ write repo_context.json, site_model/, sharded exploration/
-│   └── deprecated_llm_category_extractors/  old opt-in LLM pipeline (SEO_RUN_LLM_AGENTS=1)
-├── exploration_report_reader/      read side of seo_reports/ used by steps 4 and 5 (loader, per-page context)
-├── keyword_research/               step 4: KeywordResearchWorkflow -> seo_reports/keywords/
+│   └── exploration_report_writers/ write repo_context.json, site_model/, sharded exploration/
+├── exploration_report_reader/      read side of context/seo/ used by keywords and onpage (loader, per-page context)
+├── keyword_research/               keywords: KeywordResearchWorkflow -> context/seo/keywords/
 │   ├── keyword_research_component_factory.py   default toolkit / generator / judge
 │   ├── keyword_data_collection/    KeywordDataProviderFactory + KeywordDataAggregator (DataForSEO, Ads, GSC, Trends, autocomplete)
 │   ├── keyword_candidate_generation/  LLM proposes keywords (business profile, candidates)
 │   ├── keyword_evaluation/         hard gates -> Jev judgments -> decision table -> composite score
 │   ├── keyword_page_assignment/    KeywordToPageAssigner: one primary per page, no cannibalization, clusters
 │   └── keyword_report_output/      KeywordReportWriter: CSV + keyword_map.json
-├── seo_optimization/               step 5: SeoOptimizationWorkflow -> seo_reports/onpage/ (proposals, never edits)
+├── seo_optimization/               onpage: SeoOptimizationWorkflow -> context/seo/onpage/ (proposals, never edits)
 │   ├── seo_check_framework/        BaseSeoCheck + SeoCheckFactory (21 checks, fixed run order)
 │   ├── on_page_seo_checks/         10 content checks: intent, keyword placement, page plan, headings, alts, ...
 │   ├── technical_seo_checks/       9 technical checks: indexability, crawlability, hreflang, security, performance, ...
@@ -56,9 +53,9 @@ src/seo_agents/
 │   ├── change_proposals/           change schema, site-wide changes, expected-page preview
 │   ├── llm_content_writer/  content_validation/  json_ld_structured_data/   building blocks the checks use
 │   ├── new_article_generation/     competitor research + new blog articles
-│   └── optimization_report_output/ write seo_reports/onpage/ (+ optional git publish)
-├── off_page_seo/                   step 6: OffPageSeoWorkflow -> seo_reports/offpage/ (opportunities, drafts, ledger; never sends)
-│   ├── site_intelligence/          client profile from seo_reports/, business / search / link-profile competitors
+│   └── optimization_report_output/ write context/seo/onpage/
+├── off_page_seo/                   offpage (opt-in): OffPageSeoWorkflow -> context/seo/offpage/ (opportunities, drafts, ledger; never sends)
+│   ├── site_intelligence/          client profile from context/seo/, business / search / link-profile competitors
 │   ├── opportunity_discovery/      9 strategies: competitor gap, resource pages, broken links, unlinked mentions, digital PR,
 │   │                               guest contributions, partnerships, business citations, community distribution
 │   ├── publisher_inspection/       HTML parsing + observed publisher signals (editorial, transparency, spam footprints)
@@ -67,30 +64,34 @@ src/seo_agents/
 │   ├── outreach_ledger/            JSON ledger + state machine, execution gate (approval, opt-out, cooldown), senders
 │   ├── backlink_monitoring/        live link verification: present, rel, noindex, canonical, changed, lost
 │   └── performance_measurement/    funnel, verified links, GA4 referrals, Search Console before/after (correlation only)
-├── report_publishing/              step 7 + publish phase: report bundle, commit budget, PR body, GitHub PR
-├── agent_evaluation/               step 8: evaluate the run -> <run folder>/evaluation/ (never part of the PR)
+├── seo_reporting/                  the speed report under context/seo/performance/
+├── seo_fix/                        `seo-agents fix`: apply approved changes on a new seo/enhancement-* branch (never commits)
+├── agent_evaluation/               evaluate: evaluators + LLM judge -> context/seo/runs/<ts>-<run_id>/evaluation/
 │   ├── agent_run_record/           AgentRunRecord: the run as evaluators see it; loader; SyntheticRunBuilder for tests
 │   ├── evaluation_framework/       BaseEvaluator, EvaluatorFactory, EvaluationRunner
 │   ├── trajectory_evaluators/      deterministic evaluators over the run LOG (steps, nodes, tools, model calls, cost, safety)
-│   ├── report_output_evaluators/   deterministic evaluators over the REPORTS (integrity, constraints, consistency)
+│   ├── report_output_evaluators/   deterministic evaluators over the REPORTS (constraints, consistency, secret/path leaks)
 │   ├── llm_judge/                  LlmJudge, rubrics, evidence packets, AgentPerformanceAdvisor (improvement plan)
 │   ├── llm_judge_evaluators/       evaluators that ask the judge (relevance, quality, faithfulness, trajectory)
 │   └── evaluation_report_output/   evaluation_report.json + .md
 ├── agent_observability/            AgentRunObservability: start / end the logging of one run; ToolCallInstrumentor
-├── external_service_clients/       adapters: openrouter_llm/, keyword_data_apis/, typesafe_jev/, off_page_data_apis/,
+├── external_service_clients/       adapters: llm_providers/ (harness, claude_cli, codex_cli, openrouter selection + task files),
+│                                   openrouter_llm/, keyword_data_apis/, typesafe_jev/, web_performance_apis/, off_page_data_apis/,
 │                                   langfuse_tracing/ (self-hosted Langfuse: trace sink + score publisher)
 ├── utils/                          settings, read by every layer (imports nothing from seo_agents)
 │   ├── config.py                   every non-credential setting with its value + readers (setting_text, setting_int, ...)
-│   └── env_config.py               the credentials from .env (one accessor each, read at call time) + .env loading
+│   ├── env_config.py               the credentials (one accessor each, read at call time) + .env loading
+│   └── provider_status.py          the `seo-agents doctor` provider table
 └── shared/                         bottom layer used by everything
     ├── config/                     model per agent, tool registry, prompts/, signal_profiles/
+    ├── command_runner/             CommandRunner + LocalShellCommandRunner (timeouts, process-group kill, output cap, safe env)
     ├── errors/                     exception types, exit codes, error reporting helpers
-    ├── precondition_verifiers/     GitHub / environment / input checks (run before work starts)
+    ├── precondition_verifiers/     environment / input checks (run before work starts)
     ├── observability/              structured run log: AgentRunEvent, AgentRunLogger, sinks, SecretRedactor
-    ├── exploration_contract/       the seo_reports/ contract both sides import: page field records (value, method,
+    ├── exploration_contract/       the context/seo/ contract both sides import: page field records (value, method,
     │                               edit, confidence) + edit kinds; exploration signals (collector results, site.json summary)
-    └── workflow_support/           step logger, LangGraph state reducers, ordered rule chain helper, UTC timestamps,
-                                    on-disk JSON cache, www-less host names
+    └── workflow_support/           OutputLayout (context/seo/ paths), step logger, LangGraph state reducers, ordered rule
+                                    chain helper, UTC timestamps, on-disk JSON cache, www-less host names
 ```
 
 Off-page SEO: signals about the client are collected during exploration (`off_page_seo_signals/`); step 6
@@ -114,11 +115,11 @@ finds and judges external link opportunities, prepares approval-gated outreach a
 
 | Pattern | Where |
 | --- | --- |
-| Factory (pick a class by key) | `CommandRunnerFactory`, `SeoStageWorkflowFactory`, `SeoSignalCollectorFactory`, `SeoCheckFactory`, `KeywordResearchComponentFactory`, `KeywordDataProviderFactory`, `SeoOptimizationNodeFactory`, `ChatModelFactory` |
+| Factory (pick a class by key) | `SeoStageWorkflowFactory`, `SeoSignalCollectorFactory`, `SeoCheckFactory`, `KeywordResearchComponentFactory`, `KeywordDataProviderFactory`, `SeoOptimizationNodeFactory`, `ChatModelFactory` |
 | Template method / base class | `BaseSeoSignalCollector`, `BaseSeoCheck`, `CommandRunner`, `ValidatedSkillWriter` |
 | Dependency injection | orchestrator gets the stage factory; workflows get their collectors / checks / components via the constructor |
-| Single responsibility | one step per orchestrator method; PR publishing split into planner, body renderer, path scrubber, publisher |
-| Ordered rule chain (Chain of Responsibility) | a priority list of small rule objects (`name`, `matches`, `result` / `apply`) in a `*_RULES_IN_PRIORITY_ORDER` tuple; `first_matching_rule()` (`shared/workflow_support/ordered_rule_chain.py`) returns the first rule that matches: `PREVIEW_SERVER_FLAG_RULES_IN_PRIORITY_ORDER` (preview server flags), `EDIT_SCOPE_RULES_IN_PRIORITY_ORDER`, `WORDPRESS_TEMPLATE_RULES_IN_PRIORITY_ORDER`, `FRAMEWORK_CONFIG_RENDERING_RULES_IN_PRIORITY_ORDER`, `BLOCK_SHAPE_RULES_IN_PRIORITY_ORDER`, `CHARACTER_WIDTH_RULES_IN_PRIORITY_ORDER`, `RECIPE_KEY_RULES_IN_PRIORITY_ORDER`, `HOSTING_RULES_IN_PRIORITY_ORDER`, `ALT_QUALITY_RULES_IN_PRIORITY_ORDER`, `SITE_TYPE_RULES_IN_PRIORITY_ORDER`, `COMMIT_PRIORITY_RULES_IN_PRIORITY_ORDER`, `FILE_PRESENCE_STATE_RULES_IN_PRIORITY_ORDER`; decision tables as row tuples: `REJECT_ROWS` / `REVIEW_ROWS` (keyword accept/reject), `HARD_GATES`, the QA `CHECKLIST_ITEMS` |
+| Single responsibility | one step per orchestrator method; one writer per report folder |
+| Ordered rule chain (Chain of Responsibility) | a priority list of small rule objects (`name`, `matches`, `result` / `apply`) in a `*_RULES_IN_PRIORITY_ORDER` tuple; `first_matching_rule()` (`shared/workflow_support/ordered_rule_chain.py`) returns the first rule that matches: `PREVIEW_SERVER_FLAG_RULES_IN_PRIORITY_ORDER` (preview server flags), `EDIT_SCOPE_RULES_IN_PRIORITY_ORDER`, `WORDPRESS_TEMPLATE_RULES_IN_PRIORITY_ORDER`, `FRAMEWORK_CONFIG_RENDERING_RULES_IN_PRIORITY_ORDER`, `BLOCK_SHAPE_RULES_IN_PRIORITY_ORDER`, `CHARACTER_WIDTH_RULES_IN_PRIORITY_ORDER`, `RECIPE_KEY_RULES_IN_PRIORITY_ORDER`, `HOSTING_RULES_IN_PRIORITY_ORDER`, `ALT_QUALITY_RULES_IN_PRIORITY_ORDER`, `SITE_TYPE_RULES_IN_PRIORITY_ORDER`, `FILE_PRESENCE_STATE_RULES_IN_PRIORITY_ORDER`; decision tables as row tuples: `REJECT_ROWS` / `REVIEW_ROWS` (keyword accept/reject), `HARD_GATES`, the QA `CHECKLIST_ITEMS` |
 
 Naming: classes `PascalCase`, functions / modules / folders `snake_case`, constants `UPPER_SNAKE` (PEP 8).
 Deterministic code is a `*Collector` / `*Builder` / `*Writer` / `*Check`; only model-driven classes are called LLM-something.
@@ -132,40 +133,101 @@ More detail: [overview and capability map](docs/architecture/overview.md),
 
 ## Install and run
 
+Everything runs on this machine, on a checkout the user already has. Nothing is cloned, pushed or opened as a
+review request; reports go to `<client>/context/seo/` and source files change only through `seo-agents fix`.
+
 ```sh
 uv sync                                   # or: pip install -e .
 uv pip install -e '.[render]'             # optional: Playwright for rendered-DOM lenses
-seo-agents https://github.com/<owner>/<repo> [--site-url https://example.com] [--render] [--build] [--llm-agents]
 
-# Local checkout, no clone/PR:
-python -m seo_agents.codebase_exploration /path/to/site [--site-url URL] [--render] [--build]
+# Reproducible run from anywhere (the pinned lock file, no resolution):
+uv run --frozen --project <agency>/agents/seo_agents seo-agents local <client>
+
+seo-agents doctor                         # which providers are active and what is missing
+seo-agents local . [--site-url https://example.com] [--render] [--build] [--llm harness]
+seo-agents fix . --dry-run                # preview the approved changes, then run without --dry-run
 ```
 
-Requires Docker and `GITHUB_TOKEN` (classic PAT, `repo` scope) for the PR flow. Only
-plain `https://github.com/<owner>/<repo>` URLs are accepted (anything else exits with code 2).
-`--render`/`--build` (or `SEO_RENDER=1`/`SEO_BUILD=1`) provision node, Playwright
-Chromium and Lighthouse in the sandbox on a best-effort basis; failures only reduce the
-available lenses, and the reason is recorded.
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `seo-agents local <path>` | Runs the pipeline on a local client folder. `--stages` takes a comma list from `install,explore,keywords,onpage,offpage,evaluate` (default `explore,keywords,onpage,evaluate`); `--llm {harness,claude_cli,codex_cli,openrouter,none}` sets `SEO_LLM_PROVIDER`; `--out DIR`; `--json` prints only the manifest; `--site-url URL` measures a deployed site; `--render` (Playwright + Lighthouse); `--build` adds `install` and runs the client's own install/build scripts on this machine with no sandbox (a notice is printed); `--site-root`, `--all-sites` (monorepos); `--exclude GLOB`, `--include GLOB`, `--no-gitignore` (snapshot scope); `--local-preview`, `--start-preview` (preview server). |
+| `seo-agents fix <path>` | Applies the approved changes in `context/seo/report.json` on a new `seo/enhancement-*` branch and never commits. Options: `--only a,b`, `--allow-dirty`, `--dry-run`, `--no-checks`, `--with-runtime`, `--report PATH`. |
+| `seo-agents doctor [--json]` | Prints the provider table (model provider, keyword data, Jev, PageSpeed, CrUX, Langfuse, plus `python` and `uv.lock` rows). Exits 0 even when credentials are missing. |
+| `seo-agents tasks list\|check\|prune <path>` | Manages harness task files under `context/seo/tasks/` ([protocol](docs/harness-task-protocol.md)). |
+| `seo-agents verdict <id> accept\|reject --reason TEXT [--root PATH]` | Appends the owner's decision on a change to `context/seo/feedback.jsonl`; `--from-fix-run latest` records a fix run's outcomes, `--missed --check C --file F` reports a defect the audit missed. Three rejections of one check on one file pattern become a client lesson. |
+| `seo-agents lessons list\|expire\|restore [<id>] [--root PATH]` | Shows and manages the lessons (global `learnings/lessons.jsonl` plus the client's `context/seo/learnings.md`) that suppress findings or steer model tasks. |
+| `seo-agents retro <path> [--proposal FILE] [--dry-run]` | Builds a retro packet from scorecards and feedback, proposes an engine patch (judge model only, never the answering model) and gates it in a scratch worktree: a `seo-retro/<ts>` branch for a human to merge, or an entry in `learnings/failed_patches.jsonl`. Never touches the client, never merges or pushes. |
+| `python -m seo_agents.<stage> <client>/context/seo` | Runs one stage alone: `codebase_exploration` (takes the client folder), `keyword_research`, `seo_optimization`, `off_page_seo`, `agent_evaluation`. |
+
+Exit codes: `0` ok; `2` invalid input or failed precondition (one line on stderr); `3` model tasks are pending for the
+host agent (harness provider: answer `context/seo/tasks/` and rerun); `4` partial fix.
+
+### Pipeline steps
+
+`prepare` (resolve the path, read git commit / branch / dirty; nothing is cloned) -> `install` (only with `--build`) ->
+`explore` -> `keywords` -> `onpage` -> `offpage` (opt-in) -> `evaluate`. The router stops after any stage when harness
+tasks are pending. The last step writes `context/seo/manifest.json` (also printed on stdout) and `summary.md`.
+
+### Output layout (`<client>/context/seo/`, override with `--out` or `SEO_OUTPUT_DIR`)
+
+| Path | Written by |
+| --- | --- |
+| `exploration/`, `site_model/`, `repo_context.json` | explore |
+| `keywords/` | keywords |
+| `onpage/` | onpage |
+| `offpage/` | offpage (opt-in) |
+| `performance/index.{json,md}` | speed report |
+| `report.json`, `report.md` | merged approved-change list (read by `seo-agents fix`) |
+| `admin-migration/` | migration files (never run) |
+| `tasks/`, `answers/`, `tasks/_prompts/` | harness model provider |
+| `runs/<ts>-<run_id>/` | run log + `evaluation/` |
+| `fix-ledger.json`, `fix-backups/<ts>/` | `seo-agents fix` |
+| `manifest.json`, `summary.md` | the last `seo-agents local` run |
+
+The repository snapshot skips `context/seo/`, so a second run never reads its own reports.
+
+### Providers
+
+`.env` loading: the agent's own `.env`, then `~/.config/seo-agents/.env`; never the client's `.env`. Importing the
+package loads nothing.
+
+| Provider | Needs | Notes |
+| --- | --- | --- |
+| `harness` (model) | nothing | default without `OPENROUTER_API_KEY`; the host agent answers task files (exit 3 while pending) |
+| `claude_cli`, `codex_cli` (model) | the CLI on `PATH` | runs the local CLI (600 s timeout) |
+| `openrouter` (model) | `OPENROUTER_API_KEY` | |
+| `none` (model) | nothing | no model calls |
+| `dataforseo` (keywords) | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | volume, difficulty, SERP, trends |
+| `search_console` (keywords) | `GSC_CLIENT_ID`, `GSC_CLIENT_SECRET`, `GSC_REFRESH_TOKEN`, `GSC_SITE_URL` | impressions, position |
+| `google_ads` (keywords) | `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN`, `GOOGLE_ADS_CUSTOMER_ID` | Ads volume, bids, ideas |
+| `autocomplete` (keywords) | nothing (free) | |
+| `typesafe_jev` | `TYPESAFE_API_KEY` | keyword judge (heuristic-only without it) |
+| `pagespeed`, `crux` | `PAGESPEED_API_KEY`, `CRUX_API_KEY` | lab / field Web Vitals |
+| `langfuse` | `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` | tracing (optional extra: `uv sync --extra tracing`) |
+
+The model provider is `SEO_LLM_PROVIDER` (or `--llm`). Without keyword data the keyword stage runs degraded:
+volume, difficulty and CPC are null, the manifest says `"keywords": "degraded"` and its message names the variables to
+add. The LLM judge runs on a different model family than the workers (`SEO_EVAL_JUDGE_PROVIDER` /
+`SEO_EVAL_JUDGE_MODEL`, `SEO_HOST_AGENT`); same-family verdicts are marked `self_graded` and do not gate, and a
+judge that would run on the answering model (the `harness` host with no other provider) is `skipped`. A local run
+builds at most 27 evaluators (2 judges: on-page proposals and model-output faithfulness, behind `SEO_EVAL_LLM_JUDGE`);
+`SEO_EVAL_MODE=github` adds the LangGraph node-order and tool-registry evaluators, `SEO_EVAL_OPTIONAL_JUDGES=1` the
+keyword, article and off-page judges.
 
 Settings: `.env` holds only credentials (API keys, tokens, passwords, account ids; see `.env.example`). Every other
 setting, from model names and base URLs to limits, worker counts, caches and switches, is a constant with its value in
 [`src/seo_agents/utils/config.py`](src/seo_agents/utils/config.py), named like its environment variable. Change it
-there for every run, or set an environment variable of the same name for one run (`SEO_MAX_PAGES=50 seo-agents ...`);
-the host forwards such overrides into the sandbox.
+there for every run, or set an environment variable of the same name for one run (`SEO_MAX_PAGES=50 seo-agents local .`).
+Switches share one vocabulary: on = `1/true/yes/on`, off = `0/false/no/off`, blank = default, anything else is an error
+naming the variable.
 
-Security: each run uses a fresh, uniquely named `--rm` container with CPU/memory/pid limits
-and a fresh clone keyed by `owner/repo`; the analysed commit SHA is recorded and used as the
-PR base. Clone + analysis run **without** `GITHUB_TOKEN`; only the PR phase gets it, and it
-runs no repository code. `npm/yarn/pnpm install`, build and preview get an allowlisted
-environment (no tokens or API keys), run as an unprivileged user in their own process
-group, and are killed as a group on timeout. Secrets reach `docker exec` through a 0600
-`--env-file`, never `-e KEY=VALUE`.
-
-Each run pushes its own branch (`seo-agents/<date>-<sha7>`, no force-push). The PR commits
-only the compact planner files (`seo_reports/exploration/manifest.json`, `summary.json`,
-`performance_history.json`)
-and on-page proposals within a 50 KB budget (`SEO_PR_COMMIT_BUDGET`; `SEO_PR_COMMIT_FULL=1`
-commits everything), and puts the summary in the PR body.
+Safety: every command runs through `shared/command_runner/LocalShellCommandRunner` with a timeout (git 15 s,
+claude/codex 600 s, typecheck/build 900 s), a process-group kill on timeout, an output cap and a credential-free
+environment by default. `--render`/`--build` (or `SEO_RENDER=1`/`SEO_BUILD=1`) use node, Playwright Chromium and
+Lighthouse from this machine on a best-effort basis; failures only reduce the available lenses, and the reason is
+recorded.
 
 ## How exploration works
 
@@ -182,7 +244,7 @@ any stack: the rendered site (when available) is ground truth, framework adapter
 | F gap workers | typed small-model tasks with JSON-schema structured output, closed-set candidate ids, edit kind derived in code; transport retries separate from validation retries; small → haiku → mid only after 2 validation failures; caches keyed by repo + snapshot + code version | `llm_gap_resolution/` (`LlmGapResolver`), `shared/config/prompts/gap_workers/` |
 | G assemble + verify | grounding validator (`verify: grounded/heuristic/failed` on every EDIT), scope pass (`scope: shell/layout/template/data/literal`, `shared_by`, `template_n`, per-route `head_scope`), coverage ledger reflecting failures, JSON Schema + referential-integrity validation | `site_model/site_model_builder.py` (entry), `site_model/site_model_stages/assemble_stage.py`, `site_model/site_model_assembly/`, `exploration_report_writers/` |
 
-### Output: `seo_reports/exploration/` (sharded, the execution-stage contract)
+### Output: `context/seo/exploration/` (sharded, the execution-stage contract)
 
 `manifest.json` (snapshot, frameworks, hosting, canonical host, lenses, coverage, cost) and
 `summary.json` (≤4k tokens, ranked `issues[]` with fact refs and fix target) are the planner
@@ -191,7 +253,7 @@ input. Workers load one shard: `site.json`, `entity.json`, `routes.json`, `pages
 `keywords.json`; `evidence/<ev_id>.json` is lazy. JSON Schemas live in `schemas/`. An EDIT is
 applied only when `verify == "grounded"`; check `scope`/`shared_by` before editing a shared
 file. Contract: [`docs/site-model.md`](docs/site-model.md). The older
-`seo_reports/site_model/` files are still written for back-compat.
+`context/seo/site_model/` files are still written for back-compat.
 
 Accuracy is measured, not assumed: `scripts/score_fixtures.py` (hermetic: no model, no cache)
 scores 19 golden fixture repos (`tests/fixtures/sites/`, incl. a pathname-switch SPA mirroring
@@ -204,11 +266,11 @@ PYTHONPATH=src .venv/bin/python scripts/score_fixtures.py --misses
 
 ## On-page SEO stage (`seo_agents.seo_optimization`)
 
-Reads only the exploration JSON and writes proposals to `seo_reports/onpage/`. Client source is
+Reads only the exploration JSON and writes proposals to `context/seo/onpage/`. Client source is
 never read or edited; a human reviews and applies the approved ones.
 
 ```sh
-python -m seo_agents.seo_optimization path/to/seo_reports [--site-url https://www.example.com] [--publish]
+python -m seo_agents.seo_optimization <client>/context/seo [--site-url https://www.example.com]
 ```
 
 Each page gets 4 model calls (intent + keyword map on small, one page plan on mid with a cached
@@ -226,7 +288,7 @@ platform_config`, one per template pointer, with `dedup_key`, `target.scope/shar
 `depends_on`, `status`), `changes_more`, `advice`, `client_inputs` (also `client_inputs.json`).
 Validators: grounding against served text + data JSON only (numbers incl. spelled-out), entity
 repetition cap, no synonym swaps of the client's own terms, FAQ ∩ H2 = ∅, no repeated facts.
-Settings: `SEO_ONPAGE_TIER`, `SEO_ONPAGE_ATTEMPTS`, `SEO_ONPAGE_ADVICE`,
+Settings: `SEO_ONPAGE_TIER`, `SEO_ONPAGE_ATTEMPTS`,
 `SEO_ONPAGE_REASONING_EFFORT`, `SEO_ONPAGE_CONCURRENCY`, `SEO_ONPAGE_MAX_PAGES`.
 
 ### Core Web Vitals and page speed (check 19 `performance`, docs/web-vitals.md)
@@ -237,7 +299,7 @@ for the public production URL (`CRUX_API_KEY`, `SEO_WEB_VITALS_FIELD_ORIGIN`), p
 page (LCP element, layout-shift sources, long animation frames, safe synthetic clicks). Findings state their data kind
 (field-url / field-origin / lab / browser probe), list root causes (LCP phases and discovery, CLS culprits,
 interaction phases), check budgets (`SEO_WEB_VITALS_BUDGETS`) and compare with the previous run through
-`seo_reports/exploration/performance_history.json` (always committed), which is how an applied fix is validated.
+`context/seo/exploration/performance_history.json`, which is how an applied fix is validated.
 INP comes only from field data. `SEO_LIGHTHOUSE` (`utils/config.py`, default `auto`): `0` skips Lighthouse, `npx` uses
 `npx lighthouse`; an empty override (`SEO_LIGHTHOUSE=`) also turns it off.
 
@@ -277,7 +339,7 @@ Outputs: `onpage/competitors/index.json`, `onpage/articles/index.json`, `article
 `SEO_CONTENT_COMPETITORS` (pages per topic, default 5), `SEO_CONTENT_FETCH` (0 = no network),
 `SEO_CONTENT_CACHE_DIR`, `SEO_CONTENT_CACHE_TTL_DAYS`, `SEO_ARTICLE_MAX_TOKENS`.
 
-Apply step (explicit, after review): `python -m seo_agents.seo_optimization.new_article_generation.article_publisher seo_reports/onpage/articles
+Apply step (explicit, after review): `python -m seo_agents.seo_optimization.new_article_generation.article_publisher context/seo/onpage/articles
 <app>` copies every `done` + fact-check `pass` article into a static-Markdown blog (`public/blog/<slug>.md`,
 `<slug>.ld.json`, `blog.json` entry with `description`, `tags`, `linkFrom`) and draws an SVG illustration for any image
 the app does not have yet. The app renders tag pages and "related articles" links from `blog.json`.
@@ -285,17 +347,17 @@ the app does not have yet. The app renders tag pages and "related articles" link
 ## Keyword research stage (`seo_agents.keyword_research`)
 
 Runs between the exploration and the on-page stage. Reads only the exploration JSON, finds keywords per page with
-real third-party data, judges each one, maps them site-wide and writes `seo_reports/keywords/`. The LLM proposes
+real third-party data, judges each one, maps them site-wide and writes `context/seo/keywords/`. The LLM proposes
 keywords and hypotheses only; volumes, difficulty, SERP and trends come from providers, and Jev (TypeSafe) answers
 atomic judgments that code turns into accept / reject / review.
 
 ```sh
-python -m seo_agents.keyword_research path/to/seo_reports [--country US --location-code 2840 --language en] \
+python -m seo_agents.keyword_research <client>/context/seo [--country US --location-code 2840 --language en] \
     [--competitor rival.com ...] [--pages ID|URL ...] [--max-iterations N] [--out DIR] [--site-url URL]
 ```
 
-In the sandbox it always runs right after the exploration (orchestrator step 4) and commits `seo_reports/keywords/`
-on the same PR; a failure is recorded and the run continues (`SEO_KEYWORD_*`, `DATAFORSEO_*`, `GOOGLE_ADS_*`, `GSC_*`, `TYPESAFE_*` are forwarded).
+In `seo-agents local` it runs right after the exploration (the `keywords` step) and writes `context/seo/keywords/`;
+a failure is recorded and the run continues. Without keyword data credentials it runs degraded (see Providers).
 
 ```
 START -> load -> business_profile -> competitor_discovery -> research_loop -> map -> write -> END
@@ -325,10 +387,9 @@ competitor-ranked keywords), Google Ads Keyword Planner (Ads volume, bids, ideas
 impressions / position), Google Trends (interest over time, regions), autocomplete (questions). Every metric carries
 provenance; a metric a provider did not return is unknown (an empty cell), never 0. With no provider configured the
 stage still runs, flags a **DEGRADED** banner in the log and `summary.md`, and every keyword that needs data becomes
-`review`. Without `TYPESAFE_API_KEY` the judge runs heuristic-only (gate-passing keywords become `review`). Without
-`OPENROUTER_API_KEY` the stage refuses to run.
+`review`. Without `TYPESAFE_API_KEY` the judge runs heuristic-only (gate-passing keywords become `review`).
 
-**Output** `seo_reports/keywords/`:
+**Output** `context/seo/keywords/`:
 
 - `keyword_research.csv` — every candidate ever generated or expanded, one row each (accepted, rejected, review and
   `unevaluated` pool leftovers). Columns: `page_id, page_url, keyword, kind, tail, source, competitor_url, iteration,
@@ -374,300 +435,11 @@ read/write multipliers.
 
 The deterministic skill runners (`codebase_exploration_workflow.run_seo_signal_collectors()`, profiles in
 [`shared/config/signal_profiles/profiles/`](src/seo_agents/shared/config/signal_profiles/profiles)) still write
-`seo_reports/repo_context.json`: per-concern signals (sitemap/robots, canonicals/redirects,
+`context/seo/repo_context.json`: per-concern signals (sitemap/robots, canonicals/redirects,
 rendering, client diagnostics, state, Core Web Vitals causes, security headers,
 structured data, mobile, i18n, shareability, brand/entity, local business, AI-search
 readiness) with precision labels, truncation flags and file references + content hashes
 (no file copies by default). Its summaries also feed `site.json`.
-
-## Legacy LLM category extractors (deprecated, opt-in: `--llm-agents` / `SEO_RUN_LLM_AGENTS=1`)
-
-Deprecated: the site model covers this data more cheaply. A legacy-agent failure no longer
-blocks publishing the site model or repo_context.
-
-Each category has its own LangChain agent and packaged
-[`SKILL.md`](src/seo_agents/shared/config/prompts/legacy_extractors): URLs, content, page
-structure, internal links, metadata, media and E-E-A-T. The URL agent runs first;
-its verified route/template catalog is shared with the other agents so all reports
-cover the same pages. Each remaining agent has a fresh conversation, its own domain
-skill and read-only listing, source-reading and search tools. Relevant earlier
-reports, discovery notes and inspected paths are available on demand through
-`query_prior_report` and `read_prior_report`. For example, content can look up the
-link/media source IDs already extracted, metadata can inspect shared layouts and
-headings, and E-E-A-T can consult copy and contact/policy links. Earlier notes are
-leads to verify against source; using them is optional. No prior conversation or
-extraction code is shared, and full reports are not inserted into prompts.
-
-Agents run sequentially: URLs → page structure → internal links → media →
-content → metadata → E-E-A-T. The terminal streams Docker output as it happens.
-Each agent logs model rounds, completed source reads/searches, verification retries,
-and a per-page report summary before the next agent starts. Long model calls emit
-a waiting update every 15 seconds. Logs show task metadata and observation counts;
-report payloads remain in memory until publication. Cross-report validation and
-evidence assembly have their own progress messages. Failed runs keep the output
-already streamed instead of printing the entire transcript again.
-
-Content link/media references are checked against the earlier reports inside the
-content agent's verification/repair loop, before metadata or E-E-A-T starts. Repair
-feedback includes the failing JSON pointer, page and target report. After discovery
-ends, a repair may spend up to two additional model rounds querying prior reports
-and routes; broad source discovery stays closed. Unsupported references remain
-explicit coverage gaps while the observed content is retained. The final cross-report
-validation still checks all reports, including resumed results.
-
-The workflow is:
-
-1. Inventory the declared repository scope and capture a bounded in-memory
-   source/asset snapshot. Record omissions and excluded subtrees; retain selected
-   hidden framework configuration and generated Next.js route manifests.
-2. Each agent reads configuration, entry points, templates, components and local
-   data, then returns framework notes and a repository-specific Python script.
-3. Check the script's Python syntax and allowed capabilities before execution.
-4. Trial it in a separate worker with no credentials, imports, filesystem/network
-   APIs or application execution. Enforce time, memory and output limits, then
-   validate report fields, source locations, coverage and word counts.
-5. Run the verified script again against the same snapshot; require identical
-   output. Failed verification is returned to the agent for up to three attempts.
-6. Validate route agreement and content-to-link/media references across reports,
-   then send the seven in-memory reports to the existing JSON publisher.
-
-Scripts, exploration notes, inspected paths and verification attempts are available
-in graph state under `agent_runs`; JSON includes script/skill/snapshot hashes in
-`extraction`. Client source, scripts and notes are not saved in this repository.
-Rejected content observations identify the field's JSON pointer, actual type and
-source location, with a repair hint. Every rejection is logged. Identical rejected
-scripts reuse their validation error instead of being executed again. After three
-failed attempts, `ExplorationIncomplete.checkpoint["agent_runs"][category]` retains
-the last rejected script and repair errors; failed reports are never published.
-Responses without the required `ExtractionPlan` are also returned for repair in
-the existing conversation. Their finish reason and response type are retained in
-run metrics; the script is null if the model never returned one.
-Source relationships in `content_sources` use captured files and optional selectors
-or JSON pointers. `pointer_validation` distinguishes resolved JSON pointers from
-invalid pointers and unverified non-JSON selectors; unresolved relationships remain
-coverage limitations. Observed content blocks still require valid file/line/source
-IDs. Policy feedback lists multiple violations together, including source lines,
-and nested pure helpers are checked and executed using the same capability rules.
-Source capture is capped at 2,000 loaded files, 500 KB per file and 20 MB total;
-inventory continues after capture limits. Omissions/truncation and unreadable files
-are reported individually. A file listed or accessed is not a file understood.
-Source-backed extraction
-can adapt to different frameworks, but verification does not prove semantic
-completeness or rendered-browser equivalence. Runtime API/CMS data and unsupported
-framework semantics must remain explicit gaps. Linux workers enforce a 512 MiB
-address-space limit; macOS local workers periodically check resident memory.
-
-Set `OPENROUTER_API_KEY` in `.env` and a tool-calling `OPENROUTER_MODEL` in `utils/config.py`. Agent
-mode is the default (`SEO_EXPLORATION_MODE=agent`) and fails explicitly if the model
-is disabled or extraction cannot be verified. To use the previous deterministic
-React/Next.js extractor offline, set `SEO_EXPLORATION_MODE=static` (or pass
-`mode="static"` to `run_llm_category_extraction`). `SEO_NO_LLM=1` alone does not select static
-mode. No model key is required for static mode or JSON-only analysis.
-
-Model responses use a combined reasoning/output cap of 32,768 tokens by default
-(`OPENROUTER_MAX_TOKENS`). `utils/config.py` sets `OPENROUTER_REASONING_EFFORT = 'none'`
-so the default Flash model leaves room for the structured extractor (a weak effort is never applied to the mid /
-large tiers or an escalation). Change it to `low`, `medium`, another supported effort, or `default` to omit the
-override (an empty override lets the Flash and small tiers use `none` and other models their provider's default).
-Overrides are forwarded into Docker and these values are included in resume identity. A `length` finish reason
-is reported with token usage when available; it does not become a valid report.
-`SEO_MAX_DISCOVERY_ROUNDS` defaults to 12 model rounds with repository tools per
-category. After that, the final structured-response tool remains available and
-repository tools are removed. Budget exhaustion is recorded in run metrics,
-report extraction metadata and page coverage limitations; it is not complete
-semantic exploration. The generated script still receives the full captured
-source snapshot. This setting is configurable (1–100) and invalidates resume reuse.
-
-## Corpus evidence and read-only exploration
-
-`run_llm_category_extraction` also returns `state["evidence"]`, a separate version 1.0 bundle.
-It contains the seven reports, complete **captured** textual source corpus, asset
-inventory, file roles/capture states, cached AST import/data-source candidates,
-local JSON values with JSON pointers, Markdown references, literal HTML evidence,
-raw JSON-LD and syntax errors, source sitemaps/robots, page/source relationships,
-link occurrences and destination inventory, exact content fingerprints, and lexical
-term counts separated from declared keywords. These are source observations and
-qualified derived views. There are no invented search-volume or ranking metrics.
-Generic index candidates are not automatically treated as public page content.
-
-`source_relationships` provides a reverse lookup by relative source path: directly
-observed page IDs, pages connected only by candidate import dependencies, capture
-status, candidate file roles, and a JSON pointer to the captured source. Files
-without a page association remain explicit; this does not prove they are unused.
-`coverage.source_attribution` counts these states and identifies report-referenced
-files outside the captured corpus. This is especially relevant in legacy static
-mode, whose filesystem extractor can inspect files beyond the snapshot budgets.
-
-The literal HTML index also preserves headings, navigation-link occurrences and
-media attributes, including anchor text, image alternatives and semantic sections.
-Canonical/hreflang annotations remain distinct from navigational links. Agents can
-query these facts without reparsing a file for each field.
-
-The bundle retains full captured source so unsupported or omitted semantic
-extraction has a recovery path. It cannot contain unavailable CMS/API records,
-unreadable files or content beyond declared capture limits. Those are explicit
-gaps. It does not claim every possible URL or every rendered state was discovered.
-
-Agents receive a compact summary, then use role-filtered inventories, batched
-reads/searches and paginated context queries. Tool responses are limited to 16 KB
-with recovery cursors, including within long/minified lines. Per-agent metrics
-record tool calls, returned bytes, repeated reads, model response counts and
-provider token usage when available; unavailable token counts remain null.
-Static mode composes/parses pages once for all seven reports.
-
-Explore without cloning, committing or publishing; JSON goes to stdout and logs
-to stderr. Choose an artifact location outside this agent checkout:
-
-```sh
-python -m seo_agents.codebase_exploration.deprecated_llm_category_extractors.evidence_bundle.inspect_evidence_cli /path/to/site --mode agent > /tmp/exploration.json
-# Offline legacy extraction plus the same corpus/evidence views:
-python -m seo_agents.codebase_exploration.deprecated_llm_category_extractors.evidence_bundle.inspect_evidence_cli /path/to/site --mode static > /tmp/exploration.json
-# Query the saved evidence without source, models or network access:
-python -m seo_agents.codebase_exploration.deprecated_llm_category_extractors.evidence_bundle.inspect_evidence_cli /tmp/exploration.json --query /pages
-python -m seo_agents.codebase_exploration.deprecated_llm_category_extractors.evidence_bundle.inspect_evidence_cli /tmp/exploration.json --query /reports/content/pages/0
-# Recover source/page relationships for src/layout.tsx (JSON-pointer escaping):
-python -m seo_agents.codebase_exploration.deprecated_llm_category_extractors.evidence_bundle.inspect_evidence_cli /tmp/exploration.json --query /source_relationships/src~1layout.tsx
-```
-
-`query_evidence(bundle, pointer, offset=...)` supports JSON-pointer queries. List
-results contain previews and item pointers. Larger values return JSON text chunks
-with character offsets. Full content remains in the bundle; previews are not the
-artifact. Source paths in pointers escape `/` as `~1` and `~` as `~0`.
-
-## Runtime observations and speed coverage
-
-Without a runtime URL, every enumerated eligible concrete URL has a pending HTTP
-baseline record. Dynamic families remain unresolved with an unknown instance
-denominator. Concrete dynamic instances may use optional `route_family` and
-`instance_status="concrete"` page context; unknown instances are never invented.
-Optional page fields also include `locale` and `content_sources`.
-
-An explicit runtime URL enables serial initial-response observations:
-
-```sh
-python -m seo_agents.codebase_exploration.deprecated_llm_category_extractors.evidence_bundle.inspect_evidence_cli /path/to/site --mode static \
-  --site-url https://example.com --max-runtime-pages 100 --runtime-timeout 12 \
-  > /tmp/exploration.json
-```
-
-Routes should already contain their public base paths. The configured origin
-defines internal scope; domain substrings are not used. Meaningful query variants,
-path case and raw link occurrences are preserved. Fragments share a fetch, and
-source `<base>` declarations are considered for source-link resolution. Local
-sitemap URLs join the frontier when they match the configured origin. External
-destinations and remote child sitemaps are not crawled; no recursive crawl is added.
-
-Each eligible concrete URL is attempted once within the request budget or remains
-pending. Results distinguish success, timeout, failure, access blocks, non-HTML,
-HTTP errors and redirect outcomes. Fresh isolated workers enforce a per-URL wall
-timeout and do not inherit credentials/cookies. Responses retain selected headers,
-redirect chains, initial HTML (512 KB cap) and parsed initial-response evidence,
-separate from source declarations. Metrics are request-to-header/first-body-byte
-and bounded body-read timings, not browser load times or Web Vitals. No LCP, CLS,
-FCP, TBT, INP, Lighthouse score, field data or device emulation is fabricated.
-Build mode/deployment identity and origin/CDN caches remain unverified.
-
-Initial-response records retain text boundaries, headings, metadata, media and
-JSON-LD independently of the source reports. `runtime.link_occurrences` and
-`runtime.destinations` preserve response links resolved against the final URL and
-first `<base href>`. New internal destinations appear in
-`coverage.initial_response_extraction.new_internal_destinations_not_scheduled`;
-they are outside the measured source frontier, and are not silently fetched.
-`runtime.source_comparisons` compares source title declaration sets with observed
-initial-response title sets. Inherited defaults may explain differences; these
-comparisons are review evidence, not proof of a defect. Partial bodies, HTTP
-errors, missing source rows or missing titles produce `not-comparable` states.
-
-## Resume and invalidation
-
-Completed category results can be reused with `--resume /tmp/previous.json` on an
-unchanged capture, mode, extraction code/skills, dependency versions and model
-selection. Runtime observations are always refreshed. Partial source captures
-cannot be reused conservatively. Shared-source changes invalidate the whole source
-result instead of attempting dependency-aware incremental invalidation.
-
-```sh
-python -m seo_agents.codebase_exploration.deprecated_llm_category_extractors.evidence_bundle.inspect_evidence_cli /path/to/site --mode static \
-  --resume /tmp/exploration.json > /tmp/exploration-resumed.json
-```
-
-Python callers may pass `on_checkpoint(state)` to retain each completed step.
-`ExplorationIncomplete.checkpoint` exposes completed work after failures or handled
-interruptions. The CLI emits a partial bundle and exits with status 2 after these
-failures. It does not automatically write checkpoints or survive a hard process
-kill; a caller must persist callbacks if that behavior is needed.
-
-The existing GitHub publisher still consumes only the seven category reports.
-The richer source bundle is returned/exported explicitly; it is not added to PRs.
-The existing `seo-agents` command retains its GitHub pipeline behavior.
-
-## Report contract
-
-Every report contains `schema_version`, `category`, `extraction`, and `pages`.
-Each page carries its route, template, dynamic-route flag and extraction coverage.
-Source evidence includes `file`, `line`, and `source_id` so agents can join content
-references with links and media. No machine-specific checkout paths are saved.
-
-| File | Contents |
-| --- | --- |
-| `content.json` | Full observed literal text fragments, UI labels, word counts, link/media references |
-| `page_structure.json` | Heading text and levels, semantic landmarks |
-| `internal_links.json` | Page-specific anchor text, original href, normalized destination, rel and target |
-| `metadata.json` | HTML metadata values and literal Next.js title/description declarations, including layouts |
-| `media.json` | Sources, alt, responsive attributes, declared dimensions, local source bytes, readable intrinsic dimensions, priority/preload and loading behavior |
-| `urls.json` | Route templates, dynamic patterns, depth and query links |
-| `eeat.json` | Visible candidate evidence for authorship, experience, expertise, trust, reviews and dates, policy links and possible citations |
-
-Artifacts contain observations rather than embedded LLM judgments. The category
-contract is validated both during extraction and before the PR publishes files.
-Internal relative paths remain intact in `href`; `target_url` resolves them against
-the page route. Absolute links are preserved without guessing the production origin.
-
-## Legacy static mode coverage and media measurements
-
-The legacy extractor follows Vite module-script mount entries before examining the React
-app. Tree-sitter parses JavaScript/JSX and TypeScript/TSX without executing them.
-Supported semantics include same-file/imported components, props and children,
-JSON-backed maps and destructuring, literal pathname dispatch, basic React Router
-routes, template strings and allowlisted pure data transformations. Local public-file
-fetches are resolved without network requests. Object-valued click selections produce
-separately labelled interaction states rather than being mixed into initial content.
-
-The Next.js file-route fallback still inventories layouts and literal declarations;
-its runtime props and data remain unresolved. Arbitrary router configurations,
-unsupported expressions, browser-only state, API/CMS responses and CSS visibility
-remain explicit gaps. A module entry that cannot resolve its root component fails
-rather than publishing an empty HTML-shell-only report. Complete browser coverage
-is not claimed.
-
-Content fragments carry section IDs/headings, source locations, composition instance
-IDs and JSON-pointer provenance. Content sections are listed separately for agents
-to reconstruct hierarchy. Resource links such as the resume PDF are distinguished
-from internal page links. E-E-A-T candidates use visible section context; they do not
-verify credentials, employment, firsthand experience or reputation.
-
-Media bytes describe local source assets, not optimized transfer bytes. PNG, GIF,
-JPEG, WebP and SVG dimensions are read when supported. If `ffprobe` is installed,
-local video dimensions and duration are measured with a timeout and network protocols
-disabled. Otherwise these measurements remain unknown. Remote covers retain unknown
-bytes/dimensions. `media.json` also contains a local asset manifest, including assets
-not found in page-media records, so a favicon or unused asset is not silently lost.
-A 200 KiB image-source budget is a review heuristic. Image undersizing requires its
-display size. Declared loading and supported framework defaults are recorded.
-
-## In-memory workflow
-
-Analysis reads the target checkout and returns Python dictionaries in graph state.
-Agent mode also retains its source snapshot and verified scripts in that state.
-Reports and findings are not saved in this agent repository. No client snapshots,
-audit files or generated artifacts are retained here. Docker transfers and video
-probe output are streamed through memory.
-
-After analysis completes, the PR publisher validates and serializes the in-memory
-reports, then writes the seven JSON files into the target checkout inside the
-sandbox for the PR commit. No report files are reloaded from local output folders.
-A complete report payload is required before publication starts. Synthetic tests
-use temporary directories outside this codebase and keep generated reports in memory.
 
 ## Local checks
 

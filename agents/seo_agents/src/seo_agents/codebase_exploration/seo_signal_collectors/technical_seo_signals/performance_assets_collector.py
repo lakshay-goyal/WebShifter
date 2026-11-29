@@ -5,7 +5,7 @@ passed through an image pipeline (next/image, astro:assets, gatsby-plugin-image,
 converts formats at build/request time.
 """
 
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import PurePosixPath
 import re
 
@@ -22,19 +22,30 @@ HEAVY_CLIENT = re.compile(r'^(?:three|@react-three/[\w-]+|@paper-design/shaders(
 WEBGL_HINT = re.compile(r'^(?:three|@react-three/|@paper-design/shaders|ogl|pixi|@pixi/|babylonjs|@babylonjs/|@splinetool/|mapbox-gl|maplibre-gl)')
 
 
+IMAGE_TOKEN = re.compile(r'[\w@./-]+\.(?:png|jpe?g|gif|bmp)\b', re.I)
+PUBLIC_DIR_PREFIX = re.compile(r'^(?:.*/)?(?:public|static|assets|src/assets)/')
+
+
 def referenced_images(index, optimizer_files):
-    """Legacy-format image assets referenced from source by path or file name, outside image pipelines."""
-    sources = {p: index.files[p] for p in index.paths(exclude_docs=True)}
+    """Legacy-format image assets referenced from source by path or file name, outside image pipelines.
+
+    Each source is tokenised once for image-like path strings; assets are then looked up in that mention index
+    (linear in total source size instead of assets x sources x file size).
+    """
+    mentions = defaultdict(set)
+    for path in index.paths(exclude_docs=True):
+        for token in {m.group(0) for m in IMAGE_TOKEN.finditer(index.files[path])}:
+            bare = token.lstrip('/')
+            for key in (token, bare, PUBLIC_DIR_PREFIX.sub('', bare), PurePosixPath(token).name):
+                mentions[key].add(path)
     rows = []
     for asset, meta in sorted(index.assets.items()):
         if not asset.lower().endswith(LEGACY_EXT):
             continue
-        public = re.sub(r'^(?:public|static|assets|src/assets)/', '', asset)
-        needles = {'/' + public, public, PurePosixPath(asset).name}
-        users = sorted(p for p, text in sources.items() if any(n in text for n in needles))
-        if not users:
-            continue
-        if users and all(u in optimizer_files for u in users):
+        public = PUBLIC_DIR_PREFIX.sub('', asset)
+        users = sorted(mentions.get(public, set()) | mentions.get('/' + public, set())
+                       | mentions.get(PurePosixPath(asset).name, set()))
+        if not users or all(u in optimizer_files for u in users):
             continue
         rows.append({'path': asset, 'size_bytes': meta.get('size_bytes'), 'referenced_by': users[:5]})
     return rows

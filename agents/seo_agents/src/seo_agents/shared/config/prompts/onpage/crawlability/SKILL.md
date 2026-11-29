@@ -28,5 +28,5 @@ A temporary host redirect is owned by technical-onpage (`chg_redirect_permanent`
 | redirected / blocked links | internal links point at final URLs; none blocked | advice `crawl.redirected_links`, `crawl.blocked_links` |
 | favicon | a `rel=icon` link exists (gap `no-favicon` absent) | site change `platform.favicon` (`chg_favicon`, low) |
 | custom 404 | a custom 404 page exists (gap `no-404` absent); skipped when a soft 404 is measured | site change `platform.custom_404` (`chg_custom_404`) |
-| pagination | no reliance on rel=next/prev; paginated pages self-canonicalise | advice `crawl.pagination_rel` (low), `crawl.pagination_canonical` (high) |
+| pagination | no reliance on rel=next/prev; paginated pages self-canonicalise | advice `crawl.pagination_canonical` (high); rel=next/prev is not reported |
 | AMP | `rel=amphtml` noted | data `amp` |

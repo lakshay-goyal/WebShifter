@@ -1,0 +1,7 @@
+name = "Agency Admin"
+client_id = ""
+application_url = "https://example.com"
+embedded = true
+
+[auth]
+redirect_urls = ["https://example.com/auth/callback"]

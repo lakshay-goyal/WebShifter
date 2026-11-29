@@ -2,13 +2,14 @@
 
 Files, in run order:
     search_intent_check.py                 1  'intent'            primary query, intent, journey stage (model)
-    keyword_placement_check.py             2  'keyword_plan'      where target keywords appear, stuffing, gaps
-    page_plan_check.py                     3  'page_plan'         title, meta, H1, outline, sections, FAQ (model)
-    image_alt_and_internal_links_check.py  4  'media_links'       alt text, generic anchors, internal links (model)
-    eeat_advice_check.py                   5  'advice'            E-E-A-T / AEO / GEO advice (model, optional)
-    link_accessibility_check.py            7  'accessibility'     accessible link names, JS-only and broken links
-    social_meta_check.py                   10 'social_meta'       Open Graph and X card tags
-    head_hygiene_check.py                  12 'head_hygiene'      the current title / meta description hygiene (pixel widths: CHARACTER_WIDTH_RULES_IN_PRIORITY_ORDER)
-    heading_structure_check.py             13 'heading_structure' H1 count/visibility, heading hierarchy
-    content_quality_check.py               14 'content_quality'   thin / near-duplicate / readability / placeholder copy
+    page_plan_check.py                     2  'page_plan'         title, meta, H1, outline, sections, FAQ (model); first measures
+                                                                  keyword placement (keyword_placement.py -> data['placement'])
+    image_alt_and_internal_links_check.py  3  'image_alt'         alt text, generic anchors, ranked internal links (model)
+    head_hygiene_check.py                  7  'head_hygiene'      the current title / meta description hygiene (pixel widths:
+                                                                  CHARACTER_WIDTH_RULES_IN_PRIORITY_ORDER) + Open Graph / X card
+    heading_structure_check.py             8  'heading_structure' H1 count/visibility, heading hierarchy
+    content_quality_check.py               9  'content_quality'   thin / near-duplicate / readability / placeholder copy
+
+Shared helpers (not checks):
+    keyword_placement.py                   measure(ctx): where target keywords appear today, stuffing, alignment gaps
 """

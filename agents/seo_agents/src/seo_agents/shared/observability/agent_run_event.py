@@ -12,9 +12,9 @@ A `started` + `finished` pair with the same span_id is a SPAN. `kind` says what 
 
     span kind        name                                  attributes (all optional unless marked *)
     ---------------  ------------------------------------  ----------------------------------------------------------
-    run              'seo-pipeline' | '<stage> cli'        phase* ('analyze' | 'publish' | 'all' | 'cli'), github_url,
+    run              'seo-agents local' | '<stage> cli'    phase* ('local' | 'cli'), repo_path, stages, github_url,
                                                            site_url, build, render
-    pipeline_step    one of PIPELINE_STEP_NAMES            label* ('4/8 keyword research'), optional* (bool: the run
+    pipeline_step    one of PIPELINE_STEP_NAMES            label* ('3/5 keyword research'), optional* (bool: the run
                                                            continues when this step fails)
     workflow_node    '<workflow>.<node>'                   workflow*, node*, agent_key* (the AGENT_TOOLS key of the
                                                            node in shared/config/agent_tool_registry.py)
@@ -51,9 +51,10 @@ STATUS_ERROR = 'error'
 STATUS_SKIPPED = 'skipped'
 
 # The pipeline steps in run order (seo_pipeline/seo_pipeline_orchestrator.py). 'evaluate' is the step that runs the
-# evaluators themselves, so evaluators judge the first seven.
-PIPELINE_STEP_NAMES = ('clone', 'install', 'explore', 'keywords', 'onpage', 'offpage', 'bundle', 'evaluate')
-REQUIRED_PIPELINE_STEPS = ('clone', 'install', 'explore', 'bundle')     # an exception here stops the run
+# evaluators themselves, so evaluators judge the steps before it. A run executes only the requested stages
+# (SeoPipelineState.stages); prepare always runs.
+PIPELINE_STEP_NAMES = ('prepare', 'install', 'explore', 'keywords', 'onpage', 'offpage', 'evaluate')
+REQUIRED_PIPELINE_STEPS = ('prepare', 'explore')                         # an exception here stops the run
 OPTIONAL_PIPELINE_STEPS = ('keywords', 'onpage', 'offpage', 'evaluate')  # a failure is recorded, the run continues
 
 

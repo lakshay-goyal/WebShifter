@@ -26,7 +26,8 @@ class BuildServeStage:
         from seo_agents.codebase_exploration.live_site_measurement.site_build_and_serve.site_builder_and_server import SiteBuilderAndServer
         from seo_agents.codebase_exploration.site_model.url_manifest import UrlManifestBuilder
         with progress('site graph: build/serve'):
-            served = SiteBuilderAndServer().serve(config['root'], state['fingerprint'], site_url=config['site_url'], build=config['build'])
+            served = SiteBuilderAndServer().serve(config['root'], state['fingerprint'], site_url=config['site_url'], build=config['build'],
+                                                  local_preview=config.get('local_preview'), start_preview=config.get('start_preview'))
         self.served_sites.append(served)
         if config['measure'] is None and served.mode == 'source-only':
             return {'served': None, 'base_url': None, 'extra_urls': [],

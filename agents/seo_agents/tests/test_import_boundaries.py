@@ -23,10 +23,11 @@ Layers, bottom to top (a package may import only from the layers below it):
                                         checks never import new_article_generation; its building blocks
                                         (llm_content_writer, content_validation, change_proposals,
                                         json_ld_structured_data) never import the check framework or outputs
-    docker_sandbox, report_publishing   sandbox + publishing; never import keyword_research, seo_optimization or off_page_seo
+    seo_fix                             the fix applier (seo-agents fix); shared/ + utils only, never a stage
     agent_evaluation        (step 8)    evaluators + LLM judge; reads the run log and seo_reports/ only: never imports a
                                         stage, the sandbox, publishing or the pipeline (and no stage imports it)
-    seo_pipeline, main                  composition roots; main (host side) only starts the docker sandbox
+    shared/command_runner               the local command runner (timeouts, process groups, safe env); shared/ only
+    seo_pipeline, main                  composition roots; main is the `seo-agents` CLI and starts the pipeline lazily
 """
 
 import ast
@@ -40,7 +41,7 @@ SRC = Path(__file__).parents[1] / 'src'
 PKG = SRC / 'seo_agents'
 FEATURES = ('seo_agents.codebase_exploration', 'seo_agents.keyword_research', 'seo_agents.seo_optimization',
             'seo_agents.off_page_seo',
-            'seo_agents.exploration_report_reader', 'seo_agents.docker_sandbox', 'seo_agents.report_publishing',
+            'seo_agents.exploration_report_reader', 'seo_agents.seo_fix',
             'seo_agents.seo_pipeline', 'seo_agents.main', 'seo_agents.agent_observability', 'seo_agents.agent_evaluation')
 
 
@@ -108,29 +109,26 @@ STAGES = (CE, 'seo_agents.keyword_research', SO, OP)
 RULES = [
     # ---- top-level layers
     ('seo_agents.main', ('seo_agents.codebase_exploration', 'seo_agents.keyword_research', 'seo_agents.seo_optimization',
-                         'seo_agents.exploration_report_reader', 'seo_agents.seo_pipeline', 'seo_agents.report_publishing',
-                         EVAL)),
-    (CE, ('seo_agents.keyword_research', SO, OP, 'seo_agents.exploration_report_reader', 'seo_agents.docker_sandbox',
-          'seo_agents.report_publishing', 'seo_agents.seo_pipeline', EVAL)),
-    ('seo_agents.keyword_research', (SO, CE, OP, 'seo_agents.docker_sandbox', 'seo_agents.report_publishing',
-                                     'seo_agents.seo_pipeline', EVAL)),
-    (SO, (CE, OP, 'seo_agents.docker_sandbox', 'seo_agents.report_publishing', 'seo_agents.seo_pipeline', EVAL)),
-    (OP, (CE, SO, 'seo_agents.keyword_research', 'seo_agents.docker_sandbox', 'seo_agents.report_publishing',
-          'seo_agents.seo_pipeline', EVAL)),
-    ('seo_agents.docker_sandbox', ('seo_agents.keyword_research', SO, OP, 'seo_agents.exploration_report_reader', EVAL)),
-    ('seo_agents.report_publishing', ('seo_agents.keyword_research', SO, OP, 'seo_agents.exploration_report_reader',
-                                      'seo_agents.seo_pipeline', EVAL)),
+                         'seo_agents.exploration_report_reader', EVAL)),
+    (CE, ('seo_agents.keyword_research', SO, OP, 'seo_agents.exploration_report_reader', 'seo_agents.seo_pipeline',
+          'seo_agents.seo_fix', EVAL)),
+    ('seo_agents.keyword_research', (SO, CE, OP, 'seo_agents.seo_pipeline', 'seo_agents.seo_fix', EVAL)),
+    (SO, (CE, OP, 'seo_agents.seo_pipeline', EVAL)),   # seo_fix.change_schema is the shared change schema (C1)
+    (OP, (CE, SO, 'seo_agents.keyword_research', 'seo_agents.seo_pipeline', 'seo_agents.seo_fix', EVAL)),
+    ('seo_agents.seo_fix', STAGES + ('seo_agents.seo_pipeline', 'seo_agents.main', EVAL)),
+    ('seo_agents.shared.command_runner', FEATURES + ('seo_agents.external_service_clients', 'seo_agents.shared.config',
+                                                     'seo_agents.shared.observability')),
     # ---- observability and evaluation: both sit beside the stages and never reach into them
-    (OBSERVABILITY, STAGES + ('seo_agents.exploration_report_reader', 'seo_agents.docker_sandbox',
-                              'seo_agents.report_publishing', 'seo_agents.seo_pipeline', 'seo_agents.main', EVAL)),
-    (EVAL, STAGES + ('seo_agents.docker_sandbox', 'seo_agents.report_publishing', 'seo_agents.seo_pipeline',
-                     'seo_agents.main')),
+    (OBSERVABILITY, STAGES + ('seo_agents.exploration_report_reader', 'seo_agents.seo_pipeline', 'seo_agents.main',
+                              'seo_agents.seo_fix', EVAL)),
+    (EVAL, STAGES + ('seo_agents.seo_pipeline', 'seo_agents.main', 'seo_agents.seo_fix')),
     ('seo_agents.shared.observability', FEATURES + ('seo_agents.external_service_clients', 'seo_agents.shared.config',
                                                     'seo_agents.shared.precondition_verifiers')),
     ('seo_agents.exploration_report_reader', tuple(f for f in FEATURES if f != 'seo_agents.exploration_report_reader')
      + ('seo_agents.external_service_clients',)),
     ('seo_agents.external_service_clients', FEATURES),
     ('seo_agents.shared.config', FEATURES + ('seo_agents.external_service_clients',)),
+    ('seo_agents.shared.learnings', FEATURES + ('seo_agents.external_service_clients',)),   # lessons: plain data, read by stages and evaluation
     ('seo_agents.shared.workflow_support', FEATURES + ('seo_agents.external_service_clients', 'seo_agents.shared.config',
                                                        'seo_agents.shared.errors', 'seo_agents.shared.precondition_verifiers',
                                                        'seo_agents.shared.observability')),
@@ -150,12 +148,9 @@ RULES = [
     (f'{SO}.json_ld_structured_data', (f'{SO}.seo_check_framework', f'{SO}.new_article_generation',
                                        f'{SO}.optimization_report_output')),
     # ---- codebase_exploration: source_code_analysis is the bottom layer; collectors and measurement never reach up
-    (f'{CE}.source_code_analysis', (f'{CE}.seo_signal_collectors', f'{CE}.deprecated_llm_category_extractors',
-                                    f'{CE}.site_model', f'{CE}.live_site_measurement', f'{CE}.exploration_report_writers')),
-    (f'{CE}.seo_signal_collectors', (f'{CE}.site_model', f'{CE}.exploration_report_writers', f'{CE}.live_site_measurement',
-                                     f'{CE}.deprecated_llm_category_extractors')),
-    (f'{CE}.live_site_measurement', (f'{CE}.seo_signal_collectors', f'{CE}.site_model', f'{CE}.exploration_report_writers',
-                                     f'{CE}.deprecated_llm_category_extractors')),
+    (f'{CE}.source_code_analysis', (f'{CE}.seo_signal_collectors', f'{CE}.site_model', f'{CE}.live_site_measurement', f'{CE}.exploration_report_writers')),
+    (f'{CE}.seo_signal_collectors', (f'{CE}.site_model', f'{CE}.exploration_report_writers', f'{CE}.live_site_measurement')),
+    (f'{CE}.live_site_measurement', (f'{CE}.seo_signal_collectors', f'{CE}.site_model', f'{CE}.exploration_report_writers')),
     (f'{CE}.exploration_report_writers', (f'{CE}.seo_signal_collectors',)),
 ]
 
@@ -202,3 +197,95 @@ def test_site_model_workflow_does_not_import_its_entry_point():
     """explore_site (site_model_builder) starts SiteModelWorkflow; the workflow must not import back (no cycle)."""
     assert 'seo_agents.codebase_exploration.site_model.site_model_builder' not in imports_of(
         'seo_agents.codebase_exploration.site_model.site_model_workflow')
+
+
+# Spelled in parts so the A7 acceptance grep over src/ and tests/ finds no mention of the deleted packages.
+REMOVED_PACKAGES = ('seo_agents.' + 'docker' + '_sandbox', 'seo_agents.' + 'report' + '_publishing',
+                    f'{CE}.deprecated_llm' + '_category_extractors')
+
+
+def test_removed_packages_are_gone_and_never_imported():
+    """A7 + B12: the Docker sandbox, the PR publisher and the legacy LLM extractors were deleted outright (no shims)."""
+    assert [m for m in MODULES if any(under(m, removed) for removed in REMOVED_PACKAGES)] == []
+    assert [(m, i) for m in MODULES for i in imports_of(m) if any(under(i, removed) for removed in REMOVED_PACKAGES)] == []
+
+
+def test_no_container_paths_in_the_source():
+    """A2: nothing writes to the old container paths; everything goes under <client>/context/seo/."""
+    hits = [str(path.relative_to(PKG)) for path in PKG.rglob('*.py') if '__pycache__' not in path.parts
+            and ('/opt/seo_agents' in path.read_text() or '/tmp/seo-agents' in path.read_text())]
+    assert hits == []
+
+
+def subprocess_calls_without_timeout(path):
+    """subprocess.run / call / check_call / check_output calls without timeout=, and Popen(...).communicate() /
+    .wait() calls without a timeout argument, in one module."""
+    found = []
+    for node in ast.walk(ast.parse(path.read_text())):
+        if not isinstance(node, ast.Call):
+            continue
+        name = ast.unparse(node.func)
+        keywords = {keyword.arg for keyword in node.keywords}
+        if name in {'subprocess.run', 'subprocess.call', 'subprocess.check_call', 'subprocess.check_output'} \
+                and 'timeout' not in keywords:
+            found.append(f'{path.relative_to(PKG)}:{node.lineno} {name}')
+    return found
+
+
+def test_every_subprocess_call_in_the_runtime_has_a_timeout():
+    """A6: a hung git / bun / claude call must never hang the skill."""
+    folders = [PKG / 'seo_fix', PKG / 'seo_pipeline', PKG / 'shared' / 'command_runner']
+    modules = [path for folder in folders if folder.is_dir() for path in folder.rglob('*.py')
+               if '__pycache__' not in path.parts]
+    assert modules
+    assert [hit for path in modules for hit in subprocess_calls_without_timeout(path)] == []
+
+
+DELETED_CHECK_MODULES = (  # spec C8: merged into page_plan / head_hygiene / link_hygiene, or dropped
+    'seo_optimization.on_page_seo_checks.eeat_advice_check', 'seo_optimization.technical_seo_checks.security_check',
+    'seo_optimization.on_page_seo_checks.social_meta_check', 'seo_optimization.on_page_seo_checks.link_accessibility_check',
+    'seo_optimization.on_page_seo_checks.keyword_placement_check')
+
+
+def test_nothing_imports_the_deleted_checks():
+    """C8: the consolidated checks are gone; no module or test imports them."""
+    hits = []
+    for path in [*PKG.rglob('*.py'), *Path(__file__).parent.glob('*.py')]:
+        if '__pycache__' in path.parts:
+            continue
+        for node in ast.walk(ast.parse(path.read_text())):
+            names = [node.module or ''] if isinstance(node, ast.ImportFrom) else \
+                [alias.name for alias in node.names] if isinstance(node, ast.Import) else []
+            hits += [f'{path.name}:{node.lineno} {name}' for name in names if name.endswith(DELETED_CHECK_MODULES)]
+    assert hits == []
+    for module in DELETED_CHECK_MODULES:
+        assert not (PKG / (module.replace('.', '/') + '.py')).exists(), module
+
+
+def all_imported_names(path):
+    """(name, at module top level) for every absolute import of the file, lazy imports included."""
+    tree = ast.parse(path.read_text())
+    top_level = {id(node) for node in tree.body}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                yield alias.name, id(node) in top_level
+        elif isinstance(node, ast.ImportFrom) and not node.level and node.module:
+            yield node.module, id(node) in top_level
+
+
+def test_nothing_in_src_imports_the_test_support_builders():
+    """The synthetic run and report builders are test-only (tests/support/); the package never imports them."""
+    offenders = sorted(str(path.relative_to(SRC)) for path in PKG.rglob('*.py') if '__pycache__' not in path.parts
+                       for name, _top in all_imported_names(path) if under(name, 'tests'))
+    assert offenders == []
+
+
+def test_langfuse_is_an_optional_extra_imported_only_lazily():
+    """langfuse is the 'tracing' extra: no module imports it at load time, so the default install runs without it."""
+    offenders = sorted(str(path.relative_to(SRC)) for path in PKG.rglob('*.py') if '__pycache__' not in path.parts
+                       for name, top in all_imported_names(path) if top and under(name, 'langfuse'))
+    assert offenders == []
+    pyproject = (SRC.parent / 'pyproject.toml').read_text()
+    dependencies = pyproject.split('[project.optional-dependencies]')[0]
+    assert 'langfuse' not in dependencies

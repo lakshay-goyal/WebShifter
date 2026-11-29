@@ -104,7 +104,9 @@ class ReviewRegressions(unittest.TestCase):
    proof=self.record('verify',layer);record=h.read_json(self.root/proof);record.update(field_id='brand',verification_kind=layer,surfaces=['web']);record['checks']=[{**record['checks'][0],'id':name,'name':name} for name in checks];self.put(proof,record);field['verification'][layer]=proof
   self.put('context/design/editability.json',{'fields':[field]})
   refresh_quality_evidence(self.root,h)
-  for stage in ['test','implement','review','verify']:h.checkpoint(self.root,stage,'passed',self.record(stage,'final-'+stage))
+  # Harness 3.1.0: release also needs the seo stage, gated by a passing context/seo scorecard (seo.py).
+  self.put('context/seo/runs/20261129-000000-fixture/scorecard.json',{'outcome':{'images':{'modern_share':1.0},'hardcoded':{'findings':0,'prototype_catalog_active':False},'performance':{'pages_total':1,'pages_measured':1,'pages':[{'url':'/','after':{'performance':0.9,'seo':1.0}}]},'links':{'orphans':0,'max_click_depth':2},'urls':{'violations':0}}})
+  for stage in ['test','implement','review','verify','seo']:h.checkpoint(self.root,stage,'passed',self.record(stage,'final-'+stage))
   rollback=self.record('release','rollback');postdeploy=self.record('release','postdeploy')
   for proof in [rollback,postdeploy]:
    record=h.read_json(self.root/proof);record['deployment_id']='synthetic-deployment';self.put(proof,record)

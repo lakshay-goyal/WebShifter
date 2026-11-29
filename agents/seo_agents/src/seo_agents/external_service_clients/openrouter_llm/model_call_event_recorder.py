@@ -115,5 +115,8 @@ class ModelCallEventRecorder(BaseCallbackHandler):
         attributes = {'input_tokens': input_tokens, 'output_tokens': output_tokens, 'cached_input_tokens': cached,
                       'cost_usd': None if cost is None else round(cost, 6),
                       'finish_reason': (getattr(message, 'response_metadata', None) or {}).get('finish_reason')}
+        metadata = getattr(message, 'response_metadata', None) or {}
+        if metadata.get('cached'):  # harness replay: the answer came from context/seo/answers/
+            attributes.update({'cached': True, 'provider': metadata.get('provider'), 'task_id': metadata.get('task_id')})
         # An unknown price or a missing finish reason is left out instead of being logged as null.
         return {name: value for name, value in attributes.items() if value is not None}

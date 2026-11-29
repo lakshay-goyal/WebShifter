@@ -1,6 +1,6 @@
 ---
 name: technical-onpage
-description: Canonical, robots, lang, viewport, permanent host redirect, prerender/shared-shell, soft 404, trailing slash, mobile parity, slug. Deterministic.
+description: Canonical, robots, lang, viewport, permanent host redirect, prerender/shared-shell, soft 404, mobile parity. Deterministic (slug rules and trailing slash: url-structure).
 kind: deterministic
 order: 8
 ---
@@ -15,6 +15,4 @@ order: 8
 | host redirect chain | one hop to the canonical origin (skipped on a local origin) | advice |
 | served HTML | the route has its own head and content in the initial HTML | site change `chg_prerender` + advice; per-route head changes are `blocked` on it |
 | soft 404 | unknown URLs return 404 | site change `chg_soft_404` |
-| trailing slash | /x and /x/ are not both 200, handling is consistent, the redirect is 301/308 | advice |
 | mobile parity | same headings/links on mobile | advice |
-| slug | lowercase, hyphenated, ASCII, no spaces/underscores, path <= 75 chars, <= 4 folders, no long numeric ids (years 19xx/20xx are fine) | advice low |

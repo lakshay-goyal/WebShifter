@@ -14,3 +14,6 @@ import os
 
 os.environ['SEO_OBSERVABILITY'] = '0'
 os.environ['SEO_LANGFUSE'] = '0'
+# Model provider: today's OpenRouter path unless a test chooses another (with no OPENROUTER_API_KEY the auto default
+# would be the harness provider, which writes task files). Tests of the providers patch SEO_LLM_PROVIDER themselves.
+os.environ.setdefault('SEO_LLM_PROVIDER', 'openrouter')

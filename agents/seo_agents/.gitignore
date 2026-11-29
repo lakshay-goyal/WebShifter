@@ -14,3 +14,6 @@ wheels/
 
 # Agent run logs and evaluation reports copied out of the sandbox (one folder per run)
 seo_agent_runs/
+
+# Local run output if the engine is pointed at its own folder
+/context/

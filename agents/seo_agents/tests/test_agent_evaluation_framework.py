@@ -15,7 +15,7 @@ from unittest.mock import patch
 from seo_agents.agent_evaluation.agent_evaluation_workflow import AgentEvaluationWorkflow
 from seo_agents.agent_evaluation.agent_run_record.agent_run_record import AgentRunRecord
 from seo_agents.agent_evaluation.agent_run_record.agent_run_record_loader import AgentRunRecordLoader
-from seo_agents.agent_evaluation.agent_run_record.synthetic_run_builder import SyntheticRunBuilder
+from tests.support.synthetic_run_builder import SyntheticRunBuilder
 from seo_agents.agent_evaluation.evaluation_command_line import main, parse_args, settings_from
 from seo_agents.agent_evaluation.evaluation_domain_models import (METHOD_LLM_JUDGE, OUTCOME_ERROR, OUTCOME_FAILED,
                                                                   OUTCOME_PASSED, OUTCOME_SKIPPED, EvaluationCategory,
@@ -146,6 +146,65 @@ class EvaluatorFactoryTest(unittest.TestCase):
         self.assertEqual(names[:len(trajectory_names)], trajectory_names)
         self.assertEqual(len(names), len(set(names)))
 
+    def test_local_mode_builds_only_the_kept_evaluators(self):
+        """E9: a local run gets at most 27 evaluators: 12 trajectory, the report evaluators and 2 judges."""
+        evaluators = EvaluatorFactory(replace(SETTINGS, mode='local'), judge=object()).create_all_in_run_order()
+        names = [evaluator.name for evaluator in evaluators]
+        by_method = {method: [e.name for e in evaluators if e.method == method]
+                     for method in (METHOD_LLM_JUDGE, 'deterministic')}
+        self.assertLessEqual(len(evaluators), 27)
+        trajectory = [name for name in names if name in {cls.name for cls in TRAJECTORY_EVALUATOR_CLASSES}]
+        self.assertEqual(len(trajectory), 12)
+        self.assertEqual(sorted(by_method[METHOD_LLM_JUDGE]),
+                         ['model_output_faithfulness_judge', 'onpage_proposal_quality_judge'])
+        for left_out in ('pipeline_step_order', 'workflow_node_completion', 'tool_registry_conformance',
+                         'keyword_relevance_judge', 'article_quality_judge', 'offpage_outreach_quality_judge',
+                         'trajectory_quality_judge', 'error_recovery_judge', 'report_usefulness_judge'):
+            self.assertNotIn(left_out, names)
+
+    def test_github_mode_adds_the_tool_loop_evaluators_and_the_switch_adds_the_optional_judges(self):
+        github = [e.name for e in EvaluatorFactory(replace(SETTINGS, mode='github'), judge=object())
+                  .create_all_in_run_order()]
+        self.assertEqual(github[:len(TRAJECTORY_EVALUATOR_CLASSES)], [cls.name for cls in TRAJECTORY_EVALUATOR_CLASSES])
+        self.assertNotIn('keyword_relevance_judge', github)
+        extended = [e.name for e in EvaluatorFactory(replace(SETTINGS, optional_judges_enabled=True), judge=object())
+                    .create_all_in_run_order()]
+        self.assertTrue({'keyword_relevance_judge', 'article_quality_judge',
+                         'offpage_outreach_quality_judge'} <= set(extended))
+        only = EvaluatorFactory(replace(SETTINGS, only_evaluators=('pipeline_step_order', 'article_quality_judge')),
+                                judge=object()).create_all_in_run_order()
+        self.assertEqual([e.name for e in only], ['pipeline_step_order', 'article_quality_judge'])
+
+    def test_mode_comes_from_seo_eval_mode_or_github_actions(self):
+        self.assertEqual(EvaluationSettings.from_environment({}).mode, 'local')
+        self.assertEqual(EvaluationSettings.from_environment({'GITHUB_ACTIONS': 'true'}).mode, 'github')
+        self.assertEqual(EvaluationSettings.from_environment({'GITHUB_ACTIONS': 'true', 'SEO_EVAL_MODE': 'local'}).mode,
+                         'local')
+        self.assertFalse(EvaluationSettings.from_environment({}).optional_judges_enabled)
+
+    def test_harness_provider_without_a_judge_provider_skips_both_judges(self):
+        from seo_agents.agent_evaluation.llm_judge.llm_judge import REASON_SAME_MODEL, judge_separation_reason
+        environment = {'SEO_LLM_PROVIDER': 'harness', 'PATH': ''}
+        settings = replace(SETTINGS, mode='local', llm_judge_enabled=True)
+        with patch.dict(os.environ, environment, clear=True):
+            self.assertEqual(judge_separation_reason(), REASON_SAME_MODEL)
+            judges = [e for e in EvaluatorFactory(settings).create_all_in_run_order() if e.method == METHOD_LLM_JUDGE]
+            results = [judge.evaluate_safely(SyntheticRunBuilder.healthy_pipeline_run()) for judge in judges]
+        self.assertEqual(len(results), 2)
+        for result in results:
+            self.assertEqual(result.outcome, OUTCOME_SKIPPED)
+            self.assertIn(REASON_SAME_MODEL, result.summary)
+
+    def test_judge_on_the_answering_model_is_refused_and_another_model_is_allowed(self):
+        from seo_agents.agent_evaluation.llm_judge.llm_judge import REASON_SAME_MODEL, judge_separation_reason
+        same = {'SEO_LLM_PROVIDER': 'openrouter', 'SEO_EVAL_JUDGE_MODEL': 'anthropic/claude-sonnet-5.5',
+                'OPENROUTER_MID_MODEL': 'anthropic/claude-sonnet-5.5'}
+        self.assertEqual(judge_separation_reason('openrouter', environment=same), REASON_SAME_MODEL)
+        other = dict(same, SEO_EVAL_JUDGE_MODEL='openai/gpt-5.5')
+        self.assertIsNone(judge_separation_reason('openrouter', environment=other))
+        self.assertIsNone(judge_separation_reason('openrouter', environment={'SEO_EVAL_JUDGE_PROVIDER': 'codex_cli'}))
+        self.assertEqual(judge_separation_reason('codex_cli', environment={}), REASON_SAME_MODEL)
+
     def test_no_judge_is_built_when_there_is_no_judge_evaluator(self):
         factory = factory_with((AlwaysPasses,))
         factory.create_all_in_run_order()
@@ -232,10 +291,10 @@ class RunSummaryBuilderTest(unittest.TestCase):
     def test_facts_of_a_healthy_run(self):
         summary = RunSummaryBuilder().build(SyntheticRunBuilder.healthy_pipeline_run())
         self.assertEqual([step['name'] for step in summary['steps']],
-                         ['clone', 'install', 'explore', 'keywords', 'onpage', 'offpage', 'bundle'])
-        self.assertEqual(summary['steps'][0], {'name': 'clone', 'status': 'ok', 'seconds': 1.0})
-        self.assertEqual(summary['counts'], {'events': 69, 'workflow_nodes': 11, 'tool_calls': 11, 'model_calls': 3,
-                                             'log_messages': 3})
+                         ['prepare', 'install', 'explore', 'keywords', 'onpage', 'offpage'])
+        self.assertEqual(summary['steps'][0], {'name': 'prepare', 'status': 'ok', 'seconds': 1.0})
+        self.assertEqual(summary['counts'], {'events': 66, 'workflow_nodes': 11, 'tool_calls': 11, 'model_calls': 3,
+                                             'log_messages': 2})
         self.assertEqual((summary['tool_error_count'], summary['pipeline_errors'], summary['unfinished_spans']),
                          (0, [], []))
         self.assertEqual(summary['model_usage']['calls'], 3)
@@ -296,7 +355,7 @@ class EvaluationReportWriterTest(unittest.TestCase):
                          '## Notes from passed evaluators', '- [info] a note from a passed evaluator',
                          '## Evaluators that crashed', '- **raises_inside**: evaluator crashed: RuntimeError: evaluator bug',
                          '## Skipped evaluators', '- **never_applies**: the stage did not run',
-                         '## Run summary', '- **steps**:', '  - name: clone, status: ok, seconds: 1.0',
+                         '## Run summary', '- **steps**:', '  - name: prepare, status: ok, seconds: 1.0',
                          '## Improvement plan', '- **summary**: do better'):
             self.assertIn(expected, markdown)
 
@@ -389,7 +448,8 @@ class AgentEvaluationWorkflowTest(unittest.TestCase):
 
     def workflow(self, evaluator_classes=TRAJECTORY_EVALUATOR_CLASSES, *, record_loader=None, **changed_settings):
         """The workflow with the given deterministic evaluators (no judge evaluators), the fake advisor and the fake
-        publisher of this test."""
+        publisher of this test. GitHub mode, so every trajectory evaluator runs."""
+        changed_settings.setdefault('mode', 'github')
         return AgentEvaluationWorkflow(
             settings=replace(SETTINGS, **changed_settings), record_loader=record_loader, advisor=self.advisor,
             score_publisher=self.publisher, evaluator_factory=factory_with(evaluator_classes, **changed_settings))
@@ -558,7 +618,7 @@ class EvaluationCommandLineTest(unittest.TestCase):
         SyntheticRunBuilder.healthy_pipeline_builder().write_log(self.healthy_run_dir)
         self.crashed_run_dir = self.root / 'crashed'
         crashed = SyntheticRunBuilder(run_id='crashed-run')
-        crashed.start_span(SpanKind.PIPELINE_STEP, 'clone')
+        crashed.start_span(SpanKind.PIPELINE_STEP, 'prepare')
         crashed.write_log(self.crashed_run_dir)
         self.workflow_settings = []
 

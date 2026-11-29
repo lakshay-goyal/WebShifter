@@ -1,7 +1,7 @@
 """Run the site-wide live measurements on the served site: Web Vitals on representative URLs and link checks.
 
     resolve_field_origin()  the public production origin whose real users CrUX reports on (or None)
-    run_lighthouse()   Lighthouse / PSI lab + CrUX field data on one representative URL per template (SEO_LIGHTHOUSE_MAX_PAGES)
+    run_lighthouse()   Lighthouse / PSI lab + CrUX field data on select_performance_pages() (every static page + N per template)
     site_field_history()    CrUX History API weekly trend for the production origin
     run_link_checks()  status of every internal link and a sample of external ones (SEO_EXTERNAL_LINK_SAMPLE)
     link_state()       ok | broken | blocked | error for one link-check result (bot walls are blocked, not broken)
@@ -14,7 +14,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 
 from seo_agents.shared.workflow_support.step_logger import progress
-from seo_agents.utils.config import setting_int, setting_text
+from seo_agents.utils.config import setting_int, setting_limit, setting_text
 
 
 def same_site(url, base):
@@ -71,23 +71,40 @@ def url_path_and_query(url):
     return (parts.path or '/') + ('?' + parts.query if parts.query else '')
 
 
+def page_robots_text(page):
+    """The page's robots meta as lower-case text ('' when none)."""
+    robots = (page.get('head') or {}).get('robots')
+    if isinstance(robots, dict):
+        robots = robots.get('value')
+    return str(robots or '').lower()
+
+
+def select_performance_pages(pages, per_template=3, cap=None):
+    """Pages to measure (spec D1): every `static` page, plus the first `per_template` `concrete` instances of each
+    template sorted by inbound link count (busiest first). Noindex pages and template rows are skipped; `cap` (None =
+    no cap) applies last, home first."""
+    eligible = [p for p in pages if p.get('instance_status') != 'template' and 'noindex' not in page_robots_text(p)]
+    static = [p for p in eligible if p.get('instance_status', 'static') == 'static']
+    by_template = {}
+    for page in eligible:
+        if page.get('instance_status') == 'concrete':
+            by_template.setdefault(page.get('template') or page.get('route') or '', []).append(page)
+    chosen = sorted(static, key=lambda p: (p['url'] != '/', p['url']))
+    for template in sorted(by_template):
+        busiest = sorted(by_template[template], key=lambda p: (-((p.get('links') or {}).get('in_count') or 0), p['url']))
+        chosen += busiest[:max(0, int(per_template or 0))]
+    return chosen[:cap] if cap else chosen
+
+
 def run_lighthouse(base_url, pages, field_origin=None):
     """{page id: Web Vitals result} for one representative page per template (home first). field_origin + page path is
     the page's public URL for CrUX."""
     from seo_agents.codebase_exploration.live_site_measurement.lighthouse_audit import measure_many, performance_available
     if not performance_available(base_url, field_origin):
         return {}
-    limit = setting_int('SEO_LIGHTHOUSE_MAX_PAGES')
-    # One representative per template first (home, then each template's first instance).
-    chosen, templates = [], set()
-    for page in sorted(pages, key=lambda p: (p['url'] != '/', p['url'])):
-        if page['instance_status'] == 'template' or page['rendering']['method'] != 'measured':
-            continue
-        if page['template'] not in templates or len(chosen) < limit // 2:
-            chosen.append(page)
-            templates.add(page['template'])
-        if len(chosen) >= limit:
-            break
+    measured = [page for page in pages if (page.get('rendering') or {}).get('method') == 'measured']
+    chosen = select_performance_pages(measured, setting_int('SEO_LIGHTHOUSE_PER_TEMPLATE'),
+                                      setting_limit('SEO_LIGHTHOUSE_MAX_PAGES'))
     # Measure the URL the crawler actually loaded (e.g. /about.html behind the route /about), so Lighthouse sees the
     # same page as the renderer; the route URL only when there is no same-site final URL.
     urls = {page['id']: (final if same_site(final := (page.get('http') or {}).get('final_url'), base_url)

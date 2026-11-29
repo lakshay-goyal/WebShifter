@@ -25,7 +25,7 @@ class AttributionStage:
         from seo_agents.codebase_exploration.site_model.site_model_assembly.attribution_gap_collection import collect_gaps
         from seo_agents.codebase_exploration.site_model.site_model_assembly.lighthouse_and_link_checks import (resolve_field_origin, run_lighthouse,
                                                                                                          run_link_checks, site_field_history)
-        from seo_agents.codebase_exploration.site_model.site_model_assembly.link_graph import annotate_inbound_links_and_orphans
+        from seo_agents.codebase_exploration.site_model.site_model_assembly.link_graph import annotate_inbound_links_and_orphans, dynamic_page_patterns
         from seo_agents.codebase_exploration.site_model.site_model_assembly.page_assembly import assemble_page, empty_page, merge_measured
         from seo_agents.codebase_exploration.site_model.source_lens.source_lens import SourceLens
         from seo_agents.codebase_exploration.site_model.url_manifest import UrlManifestBuilder
@@ -39,6 +39,10 @@ class AttributionStage:
                                                       site_url=state.get('base_url'), extra_urls=state.get('extra_urls', []) + crawl,
                                                       learned_rows=state.get('learned', []), own_hosts=set(state.get('own_hosts', [])))
             state = {**state, 'manifest_notes': notes}
+            capped = set(state.get('capped_templates') or ())
+            for page in pages:  # B8: the crawl stopped expanding this template at its per-template cap
+                if page.get('instance_status') == 'template' and page.get('route') in capped:
+                    page['instances_capped'] = True
         with progress('site graph: source lens + attribution'):
             source_pages, ctx = SourceLens().extract(state['snapshot'], state['index'], state['fingerprint'], [p for p in pages if p['template']])
             attributor = ServedValueAttributor(ctx)
@@ -61,7 +65,7 @@ class AttributionStage:
             samples = [p['url'] for p in sorted(pages, key=lambda p: (len(p['url']), p['url']))
                        if p['instance_status'] in {'static', 'concrete'} and p['url'] != '/']
             probes = probe_site(base, samples)
-        annotate_inbound_links_and_orphans(model_pages)
+        annotate_inbound_links_and_orphans(model_pages, patterns=dynamic_page_patterns(model_pages))
         gaps = attributor.gaps + collect_gaps(model_pages, state['snapshot']['files'], attributor.gaps)
         tasks = []
         if config['gap_workers']:

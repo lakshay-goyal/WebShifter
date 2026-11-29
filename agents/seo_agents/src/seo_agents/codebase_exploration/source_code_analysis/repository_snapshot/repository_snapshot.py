@@ -3,7 +3,7 @@
 import hashlib
 import json
 import re
-import os
+import posixpath
 import codecs
 import stat
 from collections import Counter
@@ -12,7 +12,9 @@ from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
 from seo_agents.codebase_exploration.source_code_analysis.page_content.asset_probe import probe_asset
-from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.snapshot_path_filters import SKIP_DIRS
+from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.candidate_file_listing import (
+    _seo_config, list_candidate_files, load_exclude_overrides, order_for_capture, workspace_dependency_roots)
+from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.snapshot_path_filters import AGENT_OUTPUT_DIRS, SKIP_DIRS
 
 MAX_FILES = 2000          # source/text files loaded; binary assets have their own budget below
 MAX_ASSETS = 5000
@@ -119,7 +121,8 @@ def redact_env(text):
 
 def _excluded_dir_reason(path, name, relative_dir, at_root, hugo_site):
     """Why a directory is pruned from the walk, or None to descend into it."""
-    return ('symlink' if path.is_symlink() else 'credential-or-secret' if secret_name(name)
+    return ('agent-output' if relative_dir in AGENT_OUTPUT_DIRS
+            else 'symlink' if path.is_symlink() else 'credential-or-secret' if secret_name(name)
             else 'dependencies-or-generated' if name in SKIP_DIRS | {'vendor', 'seo_reports'}
             else 'build-output' if name in GENERATED_DIRS or relative_dir in GENERATED_DIRS
             else 'hugo-build-output' if at_root and name == 'public' and hugo_site
@@ -267,34 +270,165 @@ def _directory_walk_order(name):
     return (0 if lowered in SOURCE_DIRS else 2 if lowered in {'public', 'static', 'assets', 'images', 'img', 'media', 'uploads', 'fonts'} else 1, name)
 
 
-def _walk_repository(root, file_capture, hugo_site, walk_errors):
-    """Walk the checkout once: prune excluded directories (listed as subtree rows), capture every other file."""
-    for directory, dirs, names in os.walk(root, followlinks=False,
-                                         onerror=lambda error: walk_errors.append(type(error).__name__)):
-        kept = []
-        at_root = Path(directory) == root
-        for name in sorted(dirs, key=_directory_walk_order):
-            path = Path(directory) / name
-            relative_dir = path.relative_to(root).as_posix()
-            reason = _excluded_dir_reason(path, name, relative_dir, at_root, hugo_site)
+PRIORITY_MANIFEST = re.compile(r'(?:^|/)(?:package\.json|composer\.json|style\.css|theme\.json|react-router\.config\.[cm]?[jt]s|'
+                               r'routes\.ts|shopify\.app\.toml)$|^context/(?:bootstrap|project)\.json$|^agency\.config\.json$')
+
+
+def _subtree_row(relative, reason, descendant_count=None):
+    return {'path': relative, 'kind': 'subtree', 'status': 'excluded', 'reason': reason, 'descendant_count': descendant_count}
+
+
+def _capture_next_manifests(root, relative_dir, file_capture):
+    path = root / relative_dir
+    if path.is_symlink():
+        return
+    for manifest in MANIFESTS:
+        candidate = path / manifest
+        if candidate.is_file() and not any(p.is_symlink() for p in [candidate, candidate.parent]):
+            file_capture.capture(candidate)
+
+
+class CandidateFileFilter:
+    """The directory/file pruning of one snapshot: the built-in rules of `_excluded_dir_reason` plus the default /
+    user exclude patterns. Excluded subtrees become inventory rows (`default-exclude:<pattern>`, `gitignored`, ...)."""
+
+    def __init__(self, root, rules, hugo_site):
+        self.root, self.rules, self.hugo_site = root, rules, hugo_site
+        self.subtrees = {}               # relative dir -> [reason, descendant count or None]
+        self.excluded_by_default = Counter()
+        self._dir_reason_cache = {}
+
+    def dir_reason(self, relative_dir):
+        if relative_dir not in self._dir_reason_cache:
+            name = posixpath.basename(relative_dir)
+            reason = _excluded_dir_reason(self.root / relative_dir, name, relative_dir, '/' not in relative_dir, self.hugo_site)
+            if reason is None and self.rules:
+                pattern = self.rules.reason(relative_dir, is_dir=True)
+                reason = 'default-exclude:' + pattern if pattern else None
+            self._dir_reason_cache[relative_dir] = reason
+        return self._dir_reason_cache[relative_dir]
+
+    def prune(self, relative_dir, name=None):
+        """For the fallback walk: True (and a subtree row) when the directory is excluded."""
+        reason = self.dir_reason(relative_dir)
+        if reason:
+            self._record(relative_dir, reason, None)
+        return bool(reason)
+
+    def keep(self, relative):
+        """For a listed file: False (and a subtree / file count) when an ancestor directory or the file is excluded."""
+        parts = relative.split('/')
+        for depth in range(1, len(parts)):
+            directory = '/'.join(parts[:depth])
+            reason = self.dir_reason(directory)
             if reason:
-                file_capture.inventory.append({'path': path.relative_to(root).as_posix(), 'kind': 'subtree',
-                                               'status': 'excluded', 'reason': reason, 'descendant_count': None})
-                if name == '.next' and not path.is_symlink():
-                    for manifest in MANIFESTS:
-                        candidate = path / manifest
-                        if candidate.is_file() and not any(p.is_symlink() for p in [candidate, candidate.parent]):
-                            file_capture.capture(candidate)
-            else:
-                kept.append(name)
-        dirs[:] = kept
-        # Prioritize configuration within a directory; inventory continues after all caps.
-        for name in sorted(names, key=lambda n: ('configuration' not in file_roles(n), n)):
-            file_capture.capture(Path(directory) / name)
+                self._record(directory, reason, 1)
+                return False
+        if self.rules:
+            pattern = self.rules.reason(relative)
+            if pattern:
+                self.excluded_by_default[pattern] += 1
+                return False
+        return True
+
+    def _record(self, directory, reason, count):
+        entry = self.subtrees.setdefault(directory, [reason, 0 if count else None])
+        if count and entry[1] is not None:
+            entry[1] += count
+        if reason.startswith('default-exclude:'):
+            self.excluded_by_default[reason[len('default-exclude:'):]] += count or 1
 
 
-def snapshot_repository(repo_path=None, *, max_files=None, max_file_bytes=None, max_source_bytes=None):
-    """Walk the checkout within the budgets and return the snapshot payload (files, assets, inventory, coverage)."""
+def _priority_manifest_texts(root, paths, limit=200_000):
+    texts = {}
+    for relative in paths:
+        if PRIORITY_MANIFEST.search(relative) and 'node_modules/' not in relative:
+            path = root / relative
+            try:
+                if not path.is_symlink() and path.is_file() and path.stat().st_size <= limit:
+                    texts[relative] = path.read_text(errors='replace')
+            except OSError:
+                continue
+    return texts
+
+
+def harness_manifest_texts(root, limit=200_000):
+    """The harness hints (context/bootstrap.json, context/project.json, agency.config.json) even when context/ is
+    excluded from capture: they name the primary site."""
+    from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.primary_site_selection import HARNESS_MANIFESTS
+    texts = {}
+    for relative in HARNESS_MANIFESTS:
+        path = root / relative
+        try:
+            if relative != 'package.json' and not path.is_symlink() and path.is_file() and path.stat().st_size <= limit:
+                texts[relative] = path.read_text(errors='replace')
+        except OSError:
+            continue
+    return texts
+
+
+def _primary_site_order(root, paths, *, site_root=None):
+    """(ordered paths, selection): the primary site, its workspace packages, WordPress modules/themes, then the rest."""
+    from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.framework_detection import detect_sites
+    from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.primary_site_selection import select_primary_site
+    manifests = _priority_manifest_texts(root, paths)
+    harness = harness_manifest_texts(root)
+    manifests.update(harness)
+    try:
+        selection = select_primary_site(manifests, paths, detect_sites(manifests, paths), site_root=site_root)
+    except Exception as error:  # ordering is an optimisation; never fail the snapshot over it
+        selection = {'root': site_root, 'reason': 'selection-failed:' + type(error).__name__, 'excluded': []}
+    primary_root = selection.get('root') or ''
+    workspace = workspace_dependency_roots(manifests, primary_root) if primary_root else []
+    extra = sorted({p.split('/')[0] + '/' + p.split('/')[1] for p in paths if p.startswith('modules/') and p.count('/') >= 2})
+    extra += [r for r in [selection.get('runtime_root')] if r]
+    ordered = order_for_capture(paths, primary_root, workspace, extra, walk_order=_directory_walk_order)
+    selection['workspace_roots'] = workspace
+    selection['harness_manifests'] = harness
+    return ordered, selection
+
+
+def _walk_repository(root, file_capture, hugo_site, walk_errors, *, rules=None, use_gitignore=True, site_root=None):
+    """List the candidate files once (git or .gitignore-aware walk), prune excluded directories (listed as subtree rows),
+    order them primary site first and capture every kept file. Returns the listing facts for `coverage`."""
+    candidate_filter = CandidateFileFilter(root, rules, hugo_site)
+    ignored = []
+    try:
+        listed, method = list_candidate_files(root, use_gitignore=use_gitignore, prune=candidate_filter.prune,
+                                              ignored_subtrees=ignored)
+    except OSError as error:
+        walk_errors.append(type(error).__name__)
+        listed, method = [], 'failed'
+    kept = []
+    for relative in listed:
+        path = root / relative
+        if not (path.is_file() or path.is_symlink()):
+            continue                       # tracked but deleted, or a submodule directory
+        if candidate_filter.keep(relative):
+            kept.append(relative)
+    for directory in ignored:
+        if not any(directory == d or directory.startswith(d + '/') for d in candidate_filter.subtrees):
+            candidate_filter.subtrees.setdefault(directory, ['gitignored', None])
+    for directory, (reason, count) in sorted(candidate_filter.subtrees.items()):
+        file_capture.inventory.append(_subtree_row(directory, reason, count))
+        if posixpath.basename(directory) == '.next':
+            _capture_next_manifests(root, directory, file_capture)
+    ordered, selection = _primary_site_order(root, kept, site_root=site_root)
+    for relative in ordered:
+        file_capture.capture(root / relative)
+    return {'listing_method': method, 'excluded_by_default': dict(sorted(candidate_filter.excluded_by_default.items())),
+            'primary_site_root': selection.get('root'), 'primary_site': selection}
+
+
+def snapshot_repository(repo_path=None, *, max_files=None, max_file_bytes=None, max_source_bytes=None,
+                        extra_excludes=(), include=(), use_gitignore=True, site_root=None, all_sites=False):
+    """Capture the checkout within the budgets and return the snapshot payload (files, assets, inventory, coverage).
+
+    extra_excludes / include   gitwildmatch patterns added to / re-included from DEFAULT_EXCLUDES (`--exclude`,
+                               `--include`, plus `exclude` / `include` in <repo>/context/seo/config.json)
+    use_gitignore              False (`--no-gitignore`) lists every file instead of honouring .gitignore
+    site_root / all_sites      the primary-site choice (`--site-root`, `--all-sites`); recorded in `scope` so
+                               framework detection and route discovery honour it"""
     root = Path(repo_path or Path.cwd()).resolve()
     if not root.is_dir():
         raise ValueError('Repository directory does not exist')
@@ -303,27 +437,41 @@ def snapshot_repository(repo_path=None, *, max_files=None, max_file_bytes=None, 
     max_source_bytes = MAX_SOURCE_BYTES if max_source_bytes is None else max_source_bytes
     if min(max_files, max_file_bytes, max_source_bytes) < 1:
         raise ValueError('Snapshot budgets must be positive')
+    if site_root is None:
+        configured = _seo_config(root).get('site_root')
+        site_root = configured if isinstance(configured, str) else None
     file_capture = SnapshotFileCapture(root, max_files, max_file_bytes, max_source_bytes)
     hugo_site = _is_hugo_site(root)
     walk_errors = []
-    _walk_repository(root, file_capture, hugo_site, walk_errors)
+    listing = _walk_repository(root, file_capture, hugo_site, walk_errors,
+                               rules=load_exclude_overrides(root, extra_excludes, include),
+                               use_gitignore=use_gitignore, site_root=site_root)
     limitations, coverage, doc_files = _limitations_coverage_and_doc_files(
         file_capture.inventory, file_capture.files, walk_errors,
         (file_capture.total, file_capture.source_reads, file_capture.asset_probes, file_capture.asset_count),
         (max_files, max_file_bytes, max_source_bytes))
+    coverage.update(listing_method=listing['listing_method'], excluded_by_default=listing['excluded_by_default'],
+                    primary_site_root=listing['primary_site_root'])
     payload = {'files': file_capture.files, 'assets': file_capture.assets, 'limitations': limitations,
                'doc_files': sorted(doc_files), 'env_hints': file_capture.env_hints,
-               'inventory': sorted(file_capture.inventory, key=lambda r: r['path']), 'coverage': coverage}
+               'inventory': sorted(file_capture.inventory, key=lambda r: r['path']), 'coverage': coverage,
+               'scope': {'site_root': site_root, 'all_sites': bool(all_sites), 'primary_site': listing['primary_site']}}
     payload['sha256'] = content_identity(payload)
     payload['observed_at'] = datetime.now(timezone.utc).isoformat()
     return payload
 
 
 class RepositorySnapshotTool:
-    """Tool: capture one bounded, read-only snapshot of a repository (content-hash identity, secrets redacted)."""
+    """Tool: capture one bounded, read-only snapshot of a repository (content-hash identity, secrets redacted).
+
+    The exclude / gitignore / site-root options given to the constructor apply to every capture."""
 
     name = 'repository_snapshot'
 
-    def capture(self, repo_path=None, *, max_files=None, max_file_bytes=None, max_source_bytes=None):
+    def __init__(self, *, extra_excludes=(), include=(), use_gitignore=True, site_root=None, all_sites=False):
+        self.options = {'extra_excludes': tuple(extra_excludes or ()), 'include': tuple(include or ()),
+                        'use_gitignore': use_gitignore, 'site_root': site_root, 'all_sites': all_sites}
+
+    def capture(self, repo_path=None, *, max_files=None, max_file_bytes=None, max_source_bytes=None, **options):
         return snapshot_repository(repo_path, max_files=max_files, max_file_bytes=max_file_bytes,
-                                   max_source_bytes=max_source_bytes)
+                                   max_source_bytes=max_source_bytes, **{**self.options, **options})

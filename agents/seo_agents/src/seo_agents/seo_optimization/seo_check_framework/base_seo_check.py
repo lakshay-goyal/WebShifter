@@ -18,7 +18,7 @@ def check_result(status='done', data=None, changes=None, errors=None, meta=None,
 class BaseSeoCheck:
     """One SEO checklist item (on-page, technical or quality assurance).
 
-    name          LangGraph node name and the key of this check's result per page (an output contract: never rename)
+    name          LangGraph node name and the key of this check's result per page (an output contract: rename with care)
     skill         shared/config/prompts/onpage/<skill>/SKILL.md (the prompt for model checks, the documentation otherwise)
     seo_category  'on_page' | 'technical' | 'quality_assurance' (SeoCheckFactory groups the checks by it)
     uses_model    True when the check calls the content writer (model settings: llm_model_settings 'onpage.<skill>')
@@ -38,6 +38,11 @@ class BaseSeoCheck:
     @property
     def tools(self):
         return tools_for('onpage.' + self.name)
+
+    def applies(self, ctx):
+        """Does this check apply to the page (ctx: a PageContext with the earlier results)? False -> the workflow
+        records it as skipped ('not applicable') without running it."""
+        return True
 
     def run(self, ctx, prior, writer):
         """ctx: the page's facts (a PageContextBuilder dict or a PageContext); prior: earlier check results for the

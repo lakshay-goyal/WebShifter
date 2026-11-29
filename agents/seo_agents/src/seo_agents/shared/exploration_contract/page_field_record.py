@@ -209,4 +209,7 @@ def shard_fact(field, host, shard_edit, value_key='value'):
            'edit': shard_edit(field.get('edit'), field.get('candidates'))}
     if field.get('grounding'):
         out['grounding'] = field['grounding']
+    for key in ('template_value', 'unresolved_placeholders'):   # client_facts.resolve_field_placeholders()
+        if field.get(key):
+            out[key] = field[key]
     return out

@@ -12,6 +12,7 @@ from seo_agents.codebase_exploration.source_code_analysis.page_content.href_kind
                                                                                          internal_if_own_host_else_absolute)
 from seo_agents.codebase_exploration.site_model.value_attribution.comparable_values import casefolded_unescaped_text_or_empty, urlsplit_path_without_trailing_slash
 from seo_agents.shared.exploration_contract.page_field_record import DATA_OR_TRANSLATION_EDIT_KINDS
+from seo_agents.codebase_exploration.site_model.url_manifest import href_flags
 
 LOWERCASE_LINK_AND_BUTTON_TAGS = {'a', 'link', 'nuxtlink', 'nuxt-link', 'routerlink', 'router-link', 'navlink', 'anchor', 'navitem', 'button'}
 LINK_ATTRS = {'href', 'to', 'url', 'link', 'path', 'xlink:href'}
@@ -107,7 +108,8 @@ class LinkAttributor:
         observed_links = summary.get('links', [])
         for position, observed in enumerate(observed_links):
             href, anchor = observed.get('href'), observed.get('text') or ''
-            record = {'href': href, 'resolved': observed.get('resolved'), 'anchor': anchor, 'aria_label': observed.get('aria_label'),
+            record = {'href': href, 'href_flags': href_flags(href, self.ctx.own_hosts), 'resolved': observed.get('resolved'),
+                      'anchor': anchor, 'aria_label': observed.get('aria_label'),
                       'rel': observed.get('rel'), 'target': observed.get('target'), 'section': observed.get('section'),
                       'in_main': observed.get('in_main'), 'kind': classify_href_by_own_hosts(href, self.ctx.own_hosts),
                       'visible': observed.get('visible'), 'img_alt': observed.get('img_alt') or None, 'method': method,
@@ -121,6 +123,12 @@ class LinkAttributor:
                 next((s for s in source_links if s.get('href') is None and anchor and casefolded_unescaped_text_or_empty(s.get('anchor')) == casefolded_unescaped_text_or_empty(anchor)), None) or \
                 next((s for s in source_links if s.get('href') and urlsplit_path_without_trailing_slash(s.get('href')) == urlsplit_path_without_trailing_slash(href)
                       and (not anchor or not s.get('anchor') or casefolded_unescaped_text_or_empty(s.get('anchor')) == casefolded_unescaped_text_or_empty(anchor))), None)
+            if match is not None:
+                if match.get('href') is None and href:
+                    # The source element's href is an expression; the served value resolves it (link graph, B9).
+                    match['served_href'], match['method'] = href, 'rendered'
+                if match.get('el') is not None:
+                    record['el'] = match['el']  # keep the source element so the edit target survives
             hint_edit = self.candidate_finder.hinted(observed.get('src_hint'), href, LINK_ATTRS)[0] if href else None
             if hint_edit:
                 edit, anchor_edit, confidence = hint_edit, hint_edit, 0.98

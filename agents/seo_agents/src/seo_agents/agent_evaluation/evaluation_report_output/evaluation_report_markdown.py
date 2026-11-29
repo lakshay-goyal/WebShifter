@@ -129,7 +129,7 @@ class EvaluationReportMarkdown:
     def nested_bullet_lines(self, value, depth=0):
         """Any JSON-like value as an indented bullet list: a dict gives '- **key**: value' lines, a list gives one
         bullet per item, and anything nested goes one level deeper. A list item that is a small flat dict (a table
-        row such as {'name': 'clone', 'status': 'ok'}) stays on one line: 'name: clone, status: ok'."""
+        row such as {'name': 'prepare', 'status': 'ok'}) stays on one line: 'name: prepare, status: ok'."""
         indent = '  ' * depth
         if depth >= DEEPEST_NESTING or not isinstance(value, (dict, list, tuple)):
             return [indent + '- ' + self.one_line(value, EVIDENCE_CHARS)]

@@ -1,0 +1,6 @@
+{
+  "name": "shopify-agency-starter",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*", "apps/admin/extensions/*"],
+  "scripts": {"dev": "turbo run dev --parallel", "build": "turbo run build"}
+}

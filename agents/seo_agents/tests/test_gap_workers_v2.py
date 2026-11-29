@@ -179,5 +179,56 @@ class HelperContextTests(unittest.TestCase):
         self.assertTrue(all(t['scope']['snapshot'] for t in tasks))
 
 
+class HarnessGapTests(unittest.TestCase):
+    """SEO_LLM_PROVIDER=harness: a gap without an answer is 'pending' (never cached, never escalated); votes are 1."""
+
+    def setUp(self):
+        from seo_agents.external_service_clients.llm_providers.harness_task_protocol import PENDING_REGISTRY
+        PROCESS_PROVIDER_AUTH_FAILURE_LATCH.reset()
+        self.registry = PENDING_REGISTRY
+        self.registry.clear()
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.cache = self.root / 'gap-cache'
+        self.env = patch.dict(os.environ, {'SEO_LLM_PROVIDER': 'harness', 'SEO_OUTPUT_DIR': str(self.root / 'seo'),
+                                           'SEO_GAP_CACHE': str(self.cache)})
+        self.env.start()
+        self.cache_patch = patch.object(gap_task_solver, 'GAP_CACHE', self.cache)
+        self.cache_patch.start()
+
+    def tearDown(self):
+        self.cache_patch.stop()
+        self.env.stop()
+        self.registry.clear()
+        self.temp.cleanup()
+
+    def topic_task(self):
+        return {'task': 'topic_intent', 'page_id': 'p', 'packet': {'url': '/pricing', 'title': 'Acme pricing', 'headings': [], 'copy': ''}}
+
+    def test_pending_gap_is_not_cached_and_does_not_escalate(self):
+        result = gap_task_solver.solve(self.topic_task(), None)
+        self.assertEqual(result['status'], 'pending')
+        self.assertIsNone(result['answer'])
+        self.assertEqual(self.registry.ids(), [result['task_id']])
+        self.assertEqual(len(list((self.root / 'seo' / 'tasks').glob('*.json'))), 1)
+        self.assertFalse(self.cache.exists() and any(self.cache.iterdir()))
+        self.assertFalse(PROCESS_PROVIDER_AUTH_FAILURE_LATCH.is_tripped())
+
+    def test_votes_are_one_under_the_harness_provider(self):
+        task_id = gap_task_solver.solve(self.topic_task(), None)['task_id']
+        answers = self.root / 'seo' / 'answers'
+        answers.mkdir(parents=True)
+        vote = {'primary_topic': 'acme pricing', 'intent': 'commercial', 'candidate_queries': ['acme pricing'], 'reason': ''}
+        (answers / (task_id + '.json')).write_text(json.dumps({'id': task_id, 'answer': vote}))
+        result = gap_task_solver.solve(self.topic_task(), None)
+        self.assertEqual((result['status'], result['votes'], result['agreement']), ('resolved', 1, None))
+        self.assertEqual(len(list(self.cache.glob('*.json'))), 1)
+
+    def test_cache_key_separates_providers(self):
+        harness = gap_task_solver.cache_key(attr_task(), 'skill')
+        with patch.dict(os.environ, {'SEO_LLM_PROVIDER': 'openrouter'}):
+            self.assertNotEqual(gap_task_solver.cache_key(attr_task(), 'skill'), harness)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -10,7 +10,7 @@ It never edits the client's code. It only writes JSON under `<repo>/seo_reports/
 and the on-page / technical SEO proposals (step 5) read through `seo_agents/exploration_report_reader/`.
 
 Almost everything here is deterministic Python. The only model calls are in `llm_gap_resolution/` (small, validated
-answers for the few values code could not attribute) and in the deprecated, opt-in `deprecated_llm_category_extractors/`.
+answers for the few values code could not attribute).
 
 Entry point: `CodebaseExplorationWorkflow` / `run_codebase_exploration()` in
 [`codebase_exploration_workflow.py`](codebase_exploration_workflow.py). Output contract:
@@ -20,7 +20,6 @@ Entry point: `CodebaseExplorationWorkflow` / `run_codebase_exploration()` in
 python -m seo_agents.codebase_exploration <checkout>                        # repo_context.json + site_model/ + exploration/
 python -m seo_agents.codebase_exploration <checkout> --site-url https://x.y  # + raw / rendered / Lighthouse lenses
 python -m seo_agents.codebase_exploration <checkout> --render --build        # build + serve in a sandbox, then render
-python -m seo_agents.codebase_exploration <checkout> --with-llm-agents       # + 7 deprecated LLM category reports
 ```
 
 ## Run order
@@ -61,8 +60,7 @@ python -m seo_agents.codebase_exploration <checkout> --with-llm-agents       # +
    `ServedValueAttributor`, Lighthouse, link checks, live probes) -> LLM gap resolution (`LlmGapResolver`, built with
    the model provider, fanned out per gap) -> assemble. It writes `seo_reports/site_model/` and
    `seo_reports/exploration/`; the served site is closed once, when the run ends.
-5. **run_deprecated_llm_category_extractors**: only with `SEO_RUN_LLM_AGENTS=1` / `--with-llm-agents`.
-6. **finish**: rewrites `repo_context.json` with the site-model (and deprecated-extractor) summary.
+5. **finish**: rewrites `repo_context.json` with the site-model summary.
 
 A failure in a later step keeps every file already written.
 
@@ -107,18 +105,15 @@ codebase_exploration/
 │                                      and writes every value as a field record (both in shared/exploration_contract/)
 ├── llm_gap_resolution/                LlmGapResolver(model_factory): the gap protocol (tasks, answers, order) with
 │                                      small-model answers for attribution gaps (validated, cached)
-├── exploration_report_writers/        RepoContextWriter, site_model_writer, ExplorationWriter (+ exploration_shards/:
-│                                      ExplorationShardBuilder), schema validation
-└── deprecated_llm_category_extractors/  DEPRECATED, opt-in: LlmCategoryExtractionWorkflow + LlmCategoryExtractor
-                                       (seven model-written extractors), kept for comparison and tests
+└── exploration_report_writers/        RepoContextWriter, site_model_writer, ExplorationWriter (+ exploration_shards/:
+                                       ExplorationShardBuilder), schema validation
 ```
 
 Collaborators are injected through constructors with lazy defaults, so a learner can swap one: e.g.
-`CodebaseExplorationWorkflow(element_index_builder=...)`, `explore_site(..., model_factory=...)` (the gap-resolution
-model provider), `LlmCategoryExtractionWorkflow(category_extractor_factory=...)`,
+`CodebaseExplorationWorkflow(snapshot_tool=...)`, `explore_site(..., model_factory=...)` (the gap-resolution
+model provider),
 `JsxTsxParser(parser_cache=..., visitor_class=...)`, `FrameworkRouteAdapters(adapter_factory=...)`,
-`ElementIndexBuilder(parser_factory=..., data_extractor_factory=...)`, `SiteBuilderAndServer(strategy_factory=...)`,
-`ReactSourceEvaluationEngine(repo, url, module_loader_class=..., ...)` (deprecated offline extractor).
+`ElementIndexBuilder(parser_factory=..., data_extractor_factory=...)`, `SiteBuilderAndServer(strategy_factory=...)`.
 Dispatch tables are named registries: `GAP_RESULT_APPLIERS_BY_TASK_KIND` (llm_gap_resolution/gap_result_applier.py),
 `DECLARED_ROUTE_PARSERS` (route discovery), `ROUTE_ADAPTERS_BY_FRAMEWORK` (one `RouteAdapterRegistration` per
 framework), `REDIRECT_PARSERS_BY_FILE_PATTERN` (hosting config files), `JsxElementVisitor.HANDLER_METHOD_BY_NODE_TYPE`,
@@ -128,7 +123,7 @@ framework), `REDIRECT_PARSERS_BY_FILE_PATTERN` (hosting config files), `JsxEleme
 `source_code_analysis/page_content/href_kind_rules.py`.
 
 Configuration that this stage reads lives in `shared/config/`: tools per collector / stage in
-`agent_tool_registry.py`, model tier per LLM task in `llm_model_settings.py`, gap-resolution and deprecated-extractor
+`agent_tool_registry.py`, model tier per LLM task in `llm_model_settings.py`, gap-resolution
 prompts in `prompts/`, regex signal profiles (+ their docs) in `signal_profiles/`.
 
 ## Files written to `seo_reports/`
@@ -140,5 +135,4 @@ prompts in `prompts/`, regex signal profiles (+ their docs) in `signal_profiles/
 | `exploration/manifest.json`, `summary.json`, `site.json`, `entity.json`, `routes.json`, `pages/<route_id>.json`, `images.json`, `links.json`, `metadata.json`, `structured_data.json`, `performance.json`, `keywords.json` | `ExplorationWriter` | small, planner-friendly shards; `summary.json` holds the ranked issues |
 | `exploration/evidence/<ev_id>.json`, `exploration/schemas/*.schema.json` | `ExplorationWriter` | lazy source snippets per edit; JSON Schema per shard |
 
-`SEO_EXPLORATION_DIR` overrides the `exploration/` location. With `--with-llm-agents` the deprecated extractors'
-reports are kept in memory and published separately by later steps.
+`SEO_EXPLORATION_DIR` overrides the `exploration/` location.

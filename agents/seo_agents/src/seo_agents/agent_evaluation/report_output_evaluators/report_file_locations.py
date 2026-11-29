@@ -1,9 +1,9 @@
-"""Where every report lives under seo_reports/ and the fixed vocabularies of each report (statuses, limits, names).
+"""Where every report lives under <client>/context/seo/ and the fixed vocabularies of each report (statuses, limits, names).
 
 The stages own these values. agent_evaluation/ must not import a stage package (docs/architecture/dependency-rules.md),
 so each value is REPEATED here with a comment naming the stage module that defines the original. When a stage renames
 a file or adds a status, this is the one module of the report-output evaluators to update, and the comment says where
-to look. Paths are relative to seo_reports/ (what AgentRunRecord.read_report_json expects).
+to look. Paths are relative to that root (what AgentRunRecord.read_report_json expects).
 """
 
 # ---------------------------------------------------------------------- step 3: exploration
@@ -64,10 +64,15 @@ ONPAGE_SITE = 'onpage/site.json'
 ONPAGE_PAGE_FILES_GLOB = 'onpage/pages/*.json'
 # seo_optimization/seo_check_framework/seo_check_factory.py (CHECK_RUN_ORDER)
 ONPAGE_CHECK_RUN_ORDER = (
-    'intent', 'keyword_plan', 'page_plan', 'media_links', 'advice', 'media_technical', 'accessibility', 'technical',
-    'structured_data', 'social_meta', 'fact_check', 'head_hygiene', 'heading_structure', 'content_quality',
-    'link_hygiene', 'indexability', 'hreflang_i18n', 'security', 'performance', 'crawlability', 'qa')
+    'intent', 'page_plan', 'image_alt', 'media_technical', 'image_format', 'technical', 'url_structure',
+    'structured_data', 'head_hygiene', 'heading_structure', 'content_quality', 'link_hygiene', 'indexability',
+    'hreflang_i18n', 'performance', 'crawlability', 'hardcoded', 'fact_check', 'qa')
 ONPAGE_QA_CHECK_NAME = 'qa'                      # QaConsolidationCheck.name: builds the final change lists
+# seo_optimization/seo_reporting/site_level_checks.py: the site-level engines (one run per site, not per page);
+# their proposed changes are written to site-checks/changes.json
+SITE_LEVEL_CHECK_NAMES = ('speed_fixes', 'internal_link_graph', 'hydrogen_plumbing', 'faceted_navigation',
+                          'wordpress_plumbing', 'product_lifecycle')
+SITE_CHECKS_CHANGES = 'site-checks/changes.json'
 # seo_optimization/seo_optimization_workflow.py (the check_result(...) calls of the check node): one check on one page
 ONPAGE_CHECK_STATUSES = ('done', 'skipped', 'failed')
 # seo_optimization/change_proposals/change_operations.py (module docstring)
@@ -128,19 +133,8 @@ ACTION_CATEGORIES = ('ready_for_outreach', 'requires_content_improvement', 'requ
 OPPORTUNITY_SCORE_RANGE = (0, 100)               # CredibilityEvaluation.score
 UNIT_RANGE = (0, 1)                              # confidence, factor values, match similarity
 
-# ---------------------------------------------------------------------- step 7: bundle
-# report_publishing/report_bundle_writer.py (report_files: every bundled path starts with this prefix)
-BUNDLE_PATH_PREFIX = 'seo_reports/'
-BUNDLED_REPORT_FOLDERS = (SITE_MODEL_FOLDER, EXPLORATION_FOLDER, KEYWORDS_FOLDER, ONPAGE_FOLDER, OFFPAGE_FOLDER)
-# Files that describe the RUN, not the site: they must never be committed to the client repository.
-# shared/observability/agent_run_log_sinks.py (RUN_LOG_FILE_NAME), agent_run_record_loader.py (RUN_MANIFEST_FILE_NAME),
-# evaluation_report_output/evaluation_report_writer.py (REPORT_JSON_FILE_NAME, REPORT_MARKDOWN_FILE_NAME)
-RUN_ARTIFACT_FILE_NAMES = ('agent_run_log.jsonl', 'run_manifest.json', 'evaluation_report.json', 'evaluation_report.md')
-RUN_ARTIFACT_FOLDER_NAME = 'evaluation'
-
 # ---------------------------------------------------------------------- pipeline steps that write each folder
 STEP_EXPLORE = 'explore'
 STEP_KEYWORDS = 'keywords'
 STEP_ONPAGE = 'onpage'
 STEP_OFFPAGE = 'offpage'
-STEP_BUNDLE = 'bundle'

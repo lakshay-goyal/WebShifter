@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
+import threading
 import time
 from typing import Any
 
@@ -53,7 +55,9 @@ class JsonFileCache:
         path = self._path(key)
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = path.with_suffix('.tmp')
+            # One temp file per writer: the research loop runs pages on threads and two of them often fetch the same
+            # key; a shared '<key>.tmp' let the second writer's replace() fail with FileNotFoundError.
+            tmp = path.with_name(path.stem + '.' + str(os.getpid()) + '.' + str(threading.get_ident()) + '.tmp')
             tmp.write_text(json.dumps({'stored_at': time.time(), 'endpoint': endpoint, 'data': data}), encoding='utf-8')
             tmp.replace(path)
         except OSError as error:

@@ -8,7 +8,8 @@ The graph is validated against schema.org/Google rules; optional nodes with erro
 properties only the owner can supply become client inputs.
 
 check_structured_data() = assemble_json_ld_graph() (step 1: the graph) -> prune_invalid_nodes() + validation_summary()
-(step 2: the validation block) -> the head.json_ld change. The page's main entity comes from
+(step 2: the validation block) -> the head.json_ld change; on a CMS stack the JSON-LD is template code bound to
+loader data instead (json_ld_template_binding), never literal values. The page's main entity comes from
 SCHEMA_PAGE_KIND_RULES_IN_PRIORITY_ORDER (schema_page_kind).
 """
 
@@ -28,6 +29,7 @@ from seo_agents.seo_optimization.json_ld_structured_data.visible_page_facts impo
     breadcrumb_and_child_page_facts, how_to_and_faq_facts, identity_and_contact_facts, image_and_video_facts,
     offer_and_rating_facts, page_text_facts, publication_date_facts, showcase_facts, software_application_facts)
 from seo_agents.seo_optimization.json_ld_structured_data import json_ld_node_builders
+from seo_agents.seo_optimization.json_ld_structured_data import json_ld_template_binding
 from seo_agents.seo_optimization.json_ld_structured_data import json_ld_vocabulary
 from seo_agents.seo_optimization.json_ld_structured_data import json_ld_validation_rules
 from seo_agents.shared.workflow_support.ordered_rule_chain import first_matching_rule
@@ -337,9 +339,16 @@ def existing_markup_on_page(ctx, data, ask):
     return current, generated, lost, invalid
 
 
-def json_ld_changes(ctx, data, current, invalid, errors):
-    """The head.json_ld change (none while the graph still has errors). Returns (graph node types, changes)."""
+def json_ld_changes(ctx, data, current, invalid, errors, schema_kind=None):
+    """The JSON-LD changes. Returns (graph node types, changes, binding note).
+
+    A CMS stack (Shopify / Hydrogen / WordPress ...) gets template code bound to loader data, never the literal graph
+    (json_ld_template_binding; its note says why there is no change). A static stack gets the literal head.json_ld
+    change (none while the graph still has errors)."""
     types = [n['@type'] for n in data['@graph']]
+    binding = json_ld_template_binding.bind_graph_to_template(ctx, data, schema_kind)
+    if binding is not None:
+        return types, binding.changes, binding.note
     target = ctx.head_insertion_target('head.json_ld')
     rationale = 'JSON-LD @id graph that mirrors visible content: ' + ', '.join(types)
     if invalid:
@@ -349,7 +358,7 @@ def json_ld_changes(ctx, data, current, invalid, errors):
     changes = [] if errors else [change_operations.make_change(ctx, 'structured_data', 'head.json_ld', current, data, target=target,
                                                  op='insert_node' if not current else 'set_text', confidence=0.85,
                                                  html=expected_page_preview_renderer.json_ld_script_tag(data), rationale=rationale[:500])]
-    return types, changes
+    return types, changes, ''
 
 
 @dataclass
@@ -476,9 +485,10 @@ def check_structured_data(ctx, prior, writer=None):
     data, issues, dropped = json_ld_validation_rules.prune_invalid_nodes(graph.data, visible=graph.visible, keep=graph.core_ids)
     errors = json_ld_validation_rules.errors_of(issues)
     current, generated, lost, invalid = existing_markup_on_page(ctx, data, graph.ask)
-    types, changes = json_ld_changes(ctx, data, current, invalid, errors)
+    types, changes, binding_note = json_ld_changes(ctx, data, current, invalid, errors, graph.schema_kind)
     unique = unique_inputs(graph.inputs, changes[0]['id'] if changes else None)
     return check_result(data={'json_ld': data, 'types': types, 'schema_kind': graph.schema_kind,
+                              'template_binding': binding_note or None,
                               'validation': validation_summary(issues, errors, graph.notes, dropped, invalid, lost,
                                                                graph.merged, generated)},
                         changes=changes, client_inputs=unique)

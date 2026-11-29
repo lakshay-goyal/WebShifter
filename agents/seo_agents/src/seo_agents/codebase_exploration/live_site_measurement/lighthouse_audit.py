@@ -32,7 +32,7 @@ from seo_agents.external_service_clients.web_performance_apis.chrome_ux_report_c
 from seo_agents.external_service_clients.web_performance_apis.pagespeed_insights_client import PageSpeedInsightsClient
 from seo_agents.external_service_clients.web_performance_apis.provider_failure_classification import failure_record
 from seo_agents.shared.errors.error_reporting import describe_error
-from seo_agents.utils.config import setting_int, setting_text
+from seo_agents.utils.config import setting_concurrency, setting_int, setting_text
 from seo_agents.utils.env_config import pagespeed_api_key
 
 DEVICES = ('mobile', 'desktop')
@@ -220,11 +220,11 @@ def overall_status(result):
 
 
 def measure_many(urls, *, runs=None, timeout=180, concurrency=None):
-    """{url: result} for several URLs with a small pool (SEO_LIGHTHOUSE_CONCURRENCY, default 2). `urls` is a list of
+    """{url: result} for several URLs with a small pool (SEO_LIGHTHOUSE_CONCURRENCY, default 'auto'). `urls` is a list of
     URLs or a {url: field_url} mapping. Each result carries `status` (success | partial | failed | unavailable |
     field-only)."""
     from concurrent.futures import ThreadPoolExecutor
-    concurrency = max(1, concurrency or setting_int('SEO_LIGHTHOUSE_CONCURRENCY'))
+    concurrency = max(1, concurrency or setting_concurrency('SEO_LIGHTHOUSE_CONCURRENCY'))
     field_urls = dict(urls) if isinstance(urls, dict) else {url: None for url in dict.fromkeys(urls)}
 
     def one(url):

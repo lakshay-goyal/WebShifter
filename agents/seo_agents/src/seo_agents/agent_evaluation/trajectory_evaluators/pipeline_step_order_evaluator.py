@@ -1,7 +1,7 @@
 """PipelineStepOrderEvaluator: did the steps run one after the other, in the designed order, each exactly once?
 
-The pipeline is a straight line (clone -> install -> explore -> keywords -> onpage -> offpage -> bundle). Three things
-break that line and each one is a finding:
+The pipeline runs in one order (prepare -> install -> explore -> keywords -> onpage -> offpage), skipping stages that
+were not requested. Three things break that order and each one is a finding:
 
     repeated       a step has more than one span (the graph looped, or two runs wrote into one log)
     out of order   a step started although a later step of the pipeline had already started
@@ -23,6 +23,7 @@ from seo_agents.shared.observability.agent_run_event import EVENT_FINISHED
 
 class PipelineStepOrderEvaluator(BaseEvaluator):
     name = 'pipeline_step_order'
+    modes = ('github',)             # local runs: the host agent owns the tool loop, --skip reorders the nodes
     category = EvaluationCategory.TRAJECTORY
     description = 'The pipeline steps started in the designed order, each one once, and never two at the same time.'
 
@@ -40,9 +41,9 @@ class PipelineStepOrderEvaluator(BaseEvaluator):
         return self.failed(
             counted(len(findings), 'ordering problem') + ' in ' + counted(len(steps), 'pipeline step') + ': '
             + findings[0].message, score=1.0 - len(findings) / len(steps), findings=findings, details=details,
-            suggestions=['The pipeline graph in seo_pipeline/seo_pipeline_orchestrator.py is one straight line of '
-                         'edges: check that no edge was added or reordered, and that every run writes to its own '
-                         'run folder (two runs in one agent_run_log.jsonl look like repeated steps).'])
+            suggestions=['The pipeline graph in seo_pipeline/seo_pipeline_orchestrator.py routes every edge through '
+                         'next_stage() in ALL_STAGES order: check that the router was not changed, and that every run '
+                         'writes to its own run folder (two runs in one agent_run_log.jsonl look like repeated steps).'])
 
     def repeated_step_findings(self, steps):
         times_started = Counter(step.name for step in steps)

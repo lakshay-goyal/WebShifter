@@ -65,6 +65,7 @@ def layout_chain(template, files, fingerprint=None):
         'nuxt': ['app.vue', 'layouts/default.vue', 'src/app.vue', 'src/layouts/default.vue'],
         'sveltekit': ['src/app.html'],
         'remix': ['app/root.tsx', 'app/root.jsx'],
+        'shopify-hydrogen': ['app/root.tsx', 'app/root.jsx'],
         'gatsby': ['src/components/layout.js', 'src/components/layout.tsx', 'src/components/Layout.tsx'],
         'react-spa': ['index.html', 'src/main.tsx', 'src/main.jsx', 'src/index.tsx', 'src/index.jsx', 'src/App.tsx', 'src/App.jsx', 'public/index.html'],
         'vue-spa': ['index.html', 'src/main.ts', 'src/main.js', 'src/App.vue', 'public/index.html'],
@@ -76,7 +77,12 @@ def layout_chain(template, files, fingerprint=None):
         'rails': ['app/views/layouts/application.html.erb'],
         'django': [],
     }
-    for candidate in shells.get(family, []):
+    candidates = list(shells.get(family, []))
+    if family in {'remix', 'shopify-hydrogen'} and '/app/' in template:
+        # Monorepo site (apps/storefront/app/routes/x.tsx): the root shell lives under the site's own app/.
+        site_prefix = template[:template.index('/app/') + 1]
+        candidates = [site_prefix + c for c in candidates] + candidates
+    for candidate in candidates:
         if candidate in files and candidate != template and candidate not in chain:
             chain.append(candidate)
     if family == 'shopify-theme':

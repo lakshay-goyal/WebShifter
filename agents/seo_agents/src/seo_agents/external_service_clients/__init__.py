@@ -8,5 +8,5 @@ Folders, in reading order:
     off_page_data_apis/ public web pages (robots-aware), DataForSEO Backlinks, Hunter contacts, GA4 referrals
     langfuse_tracing/   self-hosted Langfuse: the run log mirrored as one trace per run, evaluation scores published
 
-Docker, git and GitHub live in seo_agents/docker_sandbox and seo_agents/report_publishing.
+Local commands (git, builds, the claude / codex CLIs) run through seo_agents/shared/command_runner.
 """

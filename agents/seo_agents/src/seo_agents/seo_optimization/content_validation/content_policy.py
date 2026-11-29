@@ -62,3 +62,9 @@ def render_article_limits(text):
 # Personal / portfolio pages do not get a mandatory author box or "Last updated" line (audit §8).
 CONTENT_SITE_TYPES = {'personal', 'business', 'ecommerce', 'publisher', 'docs', 'other'}
 CONTENT_PAGE_TYPES = {'home', 'profile', 'about', 'contact', 'collection', 'article', 'product', 'docs', 'other'}
+
+# Content management (C6 owner extension): a page whose last audit is older than this is `stale` in
+# <output_root>/content/<page_id>.json and is re-planned on the next run even when its copy did not change.
+CONTENT_STALE_AFTER_DAYS = 90
+# Search intents the page plan's `intent` block uses (the search-intent check's 'local' counts as transactional).
+PRIMARY_INTENTS = ('informational', 'commercial', 'transactional', 'navigational')

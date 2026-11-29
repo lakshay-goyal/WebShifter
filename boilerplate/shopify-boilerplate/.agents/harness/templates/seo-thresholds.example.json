@@ -1,0 +1,12 @@
+{
+  "modern_image_share_min": 1.0,
+  "hardcoded_findings_max": 0,
+  "prototype_catalog_active": false,
+  "url_violations_max": 0,
+  "orphans_max": 0,
+  "max_click_depth": 3,
+  "lighthouse_seo_min": 0.95,
+  "lighthouse_performance_min": 0.8,
+  "pages_with_performance_report_share_min": 1.0,
+  "scorecard_max_age_seconds": 86400
+}

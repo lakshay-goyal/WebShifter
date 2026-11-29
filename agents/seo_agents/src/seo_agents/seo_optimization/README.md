@@ -4,7 +4,7 @@ Turns the exploration output into concrete, reviewable SEO change proposals for 
 "this is the page today, this is what it should be, and why".
 
 ```
-python -m seo_agents.seo_optimization <seo_reports dir> [--site-url URL] [--pages ID|URL ...] [--run-date YYYY-MM-DD] [--publish]
+python -m seo_agents.seo_optimization <seo_reports dir> [--site-url URL] [--pages ID|URL ...] [--run-date YYYY-MM-DD]
 ```
 
 ## What it reads
@@ -26,34 +26,30 @@ python -m seo_agents.seo_optimization <seo_reports dir> [--site-url URL] [--page
 5. `articles`: new blog articles (`ArticleGenerationPipeline`, `SEO_ONPAGE_ARTICLES`, 0 = off).
 6. `write`: `OnpageReportWriter` writes `seo_reports/onpage/`.
 
-## The 21 checks by category
+## The checks by category
 
 `SeoCheckFactory` builds every check. Each check's `seo_category` says which group it belongs to. The `name` (in
-quotes below) is the result key in the output JSON, so it never changes when a class is renamed.
+quotes below) is the result key in the output JSON. Checks registered in `EXTRA_CHECKS` are inserted after their
+anchor check. A check whose `applies(ctx)` is False for a page is recorded as skipped ('not applicable').
 
 | # | name | class | category |
 |---|------|-------|----------|
 | 1 | `intent` | SearchIntentCheck (model) | on-page |
-| 2 | `keyword_plan` | KeywordPlacementCheck | on-page |
-| 3 | `page_plan` | PagePlanCheck (model) | on-page |
-| 4 | `media_links` | ImageAltAndInternalLinksCheck (model) | on-page |
-| 5 | `advice` | EeatAdviceCheck (model, optional) | on-page |
-| 6 | `media_technical` | MediaTechnicalCheck | technical |
-| 7 | `accessibility` | LinkAccessibilityCheck | on-page |
-| 8 | `technical` | PageTechnicalBasicsCheck | technical |
-| 9 | `structured_data` | StructuredDataCheck | technical |
-| 10 | `social_meta` | SocialMetaCheck | on-page |
-| 11 | `fact_check` | FactCheckFreshnessCheck | quality assurance |
-| 12 | `head_hygiene` | HeadHygieneCheck | on-page |
-| 13 | `heading_structure` | HeadingStructureCheck | on-page |
-| 14 | `content_quality` | ContentQualityCheck | on-page |
-| 15 | `link_hygiene` | LinkHygieneCheck | technical |
-| 16 | `indexability` | IndexabilityCheck | technical |
-| 17 | `hreflang_i18n` | HreflangI18nCheck | technical |
-| 18 | `security` | SecurityCheck | technical |
-| 19 | `performance` | PerformanceCheck | technical |
-| 20 | `crawlability` | CrawlabilityCheck | technical |
-| 21 | `qa` | QaConsolidationCheck (always last) | quality assurance |
+| 2 | `page_plan` | PagePlanCheck (model; measures keyword placement first) | on-page |
+| 3 | `image_alt` | ImageAltCheck (model; was `media_links`) | on-page |
+| 4 | `media_technical` | MediaTechnicalCheck | technical |
+| 5 | `technical` | PageTechnicalBasicsCheck | technical |
+| 6 | `structured_data` | StructuredDataCheck | technical |
+| 7 | `head_hygiene` | HeadHygieneCheck (+ Open Graph / X card) | on-page |
+| 8 | `heading_structure` | HeadingStructureCheck | on-page |
+| 9 | `content_quality` | ContentQualityCheck | on-page |
+| 10 | `link_hygiene` | LinkHygieneCheck (+ accessible link names) | technical |
+| 11 | `indexability` | IndexabilityCheck | technical |
+| 12 | `hreflang_i18n` | HreflangI18nCheck (multi-locale / multi-market sites only) | technical |
+| 13 | `performance` | PerformanceCheck | technical |
+| 14 | `crawlability` | CrawlabilityCheck | technical |
+| 15 | `fact_check` | FactCheckFreshnessCheck (articles only) | quality assurance |
+| 16 | `qa` | QaConsolidationCheck (always last) | quality assurance |
 
 - On-page: the content and HTML a writer edits (title, headings, copy, links, images, social tags).
 - Technical: how search engines fetch, render, index and trust the page (canonical, robots, JSON-LD, HTTPS, speed).
@@ -85,7 +81,7 @@ This stage does not propose off-page work such as link building.
 - `llm_content_writer/`: `ContentWriter`. It runs the skill prompt, the model, the validator and the repair loop.
   Prompts live in `shared/config/prompts/onpage/<skill>/SKILL.md`.
 - `new_article_generation/`: competitor research (SERP, fetch, extract, analyze) and the new-article pipeline.
-- `optimization_report_output/`: `OnpageReportWriter` and `OnpageReportsGitPublisher` (`--publish`).
+- `optimization_report_output/`: `OnpageReportWriter`.
 
 ## What it writes (`seo_reports/onpage/`)
 

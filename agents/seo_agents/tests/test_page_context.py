@@ -17,9 +17,9 @@ POST = page_record('/blog/launch', title='We launched | Acme', h1='We launched')
 class EarlierResultsTest(unittest.TestCase):
     def test_intent_plan_and_keyword_measurements_are_named_apart(self):
         prior = {'intent': intent_result(primary_query='project tracking'),
-                 'page_plan': {'status': 'done', 'data': {'title': 'New title'}, 'changes': [{'field': 'head.title'}]},
-                 'keyword_plan': {'status': 'done', 'data': {'placements_current': {'title': True}}},
-                 'security': {'status': 'failed', 'errors': ['boom']}}
+                 'page_plan': {'status': 'done', 'data': {'title': 'New title', 'placement': {'placements_current': {'title': True}}},
+                               'changes': [{'field': 'head.title'}]},
+                 'performance': {'status': 'failed', 'errors': ['boom']}}
         page = page_context(HOME, other_pages=[PRICING], prior=prior)
         self.assertEqual(page.intent()['primary_query'], 'project tracking')
         self.assertEqual(page.page_plan()['title'], 'New title')
@@ -27,7 +27,7 @@ class EarlierResultsTest(unittest.TestCase):
         self.assertEqual(page.keyword_placement_measurements(), {'placements_current': {'title': True}})
         self.assertEqual(page.keyword_research_plan(), {})          # the researched plan is a fact, not the check result
         self.assertEqual(page.fields_changed_by('page_plan'), {'head.title'})
-        self.assertEqual(page.errors_of_failed_checks(), {'security': ['boom']})
+        self.assertEqual(page.errors_of_failed_checks(), {'performance': ['boom']})
         self.assertEqual(page.earlier_result('missing'), {})
 
     def test_of_wraps_a_dict_once_and_keeps_the_facts_read_only_mapping(self):

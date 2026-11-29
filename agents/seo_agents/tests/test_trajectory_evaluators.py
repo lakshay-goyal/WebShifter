@@ -8,7 +8,7 @@ import json
 import unittest
 
 from seo_agents.agent_evaluation.agent_run_record.agent_run_record import AgentRunRecord
-from seo_agents.agent_evaluation.agent_run_record.synthetic_run_builder import SyntheticRunBuilder
+from tests.support.synthetic_run_builder import SyntheticRunBuilder
 from seo_agents.agent_evaluation.evaluation_domain_models import (OUTCOME_ERROR, OUTCOME_FAILED, OUTCOME_PASSED,
                                                                   OUTCOME_SKIPPED, SEVERITY_CRITICAL, SEVERITY_INFO,
                                                                   SEVERITY_WARNING, EvaluationCategory)
@@ -73,14 +73,14 @@ def pipeline_builder(steps=AGENT_PIPELINE_STEP_NAMES, *, failed=(), seconds=None
 
 
 def crashed_builder():
-    """clone and install finished; explore started a node and a tool call, then the process died."""
+    """prepare and install finished; explore started a node and a tool call, then the process died."""
     builder = SyntheticRunBuilder()
     builder.start_span(SpanKind.RUN, 'seo-pipeline', attributes={'phase': 'analyze'})
-    with builder.pipeline_step('clone'):
+    with builder.pipeline_step('prepare'):
         builder.message('analysed commit: ' + 'a' * 40)
     with builder.pipeline_step('install'):
         pass
-    step_id = builder.start_span(SpanKind.PIPELINE_STEP, 'explore', attributes={'label': '3/8 explore', 'optional': False})
+    step_id = builder.start_span(SpanKind.PIPELINE_STEP, 'explore', attributes={'label': '3/7 explore', 'optional': False})
     node_id = builder.start_span(SpanKind.WORKFLOW_NODE, 'site_model.acquire', parent_span_id=step_id,
                                  attributes={'workflow': 'site_model', 'node': 'acquire', 'agent_key': 'site_model.acquire'})
     builder.start_span(SpanKind.TOOL_CALL, 'repository_snapshot.capture', parent_span_id=node_id,
@@ -199,23 +199,22 @@ class PipelineStepCompletionTest(unittest.TestCase):
     def test_failed_optional_step_fails_with_a_small_penalty_and_a_warning(self):
         result = evaluate(PipelineStepCompletionEvaluator, pipeline_builder(failed=('keywords',)).build())
         self.assertEqual(result.outcome, OUTCOME_FAILED)
-        self.assertEqual(result.score, round(5.0 / 5.5, 3))
+        self.assertEqual(result.score, round(4.0 / 4.5, 3))
         self.assertEqual(severities(result), [SEVERITY_WARNING])
         self.assertIn('keywords (failed)', result.summary)
         self.assertIn('ValueError: broken', result.findings[0].evidence['error'])
 
     def test_failed_required_step_is_critical_and_costs_more(self):
         result = evaluate(PipelineStepCompletionEvaluator, pipeline_builder(failed=('explore',)).build())
-        self.assertEqual(result.score, round(4.5 / 5.5, 3))
+        self.assertEqual(result.score, round(3.5 / 4.5, 3))
         self.assertEqual(severities(result), [SEVERITY_CRITICAL])
 
     def test_crash_midway_lists_the_unfinished_step_and_the_steps_that_never_started(self):
         result = evaluate(PipelineStepCompletionEvaluator, crashed_builder().build())
         self.assertEqual(result.details['step_states'],
-                         {'clone': 'completed', 'install': 'completed', 'explore': 'never finished',
-                          'keywords': 'never started', 'onpage': 'never started', 'offpage': 'never started',
-                          'bundle': 'never started'})
-        self.assertEqual(result.score, round(2.0 / 5.5, 3))
+                         {'prepare': 'completed', 'install': 'completed', 'explore': 'never finished',
+                          'keywords': 'never started', 'onpage': 'never started', 'offpage': 'never started'})
+        self.assertEqual(result.score, round(2.0 / 4.5, 3))
         self.assertEqual(len(result.suggestions), 2)    # one for 'never finished', one for 'never started'
 
     def test_a_skipped_step_counts_as_completed(self):
@@ -240,12 +239,12 @@ class PipelineStepCompletionTest(unittest.TestCase):
 
 class PipelineStepOrderTest(unittest.TestCase):
     def test_steps_out_of_order(self):
-        order = ('clone', 'explore', 'install', 'keywords', 'onpage', 'offpage', 'bundle')
+        order = ('prepare', 'explore', 'install', 'keywords', 'onpage', 'offpage')
         result = evaluate(PipelineStepOrderEvaluator, pipeline_builder(order).build())
         self.assertEqual(result.outcome, OUTCOME_FAILED)
         self.assertEqual([finding.message for finding in result.findings],
                          ['step install started after explore, which comes later in the pipeline'])
-        self.assertEqual(result.score, round(1 - 1 / 7, 3))
+        self.assertEqual(result.score, round(1 - 1 / 6, 3))
         self.assertTrue(result.suggestions)
 
     def test_step_that_ran_twice_is_reported_once(self):
@@ -257,21 +256,21 @@ class PipelineStepOrderTest(unittest.TestCase):
 
     def test_step_started_before_the_previous_one_finished(self):
         builder = SyntheticRunBuilder()
-        with builder.pipeline_step('clone'):
+        with builder.pipeline_step('prepare'):
             with builder.pipeline_step('install'):
                 pass
         result = evaluate(PipelineStepOrderEvaluator, builder.build())
         self.assertEqual([finding.message for finding in result.findings],
-                         ['step install started before step clone finished'])
+                         ['step install started before step prepare finished'])
 
     def test_step_after_one_that_never_finished_and_unknown_step_name(self):
         builder = SyntheticRunBuilder()
-        builder.start_span(SpanKind.PIPELINE_STEP, 'clone')
+        builder.start_span(SpanKind.PIPELINE_STEP, 'prepare')
         builder.span(SpanKind.PIPELINE_STEP, 'install')
         builder.span(SpanKind.PIPELINE_STEP, 'deploy')
         messages = [finding.message for finding in evaluate(PipelineStepOrderEvaluator, builder.build()).findings]
         self.assertEqual(messages, ['step deploy is not a step of the pipeline',
-                                    'step install started before step clone finished'])
+                                    'step install started before step prepare finished'])
 
     def test_partial_run_in_order_passes(self):
         self.assertEqual(evaluate(PipelineStepOrderEvaluator, crashed_builder().build()).outcome, OUTCOME_PASSED)
@@ -329,10 +328,10 @@ class RunDurationBudgetTest(unittest.TestCase):
 
     def test_span_without_a_duration_is_timed_by_its_timestamps(self):
         builder = SyntheticRunBuilder(seconds_between_events=20.0)
-        span_id = builder.start_span(SpanKind.PIPELINE_STEP, 'clone')
-        builder.emit(EVENT_FINISHED, SpanKind.PIPELINE_STEP, 'clone', span_id=span_id, status=STATUS_OK)
+        span_id = builder.start_span(SpanKind.PIPELINE_STEP, 'prepare')
+        builder.emit(EVENT_FINISHED, SpanKind.PIPELINE_STEP, 'prepare', span_id=span_id, status=STATUS_OK)
         result = evaluate(RunDurationBudgetEvaluator, builder.build(), max_step_seconds=10.0)
-        self.assertEqual(result.details['step_seconds'], {'clone': 20.0})
+        self.assertEqual(result.details['step_seconds'], {'prepare': 20.0})
         self.assertEqual((result.outcome, result.score), (OUTCOME_FAILED, 0.5))
 
     def test_unfinished_step_is_noted_and_not_timed(self):
@@ -384,7 +383,7 @@ class WorkflowNodeCompletionTest(unittest.TestCase):
         def one_node(builder):
             with builder.workflow_node('codebase_exploration', 'routes', agent_key='routes'):
                 pass
-        run = pipeline_builder(('clone', 'explore', 'keywords'), failed=('keywords',), inside={'explore': one_node}).build()
+        run = pipeline_builder(('prepare', 'explore', 'keywords'), failed=('keywords',), inside={'explore': one_node}).build()
         self.assertEqual(evaluate(WorkflowNodeCompletionEvaluator, run).outcome, OUTCOME_PASSED)
 
     def test_run_without_node_spans_is_skipped(self):
@@ -721,10 +720,10 @@ class RunLogIntegrityTest(unittest.TestCase):
         builder = SyntheticRunBuilder()
         run_id = builder.start_span(SpanKind.RUN, 'seo-pipeline')
         around_id = builder.start_span(SpanKind.OPERATION, 'analyze phase', parent_span_id=run_id)
-        with builder.pipeline_step('clone'):
+        with builder.pipeline_step('prepare'):
             pass
         step_id = builder.start_span(SpanKind.PIPELINE_STEP, 'evaluate', parent_span_id=around_id)
-        builder.start_span(SpanKind.OPERATION, 'step 8/8 evaluate run', parent_span_id=step_id)
+        builder.start_span(SpanKind.OPERATION, 'step 7/7 evaluate run', parent_span_id=step_id)
         builder.start_span(SpanKind.EVALUATION, 'run_log_integrity', parent_span_id=step_id)
         self.assertEqual(evaluate(RunLogIntegrityEvaluator, builder.build()).outcome, OUTCOME_PASSED)
 
@@ -820,7 +819,7 @@ class ErrorMessageScanTest(unittest.TestCase):
         pattern_of = ErrorMessageScanEvaluator.suspicious_pattern_of
         self.assertEqual(pattern_of('0 failed, but KeyError: page'), 'exception')
         self.assertEqual(pattern_of('legacy LLM agents failed (site model kept): x'), 'failure')
-        self.assertIsNone(pattern_of('bundle written'))
+        self.assertIsNone(pattern_of('reports written'))
 
 
 if __name__ == '__main__':

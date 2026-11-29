@@ -1,9 +1,10 @@
 # Observability and evaluations
 
 How the agent records what it does, how to look at a run (terminal, file, Langfuse), and how the run is evaluated
-afterwards. Everything runs on your machine: the log is a local file, Langfuse is your own Docker container, and the
-only outside call is the LLM judge (the same OpenRouter account the agent already uses; `SEO_EVAL_LLM_JUDGE=0` turns
-it off).
+afterwards. Everything runs on your machine: the log is a local file, Langfuse is your own self-hosted server, and the
+only outside call is the LLM judge (`SEO_EVAL_LLM_JUDGE=0` turns it off). The judge runs on a different model family
+than the workers (`SEO_EVAL_JUDGE_PROVIDER` / `SEO_EVAL_JUDGE_MODEL`, `SEO_HOST_AGENT`); same-family verdicts are
+marked `self_graded` and do not gate.
 
 Decision record: [ADR 0007](decisions/0007-agent-run-log-and-evaluations.md). Paths below are relative to
 `src/seo_agents/`.
@@ -21,7 +22,7 @@ flowchart LR
     logger --> console["terminal lines"]
     logger --> langfuse["Langfuse trace<br/>(optional)"]
     jsonl --> record["AgentRunRecord"]
-    reports["seo_reports/"] --> record
+    reports["context/seo/"] --> record
     record --> det["deterministic evaluators<br/>(log + reports)"]
     record --> judge["LLM-judge evaluators"]
     det --> report["evaluation_report.json / .md"]
@@ -49,7 +50,7 @@ and `point` (one instant).
 
 | Span kind | One span per | Example name | Useful attributes |
 | --- | --- | --- | --- |
-| `run` | process phase | `seo-pipeline` | `phase` (`analyze`, `publish`, `cli`), `github_url` |
+| `run` | process phase | `seo-agents local` | `phase` (`local`, `cli`), `repo_path`, `stages` |
 | `pipeline_step` | pipeline step | `keywords` | `label` (`4/8 keyword research`), `optional` |
 | `workflow_node` | LangGraph node execution | `keyword_research.load` | `workflow`, `node`, `agent_key` |
 | `tool_call` | call of a public method of a registered tool | `keyword_data_aggregator.enrich` | `tool`, `method`, `agent_key` |
@@ -118,18 +119,17 @@ Three rules hold everywhere:
 ### Where a run lands
 
 ```
-<SEO_RUN_LOG_DIR>/<run id>/            in the sandbox: /tmp/seo_agent_runs/<run id>/
+<SEO_RUN_LOG_DIR>/<run id>/            `seo-agents local`: <client>/context/seo/runs/<ts>-<run_id>/
     agent_run_log.jsonl                one JSON object per event
     run_manifest.json                  run id, reports folder, final pipeline state (written by the evaluation)
-    seo_reports/                       copy of the reports, only with SEO_EVAL_KEEP_REPORTS=1
+    context/seo/                       copy of the reports, only with SEO_EVAL_KEEP_REPORTS=1
     evaluation/
         evaluation_report.json         every result, for programs
         evaluation_report.md           the same, for reading
 ```
 
-The sandbox container is removed after a run, so the host copies the run folder to `./seo_agent_runs/<run id>/`
-(`SEO_RUN_ARTIFACTS_DIR` changes the place; the folder is in `.gitignore`). The host picks the run id and passes it
-to both container phases, so `analyze` and `publish` write into the same log and the same Langfuse trace.
+`seo-agents local` sets `SEO_RUN_LOG_DIR` to `<client>/context/seo/runs/` unless it is already set; the stage command
+lines use `<system temp dir>/seo_agent_runs/` by default.
 
 ### Reading a run in the terminal
 
@@ -149,10 +149,10 @@ The file can be read with any JSON tool:
 
 ```sh
 # every failed tool call of a run
-jq -c 'select(.kind == "tool_call" and .status == "error") | {name, error, stage}' seo_agent_runs/<run id>/agent_run_log.jsonl
+jq -c 'select(.kind == "tool_call" and .status == "error") | {name, error, stage}' <run folder>/agent_run_log.jsonl
 # model cost per pipeline step
 jq -s 'map(select(.kind == "model_call" and .event_type == "finished")) | group_by(.stage)
-       | map({stage: .[0].stage, calls: length, usd: (map(.attributes.cost_usd // 0) | add)})' seo_agent_runs/<run id>/agent_run_log.jsonl
+       | map({stage: .[0].stage, calls: length, usd: (map(.attributes.cost_usd // 0) | add)})' <run folder>/agent_run_log.jsonl
 ```
 
 ## Part 2: Langfuse (local)
@@ -179,18 +179,11 @@ Without the keys, or with `SEO_LANGFUSE=0`, nothing is sent and the run log file
 down or rejects the keys, the agent prints one warning and continues without it (one `auth_check` when the run starts
 decides this).
 
-### Docker networking
+### Langfuse on this machine
 
-The agent runs inside the sandbox container; Langfuse listens on your machine. `localhost` inside a container is the
-container itself, so `main.py` rewrites a `localhost` / `127.0.0.1` Langfuse URL to `host.docker.internal` for the
-container, and `docker run` gets `--add-host=host.docker.internal:host-gateway` (needed on Linux; Docker Desktop
-resolves the name by itself). A sandbox container created before this change and kept with `SEO_SANDBOX_REUSE=1`
-lacks that entry: remove it once with `docker rm -f seo-agents-sandbox`.
-
-The Langfuse keys are forwarded to the `analyze` phase only. The `publish` phase (the one that holds the GitHub
-token) receives no Langfuse keys and writes to the run log file only. `analyze` is also the phase that can run the
-client repository's install and build scripts (with `--build`), so use the keys of a local, throwaway Langfuse
-project here, not those of a shared or cloud project.
+The agent runs on the same machine as a self-hosted Langfuse, so a `localhost` Langfuse URL works as is. The
+`--build` option runs the client repository's install and build scripts on this machine with no sandbox, so use the
+keys of a local, throwaway Langfuse project here, not those of a shared or cloud project.
 
 ### How events appear in Langfuse
 
@@ -242,23 +235,22 @@ crashed.
 
 ### When it runs
 
-- **Pipeline step 8 (`evaluate`)**, after the bundle is written, so the evaluation report is not part of the client's
-  pull request. The step is optional: a broken evaluation is recorded in `state.errors` and the run still publishes.
+- **Pipeline step `evaluate`** (the last step of `seo-agents local`); the evaluation report stays in the run folder.
+  The step is optional: a broken evaluation is recorded in `state.errors` and the run still writes its manifest.
   `SEO_EVALS=0` skips it.
 - **Any time later** on a run folder:
 
   ```sh
-  python -m seo_agents.agent_evaluation seo_agent_runs/<run id>                 # everything
-  python -m seo_agents.agent_evaluation seo_agent_runs/<run id> --no-llm-judge  # deterministic only, no cost
-  python -m seo_agents.agent_evaluation seo_agent_runs/<run id> --only pipeline_step_completion,model_cost_budget
-  python -m seo_agents.agent_evaluation seo_agent_runs/<run id> --reports-dir /path/to/site/seo_reports
+  python -m seo_agents.agent_evaluation <run folder>                 # everything
+  python -m seo_agents.agent_evaluation <run folder> --no-llm-judge  # deterministic only, no cost
+  python -m seo_agents.agent_evaluation <run folder> --only pipeline_step_completion,model_cost_budget
+  python -m seo_agents.agent_evaluation <run folder> --reports-dir /path/to/site/context/seo
   python -m seo_agents.agent_evaluation --list                                   # every evaluator with its description
-  python -m seo_agents.agent_evaluation seo_agent_runs/<run id> --fail-on-failed # exit 1 when something failed (CI gate)
+  python -m seo_agents.agent_evaluation <run folder> --fail-on-failed # exit 1 when something failed (CI gate)
   ```
 
-  The report evaluators need the `seo_reports/` folder of that run. After a sandbox run it is gone with the
-  container unless the run used `SEO_EVAL_KEEP_REPORTS=1`; without reports those evaluators are `skipped` and the log
-  evaluators still run.
+  The report evaluators need the `context/seo/` folder of that run (a later run overwrites it unless the run used
+  `SEO_EVAL_KEEP_REPORTS=1`); without reports those evaluators are `skipped` and the log evaluators still run.
 
 ### What happens in one evaluation
 
@@ -285,7 +277,7 @@ and the Langfuse score names.
 | Evaluator | Category | Fails when |
 | --- | --- | --- |
 | `run_log_integrity` | log integrity | unreadable lines, spans left open, missing parents, timestamps going backwards |
-| `pipeline_step_completion` | trajectory | a step from clone to bundle did not start, did not finish or ended with an error (required steps weigh double) |
+| `pipeline_step_completion` | trajectory | a step from prepare to evaluate did not start, did not finish or ended with an error (required steps weigh double) |
 | `pipeline_step_order` | trajectory | steps started out of order, twice, or two at once |
 | `optional_step_failures` | trajectory | keywords, on-page or off-page failed and the run went on without its output |
 | `run_duration_budget` | cost and latency | the run or one step took longer than `SEO_EVAL_MAX_RUN_SECONDS` / `SEO_EVAL_MAX_STEP_SECONDS` |
@@ -317,7 +309,6 @@ evaluators that depend on that output are `skipped` and point to it.
 | `onpage_proposal_constraints` | onpage | a proposed title / description / H1 is outside its length limits, more than one H1, a canonical that is relative or off-host, JSON-LD without `@context` / `@type`, placeholder or model leftovers in reader-facing text |
 | `offpage_safety_gate` | offpage (safety) | anything looks approved, sent or submitted by the pipeline, a draft is not waiting for a person, or a risky publisher is prioritised |
 | `offpage_report_integrity` | offpage | duplicates, scores out of range, no evidence, the client's own site or a competitor as prospect, or summary / drafts / ledger that disagree |
-| `report_bundle_integrity` | bundle | the bundle lists a file that does not exist or lies outside `seo_reports/`, silently drops a report file, or contains run-log / evaluation artifacts |
 | `report_secret_and_path_leak_scan` | pipeline (safety) | a report that will be published contains a credential or a machine-local absolute path |
 | `cross_stage_consistency` | pipeline | keyword plans, on-page proposals or off-page matches refer to pages exploration did not find, the researched primary keyword was not placed, or reports name different site hosts |
 
@@ -329,14 +320,16 @@ paths and keys they read are listed once, with the source module of each, in
 
 | Evaluator | Looks at | Question |
 | --- | --- | --- |
-| `trajectory_quality_judge` | a compact timeline of the run | sensible, efficient path? redundant work? sound ordering? |
-| `error_recovery_judge` | every failure and what happened next | retried, fell back or reported honestly? |
 | `model_output_faithfulness_judge` | sampled model calls (prompt + completion) | is the completion grounded in what the model was given? |
-| `keyword_relevance_judge` | sampled pages of `keywords/keyword_map.json` | are the accepted keywords relevant to the page and its intent, without cannibalisation? |
+| `keyword_relevance_judge` (optional) | sampled pages of `keywords/keyword_map.json` | are the accepted keywords relevant to the page and its intent, without cannibalisation? |
 | `onpage_proposal_quality_judge` | sampled change proposals of `onpage/pages/*.json` | specific, actionable, true to the page facts, sound SEO? |
-| `article_quality_judge` | sampled drafts of `onpage/articles/` | helpful, on-intent, inside its cited sources? |
-| `offpage_outreach_quality_judge` | sampled drafts of `offpage/outreach/` | truthful, personalised, not spam, clearly waiting for approval? |
-| `report_usefulness_judge` | the summaries of all stages | would this help the site owner? clear, prioritised, consistent? |
+| `article_quality_judge` (optional) | sampled drafts of `onpage/articles/` | helpful, on-intent, inside its cited sources? |
+| `offpage_outreach_quality_judge` (optional) | sampled drafts of `offpage/outreach/` | truthful, personalised, not spam, clearly waiting for approval? |
+
+The optional judges run only with `SEO_EVAL_OPTIONAL_JUDGES=1`. A judge never grades the model that answered:
+`llm_judge.judge_separation_reason()` returns `judge model equals answering model` when no other judge provider can be
+picked under `harness`, or the judge's provider and model are the workers' (set `SEO_EVAL_JUDGE_PROVIDER` /
+`SEO_EVAL_JUDGE_MODEL`), and the judge is then `skipped`.
 
 A judge evaluator is `skipped` (with the reason) when `SEO_EVAL_LLM_JUDGE=0`, when `OPENROUTER_API_KEY` is missing,
 when its stage did not run or when the provider is down. It is `passed` when the rating is at least
@@ -432,7 +425,7 @@ LLM judge: subclass `BaseLlmJudgeEvaluator` (`llm_judge_evaluators/base_llm_judg
 | An evaluator raises | outcome `error`; the report is still written |
 | Evaluating a run twice | same verdict: the `evaluate` step and the judge's own calls are excluded from what is evaluated |
 | No reports folder (run evaluated later) | report evaluators `skipped`; log evaluators run |
-| Every step "succeeded" and `seo_reports/` is empty, or a stage folder is empty | the stage's "present / integrity" evaluator fails |
+| Every step "succeeded" and `context/seo/` is empty, or a stage folder is empty | the stage's "present / integrity" evaluator fails |
 | A truncated or binary-junk report file | the integrity evaluator of that stage fails; no evaluator crashes |
 | Zero pages discovered, or only route templates | `exploration_page_coverage` fails |
 | Duplicate primary keywords across pages | `keyword_cannibalization` fails |
@@ -440,7 +433,6 @@ LLM judge: subclass `BaseLlmJudgeEvaluator` (`llm_judge_evaluators/base_llm_judg
 | One check failed on every page | `onpage_check_completion` fails |
 | An outreach draft marked sent or approved by the pipeline | `offpage_safety_gate` fails |
 | A secret or a local absolute path in a report | `report_secret_and_path_leak_scan` fails |
-| The bundle lists a missing file or drops one silently | `report_bundle_integrity` fails |
 | Reports left over from another run (other host, other pages) | `cross_stage_consistency` fails |
 | Single-stage command-line run (only one stage's reports) | the other stages' evaluators are `skipped` |
 | A huge report, non-ASCII content | handled; size caps keep the evaluation bounded |
@@ -463,12 +455,12 @@ an environment variable of the same name overrides each) and in the docstrings o
 | `SEO_LANGFUSE=0` | no Langfuse even when the keys are set |
 | `SEO_EVALS=0` | skip pipeline step 8 |
 | `SEO_EVAL_LLM_JUDGE=0` | deterministic evaluators only |
-| `SEO_EVAL_KEEP_REPORTS=1` | keep a copy of `seo_reports/` in the run folder for later evaluation |
+| `SEO_EVAL_KEEP_REPORTS=1` | keep a copy of `context/seo/` in the run folder for later evaluation |
 | `SEO_EVAL_MAX_COST_USD`, `SEO_EVAL_MAX_RUN_SECONDS`, ... | the budgets the deterministic evaluators check |
 
 ## What was verified, and what was not
 
-The code was written without running the agent, Docker, Langfuse or a model. Verified by offline unit tests with
+The code was written without running the agent, Langfuse or a model. Verified by offline unit tests with
 fakes: the logger and sinks, the four seams, the Langfuse adapter against the real SDK classes with an in-memory
 exporter (no network), every evaluator against hand-written runs and reports, the workflow and the command line.
 
@@ -476,6 +468,5 @@ Not verified until you run it with your configuration:
 
 - export to a live Langfuse server, `auth_check`, the trace URL, and how the server shows the trace (trace name,
   session, tags, cached-token usage, replacing a score with the same id);
-- `host.docker.internal` from the sandbox on Linux;
 - the quality of the judge rubrics on real runs (calibrate them as described above);
 - the default budgets (`SEO_EVAL_MAX_*`): they are starting points, set them from a few real runs.

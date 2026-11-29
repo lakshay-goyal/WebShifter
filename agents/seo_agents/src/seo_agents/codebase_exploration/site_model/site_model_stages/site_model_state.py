@@ -38,5 +38,7 @@ class SiteModelState(TypedDict, total=False):
     tasks: list
     own_hosts: list
     wave: int
+    per_template_count: dict      # crawl: {template route: URLs queued} (B8 per-template caps)
+    capped_templates: list        # crawl: template routes whose expansion stopped at the cap
     resolutions: Annotated[list, operator.add]
     model: dict

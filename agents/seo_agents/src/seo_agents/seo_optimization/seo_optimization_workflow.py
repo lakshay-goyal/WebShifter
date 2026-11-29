@@ -9,25 +9,20 @@ Checks run one at a time (pages in parallel inside a check); the order comes fro
                            extract their structure, find shared patterns -> ctx['competitor_insights'] (page_plan,
                            content_quality read it). The only step of this stage that reads the web (never the client source).
       -> intent            SearchIntentCheck              (on-page, model, small)
-      -> keyword_plan      KeywordPlacementCheck          (on-page)
-      -> page_plan         PagePlanCheck                  (on-page, model, mid)
-      -> media_links       ImageAltAndInternalLinksCheck  (on-page, model, small)
-      -> advice            EeatAdviceCheck                (on-page, model, small, optional)
+      -> page_plan         PagePlanCheck                  (on-page, model, mid; measures keyword placement first)
+      -> image_alt         ImageAltCheck                  (on-page, model, small)
       -> media_technical   MediaTechnicalCheck            (technical)
-      -> accessibility     LinkAccessibilityCheck         (on-page)
       -> technical         PageTechnicalBasicsCheck       (technical)
       -> structured_data   StructuredDataCheck            (technical)
-      -> social_meta       SocialMetaCheck                (on-page)
-      -> fact_check        FactCheckFreshnessCheck        (quality assurance)
-      -> head_hygiene      HeadHygieneCheck               (on-page)
+      -> head_hygiene      HeadHygieneCheck               (on-page; title, description, Open Graph / X card)
       -> heading_structure HeadingStructureCheck          (on-page)
       -> content_quality   ContentQualityCheck            (on-page)
-      -> link_hygiene      LinkHygieneCheck               (technical)
+      -> link_hygiene      LinkHygieneCheck               (technical; incl. accessible link names)
       -> indexability      IndexabilityCheck              (technical)
-      -> hreflang_i18n     HreflangI18nCheck              (technical)
-      -> security          SecurityCheck                  (technical)
+      -> hreflang_i18n     HreflangI18nCheck              (technical; only on multi-locale sites)
       -> performance       PerformanceCheck               (technical)
       -> crawlability      CrawlabilityCheck              (technical)
+      -> fact_check        FactCheckFreshnessCheck        (quality assurance; only on articles)
       -> qa                QaConsolidationCheck           (quality assurance: scope gate, dedup, the before/after checklist)
       -> site              SiteWideChangeBuilder, then page_change_proposals.mark_changes_duplicating_other_pages
                            (a planned title / description / H1 another page also plans -> needs_input in that QA result)
@@ -39,7 +34,8 @@ Checks run one at a time (pages in parallel inside a check); the order comes fro
 
 The nodes are built in that order by SeoOptimizationNodeFactory (NODES_IN_GRAPH_ORDER, below the node classes).
 The check order is CHECK_RUN_ORDER in seo_check_framework/seo_check_factory.py. A failed check is recorded with its
-validator errors; later checks that depend on it are skipped for that page, others still run.
+validator errors; later checks that depend on it are skipped for that page, others still run. A check whose
+applies(ctx) is False for a page is skipped for it ('not applicable').
 Model tiers: shared/config/llm_model_settings.py; tools: shared/config/agent_tool_registry.py.
 """
 
@@ -79,6 +75,7 @@ class SeoOptimizationState(TypedDict, total=False):
     site_url: str
     run_date: str
     only_pages: list
+    repo_root: str
     reports_meta: dict
     contexts: dict
     results: Annotated[dict, merge_page_results]
@@ -89,6 +86,17 @@ class SeoOptimizationState(TypedDict, total=False):
 
 
 # ---------------------------------------------------------------- graph nodes
+def repo_root_of_reports(reports_root):
+    """The client checkout the reports describe: `<repo>/context/seo` -> `<repo>`, `<repo>/seo_reports` -> `<repo>`
+    (None when the layout is not recognised: then no snippet is cut)."""
+    root = Path(reports_root).resolve()
+    if root.name == 'seo' and root.parent.name == 'context':
+        return str(root.parent.parent)
+    if root.name == 'seo_reports':
+        return str(root.parent)
+    return None
+
+
 class LoadReportsNode:
     """Node: load the exploration JSON and build one page context per selected page (SEO_ONPAGE_MAX_PAGES)."""
 
@@ -112,8 +120,10 @@ class LoadReportsNode:
         contexts = {pid: builder.build(reports, pid, origin=origin, run_date=run_date, site_url=state.get('site_url')) for pid in ids}
         # exactly one selected page emits site-wide advice: the home page when selected, else the first selected page
         owner = next((pid for pid in ids if contexts[pid].get('is_home')), ids[0] if ids else None)
+        repo_root = state.get('repo_root') or repo_root_of_reports(reports.root)
         for pid, ctx in contexts.items():
             ctx['site_items_owner'] = pid == owner
+            ctx['repo_root'] = repo_root  # C1: make_change cuts exact before/after snippets from the client source
         log(f'onpage: {len(contexts)} pages selected (origin={origin})')
         done('onpage: load exploration JSON', begun)
         # `meta` is written into onpage/index.json (`source`): locations are relative to the repository checkout.
@@ -145,6 +155,8 @@ class SeoCheckNode:
         blocked = [d for d in self.check.depends_on if (prior.get(d) or {}).get('status') != 'done']
         if blocked:
             return page_id, check_result('skipped', data={'reason': 'depends on failed/skipped: ' + ', '.join(blocked)})
+        if not self.check.applies(PageContext.of(contexts[page_id], prior)):
+            return page_id, check_result('skipped', data={'reason': 'not applicable'})
         try:
             return page_id, self.check.run(contexts[page_id], prior, self.writer)
         except WriterFailed as error:
@@ -346,10 +358,11 @@ class SeoOptimizationWorkflow:
         graph.add_edge(previous, END)
         return graph.compile()
 
-    def run(self, reports_dir, *, out_dir=None, site_url=None, run_date=None, only_pages=None):
+    def run(self, reports_dir, *, out_dir=None, site_url=None, run_date=None, only_pages=None, repo_root=None):
         begun = start('onpage SEO workflow')
         state = self.build_graph().invoke({'reports_dir': str(reports_dir), 'out_dir': out_dir, 'site_url': site_url,
-                                           'run_date': run_date, 'only_pages': only_pages or []})
+                                           'run_date': run_date, 'only_pages': only_pages or [],
+                                           'repo_root': str(repo_root) if repo_root else None})
         done('onpage SEO workflow', begun)
         return state
 
@@ -360,7 +373,7 @@ def build_seo_optimization_graph(writer=None):
 
 
 def run_seo_optimization(reports_dir, *, out_dir=None, site_url=None, run_date=None, only_pages=None, writer=None,
-                         research=None, studio=None):
+                         research=None, studio=None, repo_root=None):
     """Function form of `SeoOptimizationWorkflow(writer, research=..., studio=...).run(reports_dir, ...)`."""
     return SeoOptimizationWorkflow(writer, research=research, studio=studio).run(
-        reports_dir, out_dir=out_dir, site_url=site_url, run_date=run_date, only_pages=only_pages)
+        reports_dir, out_dir=out_dir, site_url=site_url, run_date=run_date, only_pages=only_pages, repo_root=repo_root)

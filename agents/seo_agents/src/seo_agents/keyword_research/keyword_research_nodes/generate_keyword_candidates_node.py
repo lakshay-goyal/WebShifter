@@ -10,10 +10,13 @@ Two optional generator features, each a named Protocol (keyword_research_protoco
     keyword_research_protocols.KeywordGenerator (like the test generators) keeps working without them.
   * ReportsGenerationMetadata: LlmKeywordGenerator keeps the last call's attempts/errors in `last_meta`; an empty
     answer with last_meta['failed'] becomes a page error. A generator without last_meta never adds that error.
+
+Harness provider: a PendingLlmTask sets `pending_task` and the loop ends after this node (keyword_research_state.after_generate).
 """
 
 from __future__ import annotations
 
+from seo_agents.external_service_clients.llm_providers.harness_task_protocol import PendingLlmTask
 from seo_agents.keyword_research.keyword_domain_models import Decision
 from seo_agents.keyword_research.keyword_report_metadata_types import ReportsGenerationMetadata
 from seo_agents.keyword_research.keyword_page_assignment.keyword_record_accessors import slot_of
@@ -52,6 +55,12 @@ class GenerateKeywordCandidatesNode:
             meta = generator.last_meta if isinstance(generator, ReportsGenerationMetadata) else None
             if not generated and isinstance(meta, dict) and meta.get('failed'):
                 errors.append(f'generate#{iteration}: generator failed: ' + '; '.join(map(str, meta.get('errors') or []))[:300])
+        except PendingLlmTask as pending:
+            # Harness provider: iteration N's ideation is now a task file. Stop here (after_generate -> finish) so
+            # iteration N+1 is never generated without N's feedback; the next round replays the loop with the answer.
+            log(f'keyword {page.page_id} generate #{iteration}: waiting for harness task {pending.task_id}')
+            return {'iteration': iteration, 'needs': needs, 'batch': [], 'seen': seen, 'errors': errors,
+                    'pending_task': str(pending.task_id)}
         except Exception as error:  # noqa: BLE001 - a failed generation still lets provider expansions run
             log(f'keyword {page.page_id} generate #{iteration}: {describe_error(error)}')
             errors.append(labelled_error(f'generate#{iteration}', error, 200))

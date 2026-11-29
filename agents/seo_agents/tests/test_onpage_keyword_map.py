@@ -149,7 +149,7 @@ class KeywordMapLoadingTest(unittest.TestCase):
             self.assertEqual(page['intent']['primary_query'], 'lakshay goyal software engineer')
             self.assertIsNone(page['keyword_research'])
             self.assertEqual(page['keyword_coverage']['source'], 'model-hypothesis')
-            self.assertIn(page['quality']['verdict'], ('pass', 'needs_work', 'fail'))
+            self.assertIsNone(page['quality'])  # fact_check (the quality verdict) runs on articles only
         finally:
             shutil.rmtree(res['tmp'], ignore_errors=True)
 
@@ -244,7 +244,10 @@ class KeywordMapGoldenTest(unittest.TestCase):
 
     def test_every_check_finished(self):
         for page in self.pages.values():
-            self.assertEqual({k: c['status'] for k, c in page['checks'].items() if c['status'] != 'done'}, {})
+            not_done = {k: (c['status'], c['data'].get('reason')) for k, c in page['checks'].items() if c['status'] != 'done'}
+            # conditional checks (BaseSeoCheck.applies): no article, single-locale site
+            self.assertEqual(not_done, {'fact_check': ('skipped', 'not applicable'), 'hreflang_i18n': ('skipped', 'not applicable'),
+                                       'hardcoded': ('skipped', 'not a Shopify or WordPress client')})
 
     def test_researched_keywords_win_over_model_hypothesis(self):
         intent = self.pages[HOME]['intent']
@@ -282,8 +285,7 @@ class KeywordMapGoldenTest(unittest.TestCase):
         plan = self.pages[HOME]['checks']['page_plan']['data']
         self.assertEqual(plan['questions_covered'], {QUESTION: 'sections[0]'})
         self.assertEqual(plan['cta'], {'text': 'Read Lakshay Goyal blog posts', 'href': '/blog'})
-        advice_meta = self.pages[HOME]['checks']['advice']['meta']
-        self.assertIn('FAQPage', advice_meta['errors'][0])  # no visible FAQ -> no FAQPage advice
+        self.assertNotIn('advice', self.pages[HOME]['checks'])  # the E-E-A-T advice check was dropped
 
     def test_before_after_with_served_keywords(self):
         page = self.pages[HOME]
@@ -301,14 +303,11 @@ class KeywordMapGoldenTest(unittest.TestCase):
         self.assertIn(coverage['questions'][QUESTION]['after'], (True, 'needs_input'))
         self.assertEqual(page['checklist']['questions_answered']['before'], False)
 
-    def test_quality_verdict_recorded(self):
-        quality = self.pages[HOME]['quality']
-        self.assertIn(quality['verdict'], ('pass', 'needs_work', 'fail'))
-        self.assertTrue(quality['helpfulness']['primary_intent_answered'])
-        self.assertEqual(quality['helpfulness']['questions'][QUESTION], 'answered (proposed)')
-        self.assertEqual(quality['helpfulness']['content_gaps_open'], ['kubernetes deployment pipelines'])
-        self.assertEqual(self.index['pages'][0]['quality'], quality['verdict'])
-        self.assertFalse(quality['blocked_changes'], quality)  # every proposed sentence is grounded in the page facts
+    def test_no_quality_verdict_outside_articles(self):
+        # fact_check (claims, helpfulness, freshness -> the quality verdict) applies to articles only
+        self.assertEqual(self.pages[HOME]['checks']['fact_check']['status'], 'skipped')
+        self.assertIsNone(self.pages[HOME]['quality'])
+        self.assertIsNone(self.index['pages'][0]['quality'])
 
 
 if __name__ == '__main__':

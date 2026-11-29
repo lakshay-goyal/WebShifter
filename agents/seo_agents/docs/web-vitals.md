@@ -89,11 +89,11 @@ step 3 codebase_exploration                                         step 5 seo_o
                        comparison vs performance_history.json           performance_history.json      |
                                                                     PageContextBuilder ctx -----------+
                                                                     -> PerformanceCheck (check 19) + MediaTechnicalCheck
-                                                                    -> seo_reports/onpage/ proposals (human-approved)
+                                                                    -> context/seo/onpage/ proposals (human-approved)
 ```
 
 `issue_ranking._performance_issues` adds `cwv_lcp` / `cwv_inp` / `cwv_cls`, `performance_regression` and
-`performance_budget_exceeded` to the planner summary. The PR always commits `performance_history.json`.
+`performance_budget_exceeded` to the planner summary. Every run keeps `performance_history.json` under `context/seo/exploration/`.
 
 ## 3. What existed and what was wrong (audit, 2026-11-07)
 
@@ -101,8 +101,8 @@ step 3 codebase_exploration                                         step 5 seo_o
 | --- | --- | --- | --- |
 | Lighthouse lab metrics | CLI or PSI, 3 runs | "median" = run nearest median LCP; other metrics from that run | median per metric, run values kept (`median_lab_result`) |
 | LCP element / opportunities | `largest-contentful-paint-element`, `details.type == 'opportunity'` | removed in Lighthouse 13 (installed by default): silently empty | `lighthouse_report_parsing.py` reads 12 + 13 by topic |
-| Lighthouse install | `npm i -g lighthouse` (13) | 13 needs Node >= 22.19, sandbox has 20 | 13 on Node >= 22.19, else 12 |
-| Field data | CrUX PHONE only, only for public measured URLs, errors swallowed; PSI CrUX block | never ran for sandbox-served sites; PSI CrUX being removed | CrUX client, both devices, production origin, error reasons, history API |
+| Lighthouse install | `npm i -g lighthouse` (13) | 13 needs Node >= 22.19, older machines have 20 | 13 on Node >= 22.19, else 12 |
+| Field data | CrUX PHONE only, only for public measured URLs, errors swallowed; PSI CrUX block | never ran for locally served sites; PSI CrUX being removed | CrUX client, both devices, production origin, error reasons, history API |
 | INP | `inp_ms` from a lab audit that does not exist in navigation runs | lab "INP" impossible | field only; TBT + synthetic interactions labelled as diagnostics |
 | Devices | mobile else desktop | desktop never judged | both judged, one finding lists failing devices |
 | Assessment | none | - | `core_web_vitals_assessment` (field only) |
@@ -137,10 +137,10 @@ why budgets and verdicts look at every run. No field data existed (local fixture
 SEO_LIGHTHOUSE=1 python -m seo_agents.codebase_exploration <checkout> --site-url http://127.0.0.1:3000 --render
 # field data for the production site
 CRUX_API_KEY=... SEO_WEB_VITALS_FIELD_ORIGIN=https://www.example.com SEO_LIGHTHOUSE=1 python -m seo_agents.codebase_exploration ...
-# then the checks (needs OPENROUTER_API_KEY for the content checks of step 5)
-python -m seo_agents.seo_optimization <checkout>/seo_reports
-# full pipeline in the sandbox (Lighthouse + Playwright are provisioned with SEO_RENDER=1 or SEO_BUILD=1)
-seo-agents https://github.com/<owner>/<repo> --render   # or SEO_RENDER=1
+# then the checks (the content checks of the onpage step need a model provider: SEO_LLM_PROVIDER)
+python -m seo_agents.seo_optimization <checkout>/context/seo
+# full local pipeline (Lighthouse + Playwright from this machine with --render / SEO_RENDER=1)
+seo-agents local <checkout> --render   # or SEO_RENDER=1
 ```
 
 | Setting | Effect | Needs |
@@ -156,14 +156,14 @@ seo-agents https://github.com/<owner>/<repo> --render   # or SEO_RENDER=1
 
 ## 6. Reading the reports
 
-- `seo_reports/exploration/performance.json` - `routes.<id>.mobile|desktop` (lab: `metrics` medians, `metric_runs`,
+- `context/seo/exploration/performance.json` - `routes.<id>.mobile|desktop` (lab: `metrics` medians, `metric_runs`,
   `lcp_element`, `lcp_breakdown`, `lcp_discovery`, `layout_shift_culprits`, `long_tasks`, `opportunities` by `topic`),
   `routes.<id>.field_data` (CrUX per device: `scope`, `collection_period`, p75 + `category` + `distribution`,
   `assessment`), `budget`, `comparison`; `runtime.<id>` (browser probe); `site` (field origin and how it was chosen,
   CrUX history, budgets used, totals).
-- `seo_reports/exploration/performance_history.json` - one entry per run; `snapshot_sha256` changes when the code
+- `context/seo/exploration/performance_history.json` - one entry per run; `snapshot_sha256` changes when the code
   changed. Same hash + different numbers = environment noise, not your code.
-- `seo_reports/onpage/` - check 19 advice: `evidence.by_device.<device>.data_kind` says which kind of data the
+- `context/seo/onpage/` - check 19 advice: `evidence.by_device.<device>.data_kind` says which kind of data the
   finding rests on; `evidence.root_causes` lists causes, or says none was identified.
 - Comparison verdicts: `regressed` / `improved` need a change larger than max(noise floor, 10 %) **and** non-overlapping
   run ranges; `possible-*` means re-measure; `mixed` means one metric was traded for another. `field_trend` is a
@@ -181,8 +181,9 @@ seo-agents https://github.com/<owner>/<repo> --render   # or SEO_RENDER=1
 
 - INP needs real interactions: without CrUX data there is no INP value, only diagnostics.
 - CrUX covers Chrome users with enough traffic; small or new sites get "no data" (reported, not hidden).
-- Lighthouse runs on one representative page per template (`SEO_LIGHTHOUSE_MAX_PAGES`); other pages have the
-  browser probe only (unthrottled network, so its LCP is optimistic).
-- Lab numbers vary by machine; compare runs from the same environment (the sandbox) only.
+- Lighthouse runs on every indexable static page plus 3 instances per dynamic template
+  (`SEO_LIGHTHOUSE_PER_TEMPLATE`, total capped by `SEO_LIGHTHOUSE_MAX_PAGES`); other pages have the browser probe
+  only (unthrottled network, so its LCP is optimistic).
+- Lab numbers vary by machine; compare runs from the same machine only.
 - Search Console's Core Web Vitals report has no API. PageSpeed Insights' own CrUX block is not used.
 - Framework hints cover Next.js, Nuxt, Astro, SvelteKit, Gatsby, Angular and client-rendered SPAs.

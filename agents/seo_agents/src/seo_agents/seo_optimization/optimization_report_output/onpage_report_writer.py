@@ -10,14 +10,22 @@ from pathlib import Path
 from seo_agents.seo_optimization.llm_content_writer.content_writer import skill_catalog
 from seo_agents.utils.config import setting_text
 
-ONPAGE_REPORT_SCHEMA_VERSION = 'seo-onpage/2.0'
+ONPAGE_REPORT_SCHEMA_VERSION = 'seo-onpage/3.0'   # v3: C1 change schema v2 (changes.json, all_changes)
+CHANGES_SCHEMA_VERSION = 'seo-changes/2.0'
 README = """# On-page SEO proposals (`seo_reports/onpage/`)
 
 Generated from the exploration JSON only; no client source was read or changed. Review, then apply what you approve.
 
 - `index.json` - run metadata, checklist definition, one row per page (counts, before/after checklist).
 - `site.json` - site-wide changes: platform changes (prerender / per-route head, permanent host redirect, soft 404),
-  robots.txt, sitemap.xml, llms.txt, cross-page duplicates, topic clusters.
+  robots.txt, sitemap.xml, cross-page duplicates, topic clusters.
+- `../changes.json` - the machine input of `seo-fix`: every kept change of every page and every site change as one flat,
+  uncapped list of change schema v2 records (seo_fix/change_schema.py: id `chg_<12 hex>` stable across runs,
+  requirement, severity, applier code | admin_migration | platform, `code{file, file_sha256, old_snippet, new_snippet,
+  context_before, context_after}`, `admin{platform, resource, handle, field, value}`, depends_on, rationale, status).
+  `../report.json` holds the same list plus counts and the `unlocated` changes (no snippet could be cut);
+  `../admin-migration/audit-<date>.json` lists the admin values to set (never executed by the agent).
+  The 15-item `changes` view below is a reading aid only.
 - `client_inputs.json` - facts only the owner can supply (`[VERIFY: ...]`, unconfirmed names, share image, dates).
 - `pages/<id>.json`:
   - `changes`      : at most 15 deduplicated, high-confidence atomic changes (the default review view)
@@ -88,12 +96,12 @@ def page_record(page_id, ctx, page_results, qa, order):
         'lang': ctx['lang'], 'run_date': ctx['run_date'], 'framework': ctx['fingerprint'], 'head_scope': ctx['head_scope'],
         'framework_hint': ctx['framework_hint'], 'hosting': ctx['hosting'],
         'intent': (page_results.get('intent') or {}).get('data'),
-        'keyword_plan': (page_results.get('keyword_plan') or {}).get('data'),
+        'keyword_plan': ((page_results.get('page_plan') or {}).get('data') or {}).get('placement'),
         'keyword_research': ctx.get('keyword_research') if ctx.get('keyword_plan') else None,
         'keyword_coverage': qa.get('keyword_coverage'),
         'quality': qa.get('quality'),
         'checklist': qa.get('checklist'),
-        'changes': changes, 'changes_more': more, 'advice': qa.get('advice') or [], 'client_inputs': inputs,
+        'changes': changes, 'changes_more': more, 'all_changes': changes + more, 'advice': qa.get('advice') or [], 'client_inputs': inputs,
         'site_changes': [c['id'] for c in qa.get('site_changes') or []],
         'checks': {name: check_result_without_change_lists(page_results[name]) for name in order if name in page_results},
     }
@@ -160,11 +168,89 @@ def write_outputs(out_dir, state):
         'client_inputs_file': 'client_inputs.json',
     }
     index['competitors_file'], index['articles'] = write_research(out, state, files)
+    index['changes_file'] = write_changes_json(output_root_of(out), state, files, prefix_parent=output_root_of(out) != out)
+    from seo_agents.seo_optimization.content_refresh.refresh_record import write_content_refresh
+    files.extend(('../' if output_root_of(out) != out else '') + f for f in write_content_refresh(output_root_of(out), state))
     write_pretty_json_creating_parent_dirs(out / 'index.json', index)
     files.append('index.json')
     (out / 'README.md').write_text(README)
     files.append('README.md')
     return {'out_dir': str(out), 'files': files}
+
+
+# ---------------------------------------------------------------- C1: the applyable change list
+def output_root_of(onpage_dir):
+    """The run's output root (OutputLayout.root): the parent of `onpage/`, else the folder itself."""
+    onpage_dir = Path(onpage_dir)
+    return onpage_dir.parent if onpage_dir.name == 'onpage' else onpage_dir
+
+
+def collect_change_records(state):
+    """Every kept change of every page (main + more, uncapped) and every site change, as v2 records sorted by
+    (severity, requirement, file). Shared changes (same legacy id on several pages) are written once with every page
+    id. Returns (records, unlocated v1 changes that cannot validate as v2)."""
+    from seo_agents.seo_optimization.change_proposals.change_record_v2 import change_record_v2, sort_key, stable_change_id, requirement_for
+    contexts, results = state['contexts'], state.get('results') or {}
+    by_legacy, pages_of = {}, {}
+    for page_id in contexts:
+        qa = ((results.get(page_id) or {}).get('qa') or {}).get('data') or {}
+        for change in (qa.get('changes') or []) + (qa.get('changes_more') or []):
+            by_legacy.setdefault(change['id'], change)
+            pages_of.setdefault(change['id'], set()).add(page_id)
+    site = state.get('site') or {}
+    for change in site.get('changes') or []:
+        by_legacy.setdefault(change['id'], change)
+        pages_of.setdefault(change['id'], set())
+    id_by_legacy = {}
+    for legacy, change in by_legacy.items():
+        code = change.get('code') if isinstance(change.get('code'), dict) and not change['code'].get('mismatch') else {}
+        id_by_legacy[legacy] = change.get('stable_id') or stable_change_id(
+            requirement_for(change), change.get('field'), code.get('file') or (change.get('target') or {}).get('file'),
+            code.get('old_snippet') or change.get('current'), change.get('op'))
+    records, unlocated, seen = [], [], set()
+    for legacy, change in by_legacy.items():
+        record = change_record_v2({**change, 'stable_id': id_by_legacy[legacy]}, pages_of[legacy], id_by_legacy=id_by_legacy)
+        if record is None:
+            unlocated.append({'legacy_id': legacy, 'id': id_by_legacy[legacy], 'check': change.get('check'),
+                              'field': change.get('field'), 'op': change.get('op'), 'status': change.get('status'),
+                              'page_ids': sorted(pages_of[legacy]), 'rationale': change.get('rationale'),
+                              'reason': 'no located snippet in the client source'})
+            continue
+        if record['id'] in seen:
+            record['id'] = stable_change_id(record['requirement'], record['field'] + '#' + legacy, '', '', record['op'])
+        seen.add(record['id'])
+        records.append(record)
+    return sorted(records, key=sort_key), unlocated
+
+
+def write_changes_json(out_root, state, files=None, *, prefix_parent=False):
+    """<output root>/changes.json (flat list of v2 records, uncapped), report.json ({schema, changes, unlocated,
+    counts}) and admin-migration/audit-<run date>.json (the admin_migration entries; never executed)."""
+    from seo_agents.seo_optimization.change_proposals.change_record_v2 import admin_migration_entry
+    out_root = Path(out_root)
+    records, unlocated = collect_change_records(state)
+    write_pretty_json_creating_parent_dirs(out_root / 'changes.json', records)
+    counts = {key: count_by_field(records, key) for key in ('severity', 'requirement', 'applier', 'status')}
+    write_pretty_json_creating_parent_dirs(out_root / 'report.json', {
+        'schema': CHANGES_SCHEMA_VERSION, 'generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        'run_date': state.get('run_date'), 'counts': counts, 'changes': records, 'unlocated': unlocated})
+    written = ['changes.json', 'report.json']
+    migrations = [admin_migration_entry(r) for r in records if r['applier'] == 'admin_migration']
+    if migrations:
+        name = 'admin-migration/audit-' + str(state.get('run_date') or 'run') + '.json'
+        write_pretty_json_creating_parent_dirs(out_root / name, {'schema': CHANGES_SCHEMA_VERSION, 'executed': False,
+                                                                 'entries': migrations})
+        written.append(name)
+        from seo_agents.seo_optimization.change_proposals.admin_migration_script import shopify_import_script, wordpress_commands
+        for platform, script_name, render in (('shopify', 'admin-migration/shopify-import.mjs', shopify_import_script),
+                                              ('wordpress', 'admin-migration/wordpress-commands.sh', wordpress_commands)):
+            entries = [e for e in migrations if e.get('platform') == platform]
+            if entries:
+                (out_root / script_name).write_text(render(entries))
+                written.append(script_name)
+    if files is not None:
+        files.extend(('../' if prefix_parent else '') + w for w in written)
+    return 'changes.json'
 
 
 def write_research(out, state, files):

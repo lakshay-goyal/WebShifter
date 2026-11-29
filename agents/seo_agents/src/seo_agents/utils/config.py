@@ -2,7 +2,7 @@
 
 Each setting is one UPPER_CASE constant named exactly like the environment variable that may override it. Change a
 value here to change how every run behaves; set an environment variable of the same name to change one run (tests,
-the host forwarding a setting into the sandbox container, a quick experiment). Credentials (API keys, tokens,
+a quick experiment). Credentials (API keys, tokens,
 passwords, account ids) are not here: they live in the .env file and are read by utils/env_config.py.
 
 A value of None means "not set": the code that reads it then uses the behaviour its comment describes.
@@ -12,8 +12,8 @@ Readers (each reads the environment at call time, so tests can patch os.environ)
     setting_text(name)                       the override as written, else the value below as text
                                              (True -> '1', False -> '0', None -> None)
     setting_int(name) / setting_float(name)  setting_text converted to a number
-    setting_flag(name)                       on / off: off for 0, false, no, off (any case); empty -> the value below
-    setting_flag_where_empty_means_off(name) on / off: off for '0', '', 'false', 'False'
+    setting_flag(name)                       on / off: on for 1, true, yes, on; off for 0, false, no, off (any case);
+                                             unset or blank -> the value below; anything else -> ConfigurationError
     setting_default(name)                    the value below, ignoring the environment
     setting_is_overridden(name)              True when an environment variable of that name is set (even to '')
 
@@ -30,36 +30,30 @@ from pathlib import Path
 
 _SEO_AGENTS_CACHE_DIR = Path.home() / '.cache' / 'seo_agents'
 
-# ================================================================ sandbox, pipeline switches and the reports PR
+# ================================================================ pipeline switches
 # Deployed or preview origin to measure (rendered DOM, raw HTML, links, Lighthouse). None = measure nothing live
 # unless the repository has pre-built static output.
 SEO_SITE_URL = None
-# Provision Playwright/Chromium + Lighthouse in the sandbox and render pages (the --render flag sets it).
+# Render pages with Playwright/Chromium and run Lighthouse (the --render flag sets it).
 SEO_RENDER = False
-# Install, build and serve the repository inside the sandbox, time-boxed and best effort (the --build flag sets it).
+# Install, build and serve the repository on this machine, time-boxed and best effort (the --build flag sets it).
+# There is no sandbox: the client's own install/build scripts run as the current user.
 SEO_BUILD = False
-# Also run the 7 legacy LLM category extractors (the site model covers their data).
-SEO_RUN_LLM_AGENTS = False
-# Per-run sandbox container limits ('0' = no limit).
-SEO_SANDBOX_CPUS = 4
-SEO_SANDBOX_MEMORY = '8g'
-SEO_SANDBOX_PIDS = 4096
-# Keep one named container across runs (development only).
-SEO_SANDBOX_REUSE = False
-# Unprivileged user that runs install/build/preview inside the sandbox. The host sets it for the container;
-# None = run as the current user.
+# Unprivileged user that runs install/build/preview, honoured only when the process runs as root.
+# None = run as the current user (always the case for a normal local run).
 SEO_BUILD_USER = None
-# PR contents: only the summary / manifest + on-page proposals within this byte budget are committed.
-SEO_PR_COMMIT_BUDGET = 50000
-# Commit every JSON report file instead (ignores the budget).
-SEO_PR_COMMIT_FULL = False
-# Branch name of the reports PR. None = a new per-run branch.
-SEO_PR_BRANCH = None
+# Measure the client's own already-running local preview (agency.config.json / compose.yaml / config/runtime.json
+# ports) when no SEO_SITE_URL is given. Opt-in; never installs or builds.
+SEO_LOCAL_PREVIEW = False
+# With SEO_LOCAL_PREVIEW: start the preview (docker compose up) if it is not running, and stop it afterwards.
+SEO_START_PREVIEW = False
 
 # ================================================================ codebase exploration and the site model
 # Max URLs measured (manifest + crawl) and parallel measurement workers. SEO_MEASURE_WORKERS also caps the site-model
 # graph concurrency; set it to an empty value to use the larger of 4 and SEO_GAP_CONCURRENCY instead.
 SEO_MAX_PAGES = 200
+# Per-template crawl caps as a JSON object ({"product": 50, ...}) over the crawl stage's defaults. None = defaults.
+SEO_CRAWL_TEMPLATE_CAPS = None
 SEO_MEASURE_WORKERS = 4
 # Max crawl click depth from /.
 SEO_MAX_CRAWL_DEPTH = 10
@@ -85,27 +79,28 @@ SEO_EEAT_MAX_PAGES = 20
 SEO_GAP_CACHE = str(_SEO_AGENTS_CACHE_DIR / 'gap')
 # Folder of the learned route-adapter cache.
 SEO_ADAPTER_CACHE = str(_SEO_AGENTS_CACHE_DIR / 'adapters')
-# Legacy LLM category extractors: 'agent' needs an OpenRouter model with tool calling; 'static' is the legacy offline
-# extractor.
-SEO_EXPLORATION_MODE = 'agent'
-# Repository tools are removed after this many model rounds; final output remains available.
-SEO_MAX_DISCOVERY_ROUNDS = 12
-# Repair rounds, tool calls per extractor and extractors run in parallel.
-SEO_REPAIR_ROUNDS = 4
-SEO_MAX_TOOL_CALLS = 60
-SEO_AGENT_CONCURRENCY = 4
-# Disable optional summaries and reject the agent exploration mode.
-SEO_NO_LLM = False
 
 # ================================================================ web vitals (docs/web-vitals.md)
 # Lighthouse per representative URL (Lighthouse 13 on Node >= 22.19, else 12): 'auto' / '1' = run it when the CLI is
 # installed, '0' = skip, 'npx' = use `npx lighthouse`. PAGESPEED_API_KEY runs PageSpeed Insights instead when the CLI
 # is missing and the URL is public.
 SEO_LIGHTHOUSE = 'auto'
-# Lighthouse runs per form factor (every metric is the median of the runs), representative pages, pages in parallel.
+# Lighthouse runs per form factor (every metric is the median of the runs).
 SEO_LIGHTHOUSE_RUNS = 3
-SEO_LIGHTHOUSE_MAX_PAGES = 12
-SEO_LIGHTHOUSE_CONCURRENCY = 2
+# Pages measured: every indexable static page plus SEO_LIGHTHOUSE_PER_TEMPLATE instances per dynamic template (busiest
+# first); SEO_LIGHTHOUSE_MAX_PAGES caps the total ('all' or 0 = no cap, read with setting_limit).
+SEO_LIGHTHOUSE_MAX_PAGES = 'all'
+SEO_LIGHTHOUSE_PER_TEMPLATE = 3
+# Pages in parallel: 'auto' = max(1, min(4, cpu_count // 2)) (each run starts its own Chrome; more than 4 skews TBT).
+SEO_LIGHTHOUSE_CONCURRENCY = 'auto'
+# Budgets from the client's Lighthouse CI file: 'auto' = <root>/packages/verify/lighthouserc.json when present, a path,
+# or 'none' to use only the defaults / SEO_WEB_VITALS_BUDGETS.
+SEO_PERF_BUDGETS_FROM = 'auto'
+# Site-level internal-link plan (D3): new links per page from template placements (content placements: at most 3).
+SEO_LINKS_MAX_NEW_PER_PAGE = 5
+# Faceted variants requested per collection by the crawl (D5), and whether cursor pages (?after=) stay indexable.
+SEO_FACET_SAMPLES = 3
+SEO_PAGINATION_INDEXABLE = False
 # Public production origin CrUX should report on when the measured site is local, e.g. https://www.example.com.
 # None = the served URL when it is public, else the hosts declared in the source.
 SEO_WEB_VITALS_FIELD_ORIGIN = None
@@ -173,8 +168,6 @@ SEO_ONPAGE_TIER = None
 SEO_ONPAGE_REASONING_EFFORT = 'low'
 SEO_ONPAGE_MAX_TOKENS = 16000
 SEO_ONPAGE_ATTEMPTS = 3
-# The E-E-A-T / AEO advice check (a model call per page).
-SEO_ONPAGE_ADVICE = True
 # New articles to plan and write (0 = off) and the article writer's token cap (a full article is long).
 SEO_ONPAGE_ARTICLES = 3
 SEO_ARTICLE_MAX_TOKENS = 24000
@@ -248,6 +241,8 @@ SEO_RUN_ID = None
 # Folder with one sub-folder per run. None = <system temp dir>/seo_agent_runs (the sandbox container always uses
 # /tmp/seo_agent_runs; the host sets it).
 SEO_RUN_LOG_DIR = None
+# Root of every report of one client (`seo-agents local`). None = <repo>/context/seo; --out overrides it.
+SEO_OUTPUT_DIR = None
 # NODE / TOOL / MODEL lines in the terminal (the file is written either way).
 SEO_RUN_LOG_CONSOLE = True
 # Model prompts and completions in the log (the LLM judge reads them; everything stays on this machine).
@@ -281,11 +276,23 @@ SEO_EVALS = True
 SEO_EVAL_LLM_JUDGE = True
 # Comma-separated evaluator names: run only these. None = all.
 SEO_EVAL_ONLY = None
+# Where the run happened: 'local' (seo-agents local; the host agent owns the tool loop, so the LangGraph node-order and
+# tool-registry evaluators are left out) or 'github' (the sandboxed GitHub workflow: every trajectory evaluator).
+# None = 'github' when GITHUB_ACTIONS=true, else 'local'.
+SEO_EVAL_MODE = None
+# The keyword, article and off-page judges (off by default: articles and off-page are outside the owner's scope).
+SEO_EVAL_OPTIONAL_JUDGES = False
 # Copy seo_reports/ into the run folder so the run can be re-evaluated later.
 SEO_EVAL_KEEP_REPORTS = False
 # Judge: model tier (small | haiku | mid), items sampled per judge evaluator, lowest 1-5 score that passes, longest
 # evidence text per evaluation.
 SEO_EVAL_JUDGE_TIER = 'mid'
+# Judge provider and model (shared/config/llm_model_settings.JUDGE_MODEL). None = pick one that differs from the
+# worker model family (codex_cli under a Claude host, claude_cli under a Codex host, else openrouter with a key).
+SEO_EVAL_JUDGE_PROVIDER = None
+SEO_EVAL_JUDGE_MODEL = None
+# Host agent that runs the skill (claude, codex, opencode); the skill exports it. None = unknown.
+SEO_HOST_AGENT = None
 SEO_EVAL_JUDGE_SAMPLE_SIZE = 5
 SEO_EVAL_JUDGE_PASS_SCORE = 4
 SEO_EVAL_JUDGE_EVIDENCE_CHARS = 24000
@@ -327,6 +334,29 @@ OPENROUTER_LARGE_REASONING_EFFORT = None
 # shared/config/llm_model_settings.py.
 SEO_MODEL_PRICES = None
 
+# ================================================================ model provider (external_service_clients/llm_providers)
+# harness | claude_cli | codex_cli | openrouter. None = openrouter when OPENROUTER_API_KEY is set, else harness (model
+# calls become task files under context/seo/tasks/ that the host agent answers; docs/harness-task-protocol.md).
+SEO_LLM_PROVIDER = None
+# claude_cli / codex_cli: seconds per call (the process group is killed after it) and concurrent CLI processes.
+SEO_LLM_CLI_TIMEOUT = 600
+SEO_LLM_CLI_CONCURRENCY = 2
+# harness: new task files per round; later misses wait for the next round.
+SEO_HARNESS_MAX_TASKS_PER_ROUND = 200
+# Tier -> model alias, JSON. SEO_CODEX_CLI_MODELS None = Codex's configured model for every tier.
+SEO_CLAUDE_CLI_MODELS = '{"small":"haiku","haiku":"haiku","mid":"sonnet","default":"sonnet"}'
+SEO_CODEX_CLI_MODELS = None
+
+# ================================================================ learnings (shared/learnings/lesson_store.py)
+# Active lessons loaded per run (global agents/seo_agents/learnings/lessons.jsonl + <client>/context/seo/learnings.md),
+# prompt lessons injected per model task, runs without firing before a lesson expires, owner rejections of one check
+# and file pattern that create a client suppress lesson. SEO_LESSONS_GLOBAL_PATH None = agents/seo_agents/learnings/.
+SEO_LESSONS_MAX = 30
+SEO_LESSONS_PROMPT_MAX = 8
+SEO_LESSONS_EXPIRE_RUNS = 20
+SEO_LESSONS_REJECTIONS = 3
+SEO_LESSONS_GLOBAL_PATH = None
+
 # ================================================================ development knobs (not needed for normal runs)
 # Opt-in resume of the site-model graph: path of a SQLite checkpoint file (needs langgraph-checkpoint-sqlite), and the
 # thread id (None = the repository path).
@@ -340,8 +370,13 @@ SEO_REPO_ID = None
 # Every name above, in order. Computed here, before the reader helpers, so only the settings are listed.
 SETTING_NAMES = tuple(name for name in dict(globals()) if name.isupper() and not name.startswith('_'))
 
+SWITCH_ON_WORDS = frozenset({'1', 'true', 'yes', 'on'})
 SWITCH_OFF_WORDS = frozenset({'0', 'false', 'no', 'off'})
-SWITCH_OFF_VALUES_WHERE_EMPTY_MEANS_OFF = frozenset({'0', '', 'false', 'False'})
+
+
+class ConfigurationError(RuntimeError):
+    """A required setting is missing or has a value its reader does not accept: the operation cannot start.
+    Defined in this bottom layer so the setting readers can raise it; shared/errors/exceptions.py re-exports it."""
 
 
 def setting_default(name):
@@ -383,23 +418,51 @@ def setting_int(name, *, empty_means_default=False, environment=None):
     return None if text is None else int(text)
 
 
+def setting_limit(name, *, environment=None):
+    """A count cap: None (no cap) for 'all', 'none', '0' or 0, else the whole number. ValueError for other text."""
+    text = (setting_text(name, empty_means_default=True, environment=environment) or '').strip().lower()
+    if text in {'', 'all', 'none', '0'}:
+        return None
+    return int(text)
+
+
+def setting_concurrency(name, *, environment=None):
+    """Workers in parallel: 'auto' = max(1, min(4, cpu_count // 2)), else the whole number (at least 1)."""
+    text = (setting_text(name, empty_means_default=True, environment=environment) or 'auto').strip().lower()
+    if text == 'auto':
+        return max(1, min(4, (os.cpu_count() or 2) // 2))
+    return max(1, int(text))
+
+
 def setting_float(name, *, empty_means_default=False, environment=None):
     """float(setting_text(name)); None when the configured value is None and nothing overrides it."""
     text = setting_text(name, empty_means_default=empty_means_default, environment=environment)
     return None if text is None else float(text)
 
 
-def setting_flag(name, *, environment=None):
-    """On / off switch: False for 0, false, no, off (any case, surrounding spaces ignored), True for anything else.
-    Unset or empty (blank) -> the configured value (None counts as off)."""
+def setting_flag(name, *, environment=None, also_on=()):
+    """On / off switch with a closed vocabulary: True for 1, true, yes, on; False for 0, false, no, off (any case,
+    surrounding spaces ignored). Unset or blank -> the configured value (None counts as off). Any other value raises
+    ConfigurationError naming the variable, so a typo is reported instead of silently read as on.
+
+    `also_on` lists extra words that mean on for a setting whose value is more than a switch
+    (SEO_LIGHTHOUSE='auto' / 'npx', SEO_MEASURE_PREBUILT='auto')."""
     value = (os.environ if environment is None else environment).get(name)
     if value is None or value.strip() == '':
         value = setting_as_text(setting_default(name)) or '0'
-    return value.strip().lower() not in SWITCH_OFF_WORDS
+    word = value.strip().lower()
+    if word in SWITCH_ON_WORDS or word in {extra.lower() for extra in also_on}:
+        return True
+    if word in SWITCH_OFF_WORDS:
+        return False
+    raise ConfigurationError(name + ' must be one of 1/true/yes/on or 0/false/no/off (got ' + repr(value) + ')')
+
+
+NON_SWITCH_ON_WORDS = ('auto', 'npx')
 
 
 def setting_flag_where_empty_means_off(name, *, environment=None):
-    """On / off switch where an EMPTY value is off: False for '0', '', 'false', 'False', True for anything else.
-    Unset -> the configured value read the same way."""
-    value = setting_text(name, environment=environment)
-    return (value or '') not in SWITCH_OFF_VALUES_WHERE_EMPTY_MEANS_OFF
+    """Deprecated alias kept only until codebase_exploration/site_model/site_model_settings.py calls setting_flag
+    directly (owned by the exploration side): the same closed vocabulary as setting_flag, with 'auto' / 'npx' read
+    as on. Do not add callers."""
+    return setting_flag(name, environment=environment, also_on=NON_SWITCH_ON_WORDS)

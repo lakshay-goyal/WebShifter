@@ -1,5 +1,7 @@
 # Rename map: old layout -> pipeline-aligned layout (2026-11-06)
 
+> History: the Docker sandbox, the GitHub PR publisher, the GitHub verifier, the on-page git publisher (`--publish`) and the legacy LLM category extractors were deleted when the agent moved to the local `seo-agents local` flow; names marked `deleted-...` below refer to those removed modules.
+
 Every module that moved, and the main classes / functions that were renamed. Use it to read the historical docs
 in this folder and the ADRs 0001-0003. Behaviour did not change: the output in `seo_reports/` is identical (check
 `name` keys, JSON keys, file names, env vars and CLI flags are unchanged). See [ADR 0004](../decisions/0004-pipeline-aligned-layout.md).
@@ -9,7 +11,7 @@ in this folder and the ADRs 0001-0003. Behaviour did not change: the output in `
 | Old | New |
 | --- | --- |
 | `orchestrator.py` | `seo_pipeline/ (orchestrator, state, stage workflow factory)` |
-| `sandbox/` | `docker_sandbox/ + report_publishing/` |
+| `sandbox/` | `deleted-docker-sandbox/ + deleted-report-publishing/` |
 | `repo_analysis/` | `codebase_exploration/` |
 | `repo_analysis/agents/ (17 deterministic agents)` | `codebase_exploration/seo_signal_collectors/{site_inventory,on_page_seo,technical_seo,off_page_seo}_signals/` |
 | `repo_analysis/agents/gap_workers/` | `codebase_exploration/llm_gap_resolution/` |
@@ -222,11 +224,11 @@ under its new name (e.g. `ContentValidators.lowercase_words_without_markup`).
 | `external_service_clients/openrouter_llm/token_usage_tracking.py` | `_summarise` | `_rounded_usage_summary` | usage copy with rounded cost + cache hit rate |
 | `codebase_exploration/site_model/source_lens/page_value_extraction.py` | `alt_status` | `source_alt_status` | missing/empty/expression/literal |
 | `seo_optimization/on_page_seo_checks/image_alt_and_internal_links_check.py` | `alt_status` | `image_alt_quality_status` | adds generic/composed |
-| `docker_sandbox/container_phase_entrypoint.py` | `analyze` | `run_pipeline_and_get_bundle_path` | CLI phase name `analyze` unchanged |
+| `deleted-docker-sandbox/container_phase_entrypoint.py` | `analyze` | `run_pipeline_and_get_bundle_path` | CLI phase name `analyze` unchanged |
 | `seo_optimization/new_article_generation/competitor_pattern_analyzer.py` | `analyze` | `summarize_competitor_pages` | competitor pages -> patterns + benchmarks |
-| `docker_sandbox/container_phase_entrypoint.py` | `publish` | `open_reports_pull_request` | CLI phase name `publish` unchanged |
+| `deleted-docker-sandbox/container_phase_entrypoint.py` | `publish` | `open_reports_pull_request` | CLI phase name `publish` unchanged |
 | `seo_optimization/new_article_generation/article_publisher.py` | `publish` | `copy_articles_into_app` | copies approved articles into the app blog |
-| `seo_optimization/optimization_report_output/onpage_reports_git_publisher.py` | `publish` | `commit_and_push_onpage_reports` | git add/commit/push (the `OnpageReportsGitPublisher.publish` method keeps its name) |
+| `seo_optimization/optimization_report_output/deleted-onpage-git-publisher.py` | `publish` | `commit_and_push_onpage_reports` | git add/commit/push (the `OnpageReportsGitPublisher.publish` method keeps its name) |
 | `codebase_exploration/source_code_analysis/route_discovery/framework_route_adapters/page_front_matter.py` | `as_list` | `as_string_list` | `''` -> `[]`, items stringified |
 | `seo_optimization/json_ld_structured_data/json_ld_property_checks.py` | `as_list` | `wrap_in_list_unless_list` | `None` -> `[None]` |
 | `codebase_exploration/deprecated_llm_category_extractors/offline_react_extractor/static_inventory.py` | `attributes` | `jsx_literal_attributes` | {name: str} |
@@ -509,7 +511,7 @@ Paths relative to `src/seo_agents/`. Behaviour identical (see solid-module-revie
 | `page_field_accessors.value` / `reference` / `head` | `field_value` / `field_edit_reference` / `head_field` |
 | `page_brief_and_facts.facts` | `numbered_page_facts` |
 | `site_wide_change_builder.qa_check_data` | `qa_check_result_data` |
-| `onpage_reports_git_publisher.git` | `run_git_command` |
+| `deleted-onpage-git-publisher.git` | `run_git_command` |
 | `json_ld_property_checks.Issues` | `JsonLdIssueCollector` |
 | `accept_reject_decision._n` | `_noul_answer` |
 | `agent_tool_registry._CE` / `_KR` | `CODEBASE_EXPLORATION_PACKAGE` / `KEYWORD_RESEARCH_PACKAGE` |
@@ -712,7 +714,7 @@ lookup uses them).
 | `onpage/content_studio/html_extractor.py` | `seo_optimization/new_article_generation/html_content_extractor.py` |
 | `onpage/onpage_analysis.py` | `seo_optimization/seo_optimization_workflow.py` |
 | `onpage/output/onpage_output_writer.py` | `seo_optimization/optimization_report_output/onpage_report_writer.py` |
-| `onpage/output/pr_publisher.py` | `seo_optimization/optimization_report_output/onpage_reports_git_publisher.py` |
+| `onpage/output/pr_publisher.py` | `seo_optimization/optimization_report_output/deleted-onpage-git-publisher.py` |
 | `onpage/structured_data/schema_facts.py` | `seo_optimization/json_ld_structured_data/visible_page_facts/` (split by fact family, see above) |
 | `onpage/structured_data/schema_nodes.py` | `seo_optimization/json_ld_structured_data/json_ld_node_builders.py` |
 | `onpage/structured_data/schema_rules.py` | `seo_optimization/json_ld_structured_data/json_ld_validation_rules.py` (+ `json_ld_vocabulary.py`, `json_ld_property_checks.py`, `json_ld_type_rules.py`, see above) |
@@ -799,16 +801,16 @@ lookup uses them).
 | `repo_analysis/tools/signal_profiles/signal_profile_runner.py` | `codebase_exploration/source_code_analysis/signal_profiles/signal_profile_runner.py` |
 | `runtime/state_reducers.py` | `shared/workflow_support/langgraph_state_reducers.py` |
 | `runtime/step_logger.py` | `shared/workflow_support/step_logger.py` |
-| `sandbox/container_entrypoint.py` | `docker_sandbox/container_phase_entrypoint.py` |
-| `sandbox/git/pull_request.py` | `report_publishing/github_pull_request_publisher.py` |
-| `sandbox/git/repository_clone.py` | `docker_sandbox/git_repository_cloner.py` |
-| `sandbox/host_pipeline.py` | `docker_sandbox/host_side_sandbox_runner.py` |
-| `sandbox/report_bundle.py` | `report_publishing/report_bundle_writer.py` |
-| `sandbox/runners/docker_sandbox.py` | `docker_sandbox/command_runners/docker_container_command_runner.py` |
-| `sandbox/runners/local_runner.py` | `docker_sandbox/command_runners/local_shell_command_runner.py` |
+| `sandbox/container_entrypoint.py` | `deleted-docker-sandbox/container_phase_entrypoint.py` |
+| `sandbox/git/pull_request.py` | `deleted-report-publishing/github_pull_request_publisher.py` |
+| `sandbox/git/repository_clone.py` | `deleted-docker-sandbox/git_repository_cloner.py` |
+| `sandbox/host_pipeline.py` | `deleted-docker-sandbox/host_side_sandbox_runner.py` |
+| `sandbox/report_bundle.py` | `deleted-report-publishing/report_bundle_writer.py` |
+| `sandbox/runners/deleted-docker-sandbox.py` | `deleted-docker-sandbox/command_runners/docker_container_command_runner.py` |
+| `sandbox/runners/local_runner.py` | `deleted-docker-sandbox/command_runners/local_shell_command_runner.py` |
 | `site_reports/exploration_reports.py` | `exploration_report_reader/exploration_reports_loader.py` (+ `page_field_accessors.py`, `exploration_report_lookups.py`, `page_selection.py`, see above) |
 | `site_reports/head_recipes.py` | `exploration_report_reader/head_tag_recipes.py` |
 | `site_reports/page_context_builder.py` | `exploration_report_reader/page_context_builder.py` (+ seven sibling modules, see above) |
 | `verification/environment_verifier.py` | `shared/precondition_verifiers/environment_verifier.py` |
-| `verification/github_verifier.py` | `shared/precondition_verifiers/github_verifier.py` |
+| `verification/deleted-github-verifier.py` | `shared/precondition_verifiers/deleted-github-verifier.py` |
 | `verification/input_verifier.py` | `shared/precondition_verifiers/input_verifier.py` |

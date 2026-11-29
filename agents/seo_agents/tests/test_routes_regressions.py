@@ -14,7 +14,6 @@ from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framew
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.framework_route_adapters.static_site_generator_adapters import gatsby_routes
 from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.framework_detection import detect_frameworks
 from seo_agents.shared.config.framework_head_tag_recipes import framework_head_recipe, framework_head_scope
-from seo_agents.codebase_exploration.deprecated_llm_category_extractors.offline_react_extractor.react_source_evaluator.react_app_discovery import discover_app
 from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.repository_snapshot import snapshot_repository
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.route_declaration_parsers.route_object_tree_parser import RouteObjectTreeParser
 from seo_agents.codebase_exploration.source_code_analysis.route_discovery.signal_profile_route_discovery import normalize_route
@@ -60,6 +59,8 @@ class FrameworkDetectionTests(unittest.TestCase):
                               'apps/docs/docs/intro.md': '# Intro'})
         self.assertEqual(result['primary'], 'next')
         self.assertEqual({(s['root'], s['primary']) for s in result['sites']}, {('apps/web', 'next'), ('apps/docs', 'docusaurus')})
+        self.assertEqual(result['primary_site']['root'], 'apps/web')
+        result['primary_site']['all_sites'] = True      # B2: secondary sites' routes only with --all-sites
         rows, name = adapter_routes({**{'apps/web/app/page.tsx': '', 'apps/docs/docs/intro.md': '# Intro'}}, result)
         self.assertIn('/', urls(rows))
         self.assertIn('/intro', urls(rows))
@@ -178,28 +179,6 @@ class RouteDiscoveryTests(unittest.TestCase):
         found = catch_all_rewrites({'vercel.json': '{"rewrites": [{"source": "/(.*)", "destination": "/index.html"}]}',
                                     'public/_redirects': '/*    /index.html   200'})
         self.assertEqual({f['host'] for f in found}, {'vercel', 'netlify'})
-
-
-class StaticAppTests(unittest.TestCase):
-    def repo(self, files):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        root = Path(temporary.name)
-        for name, content in files.items():
-            (root / name).parent.mkdir(parents=True, exist_ok=True)
-            (root / name).write_text(content)
-        return root
-
-    def test_static_site_with_script_src_does_not_crash(self):
-        root = self.repo({'index.html': '<h1>Hi</h1><script src="/js/app.js"></script>',
-                          'js/app.js': 'document.querySelector("h1").textContent = "Hello";'})
-        self.assertIsNone(discover_app(root))
-
-    def test_vue_vite_app_does_not_crash(self):
-        root = self.repo({'index.html': '<div id="app"></div><script type="module" src="/src/main.js"></script>',
-                          'src/main.js': "import { createApp } from 'vue'\nimport App from './App.vue'\ncreateApp(App).mount('#app')",
-                          'src/App.vue': '<template><h1>Vue</h1></template>'})
-        self.assertIsNone(discover_app(root))
 
 
 class SnapshotTests(unittest.TestCase):

@@ -42,6 +42,7 @@ SHORT_FIELD_CHARS = 240
 
 class ArticleQualityJudge(BaseLlmJudgeEvaluator):
     name = 'article_quality_judge'
+    optional = True                 # SEO_EVAL_OPTIONAL_JUDGES=1
     rubric_name = 'article-quality'
     category = EvaluationCategory.OUTPUT_QUALITY
     stage = 'onpage'

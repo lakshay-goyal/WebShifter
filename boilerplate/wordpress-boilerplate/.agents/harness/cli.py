@@ -15,7 +15,10 @@ import sys
 import tempfile
 import uuid
 
-STAGES = ['explore','intake','catalog','scope','marketplace','scaffold','design','admin-model','plan','test','implement','review','verify','release']
+STAGES = ['explore','intake','catalog','scope','marketplace','scaffold','design','admin-model','plan','test','implement','review','verify','seo','release']
+# Harness 3.1.0 added 'seo'; journals and run.json snapshots written with the 14-stage list are healed on read.
+LEGACY_STAGE_SETS = [set(STAGES)-{'seo'}]
+SEO_WAIVER = 'context/evidence/seo/seo-waiver.json'
 STATUSES = {'pending','in_progress','passed','failed','blocked','stale'}
 EXCLUDED = {'.git','node_modules','vendor','.turbo','.shopify','.expo','build','dist','coverage','__pycache__','context','shopify-vault','wordpress-vault','uploads','artifacts'}
 SOURCE_EXTENSIONS = {'.ts','.tsx','.js','.jsx','.mjs','.cjs','.php','.css','.json','.toml','.yaml','.yml','.html','.md','.py','.sh','.graphql','.gql'}
@@ -147,10 +150,10 @@ def reconcile_checkpoint_inputs(root,state):
         save_state(root,state,'input_drift',{'changed_domains':changed,'invalidated_from':STAGES[earliest]})
     source=fingerprint(root)
     if source!=state.get('source_fingerprint'):
-        for stage in ['review','verify','release']:
+        for stage in ['review','verify','seo','release']:
             if state['stages'][stage]['status']=='passed': state['stages'][stage]['status']='stale'
         state['source_fingerprint']=source
-        save_state(root,state,'implementation_drift',{'invalidated':['review','verify','release']})
+        save_state(root,state,'implementation_drift',{'invalidated':['review','verify','seo','release']})
 
 @contextlib.contextmanager
 def state_lock(root):
@@ -167,6 +170,12 @@ def valid_json(text):
     try: json.loads(text);return True
     except json.JSONDecodeError:return False
 
+def migrate_stages(state):
+    """Heal a state written before a stage was added (only the exact known gap; anything else stays invalid)."""
+    if isinstance(state,dict) and isinstance(state.get('stages'),dict) and set(state['stages']) in LEGACY_STAGE_SETS:
+        state['stages']={s:state['stages'].get(s,{'status':'pending','evidence':None}) for s in STAGES}
+    return state
+
 def read_state(root):
     journal=Path(root)/'context/state/events.jsonl'
     latest=None
@@ -179,14 +188,14 @@ def read_state(root):
                 if index==len(lines)-1: break # interrupted final append; recovered on next write
                 raise HarnessError('journal corruption before final record')
             if not isinstance(event,dict) or not all(k in event for k in ('id','at','type','state','details')): raise HarnessError('invalid journal event; preserve journal and restore from backup')
-            candidate=event['state']
+            candidate=migrate_stages(event['state'])
             if not isinstance(candidate,dict) or candidate.get('revision')!=expected_revision or not candidate.get('client_id') or set(candidate.get('stages',{}))!=set(STAGES): raise HarnessError('invalid journal state/revision')
             project=read_json(Path(root)/'context/project.json')
             if candidate.get('project_id',project.get('project_id') if candidate.get('schema_version')==1 else None)!=project.get('project_id'): raise HarnessError('journal/project identity mismatch')
             if candidate['client_id']!=project.get('client_id'): raise HarnessError('journal/client identity mismatch')
             latest=candidate;expected_revision+=1
     if latest is not None: return latest
-    return read_json(Path(root)/'context/state/run.json')
+    return migrate_stages(read_json(Path(root)/'context/state/run.json'))
 
 def save_state(root,state,event_type,details):
     project_path=Path(root)/'context/project.json';project=read_json(project_path)
@@ -933,11 +942,12 @@ def checkpoint(root,stage,status,evidence=None):
                 entry=state['stages'][prior]
                 if entry.get('evidence'):
                     if entry.get('evidence_sha256')!=digest(inside(root,entry['evidence']).read_bytes()): raise HarnessError('prerequisite evidence record changed: '+prior)
-                    validate_evidence(root,entry['evidence'],prior,fresh=prior in {'review','verify'} and stage in {'verify','release'})
-                    if prior in {'review','verify'}:
+                    validate_evidence(root,entry['evidence'],prior,fresh=prior in {'review','verify','seo'} and stage in {'verify','seo','release'})
+                    if prior in {'review','verify','seo'}:
                         for output,sha in entry.get('outputs',{}).items():
                             if not inside(root,output).is_file() or digest(inside(root,output).read_bytes())!=sha: raise HarnessError('prerequisite output changed: '+output)
             if any(state['stages'][s]['status']!='passed' for s in earlier): raise HarnessError('earlier stages have not passed')
+            if stage=='seo': require_seo_gate(root)
             errors=validate(root)
             if errors: raise HarnessError('; '.join(errors))
             if stage in {'scope','marketplace','scaffold','design','admin-model','plan','test','implement','review','verify','release'} and not read_json(Path(root)/'context/requirements.json'): raise HarnessError('requirements cannot be empty')
@@ -1000,6 +1010,22 @@ def checkpoint(root,stage,status,evidence=None):
         save_state(root,state,'checkpoint',{'stage':stage,'status':status})
         return state
 
+def seo_module():
+    spec=importlib.util.spec_from_file_location('harness_seo',Path(__file__).with_name('seo.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+
+def seo_waiver_subject(root):
+    """The SEO waiver covers the current source only: any later source change needs a new waiver."""
+    return digest(('seo-waiver\n'+fingerprint(root)).encode())
+
+def require_seo_gate(root,thresholds=None):
+    result=seo_module().validate(root,thresholds)
+    if result['outcome']=='passed': return result
+    if inside(root,SEO_WAIVER).is_file():
+        try: quality_module().approval(root,SEO_WAIVER,[seo_waiver_subject(root)]);return {**result,'outcome':'waived','waiver':SEO_WAIVER}
+        except ValueError as exc: raise HarnessError('SEO gate failed ('+'; '.join(result['failures'])+') and the SEO waiver is invalid: '+str(exc)) from exc
+    raise HarnessError('SEO gate failed: '+'; '.join(result['failures'])+'. Run the seo-audit/seo-fix skills, or the HUMAN owner signs a waiver: cli.py approve --seo-waiver --reviewer <you> --key <ssh key>')
+
 def resume(root):
     with state_lock(root):
         project_path=Path(root)/'context/project.json';project=read_json(project_path)
@@ -1016,8 +1042,8 @@ def resume(root):
             if entry['status']!='passed' or not entry.get('evidence'): continue
             try:
                 if digest(inside(root,entry['evidence']).read_bytes())!=entry.get('evidence_sha256'): raise HarnessError('record changed')
-                validate_evidence(root,entry['evidence'],name,fresh=name in {'review','verify','release'})
-                if name in {'review','verify'}:
+                validate_evidence(root,entry['evidence'],name,fresh=name in {'review','verify','seo','release'})
+                if name in {'review','verify','seo'}:
                     for output,sha in entry.get('outputs',{}).items():
                         if digest(inside(root,output).read_bytes())!=sha: raise HarnessError('review/acceptance output changed')
             except (HarnessError,OSError): damaged.append(name)
@@ -1091,6 +1117,7 @@ def main(argv=None):
     sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('init');p.add_argument('--client',required=True);p.add_argument('--platform',choices=['shopify','wordpress'])
     for command in ['scan','status','resume','validate','fingerprint','validate-editability-plan','validate-design','validate-research']: sub.add_parser(command)
+    sub.add_parser('validate-seo',help='Check the latest context/seo scorecard against context/seo/thresholds.json (seo.py)').add_argument('--thresholds',type=Path)
     readiness=sub.add_parser('validate-readiness')
     readiness.add_argument('--launch',action='store_true',help='Reject prototype targets and unresolved launch inputs')
     assets=sub.add_parser('validate-assets')
@@ -1111,6 +1138,7 @@ def main(argv=None):
     target=p.add_mutually_exclusive_group()
     target.add_argument('--design',action='store_true',help='Approve the stamped design record (quality plan, design, signature layer, preview)')
     target.add_argument('--waiver',metavar='SITE_ID',help='Approve the research waiver entries for one site in context/research/waivers.json')
+    target.add_argument('--seo-waiver',action='store_true',help='Release without passing validate-seo: waive the SEO gate for the current source')
     p.add_argument('--subject-hash',action='append',default=[]);p.add_argument('--out')
     p=sub.add_parser('waiver-subjects',help='Print the subject hash and approve command for each research waiver');p.add_argument('--site')
     p=sub.add_parser('runner-key',help='Create the capture/judge runner signing key outside the repository');p.add_argument('--init',action='store_true',required=True)
@@ -1137,6 +1165,10 @@ def main(argv=None):
             if args.waiver:
                 if args.subject_hash or args.out: raise HarnessError('--waiver computes its own subjects and output path')
                 result=approve_waivers(root,args.reviewer,args.waiver,args.key)
+                print(json.dumps(result,indent=2));return 0
+            if args.seo_waiver:
+                if args.subject_hash or args.out: raise HarnessError('--seo-waiver computes its own subject and output path')
+                result=record_approval(root,args.reviewer,[seo_waiver_subject(root)],SEO_WAIVER,{'waiver':'seo'},key=args.key)
                 print(json.dumps(result,indent=2));return 0
             subjects=list(args.subject_hash)
             extra={}
@@ -1185,6 +1217,8 @@ def main(argv=None):
                 result={'outcome':'passed' if current==manifest and pinned else 'failed','path':module.BASELINE,'pinned':pinned,'drift':module.theme_diff(root,name)['changed'] if current and pinned else 'missing' if not current else 'unpinned: version.json theme_baseline_sha256 does not match; rerun theme-baseline --write'}
                 if args.check and result['outcome']!='passed': print(json.dumps(result,indent=2),file=sys.stderr);return 1
         elif args.command=='validate-research': result=validate_research(root)
+        elif args.command=='validate-seo':
+            result=seo_module().validate(root,args.thresholds);print(json.dumps(result,indent=2));return int(result['outcome']!='passed')
         elif args.command=='validate-design':
             validate_stage_outputs(root,'design');result={'outcome':'passed'}
         elif args.command in {'validate','validate-editability-plan'}:

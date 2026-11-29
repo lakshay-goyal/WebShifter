@@ -1,0 +1,45 @@
+{
+  "name": "heeman-wordpress",
+  "site": {
+    "title": "Heeman",
+    "permalinkStructure": "/%postname%/",
+    "frontPage": "Home",
+    "postsPage": "Journal",
+    "pages": [
+      "Home",
+      "Collections",
+      "Cart",
+      "Checkout",
+      "My Account",
+      "Wishlist",
+      "Privacy Policy",
+      "About Us And Our Story"
+    ]
+  },
+  "modules": [
+    "commerce",
+    "forms",
+    "media",
+    "performance",
+    "seo",
+    "woocommerce"
+  ],
+  "settings": {
+    "media": {
+      "enabled": true,
+      "jpeg_quality": 82,
+      "convert_webp": false
+    },
+    "performance": {
+      "enabled": true,
+      "disable_woocommerce_blocks_css": false
+    },
+    "seo": {
+      "enabled": true,
+      "enable_jsonld": true,
+      "enable_sitemap": true,
+      "noindex_search": true,
+      "canonical": true
+    }
+  }
+}

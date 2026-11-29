@@ -2,10 +2,12 @@
 
 Which part of the log belongs to the agent
     belongs_to_the_agent(item)            False for spans / events of the 'evaluate' step: the evaluators judge the
-                                          agent (steps 1-7), never their own earlier run, so evaluating a run twice
+                                          agent (every step before evaluate), never their own earlier run, so evaluating a run twice
                                           gives the same answer
     agent_spans(run, kind)                run.spans(kind) without the evaluation step
-    agent_pipeline_steps(run)             the pipeline step spans 'clone' .. 'bundle' that were logged
+    agent_pipeline_steps(run)             the pipeline step spans 'prepare' .. 'offpage' that were logged
+    expected_agent_steps(run)             the steps this run was asked to run: prepare + the requested stages
+                                          (pipeline_state['stages'], else the run span's `stages` attribute, else all)
     agent_point_events(run, kind)         run.point_events(kind) without the evaluation step
     unfinished_agent_spans(run)           spans that never finished, apart from the ones a running evaluation keeps
                                           open (ids_of_spans_around_a_running_evaluation)
@@ -48,6 +50,26 @@ def agent_spans(run, kind):
 
 def agent_pipeline_steps(run):
     return agent_spans(run, SpanKind.PIPELINE_STEP)
+
+
+def requested_stages(run):
+    """The stages the run was asked to run, or None when the log does not say."""
+    stages = (run.pipeline_state or {}).get('stages')
+    if not stages:
+        for span in run.run_spans():
+            stages = span.attribute('stages')
+            if stages:
+                break
+    return tuple(stages) if isinstance(stages, (list, tuple)) and stages else None
+
+
+def expected_agent_steps(run):
+    """prepare + the requested stages (without evaluate), in pipeline order; every agent step when unknown."""
+    stages = requested_stages(run)
+    if stages is None:
+        return AGENT_PIPELINE_STEP_NAMES
+    wanted = {'prepare', *stages}
+    return tuple(name for name in AGENT_PIPELINE_STEP_NAMES if name in wanted)
 
 
 def agent_point_events(run, kind):

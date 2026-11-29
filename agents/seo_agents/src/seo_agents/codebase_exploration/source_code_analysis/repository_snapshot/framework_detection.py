@@ -51,7 +51,12 @@ FRAMEWORKS = {
     'preact-spa': {'deps': {'preact'}, 'files': [], 'renderer': 'csr', 'build_outputs': ['dist', 'build'], 'family': 'react', 'weak': True},
     'shopify-theme': {'deps': set(), 'files': [r'^(?:.*/)?layout/theme\.liquid$', r'^(?:.*/)?config/settings_schema\.json$'],
                       'renderer': 'server-liquid', 'build_outputs': [], 'family': 'liquid', 'needs_runtime': 'shopify'},
-    'shopify-hydrogen': {'deps': {'@shopify/hydrogen'}, 'files': [], 'renderer': 'ssr', 'build_outputs': ['dist/client'], 'family': 'react'},
+    # Hydrogen is a meta-framework over React Router 7: the dependency makes it the primary even though the remix
+    # rules (@react-router/dev, react-router.config.ts) also score; it builds to dist/client + dist/server.
+    'shopify-hydrogen': {'deps': {'@shopify/hydrogen'}, 'files': [], 'generic_files': [r'(?:^|/)server\.[jt]s$'], 'renderer': 'ssr',
+                         'build_outputs': ['dist/client'], 'family': 'react', 'outranks': {'remix', 'react-spa'},
+                         'serve': 'preview', 'default_build': ['npx', 'shopify', 'hydrogen', 'build'],
+                         'default_preview': ['npx', 'shopify', 'hydrogen', 'preview', '--port', '{port}']},
     'jekyll': {'deps': {'jekyll', 'github-pages'}, 'files': [r'^_config\.ya?ml$', r'^_layouts/[^/]+\.html$', r'^_posts/'], 'renderer': 'static',
                'build_outputs': ['_site'], 'family': 'liquid'},
     # `config.*` alone is generic (Vite/Tailwind/ESLint repos have config.json); Hugo needs hugo.*,
@@ -64,9 +69,13 @@ FRAMEWORKS = {
     'wordpress-theme': {'deps': {'wordpress', 'roots/wordpress', 'johnpbloch/wordpress'}, 'files': [r'(?:^|/)wp-content/themes/', r'(?:^|/)wp-config(?:-sample)?\.php$'],
                         'renderer': 'server-php', 'build_outputs': [], 'family': 'php', 'needs_runtime': 'wordpress',
                         'content': [(r'(?:^|/)style\.css$', r'(?i)Theme Name\s*:'), (r'(?:^|/)functions\.php$', r'\b(?:add_action|add_theme_support|wp_enqueue_)')]},
-    'wordpress-block-theme': {'deps': set(), 'files': [], 'generic_files': [r'(?:^|/)theme\.json$'], 'renderer': 'server-php', 'build_outputs': [],
-                              'family': 'php', 'needs_runtime': 'wordpress',
-                              'content': [(r'(?:^|/)templates/[^/]+\.html$', r'<!--\s*wp:')], 'weak': True},
+    # Qualifies only when theme.json and a templates/*.html holding `<!-- wp:` blocks share one theme directory
+    # (requires_all); it refines wordpress-theme, so it is the primary whenever both match.
+    'wordpress-block-theme': {'deps': set(), 'files': [r'(?:^|/)templates/(?:index|front-page|single|page)\.html$'],
+                              'generic_files': [r'(?:^|/)theme\.json$'], 'renderer': 'server-php', 'build_outputs': [],
+                              'family': 'php', 'needs_runtime': 'wordpress', 'refines': 'wordpress-theme',
+                              'requires_all': [(r'theme\.json$', None), (r'templates/[^/]+\.html$', r'<!--\s*wp:')],
+                              'content': [(r'(?:^|/)templates/[^/]+\.html$', r'<!--\s*wp:')]},
     'drupal': {'deps': {'drupal/core', 'drupal/core-recommended'}, 'files': [], 'generic_files': [r'\.info\.yml$'],
                'renderer': 'server-php', 'build_outputs': [], 'family': 'twig', 'needs_runtime': 'drupal',
                'content': [(r'\.info\.yml$', r'(?m)^\s*(?:core_version_requirement|core)\s*:\s*\S'),
@@ -100,12 +109,19 @@ ROUTERS = {
     'next': lambda paths: 'app' if any(re.match(r'^(?:src/)?app/(?:.*/)?page\.[jt]sx?$', p) for p in paths)
             else 'pages' if any(re.match(r'^(?:src/)?pages/', p) for p in paths) else 'unknown',
     'remix': lambda paths: 'flat-routes' if any(re.match(r'^app/routes/', p) for p in paths) else 'config',
+    'shopify-hydrogen': lambda paths: rr7_router_flavour(paths),
     'react-spa': lambda paths: 'declared',
     'vue-spa': lambda paths: 'declared',
     'shopify-theme': lambda paths: 'json-templates' if any(re.match(r'^(?:.*/)?templates/[^/]+\.json$', p) for p in paths) else 'liquid-templates',
     'wordpress-theme': lambda paths: 'template-hierarchy',
     'wordpress-block-theme': lambda paths: 'block-template-hierarchy',
 }
+
+def rr7_router_flavour(paths):
+    """React Router 7 / Hydrogen: `config` when app/routes.ts declares the routes, else `flat-routes` (paths relative
+    to the site root)."""
+    return 'config' if any(re.match(r'^app/routes\.[cm]?[jt]s$', p) for p in paths) else 'flat-routes'
+
 
 PACKAGE_MANAGERS = (('pnpm-lock.yaml', 'pnpm'), ('yarn.lock', 'yarn'), ('bun.lockb', 'bun'), ('bun.lock', 'bun'),
                     ('package-lock.json', 'npm'), ('npm-shrinkwrap.json', 'npm'))
@@ -208,12 +224,27 @@ def _score_candidates(files, paths, deps):
                 evidence.append({'kind': 'content', 'file': hit, 'pattern': content_pattern})
                 score += 3
                 corroborated = True
+        if rule.get('requires_all') and not _requires_all_met(files, paths, rule['requires_all']):
+            continue
         if score and corroborated:
             if rule.get('weak'):
                 score -= 1
             candidates.append({'name': name, 'score': score, 'family': rule['family'], 'evidence': evidence})
     candidates.sort(key=lambda c: (-c['score'], c['name']))
     return candidates
+
+
+def _requires_all_met(files, paths, requirements):
+    """True when one directory holds every (relative path regex, content regex | None) requirement."""
+    first_path, _ = requirements[0]
+    first = re.compile(r'(?:^|/)' + first_path)
+    for hit in (p for p in paths if first.search(p) and 'node_modules' not in p):
+        parent = hit[:first.search(hit).start()].rstrip('/')
+        prefix = parent + '/' if parent else ''
+        if all(any(re.fullmatch(path_regex, p[len(prefix):]) and (content is None or re.search(content, files.get(p) or ''))
+                   for p in paths if p.startswith(prefix)) for path_regex, content in requirements[1:]):
+            return True
+    return False
 
 
 def _pick_primary(candidates):
@@ -224,7 +255,11 @@ def _pick_primary(candidates):
         files = [e.get('file') or '' for e in candidate.get('evidence', [])]
         return int(bool(files) and all(re.search(r'(?:^|/)(?:docs?|documentation|storybook|examples?|playground)/', f) for f in files))
     strong.sort(key=lambda c: (-c['score'], secondary(c), c['name']))
-    return (strong or candidates or [{'name': 'unknown', 'family': 'unknown', 'score': 0, 'evidence': []}])[0]
+    chosen = (strong or candidates or [{'name': 'unknown', 'family': 'unknown', 'score': 0, 'evidence': []}])[0]
+    # A refinement (wordpress-block-theme refines wordpress-theme) wins whenever both match.
+    # Hydrogen over remix: a strong candidate that `outranks` the top one takes its place.
+    chosen = next((c for c in strong if chosen['name'] in FRAMEWORKS[c['name']].get('outranks', ())), chosen)
+    return next((c for c in candidates if FRAMEWORKS[c['name']].get('refines') == chosen['name']), chosen)
 
 
 PACKAGE_ROOT_MARKERS = re.compile(r'(?:^|/)(?:package\.json|composer\.json|Gemfile|manage\.py|pyproject\.toml|requirements\.txt|'
@@ -284,7 +319,11 @@ def detect_frameworks(snapshot):
             version = version or _version(files, manifest, dep)
     package_manager = next((pm for lock, pm in PACKAGE_MANAGERS
                             if any(PurePosixPath(p).name == lock for p in inventory_paths)), None)
-    package_json = _site_package_json(files)
+    scope = snapshot.get('scope') or {}
+    sites = detect_sites(files, paths)
+    selection = _primary_site(snapshot, files, paths, sites)
+    site_root = selection.get('root') or ''
+    package_json = _site_package_json(files, prefer_root=site_root)
     if package_manager is None and package_json:
         package_manager = 'npm'
     scripts = {}
@@ -299,11 +338,12 @@ def detect_frameworks(snapshot):
             build_command = [package_manager or 'npm', 'run', key]
             break
     if build_command is None:
-        build_command = {'hugo': ['hugo', '--minify'], 'jekyll': ['bundle', 'exec', 'jekyll', 'build'],
+        build_command = rule.get('default_build') or {'hugo': ['hugo', '--minify'], 'jekyll': ['bundle', 'exec', 'jekyll', 'build'],
                          'eleventy': ['npx', '@11ty/eleventy']}.get(name)
     root = posixpath.dirname(package_json) if package_json else ''
     output_dirs = [posixpath.join(root, d) if root else d for d in rule.get('build_outputs', [])]
-    router = ROUTERS.get(name, lambda _: None)(paths)
+    site_paths = [p[len(site_root) + 1:] for p in paths if p.startswith(site_root + '/')] if site_root else paths
+    router = ROUTERS.get(name, lambda _: None)(site_paths or paths)
     if name == 'next' and any(re.search(r"output\s*:\s*['\"]export['\"]", files.get(p, '')) for p in paths
                               if re.search(r'next\.config\.[cm]?[jt]s$', p)):
         output_dirs = [posixpath.join(root, 'out') if root else 'out']
@@ -313,17 +353,59 @@ def detect_frameworks(snapshot):
         'primary': name, 'family': primary.get('family', 'unknown'), 'version': version,
         'router': router, 'renderer': rule.get('renderer', 'unknown'),
         'needs_runtime': rule.get('needs_runtime'),
+        'runtime_root': _wordpress_runtime_root(paths) if rule.get('needs_runtime') == 'wordpress' else None,
         'package_manager': package_manager, 'package_json': package_json,
         'build': {'command': build_command, 'output_dirs': output_dirs, 'scripts': sorted(scripts)[:30],
-                  'preview_script': next((k for k in ('preview', 'start', 'serve') if k in scripts), None)},
+                  'preview_script': next((k for k in ('preview', 'start', 'serve') if k in scripts), None),
+                  **({'default_preview': rule['default_preview']} if rule.get('default_preview') else {}),
+                  **({'serve': rule['serve']} if rule.get('serve') else {})},
         'candidates': candidates[:8], 'source_extensions': languages[:60],
-        'sites': detect_sites(files, paths),
+        'sites': _with_roles(sites, selection),
+        'primary_site': {**{k: v for k, v in selection.items() if k != 'harness_manifests'},
+                         'all_sites': bool(scope.get('all_sites'))},
         'method': 'dependency manifests + configuration files + directory layout; no code executed',
     }
 
 
-def _site_package_json(files):
-    """The package.json that most likely owns the website (shallowest with a framework dep)."""
+def _wordpress_runtime_root(paths):
+    """The WordPress install root: the Bedrock root (holds web/wp-config.php) or the directory holding wp-config.php."""
+    roots = []
+    for path in paths:
+        match = re.search(r'(?:^|/)(web/)?wp-config\.php$', path)
+        if match and 'node_modules' not in path and not re.search(r'(?:^|/)(?:tests?|fixtures)/', path):
+            roots.append(path[:match.start()].rstrip('/') if match.group(1) else posixpath.dirname(path))
+    return min(roots, key=lambda r: (r.count('/') if r else -1, r)) if roots else None
+
+
+def _primary_site(snapshot, files, paths, sites):
+    """B2: the primary site selection, using the harness manifests the snapshot read even when context/ is excluded."""
+    from seo_agents.codebase_exploration.source_code_analysis.repository_snapshot.primary_site_selection import select_primary_site
+    scope = snapshot.get('scope') or {}
+    harness = (scope.get('primary_site') or {}).get('harness_manifests') or {}
+    return select_primary_site({**harness, **files}, paths, sites, site_root=scope.get('site_root'))
+
+
+def _with_roles(sites, selection):
+    """Every detected site with role primary | secondary | excluded (+ reason)."""
+    excluded = {e['root']: e['reason'] for e in selection.get('excluded') or []}
+    primary_root = selection.get('root')
+    out = []
+    for site in sites:
+        root = site.get('root') or ''
+        if primary_root is not None and root == primary_root:
+            out.append({**site, 'role': 'primary', 'reason': selection.get('reason')})
+        elif root in excluded:
+            out.append({**site, 'role': 'excluded', 'reason': excluded[root]})
+        else:
+            out.append({**site, 'role': 'secondary', 'reason': 'not the primary site'})
+    return out
+
+
+def _site_package_json(files, prefer_root=None):
+    """The package.json that most likely owns the website: `<prefer_root>/package.json` (the primary site) when it
+    exists, else the shallowest with a framework dep or a build script."""
+    if prefer_root and posixpath.join(prefer_root, 'package.json') in files:
+        return posixpath.join(prefer_root, 'package.json')
     manifests = sorted((p for p in files if PurePosixPath(p).name == 'package.json' and 'node_modules' not in p),
                        key=lambda p: (p.count('/'), p))
     for path in manifests:

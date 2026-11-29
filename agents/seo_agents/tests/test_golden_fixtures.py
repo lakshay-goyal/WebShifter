@@ -42,10 +42,25 @@ class ScorerNormalisationTests(unittest.TestCase):
             self.assertTrue(expected['pages'])
             for page in expected['pages']:
                 self.assertTrue(page['url'].startswith('/'))
+                if page.get('template'):
+                    self.assertTrue((scorer.FIXTURES / name / page['template']).is_file(), (name, page['template']))
+            for url in expected.get('excluded_urls', []):
+                self.assertTrue(url.startswith('/'), (name, url))
                 for target in page.get('attribution', {}).values():
                     path = scorer.FIXTURES / name / target['file']
                     self.assertTrue(path.is_file(), path)
                     self.assertLessEqual(target['line'], len(path.read_text().splitlines()))
+
+    def test_forbidden_urls_are_reported(self):
+        def leaky(path, render=False):
+            return {'site': {'framework': {'primary': 'shopify-hydrogen'}},
+                    'pages': {'home': {'url': '/', 'template': 'apps/storefront/app/routes/home.tsx'},
+                              'leak': {'url': '/home', 'template': 'apps/storefront/app/routes/home.tsx',
+                                       'headings': [{'level': 1, 'text': 'Oops!'}]}}}
+        result = scorer.score_fixture('hydrogen-rr7', leaky)
+        self.assertEqual(result['forbidden'], ['/home'])
+        self.assertEqual(result['forbidden_headings'], [('/home', 'Oops!')])
+        self.assertEqual(result['scores']['templates']['hits'], 1)
 
     def test_scorer_handles_a_failing_explorer(self):
         def broken(path, render=False):
@@ -104,6 +119,17 @@ class GoldenFixtureTests(unittest.TestCase):
             self.assertGreaterEqual(self.summary[key]['recall'], 0.95, key)
             self.assertGreaterEqual(self.summary[key]['precision'], 0.95, key)
         self.assertGreaterEqual(self.summary['urls']['precision'], 0.95)
+
+    def test_no_forbidden_urls_or_headings(self):
+        forbidden = {r['fixture']: r['forbidden'] for r in self.results if r['forbidden']}
+        headings = {r['fixture']: r['forbidden_headings'] for r in self.results if r['forbidden_headings']}
+        self.assertEqual(sum(len(r['forbidden']) for r in self.results), 0, forbidden)
+        self.assertEqual(headings, {})
+
+    def test_template_accuracy(self):
+        misses = {r['fixture']: [m for m in r['misses'] if m.get('field') == 'template'] for r in self.results}
+        self.assertGreaterEqual(self.summary['templates']['recall'] or 0, 0.95,
+                                json.dumps({k: v for k, v in misses.items() if v}))
 
 
 if __name__ == '__main__':

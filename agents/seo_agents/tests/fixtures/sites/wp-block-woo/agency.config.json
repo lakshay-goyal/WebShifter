@@ -1,0 +1,11 @@
+{
+  "name": "heeman-wordpress",
+  "site": {
+    "title": "Heeman",
+    "permalinkStructure": "/%postname%/",
+    "frontPage": "Home",
+    "postsPage": "Journal",
+    "pages": ["Home", "Collections", "Cart", "Checkout", "My Account", "Wishlist", "Privacy Policy"]
+  },
+  "modules": ["commerce", "forms", "seo", "woocommerce"]
+}

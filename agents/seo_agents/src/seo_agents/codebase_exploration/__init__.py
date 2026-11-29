@@ -5,7 +5,7 @@ Learner's guide (run order, folders, output files): README.md in this package.
 
 Read in this order:
     codebase_exploration_workflow.py   the LangGraph workflow: snapshot -> 17 collectors -> repo_context.json ->
-                                       site model -> optional deprecated LLM extractors
+                                       site model -> finish
     exploration_command_line.py        `python -m seo_agents.codebase_exploration <path>` (local checkout, no PR)
     __main__.py                        runs the command line
     source_code_analysis/              bottom layer: snapshot, parsers, route discovery, page content, signal profiles
@@ -14,5 +14,4 @@ Read in this order:
     site_model/                        page-centric site model (its own LangGraph) built from source + measurements
     llm_gap_resolution/                the only LLM step here: small-model answers for gaps code could not resolve
     exploration_report_writers/        write repo_context.json, site_model/ and exploration/ (schema-validated)
-    deprecated_llm_category_extractors/  DEPRECATED, opt-in (SEO_RUN_LLM_AGENTS=1) LLM category extractors
 """

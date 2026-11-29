@@ -20,6 +20,7 @@ import hashlib
 
 from seo_agents.exploration_report_reader import head_tag_recipes
 from seo_agents.seo_optimization.change_proposals.change_field_meanings import is_head_field, is_page_specific
+from seo_agents.seo_optimization.change_proposals.change_record_v2 import applier_for  # noqa: F401 - C1 applier rules
 from seo_agents.seo_optimization.change_proposals.page_change_proposals import (PLACEHOLDER_LINE, change_id, consolidate,
                                                                                gate, make_change, platform_change,
                                                                                platform_target, recipe_target,
@@ -91,11 +92,15 @@ def target_of(field_or_edit=None, *, confidence=None, placement=None, attr=None,
     template = edit.get('template') if isinstance(edit.get('template'), dict) else None
     target = {
         'file': edit.get('file'), 'pointer': edit.get('pointer'), 'line': edit.get('line'), 'col': edit.get('col'),
-        'end_col': edit.get('end_col'), 'attr': attr or edit.get('attr'), 'kind': kind or edit.get('kind'),
+        'end_col': edit.get('end_col'), 'end_line': edit.get('end_line'), 'attr': attr or edit.get('attr'), 'kind': kind or edit.get('kind'),
         'scope': scope or infer_scope(edit), 'shared_by': list(edit.get('shared_by') or []),
         'template_n': edit.get('template_n'), 'confidence': confidence if confidence is not None else edit.get('confidence'),
         'verified': verified_edit(edit, confidence),
     }
+    if attr and edit.get('attr') and edit['attr'] != attr:
+        # the cited span is another attribute's value (rel / aria-label fix on the href edit): the snippet cutter finds
+        # this attribute's current value on the line, or adds the attribute after the cited one when it is absent
+        target['span_attr'] = edit['attr']
     if edit.get('via'):
         target['via'] = edit['via']
     if template:
@@ -145,6 +150,7 @@ class ChangeOperations:
     change_id = staticmethod(change_id)
     make_change = staticmethod(make_change)
     advice = staticmethod(advice)
+    applier_for = staticmethod(applier_for)
     client_input = staticmethod(client_input)
     is_head_field = staticmethod(is_head_field)
     is_page_specific = staticmethod(is_page_specific)

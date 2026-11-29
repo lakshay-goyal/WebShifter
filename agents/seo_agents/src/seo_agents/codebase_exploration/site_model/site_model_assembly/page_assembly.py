@@ -56,6 +56,7 @@ def assemble_page(page, values, measured, lens, click_depth):
     record = {
         'id': page['id'], 'url': page['url'], 'route': page['route'], 'template': page['template'], 'kind': page['kind'],
         'is_dynamic': page['is_dynamic'], 'instance_status': page['instance_status'], 'discovered_by': page['discovered_by'],
+        **{k: page[k] for k in ('raw_url', 'raw_urls', 'url_flags', 'instances', 'instance_count', 'instances_capped') if page.get(k)},
         'composition': values.get('composition', []), 'lens': lens or 'source',
         'rendering': rendering,
         'http': {k: raw.get(k) for k in ('status', 'http_status', 'final_url', 'redirect_chain', 'headers', 'request_to_headers_ms')} if raw else None,

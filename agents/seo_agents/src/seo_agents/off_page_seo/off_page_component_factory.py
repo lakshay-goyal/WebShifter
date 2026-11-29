@@ -21,7 +21,7 @@ from seo_agents.external_service_clients.keyword_data_apis.cached_http_transport
 from seo_agents.off_page_seo.off_page_seo_settings import OffPageSettings
 from seo_agents.off_page_seo.opportunity_discovery.opportunity_discovery_strategy_factory import OpportunityDiscoveryStrategyFactory
 from seo_agents.utils.config import setting_flag, setting_text
-from seo_agents.utils.env_config import openrouter_api_key
+from seo_agents.external_service_clients.llm_providers.llm_provider_selection import llm_provider_ready
 
 
 class OffPageComponentFactory:
@@ -70,7 +70,7 @@ class OffPageComponentFactory:
         return GoogleAnalyticsDataClient.from_env(self.transport)
 
     def create_llm_outreach_writer(self):
-        if not openrouter_api_key() or not setting_flag('SEO_OFFPAGE_LLM_OUTREACH'):
+        if not llm_provider_ready()[0] or not setting_flag('SEO_OFFPAGE_LLM_OUTREACH'):
             return None
         from seo_agents.off_page_seo.outreach_preparation.llm_outreach_draft_writer import LlmOutreachDraftWriter
         return LlmOutreachDraftWriter()

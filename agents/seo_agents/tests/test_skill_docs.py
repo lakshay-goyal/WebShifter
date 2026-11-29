@@ -118,5 +118,100 @@ class SkillDocDriftTests(unittest.TestCase):
             self.assertTrue((ROOT / 'profiles' / (name + '.json')).exists(), name)
 
 
+
+# ---------------------------------------------------------------- seo-audit / seo-fix runner skills (spec E1-E3)
+PACKAGE = Path(__file__).parents[1]
+AGENCY = PACKAGE.parents[1]
+SRC = PACKAGE / 'src' / 'seo_agents'
+SEO_SKILLS = ('seo-audit', 'seo-fix')
+SKILL_COPIES = {'agency': PACKAGE / 'skills', 'harness-src': AGENCY / 'boilerplate' / 'harness-src' / 'skills'}
+COMMAND = re.compile(r'`(seo-agents [^`]+)`')
+SEO_PATH = re.compile(r'context/seo/([A-Za-z0-9_.<>-]+)')
+# Engine outputs the skills name that OutputLayout does not list yet (spec A2/C1/content records).
+CONTRACT_PATHS = {'changes.json', 'content', 'thresholds.json', 'fix-summary.md'}
+
+
+def front_matter(text):
+    match = re.match(r'---\n(.*?)\n---\n', text, re.S)
+    return dict(line.split(':', 1) for line in match.group(1).splitlines() if ':' in line) if match else {}
+
+
+def options(source, receiver):
+    """`--flag` names registered on one argparse receiver (read from source, nothing imported)."""
+    return set(re.findall(receiver + r"\.add_argument\('(--[a-z-]+)'", source))
+
+
+class SeoRunnerSkillsTests(unittest.TestCase):
+    def skills(self):
+        return {(copy, name): (folder / name / 'SKILL.md').read_text()
+                for copy, folder in SKILL_COPIES.items() for name in SEO_SKILLS}
+
+    def test_front_matter_names_and_triggers(self):
+        for (copy, name), text in self.skills().items():
+            meta = front_matter(text)
+            self.assertEqual(meta.get('name', '').strip(), name, copy)
+            self.assertTrue(meta.get('description', '').strip(), copy + ' ' + name)
+        for copy in SKILL_COPIES:
+            self.assertIn('SEO audit', front_matter(self.skills()[(copy, 'seo-audit')])['description'])
+
+    def test_commands_exist_in_the_engine_cli(self):
+        main = (SRC / 'main.py').read_text()
+        subcommands = set(re.findall(r"commands\.add_parser\('([a-z-]+)'", main))
+        tasks_actions = set(re.search(r"tasks\.add_argument\('action', choices=\(([^)]*)\)", main).group(1)
+                            .replace("'", '').replace(' ', '').split(','))
+        flags = {'local': options(main, 'local'), 'doctor': options(main, 'doctor'),
+                 'fix': options((SRC / 'seo_fix' / '__main__.py').read_text(), 'parser'),
+                 'tasks': {'--json', '--keep-runs', '--dry-run'},
+                 'verdict': options(main, 'verdict'), 'lessons': options(main, 'lessons'),
+                 'retro': options(main, 'retro')}
+        problems = []
+        for (copy, name), text in self.skills().items():
+            for command in COMMAND.findall(text):
+                words = command.split()
+                sub = words[1]
+                if sub not in subcommands:
+                    problems.append(f'{copy}/{name}: unknown subcommand in `{command}`')
+                    continue
+                if sub == 'tasks' and words[2] not in tasks_actions:
+                    problems.append(f'{copy}/{name}: unknown tasks action in `{command}`')
+                unknown = {w for w in words if w.startswith('--')} - flags[sub]
+                if unknown:
+                    problems.append(f'{copy}/{name}: `{command}` uses unregistered {sorted(unknown)}')
+        self.assertEqual(problems, [])
+
+    def test_context_seo_paths_are_in_the_layout(self):
+        layout = (SRC / 'shared' / 'workflow_support' / 'output_layout.py').read_text()
+        layout += (SRC / 'seo_fix' / 'paths.py').read_text()
+        known = set(re.findall(r"self\.(?:root|seo) / '([^']+)'", layout)) | CONTRACT_PATHS
+        problems = [f'{copy}/{name}: context/seo/{part}' for (copy, name), text in self.skills().items()
+                    for part in SEO_PATH.findall(text) if part.rstrip('.') and part.rstrip('.') not in known]
+        self.assertEqual(problems, [])
+
+    def test_agency_and_harness_copies_run_the_same_commands(self):
+        skills = self.skills()
+        for name in SEO_SKILLS:
+            self.assertEqual(COMMAND.findall(skills[('agency', name)]), COMMAND.findall(skills[('harness-src', name)]),
+                             name + ': the agency copy and boilerplate/harness-src copy drifted')
+
+    def test_seo_fix_never_commits_and_guards_the_tree(self):
+        for copy in SKILL_COPIES:
+            text = self.skills()[(copy, 'seo-fix')]
+            for banned in ('git commit', 'git push', 'gh pr', 'git stash', 'git reset'):
+                self.assertNotIn(banned, text, copy)
+            self.assertIn('--allow-dirty', text)
+            self.assertIn('switch -c seo/enhancement-', text)
+            self.assertIn('--only', text)
+
+    def test_owner_rules_are_stated(self):
+        for (copy, name), text in self.skills().items():
+            self.assertIn('Work only on the local `<path>`', text, copy + ' ' + name)
+            self.assertIn('Shopify admin and WordPress admin stay untouched', text, copy + ' ' + name)
+            self.assertIn('you never run them', text, copy + ' ' + name)
+        for copy in SKILL_COPIES:
+            audit = self.skills()[(copy, 'seo-audit')]
+            for needle in ('--llm harness', 'tasks/index.json', 'seo-agents tasks check', 'degraded', 'search intent'):
+                self.assertIn(needle, audit, copy)
+
+
 if __name__ == '__main__':
     unittest.main()
