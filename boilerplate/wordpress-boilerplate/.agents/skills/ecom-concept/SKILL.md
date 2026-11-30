@@ -25,7 +25,8 @@ Appendix — enforced by validators; consult only when a validator fails or you 
 
 ## Goal
 
-Give the owner three genuinely different, industry-specific directions to choose
+Give the owner three genuinely different, industry-specific directions, all inside the
+style family named on the first line of the research category conventions, to choose
 from, rendered as running code in the client theme, not as moodboards or JSON.
 Each direction is a real **home** and **PDP** preview, built as switchable
 variants: each direction has its own stylesheet (`assets/design-preview-<id>.css`, scoped to `body.design-direction-<id>`) and its own hero and card patterns (`patterns/design-preview-<id>-hero.php`, `patterns/design-preview-<id>-card.php`), not token overrides on shared patterns, so the private preview page renders each one with `?design-direction=<id>`.

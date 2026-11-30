@@ -142,10 +142,17 @@ class QualityTests(unittest.TestCase):
     def test_evidence_symlink_escape_is_rejected(self):
         path=self.root/'context/evidence/link.json';path.symlink_to(self.root/'context/design/page-map.json')
         with self.assertRaisesRegex(ValueError,'symlink'):self.q.artifact(self.root,{'path':'context/evidence/link.json','sha256':'0'*64})
-    def test_cli_inventory_requires_explicit_refresh_and_preserves_old_ledger(self):
-        self.assertEqual(h.main(['--root',str(self.root),'inventory-content']),1)
+    def test_cli_inventory_refreshes_existing_ledger_and_preserves_old_ledger(self):
+        # Re-running never fails on an existing ledger. A changed ledger archives the previous one;
+        # an unchanged re-run adds no duplicate archive.
+        history=self.root/'context/catalog/coverage-history'
+        self.assertEqual(h.main(['--root',str(self.root),'inventory-content']),0)
+        archived=len(list(history.glob('*.json'))) if history.exists() else 0
         self.assertEqual(h.main(['--root',str(self.root),'inventory-content','--refresh']),0)
-        self.assertEqual(len(list((self.root/'context/catalog/coverage-history').glob('*.json'))),1)
+        self.assertEqual(len(list(history.glob('*.json'))) if history.exists() else 0,archived)
+        coverage=self.q.read(self.root/self.q.COVERAGE);coverage['scope_note']='Edited by hand';self.put(self.q.COVERAGE,coverage)
+        self.assertEqual(h.main(['--root',str(self.root),'inventory-content']),0)
+        self.assertEqual(len(list(history.glob('*.json'))),archived+1)
     def test_quality_contract_changes_invalidate_catalog_and_design(self):
         state=h.read_state(self.root);state['input_domains']=h.input_domains(self.root)
         for stage in ['catalog','design','review']:state['stages'][stage]['status']='passed'

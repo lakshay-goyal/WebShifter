@@ -1143,7 +1143,7 @@ def main(argv=None):
     p=sub.add_parser('waiver-subjects',help='Print the subject hash and approve command for each research waiver');p.add_argument('--site')
     p=sub.add_parser('runner-key',help='Create the capture/judge runner signing key outside the repository');p.add_argument('--init',action='store_true',required=True)
     content=sub.add_parser('inventory-content')
-    content.add_argument('--refresh',action='store_true',help='Preserve unchanged dispositions, archive prior ledger and reset changed inputs to pending')
+    content.add_argument('--refresh',action='store_true',help='Accepted for compatibility; an existing ledger is always refreshed (unchanged dispositions kept, prior ledger archived, changed inputs reset to pending)')
     p=sub.add_parser('audit-editability');p.add_argument('--strict',action='store_true')
     p=sub.add_parser('checkpoint');p.add_argument('--stage',required=True);p.add_argument('--status',required=True,choices=sorted(STATUSES));p.add_argument('--evidence')
     p=sub.add_parser('record-evidence');p.add_argument('--stage',required=True);p.add_argument('--artifact',required=True);p.add_argument('--check',required=True);p.add_argument('--task',action='append',default=[]);p.add_argument('--requirement',action='append',default=[]);p.add_argument('--out',required=True);p.add_argument('--test-mode',choices=['expected_red','regression']);p.add_argument('--command',dest='test_command');p.add_argument('--exit-code',type=int);p.add_argument('--expected-failure')
@@ -1187,9 +1187,12 @@ def main(argv=None):
         elif args.command=='inventory-content':
             with state_lock(root):
                 q=quality_module();dest=inside(root,q.COVERAGE)
-                if dest.exists() and not args.refresh:raise HarnessError('coverage exists; inspect it or use --refresh to preserve dispositions and archive the prior ledger')
+                # An existing ledger is always refreshed: unchanged dispositions are kept, the prior ledger is
+                # archived to coverage-history/ and changed inputs return to pending. --refresh is accepted as a no-op.
                 result=q.refresh_inventory(root)
-                if dest.exists():atomic_json(root/('context/catalog/coverage-history/'+str(uuid.uuid4())+'.json'),read_json(dest))
+                prior=read_json(dest) if dest.exists() else None
+                # Archive only a ledger that actually changes, so repeated runs do not pile up identical copies.
+                if prior is not None and prior!=result:atomic_json(root/('context/catalog/coverage-history/'+str(uuid.uuid4())+'.json'),prior)
                 atomic_json(dest,result)
             result={'outcome':'inventoried','path':q.COVERAGE,'products':len(result['products']),'next':'Resolve every pending field/media with its runtime/review destination or a specific withholding/exclusion reason. No input or runtime source was changed.'}
         elif args.command=='validate-readiness': result=validate_build_readiness(root,launch=args.launch)

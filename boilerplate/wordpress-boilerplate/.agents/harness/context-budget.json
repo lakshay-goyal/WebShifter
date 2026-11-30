@@ -93,8 +93,8 @@
       "note": "Reading list declared (SKILL.md + ART-DIRECTION.md). Lowered 16000->11500 on 2026-11-28 to the measured size (~11.3k) rounded up to 500, after the exemplar-viewing step was added."
     },
     "ecom-research": {
-      "budget_tokens": 9000,
-      "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 10500,
+      "note": "Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 9000->10500 on 2026-11-30: STYLE-FAMILIES.md (industry -> style family: furniture premium, POD playful, t-shirts streetwear, ...) is now required reading so research picks the family before concepts."
     },
     "ecom-visual-qa": {
       "budget_tokens": 8500,

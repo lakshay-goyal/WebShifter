@@ -16,14 +16,12 @@ From this `boilerplate/` directory:
 The three positional arguments are the platform (`shopify` or `wordpress`), the
 client/company name, and the agent plugin tier (`one-time` or `premium`). Quote names
 containing spaces. Names become safe folder IDs; the original display name is
-preserved. The commands above create separate projects at
-`../clients/heeman-furniture-shopify/` and `../clients/heeman-furniture-wordpress/`.
-The script works from any working directory when called by its full path. Existing
-destinations are refused, including empty folders. For a different output parent:
-
-```bash
-AGENCY_CLIENTS_DIR="/path/to/client-projects" ./create-client.sh shopify "Client Name" premium
-```
+preserved. The commands above create separate projects inside this repo at
+`clients/heeman-furniture-shopify/` and `clients/heeman-furniture-wordpress/` (the repo's `clients/` folder is
+gitignored, so each client stays its own git repository).
+The script works from any working directory when called by its full path, and always writes to that `clients/`
+folder: an `AGENCY_CLIENTS_DIR` left in your shell is ignored (the script prints a note). Existing
+destinations are refused, including empty folders.
 
 ### Agent plugin tier
 

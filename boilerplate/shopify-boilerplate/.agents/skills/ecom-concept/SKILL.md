@@ -25,7 +25,8 @@ Appendix — enforced by validators; consult only when a validator fails or you 
 
 ## Goal
 
-Give the owner three genuinely different, industry-specific directions to choose
+Give the owner three genuinely different, industry-specific directions, all inside the
+style family named on the first line of the research category conventions, to choose
 from, rendered as running code in the client theme, not as moodboards or JSON.
 Each direction is a real **home** and **PDP** preview, built as switchable
 variants under `apps/storefront/app/design-preview/directions/`: each direction has its own preview entry (`<id>.ts`) and its own hero and product-card composition components (`<id>/Hero.tsx`, `<id>/ProductCard.tsx`), not token overrides on shared components, so `/design-preview?direction=<id>&page=home` and `&page=pdp` render each one.

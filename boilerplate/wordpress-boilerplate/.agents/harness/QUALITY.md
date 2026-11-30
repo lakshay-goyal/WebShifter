@@ -9,8 +9,7 @@ tools; the CLI checks current contracts, measurements, input preservation and re
 ## Commands and stage gates
 
 ```sh
-bun run harness:content                        # inventory all supplied catalog leaves and media
-bun run harness:content --refresh              # archive old ledger; retain unchanged dispositions
+bun run harness:content                        # inventory catalog leaves and media; safe to re-run (archives old ledger, keeps unchanged dispositions)
 bun run harness:quality:plan                   # preflight/route/parameter contracts, no approval claim
 bun run harness:quality --phase implementation # current measured implementation evidence
 bun run harness:quality --phase review         # independent scored review + hard checks

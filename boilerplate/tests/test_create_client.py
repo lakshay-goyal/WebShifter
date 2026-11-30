@@ -20,7 +20,7 @@ class ClientScriptTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory(prefix='agency-create-client-test-')
         cls.clients = Path(cls.temporary.name) / 'client projects'
-        cls.environment = {**os.environ, 'AGENCY_CLIENTS_DIR': str(cls.clients)}
+        cls.environment = {**os.environ, 'AGENCY_CLIENTS_DIR_OVERRIDE': str(cls.clients)}
 
     @classmethod
     def tearDownClass(cls):
@@ -79,7 +79,7 @@ class ClientScriptTests(unittest.TestCase):
         self.assertTrue((self.clients / 'rejected-setup-shopify/context/intake/guidelines.md').is_file())
 
     def test_template_destination_is_rejected(self):
-        environment = {**self.environment, 'AGENCY_CLIENTS_DIR': str(SCRIPT.parent / 'shopify-boilerplate')}
+        environment = {**self.environment, 'AGENCY_CLIENTS_DIR_OVERRIDE': str(SCRIPT.parent / 'shopify-boilerplate')}
         result = self.run_script('shopify', 'Do not create', 'one-time', environment=environment)
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn('outside both templates', result.stderr)

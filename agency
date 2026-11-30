@@ -1,0 +1,528 @@
+#!/usr/bin/env bash
+# agency — the whole client workflow in a few commands. Run ./agency help.
+set -Eeuo pipefail
+
+AGENCY="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+CLIENTS="${AGENCY_CLIENTS_DIR_OVERRIDE:-$AGENCY/clients}"   # the override is for tests only
+GEN="$AGENCY/scripts/agency/gen.py"
+DRY=0
+
+# ── output helpers ───────────────────────────────────────────────────────────
+b=$'\033[1m'; d=$'\033[2m'; r=$'\033[0m'
+[ -t 1 ] || { b=; d=; r=; }
+step() { printf '\n%s▸ %s%s\n' "$b" "$*" "$r"; }
+ok()   { printf '  ✓ %s\n' "$*"; }
+note() { printf '  %s%s%s\n' "$d" "$*" "$r"; }
+warn() { printf '  ! %s\n' "$*" >&2; }
+die()  { printf '\nError: %s\n' "$*" >&2; exit 1; }
+# run CMD…: runs it, or prints it with --dry-run.
+run() {
+  if [ "$DRY" = 1 ]; then printf '  $ %s\n' "$*" >&2; else "$@"; fi
+}
+# browser "line" "line"…: a step only a person can do; waits for Enter.
+browser() {
+  printf '\n  %s[browser]%s\n' "$b" "$r"
+  local i=1; for line in "$@"; do printf '   %d. %s\n' "$i" "$line"; i=$((i+1)); done
+  if [ "$DRY" = 0 ] && [ -t 0 ]; then read -r -p "   Press Enter when done… " _; fi
+}
+confirm() {
+  [ "$DRY" = 1 ] && return 0
+  local answer; read -r -p "  $1 [y/N] " answer; [ "$answer" = y ] || [ "$answer" = Y ]
+}
+
+slugify() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-64; }
+
+# ── client config ────────────────────────────────────────────────────────────
+# Loads clients/<slug>.env (yours) and clients/<slug>.generated.env (secrets the CLI made).
+load() {
+  local slug="${1:-}"
+  [ -n "$slug" ] || die "Which client? Give the slug, e.g. ./agency $CMD acme"
+  CONF="$CLIENTS/$slug.env"
+  [ -f "$CONF" ] || die "No config at clients/$slug.env. Create it with ./agency new <file.env>."
+  set -a; . "$CONF"; set +a
+  SLUG="${SLUG:-$slug}"
+  GENF="$CLIENTS/$SLUG.generated.env"
+  [ -f "$GENF" ] && { set -a; . "$GENF"; set +a; }
+  defaults
+}
+
+defaults() {
+  : "${CLIENT_NAME:?CLIENT_NAME is missing in the config}"
+  SLUG="${SLUG:-$(slugify "$CLIENT_NAME")}"
+  TIER="$(printf '%s' "${TIER:-}" | tr '[:upper:]' '[:lower:]')"
+  case "$TIER" in one-time|onetime) TIER=one-time ;; premium) ;; *) die "TIER must be one-time or premium (got '${TIER}')" ;; esac
+  STYLE="${STYLE:-auto}"
+  CLIENT_DIR="${CLIENT_DIR:-$CLIENTS/$(slugify "$CLIENT_NAME")-shopify}"
+  STORE_DOMAIN="${STORE_DOMAIN:-}"; SHOP="${SHOP:-}"
+  DNS_ZONE="${DNS_ZONE:-$STORE_DOMAIN}"
+  APP_DOMAIN="${APP_DOMAIN:-app.$DNS_ZONE}"
+  PIN_DOMAIN="${PIN_DOMAIN:-pinterest.$DNS_ZONE}"
+  EP_DOMAIN="${EP_DOMAIN:-email.$DNS_ZONE}"
+  WAP_DOMAIN="${WAP_DOMAIN:-whatsapp.$DNS_ZONE}"
+  PP_DOMAIN="${PP_DOMAIN:-pins.$DNS_ZONE}"
+  PORT_BASE="${PORT_BASE:-3100}"
+  ADMIN_PORT=$((PORT_BASE+1)); PIN_PORT=$((PORT_BASE+2)); EP_PORT=$((PORT_BASE+3)); WAP_PORT=$((PORT_BASE+4)); PP_PORT=$((PORT_BASE+5))
+  SSH_USER="${SSH_USER:-root}"
+  APPROVER="${APPROVER:-approver@youragency}"
+  APPROVER_KEY="${APPROVER_KEY:-$HOME/.ssh/agency_approver}"; APPROVER_KEY="${APPROVER_KEY/#\~/$HOME}"
+  CLIENT_FILES="${CLIENT_FILES:-}"; CLIENT_FILES="${CLIENT_FILES/#\~/$HOME}"
+  export SLUG TIER STYLE CLIENT_DIR DNS_ZONE APP_DOMAIN PIN_DOMAIN EP_DOMAIN WAP_DOMAIN PP_DOMAIN \
+    ADMIN_PORT PIN_PORT EP_PORT WAP_PORT PP_PORT
+}
+
+# Random secrets shared by the admin app, the storefront, the scheduler and the agents.
+# Made once, kept in clients/<slug>.generated.env, never typed by you.
+secrets() {
+  GENF="$CLIENTS/$SLUG.generated.env"
+  [ -f "$GENF" ] || { umask 077; : > "$GENF"; }
+  chmod 600 "$GENF"
+  local k
+  for k in SETTINGS_KEY:b64 PIN_ENC_KEY:b64 SESSION_SECRET SCHEDULER_SECRET BRIDGE_SECRET \
+           PIN_VIEWER PIN_OPERATOR PIN_FEED PIN_WORKER EP_OPERATOR EP_VIEWER EP_SOURCE EP_WORKER EP_LINK_SECRET \
+           WAP_VIEWER WAP_OPERATOR WAP_FEED META_VERIFY_TOKEN PP_VIEWER PP_OPERATOR PP_FEED PP_WORKER; do
+    local name="${k%%:*}"
+    grep -q "^$name=" "$GENF" && continue
+    if [ "${k#*:}" = b64 ]; then echo "$name=$(openssl rand -base64 32)" >> "$GENF"
+    else echo "$name=$(openssl rand -hex 32)" >> "$GENF"; fi
+  done
+  set -a; . "$GENF"; set +a
+}
+remember() { # remember KEY VALUE → clients/<slug>.generated.env
+  local key="$1" value="$2"
+  [ "$DRY" = 1 ] && return 0
+  grep -v "^$key=" "$GENF" > "$GENF.tmp" || true
+  printf '%s=%s\n' "$key" "$value" >> "$GENF.tmp"; mv "$GENF.tmp" "$GENF"; chmod 600 "$GENF"
+  export "$key=$value"
+}
+need() { local k; for k in "$@"; do [ -n "${!k:-}" ] || die "Set $k in clients/$SLUG.env first."; done; }
+in_client() { [ -d "$CLIENT_DIR" ] || die "Client folder $CLIENT_DIR does not exist. Run ./agency new first."; cd "$CLIENT_DIR"; }
+upsert_env() { # upsert_env FILE KEY VALUE
+  local file="$1" key="$2" value="$3"
+  [ "$DRY" = 1 ] && { printf '  $ set %s in %s\n' "$key" "${file#"$AGENCY"/}"; return 0; }
+  touch "$file"; grep -v "^$key=" "$file" > "$file.tmp" || true
+  printf '%s=%s\n' "$key" "$value" >> "$file.tmp"; mv "$file.tmp" "$file"
+}
+ssh_vps() { ssh -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=accept-new "$SSH_USER@$VPS_IP" "$@"; }
+
+# ── setup: once per Mac ──────────────────────────────────────────────────────
+cmd_setup() {
+  step "Tools"
+  local missing=0
+  for t in node bun uv jq git python3 openssl rsync shopify hostinger claude; do
+    if command -v "$t" >/dev/null 2>&1; then ok "$t"; else warn "$t is missing"; missing=1; fi
+  done
+  if [ "$missing" = 1 ]; then
+    note "Install what is missing:"
+    note "  brew install node@24 uv jq gh hostinger/tap/hostinger"
+    note "  curl -fsSL https://bun.sh/install | bash -s bun-v1.3.14"
+    note "  npm install -g @shopify/cli@latest @anthropic-ai/claude-code"
+  fi
+  if command -v seo-agents >/dev/null 2>&1; then ok "seo-agents"
+  else run uv tool install --editable "$AGENCY/agents/seo_agents"; fi
+
+  step "Keys"
+  [ -f "$HOME/.ssh/id_ed25519" ] && ok "server login key ~/.ssh/id_ed25519" || run ssh-keygen -t ed25519 -f "$HOME/.ssh/id_ed25519" -C "agency-server-login"
+  local key="$HOME/.ssh/agency_approver"
+  if [ -f "$key" ]; then ok "approval key $key"
+  else note "Creating your approval key. Give it a passphrase: it signs concept and design approvals."
+       run ssh-keygen -t ed25519 -f "$key" -C "approver@youragency"; fi
+  if [ -f "$key.pub" ]; then
+    local pub; pub="$(cut -d' ' -f1,2 "$key.pub")"
+    for p in shopify wordpress; do
+      local signers="$AGENCY/boilerplate/$p-boilerplate/.agents/harness/approvers.allowed_signers"
+      if grep -qF "$pub" "$signers"; then ok "approval key trusted by the $p boilerplate"
+      else [ "$DRY" = 1 ] || echo "approver@youragency namespaces=\"agency-approval\" $pub" >> "$signers"; ok "approval key added to the $p boilerplate (commit this)"; fi
+    done
+  fi
+  if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/agency/runner.key" ]; then ok "visual-QA runner key"
+  else run python3 "$AGENCY/boilerplate/shopify-boilerplate/.agents/harness/cli.py" runner-key --init; fi
+
+  step "Logins"
+  if command -v hostinger >/dev/null && hostinger vps virtual-machines list --no-input >/dev/null 2>&1; then ok "Hostinger CLI is logged in"
+  else run hostinger auth login; fi
+  note "Shopify CLI asks you to log in in the browser the first time a Shopify command runs."
+  step "Done. Next: fill in GO-LIVE-CLI.html (or scripts/agency/client.example.env) and run ./agency new <file.env>"
+}
+
+# ── new: create the client and write every input ─────────────────────────────
+cmd_new() {
+  local src="${1:-}"
+  [ -n "$src" ] && [ -f "$src" ] || die "Usage: ./agency new <client.env>  (download it from GO-LIVE-CLI.html or copy scripts/agency/client.example.env)"
+  set -a; . "$src"; set +a
+  defaults
+  [ -n "${INDUSTRY:-}" ] || die "Set INDUSTRY in $src (furniture, print-on-demand, t-shirts, beauty, …)."
+  mkdir -p "$CLIENTS"
+  CONF="$CLIENTS/$SLUG.env"
+  if [ "$(cd "$(dirname "$src")" && pwd -P)/$(basename "$src")" != "$CONF" ]; then
+    [ "$DRY" = 1 ] || { cp "$src" "$CONF"; chmod 600 "$CONF"; }
+    ok "saved the config as clients/$SLUG.env (private, gitignored)"
+  fi
+  [ "$DRY" = 1 ] || secrets
+
+  step "1/5 Create the client from the Shopify boilerplate ($TIER plugins only)"
+  if [ -d "$CLIENT_DIR" ]; then ok "already exists: ${CLIENT_DIR#"$AGENCY"/} (re-writing the inputs only)"
+  else
+    if [ "$DRY" = 1 ]; then run "$AGENCY/boilerplate/create-client.sh" shopify "$CLIENT_NAME" "$TIER"
+    else
+      local out; out="$("$AGENCY/boilerplate/create-client.sh" shopify "$CLIENT_NAME" "$TIER" 2>&1 | tee /dev/stderr)"
+      CLIENT_DIR="$(printf '%s\n' "$out" | sed -n 's/^Client ready: //p' | tail -1)"
+      [ -d "$CLIENT_DIR" ] || die "create-client.sh did not report the client folder."
+    fi
+  fi
+  remember CLIENT_DIR "$CLIENT_DIR"
+  [ "$DRY" = 1 ] && return 0
+  cd "$CLIENT_DIR"
+
+  step "2/5 Write the brief, style and reference sites into context/"
+  python3 "$GEN" inputs "$CLIENT_DIR"
+  if [ -n "$CLIENT_FILES" ]; then
+    [ -d "$CLIENT_FILES" ] || die "CLIENT_FILES folder not found: $CLIENT_FILES"
+    mkdir -p context/intake/client-files && rsync -a --exclude .DS_Store "$CLIENT_FILES"/ context/intake/client-files/
+    ok "copied the client's files to context/intake/client-files/ ($(find context/intake/client-files -type f | wc -l | tr -d ' ') files)"
+  fi
+
+  step "3/5 Install dependencies"
+  bun install --frozen-lockfile
+
+  step "4/5 Local admin database"
+  [ -f apps/admin/.env ] || cp apps/admin/.env.example apps/admin/.env
+  upsert_env apps/admin/.env AGENCY_SETTINGS_ENCRYPTION_KEY "$SETTINGS_KEY"
+  (cd apps/admin && bun run setup >/dev/null) && ok "admin database ready"
+
+  step "5/5 Commit the inputs"
+  git add -A context && { git diff --cached --quiet || git commit -qm "Add client inputs from the agency config"; } && ok "committed"
+  step "Next: ./agency build $SLUG"
+}
+
+# ── build: Claude Code builds the store ──────────────────────────────────────
+cmd_build() {
+  load "$@"; in_client
+  local prompt
+  if [ -f context/research/category-conventions.md ] && [ "${2:-}" != --fresh ]; then
+    prompt="Use ecom-resume, read context, and continue the next ready task. Same rules as before: when a stage needs my signed approval, stop and tell me to run ./agency approve $SLUG <concept|design|waiver SITE_ID> from the agency folder. Stop after ecom-verify."
+  else
+    prompt="Read AGENTS.md and .agents/harness/README.md, then build this client's complete Shopify store from context/.
+Inputs: the brief and answers are in context/intake/onboarding.md; the industry and wanted style in context/intake/style.json; every file the client sent is in context/intake/client-files/ (sort logos, fonts, photos and product sheets into context/assets and context/data/products the way the harness expects); reference sites in context/assets/moodboard/references/urls.json.
+Run the ecom skills in order: intake, research, catalog, scope, marketplace, scaffold (verify only), concept, design, assets, admin-model, plan, then test, implement and review per slice, visual-qa, verify.
+Design: in research, first pick the style family from .agents/harness/STYLE-FAMILIES.md (style.json wins, then the brief, then the industry default: furniture is premium, print-on-demand is playful, t-shirts are bold streetwear), then research the top brands of that industry and style and crawl every reference site. All three concepts stay inside that family; the store must look made for this brand, never like the starter.
+Rules: never invent prices, specs, reviews or policies; use only this client's plugin tier (context/plugins.md); answer what you can from research and ask me only the questions in context/questions.md that block the build; show me the three concepts running before building; when a stage needs my signed approval, stop and tell me to run ./agency approve $SLUG <concept|design|waiver SITE_ID> from the agency folder (never sign yourself); commit after each passed stage; use parallel workers for independent slices. Stop after ecom-verify: SEO runs next with ./agency seo $SLUG."
+  fi
+  step "Opening Claude Code in ${CLIENT_DIR#"$AGENCY"/}"
+  note "Preview while it works: cd ${CLIENT_DIR#"$AGENCY"/}/apps/storefront && bun run dev  →  http://localhost:3000"
+  if [ "$DRY" = 1 ]; then printf '  $ claude %q\n' "$prompt"; return 0; fi
+  exec claude "$prompt"
+}
+
+# ── approve: your signature on a harness gate ────────────────────────────────
+cmd_approve() {
+  load "$@"; in_client
+  local what="${2:-}" cli=".agents/harness/cli.py"
+  [ -f "$APPROVER_KEY" ] || die "Approval key $APPROVER_KEY not found. Run ./agency setup."
+  case "$what" in
+    concept)
+      local subject
+      subject="$(python3 "$cli" stamp-design --dry-run | python3 -c 'import json,sys; print(json.load(sys.stdin).get("concept_approval_subject",""))')"
+      [ -n "$subject" ] || die "No concept to approve yet (context/design has no concept record). Let Claude finish ecom-concept first."
+      run python3 "$cli" approve --reviewer "$APPROVER" --key "$APPROVER_KEY" --subject-hash "$subject" --out context/evidence/concept-approval.json ;;
+    design) run python3 "$cli" approve --design --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;
+    seo)    run python3 "$cli" approve --seo-waiver --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;
+    waiver) [ -n "${3:-}" ] || die "Usage: ./agency approve $SLUG waiver <site-id>"
+            run python3 "$cli" approve --waiver "$3" --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;
+    *) step "Waiting for your signature"; python3 "$cli" waiver-subjects || true
+       note "Usage: ./agency approve $SLUG concept | design | waiver <site-id> | seo"; return 0 ;;
+  esac
+  ok "signed. Tell Claude: \"approved, continue\""
+}
+
+# ── seo: audit, fix, verify ──────────────────────────────────────────────────
+cmd_seo() {
+  load "$@"; in_client
+  command -v seo-agents >/dev/null || die "seo-agents is not installed. Run ./agency setup."
+  local seo_env="$HOME/.config/seo-agents/.env"
+  if [ -n "${DATAFORSEO_LOGIN:-}" ] && ! grep -qs '^DATAFORSEO_LOGIN=' "$seo_env"; then
+    [ "$DRY" = 1 ] || { mkdir -p "$(dirname "$seo_env")"; printf 'DATAFORSEO_LOGIN=%s\nDATAFORSEO_PASSWORD=%s\n' "$DATAFORSEO_LOGIN" "${DATAFORSEO_PASSWORD:-}" >> "$seo_env"; chmod 600 "$seo_env"; }
+    ok "DataForSEO keys saved for the SEO agent"
+  fi
+  local site=()
+  [ "${2:-}" = --live ] && site=(--site-url "https://$STORE_DOMAIN")
+
+  step "1/4 Save your work so the SEO changes stay separate"
+  if [ -n "$(git status --porcelain)" ]; then run git add -A; run git commit -qm "Checkpoint before SEO"; fi
+  local base; base="$(git rev-parse --abbrev-ref HEAD)"
+
+  step "2/4 Audit (Claude answers the agent's questions)"
+  local code=0; run seo-agents local . --llm claude_cli --build --render ${site[@]+"${site[@]}"} --json >/dev/null || code=$?
+  [ "$code" = 0 ] || [ "$code" = 3 ] || die "seo-agents audit failed (exit $code)."
+  [ "$code" = 3 ] && warn "some model tasks are still open in context/seo/tasks/ (seo-agents tasks list .)"
+  [ "$DRY" = 1 ] || sed -n '1,40p' context/seo/summary.md 2>/dev/null || true
+
+  step "3/4 Apply the fixes on a new seo/ branch"
+  run seo-agents fix . --dry-run
+  confirm "Apply these fixes?" || { note "Stopped. Report: context/seo/report.md"; return 0; }
+  code=0; run seo-agents fix . || code=$?
+  [ "$code" = 0 ] || [ "$code" = 4 ] || die "seo-agents fix failed (exit $code)."
+  [ "$code" = 4 ] && warn "some fixes could not be applied; they are listed in context/seo/report.md"
+  run git diff --stat
+
+  step "4/4 Re-audit, record which fixes worked, keep the changes"
+  run seo-agents local . --llm claude_cli ${site[@]+"${site[@]}"} --json >/dev/null || true
+  run seo-agents verdict --from-fix-run latest --root . || true
+  if confirm "Keep the SEO changes (commit and merge into $base)?"; then
+    local branch; branch="$(git rev-parse --abbrev-ref HEAD)"
+    run git add -A; run git commit -qm "SEO fixes"
+    if [ "$branch" != "$base" ]; then run git checkout -q "$base"; run git merge -q --no-ff "$branch" -m "Merge $branch"; fi
+    run python3 .agents/harness/cli.py validate-seo || warn "the SEO gate still reports issues: context/seo/report.md"
+  fi
+  if ls context/seo/admin-migration/*.md >/dev/null 2>&1; then
+    browser "Some SEO values live in Shopify admin, not in code. Enter the ones listed in ${CLIENT_DIR#"$AGENCY"/}/context/seo/admin-migration/" \
+            "Products / Collections → Search engine listing; Online Store → Navigation → URL redirects"
+  fi
+  step "Next: ./agency marketing $SLUG (one-time tier), then ./agency shopify $SLUG"
+}
+
+# ── marketing: email + WhatsApp content (one-time tier) ──────────────────────
+cmd_marketing() {
+  load "$@"
+  if [ "$TIER" = premium ]; then
+    ok "Premium clients need no offline content: Email, WhatsApp and Pinterest Premium build journeys, replies and pins on the server."
+    step "Next: ./agency shopify $SLUG"; return 0
+  fi
+  local url="https://$STORE_DOMAIN" pk="$CLIENT_DIR/agent-packages"
+  [ -n "${2:-}" ] && url="$2"
+  local onboarding="$CLIENT_DIR/context/intake/onboarding.md"
+
+  step "1/2 Email flows (welcome, abandoned cart, browse, post-purchase, win-back)"
+  cd "$AGENCY/agents/email_agent"
+  [ -d kit/node_modules ] || run bash -c "cd kit && npm ci"
+  run node kit/cli.mjs setup --check >/dev/null 2>&1 || run node kit/cli.mjs setup
+  [ -d "outputs/$SLUG" ] || run node kit/cli.mjs init "$SLUG" --url "$url"
+  run node kit/cli.mjs snapshot --store "$SLUG" --url "$url" || warn "snapshot failed: is $url reachable? Pass the Oxygen preview URL: ./agency marketing $SLUG https://…"
+  note "Claude Code opens. When it says the bundle is exported, type /exit to continue."
+  run claude "Use the ecommerce-email-automation skill for store $SLUG. Read the client brief at $onboarding. Build the full automation set (welcome, abandoned cart, browse abandonment, post-purchase, win-back) in the brand's voice, validate every stage, and export the plugin bundle. Never invent discounts or claims."
+  run node kit/cli.mjs validate runtime --store "$SLUG"
+  run node kit/cli.mjs export-plugin --store "$SLUG" --only-passing
+  run mkdir -p "$pk/email"; run cp "outputs/$SLUG/export/agency-email-bundle.json" "$pk/email/$SLUG.bundle.json"
+
+  step "2/2 WhatsApp support chatbot"
+  cd "$AGENCY/agents/whatsapp_agent"
+  run node kit/cli.mjs setup --check >/dev/null 2>&1 || run node kit/cli.mjs setup
+  [ -d "outputs/$SLUG" ] || run node kit/cli.mjs init "$SLUG"
+  note "Claude Code opens. When it says the flow is validated and simulated, type /exit to continue."
+  run claude "Build the WhatsApp support chatbot for client $SLUG from outputs/$SLUG/brief.md and $onboarding: menus, order status, FAQs, human handoff, STOP/START handling and approved templates. Validate and simulate it."
+  run node kit/cli.mjs validate --client "$SLUG"
+  run node kit/cli.mjs simulate --client "$SLUG"
+  run node kit/cli.mjs export --client "$SLUG" --target shopify || warn "export refused (an identical export already exists); using the newest one"
+  local bundle; bundle="$(ls -t outputs/"$SLUG"/handoff/shopify/*/whatsapp-runtime-bundle.json 2>/dev/null | head -1 || true)"
+  if [ -n "$bundle" ]; then run mkdir -p "$pk/whatsapp"; run cp "$bundle" "$pk/whatsapp/$SLUG.bundle.json"; fi
+  ok "bundles are in ${pk#"$AGENCY"/}/ — the client imports them in the app's Agent packages page (./agency server prints where)"
+  step "Next: ./agency shopify $SLUG"
+}
+
+# ── shopify: app + storefront on Shopify ─────────────────────────────────────
+cmd_shopify() {
+  load "$@"; in_client
+  need SHOP STORE_DOMAIN
+  secrets
+  local preview=0; [ "${2:-}" = --preview ] && preview=1
+
+  step "1/4 The client's Shopify app (holds every plugin)"
+  if grep -q '^client_id = ""' apps/admin/shopify.app.toml; then
+    note "Choose: your organization → Create a new app → name it \"$CLIENT_NAME\"."
+    (cd apps/admin && run shopify app config link)
+  else ok "app already linked ($(sed -n 's/^client_id = "\(.*\)"/\1/p' apps/admin/shopify.app.toml))"; fi
+
+  step "2/4 Products"
+  browser "Open https://admin.shopify.com/store/${SHOP%.myshopify.com}/products" \
+          "Add the products, or Import a Shopify product CSV (Products → Import). Prices, stock and photos come from here — the storefront never hard-codes them." \
+          "Leave products as Draft until go-live if you like; ./agency live reminds you."
+
+  step "3/4 Link the storefront to the store"
+  if grep -qs '^PUBLIC_STOREFRONT_ID=' apps/storefront/.env; then ok "storefront already linked"
+  else
+    note "Choose: Create a new storefront → \"$CLIENT_NAME\"."
+    run shopify hydrogen link --path apps/storefront --shop "$SHOP"
+    run shopify hydrogen env pull --path apps/storefront --force
+  fi
+  upsert_env apps/storefront/.env SESSION_SECRET "$SESSION_SECRET"
+  local extra="apps/storefront/.env.agency"
+  if [ "$DRY" = 0 ]; then
+    printf 'EMAIL_AUTOMATION_SHOP=%s\nEMAIL_AUTOMATION_APP_URL=https://%s\nEMAIL_AUTOMATION_BRIDGE_SECRET=%s\n' "$SHOP" "$APP_DOMAIN" "$BRIDGE_SECRET" > "$extra"
+    chmod 600 "$extra"; grep -qs '^\.env\.agency$' apps/storefront/.gitignore || echo ".env.agency" >> apps/storefront/.gitignore
+  fi
+  run shopify hydrogen env push --path apps/storefront --env production --env-file "$CLIENT_DIR/apps/storefront/.env.agency" --force
+
+  step "4/4 Build and deploy the storefront to Oxygen"
+  (cd apps/storefront && run bun run build)
+  if [ "$preview" = 1 ]; then
+    (cd apps/storefront && run shopify hydrogen deploy --preview --force --assets-dir dist/client --worker-dir dist/server)
+  else
+    (cd apps/storefront && run shopify hydrogen deploy --env production --force --assets-dir dist/client --worker-dir dist/server)
+  fi
+  ok "the CLI printed the deployment URL above: open it and click through product → cart → checkout"
+  step "Next: ./agency server $SLUG"
+}
+
+# ── server: Hostinger VPS (admin app + agents) and the app push ──────────────
+cmd_server() {
+  load "$@"; in_client
+  need SHOP STORE_DOMAIN VPS_IP
+  secrets
+  grep -q '^client_id = ""' apps/admin/shopify.app.toml && die "Link the Shopify app first: ./agency shopify $SLUG"
+
+  step "1/6 Reach the VPS"
+  if [ "$DRY" = 0 ] && ! ssh_vps true 2>/dev/null; then
+    if [ -n "${VM_ID:-}" ] && command -v hostinger >/dev/null; then
+      hostinger vps ssh-keys add-virtual-machine "$VM_ID" --keys "$(cat "$HOME/.ssh/id_ed25519.pub")" --no-input
+      sleep 5
+    fi
+    ssh_vps true || die "Cannot log in as $SSH_USER@$VPS_IP. Add ~/.ssh/id_ed25519.pub in hPanel → VPS → Settings → SSH keys (or set VM_ID), then re-run."
+  fi
+  ok "ssh $SSH_USER@$VPS_IP"
+
+  step "2/6 DNS for the app and agent domains"
+  local zone; zone="$(mktemp)"
+  python3 "$GEN" zone vps "$zone"
+  if [ "${DNS_AT_HOSTINGER:-no}" = yes ]; then run hostinger dns records update "$DNS_ZONE" --zone "@$zone" --overwrite=true --no-input
+  else note "Add the records above at the DNS host of $DNS_ZONE (TTL 300)."; fi
+
+  step "3/6 Read the app's keys from Shopify and write the server files"
+  if [ "$DRY" = 0 ]; then
+    local envshow; envshow="$(cd apps/admin && shopify app env show 2>/dev/null)"
+    SHOPIFY_API_KEY="$(printf '%s\n' "$envshow" | sed -n 's/.*SHOPIFY_API_KEY=\([^[:space:]]*\).*/\1/p' | head -1)"
+    SHOPIFY_API_SECRET="$(printf '%s\n' "$envshow" | sed -n 's/.*SHOPIFY_API_SECRET=\([^[:space:]]*\).*/\1/p' | head -1)"
+    [ -n "$SHOPIFY_API_KEY" ] && [ -n "$SHOPIFY_API_SECRET" ] || die "Could not read the app keys (shopify app env show)."
+  else SHOPIFY_API_KEY=dry-run-key; SHOPIFY_API_SECRET=dry-run-secret; fi
+  SCOPES="$(sed -n 's/^scopes = "\(.*\)"/\1/p' apps/admin/shopify.app.toml | head -1)"
+  export SHOPIFY_API_KEY SHOPIFY_API_SECRET SCOPES
+  if [ -n "${RESEND_API_KEY:-}" ] && [ -z "${RESEND_WEBHOOK_SECRET:-}" ] && [ "$DRY" = 0 ]; then
+    local endpoint="https://$APP_DOMAIN/api/email-automation/receipts?shop=$SHOP"
+    [ "$TIER" = premium ] && endpoint="https://$EP_DOMAIN/v1/webhooks/resend/$SLUG"
+    local whsec
+    whsec="$(curl -fsS -X POST https://api.resend.com/webhooks -H "Authorization: Bearer $RESEND_API_KEY" -H 'Content-Type: application/json' \
+      -d "{\"endpoint\":\"$endpoint\",\"events\":[\"email.sent\",\"email.delivered\",\"email.delivery_delayed\",\"email.opened\",\"email.clicked\",\"email.bounced\",\"email.complained\",\"email.failed\"]}" \
+      | python3 -c 'import json,sys; print(json.load(sys.stdin).get("signing_secret",""))' || true)"
+    if [ -n "$whsec" ]; then remember RESEND_WEBHOOK_SECRET "$whsec"; ok "Resend delivery webhook created"
+    else warn "could not create the Resend webhook; create it in resend.com → Webhooks → $endpoint and put its secret in clients/$SLUG.env as RESEND_WEBHOOK_SECRET"; fi
+  fi
+  local bundle="$CLIENTS/.deploy/$SLUG"
+  rm -rf "$bundle"; python3 "$GEN" deploy "$bundle"
+
+  step "4/6 Copy the app, the agents and the server files"
+  local dest="$SSH_USER@$VPS_IP"
+  run ssh_vps "mkdir -p /srv/$SLUG/app /srv/$SLUG/deploy /srv/agency"
+  run rsync -az --delete --exclude node_modules --exclude .git --exclude '.env*' --exclude context --exclude '*.sqlite' \
+    --exclude dist --exclude build --exclude .turbo --exclude agent-packages "$CLIENT_DIR/" "$dest:/srv/$SLUG/app/"
+  local agents="pinterest_agent"; [ "$TIER" = premium ] && agents="email_agent_premium whatsapp_agent_premium pinterest_agent_premium"
+  for a in $agents; do
+    run rsync -az --delete --exclude .venv --exclude var --exclude .git --exclude __pycache__ "$AGENCY/agents/$a/" "$dest:/srv/agency/$a/"
+  done
+  run rsync -az --delete "$bundle/" "$dest:/srv/$SLUG/deploy/"
+
+  step "5/6 Install and start everything on the VPS (first run installs Docker and Caddy: a few minutes)"
+  run ssh_vps "bash /srv/$SLUG/deploy/deploy.sh"
+
+  step "6/6 Push the app to Shopify (URL, permissions, webhooks)"
+  if [ "$DRY" = 0 ]; then
+    sed -i '' -E "s|^application_url = .*|application_url = \"https://$APP_DOMAIN\"|; s|^redirect_urls = .*|redirect_urls = [ \"https://$APP_DOMAIN/auth/callback\" ]|" apps/admin/shopify.app.toml
+  fi
+  (cd apps/admin && run shopify app deploy --allow-updates --message "agency server $(date +%F)")
+  if [ "$DRY" = 0 ]; then
+    git add apps/admin/shopify.app.toml && { git diff --cached --quiet || git commit -qm "Point the app at https://$APP_DOMAIN"; } || true
+  fi
+
+  local app="https://dev.shopify.com/dashboard"
+  browser "Dev Dashboard ($app) → Apps → $CLIENT_NAME → Settings → IP allowlist: add $VPS_IP" \
+          "Same app → Settings → Access requests → Protected customer data → Manage: tick Name, Email, Phone, Address with a reason → Save" \
+          "Same app → Distribution → Custom distribution → enter $SHOP → Generate link. The store owner opens the link and installs." \
+          "In the store: Apps → $CLIENT_NAME → Plugins → Add each of the three $TIER plugins"
+  if [ "$TIER" = one-time ]; then
+    browser "Apps → $CLIENT_NAME → Agent packages: upload the bundles in ${CLIENT_DIR#"$AGENCY"/}/agent-packages/ (email, then WhatsApp), review, Publish, Activate" \
+            "Inbox & connection (/app/whatsapp-inbox): App ID ${META_APP_ID:-…}, WABA ${WABA_ID:-…}, phone ID ${PHONE_NUMBER_ID:-…}, API v27.0, token and app secret from clients/$SLUG.env → Save → Verify → Subscribe app" \
+            "Setup → Pinterest → Authorize Pinterest (register https://$APP_DOMAIN/pinterest/oauth/callback in your Pinterest app first) → Check token health"
+  else
+    browser "Inbox & connection (/app/whatsapp-inbox): App ID ${META_APP_ID:-…}, WABA ${WABA_ID:-…}, phone ID ${PHONE_NUMBER_ID:-…}, API v27.0, token and app secret from clients/$SLUG.env → Save → Verify → Subscribe app → turn Sending on" \
+            "Pinterest Premium (/app/pinterest-agent-premium): load the catalog, pick boards, run a review"
+  fi
+  step "Next: ./agency live $SLUG"
+}
+
+# ── live: the client's domain on Shopify ─────────────────────────────────────
+cmd_live() {
+  load "$@"; in_client
+  need SHOP STORE_DOMAIN
+  step "1/3 Point $STORE_DOMAIN at Shopify"
+  local zone; zone="$(mktemp)"; python3 "$GEN" zone shopify "$zone"
+  if [ "${DNS_AT_HOSTINGER:-no}" = yes ]; then
+    confirm "Replace the root A/AAAA and the www/checkout records of $STORE_DOMAIN with Shopify's?" &&
+      run hostinger dns records update "$STORE_DOMAIN" --zone "@$zone" --overwrite=true --no-input
+  else note "Add these at the DNS host of $STORE_DOMAIN and remove any other root A/AAAA record."; fi
+
+  step "2/3 Connect the domain and open the store"
+  browser "Shopify admin → Settings → Domains → Connect existing domain → $STORE_DOMAIN" \
+          "Sales channels → Hydrogen → $CLIENT_NAME → Storefront settings → Environments → Production → URL privacy: Public → Save" \
+          "Settings → Domains → $STORE_DOMAIN → Target: the Hydrogen production storefront, Primary. checkout.$STORE_DOMAIN → Target: Online Store" \
+          "Settings → Plan: pick a paid plan. Settings → Payments: activate payments. Shipping, taxes and policies set." \
+          "Products: real prices, set Active. Online Store → Preferences: remove the password."
+  run curl -sI "https://$STORE_DOMAIN" | head -1 || true
+
+  step "3/3 SEO on the live site + Search Console"
+  run seo-agents local . --site-url "https://$STORE_DOMAIN" --render --llm claude_cli --json >/dev/null || true
+  browser "search.google.com/search-console → Add property → Domain → $STORE_DOMAIN → add the TXT record it shows (Hostinger: hPanel → Domains → DNS) → Verify" \
+          "Sitemaps → submit sitemap.xml"
+  step "Live. Check everything any time: ./agency check $SLUG"
+}
+
+# ── check ────────────────────────────────────────────────────────────────────
+cmd_check() {
+  load "$@"
+  step "Public endpoints"
+  local u
+  for u in "https://$STORE_DOMAIN" "https://$APP_DOMAIN"; do printf '  %-45s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' "$u" || echo fail)"; done
+  if [ "$TIER" = one-time ]; then u="https://$PIN_DOMAIN/health"; printf '  %-45s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' "$u" || echo fail)"
+  else for u in "https://$EP_DOMAIN/healthz" "https://$WAP_DOMAIN/health" "https://$PP_DOMAIN/health"; do printf '  %-45s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' "$u" || echo fail)"; done; fi
+  if [ -n "${VPS_IP:-}" ]; then
+    step "Containers on the VPS"
+    ssh_vps "docker ps --format '{{.Names}}\t{{.Status}}' | grep '^$SLUG-'; systemctl is-active $SLUG-pin-premium 2>/dev/null || true" || warn "cannot reach $VPS_IP"
+    step "Scheduler (last lines)"
+    ssh_vps "docker logs --tail 5 $SLUG-scheduler 2>&1" || true
+  fi
+}
+
+usage() {
+  cat <<EOF
+${b}agency${r} — build a client store, run SEO and marketing, deploy on Shopify + Hostinger.
+
+  ./agency setup                   once per Mac: tools, keys, logins
+  ./agency new <client.env>        create the client and write every input (brief, style, references, files)
+  ./agency build <slug>            Claude Code researches, shows 3 concepts, designs and builds the store
+  ./agency approve <slug> <what>   sign a gate Claude asks for: concept | design | waiver <site> | seo
+  ./agency seo <slug> [--live]     audit, fix on a branch, re-audit, keep the changes
+  ./agency marketing <slug> [url]  one-time tier: email flows + WhatsApp chatbot bundles
+  ./agency shopify <slug> [--preview]  link the app and storefront, deploy the storefront to Oxygen
+  ./agency server <slug>           VPS: DNS, admin app, agents, HTTPS, scheduler; push the app to Shopify
+  ./agency live <slug>             point the domain at Shopify and open the store
+  ./agency check <slug>            health of every domain and container
+
+Add --dry-run to any command to see what it would do. Guide: GO-LIVE-CLI.html
+EOF
+}
+
+# ── main ─────────────────────────────────────────────────────────────────────
+ARGS=()
+for a in "$@"; do if [ "$a" = --dry-run ]; then DRY=1; else ARGS+=("$a"); fi; done
+set -- ${ARGS[@]+"${ARGS[@]}"}
+CMD="${1:-help}"; shift || true
+case "$CMD" in
+  setup) cmd_setup ;;
+  new) cmd_new "$@" ;;
+  build) cmd_build "$@" ;;
+  approve) cmd_approve "$@" ;;
+  seo) cmd_seo "$@" ;;
+  marketing) cmd_marketing "$@" ;;
+  shopify) cmd_shopify "$@" ;;
+  server) cmd_server "$@" ;;
+  live) cmd_live "$@" ;;
+  check) cmd_check "$@" ;;
+  help|-h|--help) usage ;;
+  *) usage; exit 2 ;;
+esac

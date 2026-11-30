@@ -10,8 +10,8 @@ Examples:
   ./create-client.sh shopify "Heeman Furniture" one-time
   ./create-client.sh wordpress "Heeman Furniture" premium
 
-Creates ../clients/<client-slug>-<platform>/ relative to this script's directory.
-Set AGENCY_CLIENTS_DIR to change the parent directory (no fourth argument needed).
+Always creates <agency repo>/clients/<client-slug>-<platform>/ (the repo's clients/ folder,
+gitignored). AGENCY_CLIENTS_DIR in your shell is ignored, so a stale export cannot redirect it.
 
 Optional starter packages: pass --agent-packages <dir> (or set AGENCY_AGENT_PACKAGES_DIR)
 to copy <dir>/{email,whatsapp}/*.bundle.json into the client's agent-packages/ folder.
@@ -125,7 +125,13 @@ else
   [[ -f "$template/bin/agency.mjs" && -f "$template/agency.config.json" ]] || fail 'WordPress scaffolder/config is missing.'
 fi
 
-clients_dir="${AGENCY_CLIENTS_DIR:-$(dirname -- "$script_dir")/clients}"
+# Clients always live inside the agency repo. AGENCY_CLIENTS_DIR_OVERRIDE exists only for the
+# automated tests, which must not write into the real clients/ folder.
+default_clients_dir="$(dirname -- "$script_dir")/clients"
+clients_dir="${AGENCY_CLIENTS_DIR_OVERRIDE:-$default_clients_dir}"
+if [[ -n "${AGENCY_CLIENTS_DIR:-}" && "${AGENCY_CLIENTS_DIR%/}" != "$clients_dir" ]]; then
+  printf 'Note: ignoring AGENCY_CLIENTS_DIR=%s; clients are always created in %s\n' "$AGENCY_CLIENTS_DIR" "$clients_dir" >&2
+fi
 destination="$(python3 - "$clients_dir" "$client_id" "$script_dir" <<'PY'
 from pathlib import Path
 import sys
