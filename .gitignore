@@ -1,4 +1,12 @@
 /clients
+
+# Env files: a client's env lives only in its own folder (clients/<name>-shopify/.env.client*), which is ignored
+# above. Any other env file (a downloaded <slug>.env, an agent's .env) is never committed. Templates stay tracked.
+*.env
+.env.*
+!.env.example
+!*.env.example
+!scripts/agency/client.example.env
 *.excalidraw
 
 # Untracked / non-service working directories — kept out of the monorepo

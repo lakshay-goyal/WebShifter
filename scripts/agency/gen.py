@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """File generators for the `agency` CLI. Reads every value from the environment
-(the client's clients/<slug>.env plus clients/<slug>.generated.env, loaded by `agency`).
+(the client's clients/<name>-shopify/.env.client plus .env.client.generated, loaded by `agency`).
 
     gen.py inputs <client_dir>     write context/ inputs from the config
     gen.py deploy <out_dir>        write the VPS bundle: env files, agent configs, Caddy site, cron, deploy.sh

@@ -119,7 +119,7 @@ class Cli(unittest.TestCase):
     def test_cli_parses(self):
         subprocess.run(['bash', '-n', str(CLI)], check=True)
         out = subprocess.run([str(CLI), 'help'], capture_output=True, text=True, check=True).stdout
-        for cmd in ('new', 'build', 'approve', 'seo', 'marketing', 'shopify', 'server', 'live', 'check'):
+        for cmd in ('new', 'step', 'status', 'preview', 'approve', 'seo', 'marketing', 'shopify', 'server', 'live', 'check'):
             self.assertIn(f'./agency {cmd}', out)
 
 

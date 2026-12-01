@@ -33,18 +33,53 @@ confirm() {
 slugify() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-64; }
 
 # ── client config ────────────────────────────────────────────────────────────
-# Loads clients/<slug>.env (yours) and clients/<slug>.generated.env (secrets the CLI made).
+# Every client keeps its env files inside its own folder, clients/<name>-shopify/:
+#   .env.client            your values (from the guide's form)
+#   .env.client.generated  secrets the CLI made (never typed by you)
+#   .env.deploy/           the VPS bundle written by ./agency server
+# The client repo's .gitignore (**/.env.*) and the VPS rsync (--exclude '.env*') both skip them.
+CONF_NAME=.env.client
+GEN_NAME=.env.client.generated
+
+# client_dir SLUG → prints the folder that holds this client's .env.client (moving a pre-2026-12-02 config in).
+client_dir() {
+  local slug="$1" f
+  if [ -f "$CLIENTS/$slug-shopify/$CONF_NAME" ]; then printf '%s\n' "$CLIENTS/$slug-shopify"; return 0; fi
+  for f in "$CLIENTS"/*/"$CONF_NAME"; do
+    [ -f "$f" ] || continue
+    if grep -Eq "^SLUG=[\"']?$slug[\"']?[[:space:]]*$" "$f"; then dirname "$f"; return 0; fi
+  done
+  migrate_legacy "$slug"
+}
+# Older configs lived at clients/<slug>.env and clients/<slug>.generated.env: move them into the client folder.
+migrate_legacy() {
+  local slug="$1" old="$CLIENTS/$1.env" oldgen="$CLIENTS/$1.generated.env" dir=""
+  [ -f "$old" ] || return 1
+  [ -f "$oldgen" ] && dir="$(sed -n 's/^CLIENT_DIR=//p' "$oldgen" | tail -1)"
+  if [ -z "$dir" ] || [ ! -d "$dir" ]; then
+    dir="$CLIENTS/$(slugify "$(set -a; . "$old"; printf '%s' "${CLIENT_NAME:-$slug}")")-shopify"
+  fi
+  [ -d "$dir" ] || return 1
+  [ "$DRY" = 1 ] && { printf '%s\n' "$dir"; return 0; }
+  mv "$old" "$dir/$CONF_NAME"; chmod 600 "$dir/$CONF_NAME"
+  if [ -f "$oldgen" ]; then grep -v '^CLIENT_DIR=' "$oldgen" > "$dir/$GEN_NAME" || true; rm -f "$oldgen"; chmod 600 "$dir/$GEN_NAME"; fi
+  rm -rf "$CLIENTS/.deploy/$slug"
+  printf '  ✓ moved clients/%s.env into %s/%s\n' "$slug" "${dir#"$AGENCY"/}" "$CONF_NAME" >&2
+  printf '%s\n' "$dir"
+}
+
+# Loads the client's .env.client (yours) and .env.client.generated (secrets the CLI made).
 load() {
-  local slug="${1:-}"
+  local slug="${1:-}" dir
   [ -n "$slug" ] || die "Which client? Give the slug, e.g. ./agency $CMD acme"
-  CONF="$CLIENTS/$slug.env"
-  [ -f "$CONF" ] || die "No config at clients/$slug.env. Create it with ./agency new <file.env>."
-  set -a; . "$CONF"; set +a
+  dir="$(client_dir "$slug")" || die "No client '$slug': no clients/*/$CONF_NAME has SLUG=$slug. Create it with ./agency new <file.env>."
+  CONF="$dir/$CONF_NAME"; GENF="$dir/$GEN_NAME"
+  set -a; . "$CONF"; [ -f "$GENF" ] && . "$GENF"; set +a
   SLUG="${SLUG:-$slug}"
-  GENF="$CLIENTS/$SLUG.generated.env"
-  [ -f "$GENF" ] && { set -a; . "$GENF"; set +a; }
+  CLIENT_DIR="$dir"
   defaults
 }
+rel() { printf '%s' "${1#"$AGENCY"/}"; }
 
 defaults() {
   : "${CLIENT_NAME:?CLIENT_NAME is missing in the config}"
@@ -71,9 +106,9 @@ defaults() {
 }
 
 # Random secrets shared by the admin app, the storefront, the scheduler and the agents.
-# Made once, kept in clients/<slug>.generated.env, never typed by you.
+# Made once, kept in <client folder>/.env.client.generated, never typed by you.
 secrets() {
-  GENF="$CLIENTS/$SLUG.generated.env"
+  GENF="$CLIENT_DIR/$GEN_NAME"
   [ -f "$GENF" ] || { umask 077; : > "$GENF"; }
   chmod 600 "$GENF"
   local k
@@ -87,14 +122,14 @@ secrets() {
   done
   set -a; . "$GENF"; set +a
 }
-remember() { # remember KEY VALUE → clients/<slug>.generated.env
+remember() { # remember KEY VALUE → <client folder>/.env.client.generated
   local key="$1" value="$2"
   [ "$DRY" = 1 ] && return 0
   grep -v "^$key=" "$GENF" > "$GENF.tmp" || true
   printf '%s=%s\n' "$key" "$value" >> "$GENF.tmp"; mv "$GENF.tmp" "$GENF"; chmod 600 "$GENF"
   export "$key=$value"
 }
-need() { local k; for k in "$@"; do [ -n "${!k:-}" ] || die "Set $k in clients/$SLUG.env first."; done; }
+need() { local k; for k in "$@"; do [ -n "${!k:-}" ] || die "Set $k first: fill it in the guide's form, download, and run ./agency new <file.env> (or edit $(rel "$CONF"))."; done; }
 in_client() { [ -d "$CLIENT_DIR" ] || die "Client folder $CLIENT_DIR does not exist. Run ./agency new first."; cd "$CLIENT_DIR"; }
 upsert_env() { # upsert_env FILE KEY VALUE
   local file="$1" key="$2" value="$3"
@@ -141,26 +176,22 @@ cmd_setup() {
   if command -v hostinger >/dev/null && hostinger vps virtual-machines list --no-input >/dev/null 2>&1; then ok "Hostinger CLI is logged in"
   else run hostinger auth login; fi
   note "Shopify CLI asks you to log in in the browser the first time a Shopify command runs."
-  step "Done. Next: fill in GO-LIVE-CLI.html (or scripts/agency/client.example.env) and run ./agency new <file.env>"
+  step "Done. Next: fill in the form in shopify-one-time.html or shopify-premium.html and run ./agency new <file.env>"
 }
 
 # ── new: create the client and write every input ─────────────────────────────
 cmd_new() {
   local src="${1:-}"
-  [ -n "$src" ] && [ -f "$src" ] || die "Usage: ./agency new <client.env>  (download it from GO-LIVE-CLI.html or copy scripts/agency/client.example.env)"
+  [ -n "$src" ] && [ -f "$src" ] || die "Usage: ./agency new <client.env>  (download it from shopify-one-time.html / shopify-premium.html, or copy scripts/agency/client.example.env)"
   set -a; . "$src"; set +a
   defaults
   [ -n "${INDUSTRY:-}" ] || die "Set INDUSTRY in $src (furniture, print-on-demand, t-shirts, beauty, …)."
   mkdir -p "$CLIENTS"
-  CONF="$CLIENTS/$SLUG.env"
-  if [ "$(cd "$(dirname "$src")" && pwd -P)/$(basename "$src")" != "$CONF" ]; then
-    [ "$DRY" = 1 ] || { cp "$src" "$CONF"; chmod 600 "$CONF"; }
-    ok "saved the config as clients/$SLUG.env (private, gitignored)"
-  fi
-  [ "$DRY" = 1 ] || secrets
+  local existing; existing="$(client_dir "$SLUG")" && CLIENT_DIR="$existing"
+  local src_abs; src_abs="$(cd "$(dirname "$src")" && pwd -P)/$(basename "$src")"
 
   step "1/5 Create the client from the Shopify boilerplate ($TIER plugins only)"
-  if [ -d "$CLIENT_DIR" ]; then ok "already exists: ${CLIENT_DIR#"$AGENCY"/} (re-writing the inputs only)"
+  if [ -d "$CLIENT_DIR" ]; then ok "already exists: $(rel "$CLIENT_DIR") (re-writing the inputs only)"
   else
     if [ "$DRY" = 1 ]; then run "$AGENCY/boilerplate/create-client.sh" shopify "$CLIENT_NAME" "$TIER"
     else
@@ -169,8 +200,18 @@ cmd_new() {
       [ -d "$CLIENT_DIR" ] || die "create-client.sh did not report the client folder."
     fi
   fi
-  remember CLIENT_DIR "$CLIENT_DIR"
-  [ "$DRY" = 1 ] && return 0
+  CONF="$CLIENT_DIR/$CONF_NAME"
+  if [ "$DRY" = 1 ]; then note "would move $src to $(rel "$CONF")"; return 0; fi
+  # The client's env lives in its own folder and nowhere else: move the downloaded file in.
+  if [ "$src_abs" != "$CONF" ]; then
+    cp "$src_abs" "$CONF"; chmod 600 "$CONF"
+    if git -C "$AGENCY" ls-files --error-unmatch "$src_abs" >/dev/null 2>&1; then
+      ok "copied $src to $(rel "$CONF") (left the tracked template in place)"
+    else
+      rm -f "$src_abs"; ok "moved $src to $(rel "$CONF") (private: gitignored in the client repo, never uploaded)"
+    fi
+  fi
+  secrets
   cd "$CLIENT_DIR"
 
   step "2/5 Write the brief, style and reference sites into context/"
@@ -191,26 +232,146 @@ cmd_new() {
 
   step "5/5 Commit the inputs"
   git add -A context && { git diff --cached --quiet || git commit -qm "Add client inputs from the agency config"; } && ok "committed"
-  step "Next: ./agency build $SLUG"
+  step "Done. Next in the guide: ./agency step $SLUG explore"
 }
 
-# ── build: Claude Code builds the store ──────────────────────────────────────
-cmd_build() {
-  load "$@"; in_client
-  local prompt
-  if [ -f context/research/category-conventions.md ] && [ "${2:-}" != --fresh ]; then
-    prompt="Use ecom-resume, read context, and continue the next ready task. Same rules as before: when a stage needs my signed approval, stop and tell me to run ./agency approve $SLUG <concept|design|waiver SITE_ID> from the agency folder. Stop after ecom-verify."
-  else
-    prompt="Read AGENTS.md and .agents/harness/README.md, then build this client's complete Shopify store from context/.
-Inputs: the brief and answers are in context/intake/onboarding.md; the industry and wanted style in context/intake/style.json; every file the client sent is in context/intake/client-files/ (sort logos, fonts, photos and product sheets into context/assets and context/data/products the way the harness expects); reference sites in context/assets/moodboard/references/urls.json.
-Run the ecom skills in order: intake, research, catalog, scope, marketplace, scaffold (verify only), concept, design, assets, admin-model, plan, then test, implement and review per slice, visual-qa, verify.
-Design: in research, first pick the style family from .agents/harness/STYLE-FAMILIES.md (style.json wins, then the brief, then the industry default: furniture is premium, print-on-demand is playful, t-shirts are bold streetwear), then research the top brands of that industry and style and crawl every reference site. All three concepts stay inside that family; the store must look made for this brand, never like the starter.
-Rules: never invent prices, specs, reviews or policies; use only this client's plugin tier (context/plugins.md); answer what you can from research and ask me only the questions in context/questions.md that block the build; show me the three concepts running before building; when a stage needs my signed approval, stop and tell me to run ./agency approve $SLUG <concept|design|waiver SITE_ID> from the agency folder (never sign yourself); commit after each passed stage; use parallel workers for independent slices. Stop after ecom-verify: SEO runs next with ./agency seo $SLUG."
+# ── step: ONE task per Claude Code session ───────────────────────────────────
+# The guide (shopify-one-time.html / shopify-premium.html) lists every task in order, what Claude does in it and
+# how you check the result. Claude never tells you what to do next: it writes a report and stops.
+TASKS_BUILD="explore intake research catalog scope marketplace scaffold concept pick design assets admin-model plan slice review visual-qa verify"
+TASKS_MARKETING="email-profile email-plan email-build whatsapp-plan whatsapp-build"
+
+# task_def TASK → sets T_TITLE, T_WHERE (client|email|whatsapp) and T_BODY; fails for an unknown task.
+task_def() {
+  T_WHERE=client
+  local onboarding="$CLIENT_DIR/context/intake/onboarding.md"
+  case "$1" in
+    explore) T_TITLE="Index the code base"
+      T_BODY="Run ecom-explode: index the source (python3 .agents/harness/cli.py scan), write context/knowledge/ and close the explore checkpoint." ;;
+    intake) T_TITLE="Read the brief and list the open questions"
+      T_BODY="Run ecom-intake on context/intake/ (onboarding.md, style.json and every file in client-files/). Sort the client's files into context/assets/ and context/data/products/ the way the harness expects. Write client-profile.json, requirements.json and intake-coverage.json. Answer every question you can from the inputs yourself; write only the questions that block the build into context/questions.md, each with why it matters and which task it blocks. Close the intake checkpoint." ;;
+    research) T_TITLE="Research the company, the competitors and the style"
+      T_BODY="Run ecom-research. 1) Pick the style family from .agents/harness/STYLE-FAMILIES.md (context/intake/style.json wins, then the brief, then the industry default) and write it as line 1 of context/research/category-conventions.md, with the reason. 2) Research the company: website, socials, marketplaces, reviews and press, each source with its access date, into context/research/company.md. 3) Find at least 5 direct and 3 aspirational competitors (the ones named in intake included) and the top brands of this industry and style family, into context/research/competitors.json. 4) Crawl every reference and competitor site (bun run crawl:references; retry blocked ones with --headed). 5) Write the teardowns, category-conventions.md (Home, Collection, PDP, Cart, each citing at least 2 competitors) and brand-sprint.md with Status: proposed. 6) Run bun run harness:research until it passes. In the report, list every research point with its source URL and date, the style family and why, and any site still blocked with its waiver command from cli.py waiver-subjects." ;;
+    catalog) T_TITLE="Check the product data and plan the import"
+      T_BODY="Run ecom-catalog: normalize and validate the product data in context/data/products/, plan the media and the Shopify import (do not run the import). Missing data becomes a question in context/questions.md, never an invented value. Run bun run harness:content and python3 .agents/harness/cli.py validate-quality --phase catalog. In the report, give the product count, every SKU with a problem and every question you added." ;;
+    scope) T_TITLE="Decide how each requirement is built"
+      T_BODY="Run ecom-scope: classify every requirement (reuse, configure, extend, marketplace, custom, external, unsupported) into context/solution.md, feature-matrix.json and integration-contracts.md. Admin-editable content stays in scope. In the report, list every requirement with its approach, and every deferred or blocked one with the reason." ;;
+    marketplace) T_TITLE="Pick apps and native options"
+      T_BODY="Run ecom-marketplace: for each requirement marked marketplace, pick the cheapest compatible native option or app, with evidence URLs and retrieval dates and Hydrogen/headless support checked separately. Never install or subscribe. In the report, list every paid plan with its exact monthly cost for the owner to approve." ;;
+    scaffold) T_TITLE="Verify the workspace"
+      T_BODY="Run ecom-scaffold in verify-only mode: the client workspace already exists. Check install, build and startup, write context/bootstrap.json and close the scaffold checkpoint. Change nothing else." ;;
+    concept) T_TITLE="Build three design concepts"
+      T_BODY="Run ecom-concept: build three art-directed directions as running code inside the chosen style family, each naming the exemplar it builds on and differing from the others on at least 4 signature axes. Run python3 .agents/harness/cli.py stamp-design and validate-concept (it reports that no direction is selected yet: expected). Do NOT select a direction: the owner picks after this session. In the report, give each direction id, a one-paragraph description, the exemplar, and its preview paths /design-preview?direction=<id>&page=home and &page=pdp." ;;
+    pick) T_TITLE="Record the concept the owner picked"
+      [ -n "${NOTES:-}" ] || die "Say which concept you picked and why, e.g. ./agency step $SLUG pick \"direction-b: warmer, keep the hero from c\""
+      T_BODY="The owner picked a concept direction; their choice and reasons are in the owner notes below. Write selection.direction_id and the owner's rationale into context/design/concept.json, run python3 .agents/harness/cli.py stamp-design, and put the printed concept approval subject in the report. Do not archive the other directions and do not change any design." ;;
+    design) T_TITLE="Turn the picked concept into the store's design"
+      T_BODY="First link context/evidence/concept-approval.json into selection.approval in context/design/concept.json (path and SHA-256), archive the directions that were not picked, and run validate-concept until it passes. Then run ecom-design: promote the picked direction into the real theme (signature layer, tokens, components), write the design record, and run bun run harness:design, bun run harness:readiness, bun run harness:quality:plan and python3 .agents/harness/cli.py stamp-design. Leave /design-preview showing the final design on home, collection, product and cart at mobile and desktop widths. Never approve. In the report, list the signature choices (at least 5) and every readiness blocker." ;;
+    assets) T_TITLE="Make the art-directed images (one job per session)"
+      T_BODY="Run ecom-assets. If context/media/asset-brief.json and the jobs do not exist, prepare them. Then do the NEXT unfinished image job only, asking before you generate. Product page images stay factual: the product's shape and colour unchanged, no text baked in. Run bun run harness:assets. In the report, list the job you did, every job still open, and every slot still empty with its reason." ;;
+    admin-model) T_TITLE="Map every editable value to Shopify admin"
+      T_BODY="Run ecom-admin-model: write context/design/editability.json and admin-model.md so every value the merchant edits has its Shopify admin surface (no local JSON as editable, no free CSS or HTML inputs). Run python3 .agents/harness/cli.py validate-editability-plan until it passes. In the report, list each editable field and where the merchant edits it." ;;
+    plan) T_TITLE="Split the build into slices"
+      T_BODY="Run ecom-plan: write context/tasks.json (every task with id, requirement_ids, depends_on, owned_paths, acceptance_checks) and context/test-plan.md. No requirement may be left without a task. In the report, list every task id with its title, requirements and dependencies, in build order." ;;
+    slice) T_TITLE="Build the next slice (test, then implement)"
+      T_BODY="Run python3 .agents/harness/cli.py resume and take the FIRST ready task in context/state/next-task.json (or the task id in the owner notes). For that one task only: ecom-test (write the failing test and record red evidence), then ecom-implement (make it pass, record the slice phases). Do not review it and do not start another task. Name the report context/runbook/slice-<task id>.md as well as the usual path; list the task id, what was built, the tests, and the tasks still open." ;;
+    review) T_TITLE="Review the slice that was just built"
+      T_BODY="Run ecom-review as an independent reviewer of the task most recently implemented (or the task id in the owner notes): you did not write it. Check the three editability layers, hard-coded client copy and factual product images. Fix P0 and P1 findings or record them as blocking, then record the review phase. In the report, list every finding with its severity and status." ;;
+    visual-qa) T_TITLE="Visual QA against the references"
+      T_BODY="Run ecom-visual-qa: capture, reference diff, visual judge and starter similarity, at most 3 rounds, fixing between rounds. In the report, give each round's scores, the contact sheet paths in context/evidence/quality/contact-sheets/, and every open blocker." ;;
+    verify) T_TITLE="Final verification"
+      T_BODY="Run ecom-verify: bun run harness:readiness --launch, the quality gates for implementation and review, and Lighthouse (lhci autorun --config=packages/verify/lighthouserc.json). Write context/verification.json and acceptance.json. In the report, list every acceptance check with pass or fail, the Lighthouse numbers against the budgets, and anything that blocks launch." ;;
+    fix) T_TITLE="Apply your corrections"
+      [ -n "${NOTES:-}" ] || die "Say what to change, e.g. ./agency step $SLUG fix \"the hero must use the client's own photo\""
+      T_BODY="The owner reviewed the latest stage and wants the changes in the owner notes below. Make exactly those changes, re-run that stage's validator and keep its checkpoint honest (mark it stale or in_progress if its outputs changed). Change nothing else." ;;
+    email-profile) T_WHERE=email; T_TITLE="Email: study the site and write the business profile"
+      T_BODY="Use the ecommerce-email-automation skill for store $SLUG. Run ONLY the stages site, discovery and design (website-analyzer, business-discovery, design-system-extractor), recording each with manifest record. The client brief is $onboarding. Stop at the profile gate: never run manifest approve. In the report, list the facts in business-profile.json with their sources, the brand voice, the colours and fonts, and every fact you could not find." ;;
+    email-plan) T_WHERE=email; T_TITLE="Email: plan the flows"
+      T_BODY="Use the ecommerce-email-automation skill for store $SLUG. Run ONLY the plan stage (email-strategy-planner) and record it. Never invent discounts or claims. Stop at the plan gate: never run manifest approve. In the report, list every flow (welcome, abandoned cart, abandoned checkout, browse abandonment, post-purchase, win-back and any other) with its trigger, emails, timing and any offer." ;;
+    email-build) T_WHERE=email; T_TITLE="Email: write and build every email"
+      T_BODY="Use the ecommerce-email-automation skill for store $SLUG. Run ONLY the stages workflows, copy, templates, audit and workbook, recording each, in the brand's voice from business-profile.json. Never invent discounts or claims. Build the previews. Stop at the release gate: never run manifest approve. In the report, list every email (flow, subject, preview path under outputs/$SLUG/previews/), the audit findings, and the workbook path." ;;
+    whatsapp-plan) T_WHERE=whatsapp; T_TITLE="WhatsApp: study the business and plan the support bot"
+      T_BODY="Use the whatsapp-automation skill for client $SLUG. If outputs/$SLUG/brief.md is still the template, fill it from $onboarding. Run ONLY the discovery and plan stages, recording each. Never invent policies, hours or facts. In the report, list the facts with sources, the menus and intents planned, the handoff rules, and every fact still missing." ;;
+    whatsapp-build) T_WHERE=whatsapp; T_TITLE="WhatsApp: build, validate and simulate the chatbot"
+      T_BODY="Use the whatsapp-automation skill for client $SLUG. Run ONLY the stages workflow, copy, contract and scenarios, recording each, then node kit/cli.mjs validate --client $SLUG and simulate --client $SLUG, and write reports/completion-report.md. Do not export and do not record a review. In the report, list every flow, the validation and simulation results, and the transcript paths." ;;
+    *) return 1 ;;
+  esac
+}
+
+cmd_step() {
+  local slug="${1:-}" task="${2:-}"
+  load "$slug"; in_client
+  if [ "$#" -ge 2 ]; then shift 2; else shift "$#"; fi
+  NOTES="$*"
+  if [ -z "$task" ]; then
+    step "Tasks, in order (the guide explains each one)"
+    note "build:     $TASKS_BUILD"
+    [ "$TIER" = one-time ] && note "marketing: $TASKS_MARKETING"
+    note "any time:  fix \"what to change\""
+    return 0
   fi
-  step "Opening Claude Code in ${CLIENT_DIR#"$AGENCY"/}"
-  note "Preview while it works: cd ${CLIENT_DIR#"$AGENCY"/}/apps/storefront && bun run dev  →  http://localhost:3000"
-  if [ "$DRY" = 1 ]; then printf '  $ claude %q\n' "$prompt"; return 0; fi
-  exec claude "$prompt"
+  case "$task" in email-*|whatsapp-*) [ "$TIER" = one-time ] || die "$task is for one-time clients only: premium clients build marketing on the server." ;; esac
+  task_def "$task" || die "Unknown task '$task'. Run ./agency step $SLUG to list them."
+  local report="context/runbook/$task.md" dir="$CLIENT_DIR"
+  [ "$T_WHERE" = email ] && dir="$AGENCY/agents/email_agent"
+  [ "$T_WHERE" = whatsapp ] && dir="$AGENCY/agents/whatsapp_agent"
+  local prompt="You are running ONE task of the agency workflow for $CLIENT_NAME ($SLUG, $TIER plugin tier, Shopify).
+Task: $task: $T_TITLE.
+$( [ "$T_WHERE" = client ] && echo "Start with ecom-resume to load the state. " )Then do only this task:
+$T_BODY
+
+Rules:
+- Do this task only. Do not start any other stage, even when it is ready.
+- Never invent prices, specs, reviews, discounts or policies. Use only this client's plugin tier (context/plugins.md).
+- Never sign, write or edit an approval record. Do not commit: the agency CLI commits when you exit.
+- If you need something only the owner can decide, ask in this session; if they are not here, add it to $CLIENT_DIR/context/questions.md (what, why, which task it blocks) and stop.
+- When finished, write $CLIENT_DIR/$report with these sections: What I did; Research and sources (every point with its URL or file and date); Files created or changed; Checks run (command, pass or fail); Open questions and blockers.
+- Then reply with exactly one line: Task $task finished. Report: $report. Type /exit.
+- Do not tell the owner what to do next. They follow their guide.$( [ -n "$NOTES" ] && printf '\n\nOwner notes for this run:\n%s' "$NOTES" )"
+
+  step "Task $task: $T_TITLE"
+  note "Claude Code opens in $(rel "$dir"). When it prints \"Task $task finished\", type /exit."
+  if [ "$DRY" = 1 ]; then printf '  $ (cd %s && claude %q)\n' "$(rel "$dir")" "$prompt"; return 0; fi
+  mkdir -p "$CLIENT_DIR/context/runbook"
+  (cd "$dir" && claude "$prompt") || warn "Claude Code exited with an error"
+
+  cd "$CLIENT_DIR"
+  if [ "$T_WHERE" = client ]; then git add -A; else git add context/runbook context/questions.md 2>/dev/null || true; fi
+  if git diff --cached --quiet; then note "nothing changed in the client repo"
+  else git commit -qm "agency step $task: $T_TITLE" && ok "committed: agency step $task"; fi
+  if [ -f "$report" ]; then ok "report: $(rel "$CLIENT_DIR/$report")"
+  else warn "Claude wrote no report at $report: the session may have stopped early. Re-run the same command to continue."; fi
+  step "Now check the result: the guide lists what to open for '$task'."
+}
+
+# ── status: where this client is ─────────────────────────────────────────────
+cmd_status() {
+  load "$@"; in_client
+  step "Harness stages"
+  python3 .agents/harness/cli.py resume >/dev/null 2>&1 || true
+  python3 - <<'PY' || true
+import json, pathlib
+st = pathlib.Path('context/state/next-task.json')
+try:
+    d = json.loads(st.read_text())
+except Exception:
+    raise SystemExit('  no harness state yet')
+print('  next stage:  ', d.get('next_stage') or 'none (all passed)')
+for t in d.get('ready_tasks') or []:
+    print('  ready slice: ', t.get('id', t) if isinstance(t, dict) else t, '-', (t.get('title') or '') if isinstance(t, dict) else '')
+PY
+  step "Reports written so far (context/runbook/)"
+  if [ -n "$(ls -A context/runbook 2>/dev/null)" ]; then ls -1t context/runbook | sed 's/^/  /'; else note "none yet"; fi
+  if [ -s context/questions.md ]; then step "Open questions: $(rel "$CLIENT_DIR")/context/questions.md"; fi
+}
+
+# ── preview: the storefront on your Mac ──────────────────────────────────────
+cmd_preview() {
+  load "$@"; in_client
+  step "Storefront dev server (open the URL it prints, then /design-preview). Ctrl-C to stop."
+  cd apps/storefront
+  if [ "$DRY" = 1 ]; then run bun run dev; return 0; fi
+  exec bun run dev
 }
 
 # ── approve: your signature on a harness gate ────────────────────────────────
@@ -222,7 +383,7 @@ cmd_approve() {
     concept)
       local subject
       subject="$(python3 "$cli" stamp-design --dry-run | python3 -c 'import json,sys; print(json.load(sys.stdin).get("concept_approval_subject",""))')"
-      [ -n "$subject" ] || die "No concept to approve yet (context/design has no concept record). Let Claude finish ecom-concept first."
+      [ -n "$subject" ] || die "No concept to approve yet (context/design has no concept record). Run ./agency step $SLUG pick first."
       run python3 "$cli" approve --reviewer "$APPROVER" --key "$APPROVER_KEY" --subject-hash "$subject" --out context/evidence/concept-approval.json ;;
     design) run python3 "$cli" approve --design --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;
     seo)    run python3 "$cli" approve --seo-waiver --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;
@@ -231,91 +392,113 @@ cmd_approve() {
     *) step "Waiting for your signature"; python3 "$cli" waiver-subjects || true
        note "Usage: ./agency approve $SLUG concept | design | waiver <site-id> | seo"; return 0 ;;
   esac
-  ok "signed. Tell Claude: \"approved, continue\""
+  ok "signed. Continue with the next step in the guide."
 }
 
-# ── seo: audit, fix, verify ──────────────────────────────────────────────────
+# ── seo: audit → (you review) → fix → (you review) → keep or discard ─────────
 cmd_seo() {
-  load "$@"; in_client
+  load "${1:-}"; in_client
+  local what="${2:-}" live=0 a
+  for a in "${@:3}"; do [ "$a" = --live ] && live=1; done
+  [ "$what" = --live ] && { what=audit; live=1; }
   command -v seo-agents >/dev/null || die "seo-agents is not installed. Run ./agency setup."
-  local seo_env="$HOME/.config/seo-agents/.env"
-  if [ -n "${DATAFORSEO_LOGIN:-}" ] && ! grep -qs '^DATAFORSEO_LOGIN=' "$seo_env"; then
-    [ "$DRY" = 1 ] || { mkdir -p "$(dirname "$seo_env")"; printf 'DATAFORSEO_LOGIN=%s\nDATAFORSEO_PASSWORD=%s\n' "$DATAFORSEO_LOGIN" "${DATAFORSEO_PASSWORD:-}" >> "$seo_env"; chmod 600 "$seo_env"; }
-    ok "DataForSEO keys saved for the SEO agent"
-  fi
-  local site=()
-  [ "${2:-}" = --live ] && site=(--site-url "https://$STORE_DOMAIN")
-
-  step "1/4 Save your work so the SEO changes stay separate"
-  if [ -n "$(git status --porcelain)" ]; then run git add -A; run git commit -qm "Checkpoint before SEO"; fi
-  local base; base="$(git rev-parse --abbrev-ref HEAD)"
-
-  step "2/4 Audit (Claude answers the agent's questions)"
-  local code=0; run seo-agents local . --llm claude_cli --build --render ${site[@]+"${site[@]}"} --json >/dev/null || code=$?
-  [ "$code" = 0 ] || [ "$code" = 3 ] || die "seo-agents audit failed (exit $code)."
-  [ "$code" = 3 ] && warn "some model tasks are still open in context/seo/tasks/ (seo-agents tasks list .)"
-  [ "$DRY" = 1 ] || sed -n '1,40p' context/seo/summary.md 2>/dev/null || true
-
-  step "3/4 Apply the fixes on a new seo/ branch"
-  run seo-agents fix . --dry-run
-  confirm "Apply these fixes?" || { note "Stopped. Report: context/seo/report.md"; return 0; }
-  code=0; run seo-agents fix . || code=$?
-  [ "$code" = 0 ] || [ "$code" = 4 ] || die "seo-agents fix failed (exit $code)."
-  [ "$code" = 4 ] && warn "some fixes could not be applied; they are listed in context/seo/report.md"
-  run git diff --stat
-
-  step "4/4 Re-audit, record which fixes worked, keep the changes"
-  run seo-agents local . --llm claude_cli ${site[@]+"${site[@]}"} --json >/dev/null || true
-  run seo-agents verdict --from-fix-run latest --root . || true
-  if confirm "Keep the SEO changes (commit and merge into $base)?"; then
-    local branch; branch="$(git rev-parse --abbrev-ref HEAD)"
-    run git add -A; run git commit -qm "SEO fixes"
-    if [ "$branch" != "$base" ]; then run git checkout -q "$base"; run git merge -q --no-ff "$branch" -m "Merge $branch"; fi
-    run python3 .agents/harness/cli.py validate-seo || warn "the SEO gate still reports issues: context/seo/report.md"
-  fi
-  if ls context/seo/admin-migration/*.md >/dev/null 2>&1; then
-    browser "Some SEO values live in Shopify admin, not in code. Enter the ones listed in ${CLIENT_DIR#"$AGENCY"/}/context/seo/admin-migration/" \
-            "Products / Collections → Search engine listing; Online Store → Navigation → URL redirects"
-  fi
-  step "Next: ./agency marketing $SLUG (one-time tier), then ./agency shopify $SLUG"
+  # DataForSEO keys come from this client's .env.client (exported by load); an empty value would hide
+  # the SEO agent's own fallback, so drop it.
+  [ -n "${DATAFORSEO_LOGIN:-}" ] || unset DATAFORSEO_LOGIN DATAFORSEO_PASSWORD
+  local site=(); [ "$live" = 1 ] && site=(--site-url "https://$STORE_DOMAIN")
+  case "$what" in
+    audit)
+      step "SEO audit (Claude answers the agent's questions; nothing in the code changes)"
+      if [ -n "$(git status --porcelain)" ]; then run git add -A; run git commit -qm "Checkpoint before SEO"; fi
+      remember SEO_BASE "$(git rev-parse --abbrev-ref HEAD)"
+      local code=0; run seo-agents local . --llm claude_cli --build --render ${site[@]+"${site[@]}"} --json >/dev/null || code=$?
+      [ "$code" = 0 ] || [ "$code" = 3 ] || die "seo-agents audit failed (exit $code)."
+      [ "$code" = 3 ] && warn "some model tasks are still open: seo-agents tasks list ."
+      run seo-agents fix . --dry-run || true
+      ok "summary: $(rel "$CLIENT_DIR")/context/seo/summary.md · full report: context/seo/report.md"
+      step "Now check the audit (guide: SEO audit), then: ./agency seo $SLUG fix" ;;
+    fix)
+      step "Apply the SEO fixes on a new seo/ branch"
+      local code=0; run seo-agents fix . || code=$?
+      [ "$code" = 0 ] || [ "$code" = 4 ] || die "seo-agents fix failed (exit $code)."
+      [ "$code" = 4 ] && warn "some fixes could not be applied; they are listed in context/seo/report.md"
+      run git diff --stat
+      step "Now check the changes (guide: SEO fixes), then: ./agency seo $SLUG keep   (or: discard)" ;;
+    keep)
+      local base="${SEO_BASE:-main}" branch; branch="$(git rev-parse --abbrev-ref HEAD)"
+      step "Re-audit, record which fixes worked, merge into $base"
+      run seo-agents local . --llm claude_cli ${site[@]+"${site[@]}"} --json >/dev/null || true
+      run seo-agents verdict --from-fix-run latest --root . || true
+      run git add -A; run git commit -qm "SEO fixes" || true
+      if [ "$branch" != "$base" ]; then run git checkout -q "$base"; run git merge -q --no-ff "$branch" -m "Merge $branch"; fi
+      run python3 .agents/harness/cli.py validate-seo || warn "the SEO gate still reports issues: context/seo/report.md"
+      if ls context/seo/admin-migration/*.md >/dev/null 2>&1; then
+        browser "Some SEO values live in Shopify admin, not in code. Enter the ones listed in $(rel "$CLIENT_DIR")/context/seo/admin-migration/" \
+                "Products / Collections → Search engine listing; Online Store → Navigation → URL redirects"
+      fi
+      ok "kept" ;;
+    discard)
+      local base="${SEO_BASE:-main}" branch; branch="$(git rev-parse --abbrev-ref HEAD)"
+      [ "$branch" != "$base" ] || die "You are on $base: there is no seo/ branch to discard."
+      confirm "Throw away every change on $branch and go back to $base?" || return 0
+      run git checkout -q -f "$base"; run git branch -q -D "$branch"
+      ok "discarded; untracked files the fix created (if any): $(git status --porcelain | wc -l | tr -d ' ')" ;;
+    *) die "Usage: ./agency seo $SLUG audit [--live] | fix | keep [--live] | discard" ;;
+  esac
 }
 
-# ── marketing: email + WhatsApp content (one-time tier) ──────────────────────
+# ── marketing: email + WhatsApp packages (one-time tier) ─────────────────────
+# The Claude sessions are ./agency step tasks (email-profile, email-plan, email-build, whatsapp-plan,
+# whatsapp-build). These are the plain CLI parts around them: setup, your approvals, export.
 cmd_marketing() {
-  load "$@"
+  load "${1:-}"
+  local what="${2:-}"
   if [ "$TIER" = premium ]; then
     ok "Premium clients need no offline content: Email, WhatsApp and Pinterest Premium build journeys, replies and pins on the server."
-    step "Next: ./agency shopify $SLUG"; return 0
+    return 0
   fi
-  local url="https://$STORE_DOMAIN" pk="$CLIENT_DIR/agent-packages"
-  [ -n "${2:-}" ] && url="$2"
-  local onboarding="$CLIENT_DIR/context/intake/onboarding.md"
-
-  step "1/2 Email flows (welcome, abandoned cart, browse, post-purchase, win-back)"
-  cd "$AGENCY/agents/email_agent"
-  [ -d kit/node_modules ] || run bash -c "cd kit && npm ci"
-  run node kit/cli.mjs setup --check >/dev/null 2>&1 || run node kit/cli.mjs setup
-  [ -d "outputs/$SLUG" ] || run node kit/cli.mjs init "$SLUG" --url "$url"
-  run node kit/cli.mjs snapshot --store "$SLUG" --url "$url" || warn "snapshot failed: is $url reachable? Pass the Oxygen preview URL: ./agency marketing $SLUG https://…"
-  note "Claude Code opens. When it says the bundle is exported, type /exit to continue."
-  run claude "Use the ecommerce-email-automation skill for store $SLUG. Read the client brief at $onboarding. Build the full automation set (welcome, abandoned cart, browse abandonment, post-purchase, win-back) in the brand's voice, validate every stage, and export the plugin bundle. Never invent discounts or claims."
-  run node kit/cli.mjs validate runtime --store "$SLUG"
-  run node kit/cli.mjs export-plugin --store "$SLUG" --only-passing
-  run mkdir -p "$pk/email"; run cp "outputs/$SLUG/export/agency-email-bundle.json" "$pk/email/$SLUG.bundle.json"
-
-  step "2/2 WhatsApp support chatbot"
-  cd "$AGENCY/agents/whatsapp_agent"
-  run node kit/cli.mjs setup --check >/dev/null 2>&1 || run node kit/cli.mjs setup
-  [ -d "outputs/$SLUG" ] || run node kit/cli.mjs init "$SLUG"
-  note "Claude Code opens. When it says the flow is validated and simulated, type /exit to continue."
-  run claude "Build the WhatsApp support chatbot for client $SLUG from outputs/$SLUG/brief.md and $onboarding: menus, order status, FAQs, human handoff, STOP/START handling and approved templates. Validate and simulate it."
-  run node kit/cli.mjs validate --client "$SLUG"
-  run node kit/cli.mjs simulate --client "$SLUG"
-  run node kit/cli.mjs export --client "$SLUG" --target shopify || warn "export refused (an identical export already exists); using the newest one"
-  local bundle; bundle="$(ls -t outputs/"$SLUG"/handoff/shopify/*/whatsapp-runtime-bundle.json 2>/dev/null | head -1 || true)"
-  if [ -n "$bundle" ]; then run mkdir -p "$pk/whatsapp"; run cp "$bundle" "$pk/whatsapp/$SLUG.bundle.json"; fi
-  ok "bundles are in ${pk#"$AGENCY"/}/ — the client imports them in the app's Agent packages page (./agency server prints where)"
-  step "Next: ./agency shopify $SLUG"
+  local pk="$CLIENT_DIR/agent-packages" kit=(node kit/cli.mjs)
+  case "$what" in
+    email-setup)
+      local url="${3:-https://$STORE_DOMAIN}"
+      cd "$AGENCY/agents/email_agent"
+      [ -d kit/node_modules ] || run bash -c "cd kit && npm ci"
+      run "${kit[@]}" setup --check >/dev/null 2>&1 || run "${kit[@]}" setup
+      [ -d "outputs/$SLUG" ] || run "${kit[@]}" init "$SLUG" --url "https://$STORE_DOMAIN"
+      run "${kit[@]}" snapshot --store "$SLUG" --url "$url" || die "snapshot of $url failed. Store not public yet? Run ./agency preview $SLUG in a second terminal and pass its URL: ./agency marketing $SLUG email-setup http://localhost:3000"
+      ok "site captured into agents/email_agent/outputs/$SLUG/site/" ;;
+    email-approve)
+      local gate="${3:-}"
+      case "$gate" in profile|plan|release) ;; *) die "Usage: ./agency marketing $SLUG email-approve profile|plan|release" ;; esac
+      cd "$AGENCY/agents/email_agent"
+      run "${kit[@]}" manifest approve --store "$SLUG" --gate "$gate" --by "$APPROVER"
+      ok "email $gate gate approved" ;;
+    email-export)
+      cd "$AGENCY/agents/email_agent"
+      run "${kit[@]}" validate runtime --store "$SLUG"
+      run "${kit[@]}" export-plugin --store "$SLUG" --only-passing
+      run mkdir -p "$pk/email"; run cp "outputs/$SLUG/export/agency-email-bundle.json" "$pk/email/$SLUG.bundle.json"
+      ok "email bundle: $(rel "$pk")/email/$SLUG.bundle.json" ;;
+    whatsapp-setup)
+      cd "$AGENCY/agents/whatsapp_agent"
+      run "${kit[@]}" setup --check >/dev/null 2>&1 || run "${kit[@]}" setup
+      [ -d "outputs/$SLUG" ] || run "${kit[@]}" init "$SLUG"
+      ok "WhatsApp workspace: agents/whatsapp_agent/outputs/$SLUG/" ;;
+    whatsapp-approve)
+      cd "$AGENCY/agents/whatsapp_agent"
+      run "${kit[@]}" review --client "$SLUG" --by "$APPROVER"
+      ok "WhatsApp design review recorded" ;;
+    whatsapp-export)
+      cd "$AGENCY/agents/whatsapp_agent"
+      run "${kit[@]}" validate --client "$SLUG"
+      run "${kit[@]}" simulate --client "$SLUG"
+      run "${kit[@]}" export --client "$SLUG" --target shopify || warn "export refused (an identical export already exists); using the newest one"
+      local bundle; bundle="$(ls -t outputs/"$SLUG"/handoff/shopify/*/whatsapp-runtime-bundle.json 2>/dev/null | head -1 || true)"
+      [ -n "$bundle" ] || [ "$DRY" = 1 ] || die "no WhatsApp bundle found under outputs/$SLUG/handoff/shopify/"
+      run mkdir -p "$pk/whatsapp"; run cp "$bundle" "$pk/whatsapp/$SLUG.bundle.json"
+      ok "WhatsApp bundle: $(rel "$pk")/whatsapp/$SLUG.bundle.json" ;;
+    *) die "Usage: ./agency marketing $SLUG email-setup [url] | email-approve <gate> | email-export | whatsapp-setup | whatsapp-approve | whatsapp-export" ;;
+  esac
 }
 
 # ── shopify: app + storefront on Shopify ─────────────────────────────────────
@@ -359,7 +542,7 @@ cmd_shopify() {
     (cd apps/storefront && run shopify hydrogen deploy --env production --force --assets-dir dist/client --worker-dir dist/server)
   fi
   ok "the CLI printed the deployment URL above: open it and click through product → cart → checkout"
-  step "Next: ./agency server $SLUG"
+  step "Done. Continue with the guide."
 }
 
 # ── server: Hostinger VPS (admin app + agents) and the app push ──────────────
@@ -402,9 +585,9 @@ cmd_server() {
       -d "{\"endpoint\":\"$endpoint\",\"events\":[\"email.sent\",\"email.delivered\",\"email.delivery_delayed\",\"email.opened\",\"email.clicked\",\"email.bounced\",\"email.complained\",\"email.failed\"]}" \
       | python3 -c 'import json,sys; print(json.load(sys.stdin).get("signing_secret",""))' || true)"
     if [ -n "$whsec" ]; then remember RESEND_WEBHOOK_SECRET "$whsec"; ok "Resend delivery webhook created"
-    else warn "could not create the Resend webhook; create it in resend.com → Webhooks → $endpoint and put its secret in clients/$SLUG.env as RESEND_WEBHOOK_SECRET"; fi
+    else warn "could not create the Resend webhook; create it in resend.com → Webhooks → $endpoint and put its secret in $(rel "$CONF") as RESEND_WEBHOOK_SECRET"; fi
   fi
-  local bundle="$CLIENTS/.deploy/$SLUG"
+  local bundle="$CLIENT_DIR/.env.deploy"   # secrets: stays in the client folder, skipped by git and by the app rsync
   rm -rf "$bundle"; python3 "$GEN" deploy "$bundle"
 
   step "4/6 Copy the app, the agents and the server files"
@@ -437,13 +620,13 @@ cmd_server() {
           "In the store: Apps → $CLIENT_NAME → Plugins → Add each of the three $TIER plugins"
   if [ "$TIER" = one-time ]; then
     browser "Apps → $CLIENT_NAME → Agent packages: upload the bundles in ${CLIENT_DIR#"$AGENCY"/}/agent-packages/ (email, then WhatsApp), review, Publish, Activate" \
-            "Inbox & connection (/app/whatsapp-inbox): App ID ${META_APP_ID:-…}, WABA ${WABA_ID:-…}, phone ID ${PHONE_NUMBER_ID:-…}, API v27.0, token and app secret from clients/$SLUG.env → Save → Verify → Subscribe app" \
+            "Inbox & connection (/app/whatsapp-inbox): App ID ${META_APP_ID:-…}, WABA ${WABA_ID:-…}, phone ID ${PHONE_NUMBER_ID:-…}, API v27.0, token and app secret from $(rel "$CONF") → Save → Verify → Subscribe app" \
             "Setup → Pinterest → Authorize Pinterest (register https://$APP_DOMAIN/pinterest/oauth/callback in your Pinterest app first) → Check token health"
   else
-    browser "Inbox & connection (/app/whatsapp-inbox): App ID ${META_APP_ID:-…}, WABA ${WABA_ID:-…}, phone ID ${PHONE_NUMBER_ID:-…}, API v27.0, token and app secret from clients/$SLUG.env → Save → Verify → Subscribe app → turn Sending on" \
+    browser "Inbox & connection (/app/whatsapp-inbox): App ID ${META_APP_ID:-…}, WABA ${WABA_ID:-…}, phone ID ${PHONE_NUMBER_ID:-…}, API v27.0, token and app secret from $(rel "$CONF") → Save → Verify → Subscribe app → turn Sending on" \
             "Pinterest Premium (/app/pinterest-agent-premium): load the catalog, pick boards, run a review"
   fi
-  step "Next: ./agency live $SLUG"
+  step "Done. Continue with the guide."
 }
 
 # ── live: the client's domain on Shopify ─────────────────────────────────────
@@ -490,20 +673,27 @@ cmd_check() {
 
 usage() {
   cat <<EOF
-${b}agency${r} — build a client store, run SEO and marketing, deploy on Shopify + Hostinger.
+${b}agency${r} — build a client's Shopify store one task at a time, then SEO, marketing and go-live.
+The guide lists every step in order: shopify-one-time.html or shopify-premium.html.
 
-  ./agency setup                   once per Mac: tools, keys, logins
-  ./agency new <client.env>        create the client and write every input (brief, style, references, files)
-  ./agency build <slug>            Claude Code researches, shows 3 concepts, designs and builds the store
-  ./agency approve <slug> <what>   sign a gate Claude asks for: concept | design | waiver <site> | seo
-  ./agency seo <slug> [--live]     audit, fix on a branch, re-audit, keep the changes
-  ./agency marketing <slug> [url]  one-time tier: email flows + WhatsApp chatbot bundles
-  ./agency shopify <slug> [--preview]  link the app and storefront, deploy the storefront to Oxygen
-  ./agency server <slug>           VPS: DNS, admin app, agents, HTTPS, scheduler; push the app to Shopify
-  ./agency live <slug>             point the domain at Shopify and open the store
-  ./agency check <slug>            health of every domain and container
+  ./agency setup                        once per Mac: tools, keys, logins
+  ./agency new <client.env>             create the client; the env moves into clients/<name>-shopify/.env.client
+  ./agency step <slug> <task> ["notes"] ONE Claude Code session for ONE task, then a report in context/runbook/
+                                        tasks: $TASKS_BUILD
+                                        one-time marketing: $TASKS_MARKETING
+                                        any time: fix "what to change"
+  ./agency status <slug>                next harness stage, ready slices, reports so far
+  ./agency preview <slug>               the storefront on your Mac (concepts and design at /design-preview)
+  ./agency approve <slug> <what>        sign a gate: concept | design | waiver <site> | seo
+  ./agency seo <slug> audit|fix|keep|discard [--live]
+  ./agency marketing <slug> email-setup [url] | email-approve <gate> | email-export
+                            whatsapp-setup | whatsapp-approve | whatsapp-export     (one-time tier)
+  ./agency shopify <slug> [--preview]   link the app and storefront, deploy the storefront to Oxygen
+  ./agency server <slug>                VPS: DNS, admin app, agents, HTTPS, scheduler; push the app to Shopify
+  ./agency live <slug>                  point the domain at Shopify and open the store
+  ./agency check <slug>                 health of every domain and container
 
-Add --dry-run to any command to see what it would do. Guide: GO-LIVE-CLI.html
+Add --dry-run to any command to see what it would do.
 EOF
 }
 
@@ -515,7 +705,10 @@ CMD="${1:-help}"; shift || true
 case "$CMD" in
   setup) cmd_setup ;;
   new) cmd_new "$@" ;;
-  build) cmd_build "$@" ;;
+  step) cmd_step "$@" ;;
+  status) cmd_status "$@" ;;
+  preview) cmd_preview "$@" ;;
+  build) die "build is now one task per session: ./agency step <slug> <task>. Run ./agency status <slug> to see where you are." ;;
   approve) cmd_approve "$@" ;;
   seo) cmd_seo "$@" ;;
   marketing) cmd_marketing "$@" ;;
