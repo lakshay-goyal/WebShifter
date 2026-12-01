@@ -52,3 +52,8 @@ context/state/inventory.lock
 
 # Lighthouse CI scratch output (reports are copied to context/evidence/quality/lighthouse)
 .lighthouseci/
+
+# Agency client config: written by ./agency new straight into this repo, never committed
+/.env.client
+/.env.client.generated
+/.env.deploy/

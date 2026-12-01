@@ -1,4 +1,4 @@
-"""Tests for the Shopify guides and the CLI's per-client env layout.  Run: python3 -m unittest discover -s scripts/agency"""
+"""Tests for the four client guides and the CLI's per-client env layout.  Run: python3 -m unittest discover -s scripts/agency"""
 import os
 import re
 import subprocess
@@ -26,33 +26,49 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(guide.main(['--check']), 0, 'run python3 scripts/agency/guide.py')
 
     def test_every_step_command_exists_in_the_cli(self):
-        for tier, html in ((t, guide.render(t)) for t in guide.TIERS):
+        for (platform, tier), html in ((g, guide.render(*g)) for g in guide.GUIDES):
             for task in re.findall(r'\./agency step \{\{SLUG\}\} ([a-z-]+)', html):
-                self.assertIn(task, BUILD + MARKETING + ['fix'], f'{tier}: unknown task {task}')
+                self.assertIn(task, BUILD + MARKETING + ['fix'], f'{platform}-{tier}: unknown task {task}')
 
     def test_every_cli_task_is_in_the_guide(self):
-        for tier in guide.TIERS:
-            html = guide.render(tier)
+        for platform, tier in guide.GUIDES:
+            html = guide.render(platform, tier)
             shown = set(re.findall(r'\./agency step \{\{SLUG\}\} ([a-z-]+)', html))
             wanted = set(BUILD) | (set(MARKETING) if tier == 'one-time' else set())
-            self.assertEqual(wanted - shown, set(), f'{tier} guide is missing steps')
+            self.assertEqual(wanted - shown, set(), f'{platform}-{tier} guide is missing steps')
 
     def test_premium_has_no_one_time_marketing(self):
-        html = guide.render('premium')
-        self.assertNotRegex(html, r'agency (step \{\{SLUG\}\} (email|whatsapp)-|marketing )')
-        self.assertNotIn('Agent packages', html)
-        self.assertIn('PINTEREST_ACCESS_TOKEN', html)
-        one = guide.render('one-time')
-        self.assertNotIn('id="SHOPIFY_ADMIN_TOKEN"', one)
-        self.assertIn("const TIER = 'one-time'", one)
+        for platform in guide.PLATFORMS:
+            html = guide.render(platform, 'premium')
+            self.assertNotRegex(html, r'agency (step \{\{SLUG\}\} (email|whatsapp)-|marketing )', platform)
+            self.assertNotIn('Agent packages', html)
+            self.assertNotIn('Agency Agents → Packages', html)
+            self.assertIn('PINTEREST_ACCESS_TOKEN', html)
+            one = guide.render(platform, 'one-time')
+            self.assertNotIn('id="SHOPIFY_ADMIN_TOKEN"', one)
+            self.assertIn("const TIER = 'one-time'", one)
 
     def test_form_keys_match_the_example_config(self):
         example = re.findall(r'^([A-Z_]+)=', (HERE / 'client.example.env').read_text(), re.M)
-        html = guide.render('premium')
-        keys = re.findall(r"'([A-Z_]+)'", re.search(r'const KEYS = \[(.*?)\];', html).group(1))
-        self.assertEqual(keys, example)
-        for field in re.findall(r'<(?:input|select|textarea) id="([A-Z_]+)"', html):
-            self.assertIn(field, keys)
+        for platform in guide.PLATFORMS:
+            html = guide.render(platform, 'premium')
+            keys = re.findall(r"'([A-Z_]+)'", re.search(r'const KEYS = \[(.*?)\];', html).group(1))
+            self.assertEqual(keys, [k for k in example if k not in guide.NOT_ON[platform]], platform)
+            self.assertIn('PLATFORM', keys)
+            for field in re.findall(r'<(?:input|select|textarea) id="([A-Z_]+)"', html):
+                self.assertIn(field, keys, platform)
+
+    def test_wordpress_guides_stay_on_wordpress(self):
+        for tier in guide.TIERS:
+            html = guide.render('wordpress', tier)
+            self.assertIn("PLATFORM = 'wordpress'", html)
+            self.assertIn('WordPress · ', html)
+            # The Shopify-only commands never appear in a WordPress guide.
+            self.assertNotRegex(html, r'\./agency (shopify|server|live) ')
+            self.assertNotIn('Shopify admin', html)
+            self.assertNotIn('Hydrogen', html)
+            self.assertIn(f'href="shopify-{tier}.html"', html)
+        self.assertIn('href="wordpress-one-time.html"', guide.render('shopify', 'one-time'))
 
 
 class ClientEnvTest(unittest.TestCase):
@@ -100,6 +116,56 @@ class ClientEnvTest(unittest.TestCase):
             self.assertNotEqual(self.run_cli(Path(tmp), 'step', 'acme', 'email-plan', '--dry-run').returncode, 0)
             self.assertNotEqual(self.run_cli(Path(tmp), 'step', 'acme', 'pick', '--dry-run').returncode, 0)
 
+    def test_new_reads_the_config_from_stdin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            e = {**os.environ, 'AGENCY_CLIENTS_DIR_OVERRIDE': tmp}
+            cfg = "CLIENT_NAME='Acme Furniture'\nSLUG=acme\nTIER=one-time\nINDUSTRY=furniture\nBRIEF='two\nlines'\n"
+            r = subprocess.run([str(CLI), 'new', '--dry-run'], input=cfg, capture_output=True, text=True, env=e)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('acme-furniture-shopify/.env.client', r.stdout)
+            bad = subprocess.run([str(CLI), 'new', '--dry-run'], input='hello', capture_output=True, text=True, env=e)
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn('not a client config', bad.stderr)
+
+    def test_boilerplate_gitignore_hides_the_client_env(self):
+        for platform in ('shopify', 'wordpress'):
+            gitignore = (ROOT / 'boilerplate' / f'{platform}-boilerplate' / '.gitignore').read_text()
+            with tempfile.TemporaryDirectory() as tmp:
+                subprocess.run(['git', 'init', '-q', tmp], check=True)
+                Path(tmp, '.gitignore').write_text(gitignore)
+                for path in ('.env.client', '.env.client.generated', '.env.deploy/admin.env'):
+                    r = subprocess.run(['git', '-C', tmp, 'check-ignore', '-q', path])
+                    self.assertEqual(r.returncode, 0, f'{path} is not ignored by the {platform} boilerplate')
+            for line in ('/.env.client', '/.env.client.generated', '/.env.deploy/'):
+                self.assertIn(line, gitignore.splitlines(), platform)
+
+    def test_wordpress_client_runs_the_build_steps_but_not_the_shopify_commands(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / 'acme-wordpress'
+            folder.mkdir()
+            (folder / '.env.client').write_text("CLIENT_NAME=Acme\nSLUG=acme\nPLATFORM=wordpress\nTIER=one-time\nSTORE_DOMAIN=acme.com\n")
+            r = self.run_cli(Path(tmp), 'step', 'acme', 'admin-model', '--dry-run')
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('WordPress', r.stdout)
+            self.assertIn('WordPress admin', r.stdout)
+            self.assertNotIn('Shopify', r.stdout)
+            self.assertEqual(self.run_cli(Path(tmp), 'step', 'acme', 'email-plan', '--dry-run').returncode, 0)
+            for cmd in ('shopify', 'server', 'live'):
+                r = self.run_cli(Path(tmp), cmd, 'acme', '--dry-run')
+                self.assertNotEqual(r.returncode, 0, cmd)
+                self.assertIn('boilerplate/wordpress-one-time.html', r.stderr)
+
+    def test_new_creates_a_wordpress_client_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            e = {**os.environ, 'AGENCY_CLIENTS_DIR_OVERRIDE': tmp}
+            cfg = "CLIENT_NAME='Acme Furniture'\nSLUG=acme\nPLATFORM=wordpress\nTIER=premium\nINDUSTRY=furniture\n"
+            r = subprocess.run([str(CLI), 'new', '--dry-run'], input=cfg, capture_output=True, text=True, env=e)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('acme-furniture-wordpress/.env.client', r.stdout)
+            self.assertIn('create-client.sh wordpress', r.stderr)
+            bad = subprocess.run([str(CLI), 'new', '--dry-run'], input=cfg.replace('wordpress', 'wix'), capture_output=True, text=True, env=e)
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn('PLATFORM must be shopify or wordpress', bad.stderr)
 
 if __name__ == '__main__':
     unittest.main()
