@@ -6,6 +6,9 @@ seasonal calendar, drafts grounded launch Pins, creates editable branded SVG
 templates and exports a portable merchant handoff. LangGraph coordinates the
 workflow; LangChain connects configurable OpenRouter models for strategy selection.
 
+![Pinterest Agent overview](../../docs/assets/diagrams/pinterest-agent.png)
+<sub>Overview diagram ([Excalidraw source](../../docs/architecture/excalidraw/pinterest-agent.excalidraw)). All agents: [project README](../../README.md#-the-agents).</sub>
+
 This repository requires neither the premium Pinterest repository nor the email/
 WhatsApp services. Its optional HTTP adapter connects the boilerplate Pinterest plugins without importing them. Architecture and
 SOLID rules were established before implementation in [ARCHITECTURE.md](ARCHITECTURE.md).

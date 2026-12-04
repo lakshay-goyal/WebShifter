@@ -3,6 +3,9 @@
 A Python service that checks WhatsApp performance daily, produces weekly/monthly
 reviews, proposes improvements and sends explicitly approved marketing campaigns.
 
+![WhatsApp Agent Premium overview](../../docs/assets/diagrams/whatsapp-agent-premium.png)
+<sub>Overview diagram ([Excalidraw source](../../docs/architecture/excalidraw/whatsapp-agent-premium.excalidraw)). All agents: [project README](../../README.md#-the-agents).</sub>
+
 **New to the code? Start with [START_HERE.md](START_HERE.md).** It explains the
 project in plain language and points to the file for each feature.
 

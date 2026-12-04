@@ -3,6 +3,9 @@
 A workspace in which an AI coding harness — Claude Code or OpenAI Codex — follows Agent Skills to turn a store URL
 and a brief into a reviewed, static email automation package:
 
+![Email Agent overview](../../docs/assets/diagrams/email-agent.png)
+<sub>Overview diagram ([Excalidraw source](../../docs/architecture/excalidraw/email-agent.excalidraw)). All agents: [project README](../../README.md#-the-agents).</sub>
+
 - a business profile in which every fact carries its evidence;
 - email-safe design tokens extracted from the website;
 - canonical, platform-agnostic workflow JSON;

@@ -2,6 +2,9 @@
 
 A skills-based harness, following the structure of the sibling email agent, that turns a company brief and evidenced support material into a complete, reviewable **deterministic chatbot design**. The coding harness writes the plan, branching workflows and message copy. The dependency-free Node toolkit validates and simulates them. No model API key is needed.
 
+![WhatsApp Agent overview](../../docs/assets/diagrams/whatsapp-agent.png)
+<sub>Overview diagram ([Excalidraw source](../../docs/architecture/excalidraw/whatsapp-agent.excalidraw)). All agents: [project README](../../README.md#-the-agents).</sub>
+
 The result includes company knowledge, support intent coverage, button/list menus, bounded input collection, identity and lookup boundaries, error recovery, human takeover, translated message sequences, draft outbound templates, a conversation-history/admin contract, synthetic transcripts, and a versioned handoff package.
 
 ## Start

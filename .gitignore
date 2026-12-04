@@ -8,6 +8,12 @@
 !*.env.example
 !scripts/agency/client.example.env
 *.excalidraw
+# …except the agent overview diagrams the READMEs show (rendered by scripts/docs/render_excalidraw.py)
+!/docs/architecture/excalidraw/*.excalidraw
+
+# Per-client benchmark evidence gathered by scripts/docs/collect_benchmarks.py: client data, never committed.
+# Only the curated, client-safe numbers in benchmarks/README.md are tracked.
+/benchmarks/clients/
 
 # Untracked / non-service working directories — kept out of the monorepo
 .DS_Store

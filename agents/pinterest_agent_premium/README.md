@@ -6,6 +6,9 @@ scheduled Pin publication. Uses LangGraph orchestration, LangChain's
 OpenRouter-compatible chat integration, Pydantic records, SQLite persistence,
 constructor injection and explicit factory registries.
 
+![Pinterest Agent Premium overview](../../docs/assets/diagrams/pinterest-agent-premium.png)
+<sub>Overview diagram ([Excalidraw source](../../docs/architecture/excalidraw/pinterest-agent-premium.excalidraw)). All agents: [project README](../../README.md#-the-agents).</sub>
+
 The one-time Pinterest Agent is a separate repository. This package requires no
 sibling package. Existing email/WhatsApp agents remain separate. The optional HTTP adapter now connects the Pinterest plugins in both boilerplates. Architecture principles were established before implementation in
 [ARCHITECTURE.md](ARCHITECTURE.md).

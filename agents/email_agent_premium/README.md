@@ -5,6 +5,9 @@ campaigns. It collects store and email data, runs daily diagnostics and weekly o
 monthly LangGraph reviews, writes client reports, proposes adaptive journeys, and
 sends approved campaigns through a client-owned Resend account.
 
+![Email Agent Premium overview](../../docs/assets/diagrams/email-agent-premium.png)
+<sub>Overview diagram ([Excalidraw source](../../docs/architecture/excalidraw/email-agent-premium.excalidraw)). All agents: [project README](../../README.md#-the-agents).</sub>
+
 The existing `agency/agents/email_agent` authoring toolkit remains independent.
 Optional `email_agent_premium` bridges in both boilerplates connect this service
 to native dashboards, authenticated feeds and privacy/suppression controls. See

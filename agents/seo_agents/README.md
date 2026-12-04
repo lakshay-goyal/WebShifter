@@ -7,6 +7,9 @@ edit-ready JSON model of the site for an SEO execution agent. Every value carrie
 it came from and exactly where to change it. It runs locally on the client checkout and writes its reports to
 `<client>/context/seo/`.
 
+![SEO Agents overview](../../docs/assets/diagrams/seo-agents.png)
+<sub>Overview diagram ([Excalidraw source](../../docs/architecture/excalidraw/seo-agents.excalidraw)). All agents: [project README](../../README.md#-the-agents).</sub>
+
 Design: [`docs/seo-agents-analysis.html`](docs/seo-agents-analysis.html). Output contract:
 [`docs/site-model.md`](docs/site-model.md). Run log, Langfuse traces and evaluations of a run:
 [`docs/observability-and-evals.md`](docs/observability-and-evals.md).

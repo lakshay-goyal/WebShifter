@@ -7,6 +7,9 @@ Agent workflow that takes **one subject photo (or just a brief)**, from **any ge
 4. deterministic text, logos and real-asset composites (screenshots, artwork, labels in perspective) and exact channel sizes,
 5. QA with deterministic checks plus three judgement gates (factual + compliance, fidelity, creative), a set-level consistency verdict, a retry budget, and an export package with a full audit trail.
 
+![Image Agent overview](../../docs/assets/diagrams/image-agent.png)
+<sub>Overview diagram ([Excalidraw source](../../docs/architecture/excalidraw/image-agent.excalidraw)). All agents: [project README](../../README.md#-the-agents).</sub>
+
 Subjects: retail products, food & drink, fashion, beauty, real estate & interiors, automotive, tech & SaaS, healthcare, finance/B2B, people, pets, travel, packaging, art & merch, events, ad campaigns. Playbooks per industry are in `.claude/skills/product-creative/genres.md`; skill names say "product" but mean any subject.
 
 **No API keys, no `.env`.** Everything model-shaped (research, fact-check, looking at images, image generation) is done by the CLI harness you run the skills in: **Claude Code**, **OpenCode** or **Codex**. The Python scripts only save, validate and log.
