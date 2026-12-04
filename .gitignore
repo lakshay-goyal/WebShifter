@@ -7,7 +7,6 @@
 !.env.example
 !*.env.example
 !scripts/agency/client.example.env
-*.excalidraw
 # …except the agent overview diagrams the READMEs show (rendered by scripts/docs/render_excalidraw.py)
 !/docs/architecture/excalidraw/*.excalidraw
 
