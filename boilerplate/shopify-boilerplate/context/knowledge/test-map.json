@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "bf304251a405944767408cf9a7f3f7395cb8b0ea78f080b13cbe354365f6dcca",
+  "source_fingerprint": "a81c72f371051a034e0e62c32f5538abc450abee7c985e98f54fe90978bd8631",
   "tests": [
     {
       "execution": "not_run",
@@ -91,7 +91,7 @@
       "id": ".agents/harness/tests/test_cli.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "70d3915b0cd31afa7d0bb480b51ec0cd0a83ef69f5a7891b82b4180da618814e",
+      "sha256": "3dd342fe67ee5cdd3e56800f8f5fad3ee617a1591422912aecff5d350c742077",
       "source": ".agents/harness/tests/test_cli.py",
       "verified": false
     },
@@ -100,7 +100,7 @@
       "id": ".agents/harness/tests/test_review_regressions.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "1e17eeec15b3666909f81f584eb60624cb85123b96da30156dce59fdb28c93a4",
+      "sha256": "ce2a1d6df87127084064188496230f06ab9b11ed9f88939b8c6f6c3b97fbf78d",
       "source": ".agents/harness/tests/test_review_regressions.py",
       "verified": false
     },
@@ -403,6 +403,69 @@
     },
     {
       "execution": "not_run",
+      "id": "tests/agency-setup/agency-channel-settings.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "5ba418634a5cd7ec5f4fc541fd61e0bea3436f65663886c1bc124c04b3920245",
+      "source": "tests/agency-setup/agency-channel-settings.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/agency-setup/agency-setup-wizard.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "d38a7e65b0964d6661ec929245827ec28e41e0539f4c433e6db77ba37c839435",
+      "source": "tests/agency-setup/agency-setup-wizard.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/agency-setup/agency-worker-authorization.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "b560a4d2acb2de463050423e832958d4f352e3577b41d5c0e605e45f1efa4115",
+      "source": "tests/agency-setup/agency-worker-authorization.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/agent-packages/agent-packages.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "5fa774d01cc536f138742d8453926bea929e5def891052f2e3d8de3fc60e3529",
+      "source": "tests/agent-packages/agent-packages.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/agent-telemetry/agent-telemetry-instrumentation.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "a7970e7f6629945eee7cf0aade71af13a3b8228c55ee04dab9aff2eb5cffa4ef",
+      "source": "tests/agent-telemetry/agent-telemetry-instrumentation.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/agent-telemetry/agent-telemetry.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "15ed264e1012a3d51fa3cc89983ff6d6ac59fec2945aae627d4af4d4ecab37d6",
+      "source": "tests/agent-telemetry/agent-telemetry.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/agents-dashboard/agents-dashboard.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "53322d7d0ad80a7bb3c94f465e36c2edbf4759d9d5ae3529f0b1862190e6d0ad",
+      "source": "tests/agents-dashboard/agents-dashboard.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
       "id": "tests/client-readiness/cart-session.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
@@ -451,7 +514,7 @@
       "id": "tests/email-agent-premium/routes.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "2744bc2c141d1e3b83d902bbc354f95dba1ab456193d75d165aee468534221a1",
+      "sha256": "b23ee1a1b11ffdf94569dec8e29cf0dc4583984bdd80a1fb5e94e9a32eaa09b2",
       "source": "tests/email-agent-premium/routes.test.ts",
       "verified": false
     },
@@ -460,7 +523,7 @@
       "id": "tests/email-automation/email-automation-package.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "775992c9e00c997d272b9adcfd5dc920e54478f2372b9f7bf4cc7f9b62b6a9ce",
+      "sha256": "65e14d39f522a41906e3b3e591f2bb2856d55a6aeab8300e1903088652240ec5",
       "source": "tests/email-automation/email-automation-package.test.ts",
       "verified": false
     },
@@ -469,8 +532,17 @@
       "id": "tests/email-automation/email-automation-runtime.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "fad0b6d6914288f9c82ff28f4b54c5f077af5cf62439cb1b68f75504f98364e5",
+      "sha256": "295e9c12719f7ab48b0405031bab14980ff5d5e517b90cfecbec6e816e22292a",
       "source": "tests/email-automation/email-automation-runtime.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/email-automation/email-delivery-worker-telemetry.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "235e09f3682c2d880df1d1c9a20add247cfc9964025fe6d00fa8acac070f8d68",
+      "source": "tests/email-automation/email-delivery-worker-telemetry.test.ts",
       "verified": false
     },
     {
@@ -484,6 +556,33 @@
     },
     {
       "execution": "not_run",
+      "id": "tests/email-automation/email-runtime-contract.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "bba391cc248a44df73255168b328aebf739397d62a5d2713c239e76441e589e9",
+      "source": "tests/email-automation/email-runtime-contract.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/email-automation/email-runtime-v2-delivery.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "11e4dfd0a1c066d8dfffbbc0bc8e4ca65a076a278fe8a5d99eaaf0710933e16f",
+      "source": "tests/email-automation/email-runtime-v2-delivery.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/email-automation/email-runtime-v2-validation.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "f90411ebadfe9bb2a760dc4507f7ab1de03fe950ebadbbee5fe3976b4b345a7b",
+      "source": "tests/email-automation/email-runtime-v2-validation.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
       "id": "tests/email-automation/storefront-bridge.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
@@ -493,29 +592,92 @@
     },
     {
       "execution": "not_run",
-      "id": "tests/pinterest-agent/pinterest-plugin-contracts.test.ts",
+      "id": "tests/email-engine/event-route-without-native-plugin.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "271a29eb5fb3b324c1a8cd5884a6d7141fd4e48ec6ca74b7c518a86adea56586",
-      "source": "tests/pinterest-agent/pinterest-plugin-contracts.test.ts",
+      "sha256": "4c16e6fb0d0e7fc57c68be7ec26a7f3a4b782a610f58207a67281c2957f3e465",
+      "source": "tests/email-engine/event-route-without-native-plugin.test.ts",
       "verified": false
     },
     {
       "execution": "not_run",
-      "id": "tests/pinterest-agent/pinterest-portable-archive.test.ts",
+      "id": "tests/pinterest-agent/pinterest-launch-operations.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "9e30c8e9c03dfe18ac41c26c0486cb401f82bf98a226b8591d9e966c3fe1be40",
-      "source": "tests/pinterest-agent/pinterest-portable-archive.test.ts",
+      "sha256": "080b7a6e08b4c3e2520e94e7b625afd52bb700cfe53dbb3d2b69564cc6a01e0f",
+      "source": "tests/pinterest-agent/pinterest-launch-operations.test.ts",
       "verified": false
     },
     {
       "execution": "not_run",
-      "id": "tests/pinterest-agent/pinterest-route-permissions.test.ts",
+      "id": "tests/pinterest-agent-premium/pinterest-premium-operations.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "9f6e74cd6ae178fa1bc07dc26a35f9bf5925f2eedd0dfc472a0c42817df969b1",
-      "source": "tests/pinterest-agent/pinterest-route-permissions.test.ts",
+      "sha256": "d2d383d74d008e632348b7b7555cba8fe8cecf19d487d2f081ce782bd423d6c3",
+      "source": "tests/pinterest-agent-premium/pinterest-premium-operations.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/pinterest-engine/pinterest-catalog-events-and-dashboard.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "331d78d73ecdabba59505ec97a493488f33c0d0c4c80d3ef177e8aece9de5cd5",
+      "source": "tests/pinterest-engine/pinterest-catalog-events-and-dashboard.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/pinterest-engine/pinterest-client-profile.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "073985bd32e4730ccfa8c3dfa66b2f7c9c17d61243cd8bb0beeb039d422e7661",
+      "source": "tests/pinterest-engine/pinterest-client-profile.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/pinterest-engine/pinterest-plugin-contracts.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "f2cc2426a82453637cdcfc1d1b9ddd70faab0b535da57f7f7f6ef66cf65b132b",
+      "source": "tests/pinterest-engine/pinterest-plugin-contracts.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/pinterest-engine/pinterest-portable-archive.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "692f61916e3a22506254cd50412501e6c1307af99a99649d743c0bc492d77b68",
+      "source": "tests/pinterest-engine/pinterest-portable-archive.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/pinterest-engine/pinterest-route-permissions.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "30e1549052cd3dd3a91c3f8e4bff508da4d023f6664ca5ffb0352ff03bd294e9",
+      "source": "tests/pinterest-engine/pinterest-route-permissions.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/plugin-dashboard/plugin-tier.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "097fc7ffd70cd2a7943d7163b94d91417a9e77e01618d6ba9dc71d9f8969092e",
+      "source": "tests/plugin-dashboard/plugin-tier.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/plugin-dashboard/tier-boundaries.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "d648a6f33b2b73482e9522c5ab276f98a360e926aa7902226dd9b52d4f1fcbb6",
+      "source": "tests/plugin-dashboard/tier-boundaries.test.ts",
       "verified": false
     },
     {
@@ -532,8 +694,26 @@
       "id": "tests/plugin-dashboard/workspace-registry.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "52dceb6b208d8c9c27c506093d5112dfbb881bec0b88cf18df5aec13517c9c38",
+      "sha256": "5bdf9d21e36e096f3d9141a957e1fb068d7069bd564b83c6b78a95294cc2f1b2",
       "source": "tests/plugin-dashboard/workspace-registry.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/privacy/privacy-handlers.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "c470553496b6e0e019b15f0062c3e2de8c4b6b075a9f8bb5181d98f9d80e3838",
+      "source": "tests/privacy/privacy-handlers.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/scheduler/agency-scheduler.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "692eb1d70baef8e61b57f5fef539d1c44ffc27771564854f94759681c9134092",
+      "source": "tests/scheduler/agency-scheduler.test.ts",
       "verified": false
     },
     {
@@ -547,11 +727,29 @@
     },
     {
       "execution": "not_run",
+      "id": "tests/whatsapp-automation/runtime-v2.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "241532f958180f744cc05f3a52a29ffa90be7762532ebb538e5310f2cd025602",
+      "source": "tests/whatsapp-automation/runtime-v2.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
       "id": "tests/whatsapp-automation/runtime.test.ts",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "6de7211da4e79e3bb5e1de48738bac66127afb486a7cdb030d47b11070797068",
+      "sha256": "4d8626b86744f8c4a3b694f2f0f0fae591f31e719867a4fa8a3f1abd3f270e4b",
       "source": "tests/whatsapp-automation/runtime.test.ts",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "tests/whatsapp-engine/engine-without-chatbot.test.ts",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "59cc5fe817054a9e63cfad8a4da7b24483f1b37db4fad1accf9cec69668575d1",
+      "source": "tests/whatsapp-engine/engine-without-chatbot.test.ts",
       "verified": false
     }
   ]

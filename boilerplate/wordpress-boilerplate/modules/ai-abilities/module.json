@@ -45,6 +45,12 @@
       "label": "Expose post reader",
       "description": "Register agency/read-post with sanitized content and an explicit post-meta allowlist."
     },
+    "expose_commerce": {
+      "type": "boolean",
+      "default": true,
+      "label": "Expose product catalog",
+      "description": "Register read-only agency/search-products and agency/get-product when WooCommerce is active. No cart, checkout or payment tools."
+    },
     "required_capability": {
       "type": "string",
       "default": "edit_posts",
@@ -91,6 +97,7 @@
         "expose_content_summary": true,
         "expose_search": true,
         "expose_post_reader": true,
+        "expose_commerce": true,
         "allow_write": false
       }
     },

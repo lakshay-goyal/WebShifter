@@ -1,10 +1,18 @@
 import importlib.util
+import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 
 HERE=Path(__file__).parent
+REPO=HERE.parents[1]
+# WordPress exports through bin/agency.mjs scaffold, which runs export_policy.py --check-tree on the copy.
+WP_SCAFFOLD=(REPO/'bin/agency.mjs').is_file() and (REPO/'agency.config.json').is_file() and shutil.which('bun') is not None
+# Paths the scaffold writes after its export check: git history, fresh client context, the local .env and Python caches.
+WP_EXPECTED_PRIVATE={'.git','context','.env'}
 
 def load(name):
     spec=importlib.util.spec_from_file_location(name,HERE/(name+'.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -50,7 +58,7 @@ class PackagingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/'template'; out=Path(d)/'client'
             h=root/'.agents/harness';h.mkdir(parents=True)
-            for name in ['cli.py','inventory.py']: shutil.copy(HERE/name,h/name)
+            for name in ['cli.py','inventory.py','export_policy.py']: shutil.copy(HERE/name,h/name)
             (root/'package.json').write_text('{"name":"test"}')
             (root/'.env').write_text('PRIVATE')
             (root/'.env.example').write_text('VAR=')
@@ -65,5 +73,46 @@ class PackagingTests(unittest.TestCase):
             with self.assertRaises(ValueError): sc.scaffold(root,out,'other')
             self.assertEqual(json.loads((out/'context/project.json').read_text())['client_id'],'acme')
             with self.assertRaises(ValueError): sc.scaffold(root,root/'nested','other')
+
+    def test_wordpress_export_policy_keeps_reviewed_roots_and_blocks_private_files(self):
+        policy=load('export_policy')
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            files={'modules/demo/demo.php':'<?php','wordpress/themes/agency-block-theme/theme.json':'{}','bin/agency.mjs':'','AGENTS.md':'# a',
+                   'shopify-vault/note.md':'not a WordPress root','wordpress/site/web/app/uploads/photo.jpg':'x','.env':'SECRET=1',
+                   'config/credentials.json':'{}','modules/demo/dump.sql':'x','modules/demo/leak.txt':'token '+'ghp_'+'A'*36}
+            for rel,body in files.items():
+                (root/rel).parent.mkdir(parents=True,exist_ok=True);(root/rel).write_text(body)
+            (root/'modules/demo/alias').symlink_to(root/'.env')
+            plan=policy.export_plan(root,'wordpress')
+            self.assertEqual(sorted(plan['files']),['AGENTS.md','bin/agency.mjs','modules/demo/demo.php','wordpress/themes/agency-block-theme/theme.json'])
+            reasons={item['path']:item['reason'] for item in plan['excluded']}
+            self.assertEqual(reasons['shopify-vault/note.md'],'outside reviewed first-party export roots')
+            self.assertEqual(reasons['.env'],'environment file or backup');self.assertEqual(reasons['modules/demo/alias'],'symlink alias')
+            self.assertIn('config/credentials.json',reasons);self.assertIn('modules/demo/dump.sql',reasons)
+            self.assertEqual(reasons['wordpress/site/web/app/uploads'],'private or generated directory')
+            self.assertEqual(plan['blocked'],[{'path':'modules/demo/leak.txt','reasons':['GitHub private token']}])
+            self.assertNotIn('ghp_',json.dumps(policy.public_manifest(plan)))
+
+    @unittest.skipUnless(WP_SCAFFOLD,'WordPress boilerplate with bun only')
+    def test_wordpress_scaffold_exports_a_clean_tree(self):
+        policy=load('export_policy')
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/'client'
+            run=lambda *args: subprocess.run(['bun','bin/agency.mjs',*args],cwd=REPO,capture_output=True,text=True,timeout=300,env={**os.environ,'NO_COLOR':'1'})
+            done=run('scaffold','--config','agency.config.json','--out',str(out))
+            self.assertEqual(done.returncode,0,done.stdout[-2000:]+done.stderr[-2000:])
+            self.assertTrue((out/'.agents/harness/export_policy.py').is_file(),'scaffold must ship the export policy it runs')
+            blocked={item['path'] for item in policy.check_tree(out)}
+            unexpected={p for p in blocked if p not in WP_EXPECTED_PRIVATE and not p.endswith('__pycache__')}
+            self.assertEqual(unexpected,set())
+            self.assertEqual(sorted(line.split('=')[0] for line in (out/'.env').read_text().split()),['AGENCY_HTTP_PORT','AGENCY_MAIL_PORT','AGENCY_SMTP_PORT','COMPOSE_PROJECT_NAME'])
+            config=json.loads((REPO/'agency.config.json').read_text())
+            self.assertEqual(json.loads((out/'context/project.json').read_text())['client_id'],config['name'])
+            self.assertTrue((out/'context/knowledge/index.json').is_file())
+            leak=out/'modules/planted-leak.txt';leak.write_text('token '+'ghp_'+'B'*36)
+            self.assertIn({'path':'modules/planted-leak.txt','reasons':['GitHub private token']},policy.check_tree(out))
+            again=run('scaffold','--config','agency.config.json','--out',str(out))
+            self.assertNotEqual(again.returncode,0,'scaffold must refuse a non-empty destination')
 
 if __name__=='__main__': unittest.main()

@@ -1,3 +1,9 @@
+<!-- harness-src platforms=wordpress -->
+---
+name: wp-client-composition
+description: Compose a WordPress client from config/clients/*.json (service modules, presets, settings), then plan, scaffold and set it up. Use when starting a client or changing which modules a client includes.
+---
+
 # Skill — composing a client
 
 1. Start from `config/clients/example-marketing.json` or `example-store.json`.

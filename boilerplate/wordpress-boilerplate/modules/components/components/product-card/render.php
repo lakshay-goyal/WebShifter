@@ -74,22 +74,43 @@ $wishlistAria = $wishlistLabelRaw !== ''
     : sprintf($wishlistPressed ? 'Remove %s from wishlist' : 'Save %s to wishlist', $productName);
 
 $imageId = max(0, (int) ($args['imageId'] ?? 0));
+// The first cards of a collection are likely LCP candidates: load them eagerly.
+$eager = (bool) ($args['eager'] ?? false);
+$cardSizes = '(min-width: 64rem) 25vw, (min-width: 40rem) 33vw, 50vw';
 $imageMarkup = '';
 if ($imageSrc !== '' || $imageId > 0) {
     $imageMarkup = $component('image', [
         'src' => $imageSrc,
         'alt' => $imageAlt,
         'attachmentId' => $imageId,
-        'sizes' => '(min-width: 64rem) 25vw, (min-width: 40rem) 33vw, 50vw',
+        'sizes' => $cardSizes,
         'ratio' => 'free',
         'fit' => 'cover',
         'radius' => 'md',
+        'eager' => $eager,
     ]);
     if ($imageMarkup === '' || strpos($imageMarkup, '<img') === false || ($imageId === 0 && strpos($imageMarkup, $imageSrc) === false)) {
-        $imageMarkup = '<img src="' . esc_url($imageSrc) . '" alt="' . esc_attr($imageAlt) . '" loading="lazy" decoding="async">';
+        $imageMarkup = '<img src="' . esc_url($imageSrc) . '" alt="' . esc_attr($imageAlt) . '" ' . ($eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') . ' decoding="async">';
     }
 } else {
     $imageMarkup = '<span class="agency-ui-product-card__placeholder" aria-hidden="true">' . $icon('package') . '</span>';
+}
+
+// Second look on hover: the first gallery image, always lazy and decorative.
+$hoverImageId = max(0, (int) ($args['hoverImageId'] ?? 0));
+$hoverMarkup = '';
+if ($hoverImageId > 0 && $hoverImageId !== $imageId && function_exists('wp_get_attachment_image')) {
+    $hoverMarkup = (string) wp_get_attachment_image($hoverImageId, 'woocommerce_single', false, [
+        'class' => 'agency-ui-product-card__hover-image',
+        'alt' => '',
+        'loading' => 'lazy',
+        'decoding' => 'async',
+        'fetchpriority' => 'low',
+        'sizes' => $cardSizes,
+    ]);
+    if ($hoverMarkup !== '') {
+        $imageMarkup .= $hoverMarkup;
+    }
 }
 
 $badgeMarkup = '';

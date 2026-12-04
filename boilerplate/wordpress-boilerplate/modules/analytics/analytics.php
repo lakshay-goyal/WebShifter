@@ -16,6 +16,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/src/ecommerce-events.php';
+require_once __DIR__ . '/src/ecommerce-tracking.php';
+
 final class Plugin
 {
     private static ?self $instance = null;
@@ -41,6 +44,24 @@ final class Plugin
         add_action('wp_head', [$this, 'head'], 5);
         add_action('wp_footer', [$this, 'footer'], 20);
         add_action('wp_body_open', [$this, 'bodyOpen'], 1);
+        add_action('init', [$this, 'registerEcommerce'], 20);
+    }
+
+    /**
+     * GA4 ecommerce events for WooCommerce. Runs on init because
+     * shouldTrack() needs the current user.
+     */
+    public function registerEcommerce(): void
+    {
+        if (!(bool) agency_config('analytics', 'ecommerce_events', true)
+            || !EcommerceTracking::available()
+            || !$this->shouldTrack()
+        ) {
+            return;
+        }
+
+        $url = function_exists('plugin_dir_url') ? plugin_dir_url(__FILE__) : '';
+        (new EcommerceTracking($url, '1.1.0'))->register();
     }
 
     public function head(): void
@@ -255,6 +276,8 @@ final class Plugin
     dispatch(name, params || {});
     return true;
   };
+  window.agencyTrack.provider = provider;
+  window.agencyTrack.allowed = allowed;
 })();
 JS;
 

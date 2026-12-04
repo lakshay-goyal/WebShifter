@@ -12,7 +12,7 @@ final class MarketingHistoryDashboardController
 
     public function registerWordPressHooks(): void
     {
-        add_action('admin_menu', fn () => add_management_page('Customer Marketing History', 'Marketing History', MarketingDashboardPermissions::getMarketingDashboardMenuCapability(), 'agency-marketing', [$this,'renderMarketingDashboardPage']));
+        add_action('admin_menu', fn () => add_submenu_page((string) apply_filters('agency_agents_admin_menu_parent', 'tools.php'), 'Customer Marketing History', 'Marketing History', MarketingDashboardPermissions::getMarketingDashboardMenuCapability(), 'agency-marketing', [$this,'renderMarketingDashboardPage']), 20);
         add_action('admin_post_agency_marketing', [$this,'handleMarketingDashboardFormSubmission']);
         add_action('admin_post_agency_marketing_export', [$this,'downloadFilteredMarketingHistory']);
     }
@@ -90,10 +90,18 @@ final class MarketingHistoryDashboardController
                 if (($f['confirmed'] ?? '') !== 'yes' || !ctype_digit((string)($f['customerId'] ?? ''))) {
                     throw new \InvalidArgumentException('Confirm customer erasure');
                 }(new EmailMessageHistoryLedger())->eraseCustomerEmailHistory((string)$f['customerId']);
+            } elseif ($intent === 'suppress' || $intent === 'unsuppress') {
+                // Owner suppression (Shopify parity): suppressing cancels the customer's pending scheduled steps.
+                $customer = trim((string)($f['customer'] ?? ''));
+                $done = $intent === 'suppress' ? EmailCustomerSignals::suppress($customer, 'owner') : EmailCustomerSignals::unsuppress($customer);
+                if (!$done) {
+                    throw new \InvalidArgumentException('Enter a customer user ID or email address');
+                }
+                $saved = $intent === 'suppress' ? 'Customer suppressed; pending email steps cancelled.' : 'Local suppression removed; marketing opt-in is still required.';
             } else {
                 throw new \InvalidArgumentException('Unknown action');
             }
-            set_transient('agency_marketing_notice_'.get_current_user_id(), 'Saved.', 60);
+            set_transient('agency_marketing_notice_'.get_current_user_id(), $saved ?? 'Saved.', 60);
         } catch (\Throwable $e) {
             set_transient('agency_marketing_notice_'.get_current_user_id(), $e->getMessage(), 60);
         }
@@ -242,6 +250,9 @@ final class MarketingHistoryDashboardController
             $this->beginMarketingDashboardActionForm('settings');
             echo '<label>Email history retention (days) <input type="number" name="retentionDays" min="1" max="3650" value="'.esc_attr((string)($settings['retentionDays'] ?? 365)).'"></label> <button class="button">Save retention</button></form>';
         }
+        echo '<h2>Email suppression</h2><p>Stop all automated email to one customer. Suppressing cancels their pending scheduled steps. Removing a suppression does not opt them back in to marketing.</p>';
+        $this->beginMarketingDashboardActionForm('suppress');
+        echo '<label>Customer user ID or email <input name="customer" required></label> <button class="button" name="intent" value="suppress">Suppress</button> <button class="button" name="intent" value="unsuppress">Remove suppression</button></form>';
         echo '<h2>Customer email history erasure</h2>';
         $this->beginMarketingDashboardActionForm('erase');
         echo '<label>Customer user ID <input name="customerId" required></label><p><label><input type="checkbox" name="confirmed" value="yes" required> Erase this customer’s retained email content and engagement history.</label></p><button class="button">Erase email history</button></form></div>';

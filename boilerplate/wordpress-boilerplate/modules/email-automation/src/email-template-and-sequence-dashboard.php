@@ -24,7 +24,7 @@ final class EmailMarketingDashboardController
 
     public function registerWordPressHooks(): void
     {
-        add_action('admin_menu', fn () => add_management_page('Email Marketing', 'Email Marketing', \Agency\Modules\MarketingData\MarketingDashboardPermissions::getMarketingDashboardMenuCapability(), 'agency-email-marketing', [$this,'renderMarketingDashboardPage']));
+        add_action('admin_menu', fn () => add_submenu_page((string) apply_filters('agency_agents_admin_menu_parent', 'tools.php'), 'Email Marketing', 'Email Marketing', \Agency\Modules\MarketingData\MarketingDashboardPermissions::getMarketingDashboardMenuCapability(), 'agency-email-marketing', [$this,'renderMarketingDashboardPage']), 20);
         add_action('admin_enqueue_scripts', [$this,'enqueueMarketingEditorAssets']);
         add_action('admin_post_agency_email_editor', [$this,'handleMarketingDashboardFormSubmission']);
         add_action('admin_post_agency_email_requeue_expired', [$this,'handleRequeueExpiredJobSubmission']);
@@ -66,8 +66,9 @@ final class EmailMarketingDashboardController
 
     public function enqueueMarketingEditorAssets(string $hook): void
     {
-        if ($hook === 'tools_page_agency-email-marketing') {
-            wp_enqueue_script_module('agency-email-editor', plugins_url('../assets/initialize-email-template-and-sequence-editor.mjs', __FILE__), [], '1.0.0');
+        // The hook prefix follows the menu parent (Tools or Agency Agents), so match on the page slug suffix.
+        if (str_ends_with($hook, '_page_agency-email-marketing')) {
+            wp_enqueue_script_module('agency-email-editor', plugins_url('../assets/initialize-email-template-and-sequence-editor.mjs', __FILE__), [], '1.1.0');
         }
     }
 
@@ -76,7 +77,7 @@ final class EmailMarketingDashboardController
         $this->requireMarketingEditorAccess();
         $state = (new EmailMarketingWorkspaceRepository())->loadEmailEditorWorkspace();
         $url = wp_nonce_url(admin_url('admin-post.php?action=agency_email_editor'), 'agency_email_editor');
-        echo '<div class="wrap"><h1>Email content, design and sequences</h1><p><a href="tools.php?page=agency-marketing">Customer marketing history and engagement reports</a></p><p>Save a draft, preview it, then publish. Publishing pauses sending. Client edits are stored in this WordPress database.</p><div id="agency-email-editor" data-endpoint="'.esc_url($url).'"></div><script type="application/json" id="agency-email-initial">'.wp_json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).'</script>'.$this->renderExpiredJobsSection().'</div>';
+        echo '<div class="wrap"><h1>Email content, design and sequences</h1><p><a href="'.esc_url(admin_url('admin.php?page=agency-marketing')).'">Customer marketing history and engagement reports</a></p><p>Save a draft, preview it, then publish. Publishing pauses sending. Client edits are stored in this WordPress database.</p><div id="agency-email-editor" data-endpoint="'.esc_url($url).'" data-sender-settings-url="'.esc_url(admin_url('admin.php?page=agency-agents&tab=email')).'"></div><script type="application/json" id="agency-email-initial">'.wp_json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).'</script>'.$this->renderExpiredJobsSection().'</div>';
     }
 
     public function handleMarketingDashboardFormSubmission(): void

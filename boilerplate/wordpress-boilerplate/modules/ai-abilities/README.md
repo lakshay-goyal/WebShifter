@@ -6,6 +6,7 @@ REST mirror for WordPress versions that do not ship `wp_register_ability()` yet.
 The block owns:
 
 - registration of an `agency` ability category and four read abilities;
+- two read-only product catalog abilities when WooCommerce is active;
 - one optional draft-creation ability;
 - permission checks, rate limiting and per-post read checks;
 - a fallback `agency/v1/ai/*` REST namespace with the same permission model;
@@ -22,6 +23,7 @@ It does not expose SQL, user records, options, secrets or arbitrary post meta.
 | `expose_content_summary` | boolean | `true` | Register `agency/content-summary`. |
 | `expose_search` | boolean | `true` | Register `agency/search-content`. |
 | `expose_post_reader` | boolean | `true` | Register `agency/read-post`. |
+| `expose_commerce` | boolean | `true` | Register `agency/search-products` and `agency/get-product` when WooCommerce is active. |
 | `required_capability` | string | `edit_posts` | Capability required by every ability and REST route. |
 | `rate_limit` | integer | `30` | Executions per window and client IP (1–300). |
 | `rate_window` | integer | `60` | Fixed rate-limit window in seconds (minimum 10). |
@@ -95,6 +97,43 @@ default allowlist is empty. Only scalar meta values are returned, always as
 strings. Add specific keys in a small must-use plugin or theme-independent
 integration file; never return all metadata.
 
+### `agency/search-products` (WooCommerce only)
+
+Input: `{ "query": string, "limit"?: integer }`. The query is trimmed and cut
+to 100 characters. `limit` is 1–20 and defaults to 6.
+
+Output: `{ query, count, items: [{ id, name, url, price, regular_price,
+sale_price, currency, in_stock, image, sku, short_description }] }`.
+
+It reuses the storefront search from the `commerce` module when that module is
+on. Otherwise it calls `wc_get_products()`. Only published products that are
+visible in search and have no password are returned. Prices are numbers, or
+`null` when empty. `short_description` is plain text, at most 300 characters.
+
+### `agency/get-product` (WooCommerce only)
+
+Input: `{ "id"?: integer, "slug"?: string }`. Pass one of them.
+
+Output: the search fields plus `slug, type, description, on_sale,
+stock_status, stock_quantity, average_rating, review_count, categories,
+attributes, variation_count, variations`.
+
+`description` is plain text, at most 2,000 characters. `attributes` lists
+visible attributes and attributes used for variations. `variations` holds at
+most 25 entries of `{ id, attributes, price, in_stock, sku }`;
+`variation_count` is the real total. Drafts, private, hidden,
+password-protected products and single variations return a 404 `WP_Error`.
+
+Both product abilities are read tools: `readonly` is true, `destructive` is
+false and `idempotent` is true. This follows the Shopify tool policy: catalog
+reads need no approval. There are no cart, checkout, order or payment
+abilities. Product data is public, but the abilities still use
+`required_capability` like every other ability in this module, so an MCP
+client needs a logged-in user with that capability.
+
+The mapping lives in `src/commerce-abilities.php` and has no WordPress calls.
+Test it with `php modules/ai-abilities/tests/commerce-abilities-tests.php`.
+
 ### `agency/create-draft` (only when `allow_write` is true)
 
 Input: `{ "title": string, "content"?: string, "excerpt"?: string, "post_type"?: string }`.
@@ -117,6 +156,8 @@ abilities.
 | `GET` | `/wp-json/agency/v1/ai/content-summary?post_id=` | `agency/content-summary` |
 | `GET` | `/wp-json/agency/v1/ai/search?query=&post_type=&limit=` | `agency/search-content` |
 | `GET` | `/wp-json/agency/v1/ai/post?post_id=` | `agency/read-post` |
+| `GET` | `/wp-json/agency/v1/ai/products?query=&limit=` | `agency/search-products` |
+| `GET` | `/wp-json/agency/v1/ai/product?id=` or `?slug=` | `agency/get-product` |
 | `POST` | `/wp-json/agency/v1/ai/drafts` | `agency/create-draft` |
 
 The fallback is read-only unless `allow_write` is enabled. Authentication is
@@ -136,6 +177,8 @@ required; use an Application Password or a logged-in session.
 - Draft creation additionally checks the post type's `edit_posts` capability.
 - Reads are constrained to publicly viewable posts or `read_post`.
 - Search only returns published, public, non-password-protected content.
+- Product abilities only return published, catalog-visible products and never
+  change carts, orders or payments.
 - No SQL is accepted or executed. No arbitrary meta, options, users, secrets or
   filesystem access is exposed.
 - Rate limiting is transient-backed per client IP and ability bucket.

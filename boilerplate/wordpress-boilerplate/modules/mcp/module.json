@@ -74,7 +74,7 @@
     },
     "readonly": {
       "label": "Read only",
-      "description": "Administrator-only access to the four read abilities, with no readiness announcement.",
+      "description": "Administrator-only access to the read abilities (content and product catalog), with no readiness announcement.",
       "settings": {
         "enabled": true,
         "require_auth": true,
@@ -83,7 +83,9 @@
           "agency/site-info",
           "agency/content-summary",
           "agency/search-content",
-          "agency/read-post"
+          "agency/read-post",
+          "agency/search-products",
+          "agency/get-product"
         ],
         "announce": false
       }

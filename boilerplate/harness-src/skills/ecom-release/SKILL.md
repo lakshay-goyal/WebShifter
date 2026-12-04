@@ -31,6 +31,8 @@ Require integrated revision evidence, reviewed defects resolved, all selected se
 
 Make deployment concrete and act only within actual authorization; marketplace recommendation does not authorize billing. Execute authorized staging/production steps and verify post-deploy web/service/mobile paths. Record deployment identity and actual outcomes, keeping ready_for_release separate from released. Give clients dashboard-based instructions for content, media, products, design and service settings; demonstrate edits without code access. Document plugin license/renewal/usage costs, update cadence, recovery and native signing/store ownership. Never mark unsupported or unverified PRD services complete.
 
+Before handover, fill in `docs/completion-record.md` (one row per area: Result, Evidence, Remaining) from the release evidence, and walk the client through `docs/activation.md` for licences, hosting, gateways and agent setup they must own.
+
 ## Complexity budget
 
 Complex step: normally 2–3 supporting subfolders; apply shared folder/worker guidance in WORKFLOW.md.

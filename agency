@@ -94,7 +94,7 @@ defaults() {
     wordpress) PLATFORM_NAME=WordPress ;;
     *) die "PLATFORM must be shopify or wordpress (got '${PLATFORM}')" ;;
   esac
-  GUIDE="boilerplate/$PLATFORM-$TIER.html"
+  GUIDE="docs/$PLATFORM-$TIER.html"
   STYLE="${STYLE:-auto}"
   CLIENT_DIR="${CLIENT_DIR:-$CLIENTS/$(slugify "$CLIENT_NAME")-$PLATFORM}"
   STORE_DOMAIN="${STORE_DOMAIN:-}"; SHOP="${SHOP:-}"
@@ -104,13 +104,14 @@ defaults() {
   EP_DOMAIN="${EP_DOMAIN:-email.$DNS_ZONE}"
   WAP_DOMAIN="${WAP_DOMAIN:-whatsapp.$DNS_ZONE}"
   PP_DOMAIN="${PP_DOMAIN:-pins.$DNS_ZONE}"
+  PREVIEW_DOMAIN="${PREVIEW_DOMAIN:-preview.$STORE_DOMAIN}"   # WordPress: the site before launch day
   PORT_BASE="${PORT_BASE:-3100}"
   ADMIN_PORT=$((PORT_BASE+1)); PIN_PORT=$((PORT_BASE+2)); EP_PORT=$((PORT_BASE+3)); WAP_PORT=$((PORT_BASE+4)); PP_PORT=$((PORT_BASE+5))
   SSH_USER="${SSH_USER:-root}"
   APPROVER="${APPROVER:-approver@youragency}"
   APPROVER_KEY="${APPROVER_KEY:-$HOME/.ssh/agency_approver}"; APPROVER_KEY="${APPROVER_KEY/#\~/$HOME}"
   CLIENT_FILES="${CLIENT_FILES:-}"; CLIENT_FILES="${CLIENT_FILES/#\~/$HOME}"
-  export SLUG TIER PLATFORM STYLE CLIENT_DIR DNS_ZONE APP_DOMAIN PIN_DOMAIN EP_DOMAIN WAP_DOMAIN PP_DOMAIN \
+  export SLUG TIER PLATFORM STYLE CLIENT_DIR DNS_ZONE APP_DOMAIN PIN_DOMAIN EP_DOMAIN WAP_DOMAIN PP_DOMAIN PREVIEW_DOMAIN \
     ADMIN_PORT PIN_PORT EP_PORT WAP_PORT PP_PORT
 }
 
@@ -123,7 +124,8 @@ secrets() {
   local k
   for k in SETTINGS_KEY:b64 PIN_ENC_KEY:b64 SESSION_SECRET SCHEDULER_SECRET BRIDGE_SECRET \
            PIN_VIEWER PIN_OPERATOR PIN_FEED PIN_WORKER EP_OPERATOR EP_VIEWER EP_SOURCE EP_WORKER EP_LINK_SECRET \
-           WAP_VIEWER WAP_OPERATOR WAP_FEED META_VERIFY_TOKEN PP_VIEWER PP_OPERATOR PP_FEED PP_WORKER; do
+           WAP_VIEWER WAP_OPERATOR WAP_FEED META_VERIFY_TOKEN PP_VIEWER PP_OPERATOR PP_FEED PP_WORKER \
+           $( [ "$PLATFORM" = wordpress ] && echo "$WP_SECRETS" ); do
     local name="${k%%:*}"
     grep -q "^$name=" "$GENF" && continue
     if [ "${k#*:}" = b64 ]; then echo "$name=$(openssl rand -base64 32)" >> "$GENF"
@@ -131,6 +133,9 @@ secrets() {
   done
   set -a; . "$GENF"; set +a
 }
+# WordPress on the VPS: database, first admin login, preview password, salts (names match gen.py WP_SECRETS).
+WP_SECRETS="VPS_DB_PASSWORD VPS_DB_ROOT_PASSWORD VPS_WP_ADMIN_PASSWORD VPS_PREVIEW_PASSWORD VPS_WP_AUTH_KEY VPS_WP_SECURE_AUTH_KEY
+  VPS_WP_LOGGED_IN_KEY VPS_WP_NONCE_KEY VPS_WP_AUTH_SALT VPS_WP_SECURE_AUTH_SALT VPS_WP_LOGGED_IN_SALT VPS_WP_NONCE_SALT"
 remember() { # remember KEY VALUE → <client folder>/.env.client.generated
   local key="$1" value="$2"
   [ "$DRY" = 1 ] && return 0
@@ -186,7 +191,7 @@ cmd_setup() {
   if command -v hostinger >/dev/null && hostinger vps virtual-machines list --no-input >/dev/null 2>&1; then ok "Hostinger CLI is logged in"
   else run hostinger auth login; fi
   note "Shopify CLI asks you to log in in the browser the first time a Shopify command runs."
-  step "Done. Next: fill in the form in the client's guide (boilerplate/shopify-one-time.html, shopify-premium.html, wordpress-one-time.html or wordpress-premium.html), click Copy config, and run: pbpaste | ./agency new"
+  step "Done. Next: fill in the form in the client's guide (docs/shopify-one-time.html, shopify-premium.html, wordpress-one-time.html or wordpress-premium.html), click Copy config, and run: pbpaste | ./agency new"
 }
 
 # ── new: create the client and write every input ─────────────────────────────
@@ -211,7 +216,7 @@ cmd_new() {
   # (a file path also works: it is moved into the client repo, so no copy is left behind).
   local src="${1:-}" text from_clip=0
   if [ -z "$src" ] || [ "$src" = - ]; then
-    [ -t 0 ] && die "Usage: pbpaste | ./agency new   (after \"Copy config\" in the client's guide, e.g. boilerplate/shopify-one-time.html or boilerplate/wordpress-premium.html)"
+    [ -t 0 ] && die "Usage: pbpaste | ./agency new   (after \"Copy config\" in the client's guide, e.g. docs/shopify-one-time.html or docs/wordpress-premium.html)"
     text="$(cat)"; from_clip=1
   else
     [ -f "$src" ] || die "No file at $src. Usage: pbpaste | ./agency new"
@@ -227,9 +232,9 @@ cmd_new() {
   step "1/5 Create the client repo from the $PLATFORM_NAME boilerplate ($TIER plugins only) and put its env inside it"
   if [ -d "$CLIENT_DIR" ]; then ok "already exists: $(rel "$CLIENT_DIR") (re-writing the env and the inputs only)"
   else
-    if [ "$DRY" = 1 ]; then run "$AGENCY/boilerplate/create-client.sh" "$PLATFORM" "$CLIENT_NAME" "$TIER"
+    if [ "$DRY" = 1 ]; then run "$AGENCY/docs/create-client.sh" "$PLATFORM" "$CLIENT_NAME" "$TIER"
     else
-      local out; out="$("$AGENCY/boilerplate/create-client.sh" "$PLATFORM" "$CLIENT_NAME" "$TIER" 2>&1 | tee /dev/stderr)"
+      local out; out="$("$AGENCY/docs/create-client.sh" "$PLATFORM" "$CLIENT_NAME" "$TIER" 2>&1 | tee /dev/stderr)"
       CLIENT_DIR="$(printf '%s\n' "$out" | sed -n 's/^Client ready: //p' | tail -1)"
       [ -d "$CLIENT_DIR" ] || die "create-client.sh did not report the client folder."
     fi
@@ -277,7 +282,7 @@ cmd_new() {
 }
 
 # ── step: ONE task per Claude Code session ───────────────────────────────────
-# The guide (boilerplate/<shopify|wordpress>-<one-time|premium>.html) lists every task in order, what Claude does in it and
+# The guide (docs/<shopify|wordpress>-<one-time|premium>.html) lists every task in order, what Claude does in it and
 # how you check the result. Claude never tells you what to do next: it writes a report and stops.
 TASKS_BUILD="explore intake research catalog scope marketplace scaffold concept pick design assets admin-model plan slice review visual-qa verify"
 TASKS_MARKETING="email-profile email-plan email-build whatsapp-plan whatsapp-build"
@@ -563,9 +568,9 @@ cmd_marketing() {
 }
 
 # ── shopify: app + storefront on Shopify ─────────────────────────────────────
-# Shopify-only commands. WordPress hosting is a hands-on checklist in boilerplate/wordpress-<tier>.html for now.
+# Shopify-only command. WordPress clients host on their VPS: ./agency server and ./agency live.
 shopify_only() {
-  [ "$PLATFORM" = shopify ] || die "./agency $CMD is for Shopify clients. $CLIENT_NAME is a WordPress client: hosting and launch are the hands-on steps in $GUIDE (Team view)."
+  [ "$PLATFORM" = shopify ] || die "./agency $CMD is for Shopify clients. $CLIENT_NAME is a WordPress client: it goes on its own server with ./agency server $SLUG, then ./agency live $SLUG on launch day (see $GUIDE)."
 }
 
 cmd_shopify() {
@@ -612,13 +617,7 @@ cmd_shopify() {
 }
 
 # ── server: Hostinger VPS (admin app + agents) and the app push ──────────────
-cmd_server() {
-  load "$@"; in_client; shopify_only
-  need SHOP STORE_DOMAIN VPS_IP
-  secrets
-  grep -q '^client_id = ""' apps/admin/shopify.app.toml && die "Link the Shopify app first: ./agency shopify $SLUG"
-
-  step "1/6 Reach the VPS"
+reach_vps() {
   if [ "$DRY" = 0 ] && ! ssh_vps true 2>/dev/null; then
     if [ -n "${VM_ID:-}" ] && command -v hostinger >/dev/null; then
       hostinger vps ssh-keys add-virtual-machine "$VM_ID" --keys "$(cat "$HOME/.ssh/id_ed25519.pub")" --no-input
@@ -627,12 +626,44 @@ cmd_server() {
     ssh_vps true || die "Cannot log in as $SSH_USER@$VPS_IP. Add ~/.ssh/id_ed25519.pub in hPanel → VPS → Settings → SSH keys (or set VM_ID), then re-run."
   fi
   ok "ssh $SSH_USER@$VPS_IP"
+}
+# resend_webhook ENDPOINT: creates the Resend delivery webhook once and keeps its signing secret.
+resend_webhook() {
+  [ -n "${RESEND_API_KEY:-}" ] && [ -z "${RESEND_WEBHOOK_SECRET:-}" ] && [ "$DRY" = 0 ] || return 0
+  local endpoint="$1" whsec
+  whsec="$(curl -fsS -X POST https://api.resend.com/webhooks -H "Authorization: Bearer $RESEND_API_KEY" -H 'Content-Type: application/json' \
+    -d "{\"endpoint\":\"$endpoint\",\"events\":[\"email.sent\",\"email.delivered\",\"email.delivery_delayed\",\"email.opened\",\"email.clicked\",\"email.bounced\",\"email.complained\",\"email.failed\"]}" \
+    | python3 -c 'import json,sys; print(json.load(sys.stdin).get("signing_secret",""))' || true)"
+  if [ -n "$whsec" ]; then remember RESEND_WEBHOOK_SECRET "$whsec"; ok "Resend delivery webhook created"
+  else warn "could not create the Resend webhook; create it in resend.com → Webhooks → $endpoint and put its secret in $(rel "$CONF") as RESEND_WEBHOOK_SECRET"; fi
+}
+# dns_update ZONE FILE: writes the records at Hostinger (DNS_AT_HOSTINGER=yes) or asks you to.
+dns_update() {
+  if [ "${DNS_AT_HOSTINGER:-no}" = yes ]; then run hostinger dns records update "$1" --zone "@$2" --overwrite=true --no-input
+  else note "Add the records above at the DNS host of $1 (TTL 300)."; fi
+}
+# rsync_agents: the tier's agent services into /srv/agency on the VPS.
+rsync_agents() {
+  local a agents="pinterest_agent"; [ "$TIER" = premium ] && agents="email_agent_premium whatsapp_agent_premium pinterest_agent_premium"
+  for a in $agents; do
+    run rsync -az --delete --exclude .venv --exclude var --exclude .git --exclude __pycache__ "$AGENCY/agents/$a/" "$SSH_USER@$VPS_IP:/srv/agency/$a/"
+  done
+}
+
+cmd_server() {
+  load "$@"; in_client
+  if [ "$PLATFORM" = wordpress ]; then server_wordpress; return; fi
+  need SHOP STORE_DOMAIN VPS_IP
+  secrets
+  grep -q '^client_id = ""' apps/admin/shopify.app.toml && die "Link the Shopify app first: ./agency shopify $SLUG"
+
+  step "1/6 Reach the VPS"
+  reach_vps
 
   step "2/6 DNS for the app and agent domains"
   local zone; zone="$(mktemp)"
   python3 "$GEN" zone vps "$zone"
-  if [ "${DNS_AT_HOSTINGER:-no}" = yes ]; then run hostinger dns records update "$DNS_ZONE" --zone "@$zone" --overwrite=true --no-input
-  else note "Add the records above at the DNS host of $DNS_ZONE (TTL 300)."; fi
+  dns_update "$DNS_ZONE" "$zone"
 
   step "3/6 Read the app's keys from Shopify and write the server files"
   if [ "$DRY" = 0 ]; then
@@ -643,16 +674,8 @@ cmd_server() {
   else SHOPIFY_API_KEY=dry-run-key; SHOPIFY_API_SECRET=dry-run-secret; fi
   SCOPES="$(sed -n 's/^scopes = "\(.*\)"/\1/p' apps/admin/shopify.app.toml | head -1)"
   export SHOPIFY_API_KEY SHOPIFY_API_SECRET SCOPES
-  if [ -n "${RESEND_API_KEY:-}" ] && [ -z "${RESEND_WEBHOOK_SECRET:-}" ] && [ "$DRY" = 0 ]; then
-    local endpoint="https://$APP_DOMAIN/api/email-automation/receipts?shop=$SHOP"
-    [ "$TIER" = premium ] && endpoint="https://$EP_DOMAIN/v1/webhooks/resend/$SLUG"
-    local whsec
-    whsec="$(curl -fsS -X POST https://api.resend.com/webhooks -H "Authorization: Bearer $RESEND_API_KEY" -H 'Content-Type: application/json' \
-      -d "{\"endpoint\":\"$endpoint\",\"events\":[\"email.sent\",\"email.delivered\",\"email.delivery_delayed\",\"email.opened\",\"email.clicked\",\"email.bounced\",\"email.complained\",\"email.failed\"]}" \
-      | python3 -c 'import json,sys; print(json.load(sys.stdin).get("signing_secret",""))' || true)"
-    if [ -n "$whsec" ]; then remember RESEND_WEBHOOK_SECRET "$whsec"; ok "Resend delivery webhook created"
-    else warn "could not create the Resend webhook; create it in resend.com → Webhooks → $endpoint and put its secret in $(rel "$CONF") as RESEND_WEBHOOK_SECRET"; fi
-  fi
+  if [ "$TIER" = premium ]; then resend_webhook "https://$EP_DOMAIN/v1/webhooks/resend/$SLUG"
+  else resend_webhook "https://$APP_DOMAIN/api/email-automation/receipts?shop=$SHOP"; fi
   local bundle="$CLIENT_DIR/.env.deploy"   # secrets: stays in the client folder, skipped by git and by the app rsync
   rm -rf "$bundle"; python3 "$GEN" deploy "$bundle"
 
@@ -661,10 +684,7 @@ cmd_server() {
   run ssh_vps "mkdir -p /srv/$SLUG/app /srv/$SLUG/deploy /srv/agency"
   run rsync -az --delete --exclude node_modules --exclude .git --exclude '.env*' --exclude context --exclude '*.sqlite' \
     --exclude dist --exclude build --exclude .turbo --exclude agent-packages "$CLIENT_DIR/" "$dest:/srv/$SLUG/app/"
-  local agents="pinterest_agent"; [ "$TIER" = premium ] && agents="email_agent_premium whatsapp_agent_premium pinterest_agent_premium"
-  for a in $agents; do
-    run rsync -az --delete --exclude .venv --exclude var --exclude .git --exclude __pycache__ "$AGENCY/agents/$a/" "$dest:/srv/agency/$a/"
-  done
+  rsync_agents
   run rsync -az --delete "$bundle/" "$dest:/srv/$SLUG/deploy/"
 
   step "5/6 Install and start everything on the VPS (first run installs Docker and Caddy: a few minutes)"
@@ -695,9 +715,92 @@ cmd_server() {
   step "Done. Continue with the guide."
 }
 
-# ── live: the client's domain on Shopify ─────────────────────────────────────
+# ── server + live for WordPress: the site, its database and the agents on the client's VPS ──
+# The site starts at https://$PREVIEW_DOMAIN behind a password; ./agency live moves it to https://$STORE_DOMAIN.
+# The agents always talk to https://$STORE_DOMAIN: they are connected after launch (guide: Switching on the assistants).
+WP_RSYNC_EXCLUDES=(--exclude /wordpress/site/vendor --exclude /wordpress/site/web/wp --exclude /wordpress/site/web/app/plugins
+  --exclude /wordpress/site/web/app/uploads --exclude /wordpress/site/web/app/cache)
+
+server_wordpress() {
+  need STORE_DOMAIN VPS_IP
+  secrets
+
+  step "1/5 Reach the VPS"
+  reach_vps
+
+  step "2/5 DNS for $PREVIEW_DOMAIN and the assistants (the main domain moves on launch day)"
+  local zone; zone="$(mktemp)"
+  python3 "$GEN" zone vps "$zone"
+  dns_update "$DNS_ZONE" "$zone"
+
+  step "3/5 Write the server files (secrets are made once and kept in $(rel "$GENF"))"
+  if [ "$TIER" = premium ]; then resend_webhook "https://$EP_DOMAIN/v1/webhooks/resend/$SLUG"
+  else resend_webhook "https://$STORE_DOMAIN/wp-json/agency-marketing/v1/receipts"; fi
+  local bundle="$CLIENT_DIR/.env.deploy"   # secrets: stays in the client folder, skipped by git and by the site rsync
+  rm -rf "$bundle"; python3 "$GEN" deploy "$bundle"
+
+  step "4/5 Copy the site, the agents and the server files"
+  run bun run blocks:sync >/dev/null   # the generated module loader ships with the code
+  run ssh_vps "mkdir -p /srv/$SLUG/app /srv/$SLUG/deploy /srv/agency"
+  run rsync -az --delete --exclude node_modules --exclude .git --exclude '.env*' --exclude context --exclude '*.sqlite' \
+    --exclude dist --exclude .turbo --exclude agent-packages "${WP_RSYNC_EXCLUDES[@]}" "$CLIENT_DIR/" "$SSH_USER@$VPS_IP:/srv/$SLUG/app/"
+  rsync_agents
+  run rsync -az --delete "$bundle/" "$SSH_USER@$VPS_IP:/srv/$SLUG/deploy/"
+
+  step "5/5 Install and start everything on the VPS (the first run installs Docker, Caddy and WordPress: 10–20 min)"
+  run ssh_vps "bash /srv/$SLUG/deploy/deploy.sh"
+
+  local site="https://$PREVIEW_DOMAIN"; [ "${WP_LAUNCHED:-no}" = yes ] && site="https://$STORE_DOMAIN"
+  ok "site: $site   admin: $site/wp/wp-admin (user agency, password VPS_WP_ADMIN_PASSWORD in $(rel "$GENF"))"
+  [ "${WP_LAUNCHED:-no}" = yes ] || note "Preview login: user preview, password VPS_PREVIEW_PASSWORD in $(rel "$GENF")."
+  note "Nightly backups: /srv/$SLUG/backups on the server. Copy them off it (guide: After launch → Backups)."
+  step "Done. Continue with the guide: load the products."
+}
+
+live_wordpress() {
+  need STORE_DOMAIN VPS_IP
+  secrets
+  step "1/5 Point $STORE_DOMAIN at the server"
+  local zone; zone="$(mktemp)"; python3 "$GEN" zone wordpress "$zone"
+  if [ "${DNS_AT_HOSTINGER:-no}" = yes ]; then
+    confirm "Replace the root A and the www records of $STORE_DOMAIN with the server's?" &&
+      run hostinger dns records update "$STORE_DOMAIN" --zone "@$zone" --overwrite=true --no-input
+  else note "Add these at the DNS host of $STORE_DOMAIN and remove any other root A/AAAA record."; fi
+
+  step "2/5 Server files for the real address (no password; the preview address redirects)"
+  local bundle="$CLIENT_DIR/.env.deploy"
+  [ "$DRY" = 1 ] && bundle="$(mktemp -d)"
+  rm -rf "$bundle"; WP_LAUNCHED=yes python3 "$GEN" deploy "$bundle"
+  run rsync -az --delete "$bundle/" "$SSH_USER@$VPS_IP:/srv/$SLUG/deploy/"
+
+  step "3/5 Move the site from https://$PREVIEW_DOMAIN to https://$STORE_DOMAIN"
+  note "What the address replacement would change (dry run):"
+  run ssh_vps "bash /srv/$SLUG/deploy/launch.sh --dry-run"
+  confirm "Back up the database, then replace the preview address everywhere in it?" ||
+    die "Stopped before the switch: the site is unchanged. Run ./agency live $SLUG again when ready."
+  run ssh_vps "bash /srv/$SLUG/deploy/launch.sh"
+  remember WP_LAUNCHED yes
+  if [ "$DRY" = 0 ]; then
+    curl -fsS -o /dev/null "https://$STORE_DOMAIN/wp-json/agency/v1/health" && ok "https://$STORE_DOMAIN answers" ||
+      warn "https://$STORE_DOMAIN does not answer yet: the domain may still be updating. Check again in 10 minutes: ./agency check $SLUG"
+  else run curl -fsS "https://$STORE_DOMAIN/wp-json/agency/v1/health"; fi
+
+  step "4/5 Payments and the launch-day settings"
+  browser "WordPress admin (https://$STORE_DOMAIN/wp/wp-admin) → WooCommerce → Settings → Payments: switch the provider from test to live" \
+          "Products: real prices, Published" \
+          "Enter the SEO values saved for launch day ($(rel "$CLIENT_DIR")/context/seo/admin-migration/, if any): product search titles and redirects"
+
+  step "5/5 SEO on the live site + Search Console"
+  run seo-agents local . --site-url "https://$STORE_DOMAIN" --render --llm claude_cli --json >/dev/null || true
+  browser "search.google.com/search-console → Add property → Domain → $STORE_DOMAIN → add the TXT record it shows → Verify" \
+          "Sitemaps → submit https://$STORE_DOMAIN/wp-sitemap.xml"
+  step "Live. Next: switch on the assistants (guide). Check everything any time: ./agency check $SLUG"
+}
+
+# ── live: the client's domain on Shopify (WordPress: live_wordpress) ─────────
 cmd_live() {
-  load "$@"; in_client; shopify_only
+  load "$@"; in_client
+  if [ "$PLATFORM" = wordpress ]; then live_wordpress; return; fi
   need SHOP STORE_DOMAIN
   step "1/3 Point $STORE_DOMAIN at Shopify"
   local zone; zone="$(mktemp)"; python3 "$GEN" zone shopify "$zone"
@@ -726,7 +829,10 @@ cmd_check() {
   load "$@"
   step "Public endpoints"
   local u main=("https://$STORE_DOMAIN" "https://$APP_DOMAIN")
-  [ "$PLATFORM" = wordpress ] && main=("https://$STORE_DOMAIN" "https://$STORE_DOMAIN/wp-json/agency/v1/health")
+  if [ "$PLATFORM" = wordpress ]; then
+    main=("https://$STORE_DOMAIN" "https://$STORE_DOMAIN/wp-json/agency/v1/health")
+    [ "${WP_LAUNCHED:-no}" = yes ] || { main=("https://$PREVIEW_DOMAIN"); note "before launch day: the preview answers 401 (password on)"; }
+  fi
   for u in "${main[@]}"; do printf '  %-45s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' "$u" || echo fail)"; done
   if [ "$TIER" = one-time ]; then u="https://$PIN_DOMAIN/health"; printf '  %-45s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' "$u" || echo fail)"
   else for u in "https://$EP_DOMAIN/healthz" "https://$WAP_DOMAIN/health" "https://$PP_DOMAIN/health"; do printf '  %-45s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' "$u" || echo fail)"; done; fi
@@ -744,7 +850,7 @@ cmd_check() {
 usage() {
   cat <<EOF
 ${b}agency${r} — build a client's Shopify or WordPress store one task at a time, then SEO, marketing and go-live.
-The guide lists every step in order: boilerplate/shopify-one-time.html, shopify-premium.html,
+The guide lists every step in order: docs/shopify-one-time.html, shopify-premium.html,
 wordpress-one-time.html or wordpress-premium.html. The client's config says which platform it is.
 
   ./agency setup                        once per Mac: tools, keys, logins
@@ -761,8 +867,10 @@ wordpress-one-time.html or wordpress-premium.html. The client's config says whic
                             whatsapp-setup | whatsapp-approve | whatsapp-export     (one-time tier)
   ./agency shopify <slug> [--preview]   Shopify: link the app and storefront, deploy the storefront to Oxygen
   ./agency server <slug>                Shopify: VPS DNS, admin app, agents, HTTPS, scheduler; push the app
+                                        WordPress: the site on the VPS at preview.<domain> (password), agents,
+                                        HTTPS, WP-Cron, nightly backups. Safe to re-run to release changes.
   ./agency live <slug>                  Shopify: point the domain at Shopify and open the store
-                                        (WordPress hosting and launch: hands-on steps in its guide)
+                                        WordPress: point the domain at the VPS, move the site off preview, open it
   ./agency check <slug>                 health of every domain and container
 
 Add --dry-run to any command to see what it would do.

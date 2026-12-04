@@ -358,7 +358,7 @@ Every Python agent runs its tests with `uv run --frozen pytest -q`; the Node kit
 ### 4. Build a client end to end
 
 ```bash
-open boilerplate/shopify-one-time.html     # fill the intake form → "Copy config"
+open docs/shopify-one-time.html     # fill the intake form → "Copy config"
 pbpaste | ./agency new                     # → clients/acme-shopify/ (its own git repo)
 
 ./agency step acme explore                 # then intake, research, catalog, scope, marketplace, scaffold…
@@ -369,7 +369,7 @@ pbpaste | ./agency new                     # → clients/acme-shopify/ (its own 
 ```
 
 Follow the guide for your platform and tier; it lists every step in order:
-[Shopify one-time](boilerplate/shopify-one-time.html) · [Shopify premium](boilerplate/shopify-premium.html) · [WordPress one-time](boilerplate/wordpress-one-time.html) · [WordPress premium](boilerplate/wordpress-premium.html). The accounts a live launch needs (Shopify Partner, Hostinger VPS, Resend, Meta WhatsApp, Pinterest, OpenAI/OpenRouter) are listed in each guide's *Getting the accounts ready* section, and the env keys in [`scripts/agency/client.example.env`](scripts/agency/client.example.env).
+[Shopify one-time](docs/shopify-one-time.html) · [Shopify premium](docs/shopify-premium.html) · [WordPress one-time](docs/wordpress-one-time.html) · [WordPress premium](docs/wordpress-premium.html). The accounts a live launch needs (Shopify Partner, Hostinger VPS, Resend, Meta WhatsApp, Pinterest, OpenAI/OpenRouter) are listed in each guide's *Getting the accounts ready* section, and the env keys in [`scripts/agency/client.example.env`](scripts/agency/client.example.env).
 
 ### 5. Supporting apps (optional)
 
@@ -408,7 +408,8 @@ cd website/admin && bun install && bun dev         # agency ops dashboard
 ├── boilerplate/
 │   ├── shopify-boilerplate/    ← Hydrogen storefront, admin app, plugins, Expo app (Bun + Turbo)
 │   ├── wordpress-boilerplate/  ← Bedrock + WooCommerce, block theme, composable modules (Docker)
-│   ├── harness-src/            ← single source for both harnesses: 24 skills + workflow rules
+│   └── harness-src/            ← single source for both harnesses: 24 skills + workflow rules
+├── docs/
 │   ├── create-client.sh        ← scaffolds clients/<name>-<platform>/
 │   └── {shopify,wordpress}-{one-time,premium}.html  ← the four client guides
 ├── design_system/              ← ecommerce design system (tokens, components, patterns, retrieval benchmark)

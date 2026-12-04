@@ -27,7 +27,8 @@
         "node:crypto",
         "node:fs",
         "node:path",
-        "node:url"
+        "node:url",
+        "node:zlib"
       ],
       "resolution": "lexical-not-transitive",
       "source": "bin/agency.mjs"
@@ -60,6 +61,15 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "bin/dev.mjs"
+    },
+    {
+      "imports": [
+        "node:child_process",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "bin/preview-dashboards.mjs"
     },
     {
       "imports": [
@@ -115,10 +125,31 @@
     },
     {
       "imports": [
-        "./whatsapp-chatbot-workflow-engine.mjs"
+        "./whatsapp-chatbot-workflow-engine.mjs",
+        "./whatsapp-workflow-draft-tracker.mjs",
+        "./whatsapp-workflow-map-layout.mjs"
       ],
       "resolution": "lexical-not-transitive",
       "source": "modules/whatsapp-automation/assets/whatsapp-chatbot-visual-workflow-editor.mjs"
+    },
+    {
+      "imports": [
+        "../assets/whatsapp-workflow-draft-tracker.mjs",
+        "node:assert/strict",
+        "node:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "modules/whatsapp-automation/tests/whatsapp-workflow-draft-tracker.test.mjs"
+    },
+    {
+      "imports": [
+        "../assets/whatsapp-workflow-map-layout.mjs",
+        "node:assert/strict",
+        "node:fs",
+        "node:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "modules/whatsapp-automation/tests/whatsapp-workflow-map-layout.test.mjs"
     },
     {
       "imports": [
@@ -266,6 +297,17 @@
         "node:path"
       ],
       "resolution": "lexical-not-transitive",
+      "source": "tests/cli/agency-agents-package.test.mjs"
+    },
+    {
+      "imports": [
+        "bun:test",
+        "node:child_process",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
       "source": "tests/cli/composition.test.mjs"
     },
     {
@@ -307,5 +349,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "876b8b869fc43ff09f361de828064d73ba2ec1708f3f057236c7946a465b82e4"
+  "source_fingerprint": "4c6656928ce1c010360cfab65dc59efcc17b486eb308fdc2d854708df452537e"
 }

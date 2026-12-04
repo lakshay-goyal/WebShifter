@@ -50,6 +50,13 @@
         "react-router/internal"
       ],
       "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.agents.worker.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
       "source": "apps/admin/.react-router/types/app/routes/+types/api.email-agent-premium.event.ts"
     },
     {
@@ -72,6 +79,20 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.event.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.notify-me.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.product-view.ts"
     },
     {
       "imports": [
@@ -155,6 +176,20 @@
         "react-router/internal"
       ],
       "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.agent-packages.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.agents.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
       "source": "apps/admin/.react-router/types/app/routes/+types/app.email-agent-premium.ts"
     },
     {
@@ -204,7 +239,21 @@
         "react-router/internal"
       ],
       "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.privacy-exports.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
       "source": "apps/admin/.react-router/types/app/routes/+types/app.settings.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.setup.ts"
     },
     {
       "imports": [
@@ -219,6 +268,13 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/.react-router/types/app/routes/+types/app.whatsapp-export.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.whatsapp-inbox.ts"
     },
     {
       "imports": [
@@ -246,6 +302,13 @@
         "react-router/internal"
       ],
       "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/pinterest.oauth.callback.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
       "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.app.scopes_update.ts"
     },
     {
@@ -260,6 +323,13 @@
         "react-router/internal"
       ],
       "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.create.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
       "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.data_request.ts"
     },
     {
@@ -268,6 +338,34 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.redact.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.update.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.fulfillments.create.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.inventory_levels.update.ts"
+    },
+    {
+      "imports": [
+        "react-router/internal"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.orders.create.ts"
     },
     {
       "imports": [
@@ -315,6 +413,177 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/entry.server.tsx"
+    },
+    {
+      "imports": [
+        "../plugin-dashboard/DashboardLayout",
+        "../plugin-dashboard/plugin-tier",
+        "./agency-setup-request-handlers.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agency-setup/AgencySetupWizardPage.tsx"
+    },
+    {
+      "imports": [
+        "../plugin-dashboard/DashboardLayout",
+        "./agent-packages-request-handlers.server",
+        "react",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agency-setup/AgentPackagesPage.tsx"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../../lib/agency-secret-encryption.server",
+        "@prisma/client"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agency-setup/agency-channel-settings.server.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../../lib/agency-secret-encryption.server",
+        "../../lib/settings.server",
+        "../../shopify.server",
+        "../agent-telemetry/agent-telemetry.server",
+        "../email-engine/email-runtime-settings.server",
+        "../email-engine/email-sender-and-delivery-settings",
+        "../marketing-history/marketing-dashboard-permissions.server",
+        "../pinterest-engine/pinterest-agent-connection-and-api-client.server",
+        "../pinterest-engine/pinterest-client-profile",
+        "../pinterest-engine/pinterest-store-catalog-feed.server",
+        "../pinterest-engine/pinterest-workspace-repository.server",
+        "../plugin-dashboard/plugin-tier",
+        "../whatsapp-engine/whatsapp-cloud-api-client.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
+        "./agency-channel-settings.server",
+        "./agency-worker-authorization.server",
+        "./email-sending-domain-dns-check.server",
+        "node:crypto",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agency-setup/agency-setup-request-handlers.server.ts"
+    },
+    {
+      "imports": [
+        "./agency-channel-settings.server",
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agency-setup/agency-worker-authorization.server.ts"
+    },
+    {
+      "imports": [
+        "./agent-starter-packages.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agency-setup/agent-package-kinds.server.ts"
+    },
+    {
+      "imports": [
+        "../../lib/optional-plugin-hooks.server",
+        "../../lib/settings.server",
+        "../../shopify.server",
+        "../marketing-history/marketing-dashboard-permissions.server",
+        "./agent-package-kinds.server",
+        "./agent-starter-packages.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agency-setup/agent-packages-request-handlers.server.ts"
+    },
+    {
+      "imports": [
+        "node:crypto",
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agency-setup/agent-starter-packages.server.ts"
+    },
+    {
+      "imports": [
+        "node:dns/promises"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agency-setup/email-sending-domain-dns-check.server.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../agency-setup/agency-channel-settings.server",
+        "../marketing-history/email-message-and-engagement-types",
+        "../marketing-history/marketing-history-record-repository.server",
+        "../marketing-history/marketing-record-identifier-hashing.server",
+        "./agent-telemetry.server",
+        "@prisma/client"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agent-telemetry/agent-telemetry-instrumentation.server.ts"
+    },
+    {
+      "imports": [
+        "../pinterest-engine/pinterest-agent-connection-and-api-client.server",
+        "../pinterest-engine/pinterest-client-profile",
+        "./agent-telemetry-instrumentation.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agent-telemetry/agent-telemetry-pinterest-pull.server.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../agency-setup/agency-channel-settings.server",
+        "@prisma/client",
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agent-telemetry/agent-telemetry.server.ts"
+    },
+    {
+      "imports": [
+        "react"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agents-dashboard/AgentsDashboardCharts.tsx"
+    },
+    {
+      "imports": [
+        "../plugin-dashboard/DashboardLayout",
+        "./AgentsDashboardCharts",
+        "./agents-dashboard-request-handlers.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agents-dashboard/AgentsDashboardPage.tsx"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../agency-setup/agency-channel-settings.server",
+        "../agent-telemetry/agent-telemetry.server",
+        "@prisma/client"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agents-dashboard/agents-dashboard-queries.server.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../../shopify.server",
+        "../agent-telemetry/agent-telemetry.server",
+        "../email-engine/email-automation-job-queue.server",
+        "../marketing-history/marketing-dashboard-permissions.server",
+        "./agents-dashboard-queries.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/agents-dashboard/agents-dashboard-request-handlers.server.ts"
     },
     {
       "imports": [
@@ -400,6 +669,41 @@
     },
     {
       "imports": [
+        "../../db.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-engine/email-automation-job-queue.server.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../agency-setup/agency-channel-settings.server",
+        "./email-runtime-clock-and-defaults",
+        "./email-sender-and-delivery-settings",
+        "@prisma/client"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-engine/email-runtime-settings.server.ts"
+    },
+    {
+      "imports": [
+        "../agency-setup/agency-channel-settings.server",
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-engine/email-storefront-signed-request.server.ts"
+    },
+    {
+      "imports": [
+        "../../lib/optional-plugin-hooks.server",
+        "./email-automation-event-contract",
+        "./email-commerce-webhook-context"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-engine/native-email-plugin-hooks.server.ts"
+    },
+    {
+      "imports": [
         "../plugin-dashboard/DashboardLayout",
         "./email-automation-settings-request-handlers.server",
         "react-router"
@@ -419,16 +723,52 @@
     },
     {
       "imports": [
+        "../agency-setup/agent-package-kinds.server",
+        "../email-engine/email-sender-and-delivery-settings",
+        "./email-editor-workspace-repository.server",
+        "./email-template-and-sequence-draft-model",
+        "./email-workflow-package-validation"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-marketing/email-agent-package-kind.server.ts"
+    },
+    {
+      "imports": [
         "../../db.server",
         "../../shopify.server",
+        "../agency-setup/agency-channel-settings.server",
+        "../email-engine/email-runtime-settings.server",
+        "../email-engine/email-sender-and-delivery-settings",
         "../marketing-history/marketing-dashboard-permissions.server",
         "./email-editor-workspace-repository.server",
-        "./email-sender-and-delivery-settings",
+        "./email-sequence-enrollment-and-delivery.server",
         "./email-workflow-package-validation",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/features/email-marketing/email-automation-settings-request-handlers.server.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../email-engine/email-commerce-webhook-context",
+        "../email-engine/email-runtime-settings.server",
+        "./email-sequence-enrollment-and-delivery.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-marketing/email-commerce-event-adapters.server.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../../shopify.server",
+        "../email-engine/email-runtime-settings.server",
+        "./email-runtime-template-renderer",
+        "./email-sequence-enrollment-and-delivery.server",
+        "./email-workflow-package-validation"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-marketing/email-derived-trigger-scans.server.ts"
     },
     {
       "imports": [
@@ -444,6 +784,7 @@
     {
       "imports": [
         "../../db.server",
+        "../agent-telemetry/agent-telemetry.server",
         "./email-template-and-sequence-draft-model",
         "@prisma/client",
         "node:crypto"
@@ -454,9 +795,40 @@
     {
       "imports": [
         "../../db.server",
+        "./email-commerce-event-adapters.server",
+        "./email-sequence-enrollment-and-delivery.server",
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-marketing/email-product-interest.server.ts"
+    },
+    {
+      "imports": [
+        "../email-engine/email-runtime-clock-and-defaults"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-marketing/email-runtime-profile.ts"
+    },
+    {
+      "imports": [
+        "../email-engine/email-automation-event-contract",
+        "../email-engine/email-runtime-clock-and-defaults"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-marketing/email-runtime-template-renderer.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
         "../../shopify.server",
+        "../agent-telemetry/agent-telemetry.server",
+        "../email-engine/email-automation-event-contract",
+        "../email-engine/email-automation-job-queue.server",
+        "../email-engine/email-runtime-settings.server",
+        "../email-engine/email-sender-and-delivery-settings",
         "../marketing-history/email-message-history-ledger.server",
-        "./email-sender-and-delivery-settings",
+        "./email-runtime-profile",
+        "./email-runtime-template-renderer",
         "./email-workflow-package-validation",
         "node:crypto"
       ],
@@ -465,7 +837,9 @@
     },
     {
       "imports": [
-        "./email-sender-and-delivery-settings",
+        "../email-engine/email-sender-and-delivery-settings",
+        "./email-runtime-profile",
+        "./email-runtime-template-renderer",
         "./email-workflow-package-validation"
       ],
       "resolution": "lexical-not-transitive",
@@ -473,10 +847,26 @@
     },
     {
       "imports": [
-        "./email-sender-and-delivery-settings"
+        "../email-engine/email-automation-event-contract",
+        "../email-engine/email-sender-and-delivery-settings",
+        "./email-runtime-profile",
+        "./email-runtime-template-renderer"
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/features/email-marketing/email-workflow-package-validation.ts"
+    },
+    {
+      "imports": [
+        "../email-engine/email-automation-event-contract",
+        "../email-engine/email-commerce-webhook-context",
+        "../email-engine/email-runtime-settings.server",
+        "./email-agent-package-kind.server",
+        "./email-commerce-event-adapters.server",
+        "./email-product-interest.server",
+        "./email-sequence-enrollment-and-delivery.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/email-marketing/one-time-plugin-integration.server.ts"
     },
     {
       "imports": [
@@ -490,7 +880,8 @@
     {
       "imports": [
         "../../db.server",
-        "../whatsapp-support/whatsapp-conversation-record-repository.server",
+        "../agent-telemetry/agent-telemetry.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
         "./email-engagement-event-processing",
         "./email-message-and-engagement-types",
         "./marketing-history-record-repository.server"
@@ -508,6 +899,7 @@
     {
       "imports": [
         "../../db.server",
+        "../email-engine/email-runtime-settings.server",
         "./email-engagement-event-processing",
         "./email-message-and-engagement-types",
         "./marketing-history-record-repository.server",
@@ -536,7 +928,9 @@
       "imports": [
         "../../lib/settings.server",
         "../../shopify.server",
-        "../whatsapp-support/whatsapp-conversation-record-repository.server",
+        "../agent-telemetry/agent-telemetry.server",
+        "../email-engine/email-runtime-settings.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
         "./customer-marketing-report-queries.server",
         "./email-message-history-ledger.server",
         "./marketing-dashboard-permissions.server",
@@ -550,6 +944,7 @@
     {
       "imports": [
         "../../db.server",
+        "../email-engine/email-runtime-settings.server",
         "./email-message-history-ledger.server",
         "./incoming-email-query-capture.server",
         "./marketing-history-record-repository.server",
@@ -601,20 +996,39 @@
     },
     {
       "imports": [
+        "../pinterest-engine/pinterest-agent-connection-and-api-client.server",
+        "../pinterest-engine/pinterest-workspace-repository.server",
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/pinterest-agent-premium/pinterest-premium-scheduled-worker.server.ts"
+    },
+    {
+      "imports": [
         "../plugin-dashboard/DashboardLayout",
         "./pinterest-plugin-contracts",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/pinterest-agent/PinterestAgentDashboardPage.tsx"
+      "source": "apps/admin/app/features/pinterest-engine/PinterestAgentDashboardPage.tsx"
     },
     {
       "imports": [
+        "../agency-setup/agency-channel-settings.server",
+        "./pinterest-client-profile",
         "./pinterest-plugin-contracts",
         "node:crypto"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/pinterest-agent/pinterest-agent-connection-and-api-client.server.ts"
+      "source": "apps/admin/app/features/pinterest-engine/pinterest-agent-connection-and-api-client.server.ts"
+    },
+    {
+      "imports": [
+        "../plugin-dashboard/plugin-tier",
+        "./pinterest-plugin-contracts"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/pinterest-engine/pinterest-client-profile.ts"
     },
     {
       "imports": [
@@ -630,14 +1044,16 @@
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/pinterest-agent/pinterest-dashboard-request-handlers.server.ts"
+      "source": "apps/admin/app/features/pinterest-engine/pinterest-dashboard-request-handlers.server.ts"
     },
     {
       "imports": [
-        "./pinterest-plugin-operations.json"
+        "./pinterest-agent-connection-and-api-client.server",
+        "./pinterest-plugin-contracts",
+        "./pinterest-workspace-repository.server"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/pinterest-agent/pinterest-plugin-contracts.ts"
+      "source": "apps/admin/app/features/pinterest-engine/pinterest-product-event-forwarder.server.ts"
     },
     {
       "imports": [
@@ -647,7 +1063,7 @@
         "./pinterest-workspace-repository.server"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/pinterest-agent/pinterest-store-catalog-feed.server.ts"
+      "source": "apps/admin/app/features/pinterest-engine/pinterest-store-catalog-feed.server.ts"
     },
     {
       "imports": [
@@ -655,16 +1071,7 @@
         "./pinterest-plugin-contracts"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/pinterest-agent/pinterest-workspace-repository.server.ts"
-    },
-    {
-      "imports": [
-        "../pinterest-agent/pinterest-agent-connection-and-api-client.server",
-        "../pinterest-agent/pinterest-workspace-repository.server",
-        "node:crypto"
-      ],
-      "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/pinterest-agent-premium/pinterest-premium-scheduled-worker.server.ts"
+      "source": "apps/admin/app/features/pinterest-engine/pinterest-workspace-repository.server.ts"
     },
     {
       "imports": [
@@ -698,13 +1105,32 @@
     },
     {
       "imports": [
+        "./plugin-tier"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/plugin-dashboard/plugin-catalog.ts"
+    },
+    {
+      "imports": [
         "../../db.server",
         "../marketing-history/marketing-history-record-repository.server",
-        "../whatsapp-support/whatsapp-conversation-record-repository.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
         "./plugin-catalog"
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/features/plugin-dashboard/plugin-workspaces.server.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "../agent-telemetry/agent-telemetry.server",
+        "../marketing-history/marketing-history-record-repository.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
+        "@prisma/client",
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/privacy/customer-data-request-export.server.ts"
     },
     {
       "imports": [
@@ -728,8 +1154,8 @@
     {
       "imports": [
         "../marketing-history/marketing-history-record-repository.server",
-        "../whatsapp-support/whatsapp-cloud-api-client.server",
-        "../whatsapp-support/whatsapp-conversation-record-repository.server",
+        "../whatsapp-engine/whatsapp-cloud-api-client.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
         "./premium-api-connection.server",
         "./premium-evidence-page-builder"
       ],
@@ -741,9 +1167,9 @@
         "../../lib/settings.server",
         "../../shopify.server",
         "../marketing-history/marketing-dashboard-permissions.server",
-        "../whatsapp-support/approved-whatsapp-template-campaigns.server",
-        "../whatsapp-support/whatsapp-conversation-record-repository.server",
-        "../whatsapp-support/whatsapp-workflow-and-message-orchestration.server",
+        "../whatsapp-engine/approved-whatsapp-template-campaigns.server",
+        "../whatsapp-engine/whatsapp-conversation-and-message-orchestration.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
         "./premium-api-connection.server",
         "./premium-plugin-contracts",
         "react-router"
@@ -769,7 +1195,101 @@
     {
       "imports": [
         "../plugin-dashboard/DashboardLayout",
+        "./whatsapp-connection-and-inbox-dashboard-request-handlers.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/whatsapp-engine/WhatsAppConnectionAndInboxDashboardPage.tsx"
+    },
+    {
+      "imports": [
+        "./whatsapp-cloud-api-client.server",
+        "./whatsapp-conversation-and-message-orchestration.server",
+        "./whatsapp-conversation-record-repository.server",
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/whatsapp-engine/approved-whatsapp-template-campaigns.server.ts"
+    },
+    {
+      "imports": [
+        "./whatsapp-conversation-record-repository.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/whatsapp-engine/whatsapp-app-uninstall-and-data-erasure.server.ts"
+    },
+    {
+      "imports": [
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/whatsapp-engine/whatsapp-cloud-api-client.server.ts"
+    },
+    {
+      "imports": [
+        "../../lib/settings.server",
+        "../../shopify.server",
+        "../agency-setup/agency-channel-settings.server",
+        "../marketing-history/marketing-dashboard-permissions.server",
+        "../plugin-dashboard/plugin-tier",
+        "./approved-whatsapp-template-campaigns.server",
+        "./whatsapp-cloud-api-client.server",
+        "./whatsapp-conversation-and-message-orchestration.server",
+        "./whatsapp-conversation-record-repository.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/whatsapp-engine/whatsapp-connection-and-inbox-dashboard-request-handlers.server.ts"
+    },
+    {
+      "imports": [
+        "../../lib/optional-plugin-hooks.server",
+        "../agent-telemetry/agent-telemetry-instrumentation.server",
+        "../agent-telemetry/agent-telemetry.server",
+        "../marketing-history/marketing-history-record-repository.server",
+        "../marketing-history/whatsapp-customer-account-linking.server",
+        "./whatsapp-cloud-api-client.server",
+        "./whatsapp-cloud-messaging.mjs",
+        "./whatsapp-conversation-automation",
+        "./whatsapp-conversation-record-repository.server",
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/whatsapp-engine/whatsapp-conversation-and-message-orchestration.server.ts"
+    },
+    {
+      "imports": [
+        "./whatsapp-cloud-api-client.server",
+        "./whatsapp-cloud-messaging.mjs",
+        "./whatsapp-conversation-record-repository.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/whatsapp-engine/whatsapp-conversation-automation.ts"
+    },
+    {
+      "imports": [
+        "../../db.server",
+        "@prisma/client",
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server.ts"
+    },
+    {
+      "imports": [
+        "./whatsapp-cloud-api-client.server",
+        "./whatsapp-conversation-and-message-orchestration.server",
+        "./whatsapp-conversation-record-repository.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/features/whatsapp-engine/whatsapp-webhook-request-handlers.server.ts"
+    },
+    {
+      "imports": [
+        "../plugin-dashboard/DashboardLayout",
         "./whatsapp-chatbot-workflow-engine.mjs",
+        "./whatsapp-runtime-settings-form",
         "./whatsapp-support-dashboard-request-handlers.server",
         "react",
         "react-router"
@@ -779,20 +1299,23 @@
     },
     {
       "imports": [
-        "./whatsapp-cloud-api-client.server",
-        "./whatsapp-conversation-record-repository.server",
-        "./whatsapp-workflow-and-message-orchestration.server",
-        "node:crypto"
+        "../../lib/optional-plugin-hooks.server",
+        "./whatsapp-agent-package-kind.server",
+        "./whatsapp-workflow-and-message-orchestration.server"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/whatsapp-support/approved-whatsapp-template-campaigns.server.ts"
+      "source": "apps/admin/app/features/whatsapp-support/one-time-plugin-integration.server.ts"
     },
     {
       "imports": [
-        "./whatsapp-conversation-record-repository.server"
+        "../agency-setup/agent-package-kinds.server",
+        "../agency-setup/agent-starter-packages.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
+        "./whatsapp-chatbot-workflow-engine.mjs",
+        "./whatsapp-workflow-and-message-orchestration.server"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server.ts"
+      "source": "apps/admin/app/features/whatsapp-support/whatsapp-agent-package-kind.server.ts"
     },
     {
       "imports": [
@@ -804,28 +1327,27 @@
     },
     {
       "imports": [
-        "node:crypto"
+        "../whatsapp-engine/whatsapp-cloud-messaging.mjs"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/whatsapp-support/whatsapp-cloud-api-client.server.ts"
+      "source": "apps/admin/app/features/whatsapp-support/whatsapp-chatbot-workflow-engine.mjs"
     },
     {
       "imports": [
-        "../../db.server",
-        "@prisma/client",
-        "node:crypto"
+        "./whatsapp-chatbot-workflow-engine.mjs"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server.ts"
+      "source": "apps/admin/app/features/whatsapp-support/whatsapp-runtime-settings-form.ts"
     },
     {
       "imports": [
         "../../lib/settings.server",
         "../../shopify.server",
         "../marketing-history/marketing-dashboard-permissions.server",
-        "./approved-whatsapp-template-campaigns.server",
-        "./whatsapp-cloud-api-client.server",
-        "./whatsapp-conversation-record-repository.server",
+        "../whatsapp-engine/whatsapp-cloud-api-client.server",
+        "../whatsapp-engine/whatsapp-connection-and-inbox-dashboard-request-handlers.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
+        "./whatsapp-runtime-settings-form",
         "./whatsapp-workflow-and-message-orchestration.server",
         "react-router"
       ],
@@ -834,25 +1356,34 @@
     },
     {
       "imports": [
-        "./whatsapp-cloud-api-client.server",
-        "./whatsapp-conversation-record-repository.server",
-        "./whatsapp-workflow-and-message-orchestration.server",
-        "react-router"
-      ],
-      "resolution": "lexical-not-transitive",
-      "source": "apps/admin/app/features/whatsapp-support/whatsapp-webhook-request-handlers.server.ts"
-    },
-    {
-      "imports": [
-        "../marketing-history/marketing-history-record-repository.server",
-        "../marketing-history/whatsapp-customer-account-linking.server",
+        "../agent-telemetry/agent-telemetry-instrumentation.server",
+        "../agent-telemetry/agent-telemetry.server",
+        "../whatsapp-engine/whatsapp-cloud-api-client.server",
+        "../whatsapp-engine/whatsapp-conversation-and-message-orchestration.server",
+        "../whatsapp-engine/whatsapp-conversation-record-repository.server",
         "./whatsapp-chatbot-workflow-engine.mjs",
-        "./whatsapp-cloud-api-client.server",
-        "./whatsapp-conversation-record-repository.server",
+        "./whatsapp-order-status-lookup.server",
         "node:crypto"
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server.ts"
+    },
+    {
+      "imports": [
+        "node:crypto"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/lib/agency-secret-encryption.server.ts"
+    },
+    {
+      "imports": [
+        "../features/agency-setup/agent-package-kinds.server",
+        "../features/email-engine/email-automation-event-contract",
+        "../features/email-engine/email-commerce-webhook-context",
+        "../features/whatsapp-engine/whatsapp-conversation-automation"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/lib/optional-plugin-hooks.server.ts"
     },
     {
       "imports": [
@@ -876,6 +1407,17 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/routes/_index/route.tsx"
+    },
+    {
+      "imports": [
+        "../features/agency-setup/agency-worker-authorization.server",
+        "../features/agent-telemetry/agent-telemetry-pinterest-pull.server",
+        "../features/agent-telemetry/agent-telemetry.server",
+        "../features/marketing-history/marketing-history-maintenance-worker.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/api.agents.worker.tsx"
     },
     {
       "imports": [
@@ -907,8 +1449,10 @@
     },
     {
       "imports": [
-        "../features/email-marketing/email-sequence-enrollment-and-delivery.server",
-        "node:crypto",
+        "../features/email-engine/email-automation-event-contract",
+        "../features/email-engine/email-storefront-signed-request.server",
+        "../features/email-engine/native-email-plugin-hooks.server",
+        "../lib/optional-plugin-hooks.server",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
@@ -916,6 +1460,28 @@
     },
     {
       "imports": [
+        "../features/email-engine/email-storefront-signed-request.server",
+        "../features/email-marketing/email-product-interest.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/api.email-automation.notify-me.tsx"
+    },
+    {
+      "imports": [
+        "../features/email-engine/email-storefront-signed-request.server",
+        "../features/email-marketing/email-product-interest.server",
+        "../features/email-marketing/email-sequence-enrollment-and-delivery.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/api.email-automation.product-view.tsx"
+    },
+    {
+      "imports": [
+        "../features/agency-setup/agency-worker-authorization.server",
+        "../features/agent-telemetry/agent-telemetry-instrumentation.server",
+        "../features/email-engine/email-runtime-settings.server",
         "../features/marketing-history/email-engagement-event-processing",
         "../features/marketing-history/email-message-history-ledger.server",
         "../features/marketing-history/incoming-email-query-capture.server",
@@ -928,9 +1494,11 @@
     },
     {
       "imports": [
+        "../features/agency-setup/agency-worker-authorization.server",
+        "../features/agent-telemetry/agent-telemetry.server",
+        "../features/email-marketing/email-derived-trigger-scans.server",
         "../features/email-marketing/email-sequence-enrollment-and-delivery.server",
         "../features/marketing-history/marketing-history-maintenance-worker.server",
-        "node:crypto",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
@@ -946,9 +1514,9 @@
     },
     {
       "imports": [
+        "../features/email-engine/email-storefront-signed-request.server",
         "../features/marketing-history/marketing-history-record-repository.server",
         "../features/marketing-history/whatsapp-customer-account-linking.server",
-        "node:crypto",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
@@ -963,7 +1531,7 @@
     },
     {
       "imports": [
-        "../features/pinterest-agent/pinterest-store-catalog-feed.server"
+        "../features/pinterest-engine/pinterest-store-catalog-feed.server"
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/routes/api.pinterest-agent.snapshot.tsx"
@@ -978,9 +1546,10 @@
     },
     {
       "imports": [
-        "../features/whatsapp-support/whatsapp-cloud-api-client.server",
-        "../features/whatsapp-support/whatsapp-conversation-record-repository.server",
-        "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server",
+        "../features/agency-setup/agency-worker-authorization.server",
+        "../features/agent-telemetry/agent-telemetry.server",
+        "../features/whatsapp-engine/whatsapp-conversation-and-message-orchestration.server",
+        "../features/whatsapp-engine/whatsapp-conversation-record-repository.server",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
@@ -988,7 +1557,7 @@
     },
     {
       "imports": [
-        "../features/whatsapp-support/whatsapp-webhook-request-handlers.server"
+        "../features/whatsapp-engine/whatsapp-webhook-request-handlers.server"
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/routes/api.whatsapp.$shop.tsx"
@@ -1001,6 +1570,22 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/routes/app._index.tsx"
+    },
+    {
+      "imports": [
+        "../features/agency-setup/AgentPackagesPage",
+        "../features/agency-setup/agent-packages-request-handlers.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/app.agent-packages.tsx"
+    },
+    {
+      "imports": [
+        "../features/agents-dashboard/AgentsDashboardPage",
+        "../features/agents-dashboard/agents-dashboard-request-handlers.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/app.agents.tsx"
     },
     {
       "imports": [
@@ -1036,8 +1621,9 @@
     },
     {
       "imports": [
-        "../features/pinterest-agent/PinterestAgentDashboardPage",
-        "../features/pinterest-agent/pinterest-dashboard-request-handlers.server",
+        "../features/pinterest-agent-premium/pinterest-premium-operations.json",
+        "../features/pinterest-engine/PinterestAgentDashboardPage",
+        "../features/pinterest-engine/pinterest-dashboard-request-handlers.server",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
@@ -1045,8 +1631,9 @@
     },
     {
       "imports": [
-        "../features/pinterest-agent/PinterestAgentDashboardPage",
-        "../features/pinterest-agent/pinterest-dashboard-request-handlers.server",
+        "../features/pinterest-agent/pinterest-launch-operations.json",
+        "../features/pinterest-engine/PinterestAgentDashboardPage",
+        "../features/pinterest-engine/pinterest-dashboard-request-handlers.server",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
@@ -1067,6 +1654,16 @@
     },
     {
       "imports": [
+        "../features/plugin-dashboard/DashboardLayout",
+        "../features/privacy/customer-data-request-export.server",
+        "../shopify.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/app.privacy-exports.tsx"
+    },
+    {
+      "imports": [
         "../db.server",
         "../lib/settings-lock.server",
         "../lib/settings.server",
@@ -1076,6 +1673,14 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/routes/app.settings.tsx"
+    },
+    {
+      "imports": [
+        "../features/agency-setup/AgencySetupWizardPage",
+        "../features/agency-setup/agency-setup-request-handlers.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/app.setup.tsx"
     },
     {
       "imports": [
@@ -1093,14 +1698,22 @@
     {
       "imports": [
         "../features/marketing-history/marketing-dashboard-permissions.server",
-        "../features/whatsapp-support/whatsapp-conversation-record-repository.server",
-        "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server",
+        "../features/whatsapp-engine/whatsapp-conversation-and-message-orchestration.server",
+        "../features/whatsapp-engine/whatsapp-conversation-record-repository.server",
         "../lib/settings.server",
         "../shopify.server",
         "react-router"
       ],
       "resolution": "lexical-not-transitive",
       "source": "apps/admin/app/routes/app.whatsapp-export.tsx"
+    },
+    {
+      "imports": [
+        "../features/whatsapp-engine/WhatsAppConnectionAndInboxDashboardPage",
+        "../features/whatsapp-engine/whatsapp-connection-and-inbox-dashboard-request-handlers.server"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/app.whatsapp-inbox.tsx"
     },
     {
       "imports": [
@@ -1146,6 +1759,14 @@
     },
     {
       "imports": [
+        "../features/agency-setup/agency-setup-request-handlers.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/pinterest.oauth.callback.tsx"
+    },
+    {
+      "imports": [
         "../db.server",
         "../shopify.server",
         "react-router"
@@ -1156,7 +1777,8 @@
     {
       "imports": [
         "../db.server",
-        "../features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server",
+        "../features/whatsapp-engine/whatsapp-app-uninstall-and-data-erasure.server",
+        "../lib/optional-plugin-hooks.server",
         "../shopify.server",
         "react-router"
       ],
@@ -1165,6 +1787,16 @@
     },
     {
       "imports": [
+        "../features/email-engine/native-email-plugin-hooks.server",
+        "../shopify.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/webhooks.customers.create.tsx"
+    },
+    {
+      "imports": [
+        "../features/privacy/customer-data-request-export.server",
         "../shopify.server",
         "react-router"
       ],
@@ -1174,10 +1806,13 @@
     {
       "imports": [
         "../db.server",
+        "../features/agent-telemetry/agent-telemetry.server",
         "../features/marketing-history/email-message-history-ledger.server",
         "../features/marketing-history/marketing-history-record-repository.server",
-        "../features/whatsapp-support/whatsapp-conversation-record-repository.server",
-        "../features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server",
+        "../features/privacy/customer-data-request-export.server",
+        "../features/whatsapp-engine/whatsapp-conversation-and-message-orchestration.server",
+        "../features/whatsapp-engine/whatsapp-conversation-record-repository.server",
+        "../lib/optional-plugin-hooks.server",
         "../shopify.server",
         "react-router"
       ],
@@ -1186,6 +1821,45 @@
     },
     {
       "imports": [
+        "../features/agent-telemetry/agent-telemetry-instrumentation.server",
+        "../features/email-engine/native-email-plugin-hooks.server",
+        "../shopify.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/webhooks.customers.update.tsx"
+    },
+    {
+      "imports": [
+        "../features/email-engine/native-email-plugin-hooks.server",
+        "../shopify.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/webhooks.fulfillments.create.tsx"
+    },
+    {
+      "imports": [
+        "../features/email-engine/native-email-plugin-hooks.server",
+        "../shopify.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/webhooks.inventory_levels.update.tsx"
+    },
+    {
+      "imports": [
+        "../features/agent-telemetry/agent-telemetry.server",
+        "../features/email-engine/native-email-plugin-hooks.server",
+        "../shopify.server",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "apps/admin/app/routes/webhooks.orders.create.tsx"
+    },
+    {
+      "imports": [
+        "../features/pinterest-engine/pinterest-product-event-forwarder.server",
         "../shopify.server",
         "react-router"
       ],
@@ -1195,7 +1869,9 @@
     {
       "imports": [
         "../db.server",
-        "../features/whatsapp-support/whatsapp-app-uninstall-and-data-erasure.server",
+        "../features/agency-setup/agency-channel-settings.server",
+        "../features/whatsapp-engine/whatsapp-app-uninstall-and-data-erasure.server",
+        "../lib/optional-plugin-hooks.server",
         "../shopify.server",
         "react-router"
       ],
@@ -3995,6 +4671,13 @@
     },
     {
       "imports": [
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "scripts/agency-scheduler.mjs"
+    },
+    {
+      "imports": [
         "node:fs",
         "node:path",
         "node:url"
@@ -4004,22 +4687,46 @@
     },
     {
       "imports": [
-        "../../apps/admin/app/features/email-agent-premium/EmailAgentPremiumDashboardPage",
-        "../../apps/admin/app/features/email-marketing/EmailAutomationSettingsPage",
-        "../../apps/admin/app/features/email-marketing/EmailTemplateAndSequenceEditorPage",
         "../../apps/admin/app/features/marketing-history/MarketingHistoryDashboardPage",
-        "../../apps/admin/app/features/pinterest-agent/PinterestAgentDashboardPage",
         "../../apps/admin/app/features/plugin-dashboard/DashboardLayout",
         "../../apps/admin/app/features/plugin-dashboard/PluginLibraryPage",
         "../../apps/admin/app/features/plugin-dashboard/PluginOverviewPage",
-        "../../apps/admin/app/features/whatsapp-agent-premium/WhatsAppPremiumDashboardPage",
-        "../../apps/admin/app/features/whatsapp-support/WhatsAppSupportDashboardPage",
+        "../../apps/admin/app/features/whatsapp-engine/WhatsAppConnectionAndInboxDashboardPage",
         "../../apps/admin/node_modules/react",
         "../../apps/admin/node_modules/react-dom/client",
-        "../../apps/admin/node_modules/react-router"
+        "../../apps/admin/node_modules/react-router",
+        "./one-time-pages",
+        "./premium-pages"
       ],
       "resolution": "lexical-not-transitive",
       "source": "scripts/dashboard-preview/client.tsx"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/email-marketing/EmailAutomationSettingsPage",
+        "../../apps/admin/app/features/email-marketing/EmailTemplateAndSequenceEditorPage",
+        "../../apps/admin/app/features/pinterest-engine/PinterestAgentDashboardPage",
+        "../../apps/admin/app/features/whatsapp-support/WhatsAppSupportDashboardPage"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "scripts/dashboard-preview/one-time-pages.tsx"
+    },
+    {
+      "imports": [
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "scripts/dashboard-preview/one-time-seed.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/email-agent-premium/EmailAgentPremiumDashboardPage",
+        "../../apps/admin/app/features/pinterest-engine/PinterestAgentDashboardPage",
+        "../../apps/admin/app/features/whatsapp-agent-premium/WhatsAppPremiumDashboardPage"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "scripts/dashboard-preview/premium-pages.tsx"
     },
     {
       "imports": [
@@ -4063,6 +4770,80 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "scripts/whatsapp-automation-export.mjs"
+    },
+    {
+      "imports": [
+        "./agency-test-environment",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/agency-setup/agency-channel-settings.test.ts"
+    },
+    {
+      "imports": [
+        "./agency-test-environment",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/agency-setup/agency-setup-wizard.test.ts"
+    },
+    {
+      "imports": [
+        "bun:test",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/agency-setup/agency-test-environment.ts"
+    },
+    {
+      "imports": [
+        "./agency-test-environment",
+        "bun:test",
+        "node:crypto",
+        "node:fs"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/agency-setup/agency-worker-authorization.test.ts"
+    },
+    {
+      "imports": [
+        "bun:sqlite",
+        "bun:test",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/agent-packages/agent-packages.test.ts"
+    },
+    {
+      "imports": [
+        "../agency-setup/agency-test-environment",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/agent-telemetry/agent-telemetry-instrumentation.test.ts"
+    },
+    {
+      "imports": [
+        "../agency-setup/agency-test-environment",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/agent-telemetry/agent-telemetry.test.ts"
+    },
+    {
+      "imports": [
+        "bun:sqlite",
+        "bun:test",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/agents-dashboard/agents-dashboard.test.ts"
     },
     {
       "imports": [
@@ -4121,6 +4902,7 @@
     },
     {
       "imports": [
+        "../support/shopify-server-mock",
         "bun:test",
         "node:fs",
         "node:os",
@@ -4134,6 +4916,7 @@
         "../../apps/admin/node_modules/react",
         "../../apps/admin/node_modules/react-dom/server",
         "../../apps/admin/node_modules/react-router",
+        "../support/shopify-server-mock",
         "bun:test",
         "node:fs",
         "node:os",
@@ -4152,6 +4935,7 @@
     },
     {
       "imports": [
+        "../support/shopify-server-mock",
         "./email-automation-package.test",
         "bun:test",
         "node:crypto",
@@ -4164,12 +4948,63 @@
     },
     {
       "imports": [
+        "../agency-setup/agency-test-environment",
+        "./email-runtime-v2-fixtures",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/email-automation/email-delivery-worker-telemetry.test.ts"
+    },
+    {
+      "imports": [
         "../../apps/admin/app/features/email-marketing/email-template-and-sequence-draft-model",
         "./email-automation-package.test",
         "bun:test"
       ],
       "resolution": "lexical-not-transitive",
       "source": "tests/email-automation/email-editor-model.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/email-marketing/email-runtime-profile",
+        "../../apps/admin/app/features/email-marketing/email-runtime-template-renderer",
+        "../../apps/admin/app/features/email-marketing/email-template-and-sequence-draft-model",
+        "../../apps/admin/app/features/email-marketing/email-workflow-package-validation",
+        "bun:test",
+        "node:fs",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/email-automation/email-runtime-contract.test.ts"
+    },
+    {
+      "imports": [
+        "../support/shopify-server-mock",
+        "./email-runtime-v2-fixtures",
+        "bun:test",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/email-automation/email-runtime-v2-delivery.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/email-marketing/email-runtime-profile"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/email-automation/email-runtime-v2-fixtures.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/email-marketing/email-runtime-profile",
+        "../../apps/admin/app/features/email-marketing/email-workflow-package-validation",
+        "./email-runtime-v2-fixtures",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/email-automation/email-runtime-v2-validation.test.ts"
     },
     {
       "imports": [
@@ -4181,41 +5016,112 @@
     },
     {
       "imports": [
-        "../../apps/admin/app/features/pinterest-agent/pinterest-agent-connection-and-api-client.server",
-        "../../apps/admin/app/features/pinterest-agent/pinterest-plugin-contracts",
+        "../agency-setup/agency-test-environment",
+        "bun:test",
+        "node:crypto",
+        "node:fs"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/email-engine/event-route-without-native-plugin.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/pinterest-agent/pinterest-launch-operations.json",
+        "../../apps/admin/app/features/pinterest-engine/pinterest-plugin-contracts",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/pinterest-agent/pinterest-launch-operations.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/pinterest-agent-premium/pinterest-premium-operations.json",
+        "../../apps/admin/app/features/pinterest-engine/pinterest-plugin-contracts",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/pinterest-agent-premium/pinterest-premium-operations.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/pinterest-engine/pinterest-agent-connection-and-api-client.server",
+        "../../apps/admin/node_modules/react",
+        "../../apps/admin/node_modules/react-dom/server",
+        "../support/shopify-server-mock",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/pinterest-engine/pinterest-catalog-events-and-dashboard.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/pinterest-engine/pinterest-agent-connection-and-api-client.server",
+        "../../apps/admin/app/features/pinterest-engine/pinterest-client-profile",
+        "../../apps/admin/app/features/plugin-dashboard/plugin-tier",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/pinterest-engine/pinterest-client-profile.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/pinterest-engine/pinterest-agent-connection-and-api-client.server",
+        "../../apps/admin/app/features/pinterest-engine/pinterest-plugin-contracts",
+        "../support/shopify-server-mock",
         "bun:test",
         "one.myshopify.com"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "tests/pinterest-agent/pinterest-plugin-contracts.test.ts"
+      "source": "tests/pinterest-engine/pinterest-plugin-contracts.test.ts"
     },
     {
       "imports": [
-        "../../apps/admin/app/features/pinterest-agent/pinterest-portable-handoff-archive.server",
+        "../../apps/admin/app/features/pinterest-engine/pinterest-portable-handoff-archive.server",
         "bun:test"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "tests/pinterest-agent/pinterest-portable-archive.test.ts"
+      "source": "tests/pinterest-engine/pinterest-portable-archive.test.ts"
     },
     {
       "imports": [
+        "../support/shopify-server-mock",
         "bun:test"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "tests/pinterest-agent/pinterest-route-permissions.test.ts"
+      "source": "tests/pinterest-engine/pinterest-route-permissions.test.ts"
     },
     {
       "imports": [
         "../../apps/admin/node_modules/react",
         "../../apps/admin/node_modules/react-dom/server",
         "../../apps/admin/node_modules/react-router",
+        "../support/shopify-server-mock",
         "bun:test",
         "node:fs",
         "node:os",
         "node:path"
       ],
       "resolution": "lexical-not-transitive",
-      "source": "tests/pinterest-agent/serve-connected-fixture.ts"
+      "source": "tests/pinterest-engine/serve-connected-fixture.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/plugin-dashboard/plugin-catalog",
+        "../../apps/admin/app/features/plugin-dashboard/plugin-tier",
+        "bun:test"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/plugin-dashboard/plugin-tier.test.ts"
+    },
+    {
+      "imports": [
+        "bun:test",
+        "node:fs",
+        "node:path",
+        "node:url"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/plugin-dashboard/tier-boundaries.test.ts"
     },
     {
       "imports": [
@@ -4228,6 +5134,7 @@
     },
     {
       "imports": [
+        "../support/shopify-server-mock",
         "bun:sqlite",
         "bun:test",
         "node:fs",
@@ -4239,6 +5146,29 @@
     },
     {
       "imports": [
+        "../support/shopify-server-mock",
+        "bun:sqlite",
+        "bun:test",
+        "node:fs",
+        "node:os",
+        "node:path"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/privacy/privacy-handlers.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/plugin-dashboard/plugin-tier",
+        "../../scripts/agency-scheduler.mjs",
+        "bun:test",
+        "node:fs"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/scheduler/agency-scheduler.test.ts"
+    },
+    {
+      "imports": [
+        "../support/shopify-server-mock",
         "bun:test",
         "node:assert/strict"
       ],
@@ -4257,10 +5187,28 @@
     },
     {
       "imports": [
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-cloud-api-client.server",
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server",
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-webhook-request-handlers.server",
         "../../apps/admin/app/features/whatsapp-support/whatsapp-chatbot-workflow-engine.mjs",
-        "../../apps/admin/app/features/whatsapp-support/whatsapp-cloud-api-client.server",
-        "../../apps/admin/app/features/whatsapp-support/whatsapp-conversation-record-repository.server",
-        "../../apps/admin/app/features/whatsapp-support/whatsapp-webhook-request-handlers.server",
+        "../../apps/admin/app/features/whatsapp-support/whatsapp-order-status-lookup.server",
+        "../../apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server",
+        "@prisma/client",
+        "bun:sqlite",
+        "bun:test",
+        "node:crypto",
+        "node:fs",
+        "react-router"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/whatsapp-automation/runtime-v2.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-cloud-api-client.server",
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server",
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-webhook-request-handlers.server",
+        "../../apps/admin/app/features/whatsapp-support/whatsapp-chatbot-workflow-engine.mjs",
         "../../apps/admin/app/features/whatsapp-support/whatsapp-workflow-and-message-orchestration.server",
         "./fixture.json",
         "@prisma/client",
@@ -4272,11 +5220,26 @@
       ],
       "resolution": "lexical-not-transitive",
       "source": "tests/whatsapp-automation/runtime.test.ts"
+    },
+    {
+      "imports": [
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-cloud-api-client.server",
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-cloud-messaging.mjs",
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-and-message-orchestration.server",
+        "../../apps/admin/app/features/whatsapp-engine/whatsapp-conversation-record-repository.server",
+        "../../apps/admin/app/lib/optional-plugin-hooks.server",
+        "@prisma/client",
+        "bun:sqlite",
+        "bun:test",
+        "node:fs"
+      ],
+      "resolution": "lexical-not-transitive",
+      "source": "tests/whatsapp-engine/engine-without-chatbot.test.ts"
     }
   ],
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "bf304251a405944767408cf9a7f3f7395cb8b0ea78f080b13cbe354365f6dcca"
+  "source_fingerprint": "a81c72f371051a034e0e62c32f5538abc450abee7c985e98f54fe90978bd8631"
 }

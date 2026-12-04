@@ -1,5 +1,5 @@
 {
-  "count": 39,
+  "count": 47,
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
@@ -22,6 +22,12 @@
       "id": "footer",
       "source": "wordpress/themes/agency-block-theme/sections/footer.php",
       "title": "Storefront footer"
+    },
+    {
+      "admin_surface": "agency-storefront/announcement-bar",
+      "id": "announcement-bar",
+      "source": "wordpress/themes/agency-block-theme/sections/announcement-bar.php",
+      "title": "Announcement bar"
     },
     {
       "admin_surface": "agency-storefront/hero",
@@ -64,6 +70,48 @@
       "id": "product-reviews",
       "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
       "title": "Product reviews"
+    },
+    {
+      "admin_surface": "agency-storefront/product-summary",
+      "id": "product-summary",
+      "source": "wordpress/themes/agency-block-theme/sections/product-summary.php",
+      "title": "Product summary"
+    },
+    {
+      "admin_surface": "agency-storefront/product-excerpt",
+      "id": "product-excerpt",
+      "source": "wordpress/themes/agency-block-theme/sections/product-excerpt.php",
+      "title": "Product excerpt"
+    },
+    {
+      "admin_surface": "agency-storefront/product-purchase",
+      "id": "product-purchase",
+      "source": "wordpress/themes/agency-block-theme/sections/product-purchase.php",
+      "title": "Product purchase"
+    },
+    {
+      "admin_surface": "agency-storefront/product-description",
+      "id": "product-description",
+      "source": "wordpress/themes/agency-block-theme/sections/product-description.php",
+      "title": "Product description"
+    },
+    {
+      "admin_surface": "agency-storefront/product-dimensions",
+      "id": "product-dimensions",
+      "source": "wordpress/themes/agency-block-theme/sections/product-dimensions.php",
+      "title": "Product dimensions"
+    },
+    {
+      "admin_surface": "agency-storefront/product-specs",
+      "id": "product-specs",
+      "source": "wordpress/themes/agency-block-theme/sections/product-specs.php",
+      "title": "Product specifications"
+    },
+    {
+      "admin_surface": "agency-storefront/collection-header",
+      "id": "collection-header",
+      "source": "wordpress/themes/agency-block-theme/sections/collection-header.php",
+      "title": "Collection header"
     },
     {
       "admin_surface": "agency-storefront/breadcrumbs",
@@ -243,12 +291,23 @@
   "sections": [
     {
       "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/announcement-bar.php",
+      "name": "announcement-bar",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "abc66c8e2e1b6076a2c6e36dbe7e51885530f8339bc0b1af1942e3b002cb33b8",
+      "source": "wordpress/themes/agency-block-theme/sections/announcement-bar.php",
+      "verified": false
+    },
+    {
+      "exports": [],
       "id": "wordpress/themes/agency-block-theme/sections/catalog.php",
       "name": "catalog",
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "f61bb8c00ed4714f6c4add2e7e454a17323b5743bb40c320746da0fb92854edf",
+      "sha256": "0e90935db646241aa582d4274a89e664dabbcb28e635c1a995ff015a1d61cef7",
       "source": "wordpress/themes/agency-block-theme/sections/catalog.php",
       "verified": false
     },
@@ -261,6 +320,17 @@
       "review_depth": "static-extraction",
       "sha256": "5be376d99b879de942fd2ade46b512496625f4b1f8f35e037f749291cb2a5e82",
       "source": "wordpress/themes/agency-block-theme/sections/collection-grid.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/collection-header.php",
+      "name": "collection-header",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "78ef27bb0d5dd740658dbd4467f02996465efa35b2cc4609866793c88d880af1",
+      "source": "wordpress/themes/agency-block-theme/sections/collection-header.php",
       "verified": false
     },
     {
@@ -303,7 +373,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "0f385c2a56f9e03974739be3d370e30e7e2d850f4bf40e99ef69c6add5a15218",
+      "sha256": "4c572e47f39d5400080117f5ac7dad5016b7650a6ac2bf7d872e641e809bff7e",
       "source": "wordpress/themes/agency-block-theme/sections/header.php",
       "verified": false
     },
@@ -331,13 +401,46 @@
     },
     {
       "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/product-description.php",
+      "name": "product-description",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "defc5868bb2f9d039fb80fc9b43ef3fb4072ec306ce93668506257f580ec6709",
+      "source": "wordpress/themes/agency-block-theme/sections/product-description.php",
+      "verified": false
+    },
+    {
+      "exports": [],
       "id": "wordpress/themes/agency-block-theme/sections/product-details.php",
       "name": "product-details",
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "e4b0ab5cf91c6a81f0012a0a0586769567de0e837dd0729a1c056cbab392b26e",
+      "sha256": "dd4f72ec476b0052f0edab73a8a9eb1ad46f168de460ef5577fe69b0df774fde",
       "source": "wordpress/themes/agency-block-theme/sections/product-details.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/product-dimensions.php",
+      "name": "product-dimensions",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "63e9eada5b75517f51307e3c35c23a624a159b4ec48a0f6e86cbcfefb6dd784c",
+      "source": "wordpress/themes/agency-block-theme/sections/product-dimensions.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/product-excerpt.php",
+      "name": "product-excerpt",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "bfdd54da412fc71abe5aa9f344ce5c99712bbbebe739e9f97dc701836d52cb82",
+      "source": "wordpress/themes/agency-block-theme/sections/product-excerpt.php",
       "verified": false
     },
     {
@@ -347,7 +450,7 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "cba053dcf25c2ba2b83256fc38c29fadeaafa03d6eb97c30f3202e804505c472",
+      "sha256": "c03e5f8d72c4bfe9ae83f42cb6c6de976973f3c68edf1bbb7f18c2d094471e76",
       "source": "wordpress/themes/agency-block-theme/sections/product-gallery.php",
       "verified": false
     },
@@ -358,11 +461,44 @@
       "props_type_excerpts": [],
       "public_methods": [],
       "review_depth": "static-extraction",
-      "sha256": "c0ac4b1ff5e99a50abfd0c5a0a200c0c5f9f83b217d55e44c7312dabba843254",
+      "sha256": "e655fdd9ddf2099b2df386372edccae303e2a612c535ff9655fac73f8cf70a39",
       "source": "wordpress/themes/agency-block-theme/sections/product-grid.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/product-purchase.php",
+      "name": "product-purchase",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "ba5ad90539f3c532f7efc860f5135ee7d10d59e354c881dc8d728eeab0f2626b",
+      "source": "wordpress/themes/agency-block-theme/sections/product-purchase.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/product-specs.php",
+      "name": "product-specs",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "9d7e397301eac1037ddd384cf88840cf9af5095ceccb72f0d7c08fd96e3bdea9",
+      "source": "wordpress/themes/agency-block-theme/sections/product-specs.php",
+      "verified": false
+    },
+    {
+      "exports": [],
+      "id": "wordpress/themes/agency-block-theme/sections/product-summary.php",
+      "name": "product-summary",
+      "props_type_excerpts": [],
+      "public_methods": [],
+      "review_depth": "static-extraction",
+      "sha256": "10c2b447273bb602f6189267cf653719c5d7f5f8ca3624d0845edea745e46493",
+      "source": "wordpress/themes/agency-block-theme/sections/product-summary.php",
       "verified": false
     }
   ],
-  "source_file_count": 11,
-  "source_fingerprint": "876b8b869fc43ff09f361de828064d73ba2ec1708f3f057236c7946a465b82e4"
+  "source_file_count": 19,
+  "source_fingerprint": "4c6656928ce1c010360cfab65dc59efcc17b486eb308fdc2d854708df452537e"
 }

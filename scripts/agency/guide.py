@@ -1,6 +1,6 @@
 """Build the four client guides (Shopify and WordPress, one-time and premium) from one shell and two bodies.
 
-    python3 scripts/agency/guide.py           # writes boilerplate/{shopify,wordpress}-{one-time,premium}.html
+    python3 scripts/agency/guide.py           # writes docs/{shopify,wordpress}-{one-time,premium}.html
     python3 scripts/agency/guide.py --check   # exits 1 if any of them is out of date
 
 guide.template.html is the shared page: styles, masthead, script. Its @@BODY@@ is replaced by the platform's article,
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 TEMPLATE = HERE / 'guide.template.html'
 EXAMPLE = HERE / 'client.example.env'
-OUT = ROOT / 'boilerplate'
+OUT = ROOT / 'docs'
 TIERS = {
     'one-time': {'TIER': 'one-time', 'TIER_NAME': 'One-time'},
     'premium': {'TIER': 'premium', 'TIER_NAME': 'Premium'},
@@ -34,7 +34,7 @@ PLATFORMS = {
 # Config keys a platform's form leaves out (the CLI falls back to its defaults).
 NOT_ON = {
     'shopify': set(),
-    'wordpress': {'SHOP', 'SHOPIFY_ADMIN_TOKEN', 'PORT_BASE', 'DNS_AT_HOSTINGER'},
+    'wordpress': {'SHOP', 'SHOPIFY_ADMIN_TOKEN', 'PORT_BASE'},
 }
 MARK = {'one-time': 'onet', 'premium': 'prem', 'shopify': 'shop', 'wordpress': 'wp'}
 GUIDES = [(p, t) for p in PLATFORMS for t in TIERS]

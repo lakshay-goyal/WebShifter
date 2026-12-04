@@ -13,3 +13,5 @@ Read [activation and protocol](../../docs/pinterest-agent-integration.md). Crede
 | `feed_token` | Independent catalog/evidence feed credential |
 
 No activation hooks, storefront tracking injection, Pinterest credential exposure or ad-spend authorization are used. The shared core is under `modules/pinterest-engine/src/`.
+
+Test: `php modules/pinterest-agent-premium/tests/pinterest-premium-operations-tests.php` checks the premium command catalog and that a review with an unknown cadence (anything but `daily`, `weekly` or `monthly`) is rejected.

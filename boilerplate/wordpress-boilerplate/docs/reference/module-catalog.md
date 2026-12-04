@@ -113,6 +113,7 @@ Typed, permissioned site/content/search abilities for the WordPress Abilities AP
 | `expose_content_summary` | boolean | `true` | Register agency/content-summary for title, excerpt, word count and status of a single post. |
 | `expose_search` | boolean | `true` | Register agency/search-content for published-post search results. |
 | `expose_post_reader` | boolean | `true` | Register agency/read-post with sanitized content and an explicit post-meta allowlist. |
+| `expose_commerce` | boolean | `true` | Register read-only agency/search-products and agency/get-product when WooCommerce is active. No cart, checkout or payment tools. |
 | `required_capability` | string | `"edit_posts"` | Capability every ability and fallback REST route requires. Use manage_options for a tighter surface. |
 | `rate_limit` | integer | `30` | Maximum ability executions per rate window and client IP. Range: 1..300. |
 | `rate_window` | integer | `60` | Fixed window length for the rate limiter. Range: 10..—. |
@@ -121,19 +122,19 @@ Typed, permissioned site/content/search abilities for the WordPress Abilities AP
 
 ### Presets
 
-- **readonly** — Read only: All read abilities, no draft creation. Overrides: `enabled=true`, `expose_site_info=true`, `expose_content_summary=true`, `expose_search=true`, `expose_post_reader=true`, `allow_write=false`
+- **readonly** — Read only: All read abilities, no draft creation. Overrides: `enabled=true`, `expose_site_info=true`, `expose_content_summary=true`, `expose_search=true`, `expose_post_reader=true`, `expose_commerce=true`, `allow_write=false`
 - **assistant** — Assistant: Read abilities plus guarded draft creation for editorial assistants. Overrides: `allow_write=true`, `rate_limit=60`, `max_results=20`
 - **admin** — Admin: All abilities, restricted to manage_options, with a higher rate limit. Overrides: `allow_write=true`, `required_capability="manage_options"`, `rate_limit=120`, `max_results=50`
 
 ## `analytics` — Analytics
 
-Consent-aware GA4, Google Tag Manager, Plausible or custom analytics injection with a small window.agencyTrack() event helper.
+Consent-aware GA4, Google Tag Manager, Plausible or custom analytics injection with a small window.agencyTrack() event helper and GA4 WooCommerce ecommerce events.
 
 | | |
 | --- | --- |
 | Category | marketing |
 | Type | mu-plugin |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Requires | core |
 | Requires plugins | — |
 | Composer | — |
@@ -152,6 +153,7 @@ Consent-aware GA4, Google Tag Manager, Plausible or custom analytics injection w
 | `anonymize_ip` | boolean | `true` | Add anonymize_ip to the GA4 configuration. GA4 anonymizes by default; exposed for reporting parity with older tags. |
 | `respect_consent` | boolean | `true` | Gate provider scripts and the tracking helper on the consent block's analytics category when that block is enabled. |
 | `track_logged_in` | boolean | `false` | Inject analytics for signed-in users. Leave false to keep staff activity out of client reports. |
+| `ecommerce_events` | boolean | `true` | Send GA4 view_item, view_item_list, add_to_cart, view_cart and begin_checkout events on WooCommerce pages. Does nothing without WooCommerce. |
 | `custom_head` | string | `""` | Trusted operator markup printed in wp_head for the custom provider. Not HTML-escaped; never store secrets here. |
 | `custom_body` | string | `""` | Trusted operator markup printed in wp_footer for the custom provider. Not HTML-escaped; never store secrets here. |
 
@@ -689,6 +691,7 @@ CORS, menu and block delivery, preview links, cache tags and signed revalidation
 | `expose_menus` | boolean | `true` | Register GET /wp-json/agency/v1/menus for classic menu locations or wp_navigation posts. |
 | `expose_blocks` | boolean | `true` | Register GET /wp-json/agency/v1/blocks for allowed block names and parsed block attributes. |
 | `preview_url` | string | `""` | Front-end preview route. WordPress preview links and disabled front-end redirects point here. |
+| `storefront_base_url` | string | `""` | Public https:// origin of the headless storefront, with no path, query or fragment (for example https://shop.example.com). Product feeds such as Pinterest swap each product link's origin to this one. Invalid values are ignored. Env: `AGENCY_HEADLESS_STOREFRONT_BASE_URL`. |
 | `enable_preview` | boolean | `true` | Append id, slug, type and preview=true to preview links when preview_url is set. |
 | `revalidate_url` | string | `""` | Absolute front-end webhook that receives signed JSON when a published post changes. |
 | `revalidate_secret` | string | `""` | HMAC-SHA256 secret used to sign revalidation payloads. Revalidation is skipped when empty. **Sensitive — use an environment variable.** Env: `AGENCY_HEADLESS_REVALIDATE_SECRET`. |
@@ -754,6 +757,7 @@ Durable email engagement records, signed Resend callbacks, customer histories an
 | --- | --- | --- | --- |
 | `resend_api_key` | string | `""` | Optional API delivery with correlated engagement events; blank preserves SMTP. **Sensitive — use an environment variable.** Env: `AGENCY_MARKETING_DATA_RESEND_API_KEY`. |
 | `webhook_secret` | string | `""` | Per-site whsec_ secret for signature verification. **Sensitive — use an environment variable.** Env: `AGENCY_MARKETING_DATA_WEBHOOK_SECRET`. |
+| `bridge_secret` | string | `""` | HMAC secret a headless storefront server uses to sign agency-marketing/v1 events, notify-me and product-view requests. Blank turns the signed routes off. Prefer Agency Agents → Setup → Email → Generate bridge secret. **Sensitive — use an environment variable.** Env: `AGENCY_MARKETING_DATA_BRIDGE_SECRET`. |
 | `tracking_state` | string | `"unknown"` | Declare enabled only after configuring provider open/click tracking. One of: `enabled`, `disabled`, `unknown`. |
 
 ## `mcp` — MCP Integration
@@ -786,7 +790,7 @@ Defensive integration with the official WordPress MCP Adapter: discovery, status
 ### Presets
 
 - **default** — Default — inherits all defaults.
-- **readonly** — Read only: Administrator-only access to the four read abilities, with no readiness announcement. Overrides: `enabled=true`, `require_auth=true`, `allowed_roles=["administrator"]`, `expose_abilities=["agency/site-info","agency/content-summary","agency/search-content","agency/read-post"]`, `announce=false`
+- **readonly** — Read only: Administrator-only access to the read abilities (content and product catalog), with no readiness announcement. Overrides: `enabled=true`, `require_auth=true`, `allowed_roles=["administrator"]`, `expose_abilities=["agency/site-info","agency/content-summary","agency/search-content","agency/read-post","agency/search-products","agency/get-product"]`, `announce=false`
 
 ## `media` — Media Pipeline
 
@@ -877,7 +881,7 @@ Trims WordPress front-end overhead: emoji and embed scripts, asset version queri
 | `disable_heartbeat` | boolean | `false` | Remove the Heartbeat API on the front end. Admin and the editor keep heartbeat so autosave and post locking continue to work. |
 | `heartbeat_interval` | integer | `60` | Heartbeat interval in seconds for admin screens and the editor. Values below 15 are raised to 15. Range: 15..—. |
 | `add_preconnect` | array | `[]` | Absolute URLs added as preconnect and dns-prefetch resource hints, for example https://fonts.gstatic.com. |
-| `cache_headers` | boolean | `true` | Send cache-control headers for anonymous GET HTML and no-store headers for logged-in, cart and checkout responses. |
+| `cache_headers` | boolean | `true` | Send public cache headers with Vary: Cookie for anonymous HTML, a short cache for product search, and no-store for logged-in visitors, cart/checkout pages, cart or session cookies, cart query arguments, Authorization headers and responses that set a cookie. |
 | `disable_woocommerce_blocks_css` | boolean | `false` | Dequeue WooCommerce Blocks styles outside cart and checkout. Only enable when the theme supplies equivalent styling. |
 
 ### Presets

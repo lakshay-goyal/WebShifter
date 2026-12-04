@@ -60,6 +60,8 @@ final class PremiumWordPressPlugin
         add_action('added_user_meta', [$this,'captureConsentChange'],10,4);
         add_action('template_redirect', [$this,'captureConsentedProductView']);
         add_action('agency_email_premium_verified_event', [$this,'recordVerifiedInteraction'],10,4);
+        // Tier-neutral verified events from marketing-data (WooCommerce hooks, signed storefront bridge, daily birthdays).
+        add_action('agency_marketing_verified_email_event', [$this,'recordTierNeutralVerifiedEvent'],10,5);
         add_action('delete_user', function (int $id): void { $this->eraseLocalAndQueueRemote((string)$id); });
         add_filter('wp_privacy_personal_data_erasers', function (array $erasers): array {
             $erasers['agency-email-premium'] = ['eraser_friendly_name' => 'Email Agent Premium', 'callback' => [$this,'erasePersonalData']]; return $erasers;
@@ -110,6 +112,21 @@ final class PremiumWordPressPlugin
         $this->records->insertRecordIfMissing($id,'premium-event',(string)$userId,
             ['id' => $id, 'kind' => $kind, 'occurred_at' => gmdate('Y-m-d\TH:i:s\Z',$now),
                 'customer_id' => (string)$userId,'source' => 'wordpress-verified-event', 'properties' => $clean === [] ? (object)[] : $clean]);
+    }
+    /** Map an agency_marketing_verified_email_event to a premium event kind; events premium does not use are ignored. */
+    public function recordTierNeutralVerifiedEvent(string $event, int $userId, string $subject, array $values = [], array $context = []): void
+    {
+        $kind = ['order.placed' => 'order.placed', 'customer.subscribed' => 'subscribed', 'product.viewed' => 'viewed',
+            'inventory.back_in_stock' => 'back_in_stock', 'customer.birthday' => 'birthday'][$event] ?? null;
+        if ($kind === null || ($kind === 'viewed' && get_user_meta($userId,'agency_email_marketing_consent',true) !== 'yes')) { return; }
+        $properties = [];
+        if (isset($values['order.id']) && is_string($values['order.id'])) { $properties['order_id'] = $values['order.id']; }
+        foreach (['product.id','inventory.product_id'] as $key) {
+            if (isset($values[$key]) && is_string($values[$key])) { $properties['product_id'] = $values[$key]; }
+        }
+        if ($kind === 'back_in_stock') { $properties['requested_notification'] = true; }
+        // The subject is stable per real-world event, so WooCommerce + bridge duplicates collapse to one record.
+        $this->recordVerifiedInteraction($kind,$userId,$properties,$event.':'.$subject);
     }
     public function captureConsentChange(mixed $metaId, int $userId, string $key, mixed $value): void
     {

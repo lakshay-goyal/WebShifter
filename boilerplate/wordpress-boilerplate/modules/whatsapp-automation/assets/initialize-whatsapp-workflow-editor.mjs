@@ -3,8 +3,9 @@ import { mountWhatsAppChatbotWorkflowEditor } from "./whatsapp-chatbot-visual-wo
 const root = document.getElementById("agency-wa-editor");
 const initial = document.getElementById("agency-wa-initial");
 const payload = document.getElementById("agency-wa-payload");
+let editor = null;
 if (root && initial && payload) {
-  mountWhatsAppChatbotWorkflowEditor(
+  editor = mountWhatsAppChatbotWorkflowEditor(
     root,
     JSON.parse(initial.textContent),
     (bundle) => {
@@ -30,7 +31,11 @@ if (form)
       const result = await response.json();
       feedback.textContent = result.message;
       feedback.setAttribute("role", result.ok ? "status" : "alert");
-      if (result.ok) window.location.reload();
+      if (result.ok) {
+        // Saved: clear the unsaved-changes warning before the page reloads.
+        editor?.markSaved();
+        window.location.reload();
+      }
     } catch {
       feedback.textContent =
         "The draft was not saved. Your edits are still here; download a copy before reloading.";

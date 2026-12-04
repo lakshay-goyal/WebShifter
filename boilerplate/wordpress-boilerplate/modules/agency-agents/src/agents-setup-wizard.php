@@ -35,6 +35,7 @@ final class AgentsSetupWizard
         'save-email' => [self::PAGE, 'email'],
         'check-dns' => [self::PAGE, 'email'],
         'send-test-email' => [self::PAGE, 'email'],
+        'generate-bridge-secret' => [self::PAGE, 'email'],
         'save-pinterest' => [self::PAGE, 'pinterest'],
         'check-token-health' => [self::PAGE, 'pinterest'],
         'pinterest-oauth-code' => [self::PAGE, 'pinterest'],
@@ -555,6 +556,16 @@ final class AgentsSetupWizard
                 }
                 self::notice('success', __('Settings saved.', 'agency-agents'));
                 return;
+            case 'generate-bridge-secret':
+                $secret = bin2hex(random_bytes(32));
+                $errors = AgentSettingsStore::save(['marketing-data.bridge_secret' => $secret]);
+                if ($errors) {
+                    self::notice('error', __('The bridge secret was not saved.', 'agency-agents'), $errors);
+                    return;
+                }
+                // Shown once: only the last four characters are visible after this notice.
+                self::notice('success', sprintf(__('New storefront bridge secret saved. Copy it to your storefront server now (it is not shown again): %s', 'agency-agents'), $secret));
+                return;
             case 'check-dns':
                 $from = (string) (self::identity()['fromAddress'] ?? '');
                 if (EmailDomainAuthenticationCheck::domainOf($from) === '') {
@@ -611,8 +622,8 @@ final class AgentsSetupWizard
     private static function reviewLinks(string $channel): array
     {
         return $channel === 'whatsapp'
-            ? [__('Review and publish on the WhatsApp page', 'agency-agents') => admin_url('tools.php?page=agency-whatsapp')]
-            : [__('Review and publish in the email editor', 'agency-agents') => admin_url('tools.php?page=agency-email-marketing')];
+            ? [__('Review and publish on the WhatsApp page', 'agency-agents') => admin_url('admin.php?page=agency-whatsapp')]
+            : [__('Review and publish in the email editor', 'agency-agents') => admin_url('admin.php?page=agency-email-marketing')];
     }
 
     private static function importedNotice(string $channel, array $result): void
@@ -954,9 +965,13 @@ final class AgentsSetupWizard
         echo '</form></div>';
         $user = wp_get_current_user();
         echo '<div class="aa-card"><h2>' . esc_html__('Send a test email', 'agency-agents') . '</h2><p>' . esc_html(sprintf(__('Sends one test message to %s using the sender identity above (Resend when a key is saved, otherwise wp_mail).', 'agency-agents'), (string) ($user->user_email ?? ''))) . '</p>';
+        echo '<div class="aa-card"><h2>' . esc_html__('Headless storefront bridge', 'agency-agents') . '</h2><p>' . esc_html__('A headless storefront server can send signed events, back-in-stock requests and product views. It signs the raw JSON body with HMAC-SHA256 and sends the hex digest in the X-Agency-Email-Signature header. Endpoints:', 'agency-agents') . '</p><p><code>' . esc_html(rest_url('agency-marketing/v1/events')) . '</code> <code>' . esc_html(rest_url('agency-marketing/v1/notify-me')) . '</code> <code>' . esc_html(rest_url('agency-marketing/v1/product-view')) . '</code></p><p>' . esc_html(self::secretStatusLabel(AgentSettingsStore::secretStatus('marketing-data', 'bridge_secret'))) . '</p>';
+        self::formOpen('generate-bridge-secret');
+        submit_button(__('Generate bridge secret', 'agency-agents'), 'secondary', 'submit', false);
+        echo '</form></div>';
         self::formOpen('send-test-email');
         submit_button(__('Send test email', 'agency-agents'), 'secondary', 'submit', false);
-        echo '</form><p><a href="' . esc_url(admin_url('tools.php?page=agency-email-marketing')) . '">' . esc_html__('Open the email editor', 'agency-agents') . '</a> · <a href="' . esc_url(add_query_arg('page', self::PACKAGES_PAGE, admin_url('admin.php'))) . '">' . esc_html__('Import a package', 'agency-agents') . '</a></p></div>';
+        echo '</form><p><a href="' . esc_url(admin_url('admin.php?page=agency-email-marketing')) . '">' . esc_html__('Open the email editor', 'agency-agents') . '</a> · <a href="' . esc_url(add_query_arg('page', self::PACKAGES_PAGE, admin_url('admin.php'))) . '">' . esc_html__('Import a package', 'agency-agents') . '</a></p></div>';
     }
 
     private static function renderWhatsAppStep(array $state): void
@@ -984,7 +999,7 @@ final class AgentsSetupWizard
             echo '<tr><th scope="row">' . esc_html($label) . '</th><td>' . esc_html($value) . '</td></tr>';
         }
         echo '</tbody></table><p>' . esc_html__('Callback URL for your Meta app:', 'agency-agents') . ' <code>' . esc_html(rest_url('agency-whatsapp/v1/webhook')) . '</code></p>';
-        echo '<p><a class="button button-primary" href="' . esc_url(admin_url('tools.php?page=agency-whatsapp')) . '">' . esc_html__('Enter or update WhatsApp credentials', 'agency-agents') . '</a></p>';
+        echo '<p><a class="button button-primary" href="' . esc_url(admin_url('admin.php?page=agency-whatsapp')) . '">' . esc_html__('Enter or update WhatsApp credentials', 'agency-agents') . '</a></p>';
         if (!empty($state['error'])) {
             echo '<p class="aa-field-error">' . esc_html((string) $state['error']) . '</p>';
         }

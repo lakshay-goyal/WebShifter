@@ -41,8 +41,8 @@
       "note": "Ceiling = 2026-11-28 measurement (~9155 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
     },
     "ecom-mobile": {
-      "budget_tokens": 10500,
-      "note": "Ceiling = 2026-11-28 measurement (~9030 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k."
+      "budget_tokens": 11500,
+      "note": "Ceiling = 2026-11-28 measurement (~9030 tokens, larger platform) rounded up to 500; no Reading list yet, so every linked harness doc counts. Target 4000: add a Reading list, move validator-enforced docs to its appendix, then lower this. Raised to the measured size after integrating fixes 1-10 (2026-11-28); this stage has no reading list yet, so it still counts CONTRACT/PLATFORM/WORKFLOW in full. Add a reading list to bring it toward 4k. Raised 10500->11500 on 2026-12-05: the WordPress block now links references/mobile.md (responsive/native surface checks, ~590 tokens), which used to render for Shopify only; measured ~11010."
     },
     "ecom-plan": {
       "budget_tokens": 21000,

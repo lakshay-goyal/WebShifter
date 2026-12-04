@@ -30,6 +30,51 @@ final class Plugin
         return self::$instance ??= new self();
     }
 
+    /**
+     * Public storefront origin for product links (feeds), or '' when headless
+     * is off or storefront_base_url is unset or invalid.
+     */
+    public static function storefrontBaseUrl(): string
+    {
+        if (!(bool) agency_config('headless', 'enabled', false)) {
+            return '';
+        }
+
+        return self::normalizeStorefrontBaseUrl(agency_setting('headless', 'storefront_base_url', ''));
+    }
+
+    /**
+     * Accept only an https:// origin with no credentials, path, query or
+     * fragment. Returns scheme://host[:port], or '' for anything else.
+     */
+    public static function normalizeStorefrontBaseUrl(mixed $value): string
+    {
+        $text = is_string($value) ? trim($value) : '';
+
+        if ($text === '' || preg_match('/[\s\x00-\x1f\x7f]/', $text) === 1) {
+            return '';
+        }
+
+        $parts = parse_url($text);
+
+        if (
+            !is_array($parts)
+            || strtolower((string) ($parts['scheme'] ?? '')) !== 'https'
+            || empty($parts['host'])
+            || isset($parts['user']) || isset($parts['pass'])
+            || isset($parts['query']) || isset($parts['fragment'])
+            || str_contains($text, '?') || str_contains($text, '#')
+            || !in_array($parts['path'] ?? '', ['', '/'], true)
+        ) {
+            return '';
+        }
+
+        $host = strtolower((string) $parts['host']);
+        $port = isset($parts['port']) && (int) $parts['port'] !== 443 ? ':' . (int) $parts['port'] : '';
+
+        return 'https://' . $host . $port;
+    }
+
     public function boot(): void
     {
         if (!(bool) agency_config('headless', 'enabled', false)) {

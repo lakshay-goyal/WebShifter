@@ -14,6 +14,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/src/commerce-abilities.php';
+
 final class Plugin
 {
     private static ?self $instance = null;
@@ -250,6 +252,124 @@ final class Plugin
             );
         }
 
+        if ($this->commerceEnabled()) {
+            $productSummary = [
+                'type' => 'object',
+                'properties' => [
+                    'id' => ['type' => 'integer'],
+                    'name' => ['type' => 'string'],
+                    'url' => ['type' => 'string'],
+                    'price' => ['type' => ['number', 'null']],
+                    'regular_price' => ['type' => ['number', 'null']],
+                    'sale_price' => ['type' => ['number', 'null']],
+                    'currency' => ['type' => 'string'],
+                    'in_stock' => ['type' => 'boolean'],
+                    'image' => ['type' => 'string'],
+                    'sku' => ['type' => 'string'],
+                    'short_description' => ['type' => 'string'],
+                ],
+                'required' => ['id', 'name', 'url', 'price', 'regular_price', 'sale_price', 'currency', 'in_stock', 'image', 'sku', 'short_description'],
+            ];
+
+            $this->registerAbility(
+                'agency/search-products',
+                'Search products',
+                'Search the public WooCommerce catalog. Read only: returns published, visible products with price, stock and a short plain-text description. Never changes carts, orders or payments.',
+                [
+                    'type' => 'object',
+                    'properties' => [
+                        'query' => ['type' => 'string', 'minLength' => 1, 'maxLength' => CommerceAbilities::QUERY_MAX],
+                        'limit' => [
+                            'type' => 'integer',
+                            'minimum' => CommerceAbilities::LIMIT_MIN,
+                            'maximum' => CommerceAbilities::LIMIT_MAX,
+                            'default' => CommerceAbilities::LIMIT_DEFAULT,
+                        ],
+                    ],
+                    'required' => ['query'],
+                    'additionalProperties' => false,
+                ],
+                [
+                    'type' => 'object',
+                    'properties' => [
+                        'query' => ['type' => 'string'],
+                        'count' => ['type' => 'integer'],
+                        'items' => ['type' => 'array', 'items' => $productSummary + ['additionalProperties' => false]],
+                    ],
+                    'required' => ['query', 'count', 'items'],
+                    'additionalProperties' => false,
+                ],
+                [$this, 'abilitySearchProducts'],
+                true
+            );
+
+            $detail = $productSummary;
+            $detail['properties'] += [
+                'slug' => ['type' => 'string'],
+                'type' => ['type' => 'string'],
+                'description' => ['type' => 'string'],
+                'on_sale' => ['type' => 'boolean'],
+                'stock_status' => ['type' => 'string'],
+                'stock_quantity' => ['type' => ['integer', 'null']],
+                'average_rating' => ['type' => 'number'],
+                'review_count' => ['type' => 'integer'],
+                'categories' => ['type' => 'array', 'items' => ['type' => 'string']],
+                'attributes' => [
+                    'type' => 'array',
+                    'items' => [
+                        'type' => 'object',
+                        'properties' => [
+                            'name' => ['type' => 'string'],
+                            'label' => ['type' => 'string'],
+                            'options' => ['type' => 'array', 'items' => ['type' => 'string']],
+                            'variation' => ['type' => 'boolean'],
+                        ],
+                        'required' => ['name', 'label', 'options', 'variation'],
+                        'additionalProperties' => false,
+                    ],
+                ],
+                'variation_count' => ['type' => 'integer'],
+                'variations' => [
+                    'type' => 'array',
+                    'maxItems' => CommerceAbilities::VARIATIONS_MAX,
+                    'items' => [
+                        'type' => 'object',
+                        'properties' => [
+                            'id' => ['type' => 'integer'],
+                            'attributes' => ['type' => 'object', 'additionalProperties' => ['type' => 'string']],
+                            'price' => ['type' => ['number', 'null']],
+                            'in_stock' => ['type' => 'boolean'],
+                            'sku' => ['type' => 'string'],
+                        ],
+                        'required' => ['id', 'attributes', 'price', 'in_stock', 'sku'],
+                        'additionalProperties' => false,
+                    ],
+                ],
+            ];
+            $detail['required'] = array_merge($detail['required'], [
+                'slug', 'type', 'description', 'on_sale', 'stock_status', 'stock_quantity', 'average_rating',
+                'review_count', 'categories', 'attributes', 'variation_count', 'variations',
+            ]);
+            $detail['additionalProperties'] = false;
+
+            $this->registerAbility(
+                'agency/get-product',
+                'Get product',
+                'Read one published, visible WooCommerce product by id or slug: plain-text description, categories, attributes, a capped variation summary, stock and rating. Read only.',
+                [
+                    'type' => 'object',
+                    'properties' => [
+                        'id' => ['type' => 'integer', 'minimum' => 1],
+                        'slug' => ['type' => 'string', 'minLength' => 1, 'maxLength' => 200],
+                    ],
+                    'additionalProperties' => false,
+                ],
+                $detail,
+                [$this, 'abilityGetProduct'],
+                true
+            );
+        }
+
         do_action('agency_ai_abilities_registered', $this);
     }
 
@@ -366,6 +486,44 @@ final class Plugin
             ]);
         }
 
+        if ($this->commerceEnabled()) {
+            register_rest_route('agency/v1', '/ai/products', [
+                'methods' => $read,
+                'callback' => [$this, 'restSearchProducts'],
+                'permission_callback' => $auth,
+                'args' => [
+                    'query' => [
+                        'type' => 'string',
+                        'required' => true,
+                        'sanitize_callback' => 'sanitize_text_field',
+                    ],
+                    'limit' => [
+                        'type' => 'integer',
+                        'required' => false,
+                        'sanitize_callback' => 'absint',
+                    ],
+                ],
+            ]);
+
+            register_rest_route('agency/v1', '/ai/product', [
+                'methods' => $read,
+                'callback' => [$this, 'restGetProduct'],
+                'permission_callback' => $auth,
+                'args' => [
+                    'id' => [
+                        'type' => 'integer',
+                        'required' => false,
+                        'sanitize_callback' => 'absint',
+                    ],
+                    'slug' => [
+                        'type' => 'string',
+                        'required' => false,
+                        'sanitize_callback' => 'sanitize_title',
+                    ],
+                ],
+            ]);
+        }
+
         if ((bool) agency_config('ai-abilities', 'allow_write', false)) {
             register_rest_route('agency/v1', '/ai/drafts', [
                 'methods' => \WP_REST_Server::CREATABLE,
@@ -450,6 +608,54 @@ final class Plugin
         }
 
         return true;
+    }
+
+    public function abilitySearchProducts(array $input = []): array|\WP_Error
+    {
+        $limited = $this->rateLimited('search-products');
+
+        if ($limited instanceof \WP_Error) {
+            return $limited;
+        }
+
+        return $this->searchProducts($input['query'] ?? '', $input['limit'] ?? null);
+    }
+
+    public function abilityGetProduct(array $input = []): array|\WP_Error
+    {
+        $limited = $this->rateLimited('get-product');
+
+        if ($limited instanceof \WP_Error) {
+            return $limited;
+        }
+
+        return $this->getProduct($this->inputInt($input, 'id'), $this->inputString($input, 'slug'));
+    }
+
+    public function restSearchProducts(\WP_REST_Request $request): \WP_REST_Response|\WP_Error
+    {
+        $limited = $this->rateLimited('search-products');
+
+        if ($limited instanceof \WP_Error) {
+            return $limited;
+        }
+
+        $result = $this->searchProducts($request->get_param('query'), $request->get_param('limit'));
+
+        return is_wp_error($result) ? $result : agency_json($result);
+    }
+
+    public function restGetProduct(\WP_REST_Request $request): \WP_REST_Response|\WP_Error
+    {
+        $limited = $this->rateLimited('get-product');
+
+        if ($limited instanceof \WP_Error) {
+            return $limited;
+        }
+
+        $result = $this->getProduct($this->requestInt($request, 'id'), $this->requestString($request, 'slug'));
+
+        return is_wp_error($result) ? $result : agency_json($result);
     }
 
     public function abilitySiteInfo(array $input = []): array|\WP_Error
@@ -833,6 +1039,144 @@ final class Plugin
         $words = preg_split('/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
 
         return is_array($words) ? count($words) : 0;
+    }
+
+    /**
+     * Commerce abilities need WooCommerce and the expose_commerce setting.
+     */
+    private function commerceEnabled(): bool
+    {
+        return (bool) agency_config('ai-abilities', 'expose_commerce', true)
+            && class_exists('WooCommerce')
+            && function_exists('wc_get_product');
+    }
+
+    private function searchProducts(mixed $query, mixed $limit): array|\WP_Error
+    {
+        if (!$this->commerceEnabled()) {
+            return new \WP_Error('agency_ai_commerce_unavailable', 'WooCommerce is not active.', ['status' => 503]);
+        }
+
+        $query = CommerceAbilities::normalizeQuery($query);
+
+        if ($query === '') {
+            return new \WP_Error('agency_ai_query_required', 'A search query is required.', ['status' => 400]);
+        }
+
+        $limit = CommerceAbilities::normalizeLimit($limit);
+        $products = [];
+
+        if (class_exists('\\Agency\\Modules\\Commerce\\Search')) {
+            // Reuse the storefront search (visibility "search", no password-protected products).
+            foreach (\Agency\Modules\Commerce\Search::products($query, $limit) as $row) {
+                $id = is_array($row) ? (int) ($row['id'] ?? 0) : 0;
+                $product = $id > 0 ? wc_get_product($id) : null;
+
+                if (is_object($product)) {
+                    $products[] = $product;
+                }
+            }
+        } else {
+            $found = wc_get_products([
+                's' => $query,
+                'status' => 'publish',
+                'visibility' => 'search',
+                'limit' => $limit,
+                'return' => 'objects',
+            ]);
+            $products = is_array($found) ? $found : [];
+        }
+
+        $context = $this->commerceContext();
+        $items = [];
+
+        foreach ($products as $product) {
+            if (count($items) >= $limit) {
+                break;
+            }
+
+            if (CommerceAbilities::isPublic($product, 'search')) {
+                $items[] = CommerceAbilities::summary($product, $context);
+            }
+        }
+
+        return [
+            'query' => $query,
+            'count' => count($items),
+            'items' => $items,
+        ];
+    }
+
+    private function getProduct(int $id, string $slug): array|\WP_Error
+    {
+        if (!$this->commerceEnabled()) {
+            return new \WP_Error('agency_ai_commerce_unavailable', 'WooCommerce is not active.', ['status' => 503]);
+        }
+
+        $slug = sanitize_title($slug);
+
+        if ($id < 1 && $slug === '') {
+            return new \WP_Error('agency_ai_product_input', 'Pass a product id or slug.', ['status' => 400]);
+        }
+
+        if ($id < 1) {
+            $post = get_page_by_path($slug, OBJECT, 'product');
+            $id = $post instanceof \WP_Post ? (int) $post->ID : 0;
+        }
+
+        $product = $id > 0 ? wc_get_product($id) : null;
+
+        if (!CommerceAbilities::isPublic($product)) {
+            return new \WP_Error('agency_ai_product_not_found', 'Product not found.', ['status' => 404]);
+        }
+
+        $variations = [];
+
+        if (method_exists($product, 'is_type') && $product->is_type('variable')) {
+            $childIds = method_exists($product, 'get_visible_children') ? $product->get_visible_children() : $product->get_children();
+
+            foreach (array_slice((array) $childIds, 0, CommerceAbilities::VARIATIONS_MAX) as $childId) {
+                $variation = wc_get_product((int) $childId);
+
+                if (is_object($variation)) {
+                    $variations[] = $variation;
+                }
+            }
+        }
+
+        return CommerceAbilities::detail($product, $variations, $this->commerceContext());
+    }
+
+    /**
+     * WordPress lookups the pure mapper needs, passed in as callables.
+     *
+     * @return array<string, mixed>
+     */
+    private function commerceContext(): array
+    {
+        return [
+            'currency' => function_exists('get_woocommerce_currency') ? (string) get_woocommerce_currency() : '',
+            'image' => static function (int $attachmentId): string {
+                $url = wp_get_attachment_image_url($attachmentId, 'woocommerce_thumbnail');
+
+                return is_string($url) ? $url : '';
+            },
+            'category_names' => static function (array $ids): array {
+                $terms = get_terms(['taxonomy' => 'product_cat', 'include' => $ids, 'hide_empty' => false, 'fields' => 'names']);
+
+                return is_array($terms) ? $terms : [];
+            },
+            'attribute_label' => static fn (string $name): string => function_exists('wc_attribute_label') ? (string) wc_attribute_label($name) : '',
+            'attribute_options' => static function (object $product, object $attribute): array {
+                if (method_exists($attribute, 'is_taxonomy') && $attribute->is_taxonomy() && function_exists('wc_get_product_terms')) {
+                    $names = wc_get_product_terms((int) $product->get_id(), (string) $attribute->get_name(), ['fields' => 'names']);
+
+                    return is_array($names) ? $names : [];
+                }
+
+                return method_exists($attribute, 'get_options') ? (array) $attribute->get_options() : [];
+            },
+        ];
     }
 
     private function userCan(): bool

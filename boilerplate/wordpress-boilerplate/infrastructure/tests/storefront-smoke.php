@@ -65,7 +65,7 @@ try {
     $check(isset($contracts['product-grid']['attributes']['category']), 'Live product-grid must expose collection selection.');
     $check(isset($contracts['faq']['attributes']['items']), 'FAQ items must be editable.');
     $grid = agency_storefront_render('product-grid', ['title' => 'Curated', 'include' => [$public->get_id()], 'columns' => 2, 'showRating' => false, 'actionLabel' => '']);
-    $check(str_contains($grid, '--storefront-columns:2') && str_contains($grid, 'Curated'), 'Product-grid configuration must reach presentation.');
+    $check(str_contains($grid, 'data-columns="2"') && str_contains($grid, 'Curated'), 'Product-grid configuration must reach presentation.');
     $check(agency_storefront_render('testimonials', ['items' => []]) === '', 'Do not invent testimonial proof.');
     $quotes = agency_storefront_render('testimonials', ['items' => [['quote' => 'First', 'author' => 'A'], ['quote' => 'Second', 'author' => 'B']]]);
     $check(str_contains($quotes, 'First') && str_contains($quotes, 'Second'), 'Testimonial list rendering.');

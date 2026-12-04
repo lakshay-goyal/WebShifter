@@ -14,8 +14,13 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once __DIR__ . '/src/cache-policy.php';
+
 final class Plugin
 {
+    /** True once this request was sent a public Cache-Control header. */
+    private bool $publicCacheSent = false;
+
     public function boot(): void
     {
         if (!(bool) agency_config('performance', 'enabled', true)) {
@@ -52,6 +57,7 @@ final class Plugin
 
         if ((bool) agency_config('performance', 'cache_headers', true)) {
             add_action('send_headers', [$this, 'sendCacheHeaders'], 20);
+            add_action('template_redirect', [$this, 'recheckCacheHeaders'], PHP_INT_MAX);
         }
 
         if ((bool) agency_config('performance', 'disable_woocommerce_blocks_css', false)) {
@@ -225,42 +231,95 @@ final class Plugin
             return;
         }
 
+        $context = $this->cacheContext();
+        $this->applyCacheDecision(CachePolicy::decide($context), $context);
+    }
+
+    /**
+     * Runs after every template_redirect handler. If something set a cookie
+     * after the cache headers went out (for example recently-viewed tracking),
+     * a shared cache must not keep that response.
+     */
+    public function recheckCacheHeaders(): void
+    {
+        if (headers_sent() || !$this->publicCacheSent) {
+            return;
+        }
+        if (CachePolicy::setsCookie(headers_list())) {
+            $this->applyCacheDecision(CachePolicy::NO_STORE);
+        }
+    }
+
+    /** @param array<string, mixed> $context */
+    private function applyCacheDecision(?string $value, array $context = []): void
+    {
+        if ($value === null) {
+            return;
+        }
+
+        /** Filters the Cache-Control value chosen for an anonymous front-end request. */
+        $value = (string) apply_filters('agency_performance_cache_control', $value, $context);
+        if (!CachePolicy::isPublic($value)) {
+            $this->publicCacheSent = false;
+            $this->sendNoStore();
+            return;
+        }
+
+        header('Cache-Control: ' . $value);
+        $vary = CachePolicy::varyHeader(headers_list());
+        if ($vary !== null) {
+            header('Vary: ' . $vary);
+        }
+        $this->publicCacheSent = true;
+    }
+
+    /** @return array<string, mixed> */
+    private function cacheContext(): array
+    {
         $method = isset($_SERVER['REQUEST_METHOD'])
             ? strtoupper(sanitize_text_field(wp_unslash((string) $_SERVER['REQUEST_METHOD'])))
             : 'GET';
-        if ($method !== 'GET') {
-            return;
+        $search = is_search();
+        // The storefront search form asks for post_type=product; other modules may widen the query var.
+        $postType = $search && isset($_GET['post_type']) && is_string($_GET['post_type'])
+            ? sanitize_key(wp_unslash($_GET['post_type']))
+            : ($search ? get_query_var('post_type') : '');
+
+        return [
+            'method' => $method,
+            'cookies' => is_array($_COOKIE) ? $_COOKIE : [],
+            'query' => is_array($_GET) ? $_GET : [],
+            'authorization' => $this->hasAuthorizationHeader(),
+            'response_headers' => headers_list(),
+            'logged_in' => is_user_logged_in(),
+            'private_page' => $this->isCommercePrivatePage(),
+            'password_required' => function_exists('post_password_required') && is_singular() && post_password_required(),
+            'uncacheable' => is_preview()
+                || is_404()
+                || is_feed()
+                || is_trackback()
+                || (function_exists('is_customize_preview') && is_customize_preview()),
+            'search' => $search,
+            'product_search' => $search && ($postType === 'product' || $postType === ['product']),
+            'html_document' => is_front_page() || is_home() || is_singular() || is_archive() || $search,
+        ];
+    }
+
+    /** Apache hides Authorization from $_SERVER unless rewritten, so also ask the SAPI. */
+    private function hasAuthorizationHeader(): bool
+    {
+        if (!empty($_SERVER['HTTP_AUTHORIZATION']) || !empty($_SERVER['REDIRECT_HTTP_AUTHORIZATION']) || !empty($_SERVER['PHP_AUTH_USER'])) {
+            return true;
+        }
+        if (function_exists('getallheaders')) {
+            foreach ((array) getallheaders() as $name => $value) {
+                if (strcasecmp((string) $name, 'Authorization') === 0 && (string) $value !== '') {
+                    return true;
+                }
+            }
         }
 
-        if (is_user_logged_in() || $this->isCommercePrivatePage()) {
-            $this->sendNoStore();
-            return;
-        }
-
-        if (function_exists('post_password_required') && post_password_required()) {
-            $this->sendNoStore();
-            return;
-        }
-
-        if (
-            is_preview()
-            || is_404()
-            || is_search()
-            || is_feed()
-            || is_trackback()
-            || (function_exists('is_customize_preview') && is_customize_preview())
-        ) {
-            $this->sendNoStore();
-            return;
-        }
-
-        $isHtmlDocument = is_front_page() || is_home() || is_singular() || is_archive();
-        if (!$isHtmlDocument) {
-            $this->sendNoStore();
-            return;
-        }
-
-        header('Cache-Control: public, max-age=600, s-maxage=600, stale-while-revalidate=60');
+        return false;
     }
 
     private function isCommercePrivatePage(): bool

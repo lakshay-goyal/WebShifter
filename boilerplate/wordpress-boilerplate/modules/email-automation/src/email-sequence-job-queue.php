@@ -32,6 +32,47 @@ final class EmailSequenceJobQueue
         return wp_schedule_single_event($when, self::JOB, [$job]) === true;
     }
 
+    /** True when a scheduled step belongs to this customer: a user ID, or a guest email address. */
+    public static function jobBelongsTo(mixed $job, int|string $customer): bool
+    {
+        if (!is_array($job)) {
+            return false;
+        }
+        if (is_int($customer)) {
+            return $customer > 0 && (int) ($job['user'] ?? 0) === $customer && empty($job['guest']);
+        }
+        return $customer !== '' && strtolower((string) ($job['guest'] ?? '')) === strtolower($customer);
+    }
+
+    /**
+     * Cancel a customer's pending sequence steps (owner suppression, bounce/complaint feedback). Action Scheduler
+     * when present, else WP-Cron. Returns how many steps were cancelled.
+     */
+    public static function cancelPendingJobsForCustomer(int|string $customer, int $limit = 5000): int
+    {
+        $cancelled = 0;
+        if (function_exists('as_get_scheduled_actions') && function_exists('as_unschedule_action')) {
+            foreach (as_get_scheduled_actions(['hook' => self::JOB, 'group' => self::GROUP, 'status' => 'pending', 'per_page' => $limit]) as $action) {
+                $args = is_object($action) && method_exists($action, 'get_args') ? $action->get_args() : [];
+                if (self::jobBelongsTo($args[0] ?? null, $customer)) {
+                    as_unschedule_action(self::JOB, $args, self::GROUP);
+                    $cancelled++;
+                }
+            }
+            return $cancelled;
+        }
+        $cron = function_exists('_get_cron_array') ? _get_cron_array() : [];
+        foreach (is_array($cron) ? $cron : [] as $timestamp => $hooks) {
+            foreach ($hooks[self::JOB] ?? [] as $event) {
+                $args = $event['args'] ?? [];
+                if (self::jobBelongsTo($args[0] ?? null, $customer) && wp_unschedule_event((int) $timestamp, self::JOB, $args) !== false) {
+                    $cancelled++;
+                }
+            }
+        }
+        return $cancelled;
+    }
+
     /** Schedule a hook with fixed arguments once; a pending one is kept, never duplicated. */
     public static function scheduleOnce(string $hook, array $args, int $when): bool
     {

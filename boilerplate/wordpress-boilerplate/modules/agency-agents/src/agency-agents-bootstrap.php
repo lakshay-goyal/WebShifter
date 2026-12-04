@@ -22,6 +22,7 @@ require_once __DIR__ . '/agent-package-library.php';
 require_once __DIR__ . '/agents-privacy.php';
 require_once __DIR__ . '/agents-setup-wizard.php';
 require_once __DIR__ . '/agency-agents-functions.php';
+require_once __DIR__ . '/agent-plugin-hub.php';
 if (is_file(__DIR__ . '/agents-dashboard.php')) {
     require_once __DIR__ . '/agents-dashboard.php';
 }
@@ -70,6 +71,7 @@ final class AgencyAgentsPlatform
         AgentOrderAttribution::register();
         AgentsPrivacy::register();
         AgentsSetupWizard::register();
+        AgentPluginHub::register();
         if (class_exists(AgentsDashboard::class)) {
             AgentsDashboard::register();
         }

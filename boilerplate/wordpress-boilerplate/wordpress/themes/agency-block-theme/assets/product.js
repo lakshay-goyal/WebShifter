@@ -2,7 +2,20 @@
 (function ($) {
   'use strict';
   var labels = window.agencyProduct || {};
+  // swatches="auto" on the purchase block: colour attributes become circles.
+  // Colours come from term meta (data-swatch-colors) or a CSS colour name.
+  function swatchColor(host, select, choice) {
+    if (!host || host.dataset.swatches === 'pill') return '';
+    var name = (select.getAttribute('name') || '') + ' ' + (select.id || '');
+    if (!/colou?r/i.test(name)) return '';
+    var map = {};
+    try { map = JSON.parse(host.dataset.swatchColors || '{}'); } catch (error) { map = {}; }
+    if (map[choice.value]) return map[choice.value];
+    var plain = choice.label.trim().toLowerCase().replace(/\s+/g, '');
+    return window.CSS && CSS.supports && CSS.supports('color', plain) ? plain : '';
+  }
   function enhance(form) {
+    var host = form.closest('[data-swatches]');
     form.querySelectorAll('.variations select').forEach(function (select) {
       if (select.dataset.storefrontEnhanced) return;
       var choices = Array.from(select.options).filter(function (option) { return option.value !== ''; }).map(function (option) { return {value: option.value, label: option.text}; });
@@ -13,10 +26,19 @@
       var group = document.createElement('div');
       group.className = 'storefront-options'; group.setAttribute('role', 'radiogroup');
       group.setAttribute('aria-label', label ? label.textContent.trim() : labels.selection);
-      choices.forEach(function (choice) {
+      // Swatches only when every choice has a colour; otherwise keep text pills.
+      var colors = choices.map(function (choice) { return swatchColor(host, select, choice); });
+      var swatches = colors.every(Boolean);
+      choices.forEach(function (choice, index) {
         var button = document.createElement('button');
         button.type = 'button'; button.className = 'storefront-option'; button.setAttribute('role', 'radio');
-        button.dataset.value = choice.value; button.textContent = choice.label;
+        button.dataset.value = choice.value;
+        if (swatches) {
+          button.classList.add('storefront-option--swatch'); button.style.setProperty('--storefront-swatch', colors[index]);
+          button.title = choice.label;
+          var text = document.createElement('span'); text.className = 'storefront-option-swatch-label'; text.textContent = choice.label;
+          button.appendChild(text);
+        } else { button.textContent = choice.label; }
         button.addEventListener('click', function () { select.value = choice.value; select.dispatchEvent(new Event('change', {bubbles: true})); update(); });
         button.addEventListener('keydown', function (event) {
           if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
@@ -76,5 +98,5 @@
       update();
     });
   }
-  $(function () { document.querySelectorAll('.storefront-purchase form.cart').forEach(enhance); });
+  $(function () { document.querySelectorAll('.storefront-purchase form.cart, .storefront-product-buy form.cart').forEach(enhance); });
 })(window.jQuery);

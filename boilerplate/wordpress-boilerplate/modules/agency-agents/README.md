@@ -7,6 +7,10 @@ Agents dashboard. Runs as an mu-plugin module in an agency composition and is al
 
 Client-facing flow: [docs/client-setup.md](../../docs/client-setup.md).
 
+**Plugin hub.** Agency Agents → Overview and Plugins list this site's agent plugins (one tier only), keep a workspace
+registry and give every agency screen one navigation strip. The email, WhatsApp, Pinterest and marketing-history pages
+move under Agency Agents; old `tools.php?page=` links redirect. See [docs/plugin-dashboard.md](../../docs/plugin-dashboard.md).
+
 Requires `core`. Recommends `marketing-data`, `email-automation`, `whatsapp-automation` and `pinterest-agent`.
 
 | Setting | Default | Purpose |
@@ -34,9 +38,11 @@ resolved DB first, then constant `AGENCY_<MODULE>_<KEY>`, then composition/envir
 | `src/agent-scheduler-health.php` | Heartbeats, scheduler status and cron instructions. |
 | `src/email-domain-authentication-check.php` | SPF/DKIM/DMARC lookup for the sender domain. |
 | `src/agent-package-library.php` | Starter/sample packages, import as draft, raw JSON save with path-level errors. |
-| `src/agents-privacy.php` | Personal data exporter and eraser for agent events. |
+| `src/agents-privacy.php` | Personal data exporter and eraser for agent events. Finds a person by user id, email, account phone or (for a guest) order phone, plus the WhatsApp numbers matched by that phone, using the marketing-data helper when it is loaded. Test: `tests/agents-privacy-tests.php`. |
 | `src/agents-setup-wizard.php` | Agency Agents → Setup and Packages admin pages. |
 | `src/agents-dashboard.php`, `src/agent-dashboard-metrics.php` | Agency Agents → Dashboard panels and queries. |
+| `src/agent-plugin-hub.php` | Agency Agents → Overview and Plugins: catalog filter `agency_agents_plugin_catalog`, tier rule, workspace registry (`agency_agents_plugin_workspaces`, not autoloaded), menu parent filter `agency_agents_admin_menu_parent`, old-URL redirects, shared navigation. |
+| `assets/agency-admin.css` | Shared admin styles, loaded only on agency screens. |
 | `plugin/` | Installable plugin entry and `uninstall.php`. |
 | `languages/` | Translations (text domain `agency-agents`). |
 | `tests/` | PHP test suites. |
@@ -57,6 +63,11 @@ READMEs are excluded. The plugin declares WordPress 6.5+ and PHP 8.1+.
 
 The plugin and the mu modules must not run together; the plugin refuses to load if the mu modules are present. See
 [Migrating from mu-plugins to the plugin](../../docs/client-setup.md#migrating-from-mu-plugins-to-the-plugin).
+
+## Dashboard preview
+
+`bun run preview:dashboards` seeds synthetic telemetry, customers, email history and workspaces on the running Docker
+stack and prints the admin URLs; `-- --clean` removes them. See [docs/plugin-dashboard.md](../../docs/plugin-dashboard.md#dashboard-preview).
 
 ## Checks
 

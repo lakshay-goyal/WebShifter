@@ -528,6 +528,14 @@
       "props_type_excerpts": [],
       "public_methods": [
         {
+          "name": "enabled",
+          "parameters": ""
+        },
+        {
+          "name": "fromList",
+          "parameters": "$list, int $exclude = 0"
+        },
+        {
           "name": "ids",
           "parameters": "int $exclude = 0"
         },
@@ -537,7 +545,7 @@
         }
       ],
       "review_depth": "static-extraction",
-      "sha256": "38c1976beb52575f3297c98375520a799ac9e0d8f7980c4ac4002214ec4f6b4d",
+      "sha256": "cc2d2ac738cd0125cabc11b93d5c82218778d5113f1a0a39a18e24285934ef2f",
       "source": "modules/commerce/lib/RecentlyViewed.php",
       "verified": false
     },
@@ -573,6 +581,10 @@
         },
         {
           "name": "products",
+          "parameters": "\\WP_REST_Request $request"
+        },
+        {
+          "name": "searchSuggest",
           "parameters": "\\WP_REST_Request $request"
         },
         {
@@ -689,7 +701,7 @@
         }
       ],
       "review_depth": "static-extraction",
-      "sha256": "9c8cf115884afa72d0e2c77449bad73cc258235296ea5a9ecf0247ae6d102b13",
+      "sha256": "02b5ec74d39510323182a42bba366d8c0bbc879b1dc42afa89553a23b983d445",
       "source": "modules/commerce/lib/Rest.php",
       "verified": false
     },
@@ -710,10 +722,26 @@
         {
           "name": "url",
           "parameters": "string $term"
+        },
+        {
+          "name": "suggestTerm",
+          "parameters": "string $raw"
+        },
+        {
+          "name": "suggest",
+          "parameters": "string $raw"
+        },
+        {
+          "name": "suggestionProduct",
+          "parameters": "array $item"
+        },
+        {
+          "name": "suggestionCategories",
+          "parameters": "array $terms"
         }
       ],
       "review_depth": "static-extraction",
-      "sha256": "b9e60cccd38001adea771349dd23d1b433346e88e672c7c121ac05ffc5f7de86",
+      "sha256": "441553d6a4e2ddefc013bc92249fa7103796ebe5f10750b749abcfd86b745d62",
       "source": "modules/commerce/lib/Search.php",
       "verified": false
     },
@@ -881,7 +909,7 @@
         }
       ],
       "review_depth": "static-extraction",
-      "sha256": "43d09ec26397b4dfc5226548e10fa568524473595186baddb2fd7713e38f4802",
+      "sha256": "97b0e6cf8909dddbb267aebc659a2326b4ab055e3ee8c8c3b8d389c9cfe58478",
       "source": "modules/commerce/lib/Templates.php",
       "verified": false
     },
@@ -986,5 +1014,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "876b8b869fc43ff09f361de828064d73ba2ec1708f3f057236c7946a465b82e4"
+  "source_fingerprint": "4c6656928ce1c010360cfab65dc59efcc17b486eb308fdc2d854708df452537e"
 }

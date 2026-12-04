@@ -6,6 +6,7 @@ require_once __DIR__ . "/pinterest-workspace-and-operation-factory.php";
 require_once __DIR__ . "/pinterest-woocommerce-catalog-feed.php";
 require_once __DIR__ . "/pinterest-admin-dashboard.php";
 require_once __DIR__ . "/pinterest-portable-handoff-archive.php";
+require_once __DIR__ . "/pinterest-store-data-erasure.php";
 /**
  * Builds the profile-parameterised plugin. A tier module registers its profile and operation catalog:
  * pinterest-agent registers "launch" (one-time), pinterest-agent-premium registers "premium".
@@ -69,7 +70,7 @@ final class PinterestWordPressPlugin
     ) {}
     public function register(): void
     {
-        add_action("admin_menu", [$this, "registerMenu"]);
+        add_action("admin_menu", [$this, "registerMenu"], 20);
         add_action("admin_post_agency_pinterest_" . $this->profile, [
             $this,
             "handlePost",
@@ -120,7 +121,7 @@ final class PinterestWordPressPlugin
     public function registerMenu(): void
     {
         add_submenu_page(
-            "woocommerce",
+            function_exists("apply_filters") ? (string) apply_filters("agency_agents_admin_menu_parent", "woocommerce") : "woocommerce",
             $this->profile === "premium"
                 ? "Pinterest Agent Premium"
                 : "Pinterest Agent",
@@ -173,7 +174,20 @@ final class PinterestWordPressPlugin
         $message =
             "Pinterest operation completed. Refresh and review publication status.";
         try {
-            if ($operation === "preview-catalog") {
+            if ($operation === "erase-all-data") {
+                if (!current_user_can("manage_options")) {
+                    throw new \RuntimeException(
+                        "Only an administrator can erase all Pinterest data.",
+                    );
+                }
+                $erased = PinterestStoreDataErasure::eraseAllPinterestData(
+                    (string) ($input["confirmation"] ?? ""),
+                );
+                $message = sprintf(
+                    "All Pinterest data on this site was erased (%d saved settings and records).",
+                    $erased["options"],
+                );
+            } elseif ($operation === "preview-catalog") {
                 $preview = (new PinterestWooCommerceCatalogFeed(
                     $this->workspace,
                 ))->collect("local-preview");

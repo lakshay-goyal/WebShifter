@@ -275,3 +275,7 @@ Added [[01-Repository/Email Agent Premium Bridge]] for the separately hosted Pyt
 ## [2026-11-22] decision | Pinterest normal and premium plugins
 
 Added optional setup/premium plugin source, authenticated Python bridges, merchant catalog/evidence review, immutable per-Pin operations and cached handoff exports. Live account configuration and scheduling remain explicit client activation steps. See [[01-Repository/Pinterest Agent Integrations]].
+
+## [2026-12-05] ingest | AI service safety and agent playbook
+
+Added [[07-Agents/AI Service and Tool Safety]] and [[09-Playbooks/Build an Agent or AI Feature]], the WordPress counterparts of the Shopify vault's AI notes. They cover the Abilities API surface of `ai-abilities`, the `mcp` adapter guard and the `agency-agents` settings, scheduler and premium bridges, using existing source dossiers only. Guidance only; no live MCP session, provider account or client activation is claimed.

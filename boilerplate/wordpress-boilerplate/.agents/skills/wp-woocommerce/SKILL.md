@@ -1,4 +1,8 @@
-<!-- harness-src platforms=wordpress -->
+---
+name: wp-woocommerce
+description: WooCommerce rules for WordPress service modules and theme code (HPOS, CRUD objects, Store API vs /wc/v3, Action Scheduler, checkout test matrix). Use before writing or reviewing code that reads or changes products, carts, orders or payments.
+---
+
 # Skill — WooCommerce work
 
 - Declare HPOS compatibility in a service module's `before_woocommerce_init` hook.

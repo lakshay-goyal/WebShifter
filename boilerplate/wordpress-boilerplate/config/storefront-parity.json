@@ -1,8 +1,8 @@
 {
-  "reviewed": "2026-11-15",
+  "reviewed": "2026-12-05",
   "reference": "Sibling Shopify boilerplate, read only. Hashes preserve the reviewed design contract; different live catalogue data produces different content.",
   "sourceSha256": {
-    "apps/storefront/app/tokens.css": "625858a3510d77aa59e4f77bfcb56c42274d63d458aa237a25c9708cef7bfcc5",
+    "apps/storefront/app/tokens.css": "641d4c55fb7487670113712e3bd6606d06c5a1f5a11fb9e547ed25461849f50e",
     "apps/storefront/app/routes/home.tsx": "ea1c9e3788ac80553a01eb580b60ef0f796726f4fa6eb69058cd80dc4934894c",
     "apps/storefront/app/components/Header.tsx": "649131c3bce7a5f1739d276957f714584436d2e034b1bf1917130cac91a29b61",
     "apps/storefront/app/components/Footer.tsx": "17c346c060711757b43ce59ba4e6e7e7e1f41fe4ff1cae9032e60dacccc14072",
@@ -10,10 +10,19 @@
     "packages/components/src/layouts/index.ts": "7431ef1e140f8f6c5045ca2b004a80edb3d73aa864163805fc123a49f9dc27d7",
     "packages/components/src/patterns/index.ts": "1b5fd1ce8cc3d0767059c2e41f9c267f50c69cfb3f1816ad36f20de967c4ce11",
     "packages/components/src/patterns/hero.tsx": "3ab93b0f82e5368fe0599c02cac0b643484dca1656609da6372aaca573f14a6d",
-    "packages/components/src/styles.css": "46379f72eb420e74308dd1a6cbb5d8cc0adeb145367b9faa4d8f3db69f4a0755",
+    "packages/components/src/styles.css": "77781956d3184001e90908f206bfcaaa4481555586537eae2cb7176099e02a88",
     "apps/storefront/app/components/sections/section-intro.tsx": "0db7ccc8b33f0264a61510338d0eaec42e9607bda2b10beb2b0be251106c319a",
-    "apps/storefront/app/components/sections/hero-section.tsx": "ebf394d75b6a5e3eb16e9aeba75879357dd8bcea15123616877a3b7e949f15e5",
-    "apps/storefront/app/components/sections/product-grid-section.tsx": "18e0867b30684a81079026b9a1d0c69297caa61011809d958eeae9bf48b34470"
+    "apps/storefront/app/components/sections/hero-section.tsx": "8117148bd7fa0a0f2a5661aac5f790fe1d21ee3c4e4b6372e2082005dc643f4d",
+    "apps/storefront/app/components/sections/product-grid-section.tsx": "18e0867b30684a81079026b9a1d0c69297caa61011809d958eeae9bf48b34470",
+    "apps/storefront/app/routes/product.tsx": "43793bc8129b68595ae76474a9634075cc536d30baac58171c26964c13e328bc",
+    "apps/storefront/app/routes/collection.tsx": "e9ecf845d47d04e7d1a79b67d96788e5a2ddd7c8072fcccfbbc88ee0e9d701d1",
+    "apps/storefront/app/routes/collections.tsx": "c91cd2d1e6a74eb65cd41e4fac65dcd1dd90831672ca9b69b2fca761fa4768ad",
+    "apps/storefront/app/components/ProductCard.tsx": "f462ea88a8cffd8646ba98beae917ba66bf8ff89c5f0be2f2c9203dfe3db26cf",
+    "packages/commerce-core/src/product-layout.ts": "134ad6c64e1ba55b35d053796bfb782edba4b9cd7a73415c96963044cebd626f",
+    "packages/commerce-core/src/collection-layout.ts": "f5474f6f35ccaecde7948951ff8b66b1a9d10c34c1281d3ed3dabb5e25f79c23",
+    "packages/commerce-core/src/home-layout.ts": "90d1278096e2b443d2346550efe525e20cde43517095c4104387eb143b84f421",
+    "packages/commerce-core/src/fonts.ts": "f322a8c05231344a1892b091c20fbe2e017bf861909ca387d446c984746f1200",
+    "apps/storefront/app/lib/cache-policy.ts": "064ea077300c74765615c8c1a60f4c23ce83429ac32f73b7fdd003c4ed3690cd"
   },
   "colors": {
     "base": "#ffffff",
@@ -99,7 +108,10 @@
     "page-cart",
     "page-checkout",
     "page-my-account",
-    "order-confirmation"
+    "order-confirmation",
+    "product-layout-editorial",
+    "product-layout-showroom",
+    "page-collections"
   ],
   "componentEquivalents": {
     "accordion": {
@@ -308,6 +320,201 @@
     },
     "button-group": {
       "component": "button-group"
+    }
+  },
+  "sourceCoverage": {
+    "apps/storefront/app/tokens.css": [
+      "packages/design-tokens/tokens.json",
+      "wordpress/themes/agency-block-theme/theme.json"
+    ],
+    "apps/storefront/app/routes/home.tsx": [
+      "wordpress/themes/agency-block-theme/templates/front-page.html",
+      "wordpress/themes/agency-block-theme/sections/home.php"
+    ],
+    "apps/storefront/app/components/Header.tsx": [
+      "wordpress/themes/agency-block-theme/sections/header.php"
+    ],
+    "apps/storefront/app/components/Footer.tsx": [
+      "wordpress/themes/agency-block-theme/sections/footer.php"
+    ],
+    "apps/storefront/app/components/sections/index.ts": [
+      "wordpress/themes/agency-block-theme/inc/storefront.php"
+    ],
+    "packages/components/src/layouts/index.ts": [
+      "modules/components/components/grid/component.json",
+      "modules/components/components/stack/component.json"
+    ],
+    "packages/components/src/patterns/index.ts": [
+      "wordpress/themes/agency-block-theme/patterns"
+    ],
+    "packages/components/src/patterns/hero.tsx": [
+      "modules/components/components/hero/component.json"
+    ],
+    "packages/components/src/styles.css": [
+      "modules/components/components/display-heading/component.json",
+      "modules/components/components/sticker/component.json",
+      "modules/components/components/shape-divider/component.json"
+    ],
+    "apps/storefront/app/components/sections/section-intro.tsx": [
+      "modules/components/components/section/component.json"
+    ],
+    "apps/storefront/app/components/sections/hero-section.tsx": [
+      "wordpress/themes/agency-block-theme/sections/hero.php",
+      "modules/components/components/image/component.json"
+    ],
+    "apps/storefront/app/components/sections/product-grid-section.tsx": [
+      "wordpress/themes/agency-block-theme/sections/product-grid.php"
+    ],
+    "apps/storefront/app/routes/product.tsx": [
+      "wordpress/themes/agency-block-theme/templates/single-product.html",
+      "wordpress/themes/agency-block-theme/sections/product-details.php",
+      "wordpress/themes/agency-block-theme/assets/product.js"
+    ],
+    "apps/storefront/app/routes/collection.tsx": [
+      "wordpress/themes/agency-block-theme/templates/taxonomy-product_cat.html",
+      "wordpress/themes/agency-block-theme/sections/collection-header.php",
+      "wordpress/themes/agency-block-theme/sections/catalog.php"
+    ],
+    "apps/storefront/app/routes/collections.tsx": [
+      "wordpress/themes/agency-block-theme/templates/page-collections.html",
+      "wordpress/themes/agency-block-theme/patterns/collections-index.php"
+    ],
+    "apps/storefront/app/components/ProductCard.tsx": [
+      "modules/components/components/product-card/render.php"
+    ],
+    "packages/commerce-core/src/product-layout.ts": [
+      "wordpress/themes/agency-block-theme/inc/section-contracts.php"
+    ],
+    "packages/commerce-core/src/collection-layout.ts": [
+      "wordpress/themes/agency-block-theme/inc/section-contracts.php"
+    ],
+    "packages/commerce-core/src/home-layout.ts": [
+      "wordpress/themes/agency-block-theme/patterns/store-home.php",
+      "wordpress/themes/agency-block-theme/inc/storefront.php"
+    ],
+    "packages/commerce-core/src/fonts.ts": [
+      "wordpress/themes/agency-block-theme/assets/fonts/fonts.json"
+    ],
+    "apps/storefront/app/lib/cache-policy.ts": [
+      "modules/performance/performance.php"
+    ]
+  },
+  "pageModules": {
+    "product": {
+      "source": "packages/commerce-core/src/product-layout.ts",
+      "list": "PRODUCT_MODULE_TYPES",
+      "modules": {
+        "gallery": {
+          "block": "product-gallery",
+          "attribute": "galleryStyle"
+        },
+        "summary": {
+          "block": "product-summary"
+        },
+        "excerpt": {
+          "block": "product-excerpt"
+        },
+        "options": {
+          "block": "product-purchase",
+          "attribute": "swatches"
+        },
+        "purchase": {
+          "block": "product-purchase"
+        },
+        "details": {
+          "block": "product-description"
+        },
+        "dimensions": {
+          "block": "product-dimensions"
+        },
+        "bulk-quote": {
+          "pattern": "product-bulk-quote"
+        },
+        "specs": {
+          "block": "product-specs"
+        },
+        "room-scene": {
+          "pattern": "product-room-scene"
+        },
+        "lookbook": {
+          "pattern": "product-lookbook"
+        },
+        "reviews": {
+          "block": "product-reviews"
+        },
+        "related": {
+          "block": "recommendations"
+        }
+      }
+    },
+    "collection": {
+      "source": "packages/commerce-core/src/collection-layout.ts",
+      "list": "COLLECTION_MODULE_TYPES",
+      "modules": {
+        "breadcrumbs": {
+          "block": "breadcrumbs"
+        },
+        "header": {
+          "block": "collection-header",
+          "attribute": "style"
+        },
+        "story": {
+          "pattern": "collection-story"
+        },
+        "lookbook": {
+          "pattern": "collection-lookbook"
+        },
+        "products": {
+          "block": "catalog",
+          "attribute": "columns"
+        }
+      }
+    },
+    "home": {
+      "source": "packages/commerce-core/src/home-layout.ts",
+      "list": "HOME_SECTION_TYPES",
+      "modules": {
+        "hero": {
+          "block": "hero"
+        },
+        "products": {
+          "block": "product-grid"
+        },
+        "collections": {
+          "block": "collection-grid"
+        },
+        "features": {
+          "block": "feature-grid"
+        },
+        "story": {
+          "block": "editorial-story"
+        },
+        "campaign": {
+          "block": "promo-banner"
+        },
+        "logos": {
+          "block": "logo-cloud"
+        },
+        "testimonials": {
+          "block": "testimonials"
+        },
+        "faq": {
+          "block": "faq"
+        },
+        "newsletter": {
+          "block": "newsletter"
+        },
+        "marquee": {
+          "block": "marquee"
+        },
+        "spotlight": {
+          "block": "product-spotlight"
+        },
+        "signature": {
+          "path": "wordpress/themes/agency-block-theme/functions.php",
+          "note": "Per-client signature/ layer loaded by functions.php (agency-owned art direction)."
+        }
+      }
     }
   }
 }

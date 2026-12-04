@@ -163,5 +163,5 @@ When scope includes a WhatsApp chatbot or support inbox, read `docs/whatsapp-run
 <!-- skills:begin (install_skills.py) -->
 ## Skills
 
-Before a task that matches a skill, read `.agents/skills/<name>/SKILL.md`: `ecom-admin-model`, `ecom-assets`, `ecom-catalog`, `ecom-concept`, `ecom-design`, `ecom-explode`, `ecom-implement`, `ecom-intake`, `ecom-marketplace`, `ecom-mobile`, `ecom-plan`, `ecom-reconcile`, `ecom-release`, `ecom-research`, `ecom-resume`, `ecom-review`, `ecom-scaffold`, `ecom-scope`, `ecom-service`, `ecom-test`, `ecom-verify`, `ecom-visual-qa`, `seo-audit`, `seo-fix`.
+Before a task that matches a skill, read `.agents/skills/<name>/SKILL.md`: `ecom-admin-model`, `ecom-assets`, `ecom-catalog`, `ecom-concept`, `ecom-design`, `ecom-explode`, `ecom-implement`, `ecom-intake`, `ecom-marketplace`, `ecom-mobile`, `ecom-plan`, `ecom-reconcile`, `ecom-release`, `ecom-research`, `ecom-resume`, `ecom-review`, `ecom-scaffold`, `ecom-scope`, `ecom-service`, `ecom-test`, `ecom-verify`, `ecom-visual-qa`, `seo-audit`, `seo-fix`, `wp-block-development`, `wp-client-composition`, `wp-woocommerce`.
 <!-- skills:end -->

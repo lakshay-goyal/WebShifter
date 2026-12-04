@@ -17,10 +17,19 @@ $components = \Agency\Modules\Components\Registry::all();
 $blocks = [];
 $expected = [];
 
+// Media-led components render nothing on the front end without real media (layered-media has no
+// product layer and no placeholder outside the editor), so the smokes give them the bundled sample.
+$agencySmokeMedia = static function (string $id, array $args): array {
+    if ($id === 'layered-media' && (int) ($args['productId'] ?? 0) <= 0 && trim((string) ($args['productSrc'] ?? '')) === '' && defined('AGENCY_COMPONENTS_URL')) {
+        $args['productSrc'] = rtrim(AGENCY_COMPONENTS_URL, '/') . '/assets/product-placeholder.svg';
+        $args['productAlt'] = $args['productAlt'] ?? 'Sample product';
+    }
+    return $args;
+};
 foreach ($components as $id => $manifest) {
     $defaults = \Agency\Modules\Components\Registry::defaults($manifest);
     $example = isset($manifest['examples'][0]) && is_array($manifest['examples'][0]) ? $manifest['examples'][0] : [];
-    $attrs = array_replace($defaults, $example);
+    $attrs = $agencySmokeMedia($id, array_replace($defaults, $example));
 
     $blocks[] = [
         'blockName' => 'agency-ui/' . $id,

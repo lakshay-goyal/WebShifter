@@ -23,7 +23,16 @@ $telemetry = [];
 final class WP_Error {}
 final class TestUser { public function __construct(public int $ID, public string $user_email) {} }
 function agency_setting($module, $key, $default = null) { return $GLOBALS['settings'][$key] ?? $default; }
-function get_user_by($field, $value) { return $value === 'buyer@example.test' ? new TestUser(7, 'buyer@example.test') : false; }
+$users = ['buyer@example.test' => 7, 'waiter@example.test' => 8];
+$postmeta = [];
+$orders = [];
+function get_user_by($field, $value) { $id = $GLOBALS['users'][$value] ?? 0; return $id ? new TestUser($id, $value) : false; }
+function get_post_meta($id, $key, $single = true) { return $GLOBALS['postmeta'][$id][$key] ?? ''; }
+function update_post_meta($id, $key, $value) { $GLOBALS['postmeta'][$id][$key] = $value; return true; }
+function delete_post_meta($id, $key) { unset($GLOBALS['postmeta'][$id][$key]); return true; }
+function get_the_title($id) { return 'Product ' . $id; }
+final class TestOrder { public function __construct(private string $phone) {} public function get_billing_phone() { return $this->phone; } public function get_shipping_phone() { return ''; } }
+function wc_get_orders(array $args) { $GLOBALS['orderQueries'][] = $args; return array_map(fn ($p) => new TestOrder($p), $GLOBALS['orders'][$args['billing_email'] ?? ''] ?? []); }
 function get_user_meta($id, $key, $single = true) { return $GLOBALS['meta'][$id][$key] ?? ''; }
 function update_user_meta($id, $key, $value) { $GLOBALS['meta'][$id][$key] = $value; }
 function delete_user_meta($id, $key) { unset($GLOBALS['meta'][$id][$key]); return true; }
@@ -39,10 +48,15 @@ function agency_record_agent_event(array $e): bool { $GLOBALS['telemetry'][] = $
 final class TestWpdb
 {
     public string $options = 'wp_options';
+    public string $postmeta = 'wp_postmeta';
     public function esc_like($s) { return addcslashes($s, '_%\\'); }
     public function prepare($q, ...$a) { return [$q, $a]; }
     public function get_col($p)
     {
+        if (str_contains($p[0], 'postmeta')) {
+            [$key, $limit] = $p[1];
+            return array_slice(array_keys(array_filter($GLOBALS['postmeta'], fn ($m) => array_key_exists($key, $m))), 0, $limit);
+        }
         [$like, $limit, $offset] = $p[1];
         $prefix = stripslashes(rtrim($like, '%'));
         $names = array_values(array_filter(array_keys($GLOBALS['options']), fn ($k) => str_starts_with($k, $prefix)));
@@ -203,5 +217,42 @@ verify_test(count($telemetry) === 3 && !isset($byType['sent']), 'Telemetry recor
 verify_test($byType['opened']['id'] === 'email:opened:' . $member && $byType['opened']['customer'] === ['user' => 7] && $byType['opened']['workflow_id'] === 'welcome' && $byType['opened']['step_id'] === 'send_1' && $byType['opened']['package_rev'] === 'rev1' && $byType['opened']['occurred_at'] === 1800000000, 'Opened event carries ids, workflow, step, revision and time');
 verify_test($byType['clicked']['attrs'] === ['template' => 'hello', 'link_host' => 'store.example.test'], 'Click telemetry keeps only the link host');
 verify_test($byType['bounced']['id'] === 'email:bounced:' . $guestOne && $byType['bounced']['customer'] === ['email' => 'guest@example.test'], 'Guest bounce is identified by email (hashed by the recorder)');
+
+// ---- Guest who ordered, then chatted on WhatsApp (no WordPress user) ----------------------------------------------
+$orders['walkin@example.test'] = ['(555) 010-3333', '555-010-3333', '12'];
+$gChats = new TestChatStore();
+$gChats->add('connection', 'connection', '', ['accountKey' => 'acct']);
+$guestChat = $conv('acct:15550103333');
+$gChats->add($guestChat, 'conversation', '', ['contact' => '15550103333', 'phone' => '15550103333']);
+$gChats->add($guestChat . ':m', 'message', $guestChat, ['body' => 'where is my order?']);
+$gChats->add($conv('acct:15559990000'), 'conversation', '', ['contact' => '15559990000']);
+$gErased = [];
+$gPrivacy = new CustomerMarketingPrivacyRequests(new MarketingTestStore(), $gChats, function (string $id) use (&$gErased): void { $gErased[] = $id; });
+verify_test(CustomerMarketingPrivacyRequests::customerPhoneDigitsForEmail('Walkin@Example.test') === ['5550103333'] && end($orderQueries) === ['billing_email' => 'walkin@example.test', 'limit' => 50, 'return' => 'objects'], 'Guest phone comes from their recent orders, deduplicated, short numbers dropped');
+verify_test(CustomerMarketingPrivacyRequests::comparablePhoneDigits('+1 (555) 010-2000') === '5550102000' && CustomerMarketingPrivacyRequests::comparablePhoneDigits('12345') === null, 'Phones compare on their last 10 digits, like Shopify');
+$queriesBefore = count($orderQueries);
+CustomerMarketingPrivacyRequests::customerPhoneDigitsForEmail('buyer@example.test');
+verify_test(count($orderQueries) === $queriesBefore, 'A registered customer uses the account phone, not an order query');
+$walkin = $gPrivacy->export('walkin@example.test', 1);
+verify_test(array_column($walkin['data'], 'item_id') === [$guestChat] && str_contains(json_encode($walkin['data']), 'where is my order?'), 'Guest export includes the phone-matched WhatsApp conversation and its messages');
+verify_test($gPrivacy->phoneMatchedWhatsAppNumbers('walkin@example.test') === ['15550103333'], 'Phone-matched WhatsApp numbers are reported for agent-event refs');
+$walkinErase = $gPrivacy->erase('walkin@example.test', 1);
+verify_test($gErased === [$guestChat] && $walkinErase['items_removed'] === 1, 'Guest erasure erases the phone-matched WhatsApp conversation');
+verify_test($gPrivacy->export('noorders@example.test', 1)['data'] === [], 'A guest without orders matches no conversation');
+
+// ---- Back-in-stock waiting lists ----------------------------------------------------------------------------------
+$meta[8] = ['agency_email_notify_me' => [101 => ['id' => 'n-101', 'at' => 1700000000]]];
+$postmeta[101] = ['_agency_email_notify_me' => [8, 9]];
+$postmeta[102] = ['_agency_email_notify_me' => [8]];
+$postmeta[103] = ['_agency_email_notify_me' => [9]];
+$postmeta[104] = ['other' => 'x'];
+$bPrivacy = new CustomerMarketingPrivacyRequests(new MarketingTestStore(), new TestChatStore(), fn () => null);
+$bExport = $bPrivacy->export('waiter@example.test', 1);
+$alerts = array_values(array_filter($bExport['data'], fn ($i) => $i['group_id'] === 'agency-marketing-back-in-stock'));
+verify_test(array_column($alerts, 'item_id') === ['back-in-stock-101', 'back-in-stock-102'] && $alerts[0]['data'][0]['value'] === 'Product 101' && $alerts[0]['data'][2]['value'] === '1700000000', 'Export lists every back-in-stock alert, including ones trimmed from the account list');
+$bErase = $bPrivacy->erase('waiter@example.test', 1);
+verify_test(($postmeta[101]['_agency_email_notify_me'] ?? null) === [9] && !isset($postmeta[102]['_agency_email_notify_me']) && $postmeta[103]['_agency_email_notify_me'] === [9], 'Erasure takes the customer off each product waiting list and keeps other customers');
+verify_test(!isset($meta[8]['agency_email_notify_me']) && $bErase['items_removed'] === 2 + 1, 'Erasure deletes the account list too and counts the product lists');
+verify_test(array_filter($bPrivacy->export('waiter@example.test', 1)['data'], fn ($i) => $i['group_id'] === 'agency-marketing-back-in-stock') === [], 'Nothing left to export after erasure');
 
 echo "Customer marketing privacy and provider: $n assertions passed\n";

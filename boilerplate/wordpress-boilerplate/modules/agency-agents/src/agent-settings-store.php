@@ -32,6 +32,7 @@ final class AgentSettingsStore
             'email-automation.enabled' => $f('email', __('Run email automation on this site', 'agency-agents'), 'bool', ['help' => __('Sending still needs a published package that you activate in the email editor.', 'agency-agents')]),
             'marketing-data.resend_api_key' => $f('email', __('Resend API key', 'agency-agents'), 'secret', ['pattern' => '/^re_[A-Za-z0-9_-]{8,200}$/D', 'help' => __('Create a sending key in Resend → API Keys. Without it, mail goes through the site SMTP/wp_mail.', 'agency-agents')]),
             'marketing-data.webhook_secret' => $f('email', __('Resend webhook signing secret', 'agency-agents'), 'secret', ['pattern' => '/^whsec_[A-Za-z0-9+\/=]{16,200}$/D', 'help' => __('Resend → Webhooks → your endpoint → signing secret (starts with whsec_).', 'agency-agents')]),
+            'marketing-data.bridge_secret' => $f('email', __('Storefront bridge secret (signed events)', 'agency-agents'), 'secret', ['min_length' => 32, 'help' => __('Shared with your headless storefront server, which signs event, notify-me and product-view requests. Use “Generate bridge secret” below.', 'agency-agents')]),
             'email-automation.from_name' => $f('email', __('From name', 'agency-agents'), 'string', ['max' => 200]),
             'email-automation.from_address' => $f('email', __('From address', 'agency-agents'), 'email'),
             'email-automation.reply_to' => $f('email', __('Reply-to address', 'agency-agents'), 'email'),

@@ -10063,11 +10063,18 @@
           "label": "Action icon",
           "name": "ctaIcon",
           "type": "string"
+        },
+        {
+          "default": false,
+          "description": "Eager loading and high fetch priority for the first cards of a collection page. Every other card loads lazily.",
+          "label": "Load image eagerly",
+          "name": "eager",
+          "type": "boolean"
         }
       ],
       "renderer": "modules/components/components/product-card/render.php",
       "review_depth": "static-extraction",
-      "sha256": "192bbfe6502ccb771a6839e0e209aca3c9ca8cc24617b2ceb13072af56e07678",
+      "sha256": "58add1e0e1b1ef96723a85ab7e2ca173fa28a27173bbac21e4daac89aa7e9669",
       "slots": {
         "badgeLabel": {
           "control": "text",
@@ -10126,6 +10133,12 @@
           "format": "text",
           "label": "Delivery line",
           "type": "string"
+        },
+        "hoverImageId": {
+          "default": 0,
+          "description": "Optional second Media Library image (usually the first gallery image). It loads lazily, has an empty alt and fades in on hover; reduced-motion users get no fade.",
+          "label": "Hover image attachment ID",
+          "type": "integer"
         },
         "imageAlt": {
           "control": "text",
@@ -17561,5 +17574,5 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "876b8b869fc43ff09f361de828064d73ba2ec1708f3f057236c7946a465b82e4"
+  "source_fingerprint": "4c6656928ce1c010360cfab65dc59efcc17b486eb308fdc2d854708df452537e"
 }

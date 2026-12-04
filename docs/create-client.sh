@@ -64,6 +64,8 @@ done
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' || fail 'Python 3.10+ is required.'
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+# This script lives in docs/; the boilerplates, harness source and exemplars live in boilerplate/.
+boilerplate_dir="$(dirname -- "$script_dir")/boilerplate"
 platform="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
 case "$platform" in
   shopify|wordpress) ;;
@@ -114,7 +116,7 @@ print(slug + '-' + sys.argv[2])
 PY
 )"
 
-template="$script_dir/$platform-boilerplate"
+template="$boilerplate_dir/$platform-boilerplate"
 [[ -f "$template/package.json" ]] || fail "Missing boilerplate: $template"
 for required in cli.py install_skills.py templates/guidelines.md; do
   [[ -f "$template/.agents/harness/$required" ]] || fail "Template is missing .agents/harness/$required"
@@ -132,7 +134,7 @@ clients_dir="${AGENCY_CLIENTS_DIR_OVERRIDE:-$default_clients_dir}"
 if [[ -n "${AGENCY_CLIENTS_DIR:-}" && "${AGENCY_CLIENTS_DIR%/}" != "$clients_dir" ]]; then
   printf 'Note: ignoring AGENCY_CLIENTS_DIR=%s; clients are always created in %s\n' "$AGENCY_CLIENTS_DIR" "$clients_dir" >&2
 fi
-destination="$(python3 - "$clients_dir" "$client_id" "$script_dir" <<'PY'
+destination="$(python3 - "$clients_dir" "$client_id" "$boilerplate_dir" <<'PY'
 from pathlib import Path
 import sys
 
@@ -452,7 +454,7 @@ PY
 # The twelve agency quality-bar exemplars (ART-DIRECTION.md section 2) sit beside the two
 # boilerplates. Copy them, hash-checked against the harness manifest, into the client's
 # harness so agents and the visual judge can open the images, not just their prose.
-python3 - "$script_dir" "$destination" <<'PY'
+python3 - "$boilerplate_dir" "$destination" <<'PY'
 import hashlib
 import json
 from pathlib import Path

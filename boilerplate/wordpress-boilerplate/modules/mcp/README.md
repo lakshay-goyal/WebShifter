@@ -48,7 +48,10 @@ using it against production content.
 | Preset | Behaviour |
 | --- | --- |
 | `default` | Disabled, administrator/editor access, all registered agency abilities. |
-| `readonly` | Enabled, administrator-only, only `agency/site-info`, `agency/content-summary`, `agency/search-content`, `agency/read-post`, no announcement. |
+| `readonly` | Enabled, administrator-only, only `agency/site-info`, `agency/content-summary`, `agency/search-content`, `agency/read-post`, `agency/search-products`, `agency/get-product`, no announcement. |
+
+The two product tools are read-only and exist only when WooCommerce is active.
+No cart, checkout or payment tools are exposed.
 
 ## Discovery endpoint
 

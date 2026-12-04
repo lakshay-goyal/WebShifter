@@ -17,6 +17,7 @@ Safe default: disabled. When enabled, only the exact origins listed in
 | `expose_menus` | boolean | `true` | Register `GET /wp-json/agency/v1/menus`. |
 | `expose_blocks` | boolean | `true` | Register `GET /wp-json/agency/v1/blocks`. |
 | `preview_url` | string | `""` | Front-end preview route. |
+| `storefront_base_url` | string | `""` | Public `https://` origin of the storefront, no path, query or fragment. Env: `AGENCY_HEADLESS_STOREFRONT_BASE_URL`. |
 | `enable_preview` | boolean | `true` | Rewrite WordPress preview links when `preview_url` is set. |
 | `revalidate_url` | string | `""` | Front-end webhook that receives signed revalidation JSON. |
 | `revalidate_secret` | string | `""` (sensitive) | HMAC-SHA256 secret. Env: `AGENCY_HEADLESS_REVALIDATE_SECRET`. |
@@ -28,6 +29,13 @@ Safe default: disabled. When enabled, only the exact origins listed in
 `agency_setting('headless', 'revalidate_secret')`, so
 `AGENCY_HEADLESS_REVALIDATE_SECRET` overrides the manifest value. Never commit
 the secret; put it in the site environment.
+
+`storefront_base_url` tells product feeds where shoppers really land. Read it
+with `\Agency\Headless\Plugin::storefrontBaseUrl()`. It returns `''` when
+`enabled` is off, the value is unset, or the value is not a bare `https://`
+origin (`http://`, a path, a query, a fragment or credentials are ignored). The
+Pinterest catalog feed uses it to swap each product link's scheme, host and
+port, keeping the path and query.
 
 ## Presets
 

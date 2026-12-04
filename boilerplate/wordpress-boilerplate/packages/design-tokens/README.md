@@ -177,7 +177,10 @@ contract:
 - colours: `base`, `contrast`, `primary`, `primary-hover`, `secondary`,
   `tertiary`, `muted`, `surface`, `border`, `border-strong`, `success`, `danger`
 - font sizes: `small`, `medium`, `large`, `x-large`, `xx-large`, `xxx-large`
-- font families: `body`, `display`, `mono`
+- font families: `body`, `display`, `mono`, then one family per font in the
+  theme's `assets/fonts/fonts.json` (slug = font id). The generator reads that
+  registry, so every self-hosted font can be picked in the Site Editor. A face
+  that `body`, `display` or `mono` already declares is not repeated.
 - spacing: `10`, `20`, `30`, `40`, `50`, `60`, `70`, `80`
 - shadows: `sm`, `md`, `lg`
 

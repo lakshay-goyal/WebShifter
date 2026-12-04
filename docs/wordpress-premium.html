@@ -185,7 +185,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
       <li>Read the report, then go through the step's <i>How we check it</i> list on this page.</li>
       <li>Something wrong? Use the step's “not right” command with a sentence about what to change, then check again. All good? Tick <b>Done</b>.</li>
     </ol>
-    <p class="small" style="margin:10px 0 0">The server and launch chapters are hands-on checklists for now: <b>./agency</b> builds WordPress shops but does not host them yet.</p>
+    <p class="small" style="margin:10px 0 0">The server and launch chapters run from <b>./agency</b> too: <b>server</b> puts the shop on the client's server at its preview address, and <b>live</b> moves it to the domain on launch day.</p>
   </div>
 
   <section id="inputs" class="chapter team-only">
@@ -230,7 +230,10 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
         <div class="f"><label for="VPS_IP">VPS IP</label><input id="VPS_IP" placeholder="203.0.113.10"></div>
         <div class="f"><label for="VM_ID">VM ID <small>(optional)</small></label><input id="VM_ID" placeholder="123456"></div>
       </div>
-      <div class="f"><label for="DNS_ZONE">Domain for the assistants' addresses <small>(optional)</small></label><input id="DNS_ZONE" placeholder="same as the public domain"><span class="hint" id="domainsHint"></span></div>
+      <div class="row2">
+        <div class="f"><label for="DNS_AT_HOSTINGER">Domain's DNS at Hostinger?</label><select id="DNS_AT_HOSTINGER"><option value="yes">Yes: CLI writes records</option><option value="no">No: CLI prints them</option></select></div>
+        <div class="f"><label for="DNS_ZONE">Domain for the assistants' addresses <small>(optional)</small></label><input id="DNS_ZONE" placeholder="same as the public domain"><span class="hint" id="domainsHint"></span></div>
+      </div>
     </fieldset>
     <fieldset>
       <legend>You, the approver</legend>
@@ -672,33 +675,34 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
     <div class="steps">
 
     <article class="step" data-step="server" data-kind="browser">
-      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Hands-on setup</span><span>30 min</span></div><h4>Prepare the shop's server</h4></div>
+      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Hands-on setup</span><span>15 min</span></div><h4>Order the shop's server</h4></div>
       <div class="sb">
-        <p class="what">The client's own server is set up: a private machine that runs the shop, its database and the Premium assistants, reachable only through secure addresses.</p>
+        <p class="what">The client's own server is ordered: a private machine in the client's name that will run the shop, its database and the Premium assistants.</p>
         <div class="blk decision"><b>The decision</b>The shop runs on a server in the client's name, sized for its traffic, with weekly snapshots of the whole server on top of nightly backups of the shop.</div>
-        <div class="blk check"><b>How we check it</b>The server answers on a secure address, and only the web and login doors are open.</div>
-        <div class="op"><div class="ot">Team · hands-on for now</div><ol>
-          <li>Hostinger hPanel → VPS: <b>KVM 2</b> (KVM 4 for large catalogues or heavy traffic), Ubuntu 24.04, weekly backups on. Put its IP in the client's details (<span data-v="VPS_IP"></span>).</li>
-          <li>At the domain's DNS, add the records marked <i>Moving onto the server</i> and <i>Switching on the assistants</i> in <a href="#where">Where everything lives</a>: <span data-v="PREVIEW_DOMAIN"></span> and the assistants' addresses, all pointing at the server. Leave the main domain alone until launch day.</li>
-          <li>On the server: add your SSH key, install Docker and Caddy (Caddy gets the HTTPS certificates by itself), and open only SSH, 80 and 443 in the firewall.</li></ol>
+        <div class="blk check"><b>How we check it</b>We can log in to the server with our key.</div>
+        <div class="op"><div class="ot">Team</div><ol>
+          <li>Hostinger hPanel → VPS: <b>KVM 2</b> (KVM 4 for large catalogues or heavy traffic), Ubuntu 24.04, weekly backups on. Put its IP (<span data-v="VPS_IP"></span>) and its VM ID in the client's details, then Copy config and run <i>pbpaste | ./agency new</i> again.</li>
+          <li>hPanel → VPS → Settings → SSH keys: add your <i>~/.ssh/id_ed25519.pub</i>. With the VM ID filled in, the next step adds it for you.</li>
+          <li>In the client's details, say whether the domain's DNS is at Hostinger. If it is, the next steps write the domain records; if not, they print them for you to add.</li></ol>
           <label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
 
-    <article class="step" data-step="deploy" data-kind="browser">
-      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Hands-on setup</span><span>1–2 h the first time</span></div><h4>Put the shop on the server</h4></div>
+    <article class="step" data-step="deploy" data-kind="cmd">
+      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Automatic</span><span>10 min (20 the first time)</span></div><h4>Put the shop on the server</h4></div>
       <div class="sb">
-        <p class="what">The finished shop is copied to the server and started at a private preview address, with its own database and fresh security keys. Search engines are kept out and a password protects it until launch.</p>
+        <p class="what">The finished shop is copied to the server and started at a private preview address, with its own database and fresh security keys. The Premium assistants start beside it, the shop's background jobs run every five minutes, and the shop is backed up every night. Search engines are kept out and a password protects it until launch.</p>
         <div class="blk decision"><b>The decision</b>The preview address is where the client signs off the real thing before the domain moves. Theme and plugin files cannot be changed from the WordPress admin, so the shop only changes through a reviewed release.</div>
-        <div class="blk check"><b>How we check it</b>The preview address asks for the password and then opens the shop. The shop's health check answers, and the WordPress admin login works.</div>
-        <div class="op"><div class="ot">Team · hands-on for now</div><ol>
-          <li>Follow the deployment runbook in the client's project (<i>docs/runbooks/deployment.md</i>): build the release and copy it to the server without any <i>.env</i> file, <i>context/</i> or <i>node_modules/</i>.</li>
-          <li>On the server only, write the production settings: a new database with its own user and strong password, <i>WP_ENV=production</i>, <i>WP_HOME=https://</i><span data-v="PREVIEW_DOMAIN"></span>, <i>WP_SITEURL</i> the same plus <i>/wp</i>, freshly generated salts, and <i>DISALLOW_FILE_EDIT</i> and <i>DISALLOW_FILE_MODS</i> set to true. They are never committed.</li>
-          <li>Run MariaDB and the project's WordPress image (document root <i>web/</i>) behind Caddy for <span data-v="PREVIEW_DOMAIN"></span>, with a basic-auth password until launch.</li>
-          <li>Install WordPress and the starter pages the way the local site was set up (the setup script in <i>infrastructure/scripts/</i>), or move the local database over with WP-CLI and replace the local address.</li>
-          <li>Add the real cron (every 5 minutes) and the nightly backup with a copy off the server, both from the runbook.</li></ol>
-          <p>Then check the health address answers:</p>
-          <div class="run">curl -fsS -u user:password https://{{PREVIEW_DOMAIN}}/wp-json/agency/v1/health</div>
+        <div class="blk check"><b>How we check it</b>The preview address asks for the password and then opens the shop. The final health check says every service is healthy, and the WordPress admin login works. If a secure address is still waiting for the domain, wait five minutes and check again.</div>
+        <div class="op"><div class="ot">Team</div><div class="run">./agency server {{SLUG}}</div>
+          <p>It writes the DNS records for <span data-v="PREVIEW_DOMAIN"></span> and the assistants (the main domain waits for launch day). It makes the database password, the WordPress keys and two logins once, and keeps them in the client's <i>.env.client.generated</i>:</p>
+          <ul>
+            <li>the preview password: user <i>preview</i>, <i>VPS_PREVIEW_PASSWORD</i>;</li>
+            <li>WordPress admin at <i>https://</i><span data-v="PREVIEW_DOMAIN"></span><i>/wp/wp-admin</i>: user <i>agency</i>, <i>VPS_WP_ADMIN_PASSWORD</i>.</li>
+          </ul>
+          <p>Then it installs WordPress with the starter pages and starts everything. It also fills the assistants' addresses and keys into WordPress, plus the email sender and the Resend key from the client's details. Nothing is pasted later.</p>
+          <p>To release a later change, run the same command again. The database and uploads are kept. Check any time:</p>
+          <div class="run">./agency check {{SLUG}}</div>
           <label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
@@ -736,22 +740,29 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
     <p class="intro">The domain is pointed at the shop's server, payments switch to live, search engines are let in, and the first real order goes through.</p>
     <div class="steps">
 
-    <article class="step" data-step="live" data-kind="browser">
-      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Hands-on setup</span><span>30 min + time for the domain to update</span></div><h4>Point the domain and open the shop</h4></div>
+    <article class="step" data-step="live" data-kind="cmd">
+      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Automatic, then a few clicks</span><span>30 min + time for the domain to update</span></div><h4>Point the domain and open the shop</h4></div>
       <div class="sb">
-        <p class="what">The client's domain is pointed at the server, and the shop moves from the preview address to the real one. Payments switch from test to live, the password comes off, search engines are let in, the search titles and redirects saved from the SEO chapter are entered, and the shop is submitted to Google.</p>
+        <p class="what">The client's domain is pointed at the server and the shop moves from the preview address to the real one. The preview address now leads to the shop. Then:</p>
+        <ul>
+          <li>payments switch from test to live;</li>
+          <li>the password comes off and search engines are let in;</li>
+          <li>the search titles and redirects saved from the SEO chapter are entered;</li>
+          <li>the shop is submitted to Google.</li>
+        </ul>
         <div class="blk decision"><b>The decision</b>Go live. Real prices, live payments, no password.</div>
-        <div class="blk check"><b>How we check it</b>The domain opens the shop securely, and the www address leads to it. Place one real order and refund it. Google Search Console accepts the sitemap.</div>
-        <div class="op"><div class="ot">Team · hands-on for now</div><ol>
-          <li>At the domain's DNS, add the records marked <i>Launch day</i> in <a href="#where">Where everything lives</a>, and remove any other root A or AAAA record.</li>
-          <li>On the server: add <span data-v="STORE_DOMAIN"></span> and www (redirecting to it) to Caddy, set <i>WP_HOME</i> to <i>https://</i><span data-v="STORE_DOMAIN"></span> and <i>WP_SITEURL</i> the same plus <i>/wp</i>, replace the preview address in the database (below), and remove the preview password.</li>
-          <li>WordPress admin → Settings → Reading: untick <b>Discourage search engines from indexing this site</b>.</li>
-          <li>WooCommerce → Payments: switch from test to live. Products: real prices, published.</li>
-          <li>Enter the SEO values saved for launch day (product search titles and redirects).</li>
-          <li>Search Console: add the domain, verify it with the TXT record it shows, and submit the sitemap.</li></ol>
-          <div class="run">wp search-replace 'https://{{PREVIEW_DOMAIN}}' 'https://{{STORE_DOMAIN}}' --all-tables   <span class="c"># on the server, in the WordPress container</span></div>
-          <p>Then check the live shop the way Google sees it:</p>
-          <div class="run">./agency seo {{SLUG}} audit --live</div>
+        <div class="blk check"><b>How we check it</b>The domain opens the shop securely, and the www and preview addresses lead to it. Place one real order and refund it. Google Search Console accepts the sitemap.</div>
+        <div class="op"><div class="ot">Team</div><div class="run">./agency live {{SLUG}}</div>
+          <p>It runs in this order:</p>
+          <ol>
+            <li>Adds the domain and www records (or prints them, if the DNS is not at Hostinger). Remove any other root A or AAAA record.</li>
+            <li>Shows what replacing <i>https://</i><span data-v="PREVIEW_DOMAIN"></span> with <i>https://</i><span data-v="STORE_DOMAIN"></span> in the database would change, and asks before doing it.</li>
+            <li>Backs up the database, replaces the address, and moves WordPress to the domain. The password comes off and search engines are let in.</li>
+            <li>Clears the caches, checks the shop's health, and walks you through the clicks only a person can do: payments from test to live, real prices, the SEO values saved for launch day, and Search Console.</li>
+            <li>Ends with the SEO check on the live shop.</li>
+          </ol>
+          <p>If the domain still shows the old site, it is still updating. Check again later:</p>
+          <div class="run">./agency check {{SLUG}}</div>
           <label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
@@ -765,32 +776,32 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
     <p class="intro">The assistants are connected once the shop is on its real address, so every connection is made once, to the address customers will use. The three Premium assistants run beside the shop on the same server.</p>
     <div class="steps">
 
-    <article class="step" data-step="agents" data-kind="browser">
-      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Hands-on setup</span><span>30–60 min</span></div><h4>Start the Premium assistants</h4></div>
+    <article class="step" data-step="agents" data-kind="cmd">
+      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Automatic</span><span>2 min</span></div><h4>Check the Premium assistants</h4></div>
       <div class="sb">
-        <p class="what">The Email, WhatsApp and Pinterest Premium assistants start on the shop's server, each at its own secure address. They read the shop's products, orders and consent records, and never change prices or stock.</p>
+        <p class="what">The Email, WhatsApp and Pinterest Premium assistants started on the shop's server with the shop, each at its own secure address, and the shop already knows how to reach them. Now that the shop is on its real address, they can read its products, orders and consent records. They never change prices or stock.</p>
         <div class="blk decision"><b>The decision</b>Each assistant gets its own keys, used for nothing else, so one can be switched off or replaced without touching the others. Email Premium starts in draft mode: nothing is sent until the client approves the first journeys.</div>
         <div class="blk check"><b>How we check it</b>Each assistant's address answers its health check.</div>
-        <div class="op"><div class="ot">Team · hands-on for now</div><ol>
-          <li>Run the three services on the server for tenant <span data-v="SLUG"></span>, behind Caddy: Email Premium at <span data-v="EP_DOMAIN"></span>, WhatsApp Premium at <span data-v="WAP_DOMAIN"></span> and Pinterest Premium at <span data-v="PP_DOMAIN"></span>. Their tokens are already made in the client's <i>.env.client.generated</i> (<i>EP_*</i>, <i>WAP_*</i>, <i>PP_*</i>). Each reads the shop's own feed, as described in <i>docs/email-agent-premium.md</i>, <i>docs/whatsapp-agent-premium.md</i> and <i>docs/pinterest-agent-integration.md</i> in the client's project.</li>
-          <li>Keep live sending off (the client's details say <span data-v="LIVE_SENDING"></span>).</li>
-          </ol>
-          <div class="run">./agency check {{SLUG}}</div>
+        <div class="op"><div class="ot">Team</div><div class="run">./agency check {{SLUG}}</div>
+          <p><i>./agency server</i> started Email Premium at <span data-v="EP_DOMAIN"></span>, WhatsApp Premium at <span data-v="WAP_DOMAIN"></span> and Pinterest Premium at <span data-v="PP_DOMAIN"></span> for tenant <span data-v="SLUG"></span>. Each one reads the shop's own feed on <span data-v="STORE_DOMAIN"></span>. Their keys are filled into WordPress from the server settings. If one is not healthy, run <i>./agency server {{SLUG}}</i> again.</p>
+          <p>Live sending stays off (the client's details say <span data-v="LIVE_SENDING"></span>). When the client has approved the first journeys, set it to yes in the details, Copy config, run <i>pbpaste | ./agency new</i>, then <i>./agency server {{SLUG}}</i>.</p>
           <label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
 
     <article class="step" data-step="agents-setup" data-kind="browser">
-      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Hands-on setup</span><span>20–30 min</span></div><h4>Connect email, WhatsApp and Pinterest in WordPress</h4></div>
+      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Hands-on setup</span><span>15–20 min</span></div><h4>Connect email, WhatsApp and Pinterest in WordPress</h4></div>
       <div class="sb">
-        <p class="what">In the shop's admin, the three Premium assistants are connected, the WhatsApp number is connected, and email sending is authenticated.</p>
+        <p class="what">In the shop's admin, the connections the server already filled in are checked and switched on. The three Premium assistants are switched on, the WhatsApp number is connected, and email sending is authenticated.</p>
         <div class="blk decision"><b>The decision</b>Who on the client's side owns the schedule, and that sending stays in draft mode until the first journeys are approved.</div>
         <div class="blk check"><b>How we check it</b>The domain check shows email authentication found, and a test email arrives. A WhatsApp message to the client's number reaches the inbox. Each Premium dashboard opens without errors, and the scheduler shows a recent heartbeat.</div>
-        <div class="op"><div class="ot">Team</div><ol>
-          <li>Add the Premium connections to the shop's production settings on the server (service address, tenant <span data-v="SLUG"></span> and that assistant's tokens), as each guide in the client's project lists them. Then open <b>Tools → Email Agent Premium</b>, enable the site, choose who owns the schedule, save and reload.</li>
-          <li><b>Agency Agents → Setup → Email</b>: the Resend key and sender (<span data-v="EMAIL_FROM"></span>). In Resend, create a webhook to <span data-v="RECEIPTS"></span> and paste its signing secret. Then <b>Check domain authentication</b> and <b>Send test email</b>.</li>
-          <li><b>Tools → WhatsApp Support</b>: App ID (<span data-v="META_APP_ID"></span>), account ID (<span data-v="WABA_ID"></span>), phone ID (<span data-v="PHONE_NUMBER_ID"></span>), the token and app secret from the client's details. Then <b>Verify</b> → <b>Subscribe app</b>, and copy the callback address and verify token it shows into the Meta app's webhook, subscribed to messages.</li>
-          <li><b>Tools → WhatsApp Premium</b> and <b>Pinterest Premium</b>: check each dashboard loads its first report, then load the catalogue, pick the boards and run a review.</li>
+        <div class="op"><div class="ot">Team</div>
+          <p>WordPress admin is at <i>https://</i><span data-v="STORE_DOMAIN"></span><i>/wp/wp-admin</i>. Values marked <i>Using agency default</i> come from the server: leave them, because saving a different value replaces them.</p>
+          <ol>
+          <li><b>Tools → Email Agent Premium</b>: the service address, tenant and keys are already filled. Enable the site, choose who owns the schedule, save and reload.</li>
+          <li><b>Agency Agents → Setup → Email</b>: the Resend key and sender (<span data-v="EMAIL_FROM"></span>) are already filled. Click <b>Check domain authentication</b> and <b>Send test email</b>.</li>
+          <li><b>Tools → WhatsApp Support</b>: this is the one connection WordPress cannot read from the server. Enter the App ID (<span data-v="META_APP_ID"></span>), account ID (<span data-v="WABA_ID"></span>), phone ID (<span data-v="PHONE_NUMBER_ID"></span>), and the token and app secret from the client's details. Then <b>Verify</b> → <b>Subscribe app</b>. Copy the callback address and verify token it shows into the Meta app's webhook, subscribed to messages.</li>
+          <li><b>Tools → WhatsApp Premium</b> and <b>Pinterest Premium</b>: the connections are already filled. Switch each one on and check that each dashboard loads its first report. Then load the catalogue, pick the boards and run a review.</li>
           <li><b>Agency Agents → Setup → Scheduler</b>: it should show the real cron, not WP-Cron, and a recent heartbeat.</li></ol>
           <label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
@@ -819,7 +830,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
       <div><h3>The build computer</h3>The project, the research and the design history. The client's private keys stay inside their own project and are never shared.</div>
     </div>
     <div class="team-only">
-      <p class="small" style="font-family:var(--sans)">Domain records, added by hand at whoever manages the domain's DNS.</p>
+      <p class="small" style="font-family:var(--sans)">Domain records. If the domain's DNS is at Hostinger, <b>./agency server</b> and <b>./agency live</b> write them; if not, they print them for you to add.</p>
       <div class="tbl"><table><thead><tr><th>Name</th><th>Type</th><th>Points to</th><th>Set in</th></tr></thead><tbody id="dnsRows"></tbody></table></div>
     </div>
   </section>
@@ -830,9 +841,10 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
     <div class="qa">
       <details><summary>Changing the design, pages or wording</summary><div>We describe the change in a sentence, check it on the local copy and release it to the server once it is right. Day-to-day texts, images and products the client changes in WordPress themselves.
         <div class="op"><div class="run">./agency step {{SLUG}} fix "what to change"
-./agency preview {{SLUG}}</div><p>Then release it to the server as in “Put the shop on the server”, without touching the database.</p></div></div></details>
+./agency preview {{SLUG}}</div><p>Then release it to the server. The database and uploads are kept:</p><div class="run">./agency server {{SLUG}}</div></div></div></details>
       <details><summary>WordPress and plugin updates</summary><div>WordPress, WooCommerce and the plugins are updated once a month, and sooner for security fixes. Each update is tried on the local copy first, then released to the server, with a backup taken just before.</div></details>
-      <details><summary>Backups</summary><div>The shop's database and uploads are backed up every night and kept off the server, and the whole server is snapshotted weekly. A restore is rehearsed at least every three months.</div></details>
+      <details><summary>Backups</summary><div>The shop's database and uploads are backed up every night and kept off the server, and the whole server is snapshotted weekly. A restore is rehearsed at least every three months.
+        <div class="op"><p>The server keeps 14 nights in <i>/srv/{{SLUG}}/backups</i>, plus a database copy taken just before launch. Copy them off the server every week, from the agency Mac:</p><div class="run">rsync -az root@{{VPS_IP}}:/srv/{{SLUG}}/backups/ ~/Backups/{{SLUG}}/</div><p>To rehearse a restore, import the newest <i>db-*.sql.gz</i> into the local copy (<i>wp db import</i>) and unpack <i>uploads-*.tar.gz</i> into <i>wordpress/site/web/app/</i>.</p></div></div></details>
       <details><summary>Changing an account, key or detail</summary><div>The detail is updated in one place and entered again in the shop's settings. Nothing already built is lost.
         <div class="op"><p>Edit it in the client's details, click Copy config, then run the line below. Enter the changed key in the WordPress admin screen where it was first set.</p><div class="run">pbpaste | ./agency new</div></div></div></details>
       <details><summary>The monthly SEO check</summary><div>The live shop is checked every month and fixes go through the same keep-or-undo decision as before launch.
@@ -894,7 +906,9 @@ hostinger vps snapshots restore {{VM_ID}}   <span class="c"># to undo</span></di
       <details><summary>It says “Set … first”</summary><div>Fill in that field in the client's details, click Copy config, repeat “Open the project”, then run the step again.</div></details>
       <details><summary>A sign-off is refused</summary><div>Run the approve command on its own to see what is waiting. If the signature itself fails, run workstation setup again, which registers your key.<div class="op"><div class="run">./agency approve {{SLUG}}</div></div></div></details>
       <details><summary>The local shop does not start</summary><div>Docker Desktop must be running. If the site itself is broken, set it up again from scratch: in the client's project folder, run the line below (it keeps the code, not the local content).<div class="op"><div class="run">bun run dev --setup</div></div></div></details>
-      <details><summary>It says a command is for Shopify clients</summary><div>Hosting and launch for WordPress shops are the hands-on steps in this guide. The command only automates Shopify for now.</div></details>
+      <details><summary>It says a command is for Shopify clients</summary><div><b>./agency shopify</b> is only for Shopify shops. A WordPress shop goes on its server with <b>./agency server</b> and moves to its domain with <b>./agency live</b>.</div></details>
+      <details><summary>The address replacement on launch day went wrong</summary><div>A copy of the database was taken just before it. Restore that copy, then run the launch step again.
+        <div class="op"><div class="run">ssh root@{{VPS_IP}} 'cd /srv/{{SLUG}}/deploy &amp;&amp; f=$(ls -t ../backups/pre-launch-*.sql.gz | head -1) &amp;&amp; gunzip -c "$f" | docker compose exec -T wordpress wp --allow-root db import -'</div></div></div></details>
       <details><summary>The shop shows an error, or a service is not healthy</summary><div>Run the health check, which lists every address and the containers on the server. Domain changes can take a few minutes to arrive.<div class="op"><div class="run">./agency check {{SLUG}}</div></div></div></details>
       <details><summary>WhatsApp does not answer</summary><div>In Tools → WhatsApp Support, click Verify and Subscribe again, and check the callback address in the Meta app matches the one the page shows. The message template must show as approved in WhatsApp Manager.</div></details>
     </div>
@@ -907,7 +921,7 @@ hostinger vps snapshots restore {{VM_ID}}   <span class="c"># to undo</span></di
 <script>
 (() => {
 const TIER = 'premium', PLATFORM = 'wordpress', NS = 'wordpress-';
-const KEYS = ['CLIENT_NAME','SLUG','PLATFORM','TIER','INDUSTRY','STYLE','BRIEF','AUDIENCE','PRICE_RANGE','COMPETITOR_URLS','INSPIRATION_URLS','CLIENT_FILES','COUNTRY','CURRENCY','TIMEZONE','STORE_DOMAIN','VPS_IP','VM_ID','DNS_ZONE','APPROVER','APPROVER_KEY','RESEND_API_KEY','EMAIL_FROM','EMAIL_REPLY_TO','POSTAL_ADDRESS','META_APP_ID','META_APP_SECRET','WABA_ID','PHONE_NUMBER_ID','WA_TOKEN','PINTEREST_APP_ID','PINTEREST_APP_SECRET','PINTEREST_ACCESS_TOKEN','OPENAI_API_KEY','OPENROUTER_API_KEY','LIVE_SENDING','DATAFORSEO_LOGIN','DATAFORSEO_PASSWORD'];
+const KEYS = ['CLIENT_NAME','SLUG','PLATFORM','TIER','INDUSTRY','STYLE','BRIEF','AUDIENCE','PRICE_RANGE','COMPETITOR_URLS','INSPIRATION_URLS','CLIENT_FILES','COUNTRY','CURRENCY','TIMEZONE','STORE_DOMAIN','VPS_IP','VM_ID','DNS_AT_HOSTINGER','DNS_ZONE','APPROVER','APPROVER_KEY','RESEND_API_KEY','EMAIL_FROM','EMAIL_REPLY_TO','POSTAL_ADDRESS','META_APP_ID','META_APP_SECRET','WABA_ID','PHONE_NUMBER_ID','WA_TOKEN','PINTEREST_APP_ID','PINTEREST_APP_SECRET','PINTEREST_ACCESS_TOKEN','OPENAI_API_KEY','OPENROUTER_API_KEY','LIVE_SENDING','DATAFORSEO_LOGIN','DATAFORSEO_PASSWORD'];
 const SECRET = new Set([...document.querySelectorAll('[data-secret]')].map(e => e.id));
 const DEFAULTS = {TIER,PLATFORM,STYLE:'auto',DNS_AT_HOSTINGER:'yes',PORT_BASE:'3100',APPROVER:'approver@youragency',APPROVER_KEY:'~/.ssh/agency_approver',COUNTRY:'IN',CURRENCY:'INR',TIMEZONE:'Asia/Kolkata',LIVE_SENDING:'no'};
 const STORE = 'agency-client-' + NS + TIER + '-v1', PREF = 'agency-prefs-v1', OLD = 'agency-client-v1';

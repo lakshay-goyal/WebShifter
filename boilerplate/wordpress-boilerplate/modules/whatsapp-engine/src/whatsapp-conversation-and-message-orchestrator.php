@@ -478,19 +478,27 @@ final class WhatsAppConversationOrchestrator
                     $job['state'] = 'accepted';
                     $message['status'] = 'accepted';
                     $message['providerId'] = $providerId;
-                    $this->store->runInDatabaseTransaction(function () use ($providerId, $message, $chat, $row, $job): void {
-                        $this->store->saveRecord('provider:' . self::hashWhatsAppRecordIdentifier($providerId), 'provider', $chat['id'], ['messageId' => $message['id']]);
+                    $kept = $this->store->runInDatabaseTransaction(function () use ($providerId, $message, $chat, $row, $job): bool {
+                        // An eraser that took over an expired lease deleted this row mid-send: never recreate erased data.
+                        if (!$this->store->findRecordById($row['id'])) {
+                            return false;
+                        } $this->store->saveRecord('provider:' . self::hashWhatsAppRecordIdentifier($providerId), 'provider', $chat['id'], ['messageId' => $message['id']]);
                         $this->store->saveRecord($message['id'], 'message', $chat['id'], $message);
                         $this->store->saveRecord($row['id'], 'outbox', 'done', $job);
+                        return true;
                     });
                     $accepted++;
-                    $this->withTelemetry(fn () => $this->queueTelemetry('message_out', 'wa:out:' . self::hashWhatsAppRecordIdentifier($message['id']), $chat, array_filter(['actor' => (string) ($job['actor'] ?? ''), 'purpose' => $job['purpose'] ?? null, 'campaign' => !empty($job['campaignId'])], static fn ($v) => $v !== null && $v !== '' && $v !== false)));
+                    if ($kept) {
+                        $this->withTelemetry(fn () => $this->queueTelemetry('message_out', 'wa:out:' . self::hashWhatsAppRecordIdentifier($message['id']), $chat, array_filter(['actor' => (string) ($job['actor'] ?? ''), 'purpose' => $job['purpose'] ?? null, 'campaign' => !empty($job['campaignId'])], static fn ($v) => $v !== null && $v !== '' && $v !== false)));
+                    }
                 } catch (\Throwable $error) {
                     $job['state'] = 'held';
                     $message['status'] = 'held';
                     $message['error'] = 'Delivery was not confirmed. Check Meta records before retrying manually.';
                     $this->store->runInDatabaseTransaction(function () use ($message, $row, $job): void {
-                        $this->store->saveRecord($message['id'], 'message', $message['conversationId'], $message);
+                        if (!$this->store->findRecordById($row['id'])) {
+                            return;
+                        } $this->store->saveRecord($message['id'], 'message', $message['conversationId'], $message);
                         $this->store->saveRecord($row['id'], 'outbox', 'held', $job);
                     });
                     $held++;

@@ -1,7 +1,11 @@
 <!-- wp:template-part {"slug":"header","tagName":"div"} /-->
-<!-- wp:group {"tagName":"main","className":"storefront-main ","layout":{"type":"default"}} -->
-<main id="main-content" class="wp-block-group storefront-main ">
-<!-- wp:agency-storefront/catalog /-->
+<!-- wp:group {"tagName":"main","className":"storefront-main storefront-collection-page","layout":{"type":"default"}} -->
+<main id="main-content" class="wp-block-group storefront-main storefront-collection-page">
+<!-- wp:group {"className":"storefront-container storefront-collection-breadcrumbs","layout":{"type":"default"}} --><div class="wp-block-group storefront-container storefront-collection-breadcrumbs">
+<!-- wp:agency-storefront/breadcrumbs /-->
+</div><!-- /wp:group -->
+<!-- wp:agency-storefront/collection-header {"style":"display"} /-->
+<!-- wp:agency-storefront/catalog {"showTitle":false,"columns":3} /-->
 </main>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

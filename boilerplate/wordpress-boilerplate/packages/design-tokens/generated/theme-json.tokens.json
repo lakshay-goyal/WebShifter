@@ -124,6 +124,123 @@
           "slug": "mono",
           "name": "Mono",
           "fontFamily": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+        },
+        {
+          "slug": "inter",
+          "name": "Inter",
+          "fontFamily": "'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        },
+        {
+          "slug": "dm-sans",
+          "name": "DM Sans",
+          "fontFamily": "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "DM Sans",
+              "fontStyle": "normal",
+              "fontWeight": "100 1000",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/dm-sans/dm-sans-variable.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "space-grotesk",
+          "name": "Space Grotesk",
+          "fontFamily": "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Space Grotesk",
+              "fontStyle": "normal",
+              "fontWeight": "300 700",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/space-grotesk/space-grotesk-variable.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "bricolage-grotesque",
+          "name": "Bricolage Grotesque",
+          "fontFamily": "'Bricolage Grotesque', 'Arial Black', 'Helvetica Neue', Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Bricolage Grotesque",
+              "fontStyle": "normal",
+              "fontWeight": "200 800",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/bricolage-grotesque/bricolage-grotesque-variable.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "fraunces",
+          "name": "Fraunces",
+          "fontFamily": "'Fraunces', Georgia, 'Times New Roman', serif",
+          "fontFace": [
+            {
+              "fontFamily": "Fraunces",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/fraunces/fraunces-variable.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "dm-serif-display",
+          "name": "DM Serif Display",
+          "fontFamily": "'DM Serif Display', Georgia, 'Times New Roman', serif",
+          "fontFace": [
+            {
+              "fontFamily": "DM Serif Display",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/dm-serif-display/dm-serif-display-400.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "anton",
+          "name": "Anton",
+          "fontFamily": "'Anton', Impact, 'Arial Narrow Bold', 'Helvetica Neue', Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Anton",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/anton/anton-400.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "shrikhand",
+          "name": "Shrikhand",
+          "fontFamily": "'Shrikhand', 'Cooper Black', Georgia, serif",
+          "fontFace": [
+            {
+              "fontFamily": "Shrikhand",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/shrikhand/shrikhand-400.woff2"
+              ]
+            }
+          ]
         }
       ]
     },

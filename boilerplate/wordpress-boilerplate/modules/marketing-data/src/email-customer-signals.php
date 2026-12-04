@@ -144,4 +144,137 @@ final class EmailCustomerSignals
         update_user_meta($userId, self::CONSENT_META, $value === 'yes' ? 'yes' : 'no');
         update_user_meta($userId, self::CONSENT_UPDATED_META, time());
     }
+
+    // ---- Suppression (owner action, bounce/complaint feedback) ------------------------------------------------
+
+    public const GUEST_OPTION_PREFIX = 'agency_email_guest_';
+    public const SUPPRESSED_ACTION = 'agency_email_customer_suppressed';
+    public const UNSUPPRESSED_ACTION = 'agency_email_customer_unsuppressed';
+    public const SUPPRESSION_REASONS = ['owner', 'bounced', 'complained', 'suppressed', 'premium'];
+
+    /** Option holding a guest (no account) recipient's consent, cap log and suppression flag. */
+    public static function guestOptionName(string $email): string
+    {
+        return self::GUEST_OPTION_PREFIX . hash('sha256', strtolower(trim($email)));
+    }
+
+    /**
+     * A user ID (int or digit string) or an email address. An email that belongs to an account resolves to the
+     * account; any other valid email is a guest recipient.
+     * @return null|array{user:int}|array{guest:string}
+     */
+    public static function resolveCustomer(int|string $customer): ?array
+    {
+        if (is_int($customer) || ctype_digit($customer)) {
+            $id = (int) $customer;
+            return $id > 0 && get_user_by('id', $id) ? ['user' => $id] : null;
+        }
+        $email = strtolower(trim($customer));
+        if (!is_email($email)) {
+            return null;
+        }
+        $user = get_user_by('email', $email);
+        return $user ? ['user' => (int) $user->ID] : ['guest' => $email];
+    }
+
+    public static function isCustomerSuppressed(int|string $customer): bool
+    {
+        $target = self::resolveCustomer($customer);
+        if (!$target) {
+            return false;
+        }
+        if (isset($target['user'])) {
+            return self::isSuppressed($target['user']);
+        }
+        $record = get_option(self::guestOptionName($target['guest']), []);
+        return is_array($record) && ($record['suppressed'] ?? '') === 'yes';
+    }
+
+    /**
+     * Stop all automated email to a customer. Fires agency_email_customer_suppressed ($userId or guest email,
+     * $reason); the email modules cancel that customer's pending scheduled steps.
+     */
+    public static function suppress(int|string $customer, string $reason = 'owner'): bool
+    {
+        $target = self::resolveCustomer($customer);
+        if (!$target) {
+            return false;
+        }
+        $reason = in_array($reason, self::SUPPRESSION_REASONS, true) ? $reason : 'owner';
+        if (isset($target['user'])) {
+            update_user_meta($target['user'], self::SUPPRESSED_META, 'yes');
+        } else {
+            $name = self::guestOptionName($target['guest']);
+            $record = get_option($name, []);
+            $record = is_array($record) ? $record : [];
+            update_option($name, ['suppressed' => 'yes', 'suppressed_reason' => $reason, 'suppressed_at' => time()] + $record, false);
+        }
+        do_action(self::SUPPRESSED_ACTION, $target['user'] ?? $target['guest'], $reason);
+        return true;
+    }
+
+    /** Remove the local suppression. Marketing email still needs the customer's own opt-in. */
+    public static function unsuppress(int|string $customer): bool
+    {
+        $target = self::resolveCustomer($customer);
+        if (!$target) {
+            return false;
+        }
+        if (isset($target['user'])) {
+            delete_user_meta($target['user'], self::SUPPRESSED_META);
+        } else {
+            $name = self::guestOptionName($target['guest']);
+            $record = get_option($name, []);
+            if (is_array($record) && isset($record['suppressed'])) {
+                unset($record['suppressed'], $record['suppressed_reason'], $record['suppressed_at']);
+                update_option($name, $record, false);
+            }
+        }
+        do_action(self::UNSUPPRESSED_ACTION, $target['user'] ?? $target['guest']);
+        return true;
+    }
+
+    public static function currentUserCanManageSuppression(int $userId): bool
+    {
+        return current_user_can('edit_user', $userId) && (current_user_can('manage_options') || current_user_can('manage_agency_marketing'));
+    }
+
+    /** "Email suppression" control on Users → Edit user (and the owner's own profile). */
+    public static function registerOwnerSuppressionControls(): void
+    {
+        add_action('show_user_profile', [self::class, 'renderUserProfileSuppressionControl']);
+        add_action('edit_user_profile', [self::class, 'renderUserProfileSuppressionControl']);
+        add_action('personal_options_update', [self::class, 'saveUserProfileSuppressionControl']);
+        add_action('edit_user_profile_update', [self::class, 'saveUserProfileSuppressionControl']);
+    }
+
+    public static function renderUserProfileSuppressionControl(mixed $user): void
+    {
+        $userId = (int) ($user->ID ?? 0);
+        if (!$userId || !self::currentUserCanManageSuppression($userId)) {
+            return;
+        }
+        echo '<h2>' . esc_html('Automated email') . '</h2><table class="form-table" role="presentation"><tr><th scope="row">' . esc_html('Email suppression') . '</th><td>';
+        wp_nonce_field('agency_email_suppression_' . $userId, 'agency_email_suppression_nonce');
+        echo '<input type="hidden" name="agency_email_suppression_present" value="1"><label><input type="checkbox" name="agency_email_suppressed" value="yes" ' . (self::isSuppressed($userId) ? 'checked' : '') . '> '
+            . esc_html('Do not send this customer any automated email (marketing or sequence steps). Pending scheduled steps are cancelled.') . '</label>'
+            . '<p class="description">' . esc_html('Unchecking removes the local suppression only. Marketing email still needs the customer’s own opt-in.') . '</p></td></tr></table>';
+    }
+
+    public static function saveUserProfileSuppressionControl(int $userId): void
+    {
+        if (!isset($_POST['agency_email_suppression_present']) || !self::currentUserCanManageSuppression($userId)) {
+            return;
+        }
+        $nonce = sanitize_text_field(wp_unslash((string) ($_POST['agency_email_suppression_nonce'] ?? '')));
+        if (!wp_verify_nonce($nonce, 'agency_email_suppression_' . $userId)) {
+            return;
+        }
+        $wanted = ($_POST['agency_email_suppressed'] ?? '') === 'yes';
+        if ($wanted && !self::isSuppressed($userId)) {
+            self::suppress($userId, 'owner');
+        } elseif (!$wanted && self::isSuppressed($userId)) {
+            self::unsuppress($userId);
+        }
+    }
 }

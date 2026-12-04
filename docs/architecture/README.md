@@ -42,13 +42,13 @@ The CLI builds every client from one of four self-contained HTML guides. Each gu
 
 | Guide | Platform | Tier | Open |
 |---|---|---|---|
-| [`boilerplate/shopify-one-time.html`](../../boilerplate/shopify-one-time.html) | Shopify (Hydrogen + Oxygen) | One-time | [rendered](https://htmlpreview.github.io/?https://github.com/lakshay-goyal/WebShifter/blob/main/boilerplate/shopify-one-time.html) |
-| [`boilerplate/shopify-premium.html`](../../boilerplate/shopify-premium.html) | Shopify (Hydrogen + Oxygen) | Premium | [rendered](https://htmlpreview.github.io/?https://github.com/lakshay-goyal/WebShifter/blob/main/boilerplate/shopify-premium.html) |
-| [`boilerplate/wordpress-one-time.html`](../../boilerplate/wordpress-one-time.html) | WordPress (Bedrock + WooCommerce) | One-time | [rendered](https://htmlpreview.github.io/?https://github.com/lakshay-goyal/WebShifter/blob/main/boilerplate/wordpress-one-time.html) |
-| [`boilerplate/wordpress-premium.html`](../../boilerplate/wordpress-premium.html) | WordPress (Bedrock + WooCommerce) | Premium | [rendered](https://htmlpreview.github.io/?https://github.com/lakshay-goyal/WebShifter/blob/main/boilerplate/wordpress-premium.html) |
+| [`docs/shopify-one-time.html`](../../docs/shopify-one-time.html) | Shopify (Hydrogen + Oxygen) | One-time | [rendered](https://htmlpreview.github.io/?https://github.com/lakshay-goyal/WebShifter/blob/main/docs/shopify-one-time.html) |
+| [`docs/shopify-premium.html`](../../docs/shopify-premium.html) | Shopify (Hydrogen + Oxygen) | Premium | [rendered](https://htmlpreview.github.io/?https://github.com/lakshay-goyal/WebShifter/blob/main/docs/shopify-premium.html) |
+| [`docs/wordpress-one-time.html`](../../docs/wordpress-one-time.html) | WordPress (Bedrock + WooCommerce) | One-time | [rendered](https://htmlpreview.github.io/?https://github.com/lakshay-goyal/WebShifter/blob/main/docs/wordpress-one-time.html) |
+| [`docs/wordpress-premium.html`](../../docs/wordpress-premium.html) | WordPress (Bedrock + WooCommerce) | Premium | [rendered](https://htmlpreview.github.io/?https://github.com/lakshay-goyal/WebShifter/blob/main/docs/wordpress-premium.html) |
 | [`agents/seo_agents/docs/seo-agents-analysis.html`](../../agents/seo_agents/docs/seo-agents-analysis.html) | SEO agent design analysis | n/a | [rendered](https://htmlpreview.github.io/?https://github.com/lakshay-goyal/WebShifter/blob/main/agents/seo_agents/docs/seo-agents-analysis.html) |
 
-Locally, `open boilerplate/shopify-one-time.html` opens a guide in your browser. The guides stay where the CLI expects them (`agency` reads `boilerplate/<platform>-<tier>.html`), and this table links to them instead of keeping copies that could drift.
+Locally, `open docs/shopify-one-time.html` opens a guide in your browser. The guides stay where the CLI expects them (`agency` reads `docs/<platform>-<tier>.html`), and this table links to them instead of keeping copies that could drift.
 
 ---
 
@@ -179,4 +179,4 @@ Several clients share one VPS: each takes its own `PORT_BASE` block, and every c
 - [`agents/seo_agents/docs/architecture/`](../../agents/seo_agents/docs/architecture/) (overview, execution flow, dependency rules)
 - [`agents/email_agent/docs/PRD.md`](../../agents/email_agent/docs/PRD.md) · [`SKILLS_BLUEPRINT.md`](../../agents/email_agent/docs/SKILLS_BLUEPRINT.md)
 - [`agents/contracts/README.md`](../../agents/contracts/README.md)
-- [`boilerplate/usage.md`](../../boilerplate/usage.md) (creating a client from the boilerplates)
+- [`docs/usage.md`](../../docs/usage.md) (creating a client from the boilerplates)

@@ -3,6 +3,9 @@
 Reviewed against the sibling Shopify source on 2026-11-11. Shopify was read only.
 `config/storefront-parity.json` preserves the reviewed source hashes and the
 21 section types. Refresh the snapshot deliberately when the reference changes.
+Since 2026-12-05 it also lists `sourceCoverage` (the WordPress files that port
+each hashed Shopify file) and `pageModules` (product, collection and home layout
+modules mapped to blocks or patterns); see `expressive-commerce.md`.
 
 | Shopify ownership | WordPress counterpart |
 |---|---|

@@ -77,6 +77,32 @@ for (const page of ['cart', 'checkout']) {
   const html = readFileSync(join(root, `wordpress/themes/agency-block-theme/templates/page-${page}.html`), 'utf8');
   assert(html.includes('wp:post-content'), `Native ${page} must render assigned page content`);
 }
+// Every fingerprinted Shopify file names the WordPress files that port it.
+for (const path of Object.keys(reference.sourceSha256)) {
+  const covered = reference.sourceCoverage?.[path];
+  assert(Array.isArray(covered) && covered.length > 0, `Shopify reference ${path} has no sourceCoverage entry`);
+  for (const target of covered) assert(existsSync(join(root, target)), `sourceCoverage for ${path} points at a missing file: ${target}`);
+}
+// Merchant page-layout modules (Shopify product/collection/home layouts) map to a
+// registered agency-storefront block, a theme pattern or a theme file.
+const themeDir = 'wordpress/themes/agency-block-theme';
+const contracts = readFileSync(join(root, themeDir, 'inc/section-contracts.php'), 'utf8');
+let pageModuleCount = 0;
+for (const [page, spec] of Object.entries(reference.pageModules || {})) {
+  for (const [type, target] of Object.entries(spec.modules)) {
+    const label = `${page} module "${type}"`;
+    if (target.block) {
+      assert(sectionRegistry.includes(`'${target.block}' =>`), `${label} maps to unregistered block agency-storefront/${target.block}`);
+      if (target.attribute) assert(contracts.includes(`'${target.attribute}' =>`), `${label} needs the ${target.attribute} attribute on agency-storefront/${target.block}`);
+    } else if (target.pattern) {
+      const file = join(root, themeDir, 'patterns', target.pattern + '.php');
+      assert(existsSync(file) && readFileSync(file, 'utf8').includes(`Slug: agency-block-theme/${target.pattern}`), `${label} maps to missing pattern agency-block-theme/${target.pattern}`);
+    } else {
+      assert(target.path && existsSync(join(root, target.path)), `${label} has no block, pattern or existing path`);
+    }
+    pageModuleCount++;
+  }
+}
 const referencePath = process.argv.slice(2).find(arg => !arg.startsWith('--'));
 if (referencePath) {
   const source = resolve(referencePath);
@@ -84,6 +110,14 @@ if (referencePath) {
     const current = createHash('sha256').update(readFileSync(join(source, path))).digest('hex');
     assert.equal(current, hash, `Shopify reference changed: ${path}. Review parity before updating the snapshot.`);
   }
+  // A new Shopify module type must get a WordPress counterpart before the snapshot moves.
+  for (const [page, spec] of Object.entries(reference.pageModules || {})) {
+    const code = readFileSync(join(source, spec.source), 'utf8');
+    const list = code.match(new RegExp(`${spec.list}\\s*=\\s*\\[([^\\]]*)\\]`));
+    assert(list, `${spec.list} not found in ${spec.source}`);
+    const types = [...list[1].matchAll(/"([^"]+)"/g)].map(match => match[1]).sort();
+    assert.deepEqual(Object.keys(spec.modules).sort(), types, `Shopify ${page} module types changed (${spec.source}); map each one in pageModules.${page}`);
+  }
 }
 const count = readdirSync(join(root, 'modules/components/components')).length;
-console.log(`Parity contract passed: ${reference.sections.length} Shopify section counterparts, ${reference.layouts.length} layouts, ${count} native components, ${commerceSelected || existsSync(join(root, 'modules/commerce')) ? reference.commerceClasses.length : 0} installed commerce classes. This checks contracts and tokens; it does not assert pixel-identical rendering. Design system: ${designSystemNote}.`);
+console.log(`Parity contract passed: ${reference.sections.length} Shopify section counterparts, ${pageModuleCount} page-layout modules, ${reference.layouts.length} layouts, ${count} native components, ${commerceSelected || existsSync(join(root, 'modules/commerce')) ? reference.commerceClasses.length : 0} installed commerce classes. This checks contracts and tokens; it does not assert pixel-identical rendering. Design system: ${designSystemNote}.`);

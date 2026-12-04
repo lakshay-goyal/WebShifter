@@ -103,10 +103,19 @@ $plugin->captureConsentChange(55,2,'agency_email_marketing_consent','no');
 check($records->listRecords('premium-event','2')[0]['value']['kind']==='unsubscribed','Native consent withdrawal not captured');
 $GLOBALS['premium_test_role']='owner';$_SERVER['REQUEST_METHOD']='GET';
 $dashboard=new Agency\Modules\EmailAgentPremium\PremiumDashboardController($connection,$state,$client,$commands,$feedback);
+$renderTab=function(string $tab) use ($dashboard): string { $_GET['tab']=$tab; ob_start(); $dashboard->render(); $out=(string)ob_get_clean(); unset($_GET['tab']); return $out; };
 ob_start();$dashboard->render();$html=(string)ob_get_clean();
 check(str_contains($html,'Observed value') && str_contains($html,'12.00%'),'Metrics are not readable');
-check(str_contains($html,'Controlled experiments') && str_contains($html,'Create journey drafts'),'Premium feature controls missing');
-check(!str_contains($html,'fixture-operator-token') && !str_contains($html,'independent-snapshot-token'),'Rendered page leaked secrets');
+foreach (['Reports','Journeys &amp; drafts','Audience','Experiments','Settings','Privacy'] as $label) { check(str_contains($html,'>'.$label.'</a>'),'Task tab missing: '.$label); }
+check(str_contains($html,'nav-tab-active" aria-current="page" href="?page=agency-email-agent-premium&amp;tab=reports"'),'Reports is not the default task');
+check(!str_contains($html,'Controlled experiments') && !str_contains($html,'Erase this customer'),'Default task rendered every panel');
+$all='';foreach (array_keys(Agency\Modules\EmailAgentPremium\PremiumDashboardController::TABS) as $tab) { $all.=$renderTab($tab); }
+check(str_contains($all,'Controlled experiments') && str_contains($all,'Create journey drafts') && str_contains($all,'Save reviewed tenant settings') && str_contains($all,'Erase this customer'),'Premium feature controls missing');
+check(!str_contains($all,'fixture-operator-token') && !str_contains($all,'independent-snapshot-token'),'Rendered page leaked secrets');
+check($renderTab('unknown')===$html,'Unknown task did not fall back to reports');
+$journeys=$renderTab('journeys');
+check(str_contains($journeys,'Refresh the audience') && !str_contains($journeys,'premium_customer_ids'),'Guided draft offered without an audience');
+check(str_contains($journeys,'Advanced: structured campaign brief') && str_contains($journeys,'name="premium_payload"'),'Raw JSON draft path removed');
 $_SERVER['REQUEST_METHOD']='POST';
 $_POST=['_wpnonce'=>'fixture-nonce','premium_command'=>'draft','premium_payload'=>addslashes('{"brief":{"kind":"newsletter","objective":"Verified catalog","segment":"prospects","product_ids":["101"],"verified_facts":{}},"customer_ids":["1"]}')];
 $transport->calls=[]; ob_start();$dashboard->render();ob_end_clean();
@@ -117,6 +126,78 @@ check($submitted->brief->verified_facts instanceof stdClass,'Dashboard converted
 $_POST['premium_payload']='[]'; $transport->calls=[];
 ob_start();$dashboard->render();$invalidHtml=(string)ob_get_clean();
 check(str_contains($invalidHtml,'Use a JSON object') && count(array_filter($transport->calls,fn($call)=>$call['method']==='POST'))===0,'Dashboard accepted a list as command object');
+// Guided draft (port of the Shopify draft-simple intent): cached audience, validation and mapping onto the draft command.
+use Agency\Modules\EmailAgentPremium\PremiumCommandController as Commands;
+$transport->responses['audience']=['status'=>200,'body'=>json_encode(['customers'=>[
+    ['id'=>'1','first_name'=>'Consented','marketing_consent'=>true,'suppressed'=>false],
+    ['id'=>'2','first_name'=>'Opted <b>In</b>','marketing_consent'=>true,'suppressed'=>false],
+    ['id'=>'3','first_name'=>'Withdrawn','marketing_consent'=>false,'suppressed'=>false],
+    ['id'=>'4','first_name'=>'Suppressed','marketing_consent'=>true,'suppressed'=>true],
+    ['id'=>'gid://shopify/Customer/5','first_name'=>'Foreign','marketing_consent'=>true,'suppressed'=>false]],
+    'segments'=>[['name'=>'returning_customers','customer_ids'=>['1','2'],'description'=>'Observed repeat purchase history.']],
+    'products'=>[['id'=>'101','title'=>'Synthetic Ceramic Cup','price'=>'24.00','currency'=>'USD','inventory'=>12,'available'=>true],
+        ['id'=>'102','title'=>'Sold out','price'=>'9.00','currency'=>'USD','inventory'=>0,'available'=>true],
+        ['id'=>'103','title'=>'Hidden','price'=>'9.00','currency'=>'USD','inventory'=>5,'available'=>false]]])];
+$_SERVER['REQUEST_METHOD']='POST';$_GET['tab']='audience';
+$_POST=['_wpnonce'=>'fixture-nonce','premium_command'=>'audience'];
+ob_start();$dashboard->render();$audienceHtml=(string)ob_get_clean();unset($_GET['tab']);
+$cached=$GLOBALS['premium_test_options'][Commands::AUDIENCE_CACHE] ?? null;
+check(is_array($cached) && array_column($cached['customers'],'id')===['1','2'],'Audience cache kept non-consented, suppressed or foreign customers');
+check(array_column($cached['products'],'id')===['101'],'Audience cache kept unavailable products');
+check(!isset($cached['customers'][0]['email']) && str_contains($audienceHtml,'Last audience'),'Audience cache stored more than the draft form needs');
+$_SERVER['REQUEST_METHOD']='GET';
+$journeys=$renderTab('journeys');
+check(str_contains($journeys,'name="premium_customer_ids[]" value="2"') && !str_contains($journeys,'value="1"'),'Locally suppressed customer offered in guided draft');
+check(str_contains($journeys,'Opted &lt;b&gt;In&lt;/b&gt;') && str_contains($journeys,'name="premium_product_ids[]" value="101"'),'Guided draft audience not escaped or products missing');
+foreach (array_keys(Commands::DRAFT_KINDS) as $kind) { check(str_contains($journeys,'value="'.$kind.'"'),'Campaign kind missing: '.$kind); }
+$_SERVER['REQUEST_METHOD']='POST';$_GET['tab']='journeys';
+$_POST=['_wpnonce'=>'fixture-nonce','premium_command'=>'draft-simple','premium_kind'=>'cross_sell','premium_objective'=>'  Recommend the cup to returning customers. ',
+    'premium_customer_ids'=>['2','2'],'premium_product_ids'=>['101'],'premium_scheduled_at'=>'2026-12-24T09:30'];
+$transport->calls=[];ob_start();$dashboard->render();$guidedHtml=(string)ob_get_clean();unset($_GET['tab']);
+$draftCalls=array_values(array_filter($transport->calls,fn($call)=>$call['method']==='POST' && str_ends_with($call['url'],'/campaigns')));
+check(count($draftCalls)===1 && !str_contains($guidedHtml,'notice-error'),'Guided draft was not submitted');
+$guided=json_decode($draftCalls[0]['body']);
+check($guided->brief->kind==='cross_sell' && $guided->brief->objective==='Recommend the cup to returning customers.' && $guided->brief->segment==='operator_selection','Guided brief not mapped');
+check($guided->customer_ids===['2'] && $guided->brief->product_ids===['101'],'Guided ids not canonical and unique');
+check($guided->brief->verified_facts instanceof stdClass && $guided->scheduled_at==='2026-12-24T09:30:00Z','Guided facts or schedule wrong');
+$base=['kind'=>'newsletter','objective'=>'Share approved store news.','customer_ids'=>['2'],'product_ids'=>[]];
+check(Commands::guidedDraft($base)['customer_ids']===['2'] && !isset(Commands::guidedDraft($base)['scheduled_at']),'Minimal guided draft rejected');
+rejects(fn()=>Commands::guidedDraft(['kind'=>'coupon_blast']+$base),'Unknown campaign kind accepted');
+rejects(fn()=>Commands::guidedDraft(['objective'=>"  \n "]+$base),'Empty objective accepted');
+rejects(fn()=>Commands::guidedDraft(['objective'=>str_repeat('x',2001)]+$base),'Objective over 2000 characters accepted');
+rejects(fn()=>Commands::guidedDraft(['customer_ids'=>[]]+$base),'Draft without customers accepted');
+rejects(fn()=>Commands::guidedDraft(['customer_ids'=>['1']]+$base),'Locally suppressed customer accepted');
+rejects(fn()=>Commands::guidedDraft(['customer_ids'=>['99']]+$base),'Unknown WordPress user accepted');
+rejects(fn()=>Commands::guidedDraft(['customer_ids'=>['gid://shopify/Customer/2']]+$base),'Non-integer customer id accepted');
+rejects(fn()=>Commands::guidedDraft(['customer_ids'=>['02']]+$base),'Non-canonical customer id accepted');
+rejects(fn()=>Commands::guidedDraft(['customer_ids'=>array_map('strval',range(1,1001))]+$base),'More than 1000 customers accepted');
+rejects(fn()=>Commands::guidedDraft(['product_ids'=>['999']]+$base),'Unknown WooCommerce product accepted');
+rejects(fn()=>Commands::guidedDraft(['product_ids'=>'101']+$base),'Product id string instead of list accepted');
+rejects(fn()=>Commands::guidedDraft(['scheduled_at'=>'2026-02-30T10:00']+$base),'Impossible schedule accepted');
+$GLOBALS['premium_test_meta'][2]['agency_email_marketing_consent']='no';
+rejects(fn()=>Commands::guidedDraft($base),'Customer who withdrew consent accepted');
+check(!str_contains($renderTab('journeys'),'name="premium_customer_ids[]" value="2"'),'Withdrawn customer still offered from cached audience');
+unset($GLOBALS['premium_test_meta'][2]['agency_email_marketing_consent']);
+$_SERVER['REQUEST_METHOD']='POST';$_POST['premium_customer_ids']=['99'];$transport->calls=[];
+ob_start();$dashboard->render();$rejectedHtml=(string)ob_get_clean();
+check(str_contains($rejectedHtml,'does not exist') && count(array_filter($transport->calls,fn($call)=>$call['method']==='POST'))===0,'Invalid guided draft reached the premium service');
+$GLOBALS['premium_test_role']='staff';$_POST['premium_customer_ids']=['2'];$transport->calls=[];
+ob_start();$dashboard->render();ob_end_clean();
+check(count(array_filter($transport->calls,fn($call)=>str_ends_with($call['url'],'/campaigns')))===1,'Marketing staff could not create a guided draft');
+$_POST['_wpnonce']='bad';$transport->calls=[];
+ob_start();$dashboard->render();ob_end_clean();
+check(count(array_filter($transport->calls,fn($call)=>$call['method']==='POST'))===0,'Guided draft accepted an invalid nonce');
+$_SERVER['REQUEST_METHOD']='GET';
+check(str_contains($renderTab('settings'),'An administrator manages') && !str_contains($renderTab('privacy'),'Erase this customer'),'Staff saw owner-only tasks');
+$GLOBALS['premium_test_role']='owner';
+$_SERVER['REQUEST_METHOD']='POST';$_POST=['_wpnonce'=>'fixture-nonce','premium_command'=>'erase','premium_payload'=>'{"customer_id":"2","confirm":"2"}'];
+ob_start();$dashboard->render();ob_end_clean();
+check(!isset($GLOBALS['premium_test_options'][Commands::AUDIENCE_CACHE]),'Privacy erasure kept the cached audience');
+Commands::cacheAudience(['customers'=>[['id'=>'2','first_name'=>'Old','marketing_consent'=>true,'suppressed'=>false]]],time()-Commands::AUDIENCE_TTL-1);
+check(Commands::cachedAudience()===null,'Stale audience used for a draft');
+$dashboard->register(); Commands::cacheAudience(['customers'=>[]]);
+foreach ($GLOBALS['premium_test_hooks']['wp_privacy_personal_data_erased'] ?? [] as $callback) { $callback(); }
+check(!isset($GLOBALS['premium_test_options'][Commands::AUDIENCE_CACHE]),'WordPress privacy erasure kept the cached audience');
 $_SERVER['REQUEST_METHOD']='GET';
 $GLOBALS['premium_test_role']='visitor';rejects(fn()=>$dashboard->render(),'Visitor viewed dashboard');
 echo "$checks premium integration checks passed\n";

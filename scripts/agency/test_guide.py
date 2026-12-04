@@ -63,8 +63,11 @@ class GuideTest(unittest.TestCase):
             html = guide.render('wordpress', tier)
             self.assertIn("PLATFORM = 'wordpress'", html)
             self.assertIn('WordPress · ', html)
-            # The Shopify-only commands never appear in a WordPress guide.
-            self.assertNotRegex(html, r'\./agency (shopify|server|live) ')
+            # The Shopify-only command never appears; hosting and launch are ./agency server and live.
+            self.assertNotRegex(html, r'\./agency shopify ')
+            self.assertIn('./agency server {{SLUG}}', html)
+            self.assertIn('./agency live {{SLUG}}', html)
+            self.assertNotIn('hands-on for now', html)
             self.assertNotIn('Shopify admin', html)
             self.assertNotIn('Hydrogen', html)
             self.assertIn(f'href="shopify-{tier}.html"', html)
@@ -139,21 +142,29 @@ class ClientEnvTest(unittest.TestCase):
             for line in ('/.env.client', '/.env.client.generated', '/.env.deploy/'):
                 self.assertIn(line, gitignore.splitlines(), platform)
 
-    def test_wordpress_client_runs_the_build_steps_but_not_the_shopify_commands(self):
+    def test_wordpress_client_runs_the_build_and_hosting_steps_but_not_the_shopify_command(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / 'acme-wordpress'
             folder.mkdir()
-            (folder / '.env.client').write_text("CLIENT_NAME=Acme\nSLUG=acme\nPLATFORM=wordpress\nTIER=one-time\nSTORE_DOMAIN=acme.com\n")
+            (folder / '.env.client').write_text("CLIENT_NAME=Acme\nSLUG=acme\nPLATFORM=wordpress\nTIER=one-time\nSTORE_DOMAIN=acme.com\nVPS_IP=203.0.113.10\n")
             r = self.run_cli(Path(tmp), 'step', 'acme', 'admin-model', '--dry-run')
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn('WordPress', r.stdout)
             self.assertIn('WordPress admin', r.stdout)
             self.assertNotIn('Shopify', r.stdout)
             self.assertEqual(self.run_cli(Path(tmp), 'step', 'acme', 'email-plan', '--dry-run').returncode, 0)
-            for cmd in ('shopify', 'server', 'live'):
-                r = self.run_cli(Path(tmp), cmd, 'acme', '--dry-run')
-                self.assertNotEqual(r.returncode, 0, cmd)
-                self.assertIn('boilerplate/wordpress-one-time.html', r.stderr)
+            r = self.run_cli(Path(tmp), 'shopify', 'acme', '--dry-run')
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn('./agency server acme', r.stderr)
+            self.assertIn('docs/wordpress-one-time.html', r.stderr)
+            # Hosting and launch are automated for WordPress too: the VPS at preview.<domain>, then the real domain.
+            r = self.run_cli(Path(tmp), 'server', 'acme', '--dry-run')
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('preview.acme.com', r.stdout)
+            self.assertNotIn('shopify app', r.stderr)
+            r = self.run_cli(Path(tmp), 'live', 'acme', '--dry-run')
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('launch.sh', r.stderr)
 
     def test_new_creates_a_wordpress_client_folder(self):
         with tempfile.TemporaryDirectory() as tmp:

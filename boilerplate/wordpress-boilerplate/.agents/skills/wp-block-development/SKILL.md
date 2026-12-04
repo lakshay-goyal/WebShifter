@@ -1,3 +1,8 @@
+---
+name: wp-block-development
+description: Add or change a WordPress service module under modules/<id>/ (module.json settings, agency_config(), README, lint and plan checks). The blocks CLI scripts call a module a block; it is not a Gutenberg block. Use when creating or editing a module.
+---
+
 # Skill — adding or changing a service module
 
 A service module is a `modules/<id>/` directory; the `blocks:*` CLI scripts call it a

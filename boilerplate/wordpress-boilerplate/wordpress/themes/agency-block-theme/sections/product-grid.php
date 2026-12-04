@@ -16,9 +16,12 @@ $toneCycle = ['accent', 'fresh', 'warm', 'cool'];
 $cardIndex = 0;
 $products = array_map(
     static function (array $product) use ($args, $cardTone, $toneCycle, &$cardIndex): array {
-        $tone = $cardTone === 'cycle' ? $toneCycle[$cardIndex++ % count($toneCycle)] : $cardTone;
+        $position = $cardIndex++;
+        $tone = $cardTone === 'cycle' ? $toneCycle[$position % count($toneCycle)] : $cardTone;
         return \Agency\Modules\Commerce\Templates::productCardArgs($product, [
         'tone' => $tone,
+        // Collection pages pass eagerCount so the first row can be the LCP image.
+        'eager' => $position < max(0, min(4, (int) ($args['eagerCount'] ?? 0))),
         'variant' => 'storefront',
         'mediaRatio' => '4 / 5',
         'showWishlist' => (bool) ($args['showWishlist'] ?? false),

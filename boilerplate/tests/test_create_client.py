@@ -12,7 +12,8 @@ import tempfile
 import unittest
 
 
-SCRIPT = Path(os.environ.get('AGENCY_CREATE_CLIENT_SCRIPT', str(Path(__file__).resolve().parents[1] / 'create-client.sh')))
+SCRIPT = Path(os.environ.get('AGENCY_CREATE_CLIENT_SCRIPT', str(Path(__file__).resolve().parents[2] / 'docs' / 'create-client.sh')))
+BOILERPLATES = Path(__file__).resolve().parents[1]
 
 
 class ClientScriptTests(unittest.TestCase):
@@ -79,7 +80,7 @@ class ClientScriptTests(unittest.TestCase):
         self.assertTrue((self.clients / 'rejected-setup-shopify/context/intake/guidelines.md').is_file())
 
     def test_template_destination_is_rejected(self):
-        environment = {**self.environment, 'AGENCY_CLIENTS_DIR_OVERRIDE': str(SCRIPT.parent / 'shopify-boilerplate')}
+        environment = {**self.environment, 'AGENCY_CLIENTS_DIR_OVERRIDE': str(BOILERPLATES / 'shopify-boilerplate')}
         result = self.run_script('shopify', 'Do not create', 'one-time', environment=environment)
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn('outside both templates', result.stderr)
@@ -87,7 +88,7 @@ class ClientScriptTests(unittest.TestCase):
     def assert_project(self, platform, tier, name="O'Brien & Sons", slug='o-brien-sons'):
         # Identical display names must create separate platform-specific projects.
         client_id = slug + '-' + platform
-        template = SCRIPT.parent / (platform + '-boilerplate')
+        template = BOILERPLATES / (platform + '-boilerplate')
         source_config = template / ('agency.config.json' if platform == 'wordpress' else 'package.json')
         before = hashlib.sha256(source_config.read_bytes()).hexdigest()
         result = self.run_script(platform.upper(), name, tier)
@@ -124,7 +125,7 @@ class ClientScriptTests(unittest.TestCase):
         for entry in exemplars:
             copied = root / '.agents/harness/exemplars' / entry['file']
             self.assertEqual(hashlib.sha256(copied.read_bytes()).hexdigest(), entry['sha256'], entry['file'])
-            self.assertEqual(copied.read_bytes(), (SCRIPT.parent / entry['file']).read_bytes())
+            self.assertEqual(copied.read_bytes(), (BOILERPLATES / entry['file']).read_bytes())
             shipped = [p for p in root.rglob(entry['file']) if '.git' not in p.parts and p != copied]
             self.assertEqual(shipped, [], entry['file'] + ' must only live in .agents/harness/exemplars/')
         readme = (root / '.agents/harness/exemplars/README.md').read_text()

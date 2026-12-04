@@ -11,9 +11,14 @@ function agency_storefront_ready(): bool {
 function agency_storefront_sections(): array {
     return [
         'home' => 'Storefront home', 'header' => 'Storefront header', 'footer' => 'Storefront footer',
+        'announcement-bar' => 'Announcement bar',
         'hero' => 'Hero', 'product-grid' => 'Product grid', 'collection-grid' => 'Collection grid',
         'catalog' => 'Collection / search results', 'product-details' => 'Product details',
         'product-gallery' => 'Product gallery', 'product-reviews' => 'Product reviews',
+        'product-summary' => 'Product summary', 'product-excerpt' => 'Product excerpt',
+        'product-purchase' => 'Product purchase', 'product-description' => 'Product description',
+        'product-dimensions' => 'Product dimensions', 'product-specs' => 'Product specifications',
+        'collection-header' => 'Collection header',
         'breadcrumbs' => 'Breadcrumbs', 'filters' => 'Collection filters',
         'cart-summary' => 'Cart summary', 'free-shipping-progress' => 'Free shipping progress',
         'wishlist' => 'Wishlist', 'recently-viewed' => 'Recently viewed',
@@ -32,6 +37,7 @@ function agency_storefront_sections(): array {
 
 function agency_storefront_render(string $section, array $args = []): string {
     if (!agency_storefront_ready()) {
+        if ($section === 'announcement-bar') { return ''; }
         if ($section === 'header' || $section === 'footer') {
             return '<div class="storefront-container storefront-section"><a href="' . esc_url(home_url('/')) . '">' . esc_html(get_bloginfo('name')) . '</a></div>';
         }
@@ -95,8 +101,16 @@ function agency_storefront_shared_section(string $section, array $args): string 
             if (empty($shipping['enabled'])) { return ''; }
             return agency_component('progress', ['value' => (int) ($shipping['progress'] ?? 0), 'label' => (string) ($shipping['message'] ?? '')]);
         case 'recently-viewed':
-            $ids = \Agency\Modules\Commerce\RecentlyViewed::ids($id);
-            return $ids ? agency_storefront_render('product-grid', $args + ['title' => __('Recently viewed', 'agency-block-theme'), 'include' => array_slice($ids, 0, max(1, min(24, (int) ($args['limit'] ?? 4)))), 'orderby' => 'include']) : '';
+            // History lives in the browser (assets/recently-viewed.js), so the page itself stays cacheable.
+            if (!\Agency\Modules\Commerce\RecentlyViewed::enabled()) { return ''; }
+            $limit = max(1, min(24, (int) ($args['limit'] ?? 4)));
+            if (isset($args['_ids']) && is_array($args['_ids'])) {
+                $ids = array_slice($args['_ids'], 0, $limit);
+                unset($args['_ids']);
+                return $ids ? agency_storefront_render('product-grid', $args + ['title' => __('Recently viewed', 'agency-block-theme'), 'include' => $ids, 'limit' => $limit, 'orderby' => 'include']) : '';
+            }
+            wp_enqueue_script('agency-recently-viewed');
+            return sprintf('<div class="agency-recently-viewed" data-agency-recently-viewed data-limit="%d" data-columns="%d" data-exclude="%d" hidden></div>', $limit, max(1, min(6, (int) ($args['columns'] ?? 4))), is_singular('product') ? (int) $id : 0);
         case 'newsletter':
             $form = apply_filters('agency_storefront_newsletter_form', '');
             // No fake subscription endpoint or success message.
@@ -135,7 +149,36 @@ add_filter('block_categories_all', static function (array $categories): array {
     return $categories;
 });
 
+add_action('rest_api_init', static function (): void {
+    register_rest_route('agency/v1', '/recently-viewed', [
+        'methods' => 'GET',
+        // Public: the response only lists products anyone can already see; it carries no visitor data.
+        'permission_callback' => '__return_true',
+        'args' => [
+            'ids' => ['type' => 'string', 'required' => true, 'validate_callback' => static fn ($v): bool => is_string($v) && strlen($v) <= 200 && preg_match('/^[0-9,]*$/', $v) === 1],
+            'exclude' => ['type' => 'integer', 'default' => 0, 'minimum' => 0],
+            'limit' => ['type' => 'integer', 'default' => 4, 'minimum' => 1, 'maximum' => 24],
+            'columns' => ['type' => 'integer', 'default' => 4, 'minimum' => 1, 'maximum' => 6],
+        ],
+        'callback' => static function (WP_REST_Request $request): WP_REST_Response {
+            $ready = agency_storefront_ready() && class_exists('\Agency\Modules\Commerce\RecentlyViewed');
+            $ids = $ready ? \Agency\Modules\Commerce\RecentlyViewed::fromList((string) $request['ids'], (int) $request['exclude']) : [];
+            $html = $ids ? agency_storefront_render('recently-viewed', ['_ids' => $ids, 'limit' => (int) $request['limit'], 'columns' => (int) $request['columns']]) : '';
+            $response = new WP_REST_Response(['html' => $html, 'count' => count($ids)]);
+            $response->header('Cache-Control', 'public, max-age=300');
+            return $response;
+        },
+    ]);
+});
+
 add_action('wp_enqueue_scripts', static function (): void {
+    wp_register_script('agency-recently-viewed', get_theme_file_uri('/assets/recently-viewed.js'), [], (string) filemtime(get_theme_file_path('/assets/recently-viewed.js')), ['in_footer' => true, 'strategy' => 'defer']);
+    $recentlyViewed = class_exists('\Agency\Modules\Commerce\RecentlyViewed') && \Agency\Modules\Commerce\RecentlyViewed::enabled();
+    if ($recentlyViewed) {
+        wp_localize_script('agency-recently-viewed', 'agencyRecentlyViewed', ['endpoint' => esc_url_raw(rest_url('agency/v1/recently-viewed')), 'current' => function_exists('is_product') && is_product() ? (int) get_queried_object_id() : 0, 'max' => 15]);
+        // Product pages record the view even when no recently viewed section is on the page.
+        if (function_exists('is_product') && is_product()) { wp_enqueue_script('agency-recently-viewed'); }
+    }
     wp_enqueue_style('agency-storefront', get_theme_file_uri('/assets/storefront.css'), ['agency-block-theme'], (string) filemtime(get_theme_file_path('/assets/storefront.css')));
     if (function_exists('is_product') && is_product()) {
         wp_enqueue_style('agency-product', get_theme_file_uri('/assets/product.css'), ['agency-storefront'], (string) filemtime(get_theme_file_path('/assets/product.css')));

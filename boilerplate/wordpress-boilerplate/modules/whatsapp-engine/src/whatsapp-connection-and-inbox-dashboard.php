@@ -48,7 +48,7 @@ final class WhatsAppSupportDashboardController
 
     public function registerWordPressHooks(): void
     {
-        add_action('admin_menu', fn () => add_management_page('WhatsApp Support', 'WhatsApp Support', \Agency\Modules\MarketingData\MarketingDashboardPermissions::getMarketingDashboardMenuCapability(), 'agency-whatsapp', [$this, 'renderMarketingDashboardPage']));
+        add_action('admin_menu', fn () => add_submenu_page((string) apply_filters('agency_agents_admin_menu_parent', 'tools.php'), 'WhatsApp Support', 'WhatsApp Support', \Agency\Modules\MarketingData\MarketingDashboardPermissions::getMarketingDashboardMenuCapability(), 'agency-whatsapp', [$this, 'renderMarketingDashboardPage']), 20);
         add_action('admin_enqueue_scripts', [$this, 'enqueueMarketingEditorAssets']);
         add_action('admin_post_agency_whatsapp', [$this, 'handleMarketingDashboardFormSubmission']);
         add_action('admin_post_agency_whatsapp_export', [$this, 'downloadWhatsAppConversationHistory']);
@@ -92,7 +92,7 @@ final class WhatsAppSupportDashboardController
         $intent = (string) ($form['intent'] ?? '');
         $id = (string) ($form['conversationId'] ?? '');
         $store = $this->service->store;
-        if (in_array($intent, ['connection','verify','subscribe','disconnect','recover','runtime-settings'], true)) {
+        if (in_array($intent, ['connection','verify','subscribe','disconnect','recover','runtime-settings','erase-all'], true)) {
             \Agency\Modules\MarketingData\MarketingDashboardPermissions::requireAdministratorAccess();
         }
         try {
@@ -151,6 +151,11 @@ final class WhatsAppSupportDashboardController
                     throw new \InvalidArgumentException('Confirm conversation erasure');
                 } $this->service->eraseStoredCustomerHistory($id);
                 $id = '';
+            } elseif ($intent === 'erase-all') {
+                $erased = WhatsAppStoreDataErasure::eraseAllWhatsAppData((string) ($form['eraseAllConfirmation'] ?? ''));
+                set_transient('agency_whatsapp_notice_' . get_current_user_id(), ['ok' => true, 'message' => sprintf('All WhatsApp data on this site was erased (%d table, %d saved settings and records). Connect again to start over.', $erased['tables'], $erased['options'])], 60);
+                wp_safe_redirect(add_query_arg(['page' => 'agency-whatsapp'], admin_url('admin.php')));
+                exit;
             } elseif ($intent === 'recover') {
                 if (($form['recoveryConfirmed'] ?? '') !== 'yes') {
                     throw new \InvalidArgumentException('Confirm the old worker is stopped and uncertain sends were checked');
@@ -166,7 +171,7 @@ final class WhatsAppSupportDashboardController
             $notice = get_transient('agency_whatsapp_notice_' . get_current_user_id());
             wp_send_json($notice, $notice['ok'] ? 200 : 400);
         }
-        wp_safe_redirect(add_query_arg(array_filter(['page' => 'agency-whatsapp', 'conversation' => $id]), admin_url('tools.php')));
+        wp_safe_redirect(add_query_arg(array_filter(['page' => 'agency-whatsapp', 'conversation' => $id]), admin_url('admin.php')));
         exit;
     }
 
@@ -271,6 +276,14 @@ final class WhatsAppSupportDashboardController
         ]));
     }
 
+    /** Administrator-only: erase every WhatsApp record, credential and setting on this site after a typed confirmation. */
+    private function renderEraseAllWhatsAppDataCard(): void
+    {
+        echo '<section class="card" style="max-width:none"><h2>Erase all WhatsApp data</h2><details><summary>Remove every WhatsApp conversation, message, credential and setting from this site</summary><p>This disconnects WhatsApp, deletes all conversations, messages, consent records, chatbot workflows and saved credentials, and stops the WhatsApp jobs. Messages already delivered stay on customers\' phones. Email and marketing history are kept. This cannot be undone.</p>';
+        $this->beginMarketingDashboardActionForm('erase-all');
+        echo '<p><label>Type <code>' . esc_html(WhatsAppStoreDataErasure::CONFIRMATION) . '</code> to confirm <input name="eraseAllConfirmation" required autocomplete="off" pattern="' . esc_attr(WhatsAppStoreDataErasure::CONFIRMATION) . '"></label></p><button class="button button-link-delete">Erase all WhatsApp data</button></form></details></section>';
+    }
+
     private function renderWhatsAppRuntimeSettingsCard(): void
     {
         $s = $this->service->loadWhatsAppRuntimeSettings();
@@ -341,6 +354,7 @@ final class WhatsAppSupportDashboardController
             }
             echo '</details></section>';
             $this->renderWhatsAppRuntimeSettingsCard();
+            $this->renderEraseAllWhatsAppDataCard();
         }
         $extensions = $this->dashboardExtensions();
         foreach ($extensions as $extension) {
@@ -351,9 +365,9 @@ final class WhatsAppSupportDashboardController
             $this->beginMarketingDashboardActionForm(!empty($connection['active']) ? 'pause' : 'activate');
             echo '<button class="button">' . (!empty($connection['active']) ? 'Pause sending' : 'Activate sending') . '</button></form><p>Sending: ' . (!empty($connection['active']) ? 'active' : 'paused') . '.</p></section>';
         }
-        echo '<section class="card" style="max-width:none"><h2>Conversations and support queries</h2><p><a href="tools.php?page=agency-marketing">Customer history and button/path reports</a></p><p><a href="' . esc_url(add_query_arg(['page' => 'agency-whatsapp', 'chatPage' => max(0, $page - 1)], admin_url('tools.php'))) . '">Previous conversations</a> · <a href="' . esc_url(add_query_arg(['page' => 'agency-whatsapp', 'chatPage' => $page + 1], admin_url('tools.php'))) . '">Next conversations</a></p><ul>';
+        echo '<section class="card" style="max-width:none"><h2>Conversations and support queries</h2><p><a href="' . esc_url(admin_url('admin.php?page=agency-marketing')) . '">Customer history and button/path reports</a></p><p><a href="' . esc_url(add_query_arg(['page' => 'agency-whatsapp', 'chatPage' => max(0, $page - 1)], admin_url('admin.php'))) . '">Previous conversations</a> · <a href="' . esc_url(add_query_arg(['page' => 'agency-whatsapp', 'chatPage' => $page + 1], admin_url('admin.php'))) . '">Next conversations</a></p><ul>';
         foreach ($conversations as $row) {
-            echo '<li><a href="' . esc_url(add_query_arg(['page' => 'agency-whatsapp', 'chatPage' => $page, 'conversation' => $row['id']], admin_url('tools.php'))) . '">' . esc_html($row['value']['contact']) . '</a> — ' . esc_html($row['value']['status']) . '</li>';
+            echo '<li><a href="' . esc_url(add_query_arg(['page' => 'agency-whatsapp', 'chatPage' => $page, 'conversation' => $row['id']], admin_url('admin.php'))) . '">' . esc_html($row['value']['contact']) . '</a> — ' . esc_html($row['value']['status']) . '</li>';
         } echo '</ul>';
         if ($chat) {
             echo '<h3>' . esc_html($chat['contact']) . '</h3><p>Status: ' . esc_html($chat['status']) . ' · Workflow: ' . esc_html($chat['revision']) . ' · Assignee: ' . esc_html($chat['assignedTo'] ?: 'unassigned') . '</p>';
@@ -364,7 +378,7 @@ final class WhatsAppSupportDashboardController
                 echo '<li><strong>' . esc_html($m['actor']) . '</strong> <time>' . esc_html(gmdate('c', (int) ($m['occurredAt'] / 1000))) . '</time><p style="white-space:pre-wrap;overflow-wrap:anywhere">' . esc_html($m['body']) . '</p><small>' . esc_html($m['status'] . (isset($m['error']) ? ' — ' . $m['error'] : '')) . '</small></li>';
             } echo '</ol><p>';
             foreach (['Newer messages' => max(0, $messagePage - 1), 'Older messages' => $messagePage + 1] as $label => $number) {
-                echo '<a href="' . esc_url(add_query_arg(['page' => 'agency-whatsapp', 'conversation' => $id, 'messagePage' => $number], admin_url('tools.php'))) . '">' . esc_html($label) . '</a> ';
+                echo '<a href="' . esc_url(add_query_arg(['page' => 'agency-whatsapp', 'conversation' => $id, 'messagePage' => $number], admin_url('admin.php'))) . '">' . esc_html($label) . '</a> ';
             } echo '</p><details><summary>Captured support queries (same page as messages)</summary><ul>';
             foreach ($store->listRecords('query', $id, 50, $messagePage * 50) as $row) {
                 echo '<li>' . esc_html($row['value']['text'] . ' — ' . $row['value']['status']) . '</li>';

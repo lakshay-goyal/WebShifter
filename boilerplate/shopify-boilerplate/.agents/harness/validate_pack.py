@@ -13,7 +13,9 @@ _budget=_budget_util.module_from_spec(_budget_spec);_budget_spec.loader.exec_mod
 errors+=['context budget: '+e for e in _budget.check(root)[1]]
 skills=sorted((root/'.agents/skills').glob('ecom-*/SKILL.md'))
 seo_skills=sorted((root/'.agents/skills').glob('seo-*/SKILL.md'))
-for p in skills+seo_skills:
+# Platform-only skills (WordPress: wp-*) get the same frontmatter and link checks.
+platform_skills=sorted((root/'.agents/skills').glob('wp-*/SKILL.md'))
+for p in skills+seo_skills+platform_skills:
     data=p.read_text()
     if not data.startswith('---\n'): errors.append(str(p)+': missing frontmatter');continue
     front=data.split('---',2)[1]
@@ -40,5 +42,5 @@ if project.is_file() and str(json.loads(project.read_text()).get('client_id','')
         drift=dr.theme_diff(root,dr.platform(root))['changed']
         if drift: errors.append('theme baseline is stale ('+str(len(drift))+' files, e.g. '+drift[0]['path']+'); run: python3 .agents/harness/cli.py theme-baseline --write')
     except ValueError as exc: errors.append(str(exc))
-print(json.dumps({'skills':len(skills),'seo_skills':len(seo_skills),'outcome':'failed' if errors else 'passed','errors':errors},indent=2))
+print(json.dumps({'skills':len(skills),'seo_skills':len(seo_skills),'platform_skills':len(platform_skills),'outcome':'failed' if errors else 'passed','errors':errors},indent=2))
 raise SystemExit(bool(errors))

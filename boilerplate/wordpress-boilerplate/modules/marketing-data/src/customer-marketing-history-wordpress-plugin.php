@@ -13,6 +13,8 @@ require_once __DIR__ . '/whatsapp-customer-account-linking.php';
 require_once __DIR__ . '/incoming-email-query-receiver.php';
 require_once __DIR__ . '/customer-marketing-privacy-requests.php';
 require_once __DIR__ . '/email-customer-signals.php';
+require_once __DIR__ . '/email-verified-event-dispatcher.php';
+require_once __DIR__ . '/email-storefront-signed-rest-endpoints.php';
 /** Register signed email callbacks, incoming/retention jobs, account linking and WordPress privacy hooks. */
 final class CustomerMarketingHistoryWordPressPlugin
 {
@@ -31,6 +33,10 @@ final class CustomerMarketingHistoryWordPressPlugin
         add_action('init', [$this,'initializeDatabaseAndScheduledJobs']);
         // Every selected module has loaded by now, so an authoring module can claim storefront signal capture.
         add_action('plugins_loaded', [EmailCustomerSignals::class, 'registerStorefrontCaptureUnlessOwned']);
+        // Tier-neutral verified events: native WooCommerce sources fan out to whichever email tier is installed.
+        add_action('plugins_loaded', [EmailVerifiedEvents::class, 'registerNativeSources']);
+        add_action('rest_api_init', [new EmailStorefrontSignedEndpoints(), 'registerRoutes']);
+        EmailCustomerSignals::registerOwnerSuppressionControls();
         add_action('rest_api_init', [$this,'registerMarketingRestApiRoutes']);
         add_action('agency_marketing_maintenance', [$this,'runMarketingHistoryRetentionAndReconciliation']);
         add_filter('wp_privacy_personal_data_exporters', function (array $exporters): array {

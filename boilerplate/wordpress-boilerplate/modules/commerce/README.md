@@ -53,9 +53,11 @@ The storefront uses WooCommerce's native Mini-Cart, Cart/Checkout Blocks and
 product variation forms. The older `agency_commerce_*` render helpers remain
 available for custom client compositions.
 
-`recently_viewed_enabled` (boolean, default `true`) enables a session-only
-`woocommerce_recently_viewed` cookie containing up to 15 public product IDs.
-Set it to `false` to stop writing and consuming this history.
+`recently_viewed_enabled` (boolean, default `true`) turns on the recently viewed section. As on the
+Shopify storefront, the history (up to 15 product IDs) lives in the shopper's browser (localStorage key
+`agency:recently-viewed`, written by the theme's `assets/recently-viewed.js`). No cookie is set, so product
+pages stay cacheable. The section renders an empty placeholder and the browser fills it from
+`GET /wp-json/agency/v1/recently-viewed?ids=…`, which only returns visible, published products.
 
 - `requires`: `core`, `woocommerce`
 - `requiresPlugins`: `woocommerce`
@@ -208,6 +210,7 @@ non-mutating and return published products only.
 | GET | `/products/{id}` | public read |
 | GET | `/products/{id}/related` | public read |
 | GET | `/products/filters` | public read |
+| GET | `/search/suggest?q=` | public read |
 | GET | `/cart` | REST nonce + rate limit |
 | POST | `/cart/items` | REST nonce + rate limit |
 | PATCH | `/cart/items/{key}` | REST nonce + rate limit |
@@ -367,6 +370,31 @@ The server-rendered sections work without JavaScript:
 - Checkout fields are a normal POST to WooCommerce checkout, including its
   nonce and the ship-to-different-address flag the adapter supplies.
 - Announcement and drawer are readable without motion.
+
+### Search as you type
+
+`GET agency/v1/search/suggest?q=…` returns up to six products (name, URL,
+formatted price, sale price, stock and a thumbnail) and up to four matching
+product categories, plus the URL of the full product search page. Terms are
+trimmed and capped at 100 characters. Terms shorter than two characters return
+empty lists without a query. Each term is cached in a transient for five
+minutes, and the response is sent with `Cache-Control: public, max-age=60`.
+Logic lives in `Search::suggest()`; run
+`php modules/commerce/tests/search-suggest-tests.php` to test it.
+
+The theme's `assets/search.js` uses it on every `form.storefront-search`. The
+input becomes an ARIA combobox with a listbox. Arrow keys move through the
+options, Enter opens the active one, and Escape closes the list. A polite live
+region reads out the result count. Without JavaScript, or if the request
+fails, the form is a normal GET search.
+
+### Announcement bar
+
+The theme's `parts/header.html` starts with the
+`agency-storefront/announcement-bar` block. It renders `Templates::announcement()`
+from the `announcement_*` settings and outputs nothing while
+`announcement_enabled` is off. Block attributes only override the settings when
+an editor changes them from the component default.
 
 `assets/commerce.js` upgrades them with REST cart mutations, a cart drawer,
 wishlist toggles, filter auto-submit and toast feedback. It exposes a small

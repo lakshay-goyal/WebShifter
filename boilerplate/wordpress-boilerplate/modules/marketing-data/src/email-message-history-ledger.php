@@ -149,7 +149,8 @@ final class EmailMessageHistoryLedger
             $progress = 0;
             foreach ($rows as $row) {
                 $applied = null;
-                $this->store->runInDatabaseTransaction(function () use ($row, $providerId, &$progress, &$applied) {
+                $suppress = null;
+                $this->store->runInDatabaseTransaction(function () use ($row, $providerId, &$progress, &$applied, &$suppress) {
                     $pending = $this->store->listRecords('receipt', $providerId, 100);
                     if (!in_array($row['id'], array_column($pending, 'id'), true)) {
                         return;
@@ -166,11 +167,16 @@ final class EmailMessageHistoryLedger
                     $this->store->saveRecord($row['id'], 'event', $id, $e);
                     if (in_array($e['type'], ['bounced','complained','suppressed'], true)) {
                         update_user_meta((int)$m['customerId'], 'agency_email_suppressed', 'yes');
+                        $suppress = [(int)$m['customerId'], (string)$e['type']];
                     }$progress++;
                     $applied = [$m, $e, $id];
                 });
                 if ($applied) {
                     self::recordEngagementTelemetry(...$applied);
+                }
+                // After the transaction commits: go through the shared API so pending sequence steps are cancelled too.
+                if ($suppress && $suppress[0] > 0 && class_exists(EmailCustomerSignals::class)) {
+                    EmailCustomerSignals::suppress($suppress[0], $suppress[1]);
                 }
             }
         } while ($rows && $progress);

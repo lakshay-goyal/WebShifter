@@ -1,5 +1,5 @@
 {
-  "count": 35,
+  "count": 38,
   "generation": "deterministic-static-extraction",
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
@@ -193,6 +193,41 @@
     {
       "activation": "unknown",
       "conflicts": [],
+      "description": "Client setup wizard, encrypted per-site credentials, starter-package import and raw JSON editing, agent telemetry with nightly rollups and attribution, and the Agents dashboard for the email, WhatsApp and Pinterest agents. Also builds the installable Agency Agents plugin.",
+      "entry": "agency-agents.php",
+      "id": "agency-agents",
+      "implementation": "present-unreviewed",
+      "name": "Agency Agents",
+      "presets": {},
+      "recommends": [
+        "marketing-data",
+        "whatsapp-engine",
+        "pinterest-engine"
+      ],
+      "requires": [
+        "core"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {
+        "telemetry_retention_days": {
+          "default": 400,
+          "description": "Raw agent_event rows older than this are deleted by the nightly rollup; daily metrics are kept.",
+          "label": "Telemetry retention (days)",
+          "maximum": 3650,
+          "minimum": 30,
+          "type": "integer"
+        }
+      },
+      "sha256": "5794c88d411f235bcd81a75f855f996c6493a50ab569de0d25a15ed880a8e6f9",
+      "source": "modules/agency-agents/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
       "description": "Typed, permissioned site/content/search abilities for the WordPress Abilities API, with a guarded REST fallback for older WordPress versions.",
       "entry": "ai-abilities.php",
       "id": "ai-abilities",
@@ -224,6 +259,7 @@
           "settings": {
             "allow_write": false,
             "enabled": true,
+            "expose_commerce": true,
             "expose_content_summary": true,
             "expose_post_reader": true,
             "expose_search": true,
@@ -250,6 +286,12 @@
           "default": true,
           "description": "Register the Abilities API surface and the agency/v1/ai/* REST fallback.",
           "label": "Enabled",
+          "type": "boolean"
+        },
+        "expose_commerce": {
+          "default": true,
+          "description": "Register read-only agency/search-products and agency/get-product when WooCommerce is active. No cart, checkout or payment tools.",
+          "label": "Expose product catalog",
           "type": "boolean"
         },
         "expose_content_summary": {
@@ -306,7 +348,7 @@
           "type": "string"
         }
       },
-      "sha256": "517efb696d0a1527513ec9ea42a03ec2e3434e7dd4f81bdc490a62d74d1c6f8a",
+      "sha256": "c5138363ab62c150af6fdb7342baa473558abf856dc7e86e7b2d7a508d6b09d9",
       "source": "modules/ai-abilities/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -315,7 +357,7 @@
     {
       "activation": "unknown",
       "conflicts": [],
-      "description": "Consent-aware GA4, Google Tag Manager, Plausible or custom analytics injection with a small window.agencyTrack() event helper.",
+      "description": "Consent-aware GA4, Google Tag Manager, Plausible or custom analytics injection with a small window.agencyTrack() event helper and GA4 WooCommerce ecommerce events.",
       "entry": "analytics.php",
       "id": "analytics",
       "implementation": "present-unreviewed",
@@ -392,6 +434,12 @@
           "label": "Plausible domain",
           "type": "string"
         },
+        "ecommerce_events": {
+          "default": true,
+          "description": "Send GA4 view_item, view_item_list, add_to_cart, view_cart and begin_checkout events on WooCommerce pages. Does nothing without WooCommerce.",
+          "label": "WooCommerce ecommerce events",
+          "type": "boolean"
+        },
         "enabled": {
           "default": true,
           "description": "Turn this block's behaviour on or off without removing it from the composition.",
@@ -436,7 +484,7 @@
           "type": "boolean"
         }
       },
-      "sha256": "a5d1ab9848757f79952fccf1859282be3fd076ea02a7f278ec6dfe8c9bb76a9d",
+      "sha256": "6bb482c2178640a8c3e440086456183d533dbf0d83d6852ade98ff0735d8a292",
       "source": "modules/analytics/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -1944,7 +1992,9 @@
     },
     {
       "activation": "unknown",
-      "conflicts": [],
+      "conflicts": [
+        "email-automation"
+      ],
       "description": "Connect tenant-isolated premium email intelligence, reports, campaigns, experiments and approved sending to the Python email_agent_premium service.",
       "entry": "email-agent-premium.php",
       "id": "email-agent-premium",
@@ -1956,7 +2006,6 @@
       ],
       "requires": [
         "core",
-        "email-automation",
         "marketing-data",
         "woocommerce"
       ],
@@ -2031,7 +2080,7 @@
           "type": "string"
         }
       },
-      "sha256": "dcc3efc16aff73adf259e6c00cd1e78d6ae6823196de5602fce06996cdbbe58b",
+      "sha256": "31740b887626ddd39f24756effe89754449ff34e4f897c24a210d59502880713",
       "source": "modules/email-agent-premium/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -2039,8 +2088,10 @@
     },
     {
       "activation": "unknown",
-      "conflicts": [],
-      "description": "Client-owned email content, template design and sequence editor with versioned publishing and authenticated deterministic delivery.",
+      "conflicts": [
+        "email-agent-premium"
+      ],
+      "description": "Client-owned email content, template design and sequence editor with versioned publishing and authenticated deterministic delivery (runtime profile email/2).",
       "entry": "email-automation.php",
       "id": "email-automation",
       "implementation": "present-unreviewed",
@@ -2063,6 +2114,22 @@
           "label": "Enabled",
           "type": "boolean"
         },
+        "global_cap_count": {
+          "default": 0,
+          "description": "Maximum marketing emails per customer per cap window across workflows that set frequency.respect_global_cap. 0 disables the cap. Sends over the cap are deferred, not dropped.",
+          "label": "Global marketing email cap",
+          "maximum": 50,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "global_cap_days": {
+          "default": 7,
+          "description": "Length of the global cap window in days.",
+          "label": "Cap window (days)",
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
         "inactivity_delay_seconds": {
           "default": 3600,
           "description": "Seconds without authenticated cart or checkout activity before entering a recovery sequence.",
@@ -2082,9 +2149,27 @@
           "description": "Real business postal address required for commercial emails.",
           "label": "Sender postal address",
           "type": "string"
+        },
+        "quiet_hours_end": {
+          "default": "",
+          "description": "End of the quiet window; may be earlier than the start to cross midnight.",
+          "label": "Quiet hours end (HH:MM)",
+          "type": "string"
+        },
+        "quiet_hours_start": {
+          "default": "",
+          "description": "Start of the daily window in the store timezone in which marketing sends are deferred to the window end. Empty disables quiet hours.",
+          "label": "Quiet hours start (HH:MM)",
+          "type": "string"
+        },
+        "timezone": {
+          "default": "",
+          "description": "IANA timezone for quiet hours, date formatting and daily derivation. Empty uses the WordPress site timezone.",
+          "label": "Store timezone",
+          "type": "string"
         }
       },
-      "sha256": "ff954b08bd6b512ba38cdf0f00492f08c194932c58d007d5ca6ac7488256f0d5",
+      "sha256": "e76a7555162b65148d53fe84439d2183ea10913045917c18ef63e02244ef54ed",
       "source": "modules/email-automation/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -2331,9 +2416,16 @@
           "description": "Absolute front-end webhook that receives signed JSON when a published post changes.",
           "label": "Revalidation URL",
           "type": "string"
+        },
+        "storefront_base_url": {
+          "default": "",
+          "description": "Public https:// origin of the headless storefront, with no path, query or fragment (for example https://shop.example.com). Product feeds such as Pinterest swap each product link's origin to this one. Invalid values are ignored.",
+          "env": "AGENCY_HEADLESS_STOREFRONT_BASE_URL",
+          "label": "Storefront base URL",
+          "type": "string"
         }
       },
-      "sha256": "9deec5f16bf0ced1032442734d189c7f9ee5f00647ecd69f4d876136b21ac50a",
+      "sha256": "ea8d76f23661cd4e561468d7cf4cf1ade442086b38278112c050eb6ae339e4d0",
       "source": "modules/headless/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -2432,7 +2524,7 @@
     {
       "activation": "unknown",
       "conflicts": [],
-      "description": "Durable email engagement records, signed Resend callbacks, customer histories and delegated marketing access.",
+      "description": "Durable email engagement records, signed Resend callbacks, customer histories and delegated marketing access. Also the tier-neutral email engine: consent, suppression, cart/checkout activity and order-time signals (EmailCustomerSignals) used by both email tiers.",
       "entry": "marketing-data.php",
       "id": "marketing-data",
       "implementation": "present-unreviewed",
@@ -2445,6 +2537,14 @@
       "requiresPlugins": [],
       "review_depth": "static-extraction",
       "settings": {
+        "bridge_secret": {
+          "default": "",
+          "description": "HMAC secret a headless storefront server uses to sign agency-marketing/v1 events, notify-me and product-view requests. Blank turns the signed routes off. Prefer Agency Agents \u2192 Setup \u2192 Email \u2192 Generate bridge secret.",
+          "env": "AGENCY_MARKETING_DATA_BRIDGE_SECRET",
+          "label": "Storefront bridge secret",
+          "sensitive": true,
+          "type": "string"
+        },
         "resend_api_key": {
           "default": "",
           "description": "Optional API delivery with correlated engagement events; blank preserves SMTP.",
@@ -2473,7 +2573,7 @@
           "type": "string"
         }
       },
-      "sha256": "baf489ee6efe38cd0727cfabe52a88e9c5b709327b0b7a3f0e3e71cea2f0cb50",
+      "sha256": "f778b1096701763c0f6f6ec08158439b5c4b820f6f1b018e9f0e59053e5c6706",
       "source": "modules/marketing-data/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -2493,7 +2593,7 @@
           "settings": {}
         },
         "readonly": {
-          "description": "Administrator-only access to the four read abilities, with no readiness announcement.",
+          "description": "Administrator-only access to the read abilities (content and product catalog), with no readiness announcement.",
           "label": "Read only",
           "settings": {
             "allowed_roles": [
@@ -2505,7 +2605,9 @@
               "agency/site-info",
               "agency/content-summary",
               "agency/search-content",
-              "agency/read-post"
+              "agency/read-post",
+              "agency/search-products",
+              "agency/get-product"
             ],
             "require_auth": true
           }
@@ -2583,7 +2685,7 @@
           "type": "string"
         }
       },
-      "sha256": "1238dce72fc50d40abef3b8516a0b69d7b225c85717ffd5ec152a58dacf7a531",
+      "sha256": "f2e275b9dc818ed678bdd7ccc74a905d3f740efff155534e77939ef3248f1b7a",
       "source": "modules/mcp/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -2824,7 +2926,7 @@
         },
         "cache_headers": {
           "default": true,
-          "description": "Send cache-control headers for anonymous GET HTML and no-store headers for logged-in, cart and checkout responses.",
+          "description": "Send public cache headers with Vary: Cookie for anonymous HTML, a short cache for product search, and no-store for logged-in visitors, cart/checkout pages, cart or session cookies, cart query arguments, Authorization headers and responses that set a cookie.",
           "label": "Cache headers",
           "type": "boolean"
         },
@@ -2884,7 +2986,7 @@
           "type": "boolean"
         }
       },
-      "sha256": "99d2fc30bda0e691ffa845ca555366af19a56501b3b0f7f6975ae3b7af9edbbf",
+      "sha256": "151505928c526eaf18ba9052e41a74108dde73397badb7d83b237be7351ec135",
       "source": "modules/performance/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -2892,8 +2994,10 @@
     },
     {
       "activation": "unknown",
-      "conflicts": [],
-      "description": "Connect the Pinterest Agent Python service to merchant catalog, evidence, reports and individually approved publication.",
+      "conflicts": [
+        "pinterest-agent-premium"
+      ],
+      "description": "One-time Pinterest launch workspace on pinterest-engine: the launch admin page, prepare/approve/publish launch commands, product-change follow-ups and the portable handoff.",
       "entry": "pinterest-agent.php",
       "id": "pinterest-agent",
       "implementation": "present-unreviewed",
@@ -2902,13 +3006,22 @@
       "recommends": [],
       "requires": [
         "core",
-        "woocommerce"
+        "woocommerce",
+        "pinterest-engine"
       ],
       "requiresPlugins": [
         "woocommerce"
       ],
       "review_depth": "static-extraction",
       "settings": {
+        "allow_loopback_service": {
+          "clientEditable": false,
+          "default": false,
+          "description": "Allow an explicitly configured http://127.0.0.1, http://[::1] or http://localhost service_url (same-VPS agent). Every other origin must be HTTPS.",
+          "env": "AGENCY_PINTEREST_AGENT_ALLOW_LOOPBACK_SERVICE",
+          "label": "Allow Loopback Service",
+          "type": "boolean"
+        },
         "feed_token": {
           "default": "",
           "description": "Independent read-only product feed token.",
@@ -2948,7 +3061,7 @@
           "type": "string"
         }
       },
-      "sha256": "b2c45d22a46009cb47b14e61a0267d3f2243cebc478877604e9cd47856359e6f",
+      "sha256": "a4b5c8cd3a29063325319f55026a073abd3aba6e84830ca7cd5a0adef7cdecb7",
       "source": "modules/pinterest-agent/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -2956,7 +3069,9 @@
     },
     {
       "activation": "unknown",
-      "conflicts": [],
+      "conflicts": [
+        "pinterest-agent"
+      ],
       "description": "Connect the Pinterest Agent Premium Python service to merchant catalog, evidence, reports and individually approved publication.",
       "entry": "pinterest-agent-premium.php",
       "id": "pinterest-agent-premium",
@@ -2967,7 +3082,7 @@
       "requires": [
         "core",
         "woocommerce",
-        "pinterest-agent"
+        "pinterest-engine"
       ],
       "requiresPlugins": [
         "woocommerce"
@@ -3013,8 +3128,33 @@
           "type": "string"
         }
       },
-      "sha256": "3188b6141dbd8aaae2f8122846584ee0d67688b4ad1b625c517ccf5d01f05fbe",
+      "sha256": "b0d6102e90772d6833e3db2e2b328d0b59e5e58a8dd80cc2af7c5111aa629ded",
       "source": "modules/pinterest-agent-premium/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Tier-neutral Pinterest agent core: connection and API client, WooCommerce catalog feed (/wp-json/agency/v1/pinterest/snapshot), workspace and operation factory, the profile-parameterised plugin and the portable handoff archive. Profiles come from pinterest-agent (launch) or pinterest-agent-premium.",
+      "entry": "pinterest-engine.php",
+      "id": "pinterest-engine",
+      "implementation": "present-unreviewed",
+      "name": "Pinterest Engine",
+      "presets": {},
+      "recommends": [],
+      "requires": [
+        "core",
+        "woocommerce"
+      ],
+      "requiresPlugins": [
+        "woocommerce"
+      ],
+      "review_depth": "static-extraction",
+      "settings": {},
+      "sha256": "770a69cac9bc1eb16cc73bf4894ff90ba7c32b6dc518c679e20b5868a21d0518",
+      "source": "modules/pinterest-engine/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
       "verified": false
@@ -3528,7 +3668,9 @@
     },
     {
       "activation": "unknown",
-      "conflicts": [],
+      "conflicts": [
+        "whatsapp-automation"
+      ],
       "description": "Secure connection to the managed Python Premium agent for recurring reports, reviewed outreach and customer assistance.",
       "entry": "whatsapp-agent-premium.php",
       "id": "whatsapp-agent-premium",
@@ -3540,7 +3682,8 @@
       ],
       "requires": [
         "core",
-        "whatsapp-automation"
+        "marketing-data",
+        "whatsapp-engine"
       ],
       "requiresPlugins": [],
       "review_depth": "static-extraction",
@@ -3584,7 +3727,7 @@
           "type": "string"
         }
       },
-      "sha256": "14a5445b6598a0faff5d1252074979bea1f47c6545bce3ec1ec0878a5f6ccccd",
+      "sha256": "c4c5f4cdaee02ee7f7efe437f323a343124c251f4dffea5c0ae238af085dba84",
       "source": "modules/whatsapp-agent-premium/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
@@ -3592,12 +3735,38 @@
     },
     {
       "activation": "unknown",
-      "conflicts": [],
-      "description": "Client-owned WhatsApp Cloud API connection, editable deterministic chatbot workflows and a conversation inbox.",
+      "conflicts": [
+        "whatsapp-agent-premium"
+      ],
+      "description": "One-time WhatsApp chatbot: the visual flow builder, deterministic chatbot workflow engine, order-status lookup and runtime bundle import/export on top of whatsapp-engine.",
       "entry": "whatsapp-automation.php",
       "id": "whatsapp-automation",
       "implementation": "present-unreviewed",
       "name": "WhatsApp Support Automation",
+      "presets": {},
+      "recommends": [],
+      "requires": [
+        "core",
+        "marketing-data",
+        "whatsapp-engine"
+      ],
+      "requiresPlugins": [],
+      "review_depth": "static-extraction",
+      "settings": {},
+      "sha256": "91b4a51d2cf9bdf18279586164b8681a84c5c60486a733a526371a33645616fe",
+      "source": "modules/whatsapp-automation/module.json",
+      "type": "mu-plugin",
+      "verification": "not_run",
+      "verified": false
+    },
+    {
+      "activation": "unknown",
+      "conflicts": [],
+      "description": "Tier-neutral WhatsApp Cloud API engine: client-owned Meta connection and admin screen, verified webhook, STOP/START opt-out, conversation records, inbox and human replies, approved-template campaigns, queue worker and retention/erasure.",
+      "entry": "whatsapp-engine.php",
+      "id": "whatsapp-engine",
+      "implementation": "present-unreviewed",
+      "name": "WhatsApp Engine",
       "presets": {},
       "recommends": [],
       "requires": [
@@ -3609,15 +3778,15 @@
       "settings": {
         "worker_batch_size": {
           "default": 20,
-          "description": "Maximum queued WhatsApp replies considered per scheduler invocation.",
+          "description": "Maximum queued WhatsApp replies considered per scheduler invocation. A value saved under whatsapp-automation before the engine split still applies until one is saved here.",
           "label": "Messages per worker run",
           "maximum": 50,
           "minimum": 1,
           "type": "integer"
         }
       },
-      "sha256": "3f6b414e4de2a8052519a7a2d971389341a7e13b769c9ec9691880a026f12f68",
-      "source": "modules/whatsapp-automation/module.json",
+      "sha256": "c65a1f9d40108ef663f2eca3701bd941304415810aa6e0e10855f7616dfb006d",
+      "source": "modules/whatsapp-engine/module.json",
       "type": "mu-plugin",
       "verification": "not_run",
       "verified": false
@@ -3744,5 +3913,5 @@
       "verified": false
     }
   ],
-  "source_fingerprint": "876b8b869fc43ff09f361de828064d73ba2ec1708f3f057236c7946a465b82e4"
+  "source_fingerprint": "4c6656928ce1c010360cfab65dc59efcc17b486eb308fdc2d854708df452537e"
 }

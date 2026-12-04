@@ -25,11 +25,24 @@ published by Fontsource. Keep the licence next to the font when you copy one.
 - `theme.json` registers the default `body` family as Inter with a `fontFace`.
   The `display` family uses the same Inter face. Headings use the `display`
   slug, so a style variation or client token can swap every heading at once.
+- `theme.json` also lists every font in `fonts.json` as its own family, after
+  `body`, `display` and `mono`. The slug is the font id, such as `dm-sans` or
+  `dm-serif-display`. A merchant can pick any of them for headings, body text
+  or buttons in Site Editor → Styles → Typography. So any display font can go
+  with any body font. The design-token generator builds this list from
+  `fonts.json`, so do not edit it by hand in `theme.json`.
+- Each file gets one `@font-face` rule. The browser only downloads a font a
+  page really uses.
 - `styles/*.json` style variations (Bold DTC, Editorial, Playful, Poster)
   each redefine `body`, `display` and `mono` with their own `fontFace`
-  entries. WordPress prints `@font-face` rules only for the active families.
-- `functions.php` preloads the woff2 files for the active `display` and
-  `body` families. These are the fonts above the fold.
+  entries. A chosen variation replaces the theme's font list, so the Site
+  Editor then offers only that variation's pair (plus fonts added through the
+  Font Library).
+- `inc/expressive.php` (`agency_theme_preload_fonts`) reads the active global
+  styles: the font family of headings, h1–h6, buttons and body text. It
+  preloads one woff2 file per font in use (the face that covers weight 400),
+  at most three. If the styles cannot be read, it preloads the `display` and
+  `body` fonts, as before. `tests/php/font-preload.php` covers this.
 
 ## Add a client font
 
@@ -42,7 +55,10 @@ published by Fontsource. Keep the licence next to the font when you copy one.
 3. **Add the files.** Put them in `assets/fonts/<id>/<id>-variable.woff2` (or
    `<id>-<weight>.woff2`), along with the font's `LICENSE`.
 4. **Register the font.** Add an entry to `fonts.json` and add the same id to the Shopify
-   registry when the client runs both platforms.
+   registry when the client runs both platforms. Then run
+   `node packages/design-tokens/bin/generate.mjs` and
+   `node packages/design-tokens/bin/apply-theme.mjs`. The font now shows up in
+   Site Editor → Styles → Typography.
 5. **Use the font.** Either:
    - set it in a client style variation (`styles/<client>.json`): put
      `settings.typography.fontFamilies` on the `display`/`body` slugs with
@@ -63,5 +79,5 @@ Every family declares a full system fallback stack after the web font. Every
 face uses `font-display: swap`. Text renders at once in the fallback and
 swaps in when the woff2 arrives. If a file is missing or blocked, the page keeps
 the fallback stack and stays readable. No layout depends on the web font loading.
-Preloading is limited to the two active families, so an unused registry font
-costs no bytes.
+Preloading is limited to the fonts the global styles use, so an unused
+registry font costs no bytes.

@@ -16,6 +16,7 @@ final class PinterestWooCommerceCatalogFeed
         $evidence = $this->workspace->evidence();
         $products = [];
         $launch = [];
+        $storefront = self::storefrontBaseUrl();
         $maxPages = intdiv(self::MAX_VARIANTS, 100);
         for ($page = 1; $page <= $maxPages + 1; $page++) {
             $batch = wc_get_products([
@@ -66,7 +67,10 @@ final class PinterestWooCommerceCatalogFeed
                             0,
                             80,
                         ),
-                        "product_url" => $product->get_permalink(),
+                        "product_url" => self::storefrontUrl(
+                            (string) $product->get_permalink(),
+                            $storefront,
+                        ),
                         "image_url" => $image[0],
                         "price" => (string) $product->get_price(),
                         "currency" => get_woocommerce_currency(),
@@ -89,7 +93,7 @@ final class PinterestWooCommerceCatalogFeed
                         $normal["image_rights_verified"],
                         $normal["landing_page_verified_at"],
                     );
-                    $normal["in_stock"] = $product->is_in_stock();
+                    $normal["in_stock"] = self::inStock($product);
                     $normal["image_rights_confirmed"] =
                         $record["image_rights_verified"];
                     $facts = self::verifiedFacts($product, $parent);
@@ -127,6 +131,39 @@ final class PinterestWooCommerceCatalogFeed
                     (object) ($evidence["setup_evidence"] ?? []),
             ],
         ];
+    }
+    /** Backorders count as in stock; a stock status WooCommerce does not define stays unknown (null). */
+    public static function inStock($product): ?bool
+    {
+        $status = (string) $product->get_stock_status();
+        if ($status === "outofstock") {
+            return false;
+        }
+        return in_array($status, ["instock", "onbackorder"], true)
+            ? (bool) $product->is_in_stock()
+            : null;
+    }
+    /** Headless storefront origin from the headless module, or '' when it is absent, off or unset. */
+    public static function storefrontBaseUrl(): string
+    {
+        return class_exists("\\Agency\\Headless\\Plugin", false) &&
+            method_exists("\\Agency\\Headless\\Plugin", "storefrontBaseUrl")
+            ? \Agency\Headless\Plugin::storefrontBaseUrl()
+            : "";
+    }
+    /** Swap the permalink's scheme, host and port for the storefront origin; path and query stay. */
+    public static function storefrontUrl(string $permalink, string $origin): string
+    {
+        if ($origin === "") {
+            return $permalink;
+        }
+        $parts = parse_url($permalink);
+        if (!is_array($parts) || empty($parts["host"])) {
+            return $permalink;
+        }
+        return rtrim($origin, "/") .
+            ($parts["path"] ?? "/") .
+            (isset($parts["query"]) ? "?" . $parts["query"] : "");
     }
     /** Merchant-entered facts only (brand, attributes); bounded like the agent contract. */
     public static function verifiedFacts($product, $parent): array

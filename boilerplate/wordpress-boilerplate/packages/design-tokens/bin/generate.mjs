@@ -19,6 +19,18 @@ const packageRoot = path.resolve(here, '..');
 const DEFAULT_TOKENS = path.join(packageRoot, 'tokens.json');
 const DEFAULT_OUT = path.join(packageRoot, 'generated');
 const CLIENTS_DIR = path.join(packageRoot, 'clients');
+/** Self-hosted font registry of the block theme. Every entry becomes a selectable font family. */
+const FONT_REGISTRY = path.resolve(
+  packageRoot,
+  '..',
+  '..',
+  'wordpress',
+  'themes',
+  'agency-block-theme',
+  'assets',
+  'fonts',
+  'fonts.json',
+);
 
 /** Slugs that must stay in lockstep with wordpress/themes/agency-block-theme/theme.json. */
 const EXPECTED_COLOR_SLUGS = [
@@ -317,6 +329,62 @@ function fontFacesFor(tokens, slug) {
   });
 }
 
+/**
+ * One font family per self-hosted font in the theme registry (assets/fonts/fonts.json),
+ * after body, display and mono. Merchants can then pair any display font with any
+ * body font in Site Editor → Styles → Typography. A face whose file the token slugs
+ * already declare is left out, so the same @font-face is never printed twice.
+ * No registry file (a trimmed client repo) means no extra families.
+ */
+function fontCatalogue(registryPath, baseFamilies) {
+  if (!isFile(registryPath)) {
+    return [];
+  }
+  const registry = readJson(registryPath);
+  if (!isPlainObject(registry) || !Array.isArray(registry.fonts)) {
+    throw new Error(`${registryPath} must contain a fonts array.`);
+  }
+  const declared = new Set(
+    baseFamilies.flatMap((family) => (family.fontFace ?? []).flatMap((face) => face.src)),
+  );
+  const seen = new Set(EXPECTED_FONT_FAMILY_SLUGS);
+  return registry.fonts.map((font, index) => {
+    const label = `fonts.json fonts[${index}]`;
+    if (!isPlainObject(font) || typeof font.id !== 'string' || !/^[a-z0-9-]+$/.test(font.id)) {
+      throw new Error(`${label} needs a lowercase id.`);
+    }
+    if (seen.has(font.id)) {
+      throw new Error(`${label} id "${font.id}" clashes with another font family slug.`);
+    }
+    seen.add(font.id);
+    if (typeof font.family !== 'string' || font.family.trim() === '' || /['";{}]/.test(font.family)) {
+      throw new Error(`${label} needs a plain family name.`);
+    }
+    if (typeof font.file !== 'string' || !/^[a-z0-9-]+\/[a-z0-9.-]+\.woff2$/.test(font.file)) {
+      throw new Error(`${label}.file must be a woff2 file such as inter/inter-variable.woff2.`);
+    }
+    if (typeof font.fallback !== 'string' || !/(sans-serif|serif|monospace)\s*$/.test(font.fallback)) {
+      throw new Error(`${label}.fallback must end with a generic family.`);
+    }
+    const family = font.family.trim();
+    const src = `file:./assets/fonts/${font.file}`;
+    const entry = {
+      slug: font.id,
+      name: family,
+      fontFamily: `'${family}', ${font.fallback.trim()}`,
+    };
+    if (!declared.has(src)) {
+      const [face] = fontFacesFor(
+        { fontFace: { [font.id]: [{ fontFamily: family, fontWeight: font.weight, fontStyle: font.style, src: [src] }] } },
+        font.id,
+      );
+      entry.fontFace = [face];
+      declared.add(src);
+    }
+    return entry;
+  });
+}
+
 function validateTokens(tokens) {
   if (!isPlainObject(tokens)) {
     throw new Error('tokens.json must contain an object.');
@@ -412,7 +480,9 @@ function validateThemeFragment(fragment) {
   );
   assertSlugs(
     'Font family',
-    fragment.settings.typography.fontFamilies.map((entry) => entry.slug),
+    fragment.settings.typography.fontFamilies
+      .slice(0, EXPECTED_FONT_FAMILY_SLUGS.length)
+      .map((entry) => entry.slug),
     EXPECTED_FONT_FAMILY_SLUGS,
   );
   assertSlugs(
@@ -497,6 +567,7 @@ function buildThemeFragment(tokens, source, client) {
     }
     return family;
   });
+  fontFamilies.push(...fontCatalogue(FONT_REGISTRY, fontFamilies));
 
   const spacingSizes = EXPECTED_SPACING_SLUGS.map((slug) => {
     const entry = tokens.space[slug];

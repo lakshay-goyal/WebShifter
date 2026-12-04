@@ -13,6 +13,7 @@ require_once __DIR__ . '/email-woocommerce-event-adapters.php';
 require_once __DIR__ . '/email-sequence-job-queue.php';
 require_once __DIR__ . '/email-template-and-sequence-dashboard.php';
 require_once __DIR__ . '/../../marketing-data/src/email-message-history-ledger.php';
+require_once __DIR__ . '/../../marketing-data/src/email-verified-event-dispatcher.php';
 
 /**
  * Register authenticated WordPress/WooCommerce event sources, consent settings and scheduled email delivery
@@ -86,6 +87,9 @@ final class EmailAutomationWordPressPlugin
         add_action('woocommerce_edit_account_form', [$this, 'renderEmailMarketingConsentSettings']);
         add_action('woocommerce_save_account_details', [$this, 'saveCustomerEmailMarketingConsent']);
         add_action('agency_email_automation_event', [$this, 'enrollVerifiedCustomerFromCustomEvent'], 10, 4);
+        // Tier-neutral verified events (signed storefront bridge) and owner/feedback suppression from marketing-data.
+        add_action(\Agency\Modules\MarketingData\EmailVerifiedEvents::ACTION, [$this, 'enrollFromVerifiedMarketingEvent'], 10, 5);
+        add_action('agency_email_customer_suppressed', [$this, 'cancelPendingStepsForSuppressedCustomer'], 10, 2);
         add_action(self::JOB, [$this, 'processScheduledEmailSequenceStep']);
         add_action(self::ACTIVITY_JOB, [$this, 'deriveAbandonmentAfterInactivity'], 10, 2);
         add_action(self::DAILY_JOB, [$this, 'runDailyDerivationAndCleanup']);
@@ -236,6 +240,42 @@ final class EmailAutomationWordPressPlugin
             return;
         }
         $this->enrollCustomerInMatchingEmailSequences($event, $userId, $subject, $values);
+    }
+
+    /**
+     * agency_marketing_verified_email_event subscriber. Native WooCommerce events ('woocommerce'), events this
+     * module derived itself ('email-automation') and the older custom action ('custom-hook') are already enrolled
+     * directly above, so only external verified sources (the signed storefront bridge) enroll here.
+     */
+    public function enrollFromVerifiedMarketingEvent(string $event, int $userId, string $subject, array $values = [], array $context = []): void
+    {
+        if (in_array((string) ($context['source'] ?? ''), ['woocommerce', 'email-automation', 'custom-hook'], true) || !$userId) {
+            return;
+        }
+        if ($event === 'product.viewed') {
+            // Browse abandonment: the same inactivity path as the signed-in storefront beacon.
+            $this->recordProductViewForCustomer($userId, (int) ($values['product.id'] ?? 0));
+            return;
+        }
+        $this->enrollCustomerInMatchingEmailSequences($event, $userId, $subject, $values);
+    }
+
+    /** Owner suppression (and bounce/complaint feedback) cancels the customer's pending sequence steps. */
+    public function cancelPendingStepsForSuppressedCustomer(int|string $customer, string $reason = 'owner'): int
+    {
+        $customer = is_string($customer) && ctype_digit($customer) ? (int) $customer : $customer;
+        $cancelled = EmailSequenceJobQueue::cancelPendingJobsForCustomer($customer);
+        if (is_int($customer)) {
+            foreach (['cart', 'checkout', 'product'] as $scope) {
+                if (function_exists('as_unschedule_all_actions')) {
+                    as_unschedule_all_actions(self::ACTIVITY_JOB, [$customer, $scope], EmailSequenceJobQueue::GROUP);
+                } elseif (function_exists('wp_clear_scheduled_hook')) {
+                    wp_clear_scheduled_hook(self::ACTIVITY_JOB, [$customer, $scope]);
+                }
+            }
+        }
+        agency_log('email-automation', 'Pending email steps cancelled after suppression', ['reason' => $reason, 'cancelled' => $cancelled]);
+        return $cancelled;
     }
 
     public const BLOCK_CONSENT_FIELD = 'agency/email-marketing-consent';
@@ -492,29 +532,7 @@ final class EmailAutomationWordPressPlugin
     /** POST agency-email/v1/notify-me {product_id}: subscribe the signed-in customer to a back-in-stock email. */
     public function handleBackInStockSubscriptionRequest($request): array
     {
-        $userId = get_current_user_id();
-        $productId = absint($request->get_param('product_id'));
-        $product = $userId && $productId && function_exists('wc_get_product') ? wc_get_product($productId) : null;
-        if (!$product) {
-            return ['subscribed' => false, 'reason' => 'unknown_product'];
-        }
-        if ($product->is_in_stock()) {
-            return ['subscribed' => false, 'reason' => 'in_stock'];
-        }
-        $subscribers = get_post_meta($productId, '_agency_email_notify_me', true);
-        $subscribers = is_array($subscribers) ? $subscribers : [];
-        if (!in_array($userId, $subscribers, true)) {
-            if (count($subscribers) >= 1000) {
-                return ['subscribed' => false, 'reason' => 'full'];
-            }
-            $subscribers[] = $userId;
-            update_post_meta($productId, '_agency_email_notify_me', $subscribers);
-        }
-        $mine = get_user_meta($userId, 'agency_email_notify_me', true);
-        $mine = is_array($mine) ? $mine : [];
-        $mine[$productId] ??= ['id' => wp_generate_uuid4(), 'at' => $this->now()];
-        update_user_meta($userId, 'agency_email_notify_me', array_slice($mine, -50, null, true));
-        return ['subscribed' => true];
+        return \Agency\Modules\MarketingData\EmailVerifiedEvents::subscribeToBackInStock(get_current_user_id(), absint($request->get_param('product_id')), $this->now());
     }
 
     /** Stock status became instock (WooCommerce also flips status when quantity goes from 0 to above 0). */
@@ -525,39 +543,36 @@ final class EmailAutomationWordPressPlugin
             return;
         }
         $product = is_object($product) ? $product : (function_exists('wc_get_product') ? wc_get_product($productId) : null);
-        $subscribers = get_post_meta($productId, '_agency_email_notify_me', true);
-        if (!$product || !is_array($subscribers) || !$subscribers) {
+        if (!$product) {
             return;
         }
-        delete_post_meta($productId, '_agency_email_notify_me');
-        foreach (array_slice($subscribers, 0, 1000) as $userId) {
-            $mine = get_user_meta((int) $userId, 'agency_email_notify_me', true);
-            $subscription = is_array($mine) ? ($mine[$productId] ?? null) : null;
-            if (!$subscription) {
-                continue;
-            }
-            unset($mine[$productId]);
-            update_user_meta((int) $userId, 'agency_email_notify_me', $mine);
-            $this->enrollCustomerInMatchingEmailSequences('inventory.back_in_stock', (int) $userId, 'inventory:' . $subscription['id'], EmailWooCommerceEventAdapters::inventoryValues((string) $subscription['id'], $product, self::storeCurrency()));
+        foreach (\Agency\Modules\MarketingData\EmailVerifiedEvents::consumeBackInStockSubscriptions($productId) as [$userId, $subscription]) {
+            $this->enrollCustomerInMatchingEmailSequences('inventory.back_in_stock', $userId, 'inventory:' . $subscription['id'], EmailWooCommerceEventAdapters::inventoryValues((string) $subscription['id'], $product, self::storeCurrency()));
+            // Observers of the tier-neutral action see the event too; this module skips its own source.
+            \Agency\Modules\MarketingData\EmailVerifiedEvents::dispatch('inventory.back_in_stock', $userId, 'inventory:' . $subscription['id'], \Agency\Modules\MarketingData\EmailVerifiedEvents::inventoryValues($productId, $product), 'email-automation');
         }
     }
 
     /** POST agency-email/v1/product-view {product_id}: browse-abandonment beacon for the signed-in customer. */
     public function handleProductViewBeacon($request): array
     {
-        $userId = get_current_user_id();
-        $productId = absint($request->get_param('product_id'));
+        return ['recorded' => $this->recordProductViewForCustomer(get_current_user_id(), absint($request->get_param('product_id')))];
+    }
+
+    /** A verified customer viewed a product: start the browse-abandonment inactivity timer. */
+    public function recordProductViewForCustomer(int $userId, int $productId): bool
+    {
         if (!$userId || !$productId || !$this->packageHasTrigger('product.viewed')) {
-            return ['recorded' => false];
+            return false;
         }
         $product = function_exists('wc_get_product') ? wc_get_product($productId) : null;
         if (!$product) {
-            return ['recorded' => false];
+            return false;
         }
         $token = wp_generate_uuid4();
         update_user_meta($userId, 'agency_email_view', ['token' => $token, 'time' => $this->now(), 'product_id' => $productId, 'values' => EmailWooCommerceEventAdapters::productViewValues($token, $product, self::storeCurrency())]);
         EmailSequenceJobQueue::scheduleOnce(self::ACTIVITY_JOB, [$userId, 'product'], $this->now() + $this->inactivityDelaySeconds());
-        return ['recorded' => true];
+        return true;
     }
 
     // ---- Daily derivation, cleanup and lease reclaim ------------------------------------------------------------

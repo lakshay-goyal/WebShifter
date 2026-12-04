@@ -145,3 +145,68 @@ try {
 } catch (RuntimeException $e) {
     check(str_contains($e->getMessage(),'compatible trigger'),'templates cannot use another event scope');
 }
+
+/**
+ * Mirror of the visual editor's content-block edits on an imported HTML template (htmlcopy / htmllink): the browser
+ * sets the text node or href and re-serializes the document, escaping & < > in text and & " in attribute values.
+ */
+function applyEmailEditorContentBlockEdits(array $template, array $copy, array $links): array
+{
+    foreach ($copy as $previous => $value) {
+        $template['html'] = str_replace('>' . htmlspecialchars($previous, ENT_NOQUOTES) . '<', '>' . htmlspecialchars($value, ENT_NOQUOTES) . '<', $template['html']);
+        $template['text'] = str_replace($previous, $value, $template['text']);
+    }
+    foreach ($links as $previous => $value) {
+        $attribute = static fn (string $v): string => strtr($v, ['&' => '&amp;', '"' => '&quot;']);
+        $template['html'] = str_replace('href="' . $attribute($previous) . '"', 'href="' . $attribute($value) . '"', $template['html']);
+        $template['text'] = str_replace($previous, $value, $template['text']);
+    }
+    return $template;
+}
+$roundTrip = $service->loadEmailEditorWorkspace();
+$importedDoc = $roundTrip['document'];
+$importedDoc['templates']['hello'] = array_merge($importedDoc['templates']['hello'], [
+    'mode' => 'html',
+    'html' => "<!doctype html>\n<html><head><style>p{margin:0 0 12px}</style></head><body><h1>Spring sale</h1><p>Hi {{ customer.first_name }}, our spring sale starts today.</p><a href=\"https://example.org/spring\">Shop the spring sale</a><p>{{ store.postal_address }}</p><a href=\"{{ unsubscribe_url | url }}\">Unsubscribe</a> <a href=\"{{ preferences_url | url }}\">Preferences</a></body></html>",
+    'text' => "Hi {{ customer.first_name }}, our spring sale starts today.\nShop the spring sale: https://example.org/spring",
+]);
+$roundTrip = $service->saveEmailEditorDraft($roundTrip['version'], $importedDoc);
+$edited = $roundTrip['document'];
+$edited['templates']['hello'] = applyEmailEditorContentBlockEdits(
+    $edited['templates']['hello'],
+    ['Shop the spring sale' => 'Shop the summer sale & save'],
+    ['https://example.org/spring' => 'https://example.org/summer?utm=email&src=1'],
+);
+$roundTrip = $service->saveEmailEditorDraft($roundTrip['version'], $edited);
+$stored = $service->loadEmailEditorWorkspace()['document']['templates']['hello'];
+$rendered = EmailTemplateAndSequenceDraftCompiler::renderEmailTemplateDraftPreview($service->loadEmailEditorWorkspace()['document'], 'hello');
+check(str_contains($stored['html'], '>Shop the summer sale &amp; save<') && str_contains($stored['html'], 'href="https://example.org/summer?utm=email&amp;src=1"') && !str_contains($stored['html'], 'example.org/spring"'), 'edited imported content block text and link destination save and reload');
+check(str_contains($rendered['html'], 'Shop the summer sale &amp; save') && str_contains($rendered['html'], 'https://example.org/summer?utm=email&amp;src=1') && str_contains($rendered['text'], 'https://example.org/summer?utm=email&src=1'), 'edited content blocks compile into the rendered HTML and plain text');
+check(str_contains($rendered['html'], '{{') === false && str_contains($rendered['html'], 'https://example.org/unsubscribe'), 'required opt-out links survive content block edits');
+$unsafeEdits = [
+    'javascript: link destination' => [[], ['https://example.org/summer?utm=email&src=1' => 'javascript:alert(document.cookie)']],
+    'entity-obfuscated javascript: link' => [[], ['https://example.org/summer?utm=email&src=1' => 'jav&#x61;script:alert(1)']],
+    'plain http link destination' => [[], ['https://example.org/summer?utm=email&src=1' => 'http://example.org/insecure']],
+    'script typed into a content block' => [['Shop the summer sale & save' => '<script>alert(1)</script>'], []],
+    'image onerror typed into a content block' => [['Shop the summer sale & save' => '<img src=x onerror=alert(1)>'], []],
+];
+foreach ($unsafeEdits as $label => [$copy, $links]) {
+    $bad = $roundTrip['document'];
+    $bad['templates']['hello'] = applyEmailEditorContentBlockEdits($bad['templates']['hello'], $copy, $links);
+    check($bad['templates']['hello']['html'] !== $roundTrip['document']['templates']['hello']['html'], 'unsafe edit fixture applies: ' . $label);
+    try {
+        $service->saveEmailEditorDraft($roundTrip['version'], $bad);
+        check(false, 'unsafe content block edit saved: ' . $label);
+    } catch (RuntimeException) {
+        check(true, 'unsafe content block edit is rejected: ' . $label);
+    }
+}
+$bad = $roundTrip['document'];
+$bad['templates']['hello']['html'] = str_replace('<a href="https://example.org/summer', '<a onclick="alert(1)" href="https://example.org/summer', $bad['templates']['hello']['html']);
+try {
+    $service->saveEmailEditorDraft($roundTrip['version'], $bad);
+    check(false, 'event handler saved');
+} catch (RuntimeException) {
+    check(true, 'event handler attributes added in advanced HTML are rejected');
+}
+check($service->loadEmailEditorWorkspace()['document']['templates']['hello']['html'] === $stored['html'], 'rejected edits leave the last safe saved draft unchanged');

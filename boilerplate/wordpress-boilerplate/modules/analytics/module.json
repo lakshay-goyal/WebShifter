@@ -2,8 +2,8 @@
   "$schema": "../../config/schema/module.schema.json",
   "id": "analytics",
   "name": "Analytics",
-  "version": "1.0.0",
-  "description": "Consent-aware GA4, Google Tag Manager, Plausible or custom analytics injection with a small window.agencyTrack() event helper.",
+  "version": "1.1.0",
+  "description": "Consent-aware GA4, Google Tag Manager, Plausible or custom analytics injection with a small window.agencyTrack() event helper and GA4 WooCommerce ecommerce events.",
   "category": "marketing",
   "type": "mu-plugin",
   "entry": "analytics.php",
@@ -12,7 +12,7 @@
   "conflicts": [],
   "requiresPlugins": [],
   "composer": [],
-  "tags": ["analytics", "ga4", "gtm", "plausible", "consent"],
+  "tags": ["analytics", "ga4", "gtm", "plausible", "consent", "ecommerce"],
   "docs": "README.md",
   "settings": {
     "enabled": {
@@ -69,6 +69,12 @@
       "default": false,
       "label": "Track logged-in users",
       "description": "Inject analytics for signed-in users. Leave false to keep staff activity out of client reports."
+    },
+    "ecommerce_events": {
+      "type": "boolean",
+      "default": true,
+      "label": "WooCommerce ecommerce events",
+      "description": "Send GA4 view_item, view_item_list, add_to_cart, view_cart and begin_checkout events on WooCommerce pages. Does nothing without WooCommerce."
     },
     "custom_head": {
       "type": "string",

@@ -421,6 +421,14 @@
   "platform": "shopify",
   "routes": [
     {
+      "id": "apps/admin/.react-router/types/app/routes/+types/api.agents.worker.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "5c1681631b2fc20564e81b1e48f6f0e964fc5be51f0f9c5038d663866a226472",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.agents.worker.ts",
+      "verified": false
+    },
+    {
       "id": "apps/admin/.react-router/types/app/routes/+types/api.email-agent-premium.event.ts",
       "review_depth": "static-extraction",
       "route_literals": [],
@@ -450,6 +458,22 @@
       "route_literals": [],
       "sha256": "3ac3b29aac1c5264673144b714e9d3864130477244082d22ebd36f22e13b0371",
       "source": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.event.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.notify-me.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "67113557fc7b632f62a39755067b7181afcbba01c5a0cd3aec987cc8e4f9d7e1",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.notify-me.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.product-view.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "ddb62e9ac0019f4dc59fc9fcfdc27ee6e93574dbe19951e4fcb132a99d981e3b",
+      "source": "apps/admin/.react-router/types/app/routes/+types/api.email-automation.product-view.ts",
       "verified": false
     },
     {
@@ -541,6 +565,22 @@
       "verified": false
     },
     {
+      "id": "apps/admin/.react-router/types/app/routes/+types/app.agent-packages.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "01eb329a4fce28188fe93351ad94c07050b38992f3e5541f39e371c6cc2a80c6",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.agent-packages.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/.react-router/types/app/routes/+types/app.agents.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "2ba778c7bf939465b7ab9a26537c413c91975d621071b827fba06e6ccc9db1c1",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.agents.ts",
+      "verified": false
+    },
+    {
       "id": "apps/admin/.react-router/types/app/routes/+types/app.email-agent-premium.ts",
       "review_depth": "static-extraction",
       "route_literals": [],
@@ -597,11 +637,27 @@
       "verified": false
     },
     {
+      "id": "apps/admin/.react-router/types/app/routes/+types/app.privacy-exports.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "98e17444b97afc2cd52341d68c3ffea8edd8794fc25d28ba4890adfade0c325c",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.privacy-exports.ts",
+      "verified": false
+    },
+    {
       "id": "apps/admin/.react-router/types/app/routes/+types/app.settings.ts",
       "review_depth": "static-extraction",
       "route_literals": [],
       "sha256": "76308f3557dcca14eb1ea1f443282bb1c13d20875760e0a6c22a30c3793ec59d",
       "source": "apps/admin/.react-router/types/app/routes/+types/app.settings.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/.react-router/types/app/routes/+types/app.setup.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "d0d6d16765d31d9c64de8b30b8b697314863096859bfd40899397e8162cb4daa",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.setup.ts",
       "verified": false
     },
     {
@@ -618,6 +674,14 @@
       "route_literals": [],
       "sha256": "b43df3801db4f0229d8da84c5c82eb88073b61cec04e8c10f4ef113a303bbee5",
       "source": "apps/admin/.react-router/types/app/routes/+types/app.whatsapp-export.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/.react-router/types/app/routes/+types/app.whatsapp-inbox.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "de3400a8516f1b972b46408d07e1bdca3077c5dbc8a98714a65b11297020c64c",
+      "source": "apps/admin/.react-router/types/app/routes/+types/app.whatsapp-inbox.ts",
       "verified": false
     },
     {
@@ -645,6 +709,14 @@
       "verified": false
     },
     {
+      "id": "apps/admin/.react-router/types/app/routes/+types/pinterest.oauth.callback.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "51f153a17ee6aba4d57e4a86d427e541e9f8ea8e719e9762bb77be7527d8138f",
+      "source": "apps/admin/.react-router/types/app/routes/+types/pinterest.oauth.callback.ts",
+      "verified": false
+    },
+    {
       "id": "apps/admin/.react-router/types/app/routes/+types/webhooks.app.scopes_update.ts",
       "review_depth": "static-extraction",
       "route_literals": [],
@@ -661,6 +733,14 @@
       "verified": false
     },
     {
+      "id": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.create.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "ab6b2db634ab3c49b33a329f758e69753cd36faacfc33e65c483b120db0503fb",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.create.ts",
+      "verified": false
+    },
+    {
       "id": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.data_request.ts",
       "review_depth": "static-extraction",
       "route_literals": [],
@@ -674,6 +754,38 @@
       "route_literals": [],
       "sha256": "7a330183adde2433d6090820ae312b81cb1959a018fecf4cf2809d840f12bb25",
       "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.redact.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.update.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "c9daacf0eca1e5a623917506a41b9872d6c1e1d8e63008b3e2035c672879c2c5",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.customers.update.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/.react-router/types/app/routes/+types/webhooks.fulfillments.create.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "790ec2c53682848bef69544510d62c8096150f0e0efd865bfb010aab46c2c673",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.fulfillments.create.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/.react-router/types/app/routes/+types/webhooks.inventory_levels.update.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "ceba7d4ee4f954a9494aab924b1b3cc5c7be4fae7fdb2078d47246dec825239a",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.inventory_levels.update.ts",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/.react-router/types/app/routes/+types/webhooks.orders.create.ts",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "50f633fbdb771ebce575a6165dd6b1c989a4862e60215ae22d9ead3958afb3ac",
+      "source": "apps/admin/.react-router/types/app/routes/+types/webhooks.orders.create.ts",
       "verified": false
     },
     {
@@ -725,6 +837,14 @@
       "verified": false
     },
     {
+      "id": "apps/admin/app/routes/api.agents.worker.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "b00ce06b7d3097d2351103002b954687b91c72bc21ac556db3fadec8f4eddebb",
+      "source": "apps/admin/app/routes/api.agents.worker.tsx",
+      "verified": false
+    },
+    {
       "id": "apps/admin/app/routes/api.email-agent-premium.event.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
@@ -752,15 +872,31 @@
       "id": "apps/admin/app/routes/api.email-automation.event.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "5b4fde75d764a4e8fea3559032745ab56c163d950b77124e7bd55c26389196c1",
+      "sha256": "f784435e1b09d3cacfc0fb896ea041ffb8196c6c59137716d9e5768eae284a94",
       "source": "apps/admin/app/routes/api.email-automation.event.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/api.email-automation.notify-me.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "38b1ef707503199ac6d329c57688921c551ba2cf8f72ad3ee4679c3742b4059d",
+      "source": "apps/admin/app/routes/api.email-automation.notify-me.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/api.email-automation.product-view.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "ff76df17c492462edfe56364f5ef0aa64b83fc25f11e6db9d1af8ffd61a009b8",
+      "source": "apps/admin/app/routes/api.email-automation.product-view.tsx",
       "verified": false
     },
     {
       "id": "apps/admin/app/routes/api.email-automation.receipts.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "a53f12d09ae30f1c622621bb9e886a46f1d2c24889e4fd8112b26c9ce5af45c2",
+      "sha256": "263724c4e312bc3e3efcc3eb259020d5033523843c76072399b05a0cf51556ea",
       "source": "apps/admin/app/routes/api.email-automation.receipts.tsx",
       "verified": false
     },
@@ -768,7 +904,7 @@
       "id": "apps/admin/app/routes/api.email-automation.worker.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "12f6122772500e44492083a3d1f0945b6f47f0d0682e3af69ab664c4d2f26f07",
+      "sha256": "a8f98fced57be820d6291073e551b72574ccfc5d4ba14b09a2774012a53a75ba",
       "source": "apps/admin/app/routes/api.email-automation.worker.tsx",
       "verified": false
     },
@@ -784,7 +920,7 @@
       "id": "apps/admin/app/routes/api.marketing-link.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "3ab43bfed8c4b4aa049bff7d4e752e2e3876afddc8c6a8792613fd3015691256",
+      "sha256": "2d6092ee3487456f47a3559390b24389819035d3c3b241a659b0d740b3a555ed",
       "source": "apps/admin/app/routes/api.marketing-link.tsx",
       "verified": false
     },
@@ -800,7 +936,7 @@
       "id": "apps/admin/app/routes/api.pinterest-agent.snapshot.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "74f1b65674e6c345f9beb782b4874f9bbf1b6800631e283c22a4efb87e5c7063",
+      "sha256": "afa273cac127eefa42f24cf1b1481d79984efb632be382150c3db4a0271c70c2",
       "source": "apps/admin/app/routes/api.pinterest-agent.snapshot.tsx",
       "verified": false
     },
@@ -816,7 +952,7 @@
       "id": "apps/admin/app/routes/api.whatsapp-worker.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "ce20ba18b691bdaa0c238f7d292abb5774720415540bb4c612f4fe53d2edae9e",
+      "sha256": "9498d16dd451dcced7cdf516db6e1873e6d38c1f3f15446faf94f318ad4806df",
       "source": "apps/admin/app/routes/api.whatsapp-worker.tsx",
       "verified": false
     },
@@ -824,7 +960,7 @@
       "id": "apps/admin/app/routes/api.whatsapp.$shop.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "bd9416cb533980763d3ea93a11809fb6f8eb3f3d2b313bb18ec66238e5b55a1e",
+      "sha256": "dc22f7283543111b9f34f269595d78f90dc593009596682400be7e1a20aa4b86",
       "source": "apps/admin/app/routes/api.whatsapp.$shop.tsx",
       "verified": false
     },
@@ -842,6 +978,22 @@
       "route_literals": [],
       "sha256": "616a49c8b248d5969f610ed1e96f86ae3c92bda3beaaf8eb42f733cc1ba44158",
       "source": "apps/admin/app/routes/app.additional.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/app.agent-packages.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "eb06ccc4d5512e4646afd63a41037de98f6e16938917b78f57ecc5bd0626a56c",
+      "source": "apps/admin/app/routes/app.agent-packages.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/app.agents.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "adad1a4a81651bbc1fcee97e4d9ae073827084e3692f1f00dad4cd51e541fe04",
+      "source": "apps/admin/app/routes/app.agents.tsx",
       "verified": false
     },
     {
@@ -880,7 +1032,7 @@
       "id": "apps/admin/app/routes/app.pinterest-agent-premium.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "62847bcddfcfb139b79093443fa978fa974e232d53f39612627cdc3c30fce025",
+      "sha256": "94fe5c827b67613bed43f9ae4186b44461924568c59c874fd9d5dd653dad9517",
       "source": "apps/admin/app/routes/app.pinterest-agent-premium.tsx",
       "verified": false
     },
@@ -888,7 +1040,7 @@
       "id": "apps/admin/app/routes/app.pinterest-agent.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "c18b37dd3e3c005220d058862e86b14e6d746872a1d41f65a3db0c65c8bc0f83",
+      "sha256": "e3fc688f1db295b9e5898db010e3e718bee18fc3b90e9753c40f5df77e2eef64",
       "source": "apps/admin/app/routes/app.pinterest-agent.tsx",
       "verified": false
     },
@@ -901,6 +1053,14 @@
       "verified": false
     },
     {
+      "id": "apps/admin/app/routes/app.privacy-exports.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "02a8246bad5b67b8e92b8ffa5f4bfcc691bf0cbc668ebae9806835a5aca89909",
+      "source": "apps/admin/app/routes/app.privacy-exports.tsx",
+      "verified": false
+    },
+    {
       "id": "apps/admin/app/routes/app.settings.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
@@ -909,10 +1069,18 @@
       "verified": false
     },
     {
+      "id": "apps/admin/app/routes/app.setup.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "de3e4b67f5b3ea0a49f6cce100ad9057858f2d1af1127b52de8013b0e0532fea",
+      "source": "apps/admin/app/routes/app.setup.tsx",
+      "verified": false
+    },
+    {
       "id": "apps/admin/app/routes/app.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "c804bc13e766c85ab7fe23c2d798104c402252155d4a029b9521f4ad9bb48d15",
+      "sha256": "645be322b6d6dc86d75c7dfca1a44770bc26a11d0451c08944b78d822b0e5502",
       "source": "apps/admin/app/routes/app.tsx",
       "verified": false
     },
@@ -920,8 +1088,16 @@
       "id": "apps/admin/app/routes/app.whatsapp-export.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "e412a85c7eb9a20f97921d60d599f4805cbef19d457433e543378cf38a97e6ac",
+      "sha256": "caef2fa3187c6bea1c69ae6fcc95578ee9a529f404b17d21a4c3220096a75177",
       "source": "apps/admin/app/routes/app.whatsapp-export.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/app.whatsapp-inbox.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "60ac8a999d8a240e98e6edade6e7b7e06d0bc0a9849e9c65f57231d05121a67f",
+      "source": "apps/admin/app/routes/app.whatsapp-inbox.tsx",
       "verified": false
     },
     {
@@ -965,6 +1141,14 @@
       "verified": false
     },
     {
+      "id": "apps/admin/app/routes/pinterest.oauth.callback.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "5553375c8e993d2730ad76f964f8349726b2840e160cdfd1d154a259033ef892",
+      "source": "apps/admin/app/routes/pinterest.oauth.callback.tsx",
+      "verified": false
+    },
+    {
       "id": "apps/admin/app/routes/webhooks.app.scopes_update.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
@@ -976,15 +1160,23 @@
       "id": "apps/admin/app/routes/webhooks.app.uninstalled.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "801d0e7d4fbb4a5e6257b4b7bb580c74f314e26e230f1c56150ff50f08aa4eb1",
+      "sha256": "6af8b2207e0b162c3766b8a48892e79b5cd5c4ceef2179c93e8a014143fe5522",
       "source": "apps/admin/app/routes/webhooks.app.uninstalled.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/webhooks.customers.create.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "28fb5c5995105a153f81e0b4085fde31ab5077663840c1b39115623dde26f7cc",
+      "source": "apps/admin/app/routes/webhooks.customers.create.tsx",
       "verified": false
     },
     {
       "id": "apps/admin/app/routes/webhooks.customers.data_request.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "18d6cbabc01c09e3a7c8bf5a4ec8808a2e0bf80b52054550e7060365132c18bd",
+      "sha256": "792e664d5a078ad13a06094675666b113fd52a3ce236b0934fe91e18397f3578",
       "source": "apps/admin/app/routes/webhooks.customers.data_request.tsx",
       "verified": false
     },
@@ -992,15 +1184,47 @@
       "id": "apps/admin/app/routes/webhooks.customers.redact.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "8d8399a073caacd17d43644c7b4d55ea611ba27bcbdcd28f5c68da7e698fd77d",
+      "sha256": "26221de62e9a246befa65002bf56969996033edfb73fe03bc82e78b0eea12b53",
       "source": "apps/admin/app/routes/webhooks.customers.redact.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/webhooks.customers.update.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "092c53f9b17ff92e6ad98286301ecc66020e0645434b8b54d466ec8dbb2d73db",
+      "source": "apps/admin/app/routes/webhooks.customers.update.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/webhooks.fulfillments.create.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "d15d4d9ccfc3dfafb5cdc6599f518fcb5a2508082d37791f471cfaee3418a991",
+      "source": "apps/admin/app/routes/webhooks.fulfillments.create.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/webhooks.inventory_levels.update.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "467c690ccdaf7283ae2c3477d0c0958164c08c04fc996b37a709f3d75e15a27c",
+      "source": "apps/admin/app/routes/webhooks.inventory_levels.update.tsx",
+      "verified": false
+    },
+    {
+      "id": "apps/admin/app/routes/webhooks.orders.create.tsx",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "d1f20eb87a4f349406902a663b568a8dc6c57283d920d499b50f3ff37590cd21",
+      "source": "apps/admin/app/routes/webhooks.orders.create.tsx",
       "verified": false
     },
     {
       "id": "apps/admin/app/routes/webhooks.products.update.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "113e7e83908bf75c94792d8132378867b064f93ce66944c974d43bcfe5c90f11",
+      "sha256": "ad79929faa1bd868bc6ea2108c7aa3641c6dbddfba8fbaa00441e846ebadce5c",
       "source": "apps/admin/app/routes/webhooks.products.update.tsx",
       "verified": false
     },
@@ -1008,7 +1232,7 @@
       "id": "apps/admin/app/routes/webhooks.shop.redact.tsx",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "1eb63b8760354061c13e7fd126563fb141f04a452dc71df9a62693976f7aa41f",
+      "sha256": "bcef0de082a985df53592bb9bf39bbed7613d36b1c8e5e4b4e82748db487e257",
       "source": "apps/admin/app/routes/webhooks.shop.redact.tsx",
       "verified": false
     },
@@ -1222,5 +1446,5 @@
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "bf304251a405944767408cf9a7f3f7395cb8b0ea78f080b13cbe354365f6dcca"
+  "source_fingerprint": "a81c72f371051a034e0e62c32f5538abc450abee7c985e98f54fe90978bd8631"
 }

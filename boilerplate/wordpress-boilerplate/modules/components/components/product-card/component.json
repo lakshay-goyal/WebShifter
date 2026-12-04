@@ -77,6 +77,13 @@
       "default": "cart",
       "control": "icon",
       "description": "Trusted icon name passed to the primary button."
+    },
+    {
+      "name": "eager",
+      "label": "Load image eagerly",
+      "type": "boolean",
+      "default": false,
+      "description": "Eager loading and high fetch priority for the first cards of a collection page. Every other card loads lazily."
     }
   ],
   "slots": {
@@ -114,6 +121,12 @@
       "type": "integer",
       "default": 0,
       "description": "Media Library attachment for the product image. When set, wp_get_attachment_image() renders it with srcset and sizes; imageSrc stays the fallback."
+    },
+    "hoverImageId": {
+      "label": "Hover image attachment ID",
+      "type": "integer",
+      "default": 0,
+      "description": "Optional second Media Library image (usually the first gallery image). It loads lazily, has an empty alt and fades in on hover; reduced-motion users get no fade."
     },
     "badgeLabel": {
       "label": "Badge label",

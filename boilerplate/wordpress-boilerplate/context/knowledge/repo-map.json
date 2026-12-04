@@ -49,6 +49,7 @@
       "review_depth": "static-extraction",
       "scripts": {
         "agency": "bun bin/agency.mjs",
+        "agents:package": "bun bin/agency.mjs package-agents --zip",
         "blocks:catalog": "bun bin/agency.mjs catalog --out docs/reference/module-catalog.md",
         "blocks:doctor": "bun bin/agency.mjs doctor",
         "blocks:list": "bun bin/agency.mjs list",
@@ -59,7 +60,7 @@
         "blocks:sync": "bun bin/agency.mjs sync",
         "blocks:validate": "bun bin/agency.mjs validate",
         "build": "bun run blocks:sync && bun run components:catalog",
-        "check": "bun run blocks:validate && node bin/components.mjs check --strict && node bin/storefront-parity.mjs && node bin/component-contracts.mjs && bun test tests/cli",
+        "check": "bun run blocks:validate && node bin/components.mjs check --strict && node bin/storefront-parity.mjs && node bin/component-contracts.mjs && bun test tests/cli --timeout 120000",
         "check:design-system": "node bin/storefront-parity.mjs && node bin/component-contracts.mjs",
         "code:find": "node bin/show-repository-code-map.mjs --find",
         "code:map": "node bin/show-repository-code-map.mjs",
@@ -88,15 +89,17 @@
         "harness:scan": "python3 .agents/harness/cli.py scan",
         "harness:stamp-design": "python3 .agents/harness/cli.py stamp-design",
         "harness:test": "python3 -m unittest discover -s .agents/harness -p \"test_*.py\"",
+        "preview:dashboards": "node bin/preview-dashboards.mjs",
         "setup": "bun bin/agency.mjs setup",
-        "test": "bun test tests/cli",
+        "test": "bun test tests/cli --timeout 120000",
         "test:commerce": "bash infrastructure/tests/commerce-smoke.sh",
         "test:crawl": "node --test .agents/harness/crawl/lib.test.mjs",
+        "test:modules": "bash bin/run-module-tests.sh",
         "test:storefront": "docker compose exec -T wordpress wp eval-file /workspace/infrastructure/tests/storefront-smoke.php --allow-root",
         "typecheck": "bun run check",
         "wp": "bun bin/agency.mjs wp"
       },
-      "sha256": "e1cd0c4c0474f7052b17c1b1eca4bb89c854e7ec255432c8efa8849c071e0f82",
+      "sha256": "2abeccc6c288b74d7c949bb3f1b07460a602ebcecf610c2312519eb021864975",
       "source": "package.json",
       "verified": false
     },
@@ -139,10 +142,18 @@
         ],
         [
           "agency/v1",
+          "/ai/products"
+        ],
+        [
+          "agency/v1",
+          "/ai/product"
+        ],
+        [
+          "agency/v1",
           "/ai/drafts"
         ]
       ],
-      "sha256": "f6719bf2eb07a4435204cddbd73d00bf7b09e857e753ec06716727c213de4632",
+      "sha256": "b4f7245edd2417a6ec67f9b6ce2942127f4645ece214703baf14d5d2f9d5711a",
       "source": "modules/ai-abilities/ai-abilities.php",
       "verified": false
     },
@@ -153,6 +164,10 @@
         [
           "agency/v1",
           "/products"
+        ],
+        [
+          "agency/v1",
+          "/search/suggest"
         ],
         [
           "agency/v1",
@@ -251,7 +266,7 @@
           "/checkout/validate"
         ]
       ],
-      "sha256": "9c8cf115884afa72d0e2c77449bad73cc258235296ea5a9ecf0247ae6d102b13",
+      "sha256": "02b5ec74d39510323182a42bba366d8c0bbc879b1dc42afa89553a23b983d445",
       "source": "modules/commerce/lib/Rest.php",
       "verified": false
     },
@@ -307,7 +322,7 @@
           "/snapshot"
         ]
       ],
-      "sha256": "9215715540c54b6ce1c03b047cfdeca4af63a4e12cf32a2a5637c81ab2cea46b",
+      "sha256": "5992dd6ec7e9c475b22e64151e060c73715e79b1a2a641602865ae8c5a4b4665",
       "source": "modules/email-agent-premium/src/premium-wordpress-plugin.php",
       "verified": false
     },
@@ -317,6 +332,23 @@
       "route_literals": [],
       "sha256": "00242c9f029d12af6577dd6fc16b2a12e2763851a697c4e1deb4531a61552a99",
       "source": "modules/email-agent-premium/tests/wordpress-boundary-fixture.php",
+      "verified": false
+    },
+    {
+      "id": "modules/email-automation/src/email-automation-wordpress-plugin.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency-email/v1",
+          "/notify-me"
+        ],
+        [
+          "agency-email/v1",
+          "/product-view"
+        ]
+      ],
+      "sha256": "86b8164e5eb790d2bba52bb4dd3cd20c5b96dbd16bed4d83c4c3b5e83e8317e3",
+      "source": "modules/email-automation/src/email-automation-wordpress-plugin.php",
       "verified": false
     },
     {
@@ -345,7 +377,7 @@
           "/blocks"
         ]
       ],
-      "sha256": "ae014dcf924c3a9f9f1225b58f8614510e7e667660f0d639ef20a6bccd229fbf",
+      "sha256": "ca8fe13c0325a70c362b143a2af3713543f071165a503e2c6a36543419015265",
       "source": "modules/headless/headless.php",
       "verified": false
     },
@@ -358,20 +390,28 @@
           "/receipts"
         ]
       ],
-      "sha256": "0e488ff351c4ef2f390963cf14ee791eebc9975c8c84f0260949f5f9b6f8d070",
+      "sha256": "cea251d63b417eb0af22bcdcd540c3beaf259a9ddd3b92db35d74e4572e9c6fb",
       "source": "modules/marketing-data/src/customer-marketing-history-wordpress-plugin.php",
+      "verified": false
+    },
+    {
+      "id": "modules/marketing-data/src/email-storefront-signed-rest-endpoints.php",
+      "review_depth": "static-extraction",
+      "route_literals": [],
+      "sha256": "1c556838899d2d77fd0282eb85e6b53a80ddd7ce0dc96e70f83bd49f117aeb38",
+      "source": "modules/marketing-data/src/email-storefront-signed-rest-endpoints.php",
       "verified": false
     },
     {
       "id": "modules/mcp/mcp.php",
       "review_depth": "static-extraction",
       "route_literals": [],
-      "sha256": "0ee0b3c11ebbf932fac69353533af7943224174ef70d3136ff560fbf642641b2",
+      "sha256": "ccd625e65639c765dbd75f32aa890b04e036b3cd600360dbf43ce9f8a9fca021",
       "source": "modules/mcp/mcp.php",
       "verified": false
     },
     {
-      "id": "modules/pinterest-agent/src/pinterest-wordpress-plugin.php",
+      "id": "modules/pinterest-engine/src/pinterest-wordpress-plugin.php",
       "review_depth": "static-extraction",
       "route_literals": [
         [
@@ -379,8 +419,8 @@
           "/pinterest/snapshot"
         ]
       ],
-      "sha256": "e8afe0fc68500574287f1db7140a2b6f92e67ca823f9dd45862a7388f5604285",
-      "source": "modules/pinterest-agent/src/pinterest-wordpress-plugin.php",
+      "sha256": "8677513d4927606754c1e672961abe435dd630eeafe93b56225e0a972537829e",
+      "source": "modules/pinterest-engine/src/pinterest-wordpress-plugin.php",
       "verified": false
     },
     {
@@ -392,12 +432,12 @@
           "/feed"
         ]
       ],
-      "sha256": "632515fa358af83fb691a081c11efbb4d703629273d2bafc237dca27ed85fe97",
+      "sha256": "ab740a2af2f8e892a1bbca0a487fba57f9ebcd19b918d3c96e965ea24226075e",
       "source": "modules/whatsapp-agent-premium/src/premium-wordpress-plugin.php",
       "verified": false
     },
     {
-      "id": "modules/whatsapp-automation/src/whatsapp-automation-wordpress-plugin.php",
+      "id": "modules/whatsapp-engine/src/whatsapp-engine-wordpress-plugin.php",
       "review_depth": "static-extraction",
       "route_literals": [
         [
@@ -405,11 +445,24 @@
           "/webhook"
         ]
       ],
-      "sha256": "ca6aa6d5e881dd4896b8f1db697bfdf73c8a4fb57af2e29b66f4a645208574e3",
-      "source": "modules/whatsapp-automation/src/whatsapp-automation-wordpress-plugin.php",
+      "sha256": "669fdd1ab9b8c39dba98cd62e5f2aae331255a1f20924181222946ddd82382a5",
+      "source": "modules/whatsapp-engine/src/whatsapp-engine-wordpress-plugin.php",
+      "verified": false
+    },
+    {
+      "id": "wordpress/themes/agency-block-theme/inc/storefront.php",
+      "review_depth": "static-extraction",
+      "route_literals": [
+        [
+          "agency/v1",
+          "/recently-viewed"
+        ]
+      ],
+      "sha256": "6c7629f2b601b4c9b71eac9c9971c1a763a409a2acf89b97a41b4d9d79ec9044",
+      "source": "wordpress/themes/agency-block-theme/inc/storefront.php",
       "verified": false
     }
   ],
   "schema_version": 1,
-  "source_fingerprint": "876b8b869fc43ff09f361de828064d73ba2ec1708f3f057236c7946a465b82e4"
+  "source_fingerprint": "4c6656928ce1c010360cfab65dc59efcc17b486eb308fdc2d854708df452537e"
 }

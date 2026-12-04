@@ -39,7 +39,8 @@ if ($commerce) {
     WC_Install::create_pages(); // Official Cart/Checkout blocks and account endpoint setup.
     foreach (['collections' => ['Collections','collection-grid'], 'wishlist' => ['Wishlist','wishlist'], 'search' => ['Search','catalog'], 'sections' => ['Sections','gallery'], 'design-system' => ['Design System','design-system']] as $slug => [$title,$section]) {
         $id = agency_seed_page($slug, $title, '<!-- wp:agency-storefront/' . $section . ' /-->', $legacy);
-        if (!get_post_meta($id, '_wp_page_template', true)) { update_post_meta($id, '_wp_page_template', 'page-full-width'); }
+        // Collections gets its own template (the collections-index pattern); the rest use full width.
+        if (!get_post_meta($id, '_wp_page_template', true)) { update_post_meta($id, '_wp_page_template', $slug === 'collections' ? 'page-collections' : 'page-full-width'); }
     }
     update_option('page_for_posts', 0);
     $pages = ['cart' => 'cart', 'checkout' => 'checkout', 'myaccount' => 'my-account', 'shop' => 'shop'];

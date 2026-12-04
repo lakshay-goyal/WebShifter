@@ -251,6 +251,48 @@ namespace {
         $plugin->processScheduledEmailSequenceStep($job);
         check(!$sent, 'package replacement invalidates queued work');
         check(EmailWorkflowPackageValidator::parseEmailSequenceDelayInSeconds('PT1H') === 3600 && EmailWorkflowPackageValidator::parseEmailSequenceDelayInSeconds('P31D') === 0, 'bounds workflow delays');
+
+        // Tier-neutral verified events: native sources are captured directly above, signed storefront events enroll here.
+        $workflow['name'] = 'welcome';
+        $write($workflow);
+        $plugin = new EmailAutomationWordPressPlugin(new \Agency\Modules\MarketingData\EmailMessageHistoryLedger(new \MarketingTestStore()));
+        $before = count($scheduled);
+        foreach (['woocommerce', 'email-automation', 'custom-hook'] as $source) {
+            $plugin->enrollFromVerifiedMarketingEvent('customer.login', 1, 'customer:1-' . $source, [], ['source' => $source]);
+        }
+        check(count($scheduled) === $before, 'verified events from native sources are not enrolled a second time');
+        $plugin->enrollFromVerifiedMarketingEvent('customer.login', 1, 'customer:1-signed', [], ['source' => 'signed-rest']);
+        check(count($scheduled) === $before + 1 && end($scheduled)['job']['subject'] === 'customer:1-signed', 'a signed storefront event enrolls native sequences');
+
+        // Owner suppression cancels the customer's pending steps (WP-Cron path).
+        if (!function_exists('_get_cron_array')) {
+            function _get_cron_array()
+            {
+                $cron = [];
+                foreach ($GLOBALS['scheduled'] as $i => $s) {
+                    $cron[$s['when']][$s['hook']]['k' . $i] = ['args' => $s['args']];
+                }
+                return $cron;
+            }
+            function wp_unschedule_event($when, $hook, $args)
+            {
+                foreach ($GLOBALS['scheduled'] as $i => $s) {
+                    if ($s['when'] === $when && $s['hook'] === $hook && $s['args'] === $args) {
+                        unset($GLOBALS['scheduled'][$i]);
+                        return true;
+                    }
+                }
+                return false;
+            }
+            function wp_clear_scheduled_hook($hook, $args = [])
+            {
+                return 0;
+            }
+        }
+        $scheduled[] = ['when' => 1, 'job' => ['user' => 2, 'workflow' => 'welcome'], 'hook' => \Agency\Modules\EmailAutomation\EmailSequenceJobQueue::JOB, 'args' => [['user' => 2, 'workflow' => 'welcome']]];
+        $mine = count(array_filter($scheduled, fn ($s) => $s['hook'] === \Agency\Modules\EmailAutomation\EmailSequenceJobQueue::JOB && ($s['job']['user'] ?? 0) === 1 && empty($s['job']['guest'])));
+        check($mine > 0 && $plugin->cancelPendingStepsForSuppressedCustomer(1, 'owner') === $mine, 'suppression cancels every pending step of that customer');
+        check(count(array_filter($scheduled, fn ($s) => ($s['job']['user'] ?? 0) === 1 && $s['hook'] === \Agency\Modules\EmailAutomation\EmailSequenceJobQueue::JOB)) === 0 && count(array_filter($scheduled, fn ($s) => ($s['job']['user'] ?? 0) === 2)) === 1, 'other customers keep their pending steps');
     } finally {
         foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST) as $p) {
             $p->isDir() ? rmdir($p->getPathname()) : unlink($p->getPathname());

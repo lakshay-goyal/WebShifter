@@ -12,8 +12,17 @@ set_error_handler(static function (int $severity, string $message, string $file,
     throw new ErrorException($message, 0, $severity, $file, $line);
 });
 
+// Media-led components render nothing on the front end without real media (layered-media has no
+// product layer and no placeholder outside the editor), so the smokes give them the bundled sample.
+$agencySmokeMedia = static function (string $id, array $args): array {
+    if ($id === 'layered-media' && (int) ($args['productId'] ?? 0) <= 0 && trim((string) ($args['productSrc'] ?? '')) === '' && defined('AGENCY_COMPONENTS_URL')) {
+        $args['productSrc'] = rtrim(AGENCY_COMPONENTS_URL, '/') . '/assets/product-placeholder.svg';
+        $args['productAlt'] = $args['productAlt'] ?? 'Sample product';
+    }
+    return $args;
+};
 foreach (Registry::all() as $id => $manifest) {
-    $base = array_replace(Registry::defaults($manifest), $manifest['examples'][0] ?? []);
+    $base = $agencySmokeMedia($id, array_replace(Registry::defaults($manifest), $manifest['examples'][0] ?? []));
     $cases = ['default' => $base];
     foreach ($manifest['examples'] as $index => $example) {
         $cases['example-' . $index] = array_replace($base, $example);

@@ -50,11 +50,31 @@ settings and logging.
 - `add_preconnect` accepts absolute URLs. Each entry is sanitised with
   `esc_url_raw()` and added to both the `preconnect` and `dns-prefetch` resource
   hint lists. Relative URLs are ignored.
-- Anonymous GET HTML receives `Cache-Control: public, max-age=600,
-  s-maxage=600, stale-while-revalidate=60`. Logged-in requests, WooCommerce
-  cart/checkout/account pages, previews, 404s, search, feeds and trackbacks
-  receive `no-store`. If a full-page cache plugin is active, make sure its
-  cookie rules are at least as strict as these headers.
+- Anonymous GET and HEAD HTML receives `Cache-Control: public, max-age=600,
+  s-maxage=600, stale-while-revalidate=60` plus `Vary: Cookie`. Product search
+  (`?s=…&post_type=product`) gets the short Shopify/Hydrogen strategy:
+  `public, max-age=1, stale-while-revalidate=9`. Other site search stays
+  `no-store`.
+- These requests always get `no-store`, matching the Shopify storefront policy
+  (`apps/storefront/app/lib/cache-policy.ts`):
+  - logged-in visitors and WooCommerce cart, checkout and account pages;
+  - a `woocommerce_items_in_cart`, `woocommerce_cart_hash`,
+    `wp_woocommerce_session_*`, `wordpress_logged_in_*`, `wp-postpass_*` or
+    `comment_author_*` cookie;
+  - an `add-to-cart`, `wc-ajax`, `remove_item`, `undo_item`, `removed_item`,
+    `order_again`, `apply_coupon` or `remove_coupon` query argument;
+  - an `Authorization` header;
+  - a response that sets a cookie (checked when headers are sent and again
+    after every `template_redirect` handler);
+  - previews, 404s, feeds, trackbacks and password-protected posts.
+- Product pages are `no-store` while commerce recently-viewed tracking is on,
+  because it sets the `woocommerce_recently_viewed` cookie on every view.
+- The decision lives in `src/cache-policy.php` (`CachePolicy::decide()`), a pure
+  function with no WordPress calls. Change the final value with the
+  `agency_performance_cache_control` filter. Test it with
+  `php modules/performance/tests/cache-policy-tests.php`.
+- If a full-page cache plugin is active, make sure its cookie rules are at
+  least as strict as these headers.
 - `disable_woocommerce_blocks_css` never runs on cart, checkout or account
   pages. It is opt-in because removing block styles without theme replacements
   can break WooCommerce layouts.

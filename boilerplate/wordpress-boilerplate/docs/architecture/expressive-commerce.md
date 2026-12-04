@@ -113,6 +113,44 @@ maintaining separate happy-path markup:
   are registered native dynamic sections. Their caller-authored attributes do
   not imply a live review, selling plan or form integration.
 
+### Merchant-arranged product and collection pages
+
+Shopify stores product and collection page layouts as module lists
+(`commerce-core/src/product-layout.ts`, `collection-layout.ts`). WordPress does
+the same job in the Site Editor: each module is its own block or pattern, so a
+merchant drags them into a new order and saves the template.
+
+- Product page: `single-product.html` puts `product-gallery` in the media column
+  and `product-summary`, `product-excerpt`, `product-purchase` and
+  `product-description` in the info column. `product-dimensions` and
+  `product-specs` are optional blocks. `product-details` still renders the old
+  fixed order for templates that use it.
+- `product-gallery` has `galleryStyle`: `slider` (default, native Woo slider and
+  lightbox), `grid`, `stack` or `single`. The other three keep Woo's `.images`
+  markup, so variation image swaps still work.
+- `product-purchase` has `swatches`: `auto` draws colour circles for colour
+  attributes (term meta `agency_swatch`, `swatch_color` or `color`, else a CSS
+  colour name); `pill` keeps text pills.
+- Patterns built from core blocks: room scene (`core/cover`), lookbook
+  (`core/gallery`), bulk quote (group + buttons), collection story and
+  collection lookbook. Alternative product templates `product-layout-editorial`
+  and `product-layout-showroom` are listed in `theme.json` `customTemplates`.
+  They are deliberately not named `single-product-<name>`: WordPress would apply
+  such a file to the product whose slug is `<name>`, so a merchant picks them per
+  product in the editor instead.
+- Collection pages: breadcrumbs → `collection-header` (`split`, `banner` or
+  `display`, using the category description and thumbnail with the
+  display-heading and layered-media primitives) → `catalog` (`showTitle`,
+  `columns`, `cardTone`, `filters`). The first three cards load eagerly with
+  high fetch priority; product cards fade in the first gallery image on hover,
+  with no fade for reduced motion.
+- `/collections` uses `page-collections.html` (pattern `collections-index`)
+  when the page has no other template assigned.
+
+`bin/storefront-parity.mjs` maps every Shopify module type in `pageModules` to
+one of these blocks or patterns. With the Shopify path it also fails when
+Shopify adds a module type that has no WordPress counterpart.
+
 Dynamic block attributes persist per page/template. Global brand settings stay in
 canonical composition/theme defaults plus native Global Styles. Do not duplicate
 section content as global options or move durable business behavior into theme

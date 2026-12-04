@@ -40,6 +40,20 @@ final class Rest
             'args' => self::catalogueArgs(),
         ]);
 
+        register_rest_route('agency/v1', '/search/suggest', [
+            'methods' => \WP_REST_Server::READABLE,
+            'callback' => [self::class, 'searchSuggest'],
+            'permission_callback' => [Permission::class, 'publicRead'],
+            'args' => [
+                'q' => [
+                    'type' => 'string',
+                    'required' => true,
+                    'maxLength' => 500,
+                    'sanitize_callback' => static fn ($value): string => Search::suggestTerm(is_string($value) ? $value : ''),
+                ],
+            ],
+        ]);
+
         register_rest_route('agency/v1', '/products/filters', [
             'methods' => \WP_REST_Server::READABLE,
             'callback' => [self::class, 'productFilters'],
@@ -308,6 +322,16 @@ final class Rest
         $query = self::catalogueRequest($request);
 
         return self::respond(ProductRepository::query($query));
+    }
+
+    /** Search-as-you-type: a few products and categories for the header search. */
+    public static function searchSuggest(\WP_REST_Request $request): \WP_REST_Response|\WP_Error
+    {
+        $response = new \WP_REST_Response(Search::suggest((string) $request->get_param('q')), 200);
+        // Public catalogue data only; let browsers and CDNs absorb repeat keystrokes.
+        $response->header('Cache-Control', 'public, max-age=60, stale-while-revalidate=240');
+
+        return $response;
     }
 
     public static function product(\WP_REST_Request $request): \WP_REST_Response|\WP_Error

@@ -470,6 +470,20 @@ final class PinterestAdminDashboard
                 ) .
                 '</textarea><p><button class="button button-primary">Save evidence</button></p></form>';
         }
+        if (current_user_can("manage_options")) {
+            $this->renderEraseAllData($profile);
+        }
         echo "</div>";
+    }
+    /** Administrator-only: erase every Pinterest setting and record on this site after a typed confirmation. */
+    public function renderEraseAllData(string $profile): void
+    {
+        echo '<h2>Erase all Pinterest data</h2><details><summary>Remove every Pinterest setting and saved record from this site</summary><p>This deletes Pinterest settings, saved verification evidence, the catalog preview and the cached dashboard for this site, and stops the scheduled review. Pins already on Pinterest stay there. Connection secrets in Agents → Setup are kept. This cannot be undone.</p>';
+        $this->form($profile, "erase-all-data");
+        echo '<p><label>Type <code>' .
+            esc_html(PinterestStoreDataErasure::CONFIRMATION) .
+            '</code> to confirm <input name="confirmation" required autocomplete="off" pattern="' .
+            esc_attr(preg_quote(PinterestStoreDataErasure::CONFIRMATION, "/")) .
+            '"></label></p><button class="button button-link-delete">Erase all Pinterest data</button></form></details>';
     }
 }

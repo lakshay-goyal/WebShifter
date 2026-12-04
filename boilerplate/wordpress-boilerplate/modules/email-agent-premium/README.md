@@ -2,7 +2,8 @@
 
 Optional selectable module `email-agent-premium` implements the requested
 `email_agent_premium` integration. It connects this WordPress/WooCommerce site to
-the hosted Python service and adds **Tools → Email Agent Premium**. See
+the hosted Python service and adds **Agency Agents → Email Agent Premium** (Tools → Email Agent Premium when
+`agency-agents` is not loaded; the old Tools URL redirects). See
 [the connection guide](../../docs/email-agent-premium.md). It is `tier: premium`: it requires
 `marketing-data` (consent, suppression and cart/checkout activity through `EmailCustomerSignals`)
 and conflicts with the one-time `email-automation` module.
@@ -24,6 +25,14 @@ does not enable a provider or live delivery. Source classes separate connection/
 HTTP, state storage, Woo/ledger projection, feedback/jobs, permission-checked
 commands, dashboard presentation and the WordPress hook factory. Business behavior
 lives in this module, not the theme or generated loader.
+
+The page is split into tasks: Reports, Journeys & drafts, Audience, Experiments, Settings and Privacy (`?tab=`).
+**New campaign draft** is a guided form (`draft-simple`): campaign kind, objective, consented and non-suppressed
+customers and available products from the last audience refresh. The audience is cached for one hour in the
+non-autoloaded option `agency_email_agent_premium_audience_v1` (ids, first names, product titles) and cleared by any
+premium or WordPress privacy erasure. `PremiumCommandController::guidedDraft()` accepts at most 1000 ids, only existing WordPress user ids
+that are not suppressed or withdrawn locally, and existing WooCommerce product or variation ids, then sends the
+ordinary `draft` command. The raw JSON brief stays under **Advanced**.
 
 Reports, RFM/recommendations, adaptive journey drafts, campaign preview/approval/
 queue/cancel, experiments, approved calendar facts, sender audits, policy settings

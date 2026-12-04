@@ -116,6 +116,7 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 ## 07-Agents
 
 - [[07-Agents/Abilities and MCP]] — Expose bounded, typed, permissioned operations through a dedicated identity.
+- [[07-Agents/AI Service and Tool Safety]] — Give AI callers bounded abilities, a dedicated least-privilege identity and server-held secrets before claiming agent capability.
 - [[07-Agents/Agent Context Protocol]] — Load the smallest useful reading set and file reusable results back into the wiki.
 
 ## 08-Operations
@@ -132,6 +133,7 @@ Read [[00-Start/Home]] and [[00-Start/Task Router]] first. This catalog lists ev
 
 ## 09-Playbooks
 
+- [[09-Playbooks/Build an Agent or AI Feature]] — Pick abilities, MCP or an Agency Agents channel, then enforce authority, secrets and scheduling in WordPress code.
 - [[09-Playbooks/Build a Gutenberg Block]] — Extend the build-free block service with a complete editor/storage/render contract.
 - [[09-Playbooks/Build a REST Route]] — Ship the route, its access policy, schema, response, and negative tests together.
 - [[09-Playbooks/Build a WordPress UI]] — Generate a theme page/component consistent with tokens, editor behavior, and service ownership.

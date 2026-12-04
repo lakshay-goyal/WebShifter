@@ -14,7 +14,20 @@ Agency Agents → Setup links to this page for WhatsApp and shows connection sta
 
 This is an agency loader module, not a standalone distributable plugin: it requires the declared core runtime helpers. Works without WooCommerce. With WooCommerce, the optional order_status lookup verifies order number plus phone/email (`src/woocommerce-order-status-lookup.php`); other private operations remain unavailable-to-human boundaries. Replies are processed inline after the webhook; WP-Cron is the fallback. Ordinary freeform replies require the active customer-service window. The separate campaign composer accepts current Meta-approved text templates with explicit consent and review, including eligible template sends outside that window.
 
-Checks: module/all-module lint and blocks validation; PHP syntax; tests/whatsapp-workflow-engine-regression-tests.php; tests/whatsapp-conversation-vector-tests.php; tests/whatsapp-runtime-settings-and-adapter-tests.php; isolated integration/browser evidence in docs/whatsapp-verification.md.
+Checks: module/all-module lint and blocks validation; PHP syntax; tests/whatsapp-workflow-engine-regression-tests.php; tests/whatsapp-conversation-vector-tests.php; tests/whatsapp-runtime-settings-and-adapter-tests.php; tests/whatsapp-shopify-parity-scenario-tests.php (Shopify parity: interactive reply history, fail-closed imports, fixture drafts with order lookup, runtime-profile limits and the contract copy check); isolated integration/browser evidence in docs/whatsapp-verification.md.
+
+## Visual editor
+
+The editor in Tools → WhatsApp Support is plain browser JavaScript in `assets/` (no build step). `whatsapp-workflow-map-layout.mjs` lays out the conversation map in columns from the first step. It keeps every route, including retries and fallbacks. Returns and retries are drawn as dashed arrows.
+
+- Zoom with the − / + buttons, **Fit map** or **100%**. Drag the empty canvas to pan.
+- **Focus selected step** dims routes that do not touch the selected step. **Show all paths** shows every route with its label.
+- **Step list** shows the same steps as a keyboard-friendly list. **Map view** switches back.
+- **Business information & global replies** holds the first step, global routes, menu/human/stop commands and company facts.
+- **Test conversation** opens a local preview. No WhatsApp messages are sent.
+- Leaving the page with unsaved edits shows the browser's warning. A successful **Save draft** clears it. Save still posts the draft with its etag, as before.
+
+Checks: `node --test modules/whatsapp-automation/tests/*.test.mjs` (map layout and unsaved-changes tracking).
 
 ## Marketing history integration
 

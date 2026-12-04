@@ -5,6 +5,7 @@
  "settings":{
   "resend_api_key":{"type":"string","default":"","label":"Resend API key","description":"Optional API delivery with correlated engagement events; blank preserves SMTP.","sensitive":true,"env":"AGENCY_MARKETING_DATA_RESEND_API_KEY"},
   "webhook_secret":{"type":"string","default":"","label":"Resend webhook signing secret","description":"Per-site whsec_ secret for signature verification.","sensitive":true,"env":"AGENCY_MARKETING_DATA_WEBHOOK_SECRET"},
+  "bridge_secret":{"type":"string","default":"","label":"Storefront bridge secret","description":"HMAC secret a headless storefront server uses to sign agency-marketing/v1 events, notify-me and product-view requests. Blank turns the signed routes off. Prefer Agency Agents → Setup → Email → Generate bridge secret.","sensitive":true,"env":"AGENCY_MARKETING_DATA_BRIDGE_SECRET"},
   "tracking_state":{"type":"string","default":"unknown","enum":["enabled","disabled","unknown"],"label":"Provider tracking state","description":"Declare enabled only after configuring provider open/click tracking."}
  },"presets":{}
 }

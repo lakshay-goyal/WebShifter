@@ -341,7 +341,7 @@ final class AgentsDashboard
         if ($expired) {
             $rows = array_map(static fn ($j) => [esc_html((string) ($j['workflowId'] ?? '')), esc_html((string) ($j['stepId'] ?? '')), esc_html(function_exists('wp_date') ? (string) wp_date('Y-m-d H:i', (int) ($j['dueAt'] ?? 0)) : '')], $expired);
             echo '<h3>' . esc_html__('Expired jobs', 'agency-agents') . '</h3>' . self::table([__('Workflow', 'agency-agents'), __('Step', 'agency-agents'), __('Was due', 'agency-agents')], $rows, '');
-            echo '<p><a href="' . esc_url(admin_url('tools.php?page=agency-email-marketing')) . '">' . esc_html__('Re-queue them in the email editor', 'agency-agents') . '</a></p>';
+            echo '<p><a href="' . esc_url(admin_url('admin.php?page=agency-email-marketing')) . '">' . esc_html__('Re-queue them in the email editor', 'agency-agents') . '</a></p>';
         }
     }
 

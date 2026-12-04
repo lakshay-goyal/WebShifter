@@ -31,7 +31,7 @@ final class PremiumWordPressPlugin
     public function __construct(private readonly WhatsAppConversationRecordRepository $store, private readonly PremiumStoreEvidenceFeed $feed) {}
     public function registerWordPressHooks(): void
     {
-        add_action('admin_menu', function (): void { add_management_page('WhatsApp Premium', 'WhatsApp Premium', 'manage_options', 'agency-whatsapp-premium', [$this, 'renderAdminDashboard']); });
+        add_action('admin_menu', function (): void { add_submenu_page((string) apply_filters('agency_agents_admin_menu_parent', 'tools.php'), 'WhatsApp Premium', 'WhatsApp Premium', 'manage_options', 'agency-whatsapp-premium', [$this, 'renderAdminDashboard']); }, 20);
         add_action('admin_post_agency_whatsapp_premium', [$this, 'processAuthorizedDashboardAction']);
         // While Premium is enabled it owns marketing outreach; the engine's support-inbox composer defers to it.
         add_filter('agency_whatsapp_marketing_outreach_owner', static fn ($owner) => get_option('agency_whatsapp_premium_enabled', false) ? 'WhatsApp Premium' : $owner);

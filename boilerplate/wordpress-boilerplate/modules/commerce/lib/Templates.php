@@ -164,6 +164,8 @@ final class Templates
             'title' => (string) ($product['name'] ?? ''),
             'imageSrc' => (string) ($product['image']['src'] ?? ''),
             'imageId' => (int) ($product['image']['id'] ?? 0),
+            // First gallery image fades in on hover (Shopify ProductCard parity).
+            'hoverImageId' => self::cardHoverImageId($product),
             'imageAlt' => (string) ($product['image']['alt'] ?? ($product['name'] ?? '')),
             'badgeLabel' => (string) ($badge['label'] ?? ''),
             'badgeTone' => (string) ($badge['tone'] ?? 'sale'),
@@ -197,6 +199,20 @@ final class Templates
         ];
 
         return array_replace($args, $overrides);
+    }
+
+    /** First gallery attachment that differs from the featured image, or 0. */
+    private static function cardHoverImageId(array $product): int
+    {
+        $primary = (int) ($product['image']['id'] ?? 0);
+        foreach ((array) ($product['gallery'] ?? []) as $image) {
+            $id = is_array($image) ? (int) ($image['id'] ?? 0) : 0;
+            if ($id > 0 && $id !== $primary) {
+                return $id;
+            }
+        }
+
+        return 0;
     }
 
     public static function productDetail(int $productId, array $overrides = []): string

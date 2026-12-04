@@ -1,0 +1,98 @@
+/* Agency Agents shared admin styles. Loaded only on agency screens (AgentPluginHub::enqueueStyles). */
+:root {
+  --agency-ink: #20221c;
+  --agency-green: #075c3f;
+  --agency-mint: #9ed9b8;
+  --agency-soft: #edf5ef;
+  --agency-line: #e2e7e0;
+  --agency-muted: #647166;
+}
+
+.agency-hub-nav {
+  margin: 12px 20px 0 2px;
+  border-bottom: 1px solid var(--agency-line);
+}
+.agency-hub-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agency-hub-nav li { margin: 0; }
+.agency-hub-nav a {
+  display: inline-block;
+  padding: 8px 2px;
+  color: var(--agency-ink);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.agency-hub-nav a:hover,
+.agency-hub-nav a:focus { color: var(--agency-green); }
+.agency-hub-nav a.is-current {
+  font-weight: 600;
+  color: var(--agency-green);
+  border-bottom-color: var(--agency-green);
+}
+
+.agency-hub { max-width: 1200px; color: var(--agency-ink); }
+.agency-hub-lede { font-size: 14px; color: var(--agency-muted); }
+.agency-hub-welcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 16px 0;
+  padding: 20px 24px;
+  background: var(--agency-green);
+  color: #fff;
+  border-radius: 8px;
+}
+.agency-hub-welcome h2 { color: #fff; margin: 0 0 4px; }
+.agency-hub-welcome p { margin: 0; }
+.agency-hub-stats,
+.agency-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.agency-hub-stat,
+.agency-hub-card {
+  min-width: 0;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--agency-line);
+  border-radius: 8px;
+}
+.agency-hub-stat span,
+.agency-hub-stat small { display: block; color: var(--agency-muted); }
+.agency-hub-stat strong { display: block; font-size: 32px; line-height: 1.3; }
+.agency-hub-card h3 { margin: 12px 0 4px; }
+.agency-hub-card h3 a { color: var(--agency-ink); text-decoration: none; }
+.agency-hub-card-top { display: flex; justify-content: space-between; gap: 8px; }
+.agency-hub-tier { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--agency-muted); }
+.agency-hub-pill {
+  padding: 2px 10px;
+  font-size: 12px;
+  background: var(--agency-soft);
+  border-radius: 999px;
+}
+.agency-hub-pill.is-active { background: var(--agency-mint); color: var(--agency-ink); }
+.agency-hub-links { margin: 8px 0; padding: 0; list-style: none; }
+.agency-hub-inline { display: inline; }
+.agency-hub-remove { color: #b32d2e; }
+.agency-hub-filter { margin: 12px 0; }
+
+/* Task tabs on agency plugin pages (e.g. Email Agent Premium). */
+.agency-task-panel {
+  min-width: 0;
+  margin: 16px 0;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+}
+.agency-task-panel fieldset { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--agency-line); max-height: 260px; overflow: auto; }
+.agency-task-panel fieldset label { display: block; }

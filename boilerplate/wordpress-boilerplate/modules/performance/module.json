@@ -77,7 +77,7 @@
       "type": "boolean",
       "default": true,
       "label": "Cache headers",
-      "description": "Send cache-control headers for anonymous GET HTML and no-store headers for logged-in, cart and checkout responses."
+      "description": "Send public cache headers with Vary: Cookie for anonymous HTML, a short cache for product search, and no-store for logged-in visitors, cart/checkout pages, cart or session cookies, cart query arguments, Authorization headers and responses that set a cookie."
     },
     "disable_woocommerce_blocks_css": {
       "type": "boolean",

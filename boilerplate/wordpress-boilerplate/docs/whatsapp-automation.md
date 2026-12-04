@@ -31,11 +31,19 @@ Access token/app secret are AES-GCM encrypted using this site's auth salts and b
 
 In **Chatbot runtime settings** the client sets the timezone and weekly business hours (or always open), the idle timeout, the STOP confirmation text, START keywords, the store name and whether customers may check an order by number (WooCommerce only). These are stored per site and read by every chatbot turn. Business/billing setup, number registration/migration/coexistence and any provider approvals remain in Meta; [connection analysis](whatsapp-connection-research.md) explains the boundary.
 
+## Visual editor
+
+The conversation map lays out steps in columns from the first step and shows every route, including retries and fallbacks. Dashed arrows are returns or retries. Use the zoom buttons, **Fit map** and **100%**, or drag the canvas to move around. **Focus selected step** highlights only the routes of the step you picked; **Show all paths** shows them all. **Step list** gives the same steps as a list. Entry step, global routes, commands and company facts are under **Business information & global replies**. **Test conversation** opens a local preview; nothing is sent to WhatsApp. If you try to leave with unsaved edits, the browser asks first. Saving the draft clears that warning.
+
 ## Scheduler and operations
 
 Replies are processed inline right after a verified webhook is stored. If the worker is busy the run is handed to Action Scheduler (or a one-off cron event). Keep real server cron running due WP-Cron jobs at least once per minute as the fallback and for the idle/expiry sweep and retention. Hooks: agency_whatsapp_worker and agency_whatsapp_retention. The module's worker_batch_size setting defaults to 20 and bounds outgoing replies per invocation (1–50); up to 50 inbound events are processed per run. Retention cleanup is batched and must be monitored.
 
 Administrators can page through conversations/messages, inspect queries, take over, reply, resume at the pinned main menu, resolve, export and erase. Human ownership pauses bot work. Global pause/disconnect stops all outgoing messages; disconnect removes local credentials. Remove the dedicated app's Meta subscription before retiring the callback.
+
+**Erase all WhatsApp data** (administrators, bottom of WhatsApp Support) is the store-wide erase. Type `ERASE WHATSAPP DATA` to confirm. It deletes every conversation, message, consent record, workflow and credential, and stops the WhatsApp jobs. Email history stays. Use it when a client leaves, because removing the module keeps the table.
+
+Privacy requests (Tools → Export/Erase Personal Data) find WhatsApp history by linked account and by phone. For a guest, the phone comes from their recent orders. Phones compare on the last 10 digits.
 
 Removing the selected module stops its hooks but deliberately leaves its data table for export/recovery. Perform the client's export/erasure procedure before removing it. No foreign client database, credentials or histories should be shared.
 

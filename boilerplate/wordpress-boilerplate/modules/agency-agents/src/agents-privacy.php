@@ -22,19 +22,49 @@ final class AgentsPrivacy
         });
     }
 
-    /** Every customer_ref this person can appear under: user id, email address and billing phone. */
+    private const MARKETING_PRIVACY = 'Agency\\Modules\\MarketingData\\CustomerMarketingPrivacyRequests';
+
+    /** @var object|null marketing-data privacy requests (phone-matched WhatsApp numbers); tests inject one */
+    private static ?object $marketingPrivacy = null;
+
+    public static function useMarketingPrivacy(?object $privacy): void
+    {
+        self::$marketingPrivacy = $privacy;
+    }
+
+    /**
+     * Every customer_ref this person can appear under: user id, email address, the account phone (or, for a guest,
+     * the phone on their orders) and the WhatsApp numbers of conversations matched by that phone.
+     */
     public static function refsFor(string $email): array
     {
         $refs = [AgentEventRecorder::customerRef(['email' => $email])];
         $user = function_exists('get_user_by') ? get_user_by('email', $email) : null;
         if ($user) {
             $refs[] = AgentEventRecorder::customerRef((int) $user->ID);
-            $phone = function_exists('get_user_meta') ? (string) get_user_meta((int) $user->ID, 'billing_phone', true) : '';
-            if ($phone !== '') {
-                $refs[] = AgentEventRecorder::customerRef(['phone' => $phone]);
-            }
+        }
+        foreach (self::phonesFor($email, $user ?: null) as $phone) {
+            $refs[] = AgentEventRecorder::customerRef(['phone' => $phone]);
         }
         return array_values(array_unique(array_filter($refs)));
+    }
+
+    /** @return list<string> */
+    private static function phonesFor(string $email, ?object $user): array
+    {
+        $class = self::MARKETING_PRIVACY;
+        if (class_exists($class)) {
+            $phones = $class::customerPhoneDigitsForEmail($email);
+            try {
+                $privacy = self::$marketingPrivacy ?? new $class();
+                $phones = array_merge($phones, $privacy->phoneMatchedWhatsAppNumbers($email));
+            } catch (\Throwable) {
+                // WhatsApp history unavailable: the account and order phones still apply.
+            }
+            return array_values(array_unique($phones));
+        }
+        $phone = $user && function_exists('get_user_meta') ? (string) get_user_meta((int) $user->ID, 'billing_phone', true) : '';
+        return $phone !== '' ? [$phone] : [];
     }
 
     public static function export(string $email, int $page = 1): array

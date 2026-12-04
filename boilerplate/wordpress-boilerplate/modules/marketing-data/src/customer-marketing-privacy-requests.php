@@ -9,7 +9,8 @@ require_once __DIR__ . '/email-message-history-ledger.php';
 /**
  * WordPress personal-data export and erasure (Tools → Export/Erase Personal Data) for customer marketing data:
  * email ledger messages and events, incoming queries, email user meta, the guest consent record, scheduled step
- * state, and WhatsApp conversations linked to the account or matched by the customer's phone number.
+ * state, back-in-stock waiting lists, and WhatsApp conversations linked to the account or matched by the customer's
+ * phone number (the account phone, or for a guest the phone on their recent orders).
  * Works for a registered customer and for a guest (an email address without a WordPress user).
  */
 final class CustomerMarketingPrivacyRequests
@@ -17,6 +18,9 @@ final class CustomerMarketingPrivacyRequests
     public const PAGE = 50;
     public const STEP_PAGE = 2000;
     public const CONVERSATION_SCAN_LIMIT = 5000;
+    public const BACK_IN_STOCK_SCAN_LIMIT = 5000;
+    /** Product post meta that lists the user ids waiting for a back-in-stock email (email-automation). */
+    public const BACK_IN_STOCK_POST_META = '_agency_email_notify_me';
     public const USER_META = ['agency_email_marketing_consent', 'agency_email_consent_updated_at', 'agency_email_suppressed', 'agency_email_activity', 'agency_email_view', 'agency_email_notify_me', 'agency_email_cap_log', 'agency_email_ordered_at'];
     private const IN_FLIGHT = ['pending', 'submitting'];
 
@@ -103,20 +107,91 @@ final class CustomerMarketingPrivacyRequests
         return $subject['user'] && (int) ($job['user'] ?? 0) === (int) $subject['user']->ID;
     }
 
-    /** Phone numbers on the account, digits only (at least seven). */
-    private static function phoneDigits(?object $user): array
+    /**
+     * Phone numbers for this email address, digits only (at least seven). A registered customer: the billing and
+     * shipping phone on the account. A guest: the billing and shipping phone on their recent orders, so a guest who
+     * ordered and then chatted on WhatsApp is still found.
+     *
+     * @return list<string>
+     */
+    public static function customerPhoneDigitsForEmail(string $email): array
     {
-        if (!$user || !function_exists('get_user_meta')) {
+        $email = strtolower(trim($email));
+        if ($email === '') {
             return [];
         }
+        $user = function_exists('get_user_by') ? get_user_by('email', $email) : null;
+        $phones = [];
+        if ($user) {
+            foreach (function_exists('get_user_meta') ? ['billing_phone', 'shipping_phone'] : [] as $key) {
+                $phones[] = (string) get_user_meta((int) $user->ID, $key, true);
+            }
+        } elseif (function_exists('wc_get_orders')) {
+            $orders = wc_get_orders(['billing_email' => $email, 'limit' => 50, 'return' => 'objects']);
+            foreach (is_array($orders) ? $orders : [] as $order) {
+                foreach (['get_billing_phone', 'get_shipping_phone'] as $getter) {
+                    if (is_object($order) && method_exists($order, $getter)) {
+                        $phones[] = (string) $order->{$getter}();
+                    }
+                }
+            }
+        }
         $out = [];
-        foreach (['billing_phone', 'shipping_phone'] as $key) {
-            $digits = preg_replace('/\D+/', '', (string) get_user_meta((int) $user->ID, $key, true));
-            if (strlen((string) $digits) >= 7) {
-                $out[] = (string) $digits;
+        foreach ($phones as $phone) {
+            $digits = (string) preg_replace('/\D+/', '', $phone);
+            if (strlen($digits) >= 7) {
+                $out[] = $digits;
             }
         }
         return array_values(array_unique($out));
+    }
+
+    /** Last 10 digits, so +1 (555) 010-2000 and 5550102000 match; null when too short to compare safely. */
+    public static function comparablePhoneDigits(?string $phone): ?string
+    {
+        $digits = (string) preg_replace('/\D+/', '', (string) $phone);
+        return strlen($digits) >= 7 ? substr($digits, -10) : null;
+    }
+
+    /**
+     * Back-in-stock alerts this customer is waiting for: product id => subscription facts. Reads the account's own
+     * list and every product waiting list, because the account list keeps only the 50 newest alerts.
+     *
+     * @return array<int, array{at:mixed}>
+     */
+    private static function backInStockSubscriptions(int $userId): array
+    {
+        if ($userId <= 0 || !function_exists('get_post_meta')) {
+            return [];
+        }
+        $mine = function_exists('get_user_meta') ? get_user_meta($userId, 'agency_email_notify_me', true) : [];
+        $mine = is_array($mine) ? $mine : [];
+        $candidates = array_map('intval', array_keys($mine));
+        global $wpdb;
+        if (is_object($wpdb) && method_exists($wpdb, 'get_col') && isset($wpdb->postmeta)) {
+            $candidates = array_merge($candidates, array_map('intval', (array) $wpdb->get_col($wpdb->prepare("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s ORDER BY meta_id LIMIT %d", self::BACK_IN_STOCK_POST_META, self::BACK_IN_STOCK_SCAN_LIMIT))));
+        }
+        $out = [];
+        foreach (array_unique($candidates) as $productId) {
+            $list = $productId > 0 ? get_post_meta($productId, self::BACK_IN_STOCK_POST_META, true) : null;
+            if (is_array($list) && in_array($userId, array_map('intval', $list), true)) {
+                $out[$productId] = ['at' => is_array($mine[$productId] ?? null) ? ($mine[$productId]['at'] ?? null) : null];
+            }
+        }
+        return $out;
+    }
+
+    /** Remove the user from every product back-in-stock list. Returns the number of lists changed. */
+    private static function removeFromBackInStockLists(int $userId): int
+    {
+        $changed = 0;
+        foreach (array_keys(self::backInStockSubscriptions($userId)) as $productId) {
+            $list = get_post_meta($productId, self::BACK_IN_STOCK_POST_META, true);
+            $rest = array_values(array_filter(is_array($list) ? $list : [], static fn ($id) => (int) $id !== $userId));
+            $rest ? update_post_meta($productId, self::BACK_IN_STOCK_POST_META, $rest) : delete_post_meta($productId, self::BACK_IN_STOCK_POST_META);
+            $changed++;
+        }
+        return $changed;
     }
 
     /** @return list<string> conversation ids linked to the customer account */
@@ -135,13 +210,13 @@ final class CustomerMarketingPrivacyRequests
         return $ids;
     }
 
-    /** Conversations matched by the customer's phone that are not linked to the account. */
-    public function unlinkedConversationIds(?object $user, array $exclude = []): array
+    /** Conversations matched by the customer's phone (account or guest orders) that are not linked to the account. */
+    public function unlinkedConversationIds(string $email, array $exclude = []): array
     {
         if (!$this->chatStore) {
             return [];
         }
-        $phones = self::phoneDigits($user);
+        $phones = self::customerPhoneDigitsForEmail($email);
         if (!$phones) {
             return [];
         }
@@ -157,13 +232,13 @@ final class CustomerMarketingPrivacyRequests
                 }
             }
         }
-        $tails = array_map(static fn ($d) => substr($d, -10), $phones);
+        $tails = array_map(static fn ($d) => self::comparablePhoneDigits($d), $phones);
         for ($offset = 0; $offset < self::CONVERSATION_SCAN_LIMIT; $offset += 1000) {
             $batch = $this->chatStore->listRecords('conversation', null, 1000, $offset);
             foreach ($batch as $row) {
                 foreach (['contact', 'phone'] as $field) {
-                    $digits = preg_replace('/\D+/', '', (string) ($row['value'][$field] ?? ''));
-                    if (strlen((string) $digits) >= 7 && in_array(substr((string) $digits, -10), $tails, true)) {
+                    $comparable = self::comparablePhoneDigits((string) ($row['value'][$field] ?? ''));
+                    if ($comparable !== null && in_array($comparable, $tails, true)) {
                         $found[(string) $row['id']] = true;
                     }
                 }
@@ -173,6 +248,27 @@ final class CustomerMarketingPrivacyRequests
             }
         }
         return array_values(array_diff(array_keys($found), $exclude));
+    }
+
+    /**
+     * The WhatsApp numbers on conversations matched by this customer's phone. WhatsApp agent events are keyed by the
+     * provider number (international format), which can differ from the local format on an order.
+     *
+     * @return list<string>
+     */
+    public function phoneMatchedWhatsAppNumbers(string $email): array
+    {
+        $numbers = [];
+        foreach ($this->unlinkedConversationIds($email) as $id) {
+            $chat = $this->chatStore ? $this->chatStore->findRecordById($id) : null;
+            foreach (['phone', 'contact'] as $field) {
+                $digits = (string) preg_replace('/\D+/', '', (string) (is_array($chat) ? ($chat[$field] ?? '') : ''));
+                if (strlen($digits) >= 7) {
+                    $numbers[] = $digits;
+                }
+            }
+        }
+        return array_values(array_unique($numbers));
     }
 
     private function exportConversation(string $id, ?array $link): ?array
@@ -241,12 +337,22 @@ final class CustomerMarketingPrivacyRequests
                     $data[] = self::item('agency-marketing-email-preferences', 'Email marketing preferences and activity', 'email-meta-' . $userId, $meta);
                 }
             }
+            if ($s['user']) {
+                foreach (self::backInStockSubscriptions((int) $s['user']->ID) as $productId => $subscription) {
+                    $title = function_exists('get_the_title') ? (string) get_the_title($productId) : '';
+                    $data[] = self::item('agency-marketing-back-in-stock', 'Back-in-stock alerts', 'back-in-stock-' . $productId, [
+                        ['name' => 'Product', 'value' => $title !== '' ? $title : '#' . $productId],
+                        ['name' => 'Product ID', 'value' => (string) $productId],
+                        ['name' => 'Subscribed at', 'value' => is_scalar($subscription['at']) ? (string) $subscription['at'] : ''],
+                    ]);
+                }
+            }
             $guest = function_exists('get_option') ? get_option(self::guestOptionName($s['email']), null) : null;
             if (is_array($guest) && $guest) {
                 $data[] = self::item('agency-marketing-email-preferences', 'Email marketing preferences and activity', 'email-guest-' . substr(hash('sha256', $s['email']), 0, 16), [['name' => 'Guest email consent and send history', 'value' => wp_json_encode($guest)]]);
             }
             $linked = $userId !== '' ? $this->linkedConversationIds($userId) : [];
-            foreach ($this->unlinkedConversationIds($s['user'], $linked) as $id) {
+            foreach ($this->unlinkedConversationIds($s['email'], $linked) as $id) {
                 $history = $this->exportConversation($id, null);
                 if ($history) {
                     $data[] = self::item('agency-marketing-whatsapp', 'WhatsApp history matched by phone number', $id, [['name' => 'Conversation and interactions', 'value' => wp_json_encode($history)]]);
@@ -331,6 +437,10 @@ final class CustomerMarketingPrivacyRequests
         if ($retained) {
             $messages[] = sprintf('%d email sequence step(s) were being sent and were kept so the delivery can be reconciled; erase again after they finish.', $retained);
         }
+        if ($s['user']) {
+            // Before the account's own list is deleted: take the customer off each product waiting list too.
+            $removed += self::removeFromBackInStockLists((int) $s['user']->ID);
+        }
         if ($s['user'] && function_exists('get_user_meta')) {
             foreach (self::USER_META as $key) {
                 $value = get_user_meta((int) $s['user']->ID, $key, true);
@@ -355,7 +465,7 @@ final class CustomerMarketingPrivacyRequests
             $removed += $count;
         }
         $linked = $userId !== '' ? $this->linkedConversationIds($userId) : [];
-        $conversations = array_merge($linked, $this->unlinkedConversationIds($s['user'], $linked));
+        $conversations = array_merge($linked, $this->unlinkedConversationIds($s['email'], $linked));
         foreach ($conversations as $id) {
             if (!$this->eraseConversation) {
                 $messages[] = 'WhatsApp history could not be erased because the WhatsApp module is not loaded.';

@@ -6,4 +6,5 @@ if (root)
     root,
     JSON.parse(document.getElementById("agency-email-initial").textContent),
     root.dataset.endpoint,
+    { senderSettingsUrl: root.dataset.senderSettingsUrl },
   );

@@ -52,6 +52,13 @@
       "label": "Preview URL",
       "description": "Front-end preview route. WordPress preview links and disabled front-end redirects point here."
     },
+    "storefront_base_url": {
+      "type": "string",
+      "default": "",
+      "label": "Storefront base URL",
+      "description": "Public https:// origin of the headless storefront, with no path, query or fragment (for example https://shop.example.com). Product feeds such as Pinterest swap each product link's origin to this one. Invalid values are ignored.",
+      "env": "AGENCY_HEADLESS_STOREFRONT_BASE_URL"
+    },
     "enable_preview": {
       "type": "boolean",
       "default": true,

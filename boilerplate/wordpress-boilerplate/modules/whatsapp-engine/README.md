@@ -8,7 +8,7 @@ It owns the client-owned Meta connection and **Tools → WhatsApp Support** (slu
 | --- | --- | --- |
 | worker_batch_size | 20 | Queued replies per worker run, 1–50. A value saved under `whatsapp-automation` before the split still applies until one is saved here. |
 
-Without a chatbot (premium and engine-only sites) every customer message waits for a person, sending can be activated once credentials, subscription and webhook are verified, and STOP/UNSUBSCRIBE suppress a conversation until one of the runtime START words arrives (an optional STOP confirmation is sent once).
+Without a chatbot (premium and engine-only sites) every customer message waits for a person, sending can be activated once credentials, subscription and webhook are verified, and STOP/UNSUBSCRIBE suppress a conversation until one of the runtime START words arrives (an optional STOP confirmation is sent once). If a customer is erased while a send is still in flight, the worker does not write the message back.
 
 ## Extension points
 
@@ -29,5 +29,10 @@ Without a chatbot (premium and engine-only sites) every customer message waits f
 | [whatsapp-conversation-record-repository.php](src/whatsapp-conversation-record-repository.php) | Transactional conversation, queue and audit records. |
 | [whatsapp-cloud-api-client.php](src/whatsapp-cloud-api-client.php) | Credential encryption, signature checks and Cloud API calls. |
 | [approved-whatsapp-template-campaigns.php](src/approved-whatsapp-template-campaigns.php) | Meta-approved template validation, consent and reviewed campaigns. |
+| [whatsapp-store-data-erasure.php](src/whatsapp-store-data-erasure.php) | "Erase all WhatsApp data": drops `wp_agency_whatsapp`, deletes `agency_whatsapp_*` options and stops the WhatsApp jobs. |
 
-Test: `php modules/whatsapp-engine/tests/whatsapp-engine-without-chatbot-tests.php` (no chatbot loaded). Setup guide: [docs/whatsapp-connection-research.md](../../docs/whatsapp-connection-research.md).
+## Erase all WhatsApp data
+
+Mu-plugin modules have no uninstall step, so the store-wide erase (Shopify's `eraseShopWhatsAppData`) is a button. Administrators find it at the bottom of WhatsApp Support, under **Erase all WhatsApp data**. To confirm, type `ERASE WHATSAPP DATA`. It removes every conversation, message, consent record, workflow and saved credential. It also stops the WhatsApp jobs. The table comes back empty on the next request, so you can connect again. Email and marketing history stay. It uses the same scope as the WhatsApp part of the agency-agents uninstall cleanup. The action `agency_whatsapp_data_erased` fires afterwards.
+
+Tests: `php modules/whatsapp-engine/tests/whatsapp-engine-without-chatbot-tests.php` (no chatbot loaded), `whatsapp-engine-shopify-parity-scenario-tests.php` and `whatsapp-erase-all-data-tests.php` (erase scope). Setup guide: [docs/whatsapp-connection-research.md](../../docs/whatsapp-connection-research.md).

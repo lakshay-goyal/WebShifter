@@ -13,9 +13,14 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Theme-relative woff2 files for the active display and body families, in
- * preload order. Custom (user) global styles override theme styles, which
- * override defaults, so later origins win.
+ * Theme-relative woff2 files for the font families the active global styles
+ * actually use, in preload order: headings first, then body text. Only one
+ * file per family (the face that covers weight 400), so a site that offers the
+ * whole font library still preloads one or two files.
+ *
+ * Custom (user) global styles override theme styles, which override defaults,
+ * so later origins win. When the styles cannot be read, the display and body
+ * slugs are used, as before.
  *
  * @return list<string> Theme-relative paths such as assets/fonts/inter/inter-variable.woff2.
  */
@@ -37,25 +42,87 @@ function agency_theme_preload_fonts(): array
         }
     }
 
-    $files = [];
-    foreach (['display', 'body'] as $slug) {
-        foreach ((array) ($families[$slug]['fontFace'] ?? []) as $face) {
-            $src = is_array($face) ? ($face['src'] ?? []) : [];
-            $first = is_array($src) ? reset($src) : $src;
-            if (!is_string($first) || !str_starts_with($first, 'file:./') || !str_ends_with($first, '.woff2')) {
-                continue;
+    // Font family values the site really renders: headings, buttons, then body.
+    $values = [];
+    if (function_exists('wp_get_global_styles')) {
+        foreach (['heading', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'button'] as $element) {
+            $values[] = wp_get_global_styles(['elements', $element, 'typography', 'fontFamily']);
+        }
+        $values[] = wp_get_global_styles(['typography', 'fontFamily']);
+    }
+    $used = [];
+    foreach ($values as $value) {
+        if (!is_string($value) || $value === '') {
+            continue;
+        }
+        if (preg_match('/^var(?::preset\|font-family\||\(--wp--preset--font-family--)([a-z0-9_-]+)\)?$/i', trim($value), $match)) {
+            if (isset($families[$match[1]])) {
+                $used[$match[1]] = $families[$match[1]];
             }
-            $relative = substr($first, strlen('file:./'));
-            // Missing files fall back to the system stack; never preload a 404.
-            if (str_contains($relative, '..') || !file_exists(get_theme_file_path($relative))) {
-                continue;
+            continue;
+        }
+        $used['raw:' . $value] = ['fontFamily' => $value];
+    }
+    if ($used === []) {
+        $used = array_intersect_key($families, ['display' => true, 'body' => true]);
+        $used = array_merge(array_intersect_key($used, ['display' => true]), $used);
+    }
+
+    // Every self-hosted face, keyed by lower-case family name.
+    $faces = [];
+    foreach ($families as $entry) {
+        foreach ((array) ($entry['fontFace'] ?? []) as $face) {
+            if (is_array($face) && isset($face['fontFamily']) && is_string($face['fontFamily'])) {
+                $faces[strtolower(trim($face['fontFamily'], " \t'\""))][] = $face;
             }
-            $files[] = $relative;
-            break;
         }
     }
 
-    return array_values(array_unique($files));
+    $files = [];
+    foreach ($used as $entry) {
+        $candidates = (array) ($entry['fontFace'] ?? []);
+        if ($candidates === [] && isset($entry['fontFamily']) && is_string($entry['fontFamily'])) {
+            // A stack without its own face, such as "Inter, sans-serif": use the face that declares its first family.
+            $first = strtolower(trim(explode(',', $entry['fontFamily'])[0], " \t'\""));
+            $candidates = $faces[$first] ?? [];
+        }
+        $file = agency_theme_regular_font_file($candidates);
+        if ($file !== null) {
+            $files[] = $file;
+        }
+    }
+
+    return array_slice(array_values(array_unique($files)), 0, 3);
+}
+
+/**
+ * The woff2 file of the upright face that covers weight 400, else the first usable face.
+ *
+ * @param array<int|string, mixed> $faces fontFace entries from theme.json.
+ */
+function agency_theme_regular_font_file(array $faces): ?string
+{
+    $best = null;
+    foreach ($faces as $face) {
+        $src = is_array($face) ? ($face['src'] ?? []) : [];
+        $first = is_array($src) ? reset($src) : $src;
+        if (!is_string($first) || !str_starts_with($first, 'file:./') || !str_ends_with($first, '.woff2')) {
+            continue;
+        }
+        $relative = substr($first, strlen('file:./'));
+        // Missing files fall back to the system stack; never preload a 404.
+        if (str_contains($relative, '..') || !file_exists(get_theme_file_path($relative))) {
+            continue;
+        }
+        $weights = array_map('intval', preg_split('/\s+/', trim((string) ($face['fontWeight'] ?? '400'))) ?: ['400']);
+        $regular = (($face['fontStyle'] ?? 'normal') === 'normal') && min($weights) <= 400 && max($weights) >= 400;
+        if ($regular) {
+            return $relative;
+        }
+        $best ??= $relative;
+    }
+
+    return $best;
 }
 
 add_action('wp_head', static function (): void {

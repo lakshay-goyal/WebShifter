@@ -17,6 +17,7 @@ require_once __DIR__ . '/whatsapp-conversation-record-repository.php';
 require_once __DIR__ . '/whatsapp-cloud-api-client.php';
 require_once __DIR__ . '/whatsapp-conversation-and-message-orchestrator.php';
 require_once __DIR__ . '/whatsapp-connection-and-inbox-dashboard.php';
+require_once __DIR__ . '/whatsapp-store-data-erasure.php';
 
 /** Register Meta verification/webhook routes, initialize WhatsApp storage and schedule queue/retention workers. */
 final class WhatsAppEngineWordPressPlugin

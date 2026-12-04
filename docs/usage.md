@@ -213,7 +213,7 @@ Block-theme-only text
 ```
 
 A file that exists for only one platform starts with
-`<!-- harness-src platforms=wordpress -->`, for example `skills/block-development.md`.
+`<!-- harness-src platforms=wordpress -->`, for example `skills/wp-block-development/SKILL.md`.
 
 ```bash
 python3 harness-src/build.py                      # edit harness-src, then write both boilerplates

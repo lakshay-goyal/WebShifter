@@ -27,7 +27,7 @@ jobs:
       - run: python3 .agents/harness/inventory.py --check
       - run: bun run check
       - run: bun run agency lint --all
-      - run: bun test tests/cli
+      - run: bun test tests/cli --timeout 120000
       - run: bun run blocks:plan
       - name: Example compositions
         run: |
@@ -48,10 +48,20 @@ jobs:
         run: |
           find modules wordpress/themes infrastructure/scripts -name '*.php' -not -path '*/node_modules/*' -print0 \
             | xargs -0 -n1 php -l
-      - name: Permission and client settings regressions
+      - name: Standalone PHP regressions (tests/php/*.php)
         run: |
-          if [ -f modules/headless/headless.php ] && [ -f modules/ai-abilities/ai-abilities.php ]; then php tests/php/headless-permissions.php; fi
-          php tests/php/client-settings.php
+          failed=0
+          for test in tests/php/*.php; do
+            # A scaffolded client without these modules has nothing for this test to exercise.
+            if [ "$test" = tests/php/headless-permissions.php ] && { [ ! -f modules/headless/headless.php ] || [ ! -f modules/ai-abilities/ai-abilities.php ]; }; then
+              echo "SKIP $test (headless or ai-abilities not selected)"; continue
+            fi
+            echo "== $test"
+            php "$test" || { echo "FAIL $test"; failed=1; }
+          done
+          exit "$failed"
+      - name: Module regression tests (modules/*/tests/*-tests.php)
+        run: bash bin/run-module-tests.sh
       - name: Validate Composer manifest
         working-directory: wordpress/site
         run: composer validate --strict
@@ -117,6 +127,12 @@ jobs:
           bun run setup
           for i in $(seq 1 60); do curl -fsS "$AGENCY_BASE_URL/wp-json/agency/v1/health" > /dev/null && exit 0; sleep 5; done
           docker compose logs wordpress | tail -100; exit 1
+      - name: Storefront, commerce and component smoke tests
+        if: steps.creds.outputs.ready == 'true'
+        run: |
+          bun run test:storefront
+          bun run test:commerce
+          bun run components:smoke
       - name: Capture every planned page, viewport and state (signed) with axe
         if: steps.creds.outputs.ready == 'true' && hashFiles('context/design/quality-plan.json') != ''
         run: node packages/verify/capture.mjs

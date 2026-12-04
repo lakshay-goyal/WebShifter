@@ -419,6 +419,11 @@ final class Plugin
             $names[] = 'agency/read-post';
         }
 
+        if ((bool) agency_config('ai-abilities', 'expose_commerce', true) && class_exists('WooCommerce')) {
+            $names[] = 'agency/search-products';
+            $names[] = 'agency/get-product';
+        }
+
         if ((bool) agency_config('ai-abilities', 'allow_write', false)) {
             $names[] = 'agency/create-draft';
         }

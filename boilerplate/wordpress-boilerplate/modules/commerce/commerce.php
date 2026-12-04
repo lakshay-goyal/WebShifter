@@ -69,7 +69,7 @@ final class Plugin
         add_action('init', [$this, 'init']);
         add_action('woocommerce_init', [Checkout::class, 'registerFields']);
         // Native WooCommerce settings are authoritative; never override saved merchant options.
-        add_action('template_redirect', [RecentlyViewed::class, 'track'], 21);
+        // Recently viewed history is kept in the browser (theme assets/recently-viewed.js), not a cookie.
         add_action('wp_enqueue_scripts', [$this, 'enqueueAssets'], 20);
         add_action('admin_notices', [$this, 'maybeRenderMissingWooNotice']);
     }

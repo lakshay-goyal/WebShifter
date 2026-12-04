@@ -20,8 +20,8 @@ final class WhatsAppChatbotFlowBuilderDashboard implements WhatsAppDashboardExte
 
     public function enqueueAssets(string $hook): void
     {
-        if ($hook === 'tools_page_agency-whatsapp') {
-            wp_enqueue_script_module('agency-whatsapp-admin', plugins_url('../assets/initialize-whatsapp-workflow-editor.mjs', __FILE__), [], '1.0.0');
+        if (str_ends_with((string) $hook, '_page_agency-whatsapp')) { // tools_page_ (fallback) or agency-agents_page_ (plugin hub)
+            wp_enqueue_script_module('agency-whatsapp-admin', plugins_url('../assets/initialize-whatsapp-workflow-editor.mjs', __FILE__), [], '1.1.0');
         }
     }
 
