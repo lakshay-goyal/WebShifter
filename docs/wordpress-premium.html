@@ -1090,7 +1090,6 @@ $('keepSecrets').addEventListener('change', e => { prefs.keepSecrets = e.target.
 $('forgetSecrets').addEventListener('click', () => { SECRET.forEach(k => vals[k] = ''); fill(); save(); render() });
 $('clearAll').addEventListener('click', () => { if (!confirm('Clear every field for a new client? The current client keeps its details inside its own project.')) return; vals = {...DEFAULTS, PORT_BASE: String((parseInt(vals.PORT_BASE||'3100',10)||3100)+100)}; slugTouched = false; fill(); save(); render() });
 $('copyEnv').addEventListener('click', e => {
-  if (!vals.CLIENT_NAME || !vals.INDUSTRY){ alert('Fill at least the business name and the industry.'); return }
   copy(envText(), e.currentTarget, 'Copy config');
 });
 $('load').addEventListener('change', async e => {
