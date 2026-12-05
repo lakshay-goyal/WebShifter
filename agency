@@ -111,6 +111,7 @@ defaults() {
   APPROVER="${APPROVER:-approver@youragency}"
   APPROVER_KEY="${APPROVER_KEY:-$HOME/.ssh/agency_approver}"; APPROVER_KEY="${APPROVER_KEY/#\~/$HOME}"
   CLIENT_FILES="${CLIENT_FILES:-}"; CLIENT_FILES="${CLIENT_FILES/#\~/$HOME}"
+  case "$CLIENT_FILES" in clients/*) CLIENT_FILES="$CLIENTS/${CLIENT_FILES#clients/}" ;; esac   # the guide's path, inside the client folder
   export SLUG TIER PLATFORM STYLE CLIENT_DIR DNS_ZONE APP_DOMAIN PIN_DOMAIN EP_DOMAIN WAP_DOMAIN PP_DOMAIN PREVIEW_DOMAIN \
     ADMIN_PORT PIN_PORT EP_PORT WAP_PORT PP_PORT
 }
@@ -211,6 +212,25 @@ ensure_ignored() {
   done
 }
 
+# name_taken → prints the client folder that already uses this business name or slug (hyphens ignored, either
+# platform), unless it is this very client: clients/<name>-<platform>/ whose .env.client has the same CLIENT_NAME.
+name_taken() {
+  local want want_slug d b cf had
+  want="$(slugify "$CLIENT_NAME" | tr -d -)"; want_slug="$(printf '%s' "$SLUG" | tr -d -)"
+  for d in "$CLIENTS"/*/; do
+    [ -d "$d" ] || continue
+    d="${d%/}"; b="$(basename "$d")"; b="${b%-shopify}"; b="${b%-wordpress}"; b="$(printf '%s' "$b" | tr -d -)"
+    [ "$b" = "$want" ] || [ "$b" = "$want_slug" ] || continue
+    cf="$d/$CONF_NAME"
+    if [ -f "$cf" ] && [ "$(basename "$d")" = "$(slugify "$CLIENT_NAME")-$PLATFORM" ]; then
+      had="$(sed -n 's/^CLIENT_NAME=//p' "$cf" | tail -1 | sed -E "s/^'(.*)'\$/\\1/; s/^\"(.*)\"\$/\\1/")"
+      [ "$had" = "$CLIENT_NAME" ] && continue
+    fi
+    printf '%s\n' "$(rel "$d")"; return 0
+  done
+  return 1
+}
+
 cmd_new() {
   # The config comes from the guide's "Copy config" button: pbpaste | ./agency new
   # (a file path also works: it is moved into the client repo, so no copy is left behind).
@@ -227,6 +247,7 @@ cmd_new() {
   defaults
   [ -n "${INDUSTRY:-}" ] || die "Set INDUSTRY in the guide's form (furniture, print-on-demand, t-shirts, beauty, …)."
   mkdir -p "$CLIENTS"
+  local taken; taken="$(name_taken)" && die "A client folder with this business name already exists: $taken. Use a different name in the guide (re-running for the same client is fine)."
   local existing; existing="$(client_dir "$SLUG")" && CLIENT_DIR="$existing"
 
   step "1/5 Create the client repo from the $PLATFORM_NAME boilerplate ($TIER plugins only) and put its env inside it"
@@ -256,7 +277,11 @@ cmd_new() {
 
   step "2/5 Write the brief, style and reference sites into context/"
   python3 "$GEN" inputs "$CLIENT_DIR"
-  if [ -n "$CLIENT_FILES" ]; then
+  case "$CLIENT_FILES" in "$CLIENTS"/*) CLIENT_FILES="$CLIENT_DIR/context/intake/client-files" ;; esac
+  if [ "$CLIENT_FILES" = "$CLIENT_DIR/context/intake/client-files" ]; then
+    mkdir -p "$CLIENT_FILES"
+    ok "the client's files go in $(rel "$CLIENT_FILES") ($(find "$CLIENT_FILES" -type f ! -name .DS_Store | wc -l | tr -d ' ') there now): add them before the intake step"
+  elif [ -n "$CLIENT_FILES" ]; then
     [ -d "$CLIENT_FILES" ] || die "CLIENT_FILES folder not found: $CLIENT_FILES"
     mkdir -p context/intake/client-files && rsync -a --exclude .DS_Store "$CLIENT_FILES"/ context/intake/client-files/
     ok "copied the client's files to context/intake/client-files/ ($(find context/intake/client-files -type f | wc -l | tr -d ' ') files)"

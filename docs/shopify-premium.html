@@ -134,6 +134,12 @@ input[data-secret]{font-family:var(--mono);font-size:14px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 16px;font-weight:700;min-height:42px;font-family:var(--sans)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.mini{min-height:0;padding:3px 10px;font-size:12.5px;border-radius:8px}
+.name-check:empty{display:none}
+.name-check.ok{color:var(--dec)}
+.name-check.bad{color:var(--acc);font-weight:700}
+input.taken{border-color:var(--acc);outline:2px solid color-mix(in srgb,var(--acc) 30%,transparent)}
+input[readonly]{opacity:.8;cursor:default}
 .small{font-size:13.5px;color:var(--mut)}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px}
 .chk input{width:18px;height:18px;min-height:0}
@@ -194,7 +200,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
   <div class="groups">
     <fieldset>
       <legend>The client</legend>
-      <div class="f"><label for="CLIENT_NAME">Business name</label><input id="CLIENT_NAME" placeholder="Acme Furniture"></div>
+      <div class="f"><label for="CLIENT_NAME">Business name</label><input id="CLIENT_NAME" placeholder="Acme Furniture" aria-describedby="nameCheck"><span class="hint name-check" id="nameCheck" aria-live="polite"></span><span class="hint"><button type="button" class="btn ghost mini" id="pickClients">Choose the clients folder</button> Pick <b>agency/clients</b> once, so this page can see which client folders already exist (Chrome or Edge).</span></div>
       <div class="f"><label for="SLUG">Short id (slug)</label><input id="SLUG" placeholder="acme" pattern="[a-z0-9-]+"><span class="hint">Made from the name. You type it in every command.</span></div>
       <div class="row2">
         <div class="f"><label for="INDUSTRY">Industry</label><input id="INDUSTRY" list="industries" placeholder="furniture"></div>
@@ -209,7 +215,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
       <div class="f"><label for="PRICE_RANGE">Price range</label><input id="PRICE_RANGE" placeholder="₹15,000 – ₹80,000"></div>
       <div class="f"><label for="COMPETITOR_URLS">Competitor sites</label><textarea id="COMPETITOR_URLS" placeholder="https://… one per line" style="min-height:64px"></textarea></div>
       <div class="f"><label for="INSPIRATION_URLS">Sites the client likes</label><textarea id="INSPIRATION_URLS" placeholder="https://… one per line" style="min-height:64px"></textarea></div>
-      <div class="f"><label for="CLIENT_FILES">Folder with the client's files</label><input id="CLIENT_FILES" placeholder="~/Desktop/acme-files"><span class="hint">Logos, photos, product sheets (CSV/XLSX), PDFs. Copied into the brief as they are.</span></div>
+      <div class="f"><label for="CLIENT_FILES">Folder with the client's files</label><input id="CLIENT_FILES" readonly placeholder="clients/acme-shopify/context/intake/client-files"><span class="hint">Set from the business name: always inside the client's own folder. “Open the project” creates it; put logos, photos, product sheets (CSV/XLSX) and PDFs in it before the intake step.</span></div>
       <div class="row2">
         <div class="f"><label for="COUNTRY">Country</label><input id="COUNTRY" placeholder="IN"></div>
         <div class="f"><label for="CURRENCY">Currency</label><input id="CURRENCY" placeholder="INR"></div>
@@ -901,6 +907,9 @@ if (!saved) { const old = read(OLD, null); if (old && old.TIER === TIER) saved =
 let vals = {...DEFAULTS, ...(saved || {}), TIER, PLATFORM};
 let slugTouched = !!vals.SLUG && vals.SLUG !== slugify(vals.CLIENT_NAME || '');
 
+/* The client's folder is clients/<name>-<platform>/; its files folder always sits inside it. */
+const FILES_SUB = '/context/intake/client-files';
+const folderOf = name => slugify(name) ? slugify(name) + '-' + PLATFORM : '';
 function slugify(s){ return (s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,64) }
 
 /* industry → style family (mirrors .agents/harness/STYLE-FAMILIES.md) */
@@ -930,7 +939,8 @@ function family(){
 function derived(){
   const v = {...vals};
   v.SLUG = v.SLUG || slugify(v.CLIENT_NAME);
-  v.DIR = v.CLIENT_NAME ? slugify(v.CLIENT_NAME) + '-' + PLATFORM : '';
+  v.DIR = folderOf(v.CLIENT_NAME);
+  v.CLIENT_FILES = v.DIR ? 'clients/' + v.DIR + FILES_SUB : '';
   const zone = v.DNS_ZONE || v.STORE_DOMAIN;
   if (zone){ v.APP_DOMAIN='app.'+zone; v.PIN_DOMAIN='pinterest.'+zone; v.EP_DOMAIN='email.'+zone; v.WAP_DOMAIN='whatsapp.'+zone; v.PP_DOMAIN='pins.'+zone }
   if (zone) v.PIN_REDIRECT = 'https://app.'+zone+'/pinterest/oauth/callback';
@@ -963,6 +973,8 @@ function render(){
     el.classList.toggle('ph', !val);
   });
   $('who').textContent = v.SLUG ? v.SLUG : 'no client yet';
+  vals.CLIENT_FILES = v.CLIENT_FILES; $('CLIENT_FILES').value = v.CLIENT_FILES;
+  showNameCheck();
   const [name, desc, src] = family();
   $('styleCard').innerHTML = `<b>UI style: ${esc(name)}</b>${esc(desc)} <span class="small">(${esc(src)})</span>`;
   const agents = TIER==='premium' ? `${v.EP_DOMAIN}, ${v.WAP_DOMAIN}, ${v.PP_DOMAIN}` : `${v.PIN_DOMAIN}`;
@@ -1032,7 +1044,7 @@ function envText(){
   const v = derived();
   const lines = ['# Agency client config (' + PLATFORM + ', ' + TIER + '), made in ' + PLATFORM + '-' + TIER + '.html on ' + new Date().toISOString().slice(0,10), '# Private. Lives only in the client repo as clients/<name>-' + PLATFORM + '/.env.client (gitignored).', ''];
   for (const k of KEYS){
-    let val = (k === 'SLUG' ? v.SLUG : (vals[k] ?? '')).toString();
+    let val = (k === 'SLUG' || k === 'CLIENT_FILES' ? v[k] : (vals[k] ?? '')).toString();
     if (k === 'COMPETITOR_URLS' || k === 'INSPIRATION_URLS') val = val.split(/\s+/).filter(Boolean).join(' ');
     lines.push(`${k}=${q(val)}`);
   }
@@ -1060,6 +1072,11 @@ $('keepSecrets').addEventListener('change', e => { prefs.keepSecrets = e.target.
 $('forgetSecrets').addEventListener('click', () => { SECRET.forEach(k => vals[k] = ''); fill(); save(); render() });
 $('clearAll').addEventListener('click', () => { if (!confirm('Clear every field for a new client? The current client keeps its details inside its own project.')) return; vals = {...DEFAULTS, PORT_BASE: String((parseInt(vals.PORT_BASE||'3100',10)||3100)+100)}; slugTouched = false; fill(); save(); render() });
 $('copyEnv').addEventListener('click', e => {
+  const c = nameCheck();
+  if (!vals.CLIENT_NAME){ alert('Type the business name first.'); $('CLIENT_NAME').focus(); return }
+  if (c.state === 'bad'){ alert(c.text + '\n\nChange the business name before copying the config.'); $('CLIENT_NAME').focus(); return }
+  if (c.state === 'unchecked' && !confirm('The clients folder has not been checked, so this page cannot tell whether ' + 'clients/' + derived().DIR + ' already exists.\n\nCopy anyway? ./agency new still refuses a name another client folder uses.')) return;
+  vals._mine = derived().DIR; save(); showNameCheck();
   copy(envText(), e.currentTarget, 'Copy config');
 });
 $('load').addEventListener('change', async e => {
@@ -1070,7 +1087,7 @@ $('load').addEventListener('change', async e => {
   if ((got.PLATFORM || 'shopify') !== PLATFORM){ alert(`This file is for a ${got.PLATFORM || 'shopify'} client. Open the ${got.PLATFORM || 'shopify'} guide to load it.`); e.target.value = ''; return }
   if (got.TIER && got.TIER !== TIER && !confirm(`This file is for a ${got.TIER} client, and this page is the ${TIER} guide. Load it as ${TIER}?`)){ e.target.value = ''; return }
   vals = {...DEFAULTS}; KEYS.forEach(k => { if (k in got) vals[k] = got[k] }); vals.TIER = TIER; vals.PLATFORM = PLATFORM;
-  slugTouched = true; fill(); save(); render(); e.target.value = '';
+  vals._mine = folderOf(vals.CLIENT_NAME); slugTouched = true; fill(); save(); render(); e.target.value = '';
 });
 
 /* copy buttons */
@@ -1088,6 +1105,83 @@ document.querySelectorAll('.run').forEach(block => {
   });
   block.append(b);
 });
+
+/* Existing client folders. The page cannot read the disk by itself: "Choose the clients folder" grants it read access to
+   agency/clients (Chrome and Edge), and the choice is remembered in this browser. A business name whose folder, or a
+   folder with a similar name, already exists is refused, on either platform. The folder this form's own client was
+   copied to or loaded from (vals._mine) is not counted against it. */
+let clientsDir = null, folders = null, pickNote = '';
+const base = d => d.replace(/-(shopify|wordpress)$/, '');
+const flat = s => s.replace(/-/g, '');
+function near(a, b){                           // edit distance ≤ 1
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length){
+    if (a[i] === b[j]){ i++; j++; continue }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++ }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+function similar(name, d){
+  const a = flat(slugify(name)), b = flat(base(d));
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) >= 4 && (a.includes(b) || b.includes(a))) return true;
+  return Math.min(a.length, b.length) >= 5 && near(a, b);
+}
+function nameCheck(){
+  const dir = folderOf(vals.CLIENT_NAME);
+  if (!dir) return {state: 'none', text: ''};
+  const path = 'clients/' + dir;
+  if (!folders) return {state: 'unchecked', text: pickNote || `Not checked: choose the clients folder to see whether ${path} already exists.`};
+  const mine = vals._mine && folders.includes(vals._mine) ? vals._mine : null;
+  const clash = folders.filter(d => d !== mine && (similar(vals.CLIENT_NAME, d) || (vals.SLUG && flat(base(d)) === flat(vals.SLUG))));
+  if (clash.length) return {state: 'bad', text: `Already taken: clients/${clash.join(', clients/')} exists. Use a different business name.`};
+  if (mine === dir) return {state: 'ok', text: `${path} is this client's folder.`};
+  return {state: 'ok', text: `${path} is free: “Open the project” creates it.`};
+}
+function showNameCheck(){
+  const c = nameCheck(), el = $('nameCheck');
+  el.textContent = c.text; el.className = 'hint name-check ' + c.state;
+  $('CLIENT_NAME').classList.toggle('taken', c.state === 'bad');
+  $('CLIENT_NAME').setCustomValidity(c.state === 'bad' ? c.text : '');
+}
+async function listFolders(){
+  if (!clientsDir) return;
+  try {
+    const names = [];
+    for await (const [name, h] of clientsDir.entries()) if (h.kind === 'directory' && !name.startsWith('.')) names.push(name);
+    folders = names; pickNote = '';
+  } catch { folders = null; pickNote = 'Lost access to the clients folder: choose it again.' }
+  showNameCheck();
+}
+const idb = (mode, fn) => new Promise((ok, no) => {
+  const r = indexedDB.open('agency-guide', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('handles');
+  r.onerror = () => no(r.error);
+  r.onsuccess = () => { const tx = r.result.transaction('handles', mode), q = fn(tx.objectStore('handles')); tx.oncomplete = () => ok(q && q.result); tx.onerror = () => no(tx.error) };
+});
+$('pickClients').addEventListener('click', async () => {
+  if (!window.showDirectoryPicker){ pickNote = 'This browser cannot check folders: open this page in Chrome or Edge, or check agency/clients yourself.'; showNameCheck(); return }
+  try {
+    if (clientsDir && await clientsDir.requestPermission({mode: 'read'}) === 'granted'){ await listFolders(); return }
+    const h = await showDirectoryPicker({id: 'agency-clients', mode: 'read'});
+    if (h.name !== 'clients'){ pickNote = `That folder is “${h.name}”. Choose the clients folder inside the agency repo.`; folders = null; showNameCheck(); return }
+    clientsDir = h; await idb('readwrite', s => s.put(h, 'clients')).catch(() => {});
+    await listFolders();
+  } catch (err) { if (err && err.name !== 'AbortError'){ pickNote = 'Could not read that folder: ' + err.message; showNameCheck() } }
+});
+(async () => {                                   // a folder chosen earlier is re-read when the browser still allows it
+  try {
+    const h = await idb('readonly', s => s.get('clients'));
+    if (!h) return;
+    clientsDir = h;
+    if (await h.queryPermission({mode: 'read'}) === 'granted') await listFolders();
+    else { pickNote = 'Click “Choose the clients folder” to check the name again.'; showNameCheck() }
+  } catch {}
+})();
+addEventListener('focus', listFolders);          // a client created in the terminal shows up when you come back
 
 fill(); render();
 })();

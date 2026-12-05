@@ -40,7 +40,7 @@
   <div class="groups">
     <fieldset>
       <legend>The client</legend>
-      <div class="f"><label for="CLIENT_NAME">Business name</label><input id="CLIENT_NAME" placeholder="Acme Furniture"></div>
+      <div class="f"><label for="CLIENT_NAME">Business name</label><input id="CLIENT_NAME" placeholder="Acme Furniture" aria-describedby="nameCheck"><span class="hint name-check" id="nameCheck" aria-live="polite"></span><span class="hint"><button type="button" class="btn ghost mini" id="pickClients">Choose the clients folder</button> Pick <b>agency/clients</b> once, so this page can see which client folders already exist (Chrome or Edge).</span></div>
       <div class="f"><label for="SLUG">Short id (slug)</label><input id="SLUG" placeholder="acme" pattern="[a-z0-9-]+"><span class="hint">Made from the name. You type it in every command.</span></div>
       <div class="row2">
         <div class="f"><label for="INDUSTRY">Industry</label><input id="INDUSTRY" list="industries" placeholder="furniture"></div>
@@ -55,7 +55,7 @@
       <div class="f"><label for="PRICE_RANGE">Price range</label><input id="PRICE_RANGE" placeholder="₹15,000 – ₹80,000"></div>
       <div class="f"><label for="COMPETITOR_URLS">Competitor sites</label><textarea id="COMPETITOR_URLS" placeholder="https://… one per line" style="min-height:64px"></textarea></div>
       <div class="f"><label for="INSPIRATION_URLS">Sites the client likes</label><textarea id="INSPIRATION_URLS" placeholder="https://… one per line" style="min-height:64px"></textarea></div>
-      <div class="f"><label for="CLIENT_FILES">Folder with the client's files</label><input id="CLIENT_FILES" placeholder="~/Desktop/acme-files"><span class="hint">Logos, photos, product sheets (CSV/XLSX), PDFs. Copied into the brief as they are.</span></div>
+      <div class="f"><label for="CLIENT_FILES">Folder with the client's files</label><input id="CLIENT_FILES" readonly placeholder="clients/acme-@@PLATFORM@@/context/intake/client-files"><span class="hint">Set from the business name: always inside the client's own folder. “Open the project” creates it; put logos, photos, product sheets (CSV/XLSX) and PDFs in it before the intake step.</span></div>
       <div class="row2">
         <div class="f"><label for="COUNTRY">Country</label><input id="COUNTRY" placeholder="IN"></div>
         <div class="f"><label for="CURRENCY">Currency</label><input id="CURRENCY" placeholder="INR"></div>
