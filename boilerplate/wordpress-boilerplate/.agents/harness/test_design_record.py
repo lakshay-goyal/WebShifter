@@ -44,6 +44,23 @@ class DesignRecordTests(unittest.TestCase):
         manifest = dr.baseline_manifest(self.root, self.platform)
         dr.write_baseline(self.root, manifest)
 
+    def test_concept_pick_stamps_before_the_design_record_exists(self):
+        # The concept is signed before ecom-design writes design-record.json, so stamp must not need it.
+        preview = self.root/self.paths['preview']
+        preview.parent.mkdir(parents=True, exist_ok=True); preview.write_text('one')
+        concept = {'schema_version': 1, 'client_id': 'pilot', 'selection': {'direction_id': 'a', 'rationale': 'Synthetic pick'},
+                   'directions': [{'id': 'a', 'preview': {'files': [{'path': self.paths['preview'], 'sha256': '0' * 64}], 'compositions': []}}]}
+        h.atomic_json(self.root/dr.CONCEPT, concept)
+        dry = dr.stamp(self.root, dry_run=True)
+        self.assertEqual(dry['outcome'], 'dry_run'); self.assertIsNone(dry['record'])
+        self.assertEqual(dry['concept_approval_subject'], dr.concept_subject(concept))  # on-disk subject; nothing written
+        result = dr.stamp(self.root)
+        self.assertEqual(result['outcome'], 'concept_only'); self.assertFalse(dr.merged(self.root))
+        stamped = h.read_json(self.root/dr.CONCEPT)
+        self.assertEqual(stamped['directions'][0]['preview']['files'][0]['sha256'], h.digest(b'one'))
+        self.assertEqual(result['concept_approval_subject'], dr.concept_subject(stamped))
+        self.assertIn(result['concept_approval_subject'], result['concept_approval_command'])
+
     def test_legacy_records_are_read_until_migrated_then_merged_record_wins(self):
         h.validate_design_contract(self.root); h.validate_build_readiness(self.root); h.validate_quality(self.root, 'design', approved=True)
         self.assertEqual(dr.outputs(self.root), ['design/client-design.json', 'design/quality-plan.json', 'design/build-readiness.json'])

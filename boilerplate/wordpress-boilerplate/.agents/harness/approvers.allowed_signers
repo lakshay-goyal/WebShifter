@@ -10,4 +10,4 @@
 # Prefer a passphrase-protected or hardware-backed key (ssh-keygen -t ed25519-sk) that the building
 # agent cannot read. Changes to this file must go through code review: whoever can add a key here can
 # approve. While no key is listed, every approval-gated stage fails closed.
-approver@youragency namespaces="agency-approval" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEgtiJtAxjf67CL9KxoBcUJpongpFvmUoGc2ejMw/qa5
+approver@youragency namespaces="agency-approval" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEWZY5PaAL/NEA1KUaYoD8qnBq19N9Y7nTSPLYq58tHH

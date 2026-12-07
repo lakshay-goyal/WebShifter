@@ -231,6 +231,36 @@ name_taken() {
   return 1
 }
 
+# quote_config: stdin → stdout. Quotes values that were typed or pasted without shell quotes
+# (BRIEF=It's "great" (really) — 🐾 → BRIEF='It'\''s "great" (really) — 🐾'), so the config can be
+# sourced. Values the guide already quoted, including multi-line ones, pass through unchanged.
+quote_config() {
+  local line k v rest ticks open=0 plain='^[A-Za-z0-9_.@:/+,~-]+$' kv='^([A-Za-z_][A-Za-z0-9_]*)=(.*)$' dq='^"(.*)"$'
+  local esc="'\\''"
+  while IFS= read -r line || [ -n "$line" ]; do
+    if [ "$open" = 1 ]; then
+      rest="${line//"$esc"/}"; ticks="${rest//[!\']/}"; [ $(( ${#ticks} % 2 )) = 1 ] && open=0
+      printf '%s\n' "$line"; continue
+    fi
+    if [[ $line =~ $kv ]]; then
+      k="${BASH_REMATCH[1]}"; v="${BASH_REMATCH[2]}"
+      v="${v%"${v##*[![:space:]]}"}"
+      if [ -z "$v" ] || [[ $v =~ $plain ]]; then :
+      elif [ "${v:0:1}" = "'" ]; then
+        rest="${v//"$esc"/}"; ticks="${rest//[!\']/}"
+        if [ "${#ticks}" = 1 ]; then open=1                                   # a guide-quoted value spanning lines
+        elif [ $(( ${#ticks} % 2 )) = 0 ] && [ "${rest: -1}" = "'" ]; then :  # already quoted
+        else v="'${v//\'/$esc}'"; fi
+      else
+        [[ $v =~ $dq ]] && v="${BASH_REMATCH[1]}"
+        v="'${v//\'/$esc}'"
+      fi
+      line="$k=$v"
+    fi
+    printf '%s\n' "$line"
+  done
+}
+
 cmd_new() {
   # The config comes from the guide's "Copy config" button: pbpaste | ./agency new
   # (a file path also works: it is moved into the client repo, so no copy is left behind).
@@ -242,6 +272,8 @@ cmd_new() {
     [ -f "$src" ] || die "No file at $src. Usage: pbpaste | ./agency new"
     text="$(cat "$src")"
   fi
+  text="$(printf '%s\n' "$text" | quote_config)"
+  bash -n <(printf '%s\n' "$text") 2>/dev/null || die "The config could not be read: a quote is not closed. In the guide, click \"Copy config\" again, or keep each value inside single quotes: BRIEF='...'"
   printf '%s\n' "$text" | grep -q '^CLIENT_NAME=' || die "That is not a client config (no CLIENT_NAME=). In the guide, click \"Copy config\", then run: pbpaste | ./agency new"
   set -a; eval "$text"; set +a
   defaults
@@ -469,9 +501,15 @@ cmd_approve() {
   [ -f "$APPROVER_KEY" ] || die "Approval key $APPROVER_KEY not found. Run ./agency setup."
   case "$what" in
     concept)
-      local subject
-      subject="$(python3 "$cli" stamp-design --dry-run | python3 -c 'import json,sys; print(json.load(sys.stdin).get("concept_approval_subject",""))')"
-      [ -n "$subject" ] || die "No concept to approve yet (context/design has no concept record). Run ./agency step $SLUG pick first."
+      local subject stamped
+      [ -f context/design/concept.json ] || die "No concept to approve yet (context/design has no concept record). Run ./agency step $SLUG concept first."
+      python3 -c 'import json,sys; sys.exit(0 if (json.load(open("context/design/concept.json")).get("selection") or {}).get("direction_id") else 1)' \
+        || die "No direction is picked in context/design/concept.json yet. Run ./agency step $SLUG pick first."
+      stamped="$(python3 "$cli" stamp-design --dry-run 2>&1)" || die "stamp-design failed: $stamped"
+      subject="$(printf '%s' "$stamped" | python3 -c 'import json,sys
+try: print(json.load(sys.stdin).get("concept_approval_subject") or "")
+except ValueError: pass')"
+      [ -n "$subject" ] || die "stamp-design printed no concept approval subject: $stamped"
       run python3 "$cli" approve --reviewer "$APPROVER" --key "$APPROVER_KEY" --subject-hash "$subject" --out context/evidence/concept-approval.json ;;
     design) run python3 "$cli" approve --design --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;
     seo)    run python3 "$cli" approve --seo-waiver --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;

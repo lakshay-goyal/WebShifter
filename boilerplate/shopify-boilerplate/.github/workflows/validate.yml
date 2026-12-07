@@ -126,7 +126,7 @@ jobs:
         if: steps.creds.outputs.ready == 'true' && env.ANTHROPIC_API_KEY != '' && hashFiles('context/design/quality-plan.json') != ''
         run: |
           node packages/verify/reference-diff.mjs
-          node packages/verify/visual-judge.mjs
+          node packages/verify/visual-judge.mjs --backend api
       - name: Lighthouse mobile budgets
         if: steps.creds.outputs.ready == 'true'
         run: |

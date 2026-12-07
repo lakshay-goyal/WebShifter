@@ -22,8 +22,8 @@ measured, signed records. Read [QUALITY.md](../../harness/QUALITY.md) sections 4
 - The `quality_plan` section of `context/design/design-record.json` (legacy fallback:
   `quality-plan.json`) lists 390, 768 and 1440 px viewports, and
   `context/design/capture-recipes.json` covers every route template and non-default state.
-- `ANTHROPIC_API_KEY` is available to the judge process. If it is not, stop at step 3 and
-  report that the judge is blocked. Do not score the visuals yourself.
+- The judge uses the logged-in Claude CLI (`--backend api` + `ANTHROPIC_API_KEY` in CI). If it
+  reports no login or key, stop at step 3 and report the judge blocked. Do not score the visuals yourself.
 
 ## The loop (at most 3 rounds)
 

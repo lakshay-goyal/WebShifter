@@ -616,8 +616,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
         <p class="what">Every page is captured on a phone, a tablet and a desktop and compared with the brands from the research. A separate judge scores art direction, distinctiveness, faithfulness to the references and brand fit. Problems are fixed between rounds, up to three rounds.</p>
         <div class="blk decision"><b>The decision</b>Whether the shop is distinctive enough to launch, or needs another design pass.</div>
         <div class="blk check"><b>How we check it</b>Look at the contact sheets of every page yourself. Scores should be at least 3 out of 4 for art direction, distinctiveness and references, at least 2.5 for brand fit, and the shop must not look like our starter. If the third round still falls short, decide from the blockers listed, which usually means another design fix and sign-off.</div>
-        <div class="op"><div class="ot">Team</div><p>Keep the local shop running. The judge needs your Anthropic API key in this terminal:</p><div class="run">export ANTHROPIC_API_KEY=…
-./agency step {{SLUG}} visual-qa</div><label class="donebox"><input type="checkbox"> Done</label></div>
+        <div class="op"><div class="ot">Team</div><p>Keep the local shop running. The judge uses your Claude Code login, so no API key is needed. If <code>claude</code> isn't logged in on this machine, run it once and log in first.</p><div class="run">./agency step {{SLUG}} visual-qa</div><label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
 
@@ -687,8 +686,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
         <div class="blk decision"><b>The decision</b>The shop runs on a server in the client's name, sized for its traffic, with weekly snapshots of the whole server on top of nightly backups of the shop.</div>
         <div class="blk check"><b>How we check it</b>We can log in to the server with our key.</div>
         <div class="op"><div class="ot">Team</div><ol>
-          <li>Hostinger hPanel → VPS: <b>KVM 2</b> (KVM 4 for large catalogues or heavy traffic), Ubuntu 24.04, weekly backups on. Put its IP (<span data-v="VPS_IP"></span>) and its VM ID in the client's details, then Copy config and run <i>pbpaste | ./agency new</i> again.</li>
-          <li>hPanel → VPS → Settings → SSH keys: add your <i>~/.ssh/id_ed25519.pub</i>. With the VM ID filled in, the next step adds it for you.</li>
+          <li>Order the server, put its IP (<span data-v="VPS_IP"></span>) and VM ID in the client's details, and give your Mac access: follow steps 1–3 of <a href="#accounts">Getting the accounts ready → Hostinger server</a>.</li>
           <li>In the client's details, say whether the domain's DNS is at Hostinger. If it is, the next steps write the domain records; if not, they print them for you to add.</li></ol>
           <label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
@@ -868,10 +866,10 @@ hostinger vps snapshots restore {{VM_ID}}   <span class="c"># to undo</span></di
     <p class="intro">Each value goes into the client's details above and nowhere else.</p>
     <div class="qa">
       <details><summary>Hostinger server</summary><div><ol>
-        <li>In the client's Hostinger account: hPanel → VPS → Get new VPS: <b>KVM 2</b>, or <b>KVM 4</b> for large catalogues, Ubuntu 24.04, weekly backups on.</li>
-        <li>VPS → Overview: copy the <b>IP</b>. The VM ID is the number in the page address.</li>
-        <li>Add your public key under VPS → Settings → SSH keys.</li>
-        <li>Profile → API → Generate token. Workstation setup asks for it once.</li></ol></div></details>
+        <li><b>Order it.</b> In the client's Hostinger account: hPanel → VPS → Get new VPS → <b>KVM 2</b> (<b>KVM 4</b> for large catalogues). In the setup wizard pick plain <b>Ubuntu 24.04</b>, then check weekly backups are on.</li>
+        <li><b>Copy two values.</b> On the server's Overview: the <b>IP address</b>, and the <b>VM ID</b>, which is the number in the server name under the OS (srv<b>123456</b>.hstgr.cloud → 123456). Put both in the client's details.</li>
+        <li><b>Server login.</b> Nothing to do when the VM ID is filled in. Otherwise add your key: server → Settings → SSH keys, paste the output of <i>pbcopy &lt; ~/.ssh/id_ed25519.pub</i>.</li>
+        <li><b>API token (once per Mac).</b> Profile → API → Generate token, then paste it when <i>./agency setup</i> asks.</li></ol></div></details>
       <details><summary>The domain</summary><div><ol>
         <li>The domain is registered in the client's name. Note where its DNS is managed (Hostinger: hPanel → Domains → DNS).</li>
         <li>If it already serves a website, leave it alone until launch day: the shop is built at <span data-v="PREVIEW_DOMAIN"></span> until then.</li></ol></div></details>

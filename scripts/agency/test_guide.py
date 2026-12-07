@@ -130,6 +130,15 @@ class ClientEnvTest(unittest.TestCase):
             self.assertNotEqual(bad.returncode, 0)
             self.assertIn('not a client config', bad.stderr)
 
+    def test_new_quotes_a_hand_edited_config(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            e = {**os.environ, 'AGENCY_CLIENTS_DIR_OVERRIDE': tmp}
+            cfg = ("CLIENT_NAME=Acme Furniture\nSLUG=acme\nTIER=one-time\nINDUSTRY=furniture\n"
+                   "BRIEF=It's \"cosy\" (really) — 🐾 & more\nAUDIENCE='O'\\''Brien\n& co'\n")
+            r = subprocess.run([str(CLI), 'new', '--dry-run'], input=cfg, capture_output=True, text=True, env=e)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('acme-furniture-shopify/.env.client', r.stdout)
+
     def test_boilerplate_gitignore_hides_the_client_env(self):
         for platform in ('shopify', 'wordpress'):
             gitignore = (ROOT / 'boilerplate' / f'{platform}-boilerplate' / '.gitignore').read_text()

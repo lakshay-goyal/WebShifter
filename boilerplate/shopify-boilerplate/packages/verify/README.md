@@ -29,7 +29,8 @@ Human approvals are not runner records. The owner signs them with their own SSH 
 | --- | --- |
 | `AGENCY_RUNNER_KEY` / `AGENCY_RUNNER_KEY_FILE` | HMAC key shared by the runners and the gate, as a CI secret. Honoured only when `CI=true`; elsewhere the key file `~/.config/agency/runner.key` is used. |
 | `AGENCY_BASE_URL` | Storefront URL. Defaults: Shopify `http://localhost:4173` (`vite preview`), WordPress `http://127.0.0.1:${AGENCY_HTTP_PORT:-8080}` (compose). |
-| `ANTHROPIC_API_KEY` | Used by `visual-judge.mjs` only. |
+| `AGENCY_JUDGE_BACKEND` | Judge backend: `claude-cli` (default, logged-in CLI) or `api`. |
+| `ANTHROPIC_API_KEY` | `visual-judge.mjs --backend api` only. |
 | `AGENCY_VERIFY_TOOLS` | Tool install directory (default `~/.cache/agency-verify`). |
 | `AGENCY_CHROMIUM_PATH` | Optional Chromium executable override. |
 
@@ -72,9 +73,11 @@ rejects it.
 
 ## Judge
 
-`visual-judge.mjs` calls the Anthropic Messages API (`claude-opus-5-5`, adaptive thinking,
-structured JSON output, server-side refusal fallback enabled) once per run, in a new
-stateless request each time. It sends only the contact-sheet panels, the agency exemplars, the client's industry,
+`visual-judge.mjs` sends `claude-opus-5-5` one new stateless request per run. The default
+backend, `claude-cli` (`lib/claude-cli.mjs`), uses the logged-in Claude Code CLI, so no API key
+is needed: an isolated `claude -p` per run (empty temp dir, no tools, MCP, skills, settings or
+session; `--json-schema`; API key stripped). `--backend api` (CI) uses the Messages API with
+`ANTHROPIC_API_KEY` and the server-side refusal fallback. It sends only the contact-sheet panels, the agency exemplars, the client's industry,
 positioning, locale and audience facts, and `judge-prompt.md`. It sends no plans, code or
 builder transcript. The categories are distinctiveness, industry fit, reference translation,
 typography, imagery and rhythm, plus a checklist of ten starter-template signs. The record

@@ -416,6 +416,14 @@ def stamp(root, migrate_legacy=False, dry_run=False, refresh_readiness=False):
     review read, so stale ones are only reported unless `refresh_readiness` is set.
     """
     root = Path(root); name = platform(root); notes = []
+    if not merged(root) and not migrate_legacy and (root / CONCEPT).is_file():
+        # Concept stage: the owner signs the pick before ecom-design writes the design record,
+        # so stamp the concept alone and print its approval subject.
+        refreshed = []
+        notes.append(RECORD + ' not written yet (ecom-design writes it): stamped the concept only, no design approval template')
+        _refresh_concept(root, dry_run, refreshed, notes)
+        return {'outcome': 'concept_only' if not dry_run else 'dry_run', 'record': None, 'refreshed': refreshed,
+                'notes': notes, **_concept_approval(root)}
     if not merged(root):
         need(migrate_legacy, RECORD + ' missing; copy templates/design-record.example.json or run stamp-design --migrate to merge the legacy records')
         if dry_run:
@@ -437,17 +445,7 @@ def stamp(root, migrate_legacy=False, dry_run=False, refresh_readiness=False):
     record['stamp'] = {'recorded_at': now(), 'command': 'python3 .agents/harness/cli.py stamp-design', 'refreshed': refreshed}
     if not signature_changes(diff['changed']): notes.append('signature layer is identical to the boilerplate: design approval will be refused')
     if not record['preview']['files']: notes.append('no design-preview files found: design approval will be refused')
-    concept_path = root / CONCEPT
-    if concept_path.is_file():
-        concept = read(concept_path)
-        approved = isinstance(concept.get('selection'), dict) and isinstance(concept['selection'].get('approval'), dict)
-        if not approved:
-            before = []
-            for direction in concept.get('directions', []):
-                _refresh_refs(root, direction.get('preview', {}), '/directions/' + str(direction.get('id')), before)
-            if before and not dry_run: write(concept_path, concept)
-            refreshed += ['concept' + pointer for pointer in before]
-        else: notes.append('concept selection already approved; concept hashes left unchanged')
+    _refresh_concept(root, dry_run, refreshed, notes)
     if not dry_run: write(root / RECORD, record)
     project = read(root / 'context/project.json')
     plan_subject = value_hash(record['quality_plan']) if isinstance(record.get('quality_plan'), dict) else None
@@ -461,9 +459,30 @@ def stamp(root, migrate_legacy=False, dry_run=False, refresh_readiness=False):
               'preview_files': [row['path'] for row in record['preview']['files']], 'notes': notes, 'approval_template': template,
               # ecom-assets binds context/media/asset-brief.json direction.source {path, section: design, sha256} to this.
               'design_section_sha256': value_hash(record['design'])}
-    if concept_path.is_file():
-        concept = read(concept_path)
-        result['concept_approval_subject'] = concept_subject(concept)
-        result['concept_approval_command'] = ('python3 .agents/harness/cli.py approve --reviewer <principal> --key <ssh signing key> --subject-hash '
-                                              + result['concept_approval_subject'] + ' --out context/evidence/concept-approval.json')
+    result.update(_concept_approval(root))
     return result
+
+
+def _refresh_concept(root, dry_run, refreshed, notes):
+    """Until the pick is approved, rewrite stale concept preview hashes (not on a dry run)."""
+    concept_path = root / CONCEPT
+    if not concept_path.is_file(): return
+    concept = read(concept_path)
+    approved = isinstance(concept.get('selection'), dict) and isinstance(concept['selection'].get('approval'), dict)
+    if approved:
+        notes.append('concept selection already approved; concept hashes left unchanged'); return
+    before = []
+    for direction in concept.get('directions', []):
+        _refresh_refs(root, direction.get('preview', {}), '/directions/' + str(direction.get('id')), before)
+    if before and not dry_run: write(concept_path, concept)
+    refreshed += ['concept' + pointer for pointer in before]
+
+
+def _concept_approval(root):
+    """The concept approval subject and command, computed from concept.json as it is on disk."""
+    concept_path = root / CONCEPT
+    if not concept_path.is_file(): return {}
+    subject = concept_subject(read(concept_path))
+    return {'concept_approval_subject': subject,
+            'concept_approval_command': ('python3 .agents/harness/cli.py approve --reviewer <principal> --key <ssh signing key> --subject-hash '
+                                         + subject + ' --out context/evidence/concept-approval.json')}

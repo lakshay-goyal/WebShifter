@@ -1,13 +1,19 @@
 #!/usr/bin/env node
 // Independent visual judge. Sends the build + reference contact-sheet panels, plus the agency's
 // quality-bar exemplars (the owner's 12 annotated reference images), to a SEPARATE
-// vision-model session (Anthropic Messages API, model claude-opus-5-5, key from ANTHROPIC_API_KEY)
-// with none of the builder's context: only the screenshots, the client's industry facts and
-// judge-prompt.md. Runs N (default 3, odd) independent requests, takes the per-category median
-// and writes a runner-signed context/evidence/quality/judge.json. quality.py takes art direction,
-// distinctiveness, reference translation and brand from this record, never from review.json.
+// vision-model session (model claude-opus-5-5) with none of the builder's context: only the
+// screenshots, the client's industry facts and judge-prompt.md. Runs N (default 3, odd) independent
+// requests, takes the per-category median and writes a runner-signed
+// context/evidence/quality/judge.json. quality.py takes art direction, distinctiveness, reference
+// translation and brand from this record, never from review.json.
 //
-//   node packages/verify/visual-judge.mjs [--runs 3] [--effort high] [--exemplars <dir>] [--dry-run]
+// Backends (--backend, or AGENCY_JUDGE_BACKEND):
+//   claude-cli (default): the logged-in Claude Code CLI, one isolated `claude -p` process per run
+//                         (lib/claude-cli.mjs). No ANTHROPIC_API_KEY needed.
+//   api:                  the Anthropic Messages API through @anthropic-ai/sdk, key from ANTHROPIC_API_KEY
+//                         (CI uses this).
+//
+//   node packages/verify/visual-judge.mjs [--runs 3] [--effort high] [--backend claude-cli|api] [--exemplars <dir>] [--dry-run]
 //
 // Exemplars are found by findExemplars(): .agents/harness/exemplars/ in a client repo, else the
 // monorepo's boilerplate/ folder; --exemplars <dir> overrides. They go in their own labelled block
@@ -23,8 +29,10 @@ import {
   CONTACT_SHEETS, JUDGE, OBSERVATIONS, loadPlan, anthropicClient, findExemplars, selectExemplars, harnessFingerprints, main, now, packageDir,
   parseArgs, projectInfo, readJson, rel, repoRoot, runnerKey, sha256, sign, verify, writeJson,
 } from './lib/common.mjs';
+import { runClaudeCliJudge } from './lib/claude-cli.mjs';
 
 export const MODEL = 'claude-opus-5-5';
+export const BACKENDS = ['claude-cli', 'api'];
 export const CATEGORIES = ['distinctiveness', 'industry_fit', 'reference_translation', 'typography', 'imagery', 'rhythm'];
 // Must match TEMPLATE_SIGNS in .agents/harness/quality.py.
 export const TEMPLATE_SIGNS = ['starter_hero_composition', 'starter_section_order', 'default_palette', 'default_typography', 'placeholder_or_stock_imagery', 'generic_copy', 'uniform_card_grid', 'unchanged_header_footer', 'default_spacing_rhythm', 'no_signature_moment'];
@@ -83,9 +91,29 @@ function exemplarDirLabel(root, found) {
   return found.source === 'override' && relative.startsWith('../..') ? path.basename(found.dir) : relative || '.';
 }
 
+/** Messages API backend: returns a function that makes one fresh request per call. */
+async function apiJudge(request) {
+  const { Anthropic, client } = await anthropicClient();
+  return async () => {
+    let response;
+    try { response = await client.beta.messages.create(request); } catch (error) {
+      if (error instanceof Anthropic.AuthenticationError) throw new Error('ANTHROPIC_API_KEY is missing or invalid (or drop --backend api to use the logged-in Claude CLI)');
+      if (error instanceof Anthropic.RateLimitError) throw new Error('rate limited by the Anthropic API; retry later');
+      if (error instanceof Anthropic.APIError) throw new Error(`Anthropic API error ${error.status}: ${error.message}`);
+      throw error;
+    }
+    if (response.stop_reason === 'refusal') throw new Error('judge request was refused: ' + JSON.stringify(response.stop_details));
+    if (response.stop_reason === 'max_tokens') throw new Error('judge response hit max_tokens');
+    const text = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+    return { parsed: JSON.parse(text), served_model: response.model, usage: { input_tokens: response.usage.input_tokens, output_tokens: response.usage.output_tokens } };
+  };
+}
+
 main(async () => {
   const args = parseArgs(); const root = repoRoot(); const key = runnerKey(root);
   const runs = Number(args.runs || 3); if (runs < 3 || runs % 2 === 0) throw new Error('--runs must be an odd number >= 3');
+  const backend = String(args.backend || process.env.AGENCY_JUDGE_BACKEND || 'claude-cli');
+  if (!BACKENDS.includes(backend)) throw new Error(`--backend must be one of: ${BACKENDS.join(', ')}`);
   const observations = readJson(path.join(root, OBSERVATIONS));
   if (!verify(observations, key, ['capture'])) throw new Error('observations.json is not signed by the capture runner');
   const manifest = readJson(path.join(root, CONTACT_SHEETS));
@@ -124,30 +152,21 @@ main(async () => {
     messages: [{ role: 'user', content }],
   };
   if (args['dry-run']) {
-    console.log(JSON.stringify({ outcome: 'dry_run', model: MODEL, exemplars: { ...exemplarRecord, labels: exemplars.chosen.map((e) => e.label) }, images: images.map((i) => i.label), prompt }, null, 2));
+    console.log(JSON.stringify({ outcome: 'dry_run', model: MODEL, backend, exemplars: { ...exemplarRecord, labels: exemplars.chosen.map((e) => e.label) }, images: images.map((i) => i.label), prompt }, null, 2));
     return;
   }
 
-  const { Anthropic, client } = await anthropicClient();
+  const judgeOnce = backend === 'api' ? await apiJudge(request) : () => runClaudeCliJudge({ content, schema, model: MODEL, effort: args.effort || 'high' });
   const results = [];
   for (let i = 0; i < runs; i += 1) {
     // Each run is a fresh, stateless request: no shared conversation, no builder transcript.
-    let response;
-    try { response = await client.beta.messages.create(request); } catch (error) {
-      if (error instanceof Anthropic.AuthenticationError) throw new Error('ANTHROPIC_API_KEY is missing or invalid');
-      if (error instanceof Anthropic.RateLimitError) throw new Error('rate limited by the Anthropic API; retry later');
-      if (error instanceof Anthropic.APIError) throw new Error(`Anthropic API error ${error.status}: ${error.message}`);
-      throw error;
-    }
-    if (response.stop_reason === 'refusal') throw new Error('judge request was refused: ' + JSON.stringify(response.stop_details));
-    if (response.stop_reason === 'max_tokens') throw new Error('judge response hit max_tokens');
-    const text = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
-    const parsed = JSON.parse(text);
+    const { parsed, served_model, usage } = await judgeOnce();
+    if (!parsed?.scores || !parsed?.template_signs) throw new Error('judge answer is missing scores or template_signs');
     results.push({
       scores: Object.fromEntries(CATEGORIES.map((c) => [c, half(parsed.scores[c])])),
       template_signs: Object.fromEntries(TEMPLATE_SIGNS.map((s) => [s, parsed.template_signs[s] === true])),
       rationale: String(parsed.rationale || ''), fixes: (parsed.fixes || []).map(String).slice(0, 5),
-      served_model: response.model, usage: { input_tokens: response.usage.input_tokens, output_tokens: response.usage.output_tokens },
+      served_model, usage,
     });
   }
   const med = Object.fromEntries(CATEGORIES.map((c) => [c, median(results.map((r) => r.scores[c]))]));
@@ -160,7 +179,7 @@ main(async () => {
   ].filter(Boolean);
   const { clientId } = projectInfo(root); const fingerprints = harnessFingerprints(root);
   const record = {
-    schema_version: 1, client_id: clientId, recorded_at: now(), model: MODEL, builder_context: false,
+    schema_version: 1, client_id: clientId, recorded_at: now(), model: MODEL, backend, builder_context: false,
     prompt_sha256: sha256(promptTemplate), brief, observations_sha256: observationsSha,
     source_fingerprint: fingerprints.source_fingerprint, input_fingerprint: fingerprints.input_fingerprint,
     contact_sheets: manifest.sheets.map((s) => s.sheet), images_sent: images.map((i) => ({ label: i.label, ...i.ref })), exemplars: exemplarRecord,
