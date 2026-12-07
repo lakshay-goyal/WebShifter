@@ -446,7 +446,14 @@ Rules:
   note "Claude Code opens in $(rel "$dir"). When it prints \"Task $task finished\", type /exit."
   if [ "$DRY" = 1 ]; then printf '  $ (cd %s && claude %q)\n' "$(rel "$dir")" "$prompt"; return 0; fi
   mkdir -p "$CLIENT_DIR/context/runbook"
-  (cd "$dir" && claude "$prompt") || warn "Claude Code exited with an error"
+  if [ "${AGENCY_HEADLESS:-0}" = 1 ]; then
+    # Unattended run (overnight or orchestrated): no one types /exit, so the session ends by itself.
+    (cd "$dir" && claude -p --dangerously-skip-permissions "$prompt
+- This run is headless: nobody can answer in the session. Put owner questions in $CLIENT_DIR/context/questions.md.") \
+      || warn "Claude Code exited with an error"
+  else
+    (cd "$dir" && claude "$prompt") || warn "Claude Code exited with an error"
+  fi
 
   cd "$CLIENT_DIR"
   if [ "$T_WHERE" = client ]; then git add -A; else git add context/runbook context/questions.md 2>/dev/null || true; fi
@@ -937,6 +944,7 @@ wordpress-one-time.html or wordpress-premium.html. The client's config says whic
   ./agency check <slug>                 health of every domain and container
 
 Add --dry-run to any command to see what it would do.
+Set AGENCY_HEADLESS=1 to run ./agency step without a terminal (claude -p, no prompts).
 EOF
 }
 
