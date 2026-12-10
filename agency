@@ -515,6 +515,60 @@ cmd_approve() {
   note "To approve: open approvals.json, change false to true, save, and run this again (or just run the next step)."
 }
 
+# ── seo: audit → (you review) → fix → (you review) → keep or discard ─────────
+cmd_seo() {
+  load "${1:-}"; in_client
+  local what="${2:-}" live=0 a
+  for a in "${@:3}"; do [ "$a" = --live ] && live=1; done
+  [ "$what" = --live ] && { what=audit; live=1; }
+  command -v seo-agents >/dev/null || die "seo-agents is not installed. Run ./agency setup."
+  # DataForSEO keys come from this client's .env.client (exported by load); an empty value would hide
+  # the SEO agent's own fallback, so drop it.
+  [ -n "${DATAFORSEO_LOGIN:-}" ] || unset DATAFORSEO_LOGIN DATAFORSEO_PASSWORD
+  local site=(); [ "$live" = 1 ] && site=(--site-url "https://$STORE_DOMAIN")
+  case "$what" in
+    audit)
+      step "SEO audit (Claude answers the agent's questions; nothing in the code changes)"
+      if [ -n "$(git status --porcelain)" ]; then run git add -A; run git commit -qm "Checkpoint before SEO"; fi
+      remember SEO_BASE "$(git rev-parse --abbrev-ref HEAD)"
+      local code=0; run seo-agents local . --llm claude_cli --build --render ${site[@]+"${site[@]}"} --json >/dev/null || code=$?
+      [ "$code" = 0 ] || [ "$code" = 3 ] || die "seo-agents audit failed (exit $code)."
+      [ "$code" = 3 ] && warn "some model tasks are still open: seo-agents tasks list ."
+      run seo-agents fix . --dry-run || true
+      ok "summary: $(rel "$CLIENT_DIR")/context/seo/summary.md · full report: context/seo/report.md"
+      step "Now check the audit (guide: SEO audit), then: ./agency seo $SLUG fix" ;;
+    fix)
+      step "Apply the SEO fixes on a new seo/ branch"
+      local code=0; run seo-agents fix . || code=$?
+      [ "$code" = 0 ] || [ "$code" = 4 ] || die "seo-agents fix failed (exit $code)."
+      [ "$code" = 4 ] && warn "some fixes could not be applied; they are listed in context/seo/report.md"
+      run git diff --stat
+      step "Now check the changes (guide: SEO fixes), then: ./agency seo $SLUG keep   (or: discard)" ;;
+    keep)
+      local base="${SEO_BASE:-main}" branch; branch="$(git rev-parse --abbrev-ref HEAD)"
+      step "Re-audit, record which fixes worked, merge into $base"
+      run seo-agents local . --llm claude_cli ${site[@]+"${site[@]}"} --json >/dev/null || true
+      run seo-agents verdict --from-fix-run latest --root . || true
+      run git add -A; run git commit -qm "SEO fixes" || true
+      if [ "$branch" != "$base" ]; then run git checkout -q "$base"; run git merge -q --no-ff "$branch" -m "Merge $branch"; fi
+      run python3 .agents/harness/cli.py validate-seo || warn "the SEO gate still reports issues: context/seo/report.md"
+      if ls context/seo/admin-migration/*.md >/dev/null 2>&1 && [ "$PLATFORM" = wordpress ]; then
+        browser "Some SEO values live in WordPress admin, not in code. Enter the ones listed in $(rel "$CLIENT_DIR")/context/seo/admin-migration/ on launch day" \
+                "Pages / Products → the SEO fields of each; redirects in the Redirects screen"
+      elif ls context/seo/admin-migration/*.md >/dev/null 2>&1; then
+        browser "Some SEO values live in Shopify admin, not in code. Enter the ones listed in $(rel "$CLIENT_DIR")/context/seo/admin-migration/" \
+                "Products / Collections → Search engine listing; Online Store → Navigation → URL redirects"
+      fi
+      ok "kept" ;;
+    discard)
+      local base="${SEO_BASE:-main}" branch; branch="$(git rev-parse --abbrev-ref HEAD)"
+      [ "$branch" != "$base" ] || die "You are on $base: there is no seo/ branch to discard."
+      confirm "Throw away every change on $branch and go back to $base?" || return 0
+      run git checkout -q -f "$base"; run git branch -q -D "$branch"
+      ok "discarded; untracked files the fix created (if any): $(git status --porcelain | wc -l | tr -d ' ')" ;;
+    *) die "Usage: ./agency seo $SLUG audit [--live] | fix | keep [--live] | discard" ;;
+  esac
+}
 
 # ── marketing: email + WhatsApp packages (one-time tier) ─────────────────────
 # The Claude sessions are ./agency step tasks (email-profile, email-plan, email-build, whatsapp-plan,
