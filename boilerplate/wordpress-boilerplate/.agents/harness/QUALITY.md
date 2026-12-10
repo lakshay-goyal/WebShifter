@@ -268,8 +268,7 @@ Existing real admin/commerce/provider/launch gates cannot be waived by this scor
 No deterministic validator proves an aesthetic claim or genuine human identity.
 Checks reject specific known bad outputs; independent review remains essential.
 Human approvals are gates the owner sets to `true` in `approvals.json` at the client repo root.
-An agent cannot produce one without the owner's private key, so keep that key
-passphrase-protected or on hardware, and review every change to the allow-list. Runner HMAC
+The agency CLI undoes any approval a Claude session gives itself. Runner HMAC
 signatures on captures, judge and similarity records are tamper-evidence only. They catch an
 edit after a run, but they cannot stop an agent that runs the runners itself. True proof means
 running `ecom-visual-qa` in CI with the runner key held as a CI secret (`AGENCY_RUNNER_KEY`

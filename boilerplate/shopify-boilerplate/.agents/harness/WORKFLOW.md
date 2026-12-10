@@ -117,8 +117,8 @@ prove.
 storefront in Chromium and signs `observations.json` with the runner key (kept outside `context/`).
 `visual-judge.mjs` scores art direction and distinctiveness in a separate vision-model session,
 and `starter-similarity.mjs` fails pages that still match the unmodified boilerplate. The review
-gate reads those signed records, not agent-typed scores. Design approval is recorded only when the owner
-sets `"design": true` in `approvals.json`; the agency CLI records it outside the run. `ecom-verify` also runs the Lighthouse CI
+gate reads those signed records, not agent-typed scores. Only the owner approves the design
+(`"design": true` in `approvals.json`). `ecom-verify` also runs the Lighthouse CI
 budgets in `packages/verify/lighthouserc.json`. See [QUALITY.md](QUALITY.md) sections 4 to 6.
 
 ## Output quality acceptance (2.5)

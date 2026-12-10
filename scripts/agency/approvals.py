@@ -85,8 +85,7 @@ def marketing(client, data, sync):
         return []
     slug, by, rows = env('SLUG'), env('APPROVER', 'owner') or 'owner', []
     for gate, (agent, kit_gate, what) in MARKETING.items():
-        data.setdefault(gate, False)
-        value, note = data[gate], ''
+        seed, note = gate not in data, ''
         if not (AGENCY / 'agents' / (agent + '_agent') / 'outputs' / slug).is_dir():
             state = 'not ready'; note = 'the ' + agent + ' workspace does not exist yet'
         elif agent == 'email':
@@ -95,6 +94,9 @@ def marketing(client, data, sync):
         else:
             code, out, raw = kit('whatsapp', 'manifest', 'status', '--client', slug)
             state = {'current': 'approved', 'stale': 'superseded', 'unreviewed': 'pending'}.get((out or {}).get('review'), 'unknown')
+        if seed:  # first time this gate appears: keep an approval already recorded in the email/WhatsApp kit
+            data[gate] = state == 'approved'
+        value = data[gate]
         if value is not True:
             if value is not False:
                 rows.append((gate, 'invalid', what, 'use true or false'))

@@ -719,6 +719,7 @@ def approvals(root,sync=False,reviewer='owner'):
                          'note':'the work changed after you approved it: review it again, then set it to true'});continue
         if not sync:
             rows.append({'gate':label,'state':'approved, not recorded yet','what':what,'note':'run ./agency approve to record it'});continue
+        if dirty: write_approvals(root,data);dirty=False
         ref=record_approval(root,gate,subjects,out,extra,reviewer);link(root,ref)
         rows.append({'gate':label,'state':'approved','what':what,'approved_at':read_json(Path(root)/out)['recorded_at'],'note':'recorded now'})
     if dirty: write_approvals(root,data)

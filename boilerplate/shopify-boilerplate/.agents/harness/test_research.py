@@ -231,6 +231,17 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(len(rows), 1); self.assertFalse(rows[0]['approved']); self.assertEqual(len(rows[0]['subject']), 64)
         self.assertEqual('approvals.json research_waivers.direct-1', rows[0]['gate'])
 
+    def test_old_signed_waiver_migrates_into_approvals_json(self):
+        from tests.quality_fixture import ensure_project; ensure_project(self.root)
+        h.atomic_json(self.research / 'waivers.json', {'schema_version': 1, 'waivers': [{'site_id': 'direct-1', 'reason': 'Synthetic: 403'}]})
+        subject = h.waiver_subjects(self.root)[0]['subject']
+        h.atomic_json(self.root / 'context/evidence/research/waiver-direct-1.json', {'schema_version': 1, 'client_id': 'x', 'recorded_at': h.now(), 'actor_kind': 'human',
+            'reviewer': 'owner', 'status': 'approved', 'subject_hashes': [subject], 'method': 'ssh-signature', 'namespace': 'agency-approval'})
+        row = next(r for r in h.approvals(self.root, sync=True)['gates'] if r['gate'] == 'research_waivers.direct-1')
+        self.assertEqual(row['state'], 'approved')
+        self.assertIs(h.read_json(self.root / 'approvals.json')['research_waivers']['direct-1'], True)
+        self.assertEqual(h.read_json(self.root / 'context/evidence/research/waiver-direct-1.json')['method'], 'approvals-json')
+
     def test_page_types_must_match_captures(self):
         data = self.competitors()
         data['competitors'][0]['page_types_captured'] = ['home', 'collection', 'product', 'cart']
