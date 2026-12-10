@@ -68,7 +68,7 @@ flowchart TB
         SKILLS["Harness skills (24)<br/>ecom-* · seo-audit · seo-fix"]
     end
     subgraph L3["Deterministic layer"]
-        HARNESS["Harness runtime (cli.py)<br/>15 checkpoints · fingerprints · signed gates"]
+        HARNESS["Harness runtime (cli.py)<br/>15 checkpoints · fingerprints · approval gates"]
         KITS["Agent kits & CLIs<br/>validate · compile · simulate · export"]
         CONTRACTS["agents/contracts<br/>runtime profiles · golden vectors"]
     end
@@ -86,15 +86,15 @@ flowchart TB
     SVC <--> SHOP & WP
 ```
 
-Each layer has one job. The **reasoning layer** (the model) writes code and content but never signs approvals, commits, or sends anything. The **deterministic layer** checks everything the model writes: harness checkpoints, JSON schemas, golden vectors, and fingerprints that mark stale stages. The **product layer** runs the bundles the agents export without calling a model at runtime.
+Each layer has one job. The **reasoning layer** (the model) writes code and content but never approves its own work, commits, or sends anything. The **deterministic layer** checks everything the model writes: harness checkpoints, JSON schemas, golden vectors, and fingerprints that mark stale stages. The **product layer** runs the bundles the agents export without calling a model at runtime.
 
 ### Harness checkpoints and gates
 
 ```mermaid
 flowchart LR
     explore --> intake --> research(["research"]) --> catalog --> scope --> marketplace --> scaffold
-    scaffold --> concept(["concept ×3"]) -- "✍ approve concept" --> design
-    design -- "✍ approve design" --> assets(["assets"]) --> adminmodel["admin-model"] --> plan
+    scaffold --> concept(["concept ×3"]) -- "✍ concept: true" --> design
+    design -- "✍ design: true" --> assets(["assets"]) --> adminmodel["admin-model"] --> plan
     plan --> test
     subgraph slice["per slice (task)"]
         test["test (red)"] --> implement["implement (green)"] --> review
@@ -105,7 +105,7 @@ flowchart LR
 
 Rectangles are the **15 `cli.py` checkpoint stages** (`STAGES` in `.agents/harness/cli.py`). Rounded nodes (research, concept, assets, visual-qa) are skills enforced by the gate after them. The full rules are in [`boilerplate/harness-src/harness/WORKFLOW.md`](../../boilerplate/harness-src/harness/WORKFLOW.md).
 
-The harness tracks state in `context/state/run.json` inside each client repo. Every stage records the evidence file it wrote and that file's SHA-256. When an input changes (the catalog, design, plan, and so on), every stage that consumed it is marked **stale**, and `./agency status <slug>` names the next stage to run. Approvals marked ✍ are OpenSSH signatures (`ssh-keygen -Y sign -n agency-approval`), checked against `.agents/harness/approvers.allowed_signers`. A model session cannot forge them.
+The harness tracks state in `context/state/run.json` inside each client repo. Every stage records the evidence file it wrote and that file's SHA-256. When an input changes (the catalog, design, plan, and so on), every stage that consumed it is marked **stale**, and `./agency status <slug>` names the next stage to run. Approvals marked ✍ live in one file per client, `approvals.json` at the client folder's root: the owner changes a gate from `false` to `true` and saves. `./agency approve <slug>` (also run before and after every `./agency step`) records each gate set to true next to the fingerprint of the work it covers and prints a table of every gate: approved, ready for review, not ready and why, or reset. If the approved work changes later, the gate goes back to `false` so it is reviewed again; setting `true` back to `false` withdraws an approval.
 
 ### Agents ↔ plugins contracts
 
@@ -164,7 +164,7 @@ Several clients share one VPS: each takes its own `PORT_BASE` block, and every c
 
 | Rule | Where it is enforced |
 |---|---|
-| Model sessions never sign approvals or commit | `agency` step prompt; approvals are SSH signatures the model has no key for |
+| Model sessions never approve their own work or commit | `agency` step prompt; after every session the CLI undoes any `false` → `true` change in `approvals.json` and any approval record the session wrote |
 | No send, publish or install without explicit approval | Premium agents: draft → immutable approval → outbox → policy recheck → submit. Pinterest: one approval per Pin. Marketplace: proposals only |
 | Dry-run by default | Every agent's live mode is opt-in. `./agency … --dry-run` prints every command |
 | Secrets never in git | `.env.client*` lives only in the client folder (gitignored), and `.env.client.generated` is written by the CLI |

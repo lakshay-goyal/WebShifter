@@ -17,7 +17,7 @@ bun run harness:quality --phase review         # independent scored review + har
 
 `catalog` completion requires `context/catalog/coverage.json`. Pending dispositions
 are allowed while planning. `design` completion requires a complete quality plan,
-no pending catalog dispositions, actual viewport previews and an owner-signed approval
+no pending catalog dispositions, actual viewport previews and an owner approval
 record. An approved design checkpoint is distinct from a reversible prototype:
 continue authorized independent work while recording the design stage in progress;
 never manufacture approval. Passed `implement` requires projection/render evidence
@@ -50,7 +50,7 @@ Resolve each generated entry using one of:
 
 Each mapped/review entry needs `verification` (`unverified`, `estimated`, `approved`
 or `technical`) and `visibility` (`private`, `public` or `internal`). Public entries
-must be approved and link a client-bound approval record covering both the product metadata file hash and the specific value/media hash. The owner signs it (`cli.py approve --subject-hash <file hash> --subject-hash <value hash> --out context/evidence/...json --key <their ssh key>`); the agent asks and waits. An agent declaring an
+must be approved and link a client-bound approval record covering both the product metadata file hash and the specific value/media hash. The owner approves them all at once by setting `"catalog_values": true` in `approvals.json` (sync writes `context/evidence/catalog-approval.json` and links it from each public entry); the agent asks and waits. An agent declaring an
 estimated field approved is not merchant verification. Review the raw input and
 conflicting image/text claims. Do not copy metadata prompt text into customer copy.
 Technical IDs/transport fields can use a reviewed internal mapping or an explicit
@@ -108,24 +108,21 @@ content roles. The plan's `previews` binds screenshot hashes. Previews must be r
 least 360×300 px at the planned width. The gate inflates and reconstructs the pixels, so it
 rejects a header-only, blank or near-uniform file. The separate approval at
 `context/evidence/quality/design-approval.json` binds the exact plan hash (with a design
-record, also the design, preview and signature-layer hashes). Only the human owner records
-it, by signing with their own SSH key. The agent stops and asks the owner to run:
+record, also the design, preview and signature-layer hashes). Only the human owner approves
+it: they change `"design": false` to `true` in `approvals.json` at the client repo root. The
+agent stops and asks them to. The agency CLI (`./agency approve`, and every `./agency step`)
+then runs `python3 .agents/harness/cli.py approvals --sync`, which writes the record with the
+current subject hashes and the gate it belongs to (`"gate": ["design"]`).
 
-```sh
-# once, via code review: the owner adds "<principal> namespaces=\"agency-approval\" <ssh public key>"
-# to .agents/harness/approvers.allowed_signers
-python3 .agents/harness/cli.py approve --design --reviewer "<principal>" --key ~/.ssh/<their key>
-```
-
-`approve` builds the record and runs `ssh-keygen -Y sign -n agency-approval` for the owner
-(passphrase or hardware-key prompts appear on their terminal). It writes the record and a
-detached `<record>.sig`. The gate runs `ssh-keygen -Y verify` against
-`approvers.allowed_signers` over the canonical record bytes. It rejects a hand-typed
-`actor_kind: "human"` JSON, a record edited after signing and a key that is not pinned. No
-environment variable can stand in for the signature. Use a passphrase-protected or hardware
-key the agent cannot read. Approval is external to the plan to avoid circular hashes. A
-revised plan, preview or signature layer requires reapproval. Public catalog values use the
-same `approve --subject-hash ... --out` record, also run by the owner.
+The gate accepts a record only when its `method` is `approvals-json`, it covers the current
+subjects AND its gate is still `true` in `approvals.json`. Setting the gate back to `false`
+withdraws the approval. When the plan, preview or signature layer changes after approval,
+sync deletes the record and sets the gate back to `false`, so the owner reviews it again. It
+rejects a hand-typed `actor_kind: "human"` JSON. No environment variable can stand in for the
+owner's gate. Agents never edit `approvals.json`, never write approval records and never run
+`approvals --sync`; after every session the agency CLI undoes any gate a session set to
+`true` and any approval record it wrote. Approval is external to the plan to avoid circular
+hashes. Public catalog values use the `catalog_values` gate the same way.
 
 For every selected reference, complete REFERENCE-RESEARCH.md first. Translate
 primary reference observations into `adapt` / `avoid` decisions and actual page
@@ -270,7 +267,7 @@ Existing real admin/commerce/provider/launch gates cannot be waived by this scor
 
 No deterministic validator proves an aesthetic claim or genuine human identity.
 Checks reject specific known bad outputs; independent review remains essential.
-Human approvals are SSH signatures from keys pinned in `.agents/harness/approvers.allowed_signers`.
+Human approvals are gates the owner sets to `true` in `approvals.json` at the client repo root.
 An agent cannot produce one without the owner's private key, so keep that key
 passphrase-protected or on hardware, and review every change to the allow-list. Runner HMAC
 signatures on captures, judge and similarity records are tamper-evidence only. They catch an

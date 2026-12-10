@@ -172,7 +172,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
   <div class="byline"><span class="av">A</span><div><strong>The agency build playbook</strong><br>One-time package · about 15 minutes to read</div></div>
 
   <p class="lead" style="margin-top:26px">Most shop builds go wrong in the same place: too many things get decided at once, by nobody in particular, and the client only sees the result at the end. We work the other way round. The build is broken into small stages. Each stage does one job, writes down what it found or made, and stops. A person looks at it, takes the decision that stage exists for, and only then does the next one begin.</p>
-  <p>Much of the work is done by Claude, an AI assistant, working inside the project. It researches, designs and builds, but it never approves its own work and never invents facts about the business. Anything it does not know becomes a question for the client. Every approval that matters, such as the design and the launch, is signed by a named person.</p>
+  <p>Much of the work is done by Claude, an AI assistant, working inside the project. It researches, designs and builds, but it never approves its own work and never invents facts about the business. Anything it does not know becomes a question for the client. Every approval that matters, such as the design and the launch, is given by a named person. Claude cannot approve anything for them: if it tries, the change is undone.</p>
   <p>The shop runs on WordPress with WooCommerce, on a private server in the client's name. The business owns all of it, the code, the products, the customers and the orders, and pays no platform fee on its sales. In return, hosting, updates and backups are part of our job, and this guide covers them too.</p>
   <p>This is the <b>One-time</b> package: the shop, plus ready-made email flows and a WhatsApp support assistant that run inside the shop itself, and a Pinterest assistant. The business owns them and runs them itself.</p>
 
@@ -244,8 +244,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
     <fieldset>
       <legend>You, the approver</legend>
       <div class="row2">
-        <div class="f"><label for="APPROVER">Approver id</label><input id="APPROVER" placeholder="approver@youragency"></div>
-        <div class="f"><label for="APPROVER_KEY">Approval key</label><input id="APPROVER_KEY" placeholder="~/.ssh/agency_approver"></div>
+        <div class="f"><label for="APPROVER">Approver name</label><input id="APPROVER" placeholder="owner"></div>
       </div>
     </fieldset>
     <fieldset>
@@ -311,12 +310,12 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
     <article class="step" data-step="setup" data-kind="cmd">
       <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Automatic</span><span>once ever · 5 min</span></div><h4>Prepare the workstation</h4></div>
       <div class="sb">
-        <p class="what">The computer we build on is checked for every tool the work needs, including the one that runs a private copy of the shop on it. It also gets a personal approval key, so every sign-off later can be traced to the person who gave it.</p>
+        <p class="what">The computer we build on is checked for every tool the work needs, including the one that runs a private copy of the shop on it.</p>
         <div class="blk decision"><b>The decision</b>None. This is one-time groundwork.</div>
-        <div class="blk check"><b>How we check it</b>Every tool shows a tick, and the approver has a passphrase they will remember.</div>
+        <div class="blk check"><b>How we check it</b>Every tool shows a tick.</div>
         <div class="op"><div class="ot">Team</div>
           <div class="run">cd ~/Desktop/agency && ./agency setup</div>
-          <p>Install anything it marks as missing, including Docker Desktop, and run it again. The Shopify CLI is only needed for Shopify clients. If it says the approval key was added to the starter project, commit that change.</p>
+          <p>Install anything it marks as missing, including Docker Desktop, and run it again. The Shopify CLI is only needed for Shopify clients.</p>
           <label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
@@ -420,8 +419,8 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
         <div class="op"><div class="ot">Team</div>
           <div class="run">./agency step {{SLUG}} research</div>
           <p><b>To approve the brand direction</b>, open the brand sprint in the client's research folder, change its status from <i>proposed</i> to <i>approved</i>, and add your name and the date.</p>
-          <p><b>A site stays blocked</b> and you accept working without it: use the site's name from the report.</p>
-          <div class="run">./agency approve {{SLUG}} waiver site-name</div>
+          <p><b>A site stays blocked</b> and you accept working without it: in the client folder's <i>approvals.json</i>, under <i>research_waivers</i>, change that site's entry from false to true and save. Then record it:</p>
+          <div class="run">./agency approve {{SLUG}}</div>
           <p><b>Not right?</b></p>
           <div class="run">./agency step {{SLUG}} fix "replace competitor X with Y; the brand is warmer than this"</div>
           <label class="donebox"><input type="checkbox"> Done</label></div>
@@ -434,7 +433,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
         <p class="what">The product list and photos are cleaned up and checked, and the import into WooCommerce, the shop's product manager, is planned. Nothing is imported yet. Missing details become questions, never guesses.</p>
         <div class="blk decision"><b>The decision</b>Which products, variants, prices and photos the shop launches with.</div>
         <div class="blk check"><b>How we check it</b>The product count matches the client's catalogue, the prices are their real prices, and no product code repeats. If the report says the data is only a prototype, the real product list is still owed before launch.</div>
-        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} catalog</div><label class="donebox"><input type="checkbox"> Done</label></div>
+        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} catalog</div><p>Once the client confirms the products, prices and photos: in the client folder's <i>approvals.json</i>, change <i>catalog_values</i> from false to true and save. Then record it:</p><div class="run">./agency approve {{SLUG}}</div><label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
     </div>
@@ -485,7 +484,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
   <section class="chapter" id="ch-design" data-short="Designing the look" data-sum="three concepts, one design">
     <div class="cn">Chapter</div>
     <h2>Designing the look</h2>
-    <p class="intro">Three real, clickable directions come first. One is chosen and signed, and only then is it turned into the full design. This is the stage where the client's taste matters most.</p>
+    <p class="intro">Three real, clickable directions come first. One is chosen and approved, and only then is it turned into the full design. This is the stage where the client's taste matters most.</p>
     <div class="steps">
 
     <article class="step" data-step="concept" data-kind="claude">
@@ -512,7 +511,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
     <article class="step" data-step="pick" data-kind="claude">
       <div class="sh"><span class="num"></span><div class="meta"><span class="kind">AI step</span><span>5 min</span></div><h4>Record the choice</h4></div>
       <div class="sb">
-        <p class="what">Claude writes down the chosen direction and the reasons, ready to be signed.</p>
+        <p class="what">Claude writes down the chosen direction and the reasons, ready for approval.</p>
         <div class="blk decision"><b>The decision</b>Already made in the last step. This step puts it on record.</div>
         <div class="blk check"><b>How we check it</b>The report names the direction that was chosen.</div>
         <div class="op"><div class="ot">Team</div><p>Use the direction's name from the concept report:</p><div class="run">./agency step {{SLUG}} pick "direction name: why it was chosen; what to borrow from the others"</div><label class="donebox"><input type="checkbox"> Done</label></div>
@@ -520,12 +519,12 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
     </article>
 
     <article class="step" data-step="approve-concept" data-kind="cmd">
-      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Sign-off</span><span>1 min</span></div><h4>Sign the concept</h4></div>
+      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Sign-off</span><span>1 min</span></div><h4>Approve the concept</h4></div>
       <div class="sb">
-        <p class="what">The approver signs the chosen concept with their personal key.</p>
+        <p class="what">The approver opens the approvals file in the client's folder, changes the concept entry from false to true and saves it.</p>
         <div class="blk decision"><b>The decision</b>The concept is locked. From here on, the design builds on this direction and nothing else.</div>
-        <div class="blk check"><b>How we check it</b>It asks for the approver's passphrase and confirms the signature.</div>
-        <div class="op"><div class="ot">Team</div><div class="run">./agency approve {{SLUG}} concept</div><label class="donebox"><input type="checkbox"> Done</label></div>
+        <div class="blk check"><b>How we check it</b>The approvals table shows the concept as approved. If the concept changes later, its approval goes back to false and it needs approving again.</div>
+        <div class="op"><div class="ot">Team</div><p>To approve: in the client folder's <i>approvals.json</i>, change <i>concept</i> from false to true and save. Then record it:</p><div class="run">./agency approve {{SLUG}}</div><label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
 
@@ -540,12 +539,12 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
     </article>
 
     <article class="step" data-step="approve-design" data-kind="cmd">
-      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Sign-off</span><span>1 min</span></div><h4>Sign the design</h4></div>
+      <div class="sh"><span class="num"></span><div class="meta"><span class="kind">Sign-off</span><span>1 min</span></div><h4>Approve the design</h4></div>
       <div class="sb">
-        <p class="what">The approver signs the finished design.</p>
+        <p class="what">The approver opens the approvals file in the client's folder, changes the design entry from false to true and saves it.</p>
         <div class="blk decision"><b>The decision</b>The design is approved, and building can start.</div>
-        <div class="blk check"><b>How we check it</b>It confirms the signature. If it refuses because the design changed after it was prepared, Claude prepares it again and you sign again.</div>
-        <div class="op"><div class="ot">Team</div><div class="run">./agency approve {{SLUG}} design</div><p>If it is refused:</p><div class="run">./agency step {{SLUG}} fix "prepare the design for approval again; it was refused with: paste the message"</div><label class="donebox"><input type="checkbox"> Done</label></div>
+        <div class="blk check"><b>How we check it</b>The approvals table shows the design as approved. If the design changes after that, its approval goes back to false by itself: look at it again and approve it again.</div>
+        <div class="op"><div class="ot">Team</div><p>To approve: in the client folder's <i>approvals.json</i>, change <i>design</i> from false to true and save. Then record it:</p><div class="run">./agency approve {{SLUG}}</div><p>If the table says the design is not ready, give Claude the reason it shows:</p><div class="run">./agency step {{SLUG}} fix "prepare the design for approval again; the approvals table says: paste the message"</div><label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
 
@@ -655,10 +654,10 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
       <div class="sh"><span class="num"></span><div class="meta"><span class="kind">People decide</span><span>5–10 min</span></div><h4>Keep the fixes or undo them</h4></div>
       <div class="sb">
         <p class="what">The shop is checked again to see which fixes worked.</p>
-        <div class="blk decision"><b>The decision</b>Keep the fixes or throw them all away. Any remaining issue is either fixed or knowingly accepted with a signature.</div>
+        <div class="blk decision"><b>The decision</b>Keep the fixes or throw them all away. Any remaining issue is either fixed or knowingly accepted by the approver.</div>
         <div class="blk check"><b>How we check it</b>The final SEO check passes. Some values, such as product search titles and redirects, are entered in WordPress at launch, and they are listed for that day.</div>
         <div class="op"><div class="ot">Team</div><div class="run">./agency seo {{SLUG}} keep      <span class="c"># keep them</span>
-./agency seo {{SLUG}} discard   <span class="c"># or throw them away</span></div><p>Accepting a remaining issue:</p><div class="run">./agency approve {{SLUG}} seo</div><label class="donebox"><input type="checkbox"> Done</label></div>
+./agency seo {{SLUG}} discard   <span class="c"># or throw them away</span></div><p>Accepting a remaining issue: in the client folder's <i>approvals.json</i>, change <i>seo_waiver</i> from false to true and save. Then record it:</p><div class="run">./agency approve {{SLUG}}</div><label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
     </div>
@@ -687,7 +686,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
         <p class="what">Claude builds the business profile the emails draw on: shipping, returns, contact details, claims, brand voice and the email look.</p>
         <div class="blk decision"><b>The decision</b>What the emails are allowed to say about the business, and how they sound.</div>
         <div class="blk check"><b>How we check it</b>Every fact is true and has a source, with nothing invented. The voice sounds like the client.</div>
-        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} email-profile</div><p>Then approve the profile:</p><div class="run">./agency marketing {{SLUG}} email-approve profile</div><label class="donebox"><input type="checkbox"> Done</label></div>
+        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} email-profile</div><p>Then approve the profile: in the client folder's <i>approvals.json</i>, change <i>email_profile</i> from false to true and save. Then record it:</p><div class="run">./agency approve {{SLUG}}</div><label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
 
@@ -697,7 +696,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
         <p class="what">Each flow is planned with its trigger, its emails and their timing: welcome, abandoned cart, abandoned checkout, browsing without buying, after purchase and win-back.</p>
         <div class="blk decision"><b>The decision</b>Which flows run, when they send, and which offers they make.</div>
         <div class="blk check"><b>How we check it</b>The timings feel right for this customer, and every discount is one the client actually agreed to.</div>
-        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} email-plan</div><p>Then approve the plan:</p><div class="run">./agency marketing {{SLUG}} email-approve plan</div><label class="donebox"><input type="checkbox"> Done</label></div>
+        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} email-plan</div><p>Then approve the plan: in the client folder's <i>approvals.json</i>, change <i>email_plan</i> from false to true and save. Then record it:</p><div class="run">./agency approve {{SLUG}}</div><label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
 
@@ -707,7 +706,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
         <p class="what">Every email is written in the brand's voice and designed. Previews are made for light mode, dark mode and phones, and everything is checked: claims, links, footer and accessibility. A review workbook is prepared for the client.</p>
         <div class="blk decision"><b>The decision</b>The emails are released for the shop to use.</div>
         <div class="blk check"><b>How we check it</b>The previews look on-brand and read well on a phone, and the validation finds nothing critical. Share the workbook if the client wants to sign off the wording.</div>
-        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} email-build</div><p>Then release it and package it for the shop:</p><div class="run">./agency marketing {{SLUG}} email-approve release
+        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} email-build</div><p>Then release it: in the client folder's <i>approvals.json</i>, change <i>email_release</i> from false to true and save. Then record it and package it for the shop:</p><div class="run">./agency approve {{SLUG}}
 ./agency marketing {{SLUG}} email-export</div><label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
@@ -729,7 +728,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
         <p class="what">The conversations and messages are written, then rehearsed against test scenarios using the same engine the live assistant will use.</p>
         <div class="blk decision"><b>The decision</b>The assistant is approved for the shop.</div>
         <div class="blk check"><b>How we check it</b>Every rehearsal passes. Read three or four of the practice conversations: they sound like the brand, and handing over to a person and opting out both work.</div>
-        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} whatsapp-build</div><p>Then approve it and package it for the shop:</p><div class="run">./agency marketing {{SLUG}} whatsapp-approve
+        <div class="op"><div class="ot">Team</div><div class="run">./agency step {{SLUG}} whatsapp-build</div><p>Then approve it: in the client folder's <i>approvals.json</i>, change <i>whatsapp_review</i> from false to true and save. Then record it and package it for the shop:</p><div class="run">./agency approve {{SLUG}}
 ./agency marketing {{SLUG}} whatsapp-export</div><label class="donebox"><input type="checkbox"> Done</label></div>
       </div>
     </article>
@@ -981,7 +980,7 @@ hostinger vps snapshots restore {{VM_ID}}   <span class="c"># to undo</span></di
       <details><summary>It says there is no report</summary><div>The session ended early. Run the same step again.</div></details>
       <details><summary>Not sure which step is next</summary><div>The pill at the top jumps to the first step you have not ticked. To see where the project itself stands:<div class="op"><div class="run">./agency status {{SLUG}}</div></div></div></details>
       <details><summary>It says “Set … first”</summary><div>Fill in that field in the client's details, click Copy config, repeat “Open the project”, then run the step again.</div></details>
-      <details><summary>A sign-off is refused</summary><div>Run the approve command on its own to see what is waiting. If the signature itself fails, run workstation setup again, which registers your key.<div class="op"><div class="run">./agency approve {{SLUG}}</div></div></div></details>
+      <details><summary>An approval is not taken</summary><div>Run the approve command to see every approval: what is approved, what is ready for your review, and what is not ready yet and why. If one went back to false, the work changed after you approved it: look at it again and set it to true again.<div class="op"><div class="run">./agency approve {{SLUG}}</div></div></div></details>
       <details><summary>The local shop does not start</summary><div>Docker Desktop must be running. If the site itself is broken, set it up again from scratch: in the client's project folder, run the line below (it keeps the code, not the local content).<div class="op"><div class="run">bun run dev --setup</div></div></div></details>
       <details><summary>It says a command is for Shopify clients</summary><div><b>./agency shopify</b> is only for Shopify shops. A WordPress shop goes on its server with <b>./agency server</b> and moves to its domain with <b>./agency live</b>.</div></details>
       <details><summary>The address replacement on launch day went wrong</summary><div>A copy of the database was taken just before it. Restore that copy, then run the launch step again.
@@ -998,9 +997,9 @@ hostinger vps snapshots restore {{VM_ID}}   <span class="c"># to undo</span></di
 <script>
 (() => {
 const TIER = 'one-time', PLATFORM = 'wordpress', NS = 'wordpress-';
-const KEYS = ['CLIENT_NAME','SLUG','PLATFORM','TIER','INDUSTRY','STYLE','BRIEF','AUDIENCE','PRICE_RANGE','COMPETITOR_URLS','INSPIRATION_URLS','CLIENT_FILES','COUNTRY','CURRENCY','TIMEZONE','STORE_DOMAIN','VPS_IP','VM_ID','DNS_AT_HOSTINGER','DNS_ZONE','APPROVER','APPROVER_KEY','RESEND_API_KEY','EMAIL_FROM','EMAIL_REPLY_TO','POSTAL_ADDRESS','META_APP_ID','META_APP_SECRET','WABA_ID','PHONE_NUMBER_ID','WA_TOKEN','PINTEREST_APP_ID','PINTEREST_APP_SECRET','PINTEREST_ACCESS_TOKEN','OPENAI_API_KEY','OPENROUTER_API_KEY','LIVE_SENDING','DATAFORSEO_LOGIN','DATAFORSEO_PASSWORD'];
+const KEYS = ['CLIENT_NAME','SLUG','PLATFORM','TIER','INDUSTRY','STYLE','BRIEF','AUDIENCE','PRICE_RANGE','COMPETITOR_URLS','INSPIRATION_URLS','CLIENT_FILES','COUNTRY','CURRENCY','TIMEZONE','STORE_DOMAIN','VPS_IP','VM_ID','DNS_AT_HOSTINGER','DNS_ZONE','APPROVER','RESEND_API_KEY','EMAIL_FROM','EMAIL_REPLY_TO','POSTAL_ADDRESS','META_APP_ID','META_APP_SECRET','WABA_ID','PHONE_NUMBER_ID','WA_TOKEN','PINTEREST_APP_ID','PINTEREST_APP_SECRET','PINTEREST_ACCESS_TOKEN','OPENAI_API_KEY','OPENROUTER_API_KEY','LIVE_SENDING','DATAFORSEO_LOGIN','DATAFORSEO_PASSWORD'];
 const SECRET = new Set([...document.querySelectorAll('[data-secret]')].map(e => e.id));
-const DEFAULTS = {TIER,PLATFORM,STYLE:'auto',DNS_AT_HOSTINGER:'yes',PORT_BASE:'3100',APPROVER:'approver@youragency',APPROVER_KEY:'~/.ssh/agency_approver',COUNTRY:'IN',CURRENCY:'INR',TIMEZONE:'Asia/Kolkata',LIVE_SENDING:'no'};
+const DEFAULTS = {TIER,PLATFORM,STYLE:'auto',DNS_AT_HOSTINGER:'yes',PORT_BASE:'3100',APPROVER:'owner',COUNTRY:'IN',CURRENCY:'INR',TIMEZONE:'Asia/Kolkata',LIVE_SENDING:'no'};
 const STORE = 'agency-client-' + NS + TIER + '-v1', PREF = 'agency-prefs-v1', OLD = 'agency-client-v1';
 const $ = id => document.getElementById(id);
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };

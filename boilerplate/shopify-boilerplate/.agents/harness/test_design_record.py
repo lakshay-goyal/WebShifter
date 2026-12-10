@@ -59,7 +59,7 @@ class DesignRecordTests(unittest.TestCase):
         stamped = h.read_json(self.root/dr.CONCEPT)
         self.assertEqual(stamped['directions'][0]['preview']['files'][0]['sha256'], h.digest(b'one'))
         self.assertEqual(result['concept_approval_subject'], dr.concept_subject(stamped))
-        self.assertIn(result['concept_approval_subject'], result['concept_approval_command'])
+        self.assertIn('approvals.json concept', result['concept_approval_gate'])
 
     def test_legacy_records_are_read_until_migrated_then_merged_record_wins(self):
         h.validate_design_contract(self.root); h.validate_build_readiness(self.root); h.validate_quality(self.root, 'design', approved=True)
@@ -106,7 +106,7 @@ class DesignRecordTests(unittest.TestCase):
         stamped = dr.load_record(self.root)
         self.assertEqual(h.schema_errors(stamped, 'design-record'), [])
         self.assertEqual(stamped['preview']['route'], dr.LAYERS[self.platform]['route'])
-        self.assertIn('cli.py approve --design', result['approval_template']['command'])
+        self.assertEqual('approvals.json design', result['approval_template']['gate'])
         self.assertNotIn('status', result['approval_template'])
         self.assertIn(dr.value_hash(stamped['signature']), result['approval_template']['subject_hashes'])
         self.assertIn('STOP', result['approval_template']['note'])
@@ -163,6 +163,29 @@ class DesignRecordTests(unittest.TestCase):
         dr.stamp(self.root)  # design and preview sections unchanged; only the signature diff moved
         with self.assertRaisesRegex(h.HarnessError, 'approval does not cover'): h.validate_stage_outputs(self.root, 'design')
         approve_design(self.root, h); h.validate_stage_outputs(self.root, 'design')
+
+    def test_approvals_sync_records_and_links_the_owner_gates(self):
+        seed_design_signature(self.root, h)
+        # The owner's true gates are recorded and the concept record is linked into concept.json by sync alone.
+        (self.root/'context/evidence/concept-approval.json').unlink(); (self.root/dr.APPROVAL).unlink()
+        concept = h.read_json(self.root/dr.CONCEPT); concept['selection'].pop('approval'); h.atomic_json(self.root/dr.CONCEPT, concept)
+        rows = {r['gate']: r for r in h.approvals(self.root, sync=True)['gates']}
+        self.assertEqual((rows['concept']['state'], rows['design']['state']), ('approved', 'approved'))
+        self.assertEqual(h.read_json(self.root/dr.CONCEPT)['selection']['approval']['path'], 'context/evidence/concept-approval.json')
+        dr.validate_concept(self.root, h.schema_errors, h.quality_module().approval); h.validate_stage_outputs(self.root, 'design')
+        # The signature layer changes after approval: sync withdraws the design gate, the concept stays approved.
+        (self.root/self.paths['signature']).write_text('signature changed after the owner approved'); dr.stamp(self.root)
+        rows = {r['gate']: r for r in h.approvals(self.root, sync=True)['gates']}
+        self.assertEqual((rows['concept']['state'], rows['design']['state']), ('approved', 'reset to false'))
+        self.assertIs(h.read_json(self.root/'approvals.json')['design'], False)
+        with self.assertRaisesRegex(h.HarnessError, 'human design approval required|quality artifact missing'): h.validate_stage_outputs(self.root, 'design')
+        # Withdrawing the concept (true -> false) removes its record and link.
+        approvals = h.read_json(self.root/'approvals.json'); approvals['concept'] = False; h.atomic_json(self.root/'approvals.json', approvals)
+        h.approvals(self.root, sync=True)
+        self.assertFalse((self.root/'context/evidence/concept-approval.json').exists())
+        self.assertNotIn('approval', h.read_json(self.root/dr.CONCEPT)['selection'])
+        # The SEO waiver is not offered before an audit exists.
+        self.assertIn('no SEO audit yet', next(r for r in h.approvals(self.root)['gates'] if r['gate'] == 'seo_waiver')['note'])
 
     def test_approval_must_reference_stamped_preview_files(self):
         seed_design_signature(self.root, h)

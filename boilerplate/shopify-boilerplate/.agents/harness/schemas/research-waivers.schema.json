@@ -48,7 +48,7 @@
             "pattern": "\\S"
           },
           "approval": {
-            "description": "Added by `cli.py approve --waiver <site_id>` when the human owner signs. An entry without it fails the research gate. Its subject is the hash of this entry without `approval`.",
+            "description": "Added by ./agency (cli.py approvals --sync) when the owner sets research_waivers.<site_id> to true in approvals.json. An entry without it fails the research gate. Its subject is the hash of this entry without `approval`.",
             "type": "object",
             "additionalProperties": false,
             "required": [

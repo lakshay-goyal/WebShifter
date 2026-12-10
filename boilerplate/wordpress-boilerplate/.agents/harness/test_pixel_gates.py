@@ -8,9 +8,7 @@ import tempfile
 import unittest
 from unittest import mock
 from contextlib import redirect_stderr
-import shutil
-import subprocess
-from tests.quality_fixture import seed_quality, png_bytes, page_png, judge_runs, write_judge, write_similarity, ssh_test_key, approve, TEST_RUNNER_KEY
+from tests.quality_fixture import seed_quality, png_bytes, page_png, judge_runs, write_judge, write_similarity, owner_sets, approve, TEST_RUNNER_KEY
 
 HERE=Path(__file__).parent
 spec=importlib.util.spec_from_file_location('pixel_gate_cli',HERE/'cli.py');h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
@@ -98,52 +96,59 @@ class PixelGateTests(unittest.TestCase):
             self.assertTrue(path.is_relative_to(home));self.assertEqual(path.name,'runner.key');self.assertEqual(path.stat().st_mode&0o777,0o600)
             with self.assertRaisesRegex(h.HarnessError,'already exists'):h.init_runner_key(self.root)
 
-    # ---- human approval is an SSH signature from a key pinned in the repository ----
-    def test_self_typed_or_token_human_approval_fails(self):
+    # ---- human approval is a gate the owner sets to true in approvals.json ----
+    def test_self_typed_human_approval_fails(self):
         typed={'schema_version':1,'client_id':'pilot','recorded_at':h.now(),'actor_kind':'human','reviewer':'agent@example.invalid','status':'approved','subject_hashes':[self.q.plan_hash(self.root)]}
-        self.put(APPROVAL,typed);(self.root/(APPROVAL+'.sig')).unlink()
-        with self.assertRaisesRegex(h.HarnessError,'signature missing'):h.validate_quality(self.root,'design',approved=True)
-        # The old token/HMAC shape is refused outright.
-        self.put(APPROVAL,{**typed,'approval_token_sha256':'0'*64});(self.root/(APPROVAL+'.sig')).write_text('forged')
-        with self.assertRaisesRegex(h.HarnessError,'legacy token/HMAC'):h.validate_quality(self.root,'design',approved=True)
-        # A garbage signature file does not verify.
         self.put(APPROVAL,typed)
-        with self.assertRaisesRegex(h.HarnessError,'does not verify'):h.validate_quality(self.root,'design',approved=True)
-    def test_env_vars_cannot_forge_an_approval(self):
+        with self.assertRaisesRegex(h.HarnessError,'predates approvals.json'):h.validate_quality(self.root,'design',approved=True)
+        # The old SSH-signed shape is not accepted either: the owner approves in approvals.json.
+        self.put(APPROVAL,{**typed,'method':'ssh-signature','namespace':'agency-approval'})
+        with self.assertRaisesRegex(h.HarnessError,'predates approvals.json'):h.validate_quality(self.root,'design',approved=True)
+        # A typed record naming a gate the owner never set to true fails.
+        self.put(APPROVAL,{**typed,'method':'approvals-json','gate':['concept']})
+        with self.assertRaisesRegex(h.HarnessError,'concept is not true'):h.validate_quality(self.root,'design',approved=True)
+    def test_withdrawn_or_missing_gate_fails(self):
+        self.assertEqual(h.validate_quality(self.root,'design',approved=True)['outcome'],'passed')
+        owner_sets(self.root,['design'],False)
+        with self.assertRaisesRegex(h.HarnessError,'design is not true'):h.validate_quality(self.root,'design',approved=True)
+        owner_sets(self.root,['design'],'yes')
+        with self.assertRaisesRegex(h.HarnessError,'design is not true'):h.validate_quality(self.root,'design',approved=True)
+        (self.root/'approvals.json').unlink()
+        with self.assertRaisesRegex(h.HarnessError,'approvals.json missing'):h.validate_quality(self.root,'design',approved=True)
+    def test_records_are_refused_while_the_gate_is_false(self):
+        owner_sets(self.root,['design'],False);before=(self.root/APPROVAL).read_bytes()
         # The pre-SSH env overrides are not read at all, so exporting them grants nothing.
         with mock.patch.dict(os.environ,{'AGENCY_APPROVAL_TOKEN':'agent-invented-token-123','AGENCY_APPROVER_SHA256':hashlib.sha256(b'agent-invented-token-123').hexdigest()}):
-            with self.assertRaisesRegex(h.HarnessError,'needs --key'):h.record_approval(self.root,'agent@example.invalid',['0'*64],APPROVAL)
-            with redirect_stderr(io.StringIO()):
-                with self.assertRaises(SystemExit):h.main(['--root',str(self.root),'approve','--design','--reviewer','agent@example.invalid'])
-                self.assertEqual(h.main(['--root',str(self.root),'approve','--design','--reviewer','agent@example.invalid','--key',self.tmp.name+'/none']),1)
-    def test_agent_key_not_in_allow_list_cannot_sign(self):
-        rogue=ssh_test_key('rogue','agent@example.invalid')
-        before=(self.root/APPROVAL).read_bytes()
-        with self.assertRaisesRegex(h.HarnessError,'does not verify'):h.record_approval(self.root,rogue['principal'],[self.q.plan_hash(self.root)],APPROVAL,key=rogue['key'])
-        # The pinned owner's principal with the rogue key fails too, and nothing was written.
-        with self.assertRaisesRegex(h.HarnessError,'does not verify'):h.record_approval(self.root,ssh_test_key()['principal'],[self.q.plan_hash(self.root)],APPROVAL,key=rogue['key'])
+            with self.assertRaisesRegex(h.HarnessError,'not true in approvals.json'):h.record_approval(self.root,['design'],[self.q.plan_hash(self.root)],APPROVAL)
         self.assertEqual((self.root/APPROVAL).read_bytes(),before)
-    def test_missing_or_empty_allow_list_fails_closed(self):
-        empty=Path(self.tmp.name)/'empty_signers';empty.write_text('# no keys pinned yet\n')
-        with mock.patch.dict(self.q.TEST_HOOKS,{'allowed_signers':str(empty)}):
-            with self.assertRaisesRegex(h.HarnessError,'no approver public key is pinned'):h.validate_quality(self.root,'design',approved=True)
-        with mock.patch.dict(self.q.TEST_HOOKS,{'allowed_signers':None}):
-            with self.assertRaisesRegex(h.HarnessError,'allow-list missing'):h.validate_quality(self.root,'design',approved=True)
-    def test_cli_approval_is_ssh_signed_and_editing_it_breaks_it(self):
+    def test_sync_records_true_gates_and_resets_changed_work(self):
+        (self.root/APPROVAL).unlink();owner_sets(self.root,['design'],False)
+        status=h.approvals(self.root)
+        self.assertEqual(next(r for r in status['gates'] if r['gate']=='design')['state'],'ready for your review')
+        self.assertFalse((self.root/APPROVAL).exists())
+        owner_sets(self.root,['design'])
+        result=h.approvals(self.root,sync=True,reviewer='owner@example.invalid')
+        self.assertEqual(next(r for r in result['gates'] if r['gate']=='design')['state'],'approved')
+        record=self.read(APPROVAL);self.assertEqual(record['method'],'approvals-json');self.assertEqual(record['gate'],['design'])
         self.assertEqual(h.validate_quality(self.root,'design',approved=True)['outcome'],'passed')
-        record=self.read(APPROVAL);self.assertEqual(record['method'],'ssh-signature');self.assertEqual(record['namespace'],'agency-approval')
-        sig=(self.root/(APPROVAL+'.sig')).read_text();self.assertIn('BEGIN SSH SIGNATURE',sig)
-        # The signature verifies with plain ssh-keygen over the canonical record bytes.
-        signers=ssh_test_key()['allowed_signers']
-        proc=subprocess.run(['ssh-keygen','-Y','verify','-f',signers,'-I',record['reviewer'],'-n','agency-approval','-s',str(self.root/(APPROVAL+'.sig'))],input=self.q.approval_payload(record),capture_output=True)
-        self.assertEqual(proc.returncode,0,proc.stderr)
-        record['subject_hashes'].append('f'*64);self.put(APPROVAL,record)
-        with self.assertRaisesRegex(h.HarnessError,'does not verify'):h.validate_quality(self.root,'design',approved=True)
-    def test_cli_approve_command_signs_with_the_given_key(self):
-        signer=ssh_test_key()
+        # A second sync changes nothing.
+        before=(self.root/APPROVAL).read_bytes();h.approvals(self.root,sync=True);self.assertEqual((self.root/APPROVAL).read_bytes(),before)
+        # The plan changes after approval: sync deletes the record and sets the gate back to false.
+        self.plan['preflight']['primary_direction']='Changed after the owner approved';self.put(self.q.PLAN,self.plan)
+        result=h.approvals(self.root,sync=True)
+        self.assertEqual(next(r for r in result['gates'] if r['gate']=='design')['state'],'reset to false')
+        self.assertFalse(self.q.read(self.root/'approvals.json')['design']);self.assertFalse((self.root/APPROVAL).exists())
+    def test_sync_resets_a_gate_with_nothing_to_approve(self):
+        owner_sets(self.root,['concept'])
+        result=h.approvals(self.root,sync=True)
+        row=next(r for r in result['gates'] if r['gate']=='concept')
+        self.assertEqual(row['state'],'reset to false');self.assertIn('no concept yet',row['note'])
+        self.assertIs(self.q.read(self.root/'approvals.json')['concept'],False)
+    def test_approvals_command_lists_every_gate(self):
         with redirect_stderr(io.StringIO()),mock.patch('sys.stdout',new_callable=io.StringIO) as out:
-            code=h.main(['--root',str(self.root),'approve','--design','--reviewer',signer['principal'],'--key',signer['key']])
-        self.assertEqual(code,0,out.getvalue());self.assertEqual(h.validate_quality(self.root,'design',approved=True)['outcome'],'passed')
+            code=h.main(['--root',str(self.root),'approvals'])
+        self.assertEqual(code,0,out.getvalue())
+        self.assertLessEqual({'concept','design','catalog_values','seo_waiver'},{r['gate'] for r in __import__('json').loads(out.getvalue())['gates']})
 
     # ---- visual scores come from the signed, context-free judge ----
     def test_review_cannot_self_score_judge_owned_categories(self):

@@ -4,7 +4,7 @@
 
 ### An AI-native e-commerce agency: one repo, one CLI, from client intake to a live store with marketing agents
 
-*Shopify (Hydrogen) and WordPress (WooCommerce) builds, run as one AI coding session per task. Every step is checked by a deterministic harness and gated by signed human approvals. Email, WhatsApp, Pinterest, SEO and image agents are plugged in.*
+*Shopify (Hydrogen) and WordPress (WooCommerce) builds, run as one AI coding session per task. Every step is checked by a deterministic harness and gated by human approvals the AI cannot give itself. Email, WhatsApp, Pinterest, SEO and image agents are plugged in.*
 
 `8 agents` · `2 platform boilerplates` · `24 harness skills` · `15 gated checkpoints` · `2,187 automated agent tests`
 
@@ -35,9 +35,9 @@ An agency normally needs a designer, a developer, an SEO specialist and a market
 
 | Problem in a typical agency | How this repo solves it |
 |---|---|
-| Every store looks like the theme it started from | A research → 3 concepts → signed pick → design pipeline, with crawled competitor references and an art-direction quality bar |
+| Every store looks like the theme it started from | A research → 3 concepts → approved pick → design pipeline, with crawled competitor references and an art-direction quality bar |
 | AI output is confident but unverified | A **deterministic harness** (`cli.py`) validates every stage. Evidence is hashed, and changed inputs mark later stages *stale* |
-| Nobody knows what was approved | Approvals are **OpenSSH signatures**. The AI session has no key, so it cannot sign |
+| Nobody knows what was approved | Every client has **one `approvals.json`**: the owner flips a gate from `false` to `true`. The CLI undoes any approval a Claude session gives itself, and resets a gate when the approved work changes |
 | Marketing is set up once and forgotten | **One-time** agents build email and WhatsApp flows and the Pinterest launch. **Premium** agents run daily, weekly and monthly reviews and approved campaigns |
 | Hand-offs lose context | Each client is its own git repo. `context/` holds every brief, decision, piece of evidence and runbook report |
 | Deploys are tribal knowledge | `./agency server` / `./agency live` script DNS, the VPS, HTTPS, containers and the scheduler from one env file |
@@ -47,7 +47,7 @@ An agency normally needs a designer, a developer, an SEO specialist and a market
 ```bash
 pbpaste | ./agency new                 # create the client repo from the guide's intake form
 ./agency step acme research            # ONE Claude Code session does ONE task, then writes a report
-./agency approve acme concept          # a human signs the gate
+./agency approve acme                  # record gates the owner set to true in approvals.json
 ./agency seo acme audit                # SEO agent on the client checkout
 ./agency server acme && ./agency live acme
 ```
@@ -75,7 +75,7 @@ flowchart TB
 
     subgraph WORK["Per-client repo (clients/‹slug›-‹platform›/, gitignored)"]
         CTX["context/<br/>intake · research · design · tasks · evidence · runbook"]
-        HAR[".agents/harness/cli.py<br/>15 checkpoints · fingerprints · signed gates"]
+        HAR[".agents/harness/cli.py<br/>15 checkpoints · fingerprints · approval gates"]
         CODE["store code<br/>from the boilerplate"]
     end
 
@@ -143,7 +143,7 @@ flowchart LR
     end
     subgraph P3["3 · Design"]
         direction TB
-        C["concept<br/>3 directions as code"] --> G1{{"✍ approve concept"}} --> D["design"] --> G2{{"✍ approve design"}} --> AS["assets<br/>image_agent"]
+        C["concept<br/>3 directions as code"] --> G1{{"✍ concept: true"}} --> D["design"] --> G2{{"✍ design: true"}} --> AS["assets<br/>image_agent"]
     end
     subgraph P4["4 · Build"]
         direction TB
@@ -165,11 +165,11 @@ flowchart LR
 | # | Phase | Command(s) | Human gate | Writes (in the client repo) |
 |---|---|---|---|---|
 | 0 | Onboard | `pbpaste \| ./agency new` | n/a | git repo from the boilerplate, `.env.client` (chmod 600, gitignored), `context/intake/*`, ~25 generated secrets |
-| 1 | Understand | `step explore` · `intake` · `research` · `catalog` | `approve waiver <site>` for references that could not be crawled | `context/knowledge/`, `client-profile.json`, `requirements.json`, `context/research/*`, catalog validation |
+| 1 | Understand | `step explore` · `intake` · `research` · `catalog` | `research_waivers.<site>: true` for references that could not be crawled | `context/knowledge/`, `client-profile.json`, `requirements.json`, `context/research/*`, catalog validation |
 | 2 | Decide | `step scope` · `marketplace` · `scaffold` | owner approves any paid apps | `solution.md`, `feature-matrix.json`, `bootstrap.json` |
-| 3 | Design | `step concept` · `preview` · `step pick` · `step design` · `step assets` | **`approve concept`**, **`approve design`** | `context/design/concept.json`, `design-record.json`, art-directed media |
+| 3 | Design | `step concept` · `preview` · `step pick` · `step design` · `step assets` | **`concept: true`**, **`design: true`** | `context/design/concept.json`, `design-record.json`, art-directed media |
 | 4 | Build | `step admin-model` · `plan` · `slice` + `review` (repeated) · `visual-qa` · `verify` | P0/P1 review findings block | `editability.json`, `tasks.json`, per-slice red/green evidence, `verification.json`, `acceptance.json` |
-| 5 | Grow | `seo audit/fix/keep` · `marketing … ` | **`approve seo`** (waiver only), email profile/plan/release gates | `context/seo/*`, `agent-packages/{email,whatsapp}/*.bundle.json` |
+| 5 | Grow | `seo audit/fix/keep` · `marketing … ` | **`seo_waiver: true`** (waiver only), `email_profile` / `email_plan` / `email_release` gates | `context/seo/*`, `agent-packages/{email,whatsapp}/*.bundle.json` |
 | 6 | Launch | `shopify` · `server` · `live` · `check` | owner: payments, domain | Oxygen deploy, `.env.deploy/`, VPS stack, DNS records |
 
 Every step writes a report to `context/runbook/<task>.md` and is committed automatically. `./agency status <slug>` shows the next stage and which slices are ready. Add `--dry-run` to any command to print what it would do.
@@ -191,7 +191,7 @@ sequenceDiagram
 
     Op->>CLI: ./agency step acme design
     CLI->>H: resume → next-task.json (is this stage ready? are inputs fresh?)
-    CLI->>CC: task prompt + skill ecom-design + rules: never sign, never commit
+    CLI->>CC: task prompt + skill ecom-design + rules: never approve, never commit
     CC->>Repo: read context/ (brief, concept, research, tokens)
     CC->>Repo: write theme code + context/design/design-record.json
     CC->>H: validate stage, record evidence (sha256 of every artifact)
@@ -199,7 +199,9 @@ sequenceDiagram
     CC->>Repo: context/runbook/design.md (+ open questions → questions.md)
     CLI->>Repo: git commit "step design"
     CLI-->>Op: report path + next stage
-    Op->>CLI: ./agency approve acme design  (ssh-keygen -Y sign)
+    CLI->>Repo: guard: undo any approval the session gave itself
+    Op->>Repo: approvals.json, set design from false to true
+    Op->>CLI: ./agency approve acme  (records it, shows every gate)
 ```
 
 There is one task per session, so a session never has to hold the whole project in context. State lives in files (`context/state/run.json`), not in chat history, and any session can resume from it.
@@ -288,7 +290,7 @@ Full tables with sources: **[benchmarks/README.md](benchmarks/README.md)**
 | **Harness** | 91/91 regression tests per boilerplate; 450 knowledge notes with 0 lint errors |
 | **Shopify client prototype** | 93 app + 94 harness tests passing; 259 products and 1,433 media files hash-verified; 1,172 optimized WebP images; 25 responsive views with 0 overflow |
 | **WordPress client SEO** | 18 pages audited → 51 ranked fixes; agent self-evaluation **0.953** in 5.35 s |
-| **Quality loop** | A 37.5/100 rubric audit of the first storefront drove harness v3: mandatory research, 3 signed concepts, visual QA, editability contract |
+| **Quality loop** | A 37.5/100 rubric audit of the first storefront drove harness v3: mandatory research, 3 approved concepts, visual QA, editability contract |
 
 Per-client evidence (harness stages, catalog, editability, SEO, Lighthouse) is collected by `python3 scripts/docs/collect_benchmarks.py` into **`benchmarks/clients/`, which is gitignored**, so client data never reaches this public repo.
 
@@ -314,11 +316,11 @@ Per-client evidence (harness stages, catalog, editability, SEO, Lighthouse) is c
 
 ```bash
 git clone https://github.com/lakshay-goyal/WebShifter.git agency && cd agency
-./agency setup          # checks tools, creates the SSH + approval keys, installs seo-agents, logs into Hostinger
+./agency setup          # checks tools, creates the server SSH key, installs seo-agents, logs into Hostinger
 ./agency help
 ```
 
-`setup` creates `~/.ssh/agency_approver` (the key that signs gates, with a passphrase) and registers it in both boilerplates' `approvers.allowed_signers`.
+Approvals need no setup. Each client folder has one `approvals.json`: the owner changes a gate from `false` to `true` and saves, and `./agency approve <slug>` (also run before and after every `./agency step`) records it and prints every gate. Setting `true` back to `false` withdraws an approval.
 
 ### 3. Try every agent offline: no keys, no accounts
 
@@ -364,7 +366,8 @@ pbpaste | ./agency new                     # → clients/acme-shopify/ (its own 
 ./agency step acme explore                 # then intake, research, catalog, scope, marketplace, scaffold…
 ./agency step acme concept && ./agency preview acme
 ./agency step acme pick "Direction B: warmer, product-first"
-./agency approve acme concept
+# set "concept": true in clients/acme-shopify/approvals.json, then
+./agency approve acme
 ./agency status acme                       # what's next at any point
 ```
 
@@ -428,7 +431,7 @@ cd website/admin && bun install && bun dev         # agency ops dashboard
 
 - **The model reasons and code verifies.** Agents write the plans, code and copy. Schemas, harness checkpoints, golden vectors and test suites decide whether that output passes.
 - **Evidence over assertion.** Every business fact carries its source. Every checkpoint stores the SHA-256 of what it checked. "Unknown" is a valid answer, and a guess is not.
-- **Humans own irreversible steps.** Concepts, designs, SEO waivers, campaigns and each Pin need a signed or explicit approval. Sending and publishing are dry-run by default.
+- **Humans own irreversible steps.** Concepts, designs, SEO waivers, campaigns and each Pin need an explicit approval in the client's `approvals.json`, which a Claude session can never give. Sending and publishing are dry-run by default.
 - **One task, one session.** Small, resumable steps with file-based state replace long chat threads.
 - **One contract, three runtimes.** Agent exports are tested against the same vectors in JavaScript, TypeScript and PHP.
 - **SOLID Python services.** Protocol ports, constructor injection and factory registries (see each agent's `ARCHITECTURE.md`).

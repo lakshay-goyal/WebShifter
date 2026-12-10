@@ -89,13 +89,12 @@ concrete `blocker` and hashed `attempt_evidence`, and keep the crawler's recorde
 attempts. A blocked site, or a missing discovered page type or width, fails the
 design stage. Retry with `--headed` (an operator can clear a human check with
 `--challenge-wait-ms`), and if it still fails, stop and ask the human. Only a waiver the
-owner signs lets the stage pass. Record the entry in `context/research/waivers.json`
+owner approves lets the stage pass. Record the entry in `context/research/waivers.json`
 ([schema](schemas/research-waivers.schema.json)): the site, optional page types and the
-reason. Then stop and ask the owner to run
-`python3 .agents/harness/cli.py approve --waiver <site_id> --reviewer <principal> --key <their ssh key>`
-(`cli.py waiver-subjects` prints it). That signs the entry's hash with a key pinned in
-`.agents/harness/approvers.allowed_signers` and links the record as `approval`; editing the
-entry afterwards voids it. Never sign, write or edit a waiver approval yourself. Do not
+reason. Then stop and ask the owner to set `research_waivers.<site_id>` to `true` in
+`approvals.json` (the agency CLI adds the entry as `false`; `cli.py approvals` lists it). Sync
+records the entry's hash and links the record as `approval`; editing the entry afterwards
+resets the gate to `false`. Never edit `approvals.json` or a waiver approval yourself. Do not
 silently omit a citation or claim it was inspected.
 Design and later design-dependent checkpoints validate exact ID/URL coverage,
 manifest freshness, crawler captures, required pages/viewports and artifact integrity. Review must

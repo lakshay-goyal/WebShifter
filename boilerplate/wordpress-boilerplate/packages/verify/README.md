@@ -22,8 +22,8 @@ node packages/verify/install-tools.mjs          # playwright, @axe-core/playwrig
 python3 .agents/harness/cli.py runner-key --init  # ~/.config/agency/runner.key (0600); in CI use the AGENCY_RUNNER_KEY secret
 ```
 
-Human approvals are not runner records. The owner signs them with their own SSH key
-(`cli.py approve ... --key`), verified against `.agents/harness/approvers.allowed_signers`.
+Human approvals are not runner records. The owner gives them by setting a gate to `true` in
+`approvals.json` at the client repo root (`cli.py approvals` lists the gates).
 
 | Variable | Purpose |
 | --- | --- |
@@ -143,8 +143,8 @@ on every pull request.
 
 Runner HMAC signatures are tamper-evidence only: they catch records edited after a run, but
 whoever can run these runners (including the building agent) can sign. True proof means
-running `ecom-visual-qa` in CI with the runner key as a CI secret. Human approvals are SSH
-signatures from keys pinned in `.agents/harness/approvers.allowed_signers`, which an agent
-cannot produce without the owner's private key.
+running `ecom-visual-qa` in CI with the runner key as a CI secret. Human approvals are gates
+the owner sets to `true` in `approvals.json`; the agency CLI undoes any gate or approval record
+a Claude session changes.
 The judge is a model and can be wrong. A human review of the contact sheets is still part of
 acceptance.

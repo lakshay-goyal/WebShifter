@@ -32,7 +32,7 @@ then relaunches the site in headed real Chrome (channel "chrome") with a persist
 profile so an operator can pass a human check. --headed starts in that mode.
 --challenge-wait-ms keeps a headed window open that long for an operator to clear a
 challenge. Outcomes (captured/partial/blocked) are recorded per site; a blocked site
-fails ecom-design unless the owner signs a waiver (context/research/waivers.json + cli.py approve --waiver <site_id>).`;
+fails ecom-design unless the owner approves a waiver (context/research/waivers.json, then research_waivers.<site_id>: true in approvals.json).`;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
@@ -319,7 +319,7 @@ async function main() {
   }
   console.log(JSON.stringify({ manifest: path.relative(root, manifestPath), outcomes }, null, 2));
   if (outcomes.some((o) => o.outcome !== 'captured')) {
-    console.error('Some sites were not fully captured. Retry with --headed (real Chrome), or record the gap in context/research/waivers.json and ask the owner to sign it with cli.py approve --waiver <site_id>.');
+    console.error('Some sites were not fully captured. Retry with --headed (real Chrome), or record the gap in context/research/waivers.json and ask the owner to set research_waivers.<site_id> to true in approvals.json.');
     process.exitCode = 3;
   }
 }

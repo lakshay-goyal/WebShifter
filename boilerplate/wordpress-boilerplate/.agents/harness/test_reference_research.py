@@ -184,7 +184,7 @@ class ReferenceResearchTests(unittest.TestCase):
         typed = {'schema_version': 1, 'client_id': 'pilot', 'recorded_at': '2026-01-01T00:00:00+00:00', 'actor_kind': 'human', 'reviewer': 'agent@example.invalid', 'status': 'approved', 'subject_hashes': []}
         ensure_project(self.root); path = self.root / 'context/evidence/research/typed.json'; h.atomic_json(path, typed)
         self.waive({'site_id': 'sample', 'reason': 'Synthetic 403 after headed retry', 'approval': {'path': 'context/evidence/research/typed.json', 'sha256': h.digest(path.read_bytes())}})
-        with self.assertRaisesRegex(h.HarnessError, 'signature missing'):
+        with self.assertRaisesRegex(h.HarnessError, 'predates approvals.json'):
             self.validate()
         self.waive({'site_id': 'sample', 'reason': 'Synthetic 403 after headed retry'}, approve=True)
         self.validate()

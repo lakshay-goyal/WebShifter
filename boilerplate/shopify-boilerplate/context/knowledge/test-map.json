@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "shopify",
   "schema_version": 1,
-  "source_fingerprint": "a81c72f371051a034e0e62c32f5538abc450abee7c985e98f54fe90978bd8631",
+  "source_fingerprint": "cab0634829d9cdcc3eea4676a3c39a33fd02fe351af61384956541dd4fae33ac",
   "tests": [
     {
       "execution": "not_run",
@@ -55,7 +55,7 @@
       "id": ".agents/harness/tests/quality_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "c53216fd27049dfd33f362791d9dfd93c7fb8174aef8d4a13aea2855a4fa8b3a",
+      "sha256": "80b76e623347c46cb5a52faaa4624b7d3f2fd1bf9cf5c752867feae53469c6d3",
       "source": ".agents/harness/tests/quality_fixture.py",
       "verified": false
     },
@@ -372,6 +372,15 @@
       "review_depth": "static-extraction",
       "sha256": "6b4097895a8d04c8e2a75ab7d1a854d6b5f2ca9e6b5507ffdbebb5e579283f66",
       "source": "packages/components/scripts/smoke.tsx",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "packages/verify/lib/claude-cli.test.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "6de41e0449aa83c9397259c840f5aeb03fec4635f611980760dafac53716413a",
+      "source": "packages/verify/lib/claude-cli.test.mjs",
       "verified": false
     },
     {

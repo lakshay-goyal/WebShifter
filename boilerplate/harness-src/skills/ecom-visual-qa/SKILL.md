@@ -49,7 +49,7 @@ new direction or signature system, reopen it explicitly:
 `python3 .agents/harness/cli.py checkpoint --stage design --status in_progress` marks design in
 progress and every later passed stage stale. (Any edit under `context/design/` also invalidates
 design onward at the next checkpoint.) Then rework the signature layer, rerun `stamp-design` and
-stop for a new owner approval (`cli.py approve --design`, run by the owner) before design can
+stop for a new owner approval (`"design": true` in `approvals.json`, set by the owner) before design can
 pass again. Never edit a signed record, lower a threshold or
 re-run the judge until a run happens to pass.
 

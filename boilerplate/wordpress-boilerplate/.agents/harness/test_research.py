@@ -208,7 +208,7 @@ class ResearchTests(unittest.TestCase):
             self.validate()
         h.atomic_json(self.research / 'waivers.json', {'schema_version': 1, 'waivers': [
             {'site_id': target['id'], 'reason': 'Synthetic: 403 in headless and headed Chrome'}]})
-        # A typed waiver is not a decision: the owner must sign it.
+        # A typed waiver is not a decision: the owner must approve it in approvals.json.
         with self.assertRaisesRegex(h.HarnessError, 'not approved; stop and ask the owner'):
             self.validate()
         approve_waiver(h, self.root, target['id'])
@@ -222,14 +222,14 @@ class ResearchTests(unittest.TestCase):
         waivers = json.loads((self.research / 'waivers.json').read_text())
         waivers['waivers'][0]['reason'] = 'Synthetic: agent rewrote the reason after approval'
         h.atomic_json(self.research / 'waivers.json', waivers)
-        with self.assertRaisesRegex(h.HarnessError, 'lacks a valid owner-signed approval.*does not cover'):
+        with self.assertRaisesRegex(h.HarnessError, 'lacks a valid owner approval.*does not cover'):
             self.validate()
 
-    def test_waiver_subjects_command_lists_the_human_command(self):
+    def test_waiver_subjects_lists_the_owner_gate(self):
         h.atomic_json(self.research / 'waivers.json', {'schema_version': 1, 'waivers': [{'site_id': 'direct-1', 'page_types': ['cart'], 'reason': 'Synthetic: cart needs login'}]})
         rows = h.waiver_subjects(self.root)
         self.assertEqual(len(rows), 1); self.assertFalse(rows[0]['approved']); self.assertEqual(len(rows[0]['subject']), 64)
-        self.assertIn('approve --waiver direct-1', rows[0]['command'])
+        self.assertEqual('approvals.json research_waivers.direct-1', rows[0]['gate'])
 
     def test_page_types_must_match_captures(self):
         data = self.competitors()

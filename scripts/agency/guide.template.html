@@ -175,7 +175,7 @@ footer{max-width:720px;margin:0 auto;padding:30px 18px 70px;color:var(--mut);fon
 const TIER = '@@TIER@@', PLATFORM = '@@PLATFORM@@', NS = '@@NS@@';
 const KEYS = [@@KEYS@@];
 const SECRET = new Set([...document.querySelectorAll('[data-secret]')].map(e => e.id));
-const DEFAULTS = {TIER,PLATFORM,STYLE:'auto',DNS_AT_HOSTINGER:'yes',PORT_BASE:'3100',APPROVER:'approver@youragency',APPROVER_KEY:'~/.ssh/agency_approver',COUNTRY:'IN',CURRENCY:'INR',TIMEZONE:'Asia/Kolkata',LIVE_SENDING:'no'};
+const DEFAULTS = {TIER,PLATFORM,STYLE:'auto',DNS_AT_HOSTINGER:'yes',PORT_BASE:'3100',APPROVER:'owner',COUNTRY:'IN',CURRENCY:'INR',TIMEZONE:'Asia/Kolkata',LIVE_SENDING:'no'};
 const STORE = 'agency-client-' + NS + TIER + '-v1', PREF = 'agency-prefs-v1', OLD = 'agency-client-v1';
 const $ = id => document.getElementById(id);
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };

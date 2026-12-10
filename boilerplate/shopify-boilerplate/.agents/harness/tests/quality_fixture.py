@@ -1,26 +1,22 @@
 """Synthetic validator fixtures only. Never client approval, browser proof or production acceptance.
 
 Valid fixtures are built the way the real runners build them: decodable PNG pixels, records signed
-with a runner key supplied by the test and an SSH-signed approval written by `cli.py approve`. The
-throwaway SSH key and allow-list live in a temp dir and reach quality.py only through the in-process
-TEST_HOOKS attribute (never an environment variable). Without ssh-keygen these tests are skipped.
+with a runner key supplied by the test (in-process TEST_HOOKS, never an environment variable), and
+approval records written by `cli.py record_approval` after the synthetic owner sets the gate to true
+in the temp repo's approvals.json.
 """
-import atexit
 import importlib.util
 import json
 import os
 from pathlib import Path
-import shutil
 import struct
-import subprocess
 import sys
-import tempfile
-import unittest
 import zlib
 
 TEST_RUNNER_KEY = 'synthetic-test-runner-key-not-a-real-secret-0000'
 TEST_PRINCIPAL = 'synthetic-approver@example.invalid'
-_KEYS = {}
+# Approval record path -> the approvals.json gate that covers it.
+GATES = {'context/evidence/quality/design-approval.json': ['design'], 'context/evidence/concept-approval.json': ['concept']}
 
 
 def shared_quality():
@@ -33,25 +29,19 @@ def shared_quality():
     return module
 
 
-def ssh_test_key(name='approver', principal=TEST_PRINCIPAL):
-    """Generate (once per process) a throwaway ed25519 key and an allow-list naming it."""
-    if name not in _KEYS:
-        if shutil.which('ssh-keygen') is None: raise unittest.SkipTest('ssh-keygen unavailable; SSH approval signatures cannot be tested')
-        folder = Path(tempfile.mkdtemp(prefix='agency-test-ssh-')); atexit.register(shutil.rmtree, folder, True)
-        key = folder / name
-        subprocess.run(['ssh-keygen', '-q', '-t', 'ed25519', '-N', '', '-C', principal, '-f', str(key)], check=True)
-        public = ' '.join(Path(str(key) + '.pub').read_text().split()[:2])
-        signers = folder / 'allowed_signers'
-        signers.write_text('# synthetic test allow-list, not a real approver\n' + principal + ' ' + public + '\n')
-        _KEYS[name] = {'key': str(key), 'public': public, 'allowed_signers': str(signers), 'principal': principal}
-    return _KEYS[name]
-
-
 def use_test_keys():
-    q = shared_quality(); signer = ssh_test_key()
+    q = shared_quality()
     q.TEST_HOOKS['runner_key'] = TEST_RUNNER_KEY
-    q.TEST_HOOKS['allowed_signers'] = signer['allowed_signers']
-    return signer
+
+
+def owner_sets(root, gate, value=True):
+    """Synthetic stand-in for the owner editing approvals.json; NOT an actual human approval."""
+    path = Path(root) / 'approvals.json'
+    data = json.loads(path.read_text()) if path.is_file() else {}
+    node = data
+    for key in gate[:-1]: node = node.setdefault(key, {})
+    node[gate[-1]] = value
+    path.write_text(json.dumps(data, indent=2) + '\n')
 
 
 def pin_version(root, **pins):
@@ -69,15 +59,18 @@ def ensure_project(root, client_id='pilot'):
 
 
 def approve_waiver(h, root, site_id):
-    """Synthetic stand-in for the owner running `cli.py approve --waiver <site_id> --key`."""
-    ensure_project(root); signer = use_test_keys()
-    return h.approve_waivers(root, signer['principal'], site_id, signer['key'])
+    """Synthetic owner sets research_waivers.<site_id> to true; the record is written and linked as sync would."""
+    ensure_project(root); use_test_keys(); gate = ['research_waivers', site_id]; owner_sets(root, gate)
+    subjects = [x['subject'] for x in h.waiver_subjects(root, site_id)]
+    ref = h.record_approval(root, gate, subjects, 'context/evidence/research/waiver-' + site_id + '.json', {'waiver_site_id': site_id}, TEST_PRINCIPAL)
+    h._waiver_link(root, site_id, ref)
+    return ref
 
 
-def approve(h, root, subjects, out, extra=None):
-    """Synthetic stand-in for the owner running `cli.py approve --key`; NOT an actual human approval."""
-    signer = use_test_keys()
-    return h.record_approval(root, signer['principal'], subjects, out, extra, key=signer['key'])
+def approve(h, root, subjects, out, extra=None, gate=None):
+    """Synthetic owner sets the gate to true in approvals.json, then the record is written; NOT an actual human approval."""
+    use_test_keys(); gate = gate or GATES[out]; owner_sets(root, gate)
+    return h.record_approval(root, gate, subjects, out, extra, TEST_PRINCIPAL)
 
 
 def png_bytes(width, height, rows, channels=3, filters=None):
@@ -143,7 +136,7 @@ def seed_quality(root,h,complete=True):
     applicable={'brand','content','responsive','behavior','editability','art_direction','distinctiveness'}
     plan={'schema_version':1,'client_id':client,'preflight':{'industry':'Content services','positioning':'Useful explanatory content','locale':'en-IN','audience_jobs':['Understand the service before contact'],'primary_direction':'Information-led and readable','font_rationale':'System typography for a content-first fixture','color_rationale':'Contrast with a restrained action role','sources':[ref('context/intake/quality-business.md')],'colors':colors,'typography':fonts,'spacing':[8,16,24,40],'control_height':44,'control_tolerance':2,'normal_text_contrast':4.5,'large_text_contrast':3},'viewports':views,'previews':previews,'reference_principles':[],'categories':{k:{'applicable':k in applicable,'reason':'Synthetic content-only scope; no product, home, listing or external reference'} for k in q.WEIGHTS},'components':[{'id':'content','source':'apps/quality-view.tsx','parameter_contract':contract,'parameters':{'title':'Synthetic title'},'contract_check':proof}], 'pages':[{'path':'/sample','kind':'custom','goal':'Read a useful introduction and choose a next action','requirement_ids':[req_id],'states':['default','focus'],'control_groups':['actions'],'sections':[{'id':role,'role':role,'component_id':'content','purpose':'Synthetic '+role,'content_requirements':['Source-backed service explanation or genuine next action']} for role in ['introduction','next_action']],'assertions':[{'id':'sample-heading','kind':'heading','expected':'Synthetic title'}]}]}
     put(q.COVERAGE,q.catalog_inventory(root));put(q.PLAN,plan)
-    # SSH-signed approval through the CLI, as the owner would record it (synthetic key, not a real approval).
+    # Approval as ./agency records it once the owner sets design to true (synthetic, not a real approval).
     approve(h,root,[q.plan_hash(root)],'context/evidence/quality/design-approval.json')
     if complete:refresh_quality_evidence(root,h)
     return plan

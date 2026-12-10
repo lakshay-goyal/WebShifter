@@ -532,24 +532,49 @@ def validate_signature_system(contract):
             raise HarnessError('signature system recurring_motif must recur on at least three page types')
     return choices
 
-def record_approval(root,reviewer,subjects,out,extra=None,key=None):
-    """The HUMAN owner runs this: it builds the record and `ssh-keygen -Y sign`s it with their own key.
+# ---- Human approvals: one owner-edited approvals.json at the client repo root. ----
+# The owner changes a gate from false to true. `approvals --sync` (run by ./agency before and after every
+# session) then writes a record under context/evidence/ naming the gate and the subject hashes of the work
+# as it is at that moment. The gates check that record AND that its gate is still true in approvals.json.
+# When the work changes after approval, sync deletes the record and sets the gate back to false.
+CONCEPT_APPROVAL='context/evidence/concept-approval.json'
+DESIGN_APPROVAL='context/evidence/quality/design-approval.json'
+CATALOG_APPROVAL='context/evidence/catalog-approval.json'
+APPROVALS_HELP=('Change a value from false to true to approve it, save the file, then run ./agency approve <client> '
+                '(./agency step also picks it up). If the work changes after you approved it, it is set back to false '
+                'so you can look again. Setting true back to false withdraws an approval. Claude never edits this file.')
+APPROVALS_TEMPLATE={'how_to_approve':APPROVALS_HELP,'concept':False,'design':False,'catalog_values':False,'research_waivers':{},'seo_waiver':False}
+GATE_INFO={'concept':'the concept direction you picked','design':'the finished design (theme, previews, quality plan)',
+           'catalog_values':'every catalog value and photo marked public','seo_waiver':'releasing without passing the SEO gate (this exact source)',
+           'research_waivers':'a reference site Claude could not capture'}
 
-    The record and its detached `<out>.sig` are accepted only when the signature verifies against a
-    public key pinned in .agents/harness/approvers.allowed_signers. An agent cannot produce one.
-    """
+def write_approvals(root,data):
+    path=Path(root)/quality_module().APPROVALS_FILE
+    fd,temp=tempfile.mkstemp(prefix='.'+path.name+'.',dir=path.parent)
+    try:
+        with os.fdopen(fd,'w') as stream: json.dump(data,stream,indent=2,ensure_ascii=False);stream.write('\n')
+        os.replace(temp,path)
+    finally:
+        if os.path.exists(temp): os.unlink(temp)
+
+def record_approval(root,gate,subjects,out,extra=None,reviewer='owner'):
+    """Write the evidence record for a gate the owner set to true in approvals.json."""
     q=quality_module();root=Path(root);target=inside(root,out)
     if not target.is_relative_to((root/'context/evidence').resolve()) or target.suffix!='.json': raise HarnessError('approval records are .json files under context/evidence')
-    if not reviewer or not reviewer.strip() or not subjects: raise HarnessError('approval needs --reviewer and at least one subject hash')
-    if not key: raise HarnessError('approval needs --key: the owner\'s SSH signing key (private key, or its .pub with the key loaded in ssh-agent)')
-    if not all(isinstance(x,str) and re.fullmatch(r'[0-9a-f]{64}',x) for x in subjects): raise HarnessError('approval subjects must be sha256 hex values')
-    record={'schema_version':1,'client_id':read_json(root/'context/project.json')['client_id'],'recorded_at':now(),'actor_kind':'human','reviewer':reviewer.strip(),'status':'approved','subject_hashes':sorted(set(subjects)),'method':'ssh-signature','namespace':q.APPROVAL_NAMESPACE,**(extra or {})}
-    try: signature=q.sign_approval(root,record,key)
-    except ValueError as exc: raise HarnessError(str(exc)) from exc
-    sig=q.signature_file(target);sig.parent.mkdir(parents=True,exist_ok=True)
-    temp=sig.with_name('.'+sig.name+'.tmp');temp.write_bytes(signature);os.replace(temp,sig)
+    if q.gate_value(q.read_approvals(root),gate) is not True: raise HarnessError('gate '+q.gate_label(gate)+' is not true in '+q.APPROVALS_FILE+'; only the owner sets it')
+    if not subjects or not all(isinstance(x,str) and re.fullmatch(r'[0-9a-f]{64}',x) for x in subjects): raise HarnessError('approval subjects must be sha256 hex values')
+    record={'schema_version':1,'client_id':read_json(root/'context/project.json')['client_id'],'recorded_at':now(),'actor_kind':'human','reviewer':(reviewer or 'owner').strip() or 'owner',
+            'status':'approved','subject_hashes':sorted(set(subjects)),'method':q.APPROVAL_METHOD,'gate':list(gate),**(extra or {})}
     atomic_json(target,record)
-    return {'outcome':'approved','path':out,'signature':Path(out).as_posix()+'.sig','subjects':record['subject_hashes'],'reviewer':record['reviewer']}
+    return {'path':out,'sha256':digest(target.read_bytes())}
+
+def _approval_record(root,out,gate):
+    """The approvals.json-backed record at `out` for `gate`, or None (missing, legacy or for another gate)."""
+    path=Path(root)/out
+    if not path.is_file(): return None
+    try: record=read_json(path)
+    except HarnessError: return None
+    return record if record.get('method')==quality_module().APPROVAL_METHOD and record.get('gate')==list(gate) else None
 
 def waiver_subjects(root,site_id=None):
     """Subject hash of each research waiver entry (its content without the approval reference)."""
@@ -560,16 +585,150 @@ def crawl_manifest_module():
     spec=importlib.util.spec_from_file_location('harness_crawl_manifest_cli',Path(__file__).with_name('crawl_manifest.py'))
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
-def approve_waivers(root,reviewer,site_id,key):
-    """Sign every waiver entry for one site, then link the signed record from waivers.json."""
-    module=crawl_manifest_module();subjects=waiver_subjects(root,site_id)
-    if not subjects: raise HarnessError('no waiver entry for site '+site_id+' in '+module.WAIVERS)
-    out='context/evidence/research/waiver-'+site_id+'.json'
-    result=record_approval(root,reviewer,[x['subject'] for x in subjects],out,{'waiver_site_id':site_id},key=key)
-    path=Path(root)/module.WAIVERS;data=read_json(path);ref={'path':out,'sha256':digest((Path(root)/out).read_bytes())}
-    for waiver in data['waivers']:
-        if waiver.get('site_id')==site_id: waiver['approval']=ref
-    atomic_json(path,data);return {**result,'waivers':len(subjects)}
+# Each gate: subjects(root) -> (subject hashes, extra record fields) or raises _NotReady; link(root, ref|None) points the work at its record.
+class _NotReady(Exception): pass
+
+def _concept_subjects(root):
+    dr=design_record_module();path=Path(root)/dr.CONCEPT
+    if not path.is_file(): raise _NotReady('no concept yet: run the concept step')
+    concept=read_json(path)
+    if not (concept.get('selection') or {}).get('direction_id'): raise _NotReady('no direction picked yet: run the pick step')
+    return [dr.concept_subject(concept)],{}
+def _concept_link(root,ref):
+    dr=design_record_module();path=Path(root)/dr.CONCEPT
+    if not path.is_file(): return
+    concept=read_json(path);selection=concept.get('selection')
+    if not isinstance(selection,dict) or selection.get('approval')==ref or (ref is None and 'approval' not in selection): return
+    if ref is None: selection.pop('approval',None)
+    else: selection['approval']=ref
+    atomic_json(path,concept)
+
+def _design_subjects(root):
+    dr=design_record_module()
+    try:
+        if dr.merged(root):
+            template=dr.stamp(root,dry_run=True).get('approval_template') or {}
+            subjects=template.get('subject_hashes') or []
+            if not subjects: raise _NotReady('stamp-design printed no design approval subjects')
+            return subjects,({'preview':template['preview']} if 'preview' in template else {})
+        return [quality_module().plan_hash(root)],{}
+    except (HarnessError,ValueError,OSError,KeyError,TypeError) as exc: raise _NotReady('no design to approve yet: '+str(exc)) from exc
+
+def _seo_subjects(root):
+    result=seo_module().validate(root)
+    if result['outcome']=='passed': raise _NotReady('the SEO gate passes: nothing to waive')
+    if not result.get('scorecard'): raise _NotReady('no SEO audit yet: run ./agency seo <slug> audit')
+    return [seo_waiver_subject(root)],{'waiver':'seo'}
+
+def _catalog_rows(root):
+    q=quality_module();path=Path(root)/q.COVERAGE
+    if not path.is_file(): raise _NotReady('no catalog coverage yet: run the catalog step')
+    coverage=read_json(path);rows=[]
+    for product in coverage.get('products') or []:
+        source=(product.get('source') or {}).get('sha256')
+        for kind in ('fields','media'):
+            for item in product.get(kind) or []:
+                if item.get('visibility')=='public' and item.get('verification')=='approved': rows.append((source,item))
+    return coverage,rows
+def _catalog_subjects(root):
+    _,rows=_catalog_rows(root)
+    if not rows: raise _NotReady('no catalog value is marked public and approved yet')
+    return sorted({x for source,item in rows for x in (source,item.get('sha256')) if isinstance(x,str)}),{}
+def _catalog_link(root,ref):
+    try: coverage,rows=_catalog_rows(root)
+    except _NotReady: return
+    changed=False
+    for _,item in rows:
+        if ref is None and 'approval' in item: item.pop('approval');changed=True
+        elif ref is not None and item.get('approval')!=ref: item['approval']=ref;changed=True
+    if changed: atomic_json(Path(root)/quality_module().COVERAGE,coverage)
+
+def _waiver_link(root,site_id,ref):
+    module=crawl_manifest_module();path=Path(root)/module.WAIVERS
+    if not path.is_file(): return
+    data=read_json(path);changed=False
+    for waiver in data.get('waivers',[]):
+        if waiver.get('site_id')!=site_id: continue
+        if ref is None and 'approval' in waiver: waiver.pop('approval');changed=True
+        elif ref is not None and waiver.get('approval')!=ref: waiver['approval']=ref;changed=True
+    if changed: atomic_json(path,data)
+
+def _gates(root):
+    """[(gate path, record path, subjects fn, link fn)] for every approval point of this client."""
+    gates=[(['concept'],CONCEPT_APPROVAL,_concept_subjects,_concept_link),
+           (['design'],DESIGN_APPROVAL,_design_subjects,lambda r,ref:None),
+           (['catalog_values'],CATALOG_APPROVAL,_catalog_subjects,_catalog_link),
+           (['seo_waiver'],SEO_WAIVER,_seo_subjects,lambda r,ref:None)]
+    try: sites=sorted({row['site_id'] for row in waiver_subjects(root)})
+    except HarnessError: sites=[]
+    for site in sites:
+        def subjects(r,site=site):
+            found=[x['subject'] for x in waiver_subjects(r,site)]
+            if not found: raise _NotReady('no waiver entry for '+site)
+            return found,{'waiver_site_id':site}
+        gates.append((['research_waivers',site],'context/evidence/research/waiver-'+site+'.json',subjects,lambda r,ref,site=site:_waiver_link(r,site,ref)))
+    return gates
+
+def _legacy_covers(root,out,subjects_fn):
+    """True when an older signed record at `out` already covers the current work (seeds approvals.json once)."""
+    path=Path(root)/out
+    if not path.is_file(): return False
+    try: record=read_json(path);subjects,_=subjects_fn(root)
+    except (HarnessError,_NotReady): return False
+    return record.get('method')=='ssh-signature' and record.get('status')=='approved' and set(subjects)<=set(record.get('subject_hashes') or [])
+
+def approvals(root,sync=False,reviewer='owner'):
+    """Create approvals.json when missing, then report (and with sync, apply) every gate."""
+    q=quality_module();root=Path(root);path=q.approvals_path(root);created=False
+    if path.is_symlink(): raise HarnessError(q.APPROVALS_FILE+' must be a regular file')
+    if not path.is_file():
+        data=json.loads(json.dumps(APPROVALS_TEMPLATE))
+        for gate,out,subjects_fn,_ in _gates(root):
+            if len(gate)==1 and _legacy_covers(root,out,subjects_fn): data[gate[0]]=True
+        write_approvals(root,data);created=True
+    data=q.read_approvals(root);dirty=False;rows=[]
+    for key,value in APPROVALS_TEMPLATE.items():
+        if key not in data: data[key]=json.loads(json.dumps(value));dirty=True
+    if not isinstance(data.get('research_waivers'),dict): data['research_waivers']={};dirty=True
+    gates=_gates(root);sites={g[0][1] for g in gates if g[0][0]=='research_waivers'}
+    for site in [s for s in data['research_waivers'] if s not in sites]: data['research_waivers'].pop(site);dirty=True
+    for gate,out,subjects_fn,link in gates:
+        if gate[0]=='research_waivers' and gate[1] not in data['research_waivers']:
+            data['research_waivers'][gate[1]]=_legacy_covers(root,out,subjects_fn);dirty=True
+        value=q.gate_value(data,gate);label=q.gate_label(gate)
+        what=GATE_INFO.get(gate[0],'')+((': '+gate[1]) if len(gate)>1 else '')
+        try: subjects,extra=subjects_fn(root);reason=None
+        except _NotReady as exc: subjects,extra,reason=None,{},str(exc)
+        record=_approval_record(root,out,gate)
+        if value is not True:
+            if value is not False: rows.append({'gate':label,'state':'invalid','what':what,'note':'use true or false'});continue
+            if sync and record is not None: (Path(root)/out).unlink();link(root,None)
+            rows.append({'gate':label,'state':'ready for your review' if reason is None else 'not ready','what':what,**({'note':reason} if reason else {})});continue
+        if subjects is None:
+            if sync:
+                q_set(data,gate,False);dirty=True
+                if record is not None: (Path(root)/out).unlink();link(root,None)
+            rows.append({'gate':label,'state':'reset to false' if sync else 'nothing to approve yet','what':what,'note':reason});continue
+        if record is not None and set(subjects)<=set(record.get('subject_hashes') or []):
+            if sync: link(root,{'path':out,'sha256':digest((Path(root)/out).read_bytes())})
+            rows.append({'gate':label,'state':'approved','what':what,'approved_at':record.get('recorded_at')});continue
+        if record is not None:
+            if sync:
+                (Path(root)/out).unlink();link(root,None);q_set(data,gate,False);dirty=True
+            rows.append({'gate':label,'state':'reset to false' if sync else 'changed since approval','what':what,
+                         'note':'the work changed after you approved it: review it again, then set it to true'});continue
+        if not sync:
+            rows.append({'gate':label,'state':'approved, not recorded yet','what':what,'note':'run ./agency approve to record it'});continue
+        ref=record_approval(root,gate,subjects,out,extra,reviewer);link(root,ref)
+        rows.append({'gate':label,'state':'approved','what':what,'approved_at':read_json(Path(root)/out)['recorded_at'],'note':'recorded now'})
+    if dirty: write_approvals(root,data)
+    return {'file':q.APPROVALS_FILE,'created':created,'synced':sync,'gates':rows,
+            'note':'Only the owner edits '+q.APPROVALS_FILE+'. Agents stop and ask the owner to set a gate to true.'}
+
+def q_set(data,gate,value):
+    node=data
+    for key in gate[:-1]: node=node.setdefault(key,{})
+    node[gate[-1]]=value
 
 def init_runner_key(root):
     import secrets
@@ -1024,7 +1183,7 @@ def require_seo_gate(root,thresholds=None):
     if inside(root,SEO_WAIVER).is_file():
         try: quality_module().approval(root,SEO_WAIVER,[seo_waiver_subject(root)]);return {**result,'outcome':'waived','waiver':SEO_WAIVER}
         except ValueError as exc: raise HarnessError('SEO gate failed ('+'; '.join(result['failures'])+') and the SEO waiver is invalid: '+str(exc)) from exc
-    raise HarnessError('SEO gate failed: '+'; '.join(result['failures'])+'. Run the seo-audit/seo-fix skills, or the HUMAN owner signs a waiver: cli.py approve --seo-waiver --reviewer <you> --key <ssh key>')
+    raise HarnessError('SEO gate failed: '+'; '.join(result['failures'])+'. Run the seo-audit/seo-fix skills, or the owner waives it by setting "seo_waiver": true in approvals.json')
 
 def resume(root):
     with state_lock(root):
@@ -1132,15 +1291,10 @@ def main(argv=None):
     sub.add_parser('validate-concept')
     p=sub.add_parser('exemplars',help='List the agency quality-bar exemplar images to open before concept/design (exemplars.py)');p.add_argument('--dir',type=Path);p.add_argument('--check',action='store_true')
     p=sub.add_parser('theme-baseline',help='Boilerplate maintainers: record/check the theme baseline manifest');p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true')
-    p=sub.add_parser('approve',help='HUMAN OWNER ONLY: sign an approval with your SSH key (ssh-keygen -Y sign -n agency-approval)')
-    p.add_argument('--reviewer',required=True,help='Your principal as listed in .agents/harness/approvers.allowed_signers')
-    p.add_argument('--key',required=True,help='Your SSH signing key (ideally passphrase-protected or a hardware key; a .pub works with ssh-agent)')
-    target=p.add_mutually_exclusive_group()
-    target.add_argument('--design',action='store_true',help='Approve the stamped design record (quality plan, design, signature layer, preview)')
-    target.add_argument('--waiver',metavar='SITE_ID',help='Approve the research waiver entries for one site in context/research/waivers.json')
-    target.add_argument('--seo-waiver',action='store_true',help='Release without passing validate-seo: waive the SEO gate for the current source')
-    p.add_argument('--subject-hash',action='append',default=[]);p.add_argument('--out')
-    p=sub.add_parser('waiver-subjects',help='Print the subject hash and approve command for each research waiver');p.add_argument('--site')
+    p=sub.add_parser('approvals',help='Show every approval gate in approvals.json (the owner flips false to true); --sync records/resets them')
+    p.add_argument('--sync',action='store_true',help='Record gates the owner set to true, reset gates whose work changed (run by ./agency)')
+    p.add_argument('--reviewer',default='owner',help='Name stored on new approval records')
+    p=sub.add_parser('waiver-subjects',help='Print the subject hash and approvals.json gate for each research waiver');p.add_argument('--site')
     p=sub.add_parser('runner-key',help='Create the capture/judge runner signing key outside the repository');p.add_argument('--init',action='store_true',required=True)
     content=sub.add_parser('inventory-content')
     content.add_argument('--refresh',action='store_true',help='Accepted for compatibility; an existing ledger is always refreshed (unchanged dispositions kept, prior ledger archived, changed inputs reset to pending)')
@@ -1161,28 +1315,8 @@ def main(argv=None):
             path=Path(__file__).with_name('inventory.py');spec=importlib.util.spec_from_file_location('harness_inventory',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             with state_lock(root): result=module.scan(root)
         elif args.command=='validate-quality':result=validate_quality(root,args.phase,approved=args.approved)
-        elif args.command=='approve':
-            if args.waiver:
-                if args.subject_hash or args.out: raise HarnessError('--waiver computes its own subjects and output path')
-                result=approve_waivers(root,args.reviewer,args.waiver,args.key)
-                print(json.dumps(result,indent=2));return 0
-            if args.seo_waiver:
-                if args.subject_hash or args.out: raise HarnessError('--seo-waiver computes its own subject and output path')
-                result=record_approval(root,args.reviewer,[seo_waiver_subject(root)],SEO_WAIVER,{'waiver':'seo'},key=args.key)
-                print(json.dumps(result,indent=2));return 0
-            subjects=list(args.subject_hash)
-            extra={}
-            if args.design:
-                dr=design_record_module()
-                if dr.merged(root):
-                    # Same subjects and preview reference as the stamp-design approval template.
-                    template=dr.stamp(root,dry_run=True)['approval_template'];subjects+=template['subject_hashes']
-                    if 'preview' in template: extra['preview']=template['preview']
-                else: subjects.append(quality_module().plan_hash(root))
-            out=args.out or ('context/evidence/quality/design-approval.json' if args.design else None)
-            if not out: raise HarnessError('approve needs --out unless --design is used')
-            result=record_approval(root,args.reviewer,subjects,out,extra,key=args.key)
-        elif args.command=='waiver-subjects': result={'waivers':waiver_subjects(root,args.site),'note':'The HUMAN owner runs each approve command; the agent must stop and ask them.'}
+        elif args.command=='approvals': result=approvals(root,sync=args.sync,reviewer=args.reviewer)
+        elif args.command=='waiver-subjects': result={'waivers':waiver_subjects(root,args.site),'note':'The owner approves each site by setting research_waivers.<site_id> to true in approvals.json; the agent must stop and ask them.'}
         elif args.command=='runner-key': result=init_runner_key(root)
         elif args.command=='inventory-content':
             with state_lock(root):

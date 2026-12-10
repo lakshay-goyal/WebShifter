@@ -3,7 +3,7 @@
   "limitations": "Presence is not activation. TS props/imports are lexical excerpts, not a type checker. Read the owning source before editing.",
   "platform": "wordpress",
   "schema_version": 1,
-  "source_fingerprint": "4c6656928ce1c010360cfab65dc59efcc17b486eb308fdc2d854708df452537e",
+  "source_fingerprint": "e82dd130d1d5adb7beb41da3f2ba9017b880e842bf69aa60ee511bb444ef6b80",
   "tests": [
     {
       "execution": "not_run",
@@ -55,7 +55,7 @@
       "id": ".agents/harness/tests/quality_fixture.py",
       "kind": "test-source",
       "review_depth": "static-extraction",
-      "sha256": "c53216fd27049dfd33f362791d9dfd93c7fb8174aef8d4a13aea2855a4fa8b3a",
+      "sha256": "80b76e623347c46cb5a52faaa4624b7d3f2fd1bf9cf5c752867feae53469c6d3",
       "source": ".agents/harness/tests/quality_fixture.py",
       "verified": false
     },
@@ -642,6 +642,15 @@
       "review_depth": "static-extraction",
       "sha256": "eb75db735693fc144b710a28bbcca0d5e51e5e4b92abfa2e58b3bfc6e3f9aeda",
       "source": "modules/whatsapp-engine/tests/whatsapp-erase-all-data-tests.php",
+      "verified": false
+    },
+    {
+      "execution": "not_run",
+      "id": "packages/verify/lib/claude-cli.test.mjs",
+      "kind": "test-source",
+      "review_depth": "static-extraction",
+      "sha256": "6de41e0449aa83c9397259c840f5aeb03fec4635f611980760dafac53716413a",
+      "source": "packages/verify/lib/claude-cli.test.mjs",
       "verified": false
     },
     {

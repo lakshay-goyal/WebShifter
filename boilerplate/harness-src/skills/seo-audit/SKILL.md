@@ -57,7 +57,7 @@ Read `context/seo/report.md` and `report.json`, then show:
 3. Performance: the per-page summary in `context/seo/performance/index.md`, or say it was not measured (no `--render` or `--site-url`).
 4. Content: from `context/seo/content/`, every page whose content is stale or does not answer its search intent, with the intent the engine expected. On a re-run, also what changed since the run noted in step 1.
 5. Admin values the owner must enter by hand: the files in `context/seo/admin-migration/`.
-6. The harness gate: run `python3 .agents/harness/cli.py validate-seo` and list its `failures`; they block `checkpoint --stage seo --status passed`. Only the owner can waive the gate (`cli.py approve --seo-waiver`).
+6. The harness gate: run `python3 .agents/harness/cli.py validate-seo` and list its `failures`; they block `checkpoint --stage seo --status passed`. Only the owner can waive the gate (`"seo_waiver": true` in `approvals.json`).
 
 End with: "Approve changes by id: `seo-fix <path> --only chg_…,chg_…`." Then stop; applying changes is the `seo-fix` skill.
 

@@ -5,6 +5,7 @@ set -Eeuo pipefail
 AGENCY="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 CLIENTS="${AGENCY_CLIENTS_DIR_OVERRIDE:-$AGENCY/clients}"   # the override is for tests only
 GEN="$AGENCY/scripts/agency/gen.py"
+APPROVALS="$AGENCY/scripts/agency/approvals.py"
 DRY=0
 
 # ── output helpers ───────────────────────────────────────────────────────────
@@ -108,8 +109,7 @@ defaults() {
   PORT_BASE="${PORT_BASE:-3100}"
   ADMIN_PORT=$((PORT_BASE+1)); PIN_PORT=$((PORT_BASE+2)); EP_PORT=$((PORT_BASE+3)); WAP_PORT=$((PORT_BASE+4)); PP_PORT=$((PORT_BASE+5))
   SSH_USER="${SSH_USER:-root}"
-  APPROVER="${APPROVER:-approver@youragency}"
-  APPROVER_KEY="${APPROVER_KEY:-$HOME/.ssh/agency_approver}"; APPROVER_KEY="${APPROVER_KEY/#\~/$HOME}"
+  APPROVER="${APPROVER:-owner}"   # the name stored on approval records; approving itself is approvals.json
   CLIENT_FILES="${CLIENT_FILES:-}"; CLIENT_FILES="${CLIENT_FILES/#\~/$HOME}"
   case "$CLIENT_FILES" in clients/*) CLIENT_FILES="$CLIENTS/${CLIENT_FILES#clients/}" ;; esac   # the guide's path, inside the client folder
   export SLUG TIER PLATFORM STYLE CLIENT_DIR DNS_ZONE APP_DOMAIN PIN_DOMAIN EP_DOMAIN WAP_DOMAIN PP_DOMAIN PREVIEW_DOMAIN \
@@ -173,18 +173,7 @@ cmd_setup() {
 
   step "Keys"
   [ -f "$HOME/.ssh/id_ed25519" ] && ok "server login key ~/.ssh/id_ed25519" || run ssh-keygen -t ed25519 -f "$HOME/.ssh/id_ed25519" -C "agency-server-login"
-  local key="$HOME/.ssh/agency_approver"
-  if [ -f "$key" ]; then ok "approval key $key"
-  else note "Creating your approval key. Give it a passphrase: it signs concept and design approvals."
-       run ssh-keygen -t ed25519 -f "$key" -C "approver@youragency"; fi
-  if [ -f "$key.pub" ]; then
-    local pub; pub="$(cut -d' ' -f1,2 "$key.pub")"
-    for p in shopify wordpress; do
-      local signers="$AGENCY/boilerplate/$p-boilerplate/.agents/harness/approvers.allowed_signers"
-      if grep -qF "$pub" "$signers"; then ok "approval key trusted by the $p boilerplate"
-      else [ "$DRY" = 1 ] || echo "approver@youragency namespaces=\"agency-approval\" $pub" >> "$signers"; ok "approval key added to the $p boilerplate (commit this)"; fi
-    done
-  fi
+  note "Approvals need no key: each client has an approvals.json where you change false to true."
   if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/agency/runner.key" ]; then ok "visual-QA runner key"
   else run python3 "$AGENCY/boilerplate/shopify-boilerplate/.agents/harness/cli.py" runner-key --init; fi
 
@@ -333,8 +322,10 @@ cmd_new() {
     else warn "Docker is not running. Start Docker Desktop before ./agency preview $SLUG (it sets up the site the first time)."; fi
   fi
 
+  approvals sync >/dev/null && ok "approvals.json: change false to true there to approve each step"
+
   step "5/5 Commit the inputs"
-  git add -A context && { git diff --cached --quiet || git commit -qm "Add client inputs from the agency config"; } && ok "committed"
+  git add -A context approvals.json && { git diff --cached --quiet || git commit -qm "Add client inputs from the agency config"; } && ok "committed"
   step "Done. Next in the guide: ./agency step $SLUG explore"
 }
 
@@ -377,9 +368,9 @@ task_def() {
       T_BODY="Run ecom-concept: build three art-directed directions as running code inside the chosen style family, each naming the exemplar it builds on and differing from the others on at least 4 signature axes. Run python3 .agents/harness/cli.py stamp-design and validate-concept (it reports that no direction is selected yet: expected). Do NOT select a direction: the owner picks after this session. In the report, give each direction id, a one-paragraph description, the exemplar, and $preview_where." ;;
     pick) T_TITLE="Record the concept the owner picked"
       [ -n "${NOTES:-}" ] || die "Say which concept you picked and why, e.g. ./agency step $SLUG pick \"direction-b: warmer, keep the hero from c\""
-      T_BODY="The owner picked a concept direction; their choice and reasons are in the owner notes below. Write selection.direction_id and the owner's rationale into context/design/concept.json, run python3 .agents/harness/cli.py stamp-design, and put the printed concept approval subject in the report. Do not archive the other directions and do not change any design." ;;
+      T_BODY="The owner picked a concept direction; their choice and reasons are in the owner notes below. Write selection.direction_id and the owner's rationale into context/design/concept.json and run python3 .agents/harness/cli.py stamp-design. End the report by asking the owner to set "concept" to true in approvals.json. Do not archive the other directions and do not change any design." ;;
     design) T_TITLE="Turn the picked concept into the store's design"
-      T_BODY="First link context/evidence/concept-approval.json into selection.approval in context/design/concept.json (path and SHA-256), archive the directions that were not picked, and run validate-concept until it passes. Then run ecom-design: promote the picked direction into the real theme (signature layer, tokens, components), write the design record, and run bun run harness:design, bun run harness:readiness, bun run harness:quality:plan and python3 .agents/harness/cli.py stamp-design. $final_preview on home, collection, product and cart at mobile and desktop widths. Never approve. In the report, list the signature choices (at least 5) and every readiness blocker." ;;
+      T_BODY="The owner approved the pick in approvals.json and the agency CLI linked it into selection.approval in context/design/concept.json (if python3 .agents/harness/cli.py approvals shows concept is not approved, stop and say so). Archive the directions that were not picked and run validate-concept until it passes. Then run ecom-design: promote the picked direction into the real theme (signature layer, tokens, components), write the design record, and run bun run harness:design, bun run harness:readiness, bun run harness:quality:plan and python3 .agents/harness/cli.py stamp-design. $final_preview on home, collection, product and cart at mobile and desktop widths. Never approve: end the report by asking the owner to set "design" to true in approvals.json. In the report, list the signature choices (at least 5) and every readiness blocker." ;;
     assets) T_TITLE="Make the art-directed images (one job per session)"
       T_BODY="Run ecom-assets. If context/media/asset-brief.json and the jobs do not exist, prepare them. Then do the NEXT unfinished image job only, asking before you generate. Product page images stay factual: the product's shape and colour unchanged, no text baked in. Run bun run harness:assets. In the report, list the job you did, every job still open, and every slot still empty with its reason." ;;
     admin-model) T_TITLE="Map every editable value to $admin_name"
@@ -436,7 +427,7 @@ $T_BODY
 Rules:
 - Do this task only. Do not start any other stage, even when it is ready.
 - Never invent prices, specs, reviews, discounts or policies. Use only this client's plugin tier (context/plugins.md).
-- Never sign, write or edit an approval record. Do not commit: the agency CLI commits when you exit.
+- Never edit $CLIENT_DIR/approvals.json or any approval record, and never run cli.py approvals --sync: only the owner approves, by changing false to true in approvals.json. When something needs their approval, name the approvals.json entry in the report and stop. Do not commit: the agency CLI commits when you exit.
 - If you need something only the owner can decide, ask in this session; if they are not here, add it to $CLIENT_DIR/context/questions.md (what, why, which task it blocks) and stop.
 - When finished, write $CLIENT_DIR/$report with these sections: What I did; Research and sources (every point with its URL or file and date); Files created or changed; Checks run (command, pass or fail); Open questions and blockers.
 - Then reply with exactly one line: Task $task finished. Report: $report. Type /exit.
@@ -446,6 +437,9 @@ Rules:
   note "Claude Code opens in $(rel "$dir"). When it prints \"Task $task finished\", type /exit."
   if [ "$DRY" = 1 ]; then printf '  $ (cd %s && claude %q)\n' "$(rel "$dir")" "$prompt"; return 0; fi
   mkdir -p "$CLIENT_DIR/context/runbook"
+  step "Your approvals"; approvals sync
+  local snap; snap="$(mktemp -d "${TMPDIR:-/tmp}/agency-approvals.XXXXXX")"
+  python3 "$APPROVALS" snapshot "$CLIENT_DIR" "$snap"
   if [ "${AGENCY_HEADLESS:-0}" = 1 ]; then
     # Unattended run (overnight or orchestrated): no one types /exit, so the session ends by itself.
     (cd "$dir" && claude -p --dangerously-skip-permissions "$prompt
@@ -456,7 +450,9 @@ Rules:
   fi
 
   cd "$CLIENT_DIR"
-  if [ "$T_WHERE" = client ]; then git add -A; else git add context/runbook context/questions.md 2>/dev/null || true; fi
+  python3 "$APPROVALS" guard "$CLIENT_DIR" "$snap"; rm -rf "$snap"
+  approvals sync >/dev/null || warn "could not update approvals.json: run ./agency approve $SLUG to see why"
+  if [ "$T_WHERE" = client ]; then git add -A; else git add approvals.json context/runbook context/questions.md 2>/dev/null || true; fi
   if git diff --cached --quiet; then note "nothing changed in the client repo"
   else git commit -qm "agency step $task: $T_TITLE" && ok "committed: agency step $task"; fi
   if [ -f "$report" ]; then ok "report: $(rel "$CLIENT_DIR/$report")"
@@ -483,6 +479,7 @@ PY
   step "Reports written so far (context/runbook/)"
   if [ -n "$(ls -A context/runbook 2>/dev/null)" ]; then ls -1t context/runbook | sed 's/^/  /'; else note "none yet"; fi
   if [ -s context/questions.md ]; then step "Open questions: $(rel "$CLIENT_DIR")/context/questions.md"; fi
+  step "Approvals (change false to true in approvals.json, then ./agency approve $SLUG)"; approvals status || true
 }
 
 # ── preview: the storefront on your Mac ──────────────────────────────────────
@@ -501,87 +498,23 @@ cmd_preview() {
   exec bun run dev
 }
 
-# ── approve: your signature on a harness gate ────────────────────────────────
+# ── approve: record what you approved in approvals.json ──────────────────────
+# You approve by changing false to true in <client folder>/approvals.json. This records it (./agency step does
+# too, before and after every session), resets anything whose work changed since, and shows every gate.
+approvals() { python3 "$APPROVALS" "$1" "$CLIENT_DIR"; }
 cmd_approve() {
   load "$@"; in_client
-  local what="${2:-}" cli=".agents/harness/cli.py"
-  [ -f "$APPROVER_KEY" ] || die "Approval key $APPROVER_KEY not found. Run ./agency setup."
-  case "$what" in
-    concept)
-      local subject stamped
-      [ -f context/design/concept.json ] || die "No concept to approve yet (context/design has no concept record). Run ./agency step $SLUG concept first."
-      python3 -c 'import json,sys; sys.exit(0 if (json.load(open("context/design/concept.json")).get("selection") or {}).get("direction_id") else 1)' \
-        || die "No direction is picked in context/design/concept.json yet. Run ./agency step $SLUG pick first."
-      stamped="$(python3 "$cli" stamp-design --dry-run 2>&1)" || die "stamp-design failed: $stamped"
-      subject="$(printf '%s' "$stamped" | python3 -c 'import json,sys
-try: print(json.load(sys.stdin).get("concept_approval_subject") or "")
-except ValueError: pass')"
-      [ -n "$subject" ] || die "stamp-design printed no concept approval subject: $stamped"
-      run python3 "$cli" approve --reviewer "$APPROVER" --key "$APPROVER_KEY" --subject-hash "$subject" --out context/evidence/concept-approval.json ;;
-    design) run python3 "$cli" approve --design --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;
-    seo)    run python3 "$cli" approve --seo-waiver --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;
-    waiver) [ -n "${3:-}" ] || die "Usage: ./agency approve $SLUG waiver <site-id>"
-            run python3 "$cli" approve --waiver "$3" --reviewer "$APPROVER" --key "$APPROVER_KEY" ;;
-    *) step "Waiting for your signature"; python3 "$cli" waiver-subjects || true
-       note "Usage: ./agency approve $SLUG concept | design | waiver <site-id> | seo"; return 0 ;;
-  esac
-  ok "signed. Continue with the next step in the guide."
+  [ -z "${2:-}" ] || note "Approving is done in the file now: set the entry to true in approvals.json (no '$2' argument needed)."
+  step "Approvals: $(rel "$CLIENT_DIR")/approvals.json"
+  if [ "$DRY" = 1 ]; then run python3 "$APPROVALS" sync "$CLIENT_DIR"; return 0; fi
+  approvals sync
+  if [ -n "$(git status --porcelain -- approvals.json context/evidence context/design/concept.json context/research/waivers.json context/catalog/coverage.json 2>/dev/null)" ]; then
+    git add approvals.json context/evidence context/design/concept.json context/research/waivers.json context/catalog/coverage.json 2>/dev/null || true
+    git diff --cached --quiet || { git commit -qm "Record the owner's approvals" && ok "committed"; }
+  fi
+  note "To approve: open approvals.json, change false to true, save, and run this again (or just run the next step)."
 }
 
-# ── seo: audit → (you review) → fix → (you review) → keep or discard ─────────
-cmd_seo() {
-  load "${1:-}"; in_client
-  local what="${2:-}" live=0 a
-  for a in "${@:3}"; do [ "$a" = --live ] && live=1; done
-  [ "$what" = --live ] && { what=audit; live=1; }
-  command -v seo-agents >/dev/null || die "seo-agents is not installed. Run ./agency setup."
-  # DataForSEO keys come from this client's .env.client (exported by load); an empty value would hide
-  # the SEO agent's own fallback, so drop it.
-  [ -n "${DATAFORSEO_LOGIN:-}" ] || unset DATAFORSEO_LOGIN DATAFORSEO_PASSWORD
-  local site=(); [ "$live" = 1 ] && site=(--site-url "https://$STORE_DOMAIN")
-  case "$what" in
-    audit)
-      step "SEO audit (Claude answers the agent's questions; nothing in the code changes)"
-      if [ -n "$(git status --porcelain)" ]; then run git add -A; run git commit -qm "Checkpoint before SEO"; fi
-      remember SEO_BASE "$(git rev-parse --abbrev-ref HEAD)"
-      local code=0; run seo-agents local . --llm claude_cli --build --render ${site[@]+"${site[@]}"} --json >/dev/null || code=$?
-      [ "$code" = 0 ] || [ "$code" = 3 ] || die "seo-agents audit failed (exit $code)."
-      [ "$code" = 3 ] && warn "some model tasks are still open: seo-agents tasks list ."
-      run seo-agents fix . --dry-run || true
-      ok "summary: $(rel "$CLIENT_DIR")/context/seo/summary.md · full report: context/seo/report.md"
-      step "Now check the audit (guide: SEO audit), then: ./agency seo $SLUG fix" ;;
-    fix)
-      step "Apply the SEO fixes on a new seo/ branch"
-      local code=0; run seo-agents fix . || code=$?
-      [ "$code" = 0 ] || [ "$code" = 4 ] || die "seo-agents fix failed (exit $code)."
-      [ "$code" = 4 ] && warn "some fixes could not be applied; they are listed in context/seo/report.md"
-      run git diff --stat
-      step "Now check the changes (guide: SEO fixes), then: ./agency seo $SLUG keep   (or: discard)" ;;
-    keep)
-      local base="${SEO_BASE:-main}" branch; branch="$(git rev-parse --abbrev-ref HEAD)"
-      step "Re-audit, record which fixes worked, merge into $base"
-      run seo-agents local . --llm claude_cli ${site[@]+"${site[@]}"} --json >/dev/null || true
-      run seo-agents verdict --from-fix-run latest --root . || true
-      run git add -A; run git commit -qm "SEO fixes" || true
-      if [ "$branch" != "$base" ]; then run git checkout -q "$base"; run git merge -q --no-ff "$branch" -m "Merge $branch"; fi
-      run python3 .agents/harness/cli.py validate-seo || warn "the SEO gate still reports issues: context/seo/report.md"
-      if ls context/seo/admin-migration/*.md >/dev/null 2>&1 && [ "$PLATFORM" = wordpress ]; then
-        browser "Some SEO values live in WordPress admin, not in code. Enter the ones listed in $(rel "$CLIENT_DIR")/context/seo/admin-migration/ on launch day" \
-                "Pages / Products → the SEO fields of each; redirects in the Redirects screen"
-      elif ls context/seo/admin-migration/*.md >/dev/null 2>&1; then
-        browser "Some SEO values live in Shopify admin, not in code. Enter the ones listed in $(rel "$CLIENT_DIR")/context/seo/admin-migration/" \
-                "Products / Collections → Search engine listing; Online Store → Navigation → URL redirects"
-      fi
-      ok "kept" ;;
-    discard)
-      local base="${SEO_BASE:-main}" branch; branch="$(git rev-parse --abbrev-ref HEAD)"
-      [ "$branch" != "$base" ] || die "You are on $base: there is no seo/ branch to discard."
-      confirm "Throw away every change on $branch and go back to $base?" || return 0
-      run git checkout -q -f "$base"; run git branch -q -D "$branch"
-      ok "discarded; untracked files the fix created (if any): $(git status --porcelain | wc -l | tr -d ' ')" ;;
-    *) die "Usage: ./agency seo $SLUG audit [--live] | fix | keep [--live] | discard" ;;
-  esac
-}
 
 # ── marketing: email + WhatsApp packages (one-time tier) ─────────────────────
 # The Claude sessions are ./agency step tasks (email-profile, email-plan, email-build, whatsapp-plan,
@@ -603,12 +536,8 @@ cmd_marketing() {
       [ -d "outputs/$SLUG" ] || run "${kit[@]}" init "$SLUG" --url "https://$STORE_DOMAIN"
       run "${kit[@]}" snapshot --store "$SLUG" --url "$url" || die "snapshot of $url failed. Store not public yet? Run ./agency preview $SLUG in a second terminal and pass the site URL it prints, e.g. ./agency marketing $SLUG email-setup http://localhost:3000"
       ok "site captured into agents/email_agent/outputs/$SLUG/site/" ;;
-    email-approve)
-      local gate="${3:-}"
-      case "$gate" in profile|plan|release) ;; *) die "Usage: ./agency marketing $SLUG email-approve profile|plan|release" ;; esac
-      cd "$AGENCY/agents/email_agent"
-      run "${kit[@]}" manifest approve --store "$SLUG" --gate "$gate" --by "$APPROVER"
-      ok "email $gate gate approved" ;;
+    email-approve|whatsapp-approve)
+      die "Approve in $(rel "$CLIENT_DIR")/approvals.json: set email_profile, email_plan, email_release or whatsapp_review to true, then run ./agency approve $SLUG" ;;
     email-export)
       cd "$AGENCY/agents/email_agent"
       run "${kit[@]}" validate runtime --store "$SLUG"
@@ -620,10 +549,6 @@ cmd_marketing() {
       run "${kit[@]}" setup --check >/dev/null 2>&1 || run "${kit[@]}" setup
       [ -d "outputs/$SLUG" ] || run "${kit[@]}" init "$SLUG"
       ok "WhatsApp workspace: agents/whatsapp_agent/outputs/$SLUG/" ;;
-    whatsapp-approve)
-      cd "$AGENCY/agents/whatsapp_agent"
-      run "${kit[@]}" review --client "$SLUG" --by "$APPROVER"
-      ok "WhatsApp design review recorded" ;;
     whatsapp-export)
       cd "$AGENCY/agents/whatsapp_agent"
       run "${kit[@]}" validate --client "$SLUG"
@@ -633,7 +558,7 @@ cmd_marketing() {
       [ -n "$bundle" ] || [ "$DRY" = 1 ] || die "no WhatsApp bundle found under outputs/$SLUG/handoff/$PLATFORM/"
       run mkdir -p "$pk/whatsapp"; run cp "$bundle" "$pk/whatsapp/$SLUG.bundle.json"
       ok "WhatsApp bundle: $(rel "$pk")/whatsapp/$SLUG.bundle.json" ;;
-    *) die "Usage: ./agency marketing $SLUG email-setup [url] | email-approve <gate> | email-export | whatsapp-setup | whatsapp-approve | whatsapp-export" ;;
+    *) die "Usage: ./agency marketing $SLUG email-setup [url] | email-export | whatsapp-setup | whatsapp-export   (approve in approvals.json)" ;;
   esac
 }
 
@@ -931,10 +856,10 @@ wordpress-one-time.html or wordpress-premium.html. The client's config says whic
                                         any time: fix "what to change"
   ./agency status <slug>                next harness stage, ready slices, reports so far
   ./agency preview <slug>               the store on your Mac (Shopify: /design-preview; WordPress: Docker site)
-  ./agency approve <slug> <what>        sign a gate: concept | design | waiver <site> | seo
+  ./agency approve <slug>               record what you set to true in clients/<folder>/approvals.json; show every gate
   ./agency seo <slug> audit|fix|keep|discard [--live]
-  ./agency marketing <slug> email-setup [url] | email-approve <gate> | email-export
-                            whatsapp-setup | whatsapp-approve | whatsapp-export     (one-time tier)
+  ./agency marketing <slug> email-setup [url] | email-export
+                            whatsapp-setup | whatsapp-export                        (one-time tier)
   ./agency shopify <slug> [--preview]   Shopify: link the app and storefront, deploy the storefront to Oxygen
   ./agency server <slug>                Shopify: VPS DNS, admin app, agents, HTTPS, scheduler; push the app
                                         WordPress: the site on the VPS at preview.<domain> (password), agents,

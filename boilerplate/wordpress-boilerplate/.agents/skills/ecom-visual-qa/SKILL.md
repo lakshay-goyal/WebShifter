@@ -22,8 +22,8 @@ measured, signed records. Read [QUALITY.md](../../harness/QUALITY.md) sections 4
 - The `quality_plan` section of `context/design/design-record.json` (legacy fallback:
   `quality-plan.json`) lists 390, 768 and 1440 px viewports, and
   `context/design/capture-recipes.json` covers every route template and non-default state.
-- The judge uses the logged-in Claude CLI (`--backend api` + `ANTHROPIC_API_KEY` in CI). If it
-  reports no login or key, stop at step 3 and report the judge blocked. Do not score the visuals yourself.
+- `ANTHROPIC_API_KEY` is available to the judge process. If it is not, stop at step 3 and
+  report that the judge is blocked. Do not score the visuals yourself.
 
 ## The loop (at most 3 rounds)
 
@@ -49,7 +49,7 @@ new direction or signature system, reopen it explicitly:
 `python3 .agents/harness/cli.py checkpoint --stage design --status in_progress` marks design in
 progress and every later passed stage stale. (Any edit under `context/design/` also invalidates
 design onward at the next checkpoint.) Then rework the signature layer, rerun `stamp-design` and
-stop for a new owner approval (`cli.py approve --design`, run by the owner) before design can
+stop for a new owner approval (`"design": true` in `approvals.json`, set by the owner) before design can
 pass again. Never edit a signed record, lower a threshold or
 re-run the judge until a run happens to pass.
 

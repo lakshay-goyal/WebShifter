@@ -417,7 +417,7 @@ def stamp(root, migrate_legacy=False, dry_run=False, refresh_readiness=False):
     """
     root = Path(root); name = platform(root); notes = []
     if not merged(root) and not migrate_legacy and (root / CONCEPT).is_file():
-        # Concept stage: the owner signs the pick before ecom-design writes the design record,
+        # Concept stage: the owner approves the pick before ecom-design writes the design record,
         # so stamp the concept alone and print its approval subject.
         refreshed = []
         notes.append(RECORD + ' not written yet (ecom-design writes it): stamped the concept only, no design approval template')
@@ -452,8 +452,8 @@ def stamp(root, migrate_legacy=False, dry_run=False, refresh_readiness=False):
     template = {'client_id': project['client_id'],
                 'subject_hashes': [x for x in [plan_subject, value_hash(record['design']), value_hash(record['preview']), value_hash(record['signature'])] if x],
                 'preview': {'route': record['preview']['route'], 'files': record['preview']['files']},
-                'command': 'python3 .agents/harness/cli.py approve --design --reviewer <principal> --key <ssh signing key>',
-                'note': 'STOP: the human owner reviews the running preview and runs the command above with their own SSH key (pinned in .agents/harness/approvers.allowed_signers). It writes ' + APPROVAL + ' and its .sig. The agent never writes or edits approval records.'}
+                'gate': 'approvals.json design',
+                'note': 'STOP: the human owner reviews the running preview and sets "design" to true in approvals.json; ./agency then writes ' + APPROVAL + '. The agent never edits approvals.json or approval records.'}
     result = {'outcome': 'stamped' if not dry_run else 'dry_run', 'record': RECORD, 'refreshed': refreshed,
               'signature_changes': [row['path'] for row in signature_changes(diff['changed'])],
               'preview_files': [row['path'] for row in record['preview']['files']], 'notes': notes, 'approval_template': template,
@@ -484,5 +484,4 @@ def _concept_approval(root):
     if not concept_path.is_file(): return {}
     subject = concept_subject(read(concept_path))
     return {'concept_approval_subject': subject,
-            'concept_approval_command': ('python3 .agents/harness/cli.py approve --reviewer <principal> --key <ssh signing key> --subject-hash '
-                                         + subject + ' --out context/evidence/concept-approval.json')}
+            'concept_approval_gate': 'approvals.json concept (the owner sets it to true; ./agency records and links it)'}

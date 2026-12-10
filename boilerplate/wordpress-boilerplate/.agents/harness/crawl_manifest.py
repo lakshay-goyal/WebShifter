@@ -3,10 +3,10 @@
 crawl-references.mjs writes context/design/reference-research/crawl-manifest.json; an
 equivalent hand-recorded browser session (mode "mcp-browser") uses the same schema.
 A site passes only when every discovered page type (plus home/collection/product) was
-captured at 390 px and 1440 px, or the owner waived the gap with a signed approval.
+captured at 390 px and 1440 px, or the owner waived the gap in approvals.json.
 
 A waiver entry is {site_id, page_types?, reason, approval: {path, sha256}}. The approval is a
-record the HUMAN signs with `cli.py approve --waiver <site_id> --key <ssh key>`; its subject is
+record written when the owner sets research_waivers.<site_id> to true in approvals.json; its subject is
 the canonical hash of the entry without `approval` (quality.value_hash).
 """
 import datetime as dt
@@ -68,7 +68,7 @@ def _waiver_data(root, read_json, schema_errors):
 
 
 def waiver_subjects(root, read_json, schema_errors, site_id=None):
-    """[{site_id, page_types, subject, approved, command}] for the owner to sign."""
+    """[{site_id, page_types, subject, approved, gate}] for the owner to approve in approvals.json."""
     data = _waiver_data(root, read_json, schema_errors) or {'waivers': []}
     rows = []
     for waiver in data['waivers']:
@@ -76,12 +76,12 @@ def waiver_subjects(root, read_json, schema_errors, site_id=None):
             continue
         rows.append({'site_id': waiver['site_id'], 'page_types': waiver.get('page_types', 'whole site'),
                      'subject': waiver_subject(waiver), 'approved': 'approval' in waiver,
-                     'command': 'python3 .agents/harness/cli.py approve --waiver ' + waiver['site_id'] + ' --reviewer <principal> --key <ssh key>'})
+                     'gate': 'approvals.json research_waivers.' + waiver['site_id']})
     return rows
 
 
 def load_waivers(root, read_json, schema_errors):
-    """Return {site_id: [waiver, ...]}; every waiver needs a reason and an owner-signed approval."""
+    """Return {site_id: [waiver, ...]}; every waiver needs a reason and an owner approval (approvals.json)."""
     root = Path(root).resolve()
     data = _waiver_data(root, read_json, schema_errors)
     if data is None:
@@ -90,12 +90,12 @@ def load_waivers(root, read_json, schema_errors):
     result = {}
     for waiver in data['waivers']:
         if not isinstance(waiver.get('approval'), dict):
-            raise ValueError('research waiver for ' + waiver['site_id'] + ' is not approved; stop and ask the owner to run: '
-                             'python3 .agents/harness/cli.py approve --waiver ' + waiver['site_id'] + ' --reviewer <principal> --key <ssh key>')
+            raise ValueError('research waiver for ' + waiver['site_id'] + ' is not approved; stop and ask the owner to set '
+                             'research_waivers.' + waiver['site_id'] + ' to true in approvals.json (then ./agency approve records it)')
         try:
             approval(root, waiver['approval'], [waiver_subject(waiver)])
         except ValueError as exc:
-            raise ValueError('research waiver for ' + waiver['site_id'] + ' lacks a valid owner-signed approval: ' + str(exc)) from exc
+            raise ValueError('research waiver for ' + waiver['site_id'] + ' lacks a valid owner approval: ' + str(exc)) from exc
         result.setdefault(waiver['site_id'], []).append(waiver)
     return result
 

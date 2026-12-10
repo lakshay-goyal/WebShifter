@@ -10,10 +10,7 @@ import json
 import math
 import os
 import re
-import shutil
 import struct
-import subprocess
-import tempfile
 import zlib
 from urllib.parse import urlparse
 
@@ -34,14 +31,14 @@ MIN_CAPTURE = (360, 300)
 MAX_CAPTURE_PIXELS = 60_000_000
 DECODE_BUDGET = 6_000_000
 RUNNER_KEY_ENV, RUNNER_KEY_FILE_ENV = 'AGENCY_RUNNER_KEY', 'AGENCY_RUNNER_KEY_FILE'  # honoured only when CI=true
-# Human approvals are OpenSSH signatures (`ssh-keygen -Y sign -n agency-approval`) over the
-# canonical record bytes, verified against the public keys pinned in this repository.
-APPROVAL_NAMESPACE = 'agency-approval'
-ALLOWED_SIGNERS = '.agents/harness/approvers.allowed_signers'
-PRINCIPAL = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._@+-]{0,127}$')
+# Human approvals live in one owner-edited file at the client repo root. The owner changes a gate
+# from false to true; `cli.py approvals sync` then records what that gate covers (subject hashes)
+# under context/evidence/. A record counts only while its gate is still true in the file.
+APPROVALS_FILE = 'approvals.json'
+APPROVAL_METHOD = 'approvals-json'
 # Test-only hooks. Unit tests set these module attributes in-process; nothing reads them from the
 # environment, so an agent cannot redirect verification with a variable it exports.
-TEST_HOOKS = {'allowed_signers': None, 'runner_key': None}
+TEST_HOOKS = {'runner_key': None}
 ROLES = {'home':{'hero','discovery','next_action'}, 'listing':{'results','filters','sort','empty'},
          'product':{'media','summary','details','next_action'}, 'article':{'introduction','sections','next_action'},
          'form':{'introduction','form','feedback'}, 'cart':{'lines','summary','empty'},
@@ -179,47 +176,28 @@ def approval(root,ref,subjects):
     path=artifact(root,ref,prefix='context/evidence/',suffixes={'.json'})
     record=read(path);identity(root,record);stamp(record)
     need(record.get('status')=='approved' and record.get('actor_kind')=='human' and text(record.get('reviewer')),'actual dated human approval record required')
-    # A typed actor_kind is paperwork. The owner signs the record with their own SSH key through
-    # `cli.py approve`; the signature must verify against a public key pinned in ALLOWED_SIGNERS.
-    verify_approval_signature(root,record,signature_file(path))
+    need(record.get('method')==APPROVAL_METHOD,'approval record predates '+APPROVALS_FILE+'; the owner sets the gate to true in '+APPROVALS_FILE+' and runs ./agency approve')
+    gate=record.get('gate')
+    need(gate_value(read_approvals(root),gate) is True,'approval gate '+gate_label(gate)+' is not true in '+APPROVALS_FILE+'; only the owner changes it')
     need(set(subjects)<=set(record.get('subject_hashes',[])),'approval does not cover current design/value/asset')
     return record
 
-# ---- Human approvals: asymmetric signatures an agent cannot produce without the owner's key. ----
-def signature_file(record_path):return Path(record_path).with_name(Path(record_path).name+'.sig')
-def ssh_keygen():
-    exe=shutil.which('ssh-keygen');need(exe is not None,'ssh-keygen (OpenSSH 8.2 or later) is required to sign and verify human approvals')
-    return exe
-def allowed_signers(root):
-    override=TEST_HOOKS.get('allowed_signers')
-    path=Path(override) if override else Path(root)/ALLOWED_SIGNERS
-    need(path.is_file() and not path.is_symlink(),'approver allow-list missing: '+ALLOWED_SIGNERS)
-    keys=[line for line in path.read_text().splitlines() if line.strip() and not line.lstrip().startswith('#')]
-    need(keys,'no approver public key is pinned in '+ALLOWED_SIGNERS+'; the owner adds "<principal> <ssh public key>" (see QUALITY.md)')
-    return path
-def approval_payload(record):return canonical({k:v for k,v in record.items() if k!='signature'})
-def verify_approval_signature(root,record,sig_path):
-    need('signature' not in record and 'approval_token_sha256' not in record,'legacy token/HMAC approval records are not accepted; the owner re-signs with cli.py approve --key')
-    principal=record.get('reviewer')
-    need(isinstance(principal,str) and PRINCIPAL.fullmatch(principal) is not None,'approval reviewer must be the signer principal listed in '+ALLOWED_SIGNERS)
-    sig=Path(sig_path)
-    need(sig.is_file() and not sig.is_symlink() and sig.stat().st_size>0,'human approval signature missing: '+sig.name+'; the owner runs cli.py approve with their SSH key')
-    try:proc=subprocess.run([ssh_keygen(),'-Y','verify','-f',str(allowed_signers(root)),'-I',principal,'-n',APPROVAL_NAMESPACE,'-s',str(sig)],input=approval_payload(record),capture_output=True,timeout=60)
-    except (OSError,subprocess.SubprocessError) as exc:raise ValueError('ssh-keygen could not verify the approval: '+str(exc))
-    need(proc.returncode==0,'human approval signature does not verify for '+principal+' against '+ALLOWED_SIGNERS+'; the record was edited or signed by an unpinned key')
-def sign_approval(root,record,key_path):
-    """Run `ssh-keygen -Y sign` for the human (passphrase/touch prompts reach their terminal); return signature bytes."""
-    key=Path(key_path).expanduser();need(key.is_file(),'approval signing key not found: '+str(key))
-    with tempfile.TemporaryDirectory(prefix='agency-approval-') as tmp:
-        payload=Path(tmp)/'approval.json';payload.write_bytes(approval_payload(record))
-        try:proc=subprocess.run([ssh_keygen(),'-Y','sign','-f',str(key),'-n',APPROVAL_NAMESPACE,str(payload)],stdout=subprocess.DEVNULL,timeout=600)
-        except (OSError,subprocess.SubprocessError) as exc:raise ValueError('ssh-keygen could not sign the approval: '+str(exc))
-        sig=Path(str(payload)+'.sig');need(proc.returncode==0 and sig.is_file(),'ssh-keygen -Y sign failed; the approval was not recorded')
-        data=sig.read_bytes()
-    check=Path(tempfile.mkdtemp(prefix='agency-approval-check-'))/'approval.sig'
-    try:check.write_bytes(data);verify_approval_signature(root,record,check)
-    finally:shutil.rmtree(check.parent,ignore_errors=True)
+# ---- Human approvals: the owner flips gates to true in approvals.json; agents never edit it. ----
+def approvals_path(root):return Path(root)/APPROVALS_FILE
+def read_approvals(root):
+    path=approvals_path(root)
+    need(path.is_file() and not path.is_symlink(),APPROVALS_FILE+' missing at the client repo root; run ./agency approve to create it')
+    data=read(path);need(isinstance(data,dict),APPROVALS_FILE+' must be a JSON object')
     return data
+def gate_label(gate):return '.'.join(gate) if isinstance(gate,list) else str(gate)
+def gate_value(approvals,gate):
+    """The value at a gate path such as ['concept'] or ['research_waivers','site-id'] (None when absent)."""
+    if not isinstance(gate,list) or not gate or not all(isinstance(x,str) and x for x in gate):return None
+    node=approvals
+    for key in gate:
+        if not isinstance(node,dict) or key not in node:return None
+        node=node[key]
+    return node
 
 # ---- Runner signatures: evidence an agent can type is not evidence. ----
 def canonical(value):return json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
@@ -557,7 +535,7 @@ def validate_review(root,plan,source_fingerprint,input_fingerprint):
         else:
             need(row.get('evidence'),'hard check needs evidence: '+check)
             for ref in row['evidence']:artifact(root,ref,prefix='context/evidence/')
-    return {'outcome':'passed','score':round(score,3),'applicable_categories':sorted(categories),'judge':{k:judged[k] for k in sorted(JUDGE_OWNED)},'limitation':'Runner HMAC signatures are tamper-evidence only: anyone who can run the runners (including the building agent) can sign captures, judge and similarity records. True proof needs ecom-visual-qa run in CI with a CI-secret runner key. Human approvals are SSH signatures from keys pinned in '+ALLOWED_SIGNERS+'.'}
+    return {'outcome':'passed','score':round(score,3),'applicable_categories':sorted(categories),'judge':{k:judged[k] for k in sorted(JUDGE_OWNED)},'limitation':'Runner HMAC signatures are tamper-evidence only: anyone who can run the runners (including the building agent) can sign captures, judge and similarity records. True proof needs ecom-visual-qa run in CI with a CI-secret runner key. Human approvals are gates the owner sets to true in '+APPROVALS_FILE+'.'}
 
 def half_floor(v):return math.floor(v*2)/2
 def median(values):

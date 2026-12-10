@@ -167,8 +167,8 @@ complete teardown. Validation proves structure; review judges accuracy.
 Before generating the full page set, produce a concrete desktop **and** mobile hero
 plus representative product and collection grids using the chosen real component
 variants, slots, tokens, imagery and content limits. Show the relevant breakpoints,
-not merely a resized desktop screenshot. Obtain the owner's signed approval
-(`cli.py approve --design`, run by the owner with their SSH key) of that primary direction and these key compositions before generating every remaining
+not merely a resized desktop screenshot. Obtain the owner's approval
+(`"design": true` in `approvals.json`, set by the owner) of that primary direction and these key compositions before generating every remaining
 page; record reviewers, artifacts, unresolved exceptions and any required reapproval.
 An agent checklist or passing validator is not human approval. A changed primary
 direction or approved key composition invalidates dependent approval and previews.
@@ -268,8 +268,8 @@ alone cannot pass it.
   face, palette roles, shape language, motif, card treatment, hero scene, imagery
   treatment), and every pair differs on at least 4 axes. Each direction has its own
   preview files and its own hero and card composition sources. The owner's pick is
-  recorded in `context/design/concept.json` with an approval the owner signs
-  (`cli.py approve --subject-hash <concept_approval_subject>`; `cli.py validate-concept`).
+  recorded in `context/design/concept.json` with an approval the owner gives
+  (`"concept": true` in `approvals.json`; the agency CLI records and links it; `cli.py validate-concept`).
 - **One design record.** `context/design/design-record.json` merges the former
   `client-design.json`, `quality-plan.json` and `build-readiness.json` into the
   sections `design`, `quality_plan` and `readiness`
@@ -294,7 +294,7 @@ alone cannot pass it.
   the stamp is current; every `region: "signature"` component source exists and at
   least one of them is changed client code (planned sources are not allowed for
   signature regions); `design.direction.concept_id` matches the approved pick; and
-  the owner-signed `design-approval.json` covers the plan, design, preview and
+  the owner-approved `design-approval.json` covers the plan, design, preview and
   signature-layer hashes and names the preview files with their hashes. Later stages keep the record and approval
   integrity, but the theme may continue to evolve.
 - Boilerplate maintainers regenerate the baseline after changing theme or

@@ -63,12 +63,11 @@ catalog media is missing, and label it as sample.
 2. Run the storefront (`bun run dev`) and open `/design-preview?direction=<id>&page=home|pdp` for each direction at mobile and desktop widths and present them to
    the owner side by side.
 3. When the owner names a pick, set `selection.direction_id` and their `rationale`
-   in `concept.json`, rerun `stamp-design` and **stop and ask the owner** to run the
-   `concept_approval_command` it prints:
-   `python3 .agents/harness/cli.py approve --reviewer <principal> --key <their ssh key> --subject-hash <concept_approval_subject> --out context/evidence/concept-approval.json`.
-   It signs the record with their key pinned in `.agents/harness/approvers.allowed_signers`.
-   Then set `selection.approval` to that record's path and SHA-256. Never write or
-   edit the approval record yourself.
+   in `concept.json`, rerun `stamp-design` and **stop and ask the owner** to set
+   `"concept": true` in `approvals.json` at the client repo root. The agency CLI then
+   writes `context/evidence/concept-approval.json` and links it as `selection.approval`.
+   Never edit `approvals.json`, write the approval record or set `selection.approval`
+   yourself.
 4. Run `python3 .agents/harness/cli.py validate-concept`.
 5. Hand over to ecom-design: set `design.direction.concept_id` in
    `design-record.json` to the picked id, promote the chosen direction into the

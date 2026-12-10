@@ -125,11 +125,11 @@ The work fails if any of these is true:
    `harness:quality:plan`; fix what they report, opening the appendix document a
    failure names only then.
 5. **Stamp.** Run `python3 .agents/harness/cli.py stamp-design` (hashes, theme signature
-   diff, preview file list, approval command).
+   diff, preview file list, approval gate).
 6. **Owner approval.** Stop and ask the owner to review the running preview before you
    generate the remaining pages. The owner
-   runs `python3 .agents/harness/cli.py approve --design --reviewer <principal> --key <their ssh key>`;
-   never write or sign an approval yourself. Reversible prototype work can continue
+   sets `"design": true` in `approvals.json`;
+   never edit that file or write an approval yourself. Reversible prototype work can continue
    while approval is pending, as long as the pending status is visible.
 
 These rules hold even if you never open the appendix: preserve every client input,
